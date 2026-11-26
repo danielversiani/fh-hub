@@ -39,14 +39,19 @@ namespace ForzaPaddock.Core.Telemetry
                     var angle = s / Radius;
                     p.PositionX = Radius * (float)Math.Cos(angle);
                     p.PositionZ = Radius * (float)Math.Sin(angle);
+                    // A hill on one side of the circle, so the 3D view has some relief.
+                    p.PositionY = 100f + 8f * (float)Math.Sin(angle * 2);
                     p.Steer = 40 + (int)(20 * Math.Sin(phase));
+                    p.AngularVelocityY = v / Radius;
                 }
                 else
                 {
                     // A long gentle S, so the start and the path are easy to tell apart.
                     p.PositionX = s;
                     p.PositionZ = 200f * (float)Math.Sin(s / 400f);
+                    p.PositionY = 50f + s * 0.01f;
                     p.Steer = (int)(60 * Math.Cos(s / 400f));
+                    p.AngularVelocityY = v * 0.5f * (float)Math.Cos(s / 400f) / 400f;
                 }
 
                 p.Speed = v;
@@ -67,6 +72,7 @@ namespace ForzaPaddock.Core.Telemetry
                 var slide = (s % lapLength) > 300f && (s % lapLength) < 340f;
                 var rear = slide ? 1.3f : 0.4f;
                 p.TireCombinedSlip = new WheelSet(0.5f, 0.5f, rear, rear);
+                p.TireSlipAngle = new WheelSet(0.4f, 0.4f, slide ? 1.2f : 0.3f, slide ? 1.2f : 0.3f);
                 var spin = s < 15f ? 1.4f : 0.1f;
                 p.TireSlipRatio = new WheelSet(0.05f, 0.05f, spin, spin);
                 p.SuspensionTravel = new WheelSet(0.5f, 0.5f, 0.5f, 0.5f);

@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint';
 
 export default defineConfig(
   {
-    ignores: ['dist/', '.astro/', '.cache/', 'node_modules/', 'data/', 'pipeline/__fixtures__/'],
+    ignores: ['dist/', '.astro/', '.cache/', 'node_modules/', 'data/', 'pipeline/__fixtures__/', 'app/**/bin/', 'app/**/obj/'],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

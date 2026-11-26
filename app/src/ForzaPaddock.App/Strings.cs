@@ -43,6 +43,11 @@ namespace ForzaPaddock.App
             ["check.autoload"] = new[] { "Carregar o preset ao abrir", "Load the preset on start" },
             ["check.onlyGame"] = new[] { "Só mostrar com o jogo na frente", "Show only with the game in front" },
             ["button.demo"] = new[] { "Testar sem o jogo", "Test without the game" },
+            ["button.analysis"] = new[] { "Análise 3D das voltas", "3D lap analysis" },
+            ["analysis.title"] = new[] { "Forza Paddock · Análise 3D", "Forza Paddock · 3D analysis" },
+            ["analysis.noRuntime"] = new[] {
+                "A análise 3D usa o WebView2 da Microsoft, que não está neste Windows. Quer abrir a página para instalá-lo?",
+                "The 3D analysis uses Microsoft's WebView2, which this Windows does not have. Open the page to install it?" },
             ["button.demoStop"] = new[] { "Parar o teste", "Stop the test" },
             ["link.folder"] = new[] { "Abrir a pasta dos dados do app", "Open the app's data folder" },
             ["prompt.newPreset"] = new[] { "Nome do novo preset:", "Name of the new preset:" },

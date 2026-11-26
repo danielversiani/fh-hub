@@ -1,3 +1,4 @@
+using System;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
@@ -14,6 +15,44 @@ namespace ForzaPaddock.App
     /// </summary>
     internal static class Preview
     {
+        /// <summary>
+        /// <c>--preview-3d &lt;folder&gt;</c>: records three made-up laps into &lt;folder&gt;\laps, opens the
+        /// 3D analysis on them and saves pictures of some graphs. Then exits.
+        /// </summary>
+        public static void Render3D(string folder)
+        {
+            Directory.CreateDirectory(folder);
+            var store = new LapStore(Path.Combine(folder, "laps"));
+            if (Directory.Exists(store.Folder))
+                foreach (var f in Directory.GetFiles(store.Folder, "*.json")) File.Delete(f);
+            var tracker = new LapTracker();
+            tracker.LapFinished += store.Save;
+            foreach (var p in SyntheticDrive.Event(3, paceGain: 0.02f)) tracker.Update(p);
+            tracker.Update(SyntheticDrive.Menu(1));
+
+            var form = new AnalysisForm(store) { Size = new Size(1400, 860), StartPosition = FormStartPosition.CenterScreen };
+            var done = false;
+            form.Shown3D += async (s, e) =>
+            {
+                if (done) return;
+                done = true;
+                await System.Threading.Tasks.Task.Delay(1200);
+                await form.CaptureAsync(Path.Combine(folder, "analysis-pedals.png"));
+                foreach (var key in new[] { "2", "7" })
+                {
+                    await form.PressAsync(key);
+                    await System.Threading.Tasks.Task.Delay(600);
+                    await form.CaptureAsync(Path.Combine(folder, "analysis-key" + key + ".png"));
+                }
+                form.Close();
+            };
+            var timeout = new Timer { Interval = 30000 };
+            timeout.Tick += (s, e) => form.Close();
+            timeout.Start();
+            Application.Run(form);
+            GC.KeepAlive(timeout);
+        }
+
         public static void Render(string folder)
         {
             Directory.CreateDirectory(folder);

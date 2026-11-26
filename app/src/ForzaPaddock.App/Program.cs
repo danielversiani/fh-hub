@@ -15,6 +15,14 @@ namespace ForzaPaddock.App
         [STAThread]
         private static void Main(string[] args)
         {
+            // Before anything can touch WebView2: its DLLs live inside this .exe.
+            WebView2Host.InstallResolver();
+            if (args.Length >= 2 && args[0] == "--preview-3d")
+            {
+                Application.EnableVisualStyles();
+                Preview.Render3D(args[1]);
+                return;
+            }
             if (args.Length >= 2 && args[0] == "--preview")
             {
                 Application.EnableVisualStyles();

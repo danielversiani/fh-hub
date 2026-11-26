@@ -78,11 +78,12 @@ namespace ForzaPaddock.Core.Presets
     /// <summary>Readable JSON through the serializer that ships with .NET Framework (no extra DLL).</summary>
     public static class Json
     {
-        public static string Write<T>(T value)
+        /// <param name="indent">False for big files (recorded laps), where one number per line would triple the size.</param>
+        public static string Write<T>(T value, bool indent = true)
         {
             using (var stream = new MemoryStream())
             {
-                using (var writer = JsonReaderWriterFactory.CreateJsonWriter(stream, new UTF8Encoding(false), false, true, "  "))
+                using (var writer = JsonReaderWriterFactory.CreateJsonWriter(stream, new UTF8Encoding(false), false, indent, "  "))
                 {
                     new DataContractJsonSerializer(typeof(T)).WriteObject(writer, value);
                 }

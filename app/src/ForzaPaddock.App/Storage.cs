@@ -20,6 +20,11 @@ namespace ForzaPaddock.App
         public static string Settings => Path.Combine(Root, "settings.json");
         public static string Presets => Path.Combine(Root, "presets");
         public static string References => Path.Combine(Root, "references");
+        public static string Laps => Path.Combine(Root, "laps");
+
+        /// <summary>Machine-local, not roaming: the 3D view's browser data and its loader DLL.</summary>
+        public static readonly string Local =
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ForzaPaddock");
 
         /// <summary>Writes through a temporary file, so a crash never leaves half a file.</summary>
         public static void WriteText(string path, string text)
@@ -143,6 +148,68 @@ namespace ForzaPaddock.App
             var name = string.Format(CultureInfo.InvariantCulture, "{0}_{1}_{2:0}_{3:0}_{4:0}.json",
                 r.CarKey.Replace('/', '-'), r.IsLap ? "lap" : "run", s.X, s.Z, r.Distance);
             return Path.Combine(Paths.References, name);
+        }
+    }
+
+    /// <summary>
+    /// Every finished lap with all its channels, for the 3D view (ADR-0025: only on this PC). The newest
+    /// <see cref="Keep"/> laps are kept.
+    /// </summary>
+    internal sealed class LapStore
+    {
+        public const int Keep = 200;
+
+        public LapStore(string folder)
+        {
+            Folder = folder;
+        }
+
+        public string Folder { get; }
+
+        /// <summary>Raised after a lap is written (on the telemetry thread).</summary>
+        public event Action? Saved;
+
+        public void Save(RecordedLap lap)
+        {
+            try
+            {
+                Paths.WriteText(Path.Combine(Folder, lap.FileName()), Json.Write(lap, indent: false));
+                Prune();
+            }
+            catch (IOException)
+            {
+                return;
+            }
+            Saved?.Invoke();
+        }
+
+        /// <summary>The laps, newest first, read from the file names only.</summary>
+        public List<LapInfo> List()
+        {
+            if (!Directory.Exists(Folder)) return new List<LapInfo>();
+            return Directory.GetFiles(Folder, "*.json")
+                .Select(f => RecordedLap.Describe(Path.GetFileName(f)))
+                .Where(i => i != null)
+                .Select(i => i!)
+                .OrderByDescending(i => i.recordedAt, StringComparer.Ordinal)
+                .ToList();
+        }
+
+        /// <summary>A lap file's JSON, only for names this store makes (no paths from outside).</summary>
+        public string? Read(string fileName)
+        {
+            var name = Path.GetFileName(fileName);
+            if (name != fileName || RecordedLap.Describe(name) == null) return null;
+            return Paths.ReadText(Path.Combine(Folder, name));
+        }
+
+        private void Prune()
+        {
+            var old = Directory.GetFiles(Folder, "*.json")
+                .Where(f => RecordedLap.Describe(Path.GetFileName(f)) != null)
+                .OrderByDescending(f => Path.GetFileName(f), StringComparer.Ordinal)
+                .Skip(Keep);
+            foreach (var f in old) File.Delete(f);
         }
     }
 

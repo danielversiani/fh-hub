@@ -142,6 +142,7 @@ Ver [ADR-0025](adr/0025-app-de-overlays-no-jogo.md). É uma funcionalidade nova:
 
   Um coach por voz é uma ideia a polir.
 - **Duas versões, as duas com gravador:** na pública, voltas e notas ficam só no PC do jogador; a dos colaboradores manda uma volta ou uma nota escolhida para o dono.
+- **Análise 3D das voltas** (2026-11-26): a pista em 3D com uma "cortina" de telemetria ao longo dela, nos canais pedais, equilíbrio, giro, guinada, pneus dianteiros, pneus traseiros e velocidade (teclas 1 a 7). Compara duas voltas, A em azul e B em laranja, com um cursor que mostra os valores e a diferença de tempo em cada ponto. Primeiro no app; o site pode usar a mesma página depois.
 - **Só PC por enquanto,** com o jogo em janela sem bordas. Uma segunda tela para o console fica para depois.
 
 ## 6. Fases

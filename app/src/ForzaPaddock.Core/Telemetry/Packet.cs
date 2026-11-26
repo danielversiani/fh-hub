@@ -43,6 +43,8 @@ namespace ForzaPaddock.Core.Telemetry
         /// <summary>Car-space acceleration in m/s² (X right, Y up, Z forward).</summary>
         public float AccelerationX, AccelerationY, AccelerationZ;
         public float VelocityX, VelocityY, VelocityZ;
+        /// <summary>Car-space rotation in rad/s; Y is the yaw rate (turning left or right).</summary>
+        public float AngularVelocityX, AngularVelocityY, AngularVelocityZ;
         public float Yaw, Pitch, Roll;
         /// <summary>0 = fully stretched, 1 = fully compressed.</summary>
         public WheelSet SuspensionTravel;
@@ -130,6 +132,9 @@ namespace ForzaPaddock.Core.Telemetry
                 VelocityX = F(data, 32),
                 VelocityY = F(data, 36),
                 VelocityZ = F(data, 40),
+                AngularVelocityX = F(data, 44),
+                AngularVelocityY = F(data, 48),
+                AngularVelocityZ = F(data, 52),
                 Yaw = F(data, 56),
                 Pitch = F(data, 60),
                 Roll = F(data, 64),
@@ -184,6 +189,9 @@ namespace ForzaPaddock.Core.Telemetry
             W(b, 32, VelocityX);
             W(b, 36, VelocityY);
             W(b, 40, VelocityZ);
+            W(b, 44, AngularVelocityX);
+            W(b, 48, AngularVelocityY);
+            W(b, 52, AngularVelocityZ);
             W(b, 56, Yaw);
             W(b, 60, Pitch);
             W(b, 64, Roll);

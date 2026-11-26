@@ -22,7 +22,7 @@
 | `pnpm lint` / `pnpm typecheck` / `pnpm format` | Qualidade, tipos e formatação |
 | `pnpm build` | Gera o site estático em `dist/` |
 
-**App para Windows** (`app/`, [ADR-0025](docs/adr/0025-app-de-overlays-no-jogo.md)): precisa do .NET SDK 10. Os comandos estão em [app/README.md](app/README.md) (`dotnet test` e `dotnet build`).
+**App para Windows** (`app/`, [ADR-0025](docs/adr/0025-app-de-overlays-no-jogo.md)): precisa do .NET SDK 10 e do mesmo Node.js e pnpm do site, porque o build roda `pnpm app:viewer` (a análise 3D). Os comandos estão em [app/README.md](app/README.md) (`dotnet test` e `dotnet build`).
 
 **Windows:** o caminho do projeto precisa ser curto (ex.: `C:\Projetos\fh-hub`). Caminhos acima de 260 caracteres impedem o esbuild de rodar.
 

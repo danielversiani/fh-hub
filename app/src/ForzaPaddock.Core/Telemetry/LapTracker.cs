@@ -156,6 +156,9 @@ namespace ForzaPaddock.Core.Telemetry
 
         public DeltaState State { get; private set; } = DeltaState.None;
 
+        /// <summary>Every finished lap or run, best or not, with all its channels (for the 3D view).</summary>
+        public event Action<RecordedLap>? LapFinished;
+
         public void Update(Packet p)
         {
             if (!p.InTimedEvent)
@@ -195,7 +198,7 @@ namespace ForzaPaddock.Core.Telemetry
 
             var d = p.DistanceTraveled - _segment.StartDistance;
             var t = p.CurrentRaceTime - _segment.StartRaceTime;
-            _segment.Add(d, t, p.PositionX, p.PositionZ);
+            _segment.Add(d, t, p);
 
             var reference = Match(_segment, d, p.PositionX, p.PositionZ);
             var refTime = reference?.TimeAt(d);
@@ -241,7 +244,26 @@ namespace ForzaPaddock.Core.Telemetry
             if (!seg.Complete || seg.Samples.Count < 10 || seg.Samples[0].D > 15f || time <= 0f) return false;
             var distance = seg.Samples[seg.Samples.Count - 1].D;
             if (!isLap && distance < MinRunDistance) return false;
+            var kept = Keep(seg, time, isLap, distance);
+            LapFinished?.Invoke(new RecordedLap
+            {
+                RecordedAt = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture),
+                CarOrdinal = seg.CarOrdinal,
+                CarClass = seg.CarClass,
+                PerformanceIndex = seg.PerformanceIndex,
+                Drivetrain = seg.Drivetrain,
+                IsLap = isLap,
+                LapNumber = seg.LapNumber,
+                Time = time,
+                Distance = distance,
+                IsBest = kept,
+                Samples = new List<float[]>(seg.Rows),
+            });
+            return kept;
+        }
 
+        private bool Keep(Segment seg, float time, bool isLap, float distance)
+        {
             var candidate = new LapReference
             {
                 CarKey = seg.CarKey,
@@ -328,24 +350,37 @@ namespace ForzaPaddock.Core.Telemetry
             /// <summary>Started at the line: only then can it become a reference.</summary>
             public readonly bool Complete;
             public readonly List<LapSample> Samples = new List<LapSample>();
+            /// <summary>All channels, every <see cref="RecordedLap.Step"/> metres.</summary>
+            public readonly List<float[]> Rows = new List<float[]>();
+            public readonly int CarOrdinal, CarClass, PerformanceIndex, Drivetrain;
 
             public Segment(Packet p, bool complete)
             {
                 Complete = complete;
+                CarOrdinal = p.CarOrdinal;
+                CarClass = p.CarClass;
+                PerformanceIndex = p.CarPerformanceIndex;
+                Drivetrain = p.DrivetrainType;
                 CarKey = CarKeyOf(p);
                 LapNumber = p.LapNumber;
                 StartDistance = p.DistanceTraveled;
                 StartRaceTime = p.CurrentRaceTime;
             }
 
-            public void Add(float d, float t, float x, float z)
+            public void Add(float d, float t, Packet p)
             {
+                float x = p.PositionX, z = p.PositionZ;
                 // Rewind: drop what lies past the point the game went back to.
                 while (Samples.Count > 0 && (Samples[Samples.Count - 1].D > d + 1f || Samples[Samples.Count - 1].T > t + 0.05f))
                     Samples.RemoveAt(Samples.Count - 1);
+                while (Rows.Count > 0 && (Rows[Rows.Count - 1][0] > d + 1f || Rows[Rows.Count - 1][1] > t + 0.05f))
+                    Rows.RemoveAt(Rows.Count - 1);
+                d = Math.Max(0f, d);
+                if (Rows.Count == 0 || (d >= Rows[Rows.Count - 1][0] + RecordedLap.Step && t > Rows[Rows.Count - 1][1]))
+                    Rows.Add(RecordedLap.Row(p, d, t));
                 if (Samples.Count == 0)
                 {
-                    Samples.Add(new LapSample(Math.Max(0f, d), t, x, z));
+                    Samples.Add(new LapSample(d, t, x, z));
                     return;
                 }
                 var last = Samples[Samples.Count - 1];

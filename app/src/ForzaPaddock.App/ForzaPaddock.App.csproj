@@ -1,7 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
     The Windows app (ADR-0025). It targets .NET Framework 4.8, which ships with every Windows 10/11,
-    and compiles the core sources in, so the player gets a single small .exe and installs nothing.
+    and compiles the core sources in, so the player gets a single .exe and installs nothing.
+    The 3D telemetry view runs in WebView2 (part of Windows 11 and of Edge on Windows 10); its DLLs
+    and the page's script are embedded in the .exe too (see WebView2Host.cs).
   -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -14,10 +16,36 @@
     <PlatformTarget>AnyCPU</PlatformTarget>
     <Prefer32Bit>false</Prefer32Bit>
     <AssemblyTitle>Forza Paddock</AssemblyTitle>
+    <!-- The repository root, where `pnpm app:viewer` builds the 3D page (src/telemetry3d/). -->
+    <RepoRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\..'))</RepoRoot>
+    <ViewerScript>$(MSBuildThisFileDirectory)obj\viewer\viewer.js</ViewerScript>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\ForzaPaddock.Core\**\*.cs" Exclude="..\ForzaPaddock.Core\obj\**;..\ForzaPaddock.Core\bin\**" LinkBase="Core" />
     <EmbeddedResource Include="icon.ico" LogicalName="ForzaPaddock.icon.ico" />
     <Reference Include="System.Runtime.Serialization" />
   </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" GeneratePathProperty="true" />
+  </ItemGroup>
+  <ItemGroup>
+    <ViewerSource Include="$(RepoRoot)\src\telemetry3d\**\*.ts" />
+  </ItemGroup>
+
+  <!-- Builds the 3D page when its sources changed (needs Node.js and pnpm, like the site). -->
+  <Target Name="BuildViewer" BeforeTargets="BeforeBuild" Inputs="@(ViewerSource)" Outputs="$(ViewerScript)">
+    <Exec Command="pnpm app:viewer" WorkingDirectory="$(RepoRoot)" />
+  </Target>
+
+  <!-- Everything the single .exe carries inside. -->
+  <Target Name="EmbedExtras" AfterTargets="BuildViewer">
+    <ItemGroup>
+      <EmbeddedResource Include="$(ViewerScript)" LogicalName="ForzaPaddock.viewer.js" />
+      <EmbeddedResource Include="$(PkgMicrosoft_Web_WebView2)\lib\net462\Microsoft.Web.WebView2.Core.dll" LogicalName="ForzaPaddock.lib.Microsoft.Web.WebView2.Core.dll" />
+      <EmbeddedResource Include="$(PkgMicrosoft_Web_WebView2)\lib\net462\Microsoft.Web.WebView2.WinForms.dll" LogicalName="ForzaPaddock.lib.Microsoft.Web.WebView2.WinForms.dll" />
+      <EmbeddedResource Include="$(PkgMicrosoft_Web_WebView2)\build\native\x64\WebView2Loader.dll" LogicalName="ForzaPaddock.loader.x64.WebView2Loader.dll" />
+      <EmbeddedResource Include="$(PkgMicrosoft_Web_WebView2)\build\native\x86\WebView2Loader.dll" LogicalName="ForzaPaddock.loader.x86.WebView2Loader.dll" />
+      <EmbeddedResource Include="$(PkgMicrosoft_Web_WebView2)\build\native\arm64\WebView2Loader.dll" LogicalName="ForzaPaddock.loader.arm64.WebView2Loader.dll" />
+    </ItemGroup>
+  </Target>
 </Project>

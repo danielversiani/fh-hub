@@ -1,6 +1,6 @@
 # App Forza Paddock para Windows
 
-Caixas por cima da tela do jogo ([ADR-0025](../docs/adr/0025-app-de-overlays-no-jogo.md)). Esta é a **etapa 1, o protótipo**: as caixas de telemetria, os presets e o repasse do Data Out.
+Caixas por cima da tela do jogo ([ADR-0025](../docs/adr/0025-app-de-overlays-no-jogo.md)). Esta é a **etapa 1, o protótipo**: as caixas de telemetria, os presets, o repasse do Data Out e a análise 3D das voltas.
 
 ## Para quem joga
 
@@ -42,6 +42,20 @@ Com "Só mostrar com o jogo na frente" marcado, as caixas somem quando você tro
 
 As duas coisas são palpites iniciais, a conferir com voltas de verdade. O nome do carro chega na etapa 2, com a tabela de carros.
 
+### Análise 3D das voltas
+
+O botão **Análise 3D das voltas** abre a pista em 3D com uma "cortina" de telemetria ao longo da borda.
+- **Volta A:** preenchida, com o contorno azul.
+- **Volta B:** só o contorno laranja, para comparar.
+- **Abas (ou as teclas de 1 a 7):** pedais, equilíbrio, giro, guinada, pneus dianteiros, pneus traseiros e velocidade.
+- **Cursor:** mostra os valores das duas voltas e a diferença de tempo no ponto.
+
+**Como as voltas entram:** o app guarda toda volta ou corrida que você termina com ele aberto. Ao abrir a análise, a volta A é a mais recente e a B é a melhor com o mesmo carro na mesma rota.
+
+**O que se vê:** a pista desenhada é o traçado da própria volta A, e não um modelo da pista.
+
+**WebView2:** a janela usa o WebView2, que já vem no Windows 11. Se ele faltar, o app oferece a página para instalar.
+
 ### O que fica no seu PC
 
 Tudo fica em `%APPDATA%\ForzaPaddock`. O app não envia nada.
@@ -51,19 +65,27 @@ Tudo fica em `%APPDATA%\ForzaPaddock`. O app não envia nada.
 | `settings.json` | Porta, repasse e opções |
 | `presets/` | Um arquivo por preset |
 | `references/` | Suas melhores voltas, que o delta usa |
+| `laps/` | As últimas 200 voltas e corridas, com todos os canais, para a análise 3D |
+
+Em `%LOCALAPPDATA%\ForzaPaddock` ficam os dados do WebView2 e a DLL que o carrega.
 
 "Abrir com o Windows" grava só na chave `Run` do seu usuário no Registro.
 
 ## Para quem programa
 
-Precisa do [.NET SDK](https://dotnet.microsoft.com/download) 10. O jogador não precisa instalar nada: o app roda no .NET Framework 4.8, que vem no Windows 10 e 11.
+O que precisa:
+- o [.NET SDK](https://dotnet.microsoft.com/download) 10;
+- o Node.js e o pnpm do site, porque o build roda `pnpm app:viewer`, que gera o script da análise 3D a partir de `src/telemetry3d/`.
+
+O jogador não precisa instalar nada: o app roda no .NET Framework 4.8, que vem no Windows 10 e 11.
 
 | Comando (na pasta `app/`) | O que faz |
 |---|---|
 | `dotnet test tests/ForzaPaddock.Core.Tests` | Testes da parte central (sem rede, com telemetria inventada) |
-| `dotnet build src/ForzaPaddock.App -c Release` | Gera `src/ForzaPaddock.App/bin/Release/net48/ForzaPaddock.exe`, um arquivo só |
+| `dotnet build src/ForzaPaddock.App -c Release` | Gera `src/ForzaPaddock.App/bin/Release/net48/ForzaPaddock.exe`. As DLLs do WebView2 aparecem ao lado, mas o `.exe` sozinho basta, porque elas também vão dentro dele |
 | `ForzaPaddock.exe --preview <pasta>` | Desenha as caixas e a janela em PNG, para revisar o visual sem o jogo |
 | `ForzaPaddock.exe --send-demo <porta>` | Manda três voltas inventadas para a porta, como o Data Out do jogo, para testar a recepção e o repasse |
+| `ForzaPaddock.exe --preview-3d <pasta>` | Grava três voltas inventadas em `<pasta>\laps`, abre a análise 3D sobre elas e salva imagens |
 
 A CI (`.github/workflows/app.yml`) roda os testes e gera o `.exe` como artefato a cada mudança em `app/`.
 
@@ -78,6 +100,7 @@ app/
 │  ├─ Telemetry/Slip.cs           # patinar, travar, sair de frente ou de traseira
 │  ├─ Telemetry/InputTrace.cs     # últimos segundos de pedais e volante
 │  ├─ Telemetry/TelemetrySession.cs # junta tudo num Frame; BoxRules diz quando cada caixa aparece
+│  ├─ Telemetry/RecordedLap.cs    # volta gravada com todos os canais (formato lido por src/telemetry3d/lap.ts)
 │  ├─ Telemetry/SyntheticDrive.cs # corrida inventada (teste sem o jogo e testes)
 │  └─ Presets/Preset.cs           # presets e JSON
 ├─ src/ForzaPaddock.App/          # o app Windows (WinForms, net48), com o Core compilado dentro
@@ -86,7 +109,9 @@ app/
 │  ├─ Overlay/OverlayManager.cs   # mostra e esconde as caixas pela situação; modo de edição
 │  ├─ Overlay/BoxPainter.cs       # desenho de cada caixa, no visual do site
 │  ├─ MainForm.cs, Strings.cs     # janela principal, textos em PT-BR e EN
-│  └─ Storage.cs                  # settings, presets, referências e "abrir com o Windows"
+│  ├─ AnalysisForm.cs             # janela da análise 3D (WebView2 com a página de src/telemetry3d)
+│  ├─ WebView2Host.cs             # DLLs do WebView2 e script da página carregados de dentro do .exe
+│  └─ Storage.cs                  # settings, presets, referências, voltas gravadas e "abrir com o Windows"
 └─ tests/ForzaPaddock.Core.Tests/ # xUnit
 ```
 

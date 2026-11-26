@@ -1,12 +1,13 @@
-# The Windows app (ADR-0025): tests and a build of ForzaPaddock.exe on every change to app/.
+# The Windows app (ADR-0025): tests and a build of ForzaPaddock.exe on every change to app/ or to
+# the 3D telemetry page it embeds (src/telemetry3d/).
 name: app
 
 on:
   pull_request:
-    paths: ['app/**', '.github/workflows/app.yml']
+    paths: ['app/**', 'src/telemetry3d/**', '.github/workflows/app.yml']
   push:
     branches: [main]
-    paths: ['app/**', '.github/workflows/app.yml']
+    paths: ['app/**', 'src/telemetry3d/**', '.github/workflows/app.yml']
 
 permissions:
   contents: read
@@ -16,6 +17,13 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v5
+      # The app's build runs `pnpm app:viewer` (the 3D page), so it needs Node.js like the site.
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '10.0.x'

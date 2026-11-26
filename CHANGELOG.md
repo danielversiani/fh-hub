@@ -32,6 +32,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   - **Data Out:** o app recebe só do próprio PC e repassa para outra porta (SimHub). Ele recusa uma porta que outro programa já usa, em vez de tomar os pacotes dele;
   - **um único `.exe` de cerca de 90 KB,** sem instalar nada (.NET Framework 4.8), com testes em xUnit e CI própria (`app.yml`);
   - "Testar sem o jogo", e as opções `--preview` e `--send-demo` para revisar e testar sem o jogo.
+- 2026-11-26: **Análise 3D das voltas no app** (pedido do dono, [ADR-0025](docs/adr/0025-app-de-overlays-no-jogo.md)):
+  - **gravador:** toda volta ou corrida terminada fica salva no PC do jogador com todos os canais a cada cerca de 2 m (as 200 mais recentes);
+  - **o gráfico:** a pista em 3D, com uma "cortina" de telemetria ao longo da borda. A altura e a cor mostram pedais, equilíbrio, giro, guinada, pneus dianteiros, pneus traseiros ou velocidade (teclas 1 a 7);
+  - **comparação:** duas voltas, A em azul e B em laranja, com um cursor que mostra os valores e a diferença de tempo no ponto;
+  - **uma página para o app e o site:** a página fica em `src/telemetry3d/` (three.js) e roda no app pelo WebView2. As DLLs dela e o script vão dentro do `.exe` (cerca de 2 MB);
+  - `--preview-3d` grava três voltas inventadas e salva imagens da análise.
 - 2026-11-22: **Seção de Guias** ([ADR-0024](docs/adr/0024-secao-de-guias-para-iniciantes.md)):
   - páginas `/guides/` e `/en/guides/`, com guias em Markdown (`src/content/guides/`), selo "conferido no jogo em…" e lista de fontes;
   - "Guias" aparece no menu e no `llms.txt` quando houver um guia publicado;

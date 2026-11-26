@@ -21,6 +21,8 @@ namespace ForzaPaddock.App
 
         private readonly AppSettings _settings;
         private readonly TelemetryHub _hub;
+        private readonly LapStore _lapStore = new LapStore(Paths.Laps);
+        private AnalysisForm? _analysis;
         private readonly OverlayManager _overlay;
         private readonly bool _startHidden;
         private readonly bool _preview;
@@ -59,7 +61,7 @@ namespace ForzaPaddock.App
             // The DPI fonts are drawn at, which is what the layout has to follow.
             using (var screen = Graphics.FromHwnd(IntPtr.Zero)) K = screen.DpiX / 96f;
             _settings = AppSettings.Load();
-            _hub = new TelemetryHub(new FileReferenceStore());
+            _hub = new TelemetryHub(new FileReferenceStore(), _lapStore);
             _overlay = new OverlayManager(_hub, new GameWindow()) { OnlyWithGameInFront = _settings.OnlyWithGameInFront };
             _overlay.Moved += (s, e) => _save.Enabled = true;
             _presets = PresetStore.LoadAll();
@@ -225,8 +227,12 @@ namespace ForzaPaddock.App
             root.Controls.Add(_onlyGame);
 
             Style(_demo, T.Get("button.demo"), (s, e) => ToggleDemo());
-            _demo.Margin = new Padding(S(3), S(12), S(3), S(6));
-            root.Controls.Add(_demo);
+            var analysis = MakeButton(T.Get("button.analysis"), (s, e) => OpenAnalysis());
+            var tools = Row();
+            tools.Margin = new Padding(0, S(12), 0, S(6));
+            tools.Controls.Add(analysis);
+            tools.Controls.Add(_demo);
+            root.Controls.Add(tools);
 
             var folder = new LinkLabel { Text = T.Get("link.folder"), AutoSize = true, LinkColor = BoxPainter.Accent, Margin = new Padding(S(3), S(6), S(3), S(3)) };
             folder.LinkClicked += (s, e) =>
@@ -367,6 +373,20 @@ namespace ForzaPaddock.App
             PresetStore.Delete(preset);
             _presets.Remove(preset);
             FillPresets(_presets[0].Name);
+        }
+
+        private void OpenAnalysis()
+        {
+            if (_analysis == null || _analysis.IsDisposed)
+            {
+                _analysis = new AnalysisForm(_lapStore) { Icon = Icon };
+                _analysis.Show();
+            }
+            else
+            {
+                _analysis.WindowState = FormWindowState.Normal;
+                _analysis.Activate();
+            }
         }
 
         private void ToggleDemo()

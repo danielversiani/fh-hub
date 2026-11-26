@@ -96,6 +96,7 @@ fh-hub/
 │  ├─ islands/                   # componentes interativos (Preact): TuneSearch
 │  ├─ world/                     # modo pista (ADR-0019): mundo 3D (three.js), rota da página inicial, imagens do modo normal
 │  ├─ tracks/                    # modelo 3D das pistas (ADR-0021): scene3d.ts (pista, cenário, câmera) e guides.ts (checkpoints, linhas)
+│  ├─ telemetry3d/               # análise 3D das voltas (ADR-0025): cortina de telemetria em three.js; `pnpm app:viewer` gera o script que o app embute
 │  └─ content/guides/            # guias para iniciantes (ADR-0024): um .md por guia e idioma, cabeçalho validado em lib/guide-header.ts
 └─ .github/workflows/            # ci.yml, sync.yml, app.yml (⏳ deploy.yml, health.yml)
 ```
@@ -182,7 +183,8 @@ Se existir enriquecimento da IA válido para a semana (`data/curation/weekly/<se
   - `ForzaPaddock.Core`: lógica pura e testável, com leitura do pacote, delta, escorregamento, gráfico de entradas, regras de quando cada caixa aparece e presets;
   - `ForzaPaddock.App`: recepção UDP, janelas transparentes por cima do jogo, janela principal e arquivos no `%APPDATA%`.
 - **Entrada:** o Data Out do jogo, só em `127.0.0.1`. O app recusa uma porta que outro programa já usa, e pode repassar os pacotes para outra porta (SimHub).
-- **Saída:** nada sai do PC na etapa 1. As referências de volta, os presets e as opções ficam no `%APPDATA%\ForzaPaddock`.
+- **Saída:** nada sai do PC na etapa 1. As referências de volta, as voltas gravadas, os presets e as opções ficam no `%APPDATA%\ForzaPaddock`.
+- **Análise 3D:** a página de `src/telemetry3d/` roda dentro do app, no WebView2. O build do app roda `pnpm app:viewer`, e o script gerado vai dentro do `.exe`, junto com as DLLs do WebView2. A página pede ao app a lista de voltas e cada arquivo por mensagens, e nada vem da internet.
 - **CI:** `app.yml` roda os testes e gera o `.exe` em `windows-latest` a cada mudança em `app/`.
 
 ## 5. Agendamentos
@@ -192,7 +194,7 @@ Se existir enriquecimento da IA válido para a semana (`data/curation/weekly/<se
 | `sync.yml`: fontes de tunes e meta | De hora em hora, no minuto 17 (fora do pico do minuto 0) | Ingest → curate das fontes Google e QQ |
 | `sync.yml`: playlist | A cada 6 h; de hora em hora às quintas, das 12:00 às 20:00 UTC | Detecta a nova season (a virada é às quintas, por volta de 14:30 UTC, a confirmar) |
 | `ci.yml` | A cada PR e push na `main` | Lint, tipos, testes, `validate`, sync sobre fixtures e build |
-| `app.yml` | A cada PR e push na `main` que muda `app/` | Testes do app e o `ForzaPaddock.exe` como artefato ([ADR-0025](adr/0025-app-de-overlays-no-jogo.md)) |
+| `app.yml` | A cada PR e push na `main` que muda `app/` ou `src/telemetry3d/` | Testes do app e o `ForzaPaddock.exe` como artefato ([ADR-0025](adr/0025-app-de-overlays-no-jogo.md)) |
 | `deploy.yml` ⏳ | A cada push na `main`. Mudanças só de dados: no máximo 1 deploy a cada 2 h | Build do Astro + deploy no Cloudflare Pages (Fase 1) |
 | Rotina semanal do Claude | Quinta-feira, depois que a nova season for detectada | Lê as sugestões por regras e abre um PR com o enriquecimento ([ADR-0008](adr/0008-curadoria-regras-e-ia.md)) |
 | `health.yml` | Diário | Resume a saúde das fontes e alerta no Discord |

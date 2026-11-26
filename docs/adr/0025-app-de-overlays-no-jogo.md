@@ -115,3 +115,11 @@ O projeto já tem um programa para Windows, o Forza Paddock Recorder (`tools/rec
   - **nomes no idioma do jogo:** os nomes de evento e de carro aparecem na tela no idioma em que a pessoa joga. Por isso, as telas precisam ser capturadas em inglês e em português;
   - **avisos de segurança:** sem assinatura, o Windows mostra o aviso na primeira vez, e um antivírus pode desconfiar de um programa que lê a tela e escuta teclas. O código aberto e os arquivos gerados pelo GitHub Actions ajudam a mostrar o que o app faz;
   - **nada do jogo dentro do app:** nem logos, nem imagens, nem textos do jogo. As fotos dos carros seguem o [ADR-0013](0013-miniaturas-dos-carros.md), como no site.
+
+## Atualizações
+
+- **2026-11-26, análise 3D das voltas** (pedido do dono, com uma imagem de referência de telemetria de simulador): um gráfico em 3D da pista com uma "cortina" ao longo da borda. A altura e a cor da cortina mostram um canal da volta: pedais, equilíbrio, giro, guinada, pneus dianteiros, pneus traseiros e velocidade. A volta A é preenchida e contornada em azul; a volta B, para comparar, é contornada em laranja.
+  - **Gravador da versão pública (item 3):** o app guarda toda volta ou corrida terminada, com todos os canais a cada cerca de 2 m, só no PC do jogador. Ficam as 200 mais recentes.
+  - **Uma página para o app e o site:** o gráfico é uma página em TypeScript com three.js (`src/telemetry3d/`), que o site já usa. O app mostra essa página numa janela própria com o WebView2, o navegador embutido do Windows. O site pode usar a mesma página depois.
+  - **WebView2:** já vem no Windows 11 e chega ao Windows 10 com o Edge. Se faltar, o app oferece a página para instalar. As DLLs dele e o script da página vão dentro do `.exe`, que passa a ter cerca de 2 MB e continua sendo um arquivo só.
+  - **Nada sai do PC:** a página recebe as voltas do próprio app por mensagens e não carrega nada da internet.

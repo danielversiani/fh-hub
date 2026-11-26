@@ -24,9 +24,10 @@ namespace ForzaPaddock.App
         private Thread? _demo;
         private volatile bool _demoOn;
 
-        public TelemetryHub(IReferenceStore store)
+        public TelemetryHub(IReferenceStore store, LapStore laps)
         {
             _session = new TelemetrySession(store);
+            _session.Laps.LapFinished += laps.Save;
         }
 
         public int ListenPort { get; private set; }

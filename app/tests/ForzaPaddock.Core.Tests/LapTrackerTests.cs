@@ -207,3 +207,64 @@ public class LapTrackerTests
         Assert.True(sawDelta);
     }
 }
+
+public class RecordedLapTests
+{
+    [Fact]
+    public void EveryFinishedLapIsRecordedWithAllChannels()
+    {
+        var tracker = new LapTracker();
+        var laps = new List<RecordedLap>();
+        tracker.LapFinished += laps.Add;
+        foreach (var p in SyntheticDrive.Event(3, paceGain: 0.02f)) tracker.Update(p);
+        tracker.Update(SyntheticDrive.Menu(1));
+
+        Assert.Equal(3, laps.Count);
+        Assert.All(laps, l => Assert.True(l.IsLap));
+        // Each lap is faster than the one before, so each one becomes the best.
+        Assert.All(laps, l => Assert.True(l.IsBest));
+        var lap = laps[1];
+        Assert.Equal(RecordedLap.ChannelNames.Length, lap.Channels.Count);
+        Assert.All(lap.Samples, row => Assert.Equal(lap.Channels.Count, row.Length));
+        // A row at least every 2 m; at 60 packets/s a fast car moves up to ~0.7 m between packets.
+        Assert.InRange(lap.Samples.Count, (int)(lap.Distance / 3f), (int)(lap.Distance / RecordedLap.Step) + 2);
+        Assert.Equal(247, lap.CarOrdinal);
+        Assert.Equal(1, lap.LapNumber);
+        // The slide out of the corner shows as oversteer in the balance channel.
+        var balance = lap.Channels.IndexOf("balance");
+        Assert.Contains(lap.Samples, row => row[balance] > 0.5f);
+    }
+
+    [Fact]
+    public void ASlowerLapIsRecordedButIsNotTheBest()
+    {
+        var tracker = new LapTracker();
+        var laps = new List<RecordedLap>();
+        tracker.LapFinished += laps.Add;
+        foreach (var p in SyntheticDrive.Event(2, paceGain: -0.02f)) tracker.Update(p);
+
+        Assert.Equal(2, laps.Count);
+        Assert.True(laps[0].IsBest);
+        Assert.False(laps[1].IsBest);
+    }
+
+    [Fact]
+    public void RoundTripsThroughJsonAndNamesItsFile()
+    {
+        var tracker = new LapTracker();
+        RecordedLap? lap = null;
+        tracker.LapFinished += l => lap = l;
+        foreach (var p in SyntheticDrive.Event(1)) tracker.Update(p);
+
+        var back = ForzaPaddock.Core.Presets.Json.Read<RecordedLap>(ForzaPaddock.Core.Presets.Json.Write(lap!))!;
+        Assert.Equal(lap!.Samples.Count, back.Samples.Count);
+        Assert.Equal(lap.Samples[100][3], back.Samples[100][3]);
+        Assert.Matches(@"^\d{8}-\d{6}_247-4_lap_\d+\.\d{3}_d\d+_s-?\d+_-?\d+\.json$", lap.FileName());
+        var info = RecordedLap.Describe(lap.FileName())!;
+        Assert.Equal(247, info.carOrdinal);
+        Assert.True(info.isLap);
+        Assert.Equal(Math.Round(lap.Time, 3), info.time, 3);
+        Assert.Equal(Math.Round(lap.Distance), info.distance);
+        Assert.Null(RecordedLap.Describe("notes.json"));
+    }
+}
