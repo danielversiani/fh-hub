@@ -63,6 +63,7 @@ e os guias que o próprio jogo não oferece.
 | M13 | Eventos da comunidade | Séries como a Underground Racing League (Wrong Hand Drive): regras, carros, códigos de tune e pintura | Planilhas dos organizadores + curadoria | Semiautomática |
 | M14 | Team Wars | Combos populares de pista + carro + tune | **A definir** ([§10](#10-questões-em-aberto)) | A definir |
 | M15 | Comunidade | Contas, votos, favoritos, envio de tunes, bot de Discord | Usuários | Exige banco de dados |
+| M16 | **App para Windows** | Caixas sobre a tela do jogo: telemetria (delta da volta, pedais e volante, pneus, escorregamento) e, depois, tunes e dicas conforme a tela do jogo ([§5.7](#57-app-forza-paddock-para-windows-2026-11-26)) | Data Out, tela e save do jogo no PC do jogador + dados do site | Total |
 
 ### 5.3 Ajustes de produto (2026-11-08, revisão visual do dono)
 
@@ -128,6 +129,20 @@ Seção de protótipos (`/lab/`, "Lab" no menu), pedida pelo dono para mostrar i
 - **Opinião:** o botão "Dar opinião" abre uma issue no GitHub com o título já começado (`[Lab] …`); o canal é o mesmo dos pedidos de remoção (`FEEDBACK_URL` em `src/lib/site.ts`) e exige uma conta gratuita.
 - **Primeiro projeto: pistas em 3D** ([ADR-0021](adr/0021-pistas-pela-telemetria.md)). Cada pista entra no Lab quando o dono a libera (`published: true`); a primeira foi a Irokawa Circuit. As páginas das pistas ficam em `/tracks/<rota>/` e contam como parte do Lab no menu.
 - **Saída do Lab:** quando um protótipo amadurece, ele ganha lugar próprio no site e perde o aviso.
+
+### 5.7 App Forza Paddock para Windows (2026-11-26)
+
+Ver [ADR-0025](adr/0025-app-de-overlays-no-jogo.md). É uma funcionalidade nova: o site continua sendo o centro do projeto.
+- **Caixas em presets:** o jogador monta as caixas que quer, onde e de que tamanho, e guarda num preset. Depois de "Carregar preset", o app mostra e esconde cada caixa sozinho, conforme a situação do jogo. Ele pode abrir com o Windows e carregar o preset.
+- **Caixas de telemetria (protótipo):** delta da volta, gráfico de pedais e volante, pneus, escorregamento e o carro atual.
+- **Caixas de contexto (depois):**
+  - na escolha do carro, o tune aplicado e as notas do jogador;
+  - na escolha do tune, tunes e tunadores recomendados;
+  - no carregamento da corrida, dicas de pilotagem daquela corrida.
+
+  Um coach por voz é uma ideia a polir.
+- **Duas versões, as duas com gravador:** na pública, voltas e notas ficam só no PC do jogador; a dos colaboradores manda uma volta ou uma nota escolhida para o dono.
+- **Só PC por enquanto,** com o jogo em janela sem bordas. Uma segunda tela para o console fica para depois.
 
 ## 6. Fases
 

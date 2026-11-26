@@ -1,0 +1,29 @@
+# The Windows app (ADR-0025): tests and a build of ForzaPaddock.exe on every change to app/.
+name: app
+
+on:
+  pull_request:
+    paths: ['app/**', '.github/workflows/app.yml']
+  push:
+    branches: [main]
+    paths: ['app/**', '.github/workflows/app.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Test
+        run: dotnet test app/tests/ForzaPaddock.Core.Tests --configuration Release
+      - name: Build
+        run: dotnet build app/src/ForzaPaddock.App --configuration Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ForzaPaddock
+          path: app/src/ForzaPaddock.App/bin/Release/net48/ForzaPaddock.exe

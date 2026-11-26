@@ -26,6 +26,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   - 2026-11-26: o dono conferiu no jogo as corridas de asfalto (todas iguais à fonte). Entram o Nissan GT-R 2012 no Narai-Juku e no Satta Sprint, o Corvette Stingray 2020 como primeira opção no Ito Sprint e o Viper com o tune do LetzeLU no Hokubu Circuit; "Track Life" passa a ser só os tipos "Track"; o guia diz que corrida sem classe aceita qualquer classe, que as corridas de rua não têm restrição de carro e que os touge só travam a classe.
 
 ### Adicionado
+- 2026-11-26: **App Forza Paddock para Windows, etapa 1 (protótipo)** ([ADR-0025](docs/adr/0025-app-de-overlays-no-jogo.md), aceito pelo dono no mesmo dia):
+  - **caixas sobre o jogo, em presets:** o jogador posiciona e redimensiona as caixas e salva o preset. Depois de "Carregar preset", cada caixa aparece e some sozinha conforme a situação. Há as opções de abrir com o Windows e de carregar o preset ao abrir;
+  - **caixas de telemetria:** delta da volta (contra a melhor volta ou corrida do próprio jogador, com o mesmo carro e classe, guardada só no PC dele), gráfico de pedais e volante, pneus (temperatura e aderência), escorregamento (patinando, travando, saindo de frente ou de traseira) e o carro atual (número, classe, PI e tração);
+  - **Data Out:** o app recebe só do próprio PC e repassa para outra porta (SimHub). Ele recusa uma porta que outro programa já usa, em vez de tomar os pacotes dele;
+  - **um único `.exe` de cerca de 90 KB,** sem instalar nada (.NET Framework 4.8), com testes em xUnit e CI própria (`app.yml`);
+  - "Testar sem o jogo", e as opções `--preview` e `--send-demo` para revisar e testar sem o jogo.
 - 2026-11-22: **Seção de Guias** ([ADR-0024](docs/adr/0024-secao-de-guias-para-iniciantes.md)):
   - páginas `/guides/` e `/en/guides/`, com guias em Markdown (`src/content/guides/`), selo "conferido no jogo em…" e lista de fontes;
   - "Guias" aparece no menu e no `llms.txt` quando houver um guia publicado;

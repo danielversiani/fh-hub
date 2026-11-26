@@ -27,10 +27,11 @@ Eles explicam o *porquê* do projeto ser como é. Ver [ADR-0001](0001-registrar-
 | [0018](0018-cerebro-desligado.md) | Marcar tunes fortes demais e fáceis demais como "Cérebro desligado" | Aceita |
 | [0019](0019-mundo-animado-e-modo-pista.md) | Mundo animado de blocos (modo pista) com um modo normal | Aceita |
 | [0020](0020-recomendacoes-do-forza-paddock.md) | Recomendações do Forza Paddock, escala de dificuldade de 6 níveis e recomendações por evento | Aceita |
-| [0021](0021-pistas-pela-telemetria.md) | Páginas de pista a partir da telemetria do jogo | Aceita |
+| [0021](0021-pistas-pela-telemetria.md) | Páginas de pista a partir da telemetria do jogo | Aceita (substituída em parte por 0025) |
 | [0022](0022-busca-e-assistentes-de-ia.md) | Abrir o site para buscadores e assistentes de IA | Aceita |
 | [0023](0023-esbocos-de-pista-pelo-mapa.md) | Esboçar as pistas ainda não gravadas a partir do mapa, com traçados calculados | Aceita |
 | [0024](0024-secao-de-guias-para-iniciantes.md) | Seção de Guias: a trilha que o jogo não dá ao iniciante | Aceita |
+| [0025](0025-app-de-overlays-no-jogo.md) | Criar o app Forza Paddock para Windows, com overlays sobre o jogo | Aceita |
 
 ## Como escrever um novo ADR
 

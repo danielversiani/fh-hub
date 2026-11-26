@@ -5,11 +5,12 @@
 
 ## 1. Visão geral
 
-O sistema tem três partes:
+O sistema tem quatro partes:
 
 1. **Pipeline de dados** (`pipeline/`): lê as fontes externas, valida, normaliza, junta e calcula notas e sugestões. Gera arquivos JSON versionados no Git.
 2. **Site** (`src/`): site estático em Astro que lê esses JSONs e o conteúdo editorial (Markdown) e gera as páginas em PT-BR e EN.
 3. **Automação** (`.github/workflows/` + rotina do Claude): roda o pipeline de hora em hora, publica o site e, uma vez por semana, enriquece a curadoria da playlist via Pull Request.
+4. **App para Windows** (`app/`): caixas por cima da tela do jogo, a partir da telemetria do próprio PC do jogador ([ADR-0025](adr/0025-app-de-overlays-no-jogo.md), [§4.1](#41-app-para-windows)).
 
 Não há servidor nem banco de dados na v1 ([ADR-0002](adr/0002-site-estatico-sem-banco.md)).
 
@@ -85,6 +86,7 @@ fh-hub/
 │  ├─ lib/                       # http, tabelas, markdown, texto, similaridade, JSON estável, protobuf, qq-sheet
 │  ├─ testing.ts                 # roda os adaptadores sobre as fixtures (usado nos testes)
 │  └─ __fixtures__/              # amostras reais das fontes (ver DATA_SOURCES.md)
+├─ app/                          # app para Windows em C# (ADR-0025): Core (lógica), App (WinForms) e testes; ver app/README.md
 ├─ src/                          # site Astro
 │  ├─ pages/                     # rotas (PT-BR na raiz, EN em /en/)
 │  ├─ components/                # páginas e componentes estáticos (.astro)
@@ -95,7 +97,7 @@ fh-hub/
 │  ├─ world/                     # modo pista (ADR-0019): mundo 3D (three.js), rota da página inicial, imagens do modo normal
 │  ├─ tracks/                    # modelo 3D das pistas (ADR-0021): scene3d.ts (pista, cenário, câmera) e guides.ts (checkpoints, linhas)
 │  └─ content/guides/            # guias para iniciantes (ADR-0024): um .md por guia e idioma, cabeçalho validado em lib/guide-header.ts
-└─ .github/workflows/            # ci.yml, sync.yml (⏳ deploy.yml, health.yml)
+└─ .github/workflows/            # ci.yml, sync.yml, app.yml (⏳ deploy.yml, health.yml)
 ```
 
 **Um único pacote** (não monorepo): menos configuração e mais fácil para quem herdar. O pipeline e o site compartilham os schemas de `pipeline/schema/`.
@@ -173,6 +175,16 @@ Se existir enriquecimento da IA válido para a semana (`data/curation/weekly/<se
 - **Busca:** índice JSON enxuto carregado sob demanda para os tunes; Pagefind para o conteúdo editorial.
 - **Conteúdo editorial:** coleções do Astro em `src/content/` com frontmatter validado (título, categoria, `lastVerified`, fontes, status da tradução).
 
+### 4.1 App para Windows
+
+- **Código:** C#, num pacote à parte do site (`app/`), com o .NET SDK. O jogador recebe um único `.exe` que roda no .NET Framework 4.8, que já vem no Windows. Detalhes, comandos e estrutura em [app/README.md](../app/README.md).
+- **Duas camadas:**
+  - `ForzaPaddock.Core`: lógica pura e testável, com leitura do pacote, delta, escorregamento, gráfico de entradas, regras de quando cada caixa aparece e presets;
+  - `ForzaPaddock.App`: recepção UDP, janelas transparentes por cima do jogo, janela principal e arquivos no `%APPDATA%`.
+- **Entrada:** o Data Out do jogo, só em `127.0.0.1`. O app recusa uma porta que outro programa já usa, e pode repassar os pacotes para outra porta (SimHub).
+- **Saída:** nada sai do PC na etapa 1. As referências de volta, os presets e as opções ficam no `%APPDATA%\ForzaPaddock`.
+- **CI:** `app.yml` roda os testes e gera o `.exe` em `windows-latest` a cada mudança em `app/`.
+
 ## 5. Agendamentos
 
 | Job | Quando | O que faz |
@@ -180,6 +192,7 @@ Se existir enriquecimento da IA válido para a semana (`data/curation/weekly/<se
 | `sync.yml`: fontes de tunes e meta | De hora em hora, no minuto 17 (fora do pico do minuto 0) | Ingest → curate das fontes Google e QQ |
 | `sync.yml`: playlist | A cada 6 h; de hora em hora às quintas, das 12:00 às 20:00 UTC | Detecta a nova season (a virada é às quintas, por volta de 14:30 UTC, a confirmar) |
 | `ci.yml` | A cada PR e push na `main` | Lint, tipos, testes, `validate`, sync sobre fixtures e build |
+| `app.yml` | A cada PR e push na `main` que muda `app/` | Testes do app e o `ForzaPaddock.exe` como artefato ([ADR-0025](adr/0025-app-de-overlays-no-jogo.md)) |
 | `deploy.yml` ⏳ | A cada push na `main`. Mudanças só de dados: no máximo 1 deploy a cada 2 h | Build do Astro + deploy no Cloudflare Pages (Fase 1) |
 | Rotina semanal do Claude | Quinta-feira, depois que a nova season for detectada | Lê as sugestões por regras e abre um PR com o enriquecimento ([ADR-0008](adr/0008-curadoria-regras-e-ia.md)) |
 | `health.yml` | Diário | Resume a saúde das fontes e alerta no Discord |

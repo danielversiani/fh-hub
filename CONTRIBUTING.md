@@ -22,6 +22,8 @@
 | `pnpm lint` / `pnpm typecheck` / `pnpm format` | Qualidade, tipos e formatação |
 | `pnpm build` | Gera o site estático em `dist/` |
 
+**App para Windows** (`app/`, [ADR-0025](docs/adr/0025-app-de-overlays-no-jogo.md)): precisa do .NET SDK 10. Os comandos estão em [app/README.md](app/README.md) (`dotnet test` e `dotnet build`).
+
 **Windows:** o caminho do projeto precisa ser curto (ex.: `C:\Projetos\fh-hub`). Caminhos acima de 260 caracteres impedem o esbuild de rodar.
 
 ## Branches e commits
@@ -52,6 +54,7 @@
 - Saídas determinísticas (ver [DATA_MODEL §5](docs/DATA_MODEL.md#5-regras-de-determinismo)).
 - Identificadores, nomes de arquivo e comentários em inglês; documentação em PT-BR ([ADR-0011](docs/adr/0011-idioma-docs-e-codigo.md)).
 - Comentários explicam o *porquê*, não o *o quê*.
+- **C# (`app/`):** `nullable` ligado e avisos tratados como erro (`app/Directory.Build.props`). A lógica fica em `ForzaPaddock.Core`, sem Windows, e é testada lá. O app Windows só cuida de rede, janelas e arquivos. Os testes não usam rede nem o jogo: usam a corrida inventada de `SyntheticDrive`.
 
 ## Regras de dados
 

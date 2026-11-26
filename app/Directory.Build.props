@@ -1,0 +1,15 @@
+<Project>
+  <!-- Shared by every project of the Forza Paddock app (ADR-0025). -->
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Version>0.1.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Company>Forza Paddock</Company>
+    <Product>Forza Paddock</Product>
+    <Copyright>Forza Paddock contributors</Copyright>
+  </PropertyGroup>
+</Project>

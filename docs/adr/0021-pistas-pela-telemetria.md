@@ -1,6 +1,7 @@
 # 0021. Montar as páginas de pista a partir da telemetria do jogo
 
 - **Status:** Aceita (decisão do dono, 2026-11-14)
+- **Substituída em parte por:** [ADR-0025](0025-app-de-overlays-no-jogo.md), que permite ler o save do jogo no PC do próprio jogador, só para leitura.
 - **Data:** 2026-11-14
 
 ## Contexto

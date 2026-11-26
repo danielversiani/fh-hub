@@ -27,3 +27,7 @@ pnpm-debug.log*
 
 # local preview server config (machine-specific paths)
 .claude/launch.json
+
+# Forza Paddock app (ADR-0025): .NET build output
+app/**/bin/
+app/**/obj/
