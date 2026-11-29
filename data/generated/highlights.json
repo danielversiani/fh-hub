@@ -1,10 +1,36 @@
 {
-  "generatedAt": "2026-11-27T19:58:55.023Z",
+  "generatedAt": "2026-11-29T10:27:16.719Z",
   "items": [
+    {
+      "carId": "1989-nissan-pao",
+      "class": "B",
+      "date": "2026-11-29",
+      "id": "changelog--noa-miyako|1989-nissan-pao|B|dirt--2026-11-29T10:27:16.719Z",
+      "kind": "tier-up",
+      "magnitude": 10,
+      "previousTier": "t2",
+      "sourceId": "noa-miyako",
+      "surface": "dirt",
+      "tier": "t1",
+      "tunerIds": []
+    },
+    {
+      "carId": "2008-dodge-viper-srt-10-acr",
+      "class": "S1",
+      "date": "2026-11-29",
+      "id": "changelog--noa-miyako|2008-dodge-viper-srt-10-acr|S1|road--2026-11-29T10:27:16.719Z",
+      "kind": "tier-up",
+      "magnitude": 9,
+      "previousTier": "t0.5",
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "meta",
+      "tunerIds": []
+    },
     {
       "carId": "1987-fiat-panda",
       "class": "B",
-      "date": "2026-11-27",
+      "date": "2026-11-29",
       "id": "noa-miyako--new-cars--19",
       "kind": "new-car",
       "magnitude": 7,
@@ -18,7 +44,7 @@
     {
       "carId": "1966-hillman-imp",
       "class": "B",
-      "date": "2026-11-27",
+      "date": "2026-11-29",
       "id": "noa-miyako--new-cars--11",
       "kind": "new-car",
       "magnitude": 6,
@@ -32,7 +58,7 @@
     {
       "carId": "2016-honda-s2260-alpha",
       "class": "B",
-      "date": "2026-11-27",
+      "date": "2026-11-29",
       "id": "noa-miyako--new-cars--27",
       "kind": "new-car",
       "magnitude": 6,
@@ -47,7 +73,7 @@
     {
       "carId": "2016-honda-s2260-alpha",
       "class": "B",
-      "date": "2026-11-27",
+      "date": "2026-11-29",
       "id": "noa-miyako--new-cars--29",
       "kind": "new-car",
       "magnitude": 6,
@@ -61,7 +87,7 @@
     {
       "carId": "2025-ford-mustang-gtd",
       "class": "S1",
-      "date": "2026-11-27",
+      "date": "2026-11-29",
       "id": "noa-miyako--new-cars--39",
       "kind": "new-car",
       "magnitude": 6,
@@ -75,7 +101,7 @@
     {
       "carId": "2025-ford-mustang-gtd",
       "class": "S1",
-      "date": "2026-11-27",
+      "date": "2026-11-29",
       "id": "noa-miyako--new-cars--41",
       "kind": "new-car",
       "magnitude": 6,
@@ -88,9 +114,25 @@
       ]
     },
     {
+      "carId": "2008-dodge-viper-srt-10-acr",
+      "class": "S1",
+      "date": "2026-11-29",
+      "id": "noa-miyako--updates--3",
+      "kind": "tune-update",
+      "magnitude": 6,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "meta",
+      "tunerIds": [
+        "letzelu",
+        "noa-miyako",
+        "msr-sam"
+      ]
+    },
+    {
       "carId": "1983-nissan-240rs",
       "class": "A",
-      "date": "2026-11-27",
+      "date": "2026-11-29",
       "id": "noa-miyako--new-cars--15",
       "kind": "new-car",
       "magnitude": 5,
@@ -104,7 +146,7 @@
     {
       "carId": "1983-nissan-240rs",
       "class": "A",
-      "date": "2026-11-27",
+      "date": "2026-11-29",
       "id": "noa-miyako--new-cars--17",
       "kind": "new-car",
       "magnitude": 5,
@@ -118,7 +160,7 @@
     {
       "carId": "1987-fiat-panda",
       "class": "B",
-      "date": "2026-11-27",
+      "date": "2026-11-29",
       "id": "noa-miyako--new-cars--21",
       "kind": "new-car",
       "magnitude": 5,
@@ -132,7 +174,7 @@
     {
       "carId": "2025-porsche-macan-gts",
       "class": "A",
-      "date": "2026-11-27",
+      "date": "2026-11-29",
       "id": "noa-miyako--new-cars--3",
       "kind": "new-car",
       "magnitude": 5,
@@ -146,7 +188,7 @@
     {
       "carId": "2016-honda-s2260-alpha",
       "class": "A",
-      "date": "2026-11-27",
+      "date": "2026-11-29",
       "id": "noa-miyako--new-cars--31",
       "kind": "new-car",
       "magnitude": 5,
@@ -161,7 +203,7 @@
     {
       "carId": "2016-honda-s2260-alpha",
       "class": "A",
-      "date": "2026-11-27",
+      "date": "2026-11-29",
       "id": "noa-miyako--new-cars--33",
       "kind": "new-car",
       "magnitude": 5,
@@ -175,7 +217,7 @@
     {
       "carId": "2025-ford-mustang-gtd",
       "class": "A",
-      "date": "2026-11-27",
+      "date": "2026-11-29",
       "id": "noa-miyako--new-cars--43",
       "kind": "new-car",
       "magnitude": 5,
@@ -189,7 +231,7 @@
     {
       "carId": "2025-porsche-macan-gts",
       "class": "S1",
-      "date": "2026-11-27",
+      "date": "2026-11-29",
       "id": "noa-miyako--new-cars--5",
       "kind": "new-car",
       "magnitude": 5,
@@ -203,7 +245,7 @@
     {
       "carId": "2025-porsche-macan-gts",
       "class": "A",
-      "date": "2026-11-27",
+      "date": "2026-11-29",
       "id": "noa-miyako--new-cars--7",
       "kind": "new-car",
       "magnitude": 5,
@@ -215,10 +257,120 @@
       ]
     },
     {
+      "carId": "1989-nissan-s-cargo",
+      "class": "B",
+      "date": "2026-11-29",
+      "id": "changelog--noa-miyako|1989-nissan-s-cargo|B|dirt--2026-11-29T10:27:16.719Z",
+      "kind": "new-entry",
+      "magnitude": 4,
+      "sourceId": "noa-miyako",
+      "surface": "dirt",
+      "tier": "t1",
+      "tunerIds": []
+    },
+    {
+      "carId": "2025-porsche-macan-gts",
+      "class": "A",
+      "date": "2026-11-29",
+      "id": "noa-miyako--new-cars--9",
+      "kind": "new-car",
+      "magnitude": 4,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "t1.5",
+      "tunerIds": [
+        "k1z-bard"
+      ]
+    },
+    {
+      "carId": "1989-nissan-pao",
+      "class": "B",
+      "date": "2026-11-29",
+      "id": "noa-miyako--updates--5",
+      "kind": "tune-update",
+      "magnitude": 4,
+      "sourceId": "noa-miyako",
+      "surface": "dirt",
+      "tier": "t1",
+      "tunerIds": [
+        "caigou-yyy"
+      ]
+    },
+    {
+      "carId": "1966-hillman-imp",
+      "class": "B",
+      "date": "2026-11-29",
+      "id": "noa-miyako--new-cars--13",
+      "kind": "new-car",
+      "magnitude": 3,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "t2",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
+      "carId": "2011-alfa-romeo-giulietta-quadrifoglio-verde",
+      "class": "A",
+      "date": "2026-11-29",
+      "id": "noa-miyako--new-cars--23",
+      "kind": "new-car",
+      "magnitude": 3,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "t2",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
+      "carId": "2025-ford-mustang-gtd",
+      "class": "S2",
+      "date": "2026-11-29",
+      "id": "noa-miyako--new-cars--37",
+      "kind": "new-car",
+      "magnitude": 3,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "t2",
+      "tunerIds": [
+        "letzelu"
+      ]
+    },
+    {
+      "carId": "2025-volkswagen-electric-buzz",
+      "class": "S1",
+      "date": "2026-11-29",
+      "id": "noa-miyako--new-cars--25",
+      "kind": "new-car",
+      "magnitude": 2,
+      "sourceId": "noa-miyako",
+      "surface": "cross-country",
+      "tier": "t3",
+      "tunerIds": [
+        "caigou-yyy"
+      ]
+    },
+    {
+      "carId": "2025-citroen-ami",
+      "class": "C",
+      "date": "2026-11-29",
+      "id": "noa-miyako--new-cars--35",
+      "kind": "new-car",
+      "magnitude": 2,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "t3",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
       "carId": "1965-alfa-romeo-giulia-sprint-gta-stradale",
       "class": "B",
       "date": "2026-11-27",
-      "id": "noa-miyako--updates--5",
+      "id": "noa-miyako--updates--9",
       "kind": "tune-update",
       "magnitude": 5,
       "sourceId": "noa-miyako",
@@ -253,24 +405,10 @@
       "tunerIds": []
     },
     {
-      "carId": "2025-porsche-macan-gts",
-      "class": "A",
-      "date": "2026-11-27",
-      "id": "noa-miyako--new-cars--9",
-      "kind": "new-car",
-      "magnitude": 4,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t1.5",
-      "tunerIds": [
-        "k1z-bard"
-      ]
-    },
-    {
       "carId": "2010-lamborghini-murcielago-lp-670-4-sv",
       "class": "A",
       "date": "2026-11-27",
-      "id": "noa-miyako--updates--3",
+      "id": "noa-miyako--updates--7",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -278,76 +416,6 @@
       "tier": "t1",
       "tunerIds": [
         "msr-hokaze"
-      ]
-    },
-    {
-      "carId": "1966-hillman-imp",
-      "class": "B",
-      "date": "2026-11-27",
-      "id": "noa-miyako--new-cars--13",
-      "kind": "new-car",
-      "magnitude": 3,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t2",
-      "tunerIds": [
-        "noa-miyako"
-      ]
-    },
-    {
-      "carId": "2011-alfa-romeo-giulietta-quadrifoglio-verde",
-      "class": "A",
-      "date": "2026-11-27",
-      "id": "noa-miyako--new-cars--23",
-      "kind": "new-car",
-      "magnitude": 3,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t2",
-      "tunerIds": [
-        "noa-miyako"
-      ]
-    },
-    {
-      "carId": "2025-ford-mustang-gtd",
-      "class": "S2",
-      "date": "2026-11-27",
-      "id": "noa-miyako--new-cars--37",
-      "kind": "new-car",
-      "magnitude": 3,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t2",
-      "tunerIds": [
-        "letzelu"
-      ]
-    },
-    {
-      "carId": "2025-volkswagen-electric-buzz",
-      "class": "S1",
-      "date": "2026-11-27",
-      "id": "noa-miyako--new-cars--25",
-      "kind": "new-car",
-      "magnitude": 2,
-      "sourceId": "noa-miyako",
-      "surface": "cross-country",
-      "tier": "t3",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "2025-citroen-ami",
-      "class": "C",
-      "date": "2026-11-27",
-      "id": "noa-miyako--new-cars--35",
-      "kind": "new-car",
-      "magnitude": 2,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t3",
-      "tunerIds": [
-        "noa-miyako"
       ]
     },
     {
@@ -393,7 +461,7 @@
       "carId": "2019-toyota-tacoma-trd-pro",
       "class": "A",
       "date": "2026-11-26",
-      "id": "noa-miyako--updates--7",
+      "id": "noa-miyako--updates--11",
       "kind": "tune-update",
       "magnitude": 6,
       "sourceId": "noa-miyako",
@@ -431,7 +499,7 @@
       "carId": "1970-datsun-510",
       "class": "B",
       "date": "2026-11-26",
-      "id": "noa-miyako--updates--9",
+      "id": "noa-miyako--updates--13",
       "kind": "tune-update",
       "magnitude": 5,
       "sourceId": "noa-miyako",
@@ -493,7 +561,7 @@
       "carId": "1969-dodge-charger-r-t",
       "class": "B",
       "date": "2026-11-25",
-      "id": "noa-miyako--updates--11",
+      "id": "noa-miyako--updates--15",
       "kind": "tune-update",
       "magnitude": 6,
       "sourceId": "noa-miyako",
@@ -507,7 +575,7 @@
       "carId": "1965-alfa-romeo-giulia-sprint-gta-stradale",
       "class": "B",
       "date": "2026-11-25",
-      "id": "noa-miyako--updates--13",
+      "id": "noa-miyako--updates--17",
       "kind": "tune-update",
       "magnitude": 5,
       "sourceId": "noa-miyako",
@@ -1049,7 +1117,7 @@
       "carId": "1989-volkswagen-rallye-golf",
       "class": "B",
       "date": "2026-11-21",
-      "id": "noa-miyako--updates--15",
+      "id": "noa-miyako--updates--19",
       "kind": "tune-update",
       "magnitude": 5,
       "sourceId": "noa-miyako",
@@ -1136,7 +1204,7 @@
       "carId": "1991-honda-beat",
       "class": "S1",
       "date": "2026-11-18",
-      "id": "noa-miyako--updates--17",
+      "id": "noa-miyako--updates--21",
       "kind": "tune-update",
       "magnitude": 5,
       "sourceId": "noa-miyako",
@@ -1150,7 +1218,7 @@
       "carId": "1957-chevrolet-bel-air",
       "class": "B",
       "date": "2026-11-18",
-      "id": "noa-miyako--updates--19",
+      "id": "noa-miyako--updates--23",
       "kind": "tune-update",
       "magnitude": 5,
       "sourceId": "noa-miyako",
@@ -1164,7 +1232,7 @@
       "carId": "1964-chevrolet-impala-super-sport-409",
       "class": "B",
       "date": "2026-11-18",
-      "id": "noa-miyako--updates--21",
+      "id": "noa-miyako--updates--25",
       "kind": "tune-update",
       "magnitude": 5,
       "sourceId": "noa-miyako",
@@ -1178,7 +1246,7 @@
       "carId": "1970-chevrolet-el-camino-super-sport-454",
       "class": "B",
       "date": "2026-11-18",
-      "id": "noa-miyako--updates--23",
+      "id": "noa-miyako--updates--27",
       "kind": "tune-update",
       "magnitude": 5,
       "sourceId": "noa-miyako",
@@ -1192,7 +1260,7 @@
       "carId": "2010-nissan-370z",
       "class": "B",
       "date": "2026-11-18",
-      "id": "noa-miyako--updates--29",
+      "id": "noa-miyako--updates--33",
       "kind": "tune-update",
       "magnitude": 2,
       "sourceId": "noa-miyako",
@@ -1256,7 +1324,7 @@
       "carId": "2013-cadillac-xts-limousine",
       "class": "B",
       "date": "2026-11-17",
-      "id": "noa-miyako--updates--31",
+      "id": "noa-miyako--updates--35",
       "kind": "tune-update",
       "magnitude": 5,
       "sourceId": "noa-miyako",
@@ -1282,7 +1350,7 @@
       "carId": "1989-nissan-s-cargo",
       "class": "B",
       "date": "2026-11-17",
-      "id": "noa-miyako--updates--33",
+      "id": "noa-miyako--updates--37",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -1308,7 +1376,7 @@
       "carId": "1990-nissan-pulsar-gti-r",
       "class": "B",
       "date": "2026-11-16",
-      "id": "noa-miyako--updates--35",
+      "id": "noa-miyako--updates--39",
       "kind": "tune-update",
       "magnitude": 3,
       "sourceId": "noa-miyako",
@@ -1322,7 +1390,7 @@
       "carId": "1985-toyota-sprinter-trueno-gt-apex",
       "class": "B",
       "date": "2026-11-16",
-      "id": "noa-miyako--updates--37",
+      "id": "noa-miyako--updates--41",
       "kind": "tune-update",
       "magnitude": 3,
       "sourceId": "noa-miyako",
@@ -1362,7 +1430,7 @@
       "carId": "2004-maserati-mc12",
       "class": "S1",
       "date": "2026-11-15",
-      "id": "noa-miyako--updates--39",
+      "id": "noa-miyako--updates--43",
       "kind": "tune-update",
       "magnitude": 6,
       "sourceId": "noa-miyako",
@@ -1428,7 +1496,7 @@
       "carId": "1970-chevrolet-corvette-zr-1",
       "class": "A",
       "date": "2026-11-12",
-      "id": "noa-miyako--updates--47",
+      "id": "noa-miyako--updates--51",
       "kind": "tune-update",
       "magnitude": 6,
       "sourceId": "noa-miyako",
@@ -1454,7 +1522,7 @@
       "carId": "1977-pontiac-firebird-trans-am",
       "class": "B",
       "date": "2026-11-12",
-      "id": "noa-miyako--updates--41",
+      "id": "noa-miyako--updates--45",
       "kind": "tune-update",
       "magnitude": 5,
       "sourceId": "noa-miyako",
@@ -1475,70 +1543,6 @@
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tier": "t1",
-      "tunerIds": []
-    },
-    {
-      "carId": "2016-honda-s2260-alpha",
-      "class": "A",
-      "date": "2026-11-12",
-      "id": "changelog--noa-miyako|2016-honda-s2260-alpha|A|road--2026-11-12T18:59:45.499Z",
-      "kind": "new-entry",
-      "magnitude": 4,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t1",
-      "tunerIds": []
-    },
-    {
-      "carId": "2017-chevrolet-camaro-zl1",
-      "class": "S1",
-      "date": "2026-11-12",
-      "id": "changelog--noa-miyako|2017-chevrolet-camaro-zl1|S1|road--2026-11-12T11:17:14.265Z",
-      "kind": "new-entry",
-      "magnitude": 4,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t1",
-      "tunerIds": []
-    },
-    {
-      "carId": "2016-abarth-695-biposto",
-      "class": "B",
-      "date": "2026-11-12",
-      "id": "noa-miyako--updates--43",
-      "kind": "tune-update",
-      "magnitude": 4,
-      "sourceId": "noa-miyako",
-      "surface": "dirt",
-      "tier": "t1",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "2017-chevrolet-camaro-zl1",
-      "class": "S1",
-      "date": "2026-11-12",
-      "id": "noa-miyako--updates--45",
-      "kind": "tune-update",
-      "magnitude": 4,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t1",
-      "tunerIds": [
-        "lphanhan"
-      ]
-    },
-    {
-      "carId": "2025-volkswagen-electric-buzz",
-      "class": "S1",
-      "date": "2026-11-12",
-      "id": "changelog--noa-miyako|2025-volkswagen-electric-buzz|S1|cross-country--2026-11-12T18:59:45.499Z",
-      "kind": "new-entry",
-      "magnitude": 1,
-      "sourceId": "noa-miyako",
-      "surface": "cross-country",
-      "tier": "t3",
       "tunerIds": []
     }
   ],

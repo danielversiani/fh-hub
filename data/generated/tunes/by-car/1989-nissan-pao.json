@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T11:49:49.302Z",
+  "generatedAt": "2026-11-29T10:27:16.719Z",
   "items": [
     {
       "buildTags": [
@@ -49,13 +49,19 @@
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "sc-567087520",
-      "metaNotes": "前段加速还可以，后段一般，前驱平台有一点推头，不过很好控",
-      "metaNotesI18n": {
-        "en": "Decent early acceleration, average top end. FWD, slight understeer, but easy to control.",
-        "pt-br": "Aceleração inicial razoável, média no final. Tração dianteira, sai um pouco de frente, mas é fácil de controlar."
-      },
-      "metaRank": 47,
+      "lapRefs": [
+        {
+          "time": "1:10.6",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:10.6 前中段加速还可以 弯速不错 车头略重可能推头 整体很好控",
+      "metaRank": 41,
       "name": "B Dirt M/A",
+      "newerVersion": {
+        "date": "2026-11-29",
+        "sourceId": "noa-miyako"
+      },
       "observations": [
         {
           "raw": {},
@@ -65,10 +71,10 @@
         }
       ],
       "role": "allround",
-      "score": 0.551,
+      "score": 0.622,
       "shareCode": "567087520",
       "surface": "dirt",
-      "tier": "t2",
+      "tier": "t1",
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "caigou-yyy"

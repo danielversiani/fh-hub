@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T11:49:49.302Z",
+  "generatedAt": "2026-11-29T10:27:16.719Z",
   "items": [
     {
       "after": "32 Narai",
@@ -55979,6 +55979,86 @@
       "class": "A",
       "entity": {
         "id": "nc-ed795d40f7",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "t1",
+      "at": "2026-11-29T10:27:16.719Z",
+      "before": "t2",
+      "carId": "1989-nissan-pao",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|1989-nissan-pao|B|dirt",
+        "type": "meta-ranking"
+      },
+      "kind": "tier-up",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "t1",
+      "at": "2026-11-29T10:27:16.719Z",
+      "carId": "1989-nissan-s-cargo",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|1989-nissan-s-cargo|B|dirt",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "meta",
+      "at": "2026-11-29T10:27:16.719Z",
+      "before": "t0.5",
+      "carId": "2008-dodge-viper-srt-10-acr",
+      "class": "S1",
+      "entity": {
+        "id": "noa-miyako|2008-dodge-viper-srt-10-acr|S1|road",
+        "type": "meta-ranking"
+      },
+      "kind": "tier-up",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B dirt AWD",
+      "at": "2026-11-29T10:27:16.719Z",
+      "carId": "1989-nissan-s-cargo",
+      "class": "B",
+      "entity": {
+        "id": "nc-315e91c7bd",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "at": "2026-11-29T10:27:16.719Z",
+      "before": "S1 road AWD",
+      "carId": "2008-dodge-viper-srt-10-acr",
+      "class": "S1",
+      "entity": {
+        "id": "nc-701461f05b",
+        "type": "tune"
+      },
+      "kind": "removed",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "S1 road AWD",
+      "at": "2026-11-29T10:27:16.719Z",
+      "carId": "2008-dodge-viper-srt-10-acr",
+      "class": "S1",
+      "entity": {
+        "id": "nc-afa9ef8730",
         "type": "tune"
       },
       "kind": "added",
