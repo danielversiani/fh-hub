@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T10:27:16.719Z",
+  "generatedAt": "2026-11-29T19:15:39.233Z",
   "items": [
     {
       "buildTags": [
@@ -17939,6 +17939,42 @@
     },
     {
       "buildTags": [],
+      "carId": "1991-honda-beat",
+      "categories": [
+        "meta"
+      ],
+      "class": "A",
+      "credited": true,
+      "difficulty": "death",
+      "drivetrain": "RWD",
+      "fromMeta": true,
+      "id": "nc-36ab4416d7",
+      "lapRefs": [
+        {
+          "time": "59.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川59.6",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 23,
+      "name": "A road RWD",
+      "role": "power",
+      "score": 0.545,
+      "sourceIds": [
+        "noa-miyako"
+      ],
+      "surface": "road",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "stock",
+      "tunerId": "msr-pyke"
+    },
+    {
+      "buildTags": [],
       "carId": "2020-toyota-gr-supra",
       "categories": [
         "off-meta"
@@ -26431,6 +26467,17 @@
       "drivetrain": "RWD",
       "fromMeta": true,
       "id": "nc-51719e1b9a",
+      "lapRefs": [
+        {
+          "time": "59.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川59.6",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
       "metaRank": 23,
       "name": "A road RWD",
       "role": "power",
@@ -41987,6 +42034,29 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "zvtcjau"
+    },
+    {
+      "buildTags": [
+        "purist"
+      ],
+      "carId": "1966-hillman-imp",
+      "categories": [
+        "off-meta",
+        "purist"
+      ],
+      "class": "B",
+      "drivetrain": "RWD",
+      "id": "nc-833f6f90a2",
+      "metaRank": 106,
+      "name": "Road Purist Strong",
+      "score": 0.511,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t2",
+      "tierSource": "meta-table",
+      "tunerId": "logikj"
     },
     {
       "buildTags": [],

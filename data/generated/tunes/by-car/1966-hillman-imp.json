@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T11:49:49.302Z",
+  "generatedAt": "2026-11-29T19:15:39.233Z",
   "items": [
     {
       "buildTags": [],
@@ -111,6 +111,45 @@
       "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "falken-jp"
+    },
+    {
+      "buildTags": [
+        "purist"
+      ],
+      "carId": "1966-hillman-imp",
+      "categories": [
+        "off-meta",
+        "purist"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "drivetrain": "RWD",
+      "id": "nc-833f6f90a2",
+      "metaRank": 106,
+      "name": "Road Purist Strong",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1966 Hillman Imp",
+            "Comment": "Purist",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "RWD",
+            "Terrain": "Road",
+            "Tune": "Road Purist Strong",
+            "Tuner": "LogikJ",
+            "fill": "FFED7D31"
+          },
+          "row": 332,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.511,
+      "surface": "road",
+      "tier": "t2",
+      "tierSource": "meta-table",
+      "tunerId": "logikj"
     },
     {
       "buildTags": [],

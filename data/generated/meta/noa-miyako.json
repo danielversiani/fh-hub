@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T10:27:16.719Z",
+  "generatedAt": "2026-11-29T19:15:39.233Z",
   "items": [
     {
       "carId": "1986-honda-civic-si",
@@ -10605,6 +10605,17 @@
       "class": "A",
       "difficulty": "death",
       "drivetrain": "RWD",
+      "lapRefs": [
+        {
+          "time": "59.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川59.6",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
       "rank": 23,
       "role": "power",
       "row": 49,
@@ -10614,7 +10625,8 @@
       "tier": "t0.5",
       "tires": "stock",
       "tunerIds": [
-        "ap-kaike"
+        "ap-kaike",
+        "msr-pyke"
       ]
     },
     {
