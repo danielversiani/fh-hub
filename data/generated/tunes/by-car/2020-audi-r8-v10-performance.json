@@ -1,6 +1,64 @@
 {
-  "generatedAt": "2026-11-30T01:26:46.756Z",
+  "generatedAt": "2026-11-30T11:38:51.717Z",
   "items": [
+    {
+      "buildTags": [],
+      "carId": "2020-audi-r8-v10-performance",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "S1",
+      "confidence": 0.95,
+      "drivetrain": "AWD",
+      "engine": "5.2L V10 LMS",
+      "id": "nc-3740f856ea",
+      "metaRank": 75,
+      "name": "Road Allround 54.9 Shira Clean",
+      "observations": [
+        {
+          "raw": {
+            "Car": "2020 Audi R8 V10 Performance",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "Road Allround 54.9 Shira Clean",
+            "Tuner": "LetzeLU",
+            "fill": "FF7030A0"
+          },
+          "row": 976,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        },
+        {
+          "raw": {
+            "Aero": "FA",
+            "Build": "Balanced",
+            "Car": "Audi R8 V10 Performance 2020",
+            "Difficulty": "Very Easy",
+            "Driver": "LetzeLU",
+            "Drivetrain": "AWD",
+            "Engine": "5.2L V10 LMS",
+            "Laptime": "0:55.969",
+            "Notes": "",
+            "Tier": "Offmeta < 55.000",
+            "Tires": "Rally",
+            "Tune": "LetzeLU",
+            "Tune Name": "Road Allround 54.9 Shira Clean"
+          },
+          "row": 36,
+          "sourceId": "letzelu-shirakawa",
+          "tab": "s1-800"
+        }
+      ],
+      "score": 0.566,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "letzelu"
+    },
     {
       "buildTags": [],
       "carId": "2020-audi-r8-v10-performance",
@@ -36,7 +94,7 @@
         }
       ],
       "role": "allround",
-      "score": 0.561,
+      "score": 0.525,
       "surface": "road",
       "tier": "t1.5",
       "tierSource": "meta-table",
@@ -68,12 +126,12 @@
             "Tuner": "Destrukdi",
             "fill": "FF7030A0"
           },
-          "row": 973,
+          "row": 974,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.526,
+      "score": 0.49,
       "surface": "road",
       "tier": "t1.5",
       "tierSource": "meta-table",
@@ -101,7 +159,7 @@
             "Tuner": "K1Z Bard",
             "fill": "FFFF0000"
           },
-          "row": 972,
+          "row": 973,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -137,12 +195,12 @@
             "Tuner": "ESV Lawrence",
             "fill": "FF7030A0"
           },
-          "row": 974,
+          "row": 975,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.526,
+      "score": 0.49,
       "surface": "road",
       "tier": "t1.5",
       "tierSource": "meta-table",
@@ -183,54 +241,12 @@
         }
       ],
       "role": "allround",
-      "score": 0.53,
+      "score": 0.493,
       "surface": "road",
       "tier": "t2",
       "tierSource": "meta-table",
       "tires": "semi-slick",
       "tunerId": "msr-sola"
-    },
-    {
-      "buildTags": [],
-      "carId": "2020-audi-r8-v10-performance",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "S1",
-      "confidence": 0.95,
-      "drivetrain": "AWD",
-      "engine": "5.2L V10 LMS",
-      "id": "nc-d68f0cd1e9",
-      "metaRank": 75,
-      "name": "Road Allround 55.1 Shira Clean",
-      "observations": [
-        {
-          "raw": {
-            "Aero": "FA",
-            "Build": "Balanced",
-            "Car": "Audi R8 V10 Performance 2020",
-            "Difficulty": "Very Easy",
-            "Driver": "LetzeLU",
-            "Drivetrain": "AWD",
-            "Engine": "5.2L V10 LMS",
-            "Laptime": "0:55.194",
-            "Notes": "",
-            "Tier": "Decent < 55.500",
-            "Tires": "Rally",
-            "Tune": "LetzeLU",
-            "Tune Name": "Road Allround 55.1 Shira Clean"
-          },
-          "row": 40,
-          "sourceId": "letzelu-shirakawa",
-          "tab": "s1-800"
-        }
-      ],
-      "score": 0.534,
-      "surface": "road",
-      "tier": "t1.5",
-      "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "letzelu"
     },
     {
       "buildTags": [],
@@ -251,7 +267,7 @@
           "tab": "horizon-6"
         }
       ],
-      "score": 0.534,
+      "score": 0.489,
       "shareCode": "702964327",
       "surface": "road",
       "tier": "t1.5",

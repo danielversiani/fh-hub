@@ -190,6 +190,26 @@
         "aero": "FA",
         "build": "Balanced",
         "car": {
+          "text": "Cadillac CT4 Blackwing"
+        },
+        "carClass": "A",
+        "difficulty": "Very Easy",
+        "driver": "LetzeLU",
+        "drivetrain": "AWD",
+        "engine": "8.4L V10 + Centri",
+        "row": 13,
+        "tab": "a700",
+        "tierLabel": "Offmeta < 1:00.5",
+        "time": "1:00.044",
+        "tires": "Rally",
+        "track": "Shirakawa",
+        "tuneName": "Road Allround 1:00.0 Shira Clean",
+        "tuner": "LetzeLU"
+      },
+      {
+        "aero": "FA",
+        "build": "Balanced",
+        "car": {
           "text": "Nissan GTR R35 Nismo 2020"
         },
         "carClass": "A",
@@ -197,7 +217,7 @@
         "driver": "LetzeLU",
         "drivetrain": "AWD",
         "engine": "3.7L V6 + Centri",
-        "row": 13,
+        "row": 14,
         "tab": "a700",
         "tierLabel": "Offmeta < 1:00.5",
         "time": "1:00.077",
@@ -217,7 +237,7 @@
         "driver": "LetzeLU",
         "drivetrain": "AWD",
         "engine": "R8 LMS",
-        "row": 14,
+        "row": 15,
         "tab": "a700",
         "tierLabel": "Offmeta < 1:00.5",
         "time": "1:00.094",
@@ -237,7 +257,7 @@
         "driver": "LetzeLU",
         "drivetrain": "AWD",
         "engine": "5.2L V10 + Centri",
-        "row": 15,
+        "row": 16,
         "tab": "a700",
         "tierLabel": "Offmeta < 1:00.5",
         "time": "1:00.486",
@@ -616,7 +636,7 @@
         "aero": "FA",
         "build": "Balanced",
         "car": {
-          "text": "Dodge Viper ACR 16’"
+          "text": "Dodge Viper ACR 16'"
         },
         "carClass": "S1",
         "difficulty": "Medium",
@@ -634,6 +654,27 @@
         "tuner": "LetzeLU"
       },
       {
+        "aero": "FA",
+        "build": "Balanced",
+        "car": {
+          "text": "Ford Mustang GTD"
+        },
+        "carClass": "S1",
+        "difficulty": "Very Easy",
+        "driver": "LetzeLU",
+        "drivetrain": "AWD",
+        "engine": "8.4L V10 + Centri",
+        "notes": "Awesome brakes, can handle aggressive trailbraking",
+        "row": 23,
+        "tab": "s1-800",
+        "tierLabel": "Offmeta < 55.000",
+        "time": "0:54.677",
+        "tires": "Rally",
+        "track": "Shirakawa",
+        "tuneName": "Road Allround 54.6 Shira Clean",
+        "tuner": "LetzeLU"
+      },
+      {
         "aero": "WB",
         "build": "Balanced",
         "car": {
@@ -644,7 +685,7 @@
         "driver": "LetzeLU",
         "drivetrain": "AWD",
         "engine": "5.2L V10 + Centri",
-        "row": 23,
+        "row": 24,
         "tab": "s1-800",
         "tierLabel": "Offmeta < 55.000",
         "time": "0:54.694",
@@ -664,7 +705,7 @@
         "driver": "LetzeLU",
         "drivetrain": "AWD",
         "engine": "8.4L V10 + Centri",
-        "row": 24,
+        "row": 25,
         "tab": "s1-800",
         "tierLabel": "Offmeta < 55.000",
         "time": "0:54.718",
@@ -684,13 +725,33 @@
         "driver": "LetzeLU",
         "drivetrain": "AWD",
         "engine": "5.5L V8 + Centri",
-        "row": 25,
+        "row": 26,
         "tab": "s1-800",
         "tierLabel": "Offmeta < 55.000",
         "time": "0:54.752",
         "tires": "Rally",
         "track": "Shirakawa",
         "tuneName": "Road Allround Shirakawa 54.8 Clean",
+        "tuner": "LetzeLU"
+      },
+      {
+        "aero": "FA",
+        "build": "Balanced",
+        "car": {
+          "text": "Audi R8 V10 Plus 16'"
+        },
+        "carClass": "S1",
+        "difficulty": "Very Easy",
+        "driver": "LetzeLU",
+        "drivetrain": "AWD",
+        "engine": "5.2L V10 LMS",
+        "row": 27,
+        "tab": "s1-800",
+        "tierLabel": "Offmeta < 55.000",
+        "time": "0:54.752",
+        "tires": "Rally",
+        "track": "Shirakawa",
+        "tuneName": "Road Allround 54.7 Shira Clean",
         "tuner": "LetzeLU"
       },
       {
@@ -704,7 +765,7 @@
         "driver": "LetzeLU",
         "drivetrain": "AWD",
         "engine": "5.2L V10 + Centri",
-        "row": 26,
+        "row": 28,
         "tab": "s1-800",
         "tierLabel": "Offmeta < 55.000",
         "time": "0:54.811",
@@ -724,7 +785,7 @@
         "driver": "LetzeLU",
         "drivetrain": "AWD",
         "engine": "5.2L V10 + Centri",
-        "row": 27,
+        "row": 29,
         "tab": "s1-800",
         "tierLabel": "Offmeta < 55.000",
         "time": "0:54.860",
@@ -744,7 +805,7 @@
         "driver": "LetzeLU",
         "drivetrain": "AWD",
         "engine": "5.2L V10 + Centri",
-        "row": 28,
+        "row": 30,
         "tab": "s1-800",
         "tierLabel": "Offmeta < 55.000",
         "time": "0:54.902",
@@ -764,7 +825,7 @@
         "driver": "LetzeLU",
         "drivetrain": "AWD",
         "engine": "Stock + Centri",
-        "row": 29,
+        "row": 31,
         "tab": "s1-800",
         "tierLabel": "Offmeta < 55.000",
         "time": "0:54.919",
@@ -784,7 +845,7 @@
         "driver": "LetzeLU",
         "drivetrain": "AWD",
         "engine": "5.2L V10 + Centri",
-        "row": 30,
+        "row": 32,
         "tab": "s1-800",
         "tierLabel": "Offmeta < 55.000",
         "time": "0:54.952",
@@ -804,7 +865,7 @@
         "driver": "LetzeLU",
         "drivetrain": "AWD",
         "engine": "8.4L V10 + Centri",
-        "row": 31,
+        "row": 33,
         "tab": "s1-800",
         "tierLabel": "Offmeta < 55.000",
         "time": "0:54.952",
@@ -824,33 +885,13 @@
         "driver": "LetzeLU",
         "drivetrain": "AWD",
         "engine": "8.4L V10 + Centri",
-        "row": 32,
+        "row": 34,
         "tab": "s1-800",
         "tierLabel": "Offmeta < 55.000",
         "time": "0:54.969",
         "tires": "Semi Slick",
         "track": "Shirakawa",
         "tuneName": "VV10 >>>> RV12",
-        "tuner": "LetzeLU"
-      },
-      {
-        "aero": "FA",
-        "build": "Balanced",
-        "car": {
-          "text": "Audi R8 V10 Plus"
-        },
-        "carClass": "S1",
-        "difficulty": "Very Easy",
-        "driver": "LetzeLU",
-        "drivetrain": "AWD",
-        "engine": "5.2L V10 LMS",
-        "row": 33,
-        "tab": "s1-800",
-        "tierLabel": "Offmeta < 55.000",
-        "time": "0:54.969",
-        "tires": "Rally",
-        "track": "Shirakawa",
-        "tuneName": "Road Allround 54.9 Shirakawa Clean",
         "tuner": "LetzeLU"
       },
       {
@@ -865,13 +906,33 @@
         "drivetrain": "AWD",
         "engine": "8.4L V10 + Centri",
         "notes": "Brakes kinda suck",
-        "row": 34,
+        "row": 35,
         "tab": "s1-800",
         "tierLabel": "Offmeta < 55.000",
         "time": "0:54.969",
         "tires": "Rally",
         "track": "Shirakawa",
         "tuneName": "Road Allround 54.9 Shirakawa Clean",
+        "tuner": "LetzeLU"
+      },
+      {
+        "aero": "FA",
+        "build": "Balanced",
+        "car": {
+          "text": "Audi R8 V10 Performance 2020"
+        },
+        "carClass": "S1",
+        "difficulty": "Very Easy",
+        "driver": "LetzeLU",
+        "drivetrain": "AWD",
+        "engine": "5.2L V10 LMS",
+        "row": 36,
+        "tab": "s1-800",
+        "tierLabel": "Offmeta < 55.000",
+        "time": "0:55.969",
+        "tires": "Rally",
+        "track": "Shirakawa",
+        "tuneName": "Road Allround 54.9 Shira Clean",
         "tuner": "LetzeLU"
       },
       {
@@ -886,13 +947,13 @@
         "drivetrain": "RWD",
         "engine": "5.2L V10 + Centri",
         "notes": "5th gear is a little long so make sure to keep the revs high",
-        "row": 35,
+        "row": 37,
         "tab": "s1-800",
         "tierLabel": "Offmeta < 55.000",
         "time": "0:54.987",
         "tires": "Rally",
         "track": "Shirakawa",
-        "tuneName": "Road Allround 54.8 Shirakawa",
+        "tuneName": "Road Allround 54.9 Shirakawa",
         "tuner": "LetzeLU"
       },
       {
@@ -906,10 +967,10 @@
         "driver": "LetzeLU",
         "drivetrain": "AWD",
         "engine": "4.8L V10 + Centri",
-        "row": 36,
+        "row": 38,
         "tab": "s1-800",
         "tierLabel": "Offmeta < 55.000",
-        "time": "54.991",
+        "time": "0:54.991",
         "tires": "Rally",
         "track": "Shirakawa",
         "tuneName": "Road Allround 54.9 Shira Clean",
@@ -927,7 +988,7 @@
         "drivetrain": "RWD",
         "engine": "8.4L V10 + Centri",
         "notes": "shines on longer high speed tracks",
-        "row": 37,
+        "row": 39,
         "tab": "s1-800",
         "tierLabel": "Decent < 55.500",
         "time": "0:55.062",
@@ -948,7 +1009,7 @@
         "drivetrain": "AWD",
         "engine": "4.7L V12",
         "notes": "brakes are weak and stopping distance is very long",
-        "row": 38,
+        "row": 40,
         "tab": "s1-800",
         "tierLabel": "Decent < 55.500",
         "time": "0:55.121",
@@ -969,33 +1030,13 @@
         "drivetrain": "AWD",
         "engine": "Stock + Centri",
         "notes": "little slidy, lacks downforce compared to the competition",
-        "row": 39,
+        "row": 41,
         "tab": "s1-800",
         "tierLabel": "Decent < 55.500",
         "time": "0:55.152",
         "tires": "Rally",
         "track": "Shirakawa",
         "tuneName": "Road Allround Meta",
-        "tuner": "LetzeLU"
-      },
-      {
-        "aero": "FA",
-        "build": "Balanced",
-        "car": {
-          "text": "Audi R8 V10 Performance 2020"
-        },
-        "carClass": "S1",
-        "difficulty": "Very Easy",
-        "driver": "LetzeLU",
-        "drivetrain": "AWD",
-        "engine": "5.2L V10 LMS",
-        "row": 40,
-        "tab": "s1-800",
-        "tierLabel": "Decent < 55.500",
-        "time": "0:55.194",
-        "tires": "Rally",
-        "track": "Shirakawa",
-        "tuneName": "Road Allround 55.1 Shira Clean",
         "tuner": "LetzeLU"
       },
       {
@@ -1009,7 +1050,7 @@
         "driver": "LetzeLU",
         "drivetrain": "AWD",
         "engine": "RV12",
-        "row": 41,
+        "row": 42,
         "tab": "s1-800",
         "tierLabel": "Decent < 55.500",
         "time": "0:55.452",
@@ -1029,7 +1070,7 @@
         "driver": "LetzeLU",
         "drivetrain": "AWD",
         "engine": "5.2L V10 LMS",
-        "row": 43,
+        "row": 44,
         "tab": "s1-800",
         "tierLabel": "Average < 56.500",
         "time": "0:55.727",
@@ -1049,7 +1090,7 @@
         "driver": "LetzeLU",
         "drivetrain": "RWD",
         "engine": "Stock",
-        "row": 44,
+        "row": 45,
         "tab": "s1-800",
         "tierLabel": "Average < 56.500",
         "time": "0:55.785",
@@ -1373,6 +1414,36 @@
       {
         "build": "Balanced",
         "car": {
+          "text": "Cadillac CT4 Blackwing"
+        },
+        "carClass": "A",
+        "drivetrain": "AWD",
+        "engine": "8.4L V10 + Centri",
+        "name": "Road Allround 1:00.0 Shira Clean",
+        "raw": {
+          "Aero": "FA",
+          "Build": "Balanced",
+          "Car": "Cadillac CT4 Blackwing",
+          "Difficulty": "Very Easy",
+          "Driver": "LetzeLU",
+          "Drivetrain": "AWD",
+          "Engine": "8.4L V10 + Centri",
+          "Laptime": "1:00.044",
+          "Notes": "",
+          "Tier": "Offmeta < 1:00.5",
+          "Tires": "Rally",
+          "Tune": "LetzeLU",
+          "Tune Name": "Road Allround 1:00.0 Shira Clean"
+        },
+        "row": 13,
+        "surfaceText": "road",
+        "tab": "a700",
+        "tires": "Rally",
+        "tuner": "LetzeLU"
+      },
+      {
+        "build": "Balanced",
+        "car": {
           "text": "Nissan GTR R35 Nismo 2020"
         },
         "carClass": "A",
@@ -1394,7 +1465,7 @@
           "Tune": "LetzeLU",
           "Tune Name": "Road Allround Stock Look 1:00.0 Shira Clean"
         },
-        "row": 13,
+        "row": 14,
         "surfaceText": "road",
         "tab": "a700",
         "tires": "Rally",
@@ -1424,7 +1495,7 @@
           "Tune": "LetzeLU",
           "Tune Name": "Road Allround 1:00.0 Shira Clean"
         },
-        "row": 14,
+        "row": 15,
         "surfaceText": "road",
         "tab": "a700",
         "tires": "CC",
@@ -1454,7 +1525,7 @@
           "Tune": "LetzeLU",
           "Tune Name": "Road Allround 1:00.4 Shira Clean"
         },
-        "row": 15,
+        "row": 16,
         "surfaceText": "road",
         "tab": "a700",
         "tires": "Rally",
@@ -2009,7 +2080,7 @@
       {
         "build": "Balanced",
         "car": {
-          "text": "Dodge Viper ACR 16’"
+          "text": "Dodge Viper ACR 16'"
         },
         "carClass": "S1",
         "drivetrain": "RWD",
@@ -2019,7 +2090,7 @@
         "raw": {
           "Aero": "FA",
           "Build": "Balanced",
-          "Car": "Dodge Viper ACR 16’",
+          "Car": "Dodge Viper ACR 16'",
           "Difficulty": "Medium",
           "Driver": "LetzeLU",
           "Drivetrain": "RWD",
@@ -2032,6 +2103,37 @@
           "Tune Name": "Road Purist"
         },
         "row": 22,
+        "surfaceText": "road",
+        "tab": "s1-800",
+        "tires": "Rally",
+        "tuner": "LetzeLU"
+      },
+      {
+        "build": "Balanced",
+        "car": {
+          "text": "Ford Mustang GTD"
+        },
+        "carClass": "S1",
+        "drivetrain": "AWD",
+        "engine": "8.4L V10 + Centri",
+        "name": "Road Allround 54.6 Shira Clean",
+        "notes": "Awesome brakes, can handle aggressive trailbraking",
+        "raw": {
+          "Aero": "FA",
+          "Build": "Balanced",
+          "Car": "Ford Mustang GTD",
+          "Difficulty": "Very Easy",
+          "Driver": "LetzeLU",
+          "Drivetrain": "AWD",
+          "Engine": "8.4L V10 + Centri",
+          "Laptime": "0:54.677",
+          "Notes": "Awesome brakes, can handle aggressive trailbraking",
+          "Tier": "Offmeta < 55.000",
+          "Tires": "Rally",
+          "Tune": "LetzeLU",
+          "Tune Name": "Road Allround 54.6 Shira Clean"
+        },
+        "row": 23,
         "surfaceText": "road",
         "tab": "s1-800",
         "tires": "Rally",
@@ -2061,7 +2163,7 @@
           "Tune": "LetzeLU",
           "Tune Name": "Road Allround 54.6 Shirakawa Clean"
         },
-        "row": 23,
+        "row": 24,
         "surfaceText": "road",
         "tab": "s1-800",
         "tires": "Rally",
@@ -2091,7 +2193,7 @@
           "Tune": "LetzeLU",
           "Tune Name": "54.7 shira clean | 1:55.7 tokyo clean"
         },
-        "row": 24,
+        "row": 25,
         "surfaceText": "road",
         "tab": "s1-800",
         "tires": "Rally",
@@ -2121,7 +2223,37 @@
           "Tune": "LetzeLU",
           "Tune Name": "Road Allround Shirakawa 54.8 Clean"
         },
-        "row": 25,
+        "row": 26,
+        "surfaceText": "road",
+        "tab": "s1-800",
+        "tires": "Rally",
+        "tuner": "LetzeLU"
+      },
+      {
+        "build": "Balanced",
+        "car": {
+          "text": "Audi R8 V10 Plus 16'"
+        },
+        "carClass": "S1",
+        "drivetrain": "AWD",
+        "engine": "5.2L V10 LMS",
+        "name": "Road Allround 54.7 Shira Clean",
+        "raw": {
+          "Aero": "FA",
+          "Build": "Balanced",
+          "Car": "Audi R8 V10 Plus 16'",
+          "Difficulty": "Very Easy",
+          "Driver": "LetzeLU",
+          "Drivetrain": "AWD",
+          "Engine": "5.2L V10 LMS",
+          "Laptime": "0:54.752",
+          "Notes": "",
+          "Tier": "Offmeta < 55.000",
+          "Tires": "Rally",
+          "Tune": "LetzeLU",
+          "Tune Name": "Road Allround 54.7 Shira Clean"
+        },
+        "row": 27,
         "surfaceText": "road",
         "tab": "s1-800",
         "tires": "Rally",
@@ -2151,7 +2283,7 @@
           "Tune": "LetzeLU",
           "Tune Name": "Road Allround Meta"
         },
-        "row": 26,
+        "row": 28,
         "surfaceText": "road",
         "tab": "s1-800",
         "tires": "Rally",
@@ -2181,7 +2313,7 @@
           "Tune": "LetzeLU",
           "Tune Name": "Road Allround LBWK"
         },
-        "row": 27,
+        "row": 29,
         "surfaceText": "road",
         "tab": "s1-800",
         "tires": "Rally",
@@ -2211,7 +2343,7 @@
           "Tune": "LetzeLU",
           "Tune Name": "Update"
         },
-        "row": 28,
+        "row": 30,
         "surfaceText": "road",
         "tab": "s1-800",
         "tires": "Slick",
@@ -2241,7 +2373,7 @@
           "Tune": "LetzeLU",
           "Tune Name": "Road Handling Meta"
         },
-        "row": 29,
+        "row": 31,
         "surfaceText": "road",
         "tab": "s1-800",
         "tires": "Super Slick",
@@ -2271,7 +2403,7 @@
           "Tune": "LetzeLU",
           "Tune Name": "Road Allround 54.9 Shira"
         },
-        "row": 30,
+        "row": 32,
         "surfaceText": "road",
         "tab": "s1-800",
         "tires": "Rally",
@@ -2301,7 +2433,7 @@
           "Tune": "LetzeLU",
           "Tune Name": "Road Allround 54.9 Shirakawa clean"
         },
-        "row": 31,
+        "row": 33,
         "surfaceText": "road",
         "tab": "s1-800",
         "tires": "Rally",
@@ -2331,40 +2463,10 @@
           "Tune": "LetzeLU",
           "Tune Name": "VV10 >>>> RV12"
         },
-        "row": 32,
+        "row": 34,
         "surfaceText": "road",
         "tab": "s1-800",
         "tires": "Semi Slick",
-        "tuner": "LetzeLU"
-      },
-      {
-        "build": "Balanced",
-        "car": {
-          "text": "Audi R8 V10 Plus"
-        },
-        "carClass": "S1",
-        "drivetrain": "AWD",
-        "engine": "5.2L V10 LMS",
-        "name": "Road Allround 54.9 Shirakawa Clean",
-        "raw": {
-          "Aero": "FA",
-          "Build": "Balanced",
-          "Car": "Audi R8 V10 Plus",
-          "Difficulty": "Very Easy",
-          "Driver": "LetzeLU",
-          "Drivetrain": "AWD",
-          "Engine": "5.2L V10 LMS",
-          "Laptime": "0:54.969",
-          "Notes": "",
-          "Tier": "Offmeta < 55.000",
-          "Tires": "Rally",
-          "Tune": "LetzeLU",
-          "Tune Name": "Road Allround 54.9 Shirakawa Clean"
-        },
-        "row": 33,
-        "surfaceText": "road",
-        "tab": "s1-800",
-        "tires": "Rally",
         "tuner": "LetzeLU"
       },
       {
@@ -2392,7 +2494,37 @@
           "Tune": "LetzeLU",
           "Tune Name": "Road Allround 54.9 Shirakawa Clean"
         },
-        "row": 34,
+        "row": 35,
+        "surfaceText": "road",
+        "tab": "s1-800",
+        "tires": "Rally",
+        "tuner": "LetzeLU"
+      },
+      {
+        "build": "Balanced",
+        "car": {
+          "text": "Audi R8 V10 Performance 2020"
+        },
+        "carClass": "S1",
+        "drivetrain": "AWD",
+        "engine": "5.2L V10 LMS",
+        "name": "Road Allround 54.9 Shira Clean",
+        "raw": {
+          "Aero": "FA",
+          "Build": "Balanced",
+          "Car": "Audi R8 V10 Performance 2020",
+          "Difficulty": "Very Easy",
+          "Driver": "LetzeLU",
+          "Drivetrain": "AWD",
+          "Engine": "5.2L V10 LMS",
+          "Laptime": "0:55.969",
+          "Notes": "",
+          "Tier": "Offmeta < 55.000",
+          "Tires": "Rally",
+          "Tune": "LetzeLU",
+          "Tune Name": "Road Allround 54.9 Shira Clean"
+        },
+        "row": 36,
         "surfaceText": "road",
         "tab": "s1-800",
         "tires": "Rally",
@@ -2406,7 +2538,7 @@
         "carClass": "S1",
         "drivetrain": "RWD",
         "engine": "5.2L V10 + Centri",
-        "name": "Road Allround 54.8 Shirakawa",
+        "name": "Road Allround 54.9 Shirakawa",
         "notes": "5th gear is a little long so make sure to keep the revs high",
         "raw": {
           "Aero": "FA",
@@ -2421,9 +2553,9 @@
           "Tier": "Offmeta < 55.000",
           "Tires": "Rally",
           "Tune": "LetzeLU",
-          "Tune Name": "Road Allround 54.8 Shirakawa"
+          "Tune Name": "Road Allround 54.9 Shirakawa"
         },
-        "row": 35,
+        "row": 37,
         "surfaceText": "road",
         "tab": "s1-800",
         "tires": "Rally",
@@ -2446,14 +2578,14 @@
           "Driver": "LetzeLU",
           "Drivetrain": "AWD",
           "Engine": "4.8L V10 + Centri",
-          "Laptime": "54.991",
+          "Laptime": "0:54.991",
           "Notes": "",
           "Tier": "Offmeta < 55.000",
           "Tires": "Rally",
           "Tune": "LetzeLU",
           "Tune Name": "Road Allround 54.9 Shira Clean"
         },
-        "row": 36,
+        "row": 38,
         "surfaceText": "road",
         "tab": "s1-800",
         "tires": "Rally",
@@ -2484,7 +2616,7 @@
           "Tune": "LetzeLU",
           "Tune Name": "Road RWD Allround Fast"
         },
-        "row": 37,
+        "row": 39,
         "surfaceText": "road",
         "tab": "s1-800",
         "tires": "Rally",
@@ -2515,7 +2647,7 @@
           "Tune": "LetzeLU",
           "Tune Name": "Road Allround 55.1 Shira Clean"
         },
-        "row": 38,
+        "row": 40,
         "surfaceText": "road",
         "tab": "s1-800",
         "tires": "Rally",
@@ -2546,37 +2678,7 @@
           "Tune": "LetzeLU",
           "Tune Name": "Road Allround Meta"
         },
-        "row": 39,
-        "surfaceText": "road",
-        "tab": "s1-800",
-        "tires": "Rally",
-        "tuner": "LetzeLU"
-      },
-      {
-        "build": "Balanced",
-        "car": {
-          "text": "Audi R8 V10 Performance 2020"
-        },
-        "carClass": "S1",
-        "drivetrain": "AWD",
-        "engine": "5.2L V10 LMS",
-        "name": "Road Allround 55.1 Shira Clean",
-        "raw": {
-          "Aero": "FA",
-          "Build": "Balanced",
-          "Car": "Audi R8 V10 Performance 2020",
-          "Difficulty": "Very Easy",
-          "Driver": "LetzeLU",
-          "Drivetrain": "AWD",
-          "Engine": "5.2L V10 LMS",
-          "Laptime": "0:55.194",
-          "Notes": "",
-          "Tier": "Decent < 55.500",
-          "Tires": "Rally",
-          "Tune": "LetzeLU",
-          "Tune Name": "Road Allround 55.1 Shira Clean"
-        },
-        "row": 40,
+        "row": 41,
         "surfaceText": "road",
         "tab": "s1-800",
         "tires": "Rally",
@@ -2606,7 +2708,7 @@
           "Tune": "LetzeLU",
           "Tune Name": "Road Allround 55.4 Shirakawa Clean"
         },
-        "row": 41,
+        "row": 42,
         "surfaceText": "road",
         "tab": "s1-800",
         "tires": "Rally",
@@ -2636,7 +2738,7 @@
           "Tune": "LetzeLU",
           "Tune Name": "S1 Road Allround"
         },
-        "row": 43,
+        "row": 44,
         "surfaceText": "road",
         "tab": "s1-800",
         "tires": "Rally",
@@ -2666,7 +2768,7 @@
           "Tune": "LetzeLU",
           "Tune Name": "Road Purist"
         },
-        "row": 44,
+        "row": 45,
         "surfaceText": "road",
         "tab": "s1-800",
         "tires": "Stock",
@@ -2767,7 +2869,7 @@
     ],
     "warnings": []
   },
-  "records": 109,
+  "records": 113,
   "schemaVersion": 1,
   "sourceId": "letzelu-shirakawa"
 }

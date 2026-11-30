@@ -1,12 +1,51 @@
 {
-  "generatedAt": "2026-11-30T01:26:46.756Z",
+  "generatedAt": "2026-11-30T11:38:51.717Z",
   "items": [
     {
       "buildTags": [],
       "carId": "2022-cadillac-ct4-v-blackwing",
       "categories": [],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.65,
+      "drivetrain": "AWD",
+      "engine": "8.4L V10 + Centri",
+      "id": "nc-22e2e19215",
+      "name": "Road Allround 1:00.0 Shira Clean",
+      "observations": [
+        {
+          "raw": {
+            "Aero": "FA",
+            "Build": "Balanced",
+            "Car": "Cadillac CT4 Blackwing",
+            "Difficulty": "Very Easy",
+            "Driver": "LetzeLU",
+            "Drivetrain": "AWD",
+            "Engine": "8.4L V10 + Centri",
+            "Laptime": "1:00.044",
+            "Notes": "",
+            "Tier": "Offmeta < 1:00.5",
+            "Tires": "Rally",
+            "Tune": "LetzeLU",
+            "Tune Name": "Road Allround 1:00.0 Shira Clean"
+          },
+          "row": 13,
+          "sourceId": "letzelu-shirakawa",
+          "tab": "a700"
+        }
+      ],
+      "score": 0.615,
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tires": "rally",
+      "tunerId": "letzelu"
+    },
+    {
+      "buildTags": [],
+      "carId": "2022-cadillac-ct4-v-blackwing",
+      "categories": [],
+      "class": "A",
+      "confidence": 0.65,
       "drivetrain": "AWD",
       "id": "nc-367d4ec98a",
       "name": "Road Allround T1 Shirakawa 00.9 A/M",
@@ -23,12 +62,12 @@
             "Tuner": "ZVTCJAU",
             "fill": "FFFF0000"
           },
-          "row": 1115,
+          "row": 1117,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.596,
       "surface": "road",
       "tier": "t3",
       "tierSource": "default",
@@ -39,7 +78,7 @@
       "carId": "2022-cadillac-ct4-v-blackwing",
       "categories": [],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.65,
       "drivetrain": "AWD",
       "id": "nc-8317ec0bd7",
       "name": "A - Road & Street",
@@ -56,12 +95,12 @@
             "Tuner": "x R A P 7 U R 3 x",
             "fill": "FFFF0000"
           },
-          "row": 1112,
+          "row": 1114,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.596,
       "surface": "road",
       "tier": "t3",
       "tierSource": "default",
@@ -76,7 +115,7 @@
         "purist"
       ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.65,
       "drivetrain": "RWD",
       "id": "nc-902899600e",
       "name": "A purist",
@@ -93,12 +132,12 @@
             "Tuner": "Nalak28",
             "fill": "FFFF0000"
           },
-          "row": 1117,
+          "row": 1119,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.596,
       "surface": "road",
       "tier": "t3",
       "tierSource": "default",
@@ -126,7 +165,7 @@
             "Tuner": "o NOMEL o",
             "fill": "FFFF0000"
           },
-          "row": 1110,
+          "row": 1112,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -142,7 +181,7 @@
       "carId": "2022-cadillac-ct4-v-blackwing",
       "categories": [],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.65,
       "drivetrain": "AWD",
       "id": "nc-cd6df5178a",
       "name": "A Road - Strong Allround",
@@ -159,12 +198,12 @@
             "Tuner": "K1Z Bard",
             "fill": "FFFF0000"
           },
-          "row": 1113,
+          "row": 1115,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.596,
       "surface": "road",
       "tier": "t3",
       "tierSource": "default",
@@ -192,7 +231,7 @@
             "Tuner": "Whatuplosers917",
             "fill": "FFFF0000"
           },
-          "row": 1111,
+          "row": 1113,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -212,7 +251,7 @@
         "purist"
       ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.65,
       "drivetrain": "RWD",
       "id": "nc-e83f6fa30f",
       "name": "Purist Road",
@@ -229,12 +268,12 @@
             "Tuner": "KillerSpectre31",
             "fill": "FFFF0000"
           },
-          "row": 1116,
+          "row": 1118,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.596,
       "surface": "road",
       "tier": "t3",
       "tierSource": "default",
@@ -245,7 +284,7 @@
       "carId": "2022-cadillac-ct4-v-blackwing",
       "categories": [],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.65,
       "drivetrain": "AWD",
       "id": "nc-efb2ee7de3",
       "name": "Road Boat 1:00.0 Shira Clean",
@@ -262,12 +301,12 @@
             "Tuner": "LetzeLU",
             "fill": "FFFF0000"
           },
-          "row": 1114,
+          "row": 1116,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.63,
       "surface": "road",
       "tier": "t3",
       "tierSource": "default",
