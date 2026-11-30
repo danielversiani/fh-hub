@@ -1,8 +1,166 @@
 {
-  "generatedAt": "2026-11-29T19:15:39.233Z",
+  "generatedAt": "2026-11-30T01:26:46.756Z",
   "items": [
     {
       "buildTags": [],
+      "carId": "1994-subaru-vivio-rx-r",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "drivetrain": "AWD",
+      "id": "nc-3bfe7f8fb9",
+      "metaRank": 37,
+      "name": "B16 Dirt Allround OFFMETA Sunflower 03.6 A/M",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1994 Subaru Vivio RX-R",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "B16 Dirt Allround OFFMETA Sunflower 03.6 A/M",
+            "Tuner": "ZVTCJAU",
+            "fill": "FFED7D31"
+          },
+          "row": 545,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.571,
+      "surface": "dirt",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tunerId": "zvtcjau"
+    },
+    {
+      "buildTags": [],
+      "carId": "1994-subaru-vivio-rx-r",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "id": "nc-5ab4890eaf",
+      "lapRefs": [
+        {
+          "time": "1:06.4",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:06.4",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 94,
+      "name": "B Road Grip Shirakawa 1:06.4",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1994 Subaru Vivio RX-R",
+            "Comment": "",
+            "Design": "TOUHOU RIN",
+            "Designer": "PeskySprintcar",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "B Road Grip Shirakawa 1:06.4",
+            "Tuner": "Noa Miyako",
+            "fill": "FFED7D31"
+          },
+          "row": 547,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "role": "allround",
+      "score": 0.582,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "noa-miyako"
+    },
+    {
+      "buildTags": [],
+      "carId": "1994-subaru-vivio-rx-r",
+      "categories": [],
+      "class": "B",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-71b6c0d81f",
+      "name": "Wingardium VIVIO-SA",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1994 Subaru Vivio RX-R",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "Wingardium VIVIO-SA",
+            "Tuner": "TheDannny",
+            "fill": "FFED7D31"
+          },
+          "row": 544,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": null,
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "thedannny"
+    },
+    {
+      "buildTags": [],
+      "carId": "1994-subaru-vivio-rx-r",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "drivetrain": "AWD",
+      "id": "nc-7a8a511f11",
+      "metaRank": 94,
+      "name": "B Road Strong",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1994 Subaru Vivio RX-R",
+            "Comment": "",
+            "Design": "DRIVING SCHOOL",
+            "Designer": "SeisoMatsuri",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "B Road Strong",
+            "Tuner": "LogikJ",
+            "fill": "FFED7D31"
+          },
+          "row": 546,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.541,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tunerId": "logikj"
+    },
+    {
+      "buildTags": [
+        "powerbuild"
+      ],
       "carId": "1994-subaru-vivio-rx-r",
       "categories": [
         "off-meta"
@@ -12,8 +170,7 @@
       "credited": true,
       "difficulty": "death",
       "drivetrain": "RWD",
-      "fromMeta": true,
-      "id": "nc-297d31c72e",
+      "id": "nc-9560b48215",
       "lapRefs": [
         {
           "time": "1:01.0",
@@ -26,13 +183,23 @@
         "pt-br": ""
       },
       "metaRank": 126,
-      "name": "A road RWD",
+      "name": "A Road RWD Powerbuild",
       "observations": [
         {
-          "raw": {},
-          "row": 257,
-          "sourceId": "noa-miyako",
-          "tab": "a-road"
+          "raw": {
+            "Car": "1994 Subaru Vivio RX-R",
+            "Comment": "Powerbuild",
+            "Design": "HELLO SUBBY BOMB'S",
+            "Designer": "RTT Farfadet",
+            "Drivetrain": "RWD",
+            "Terrain": "Road",
+            "Tune": "A Road RWD Powerbuild",
+            "Tuner": "Noa Miyako",
+            "fill": "FFFF0000"
+          },
+          "row": 2844,
+          "sourceId": "kleis",
+          "tab": "fh6"
         }
       ],
       "role": "power",
@@ -88,6 +255,42 @@
       ],
       "class": "B",
       "confidence": 0.8,
+      "drivetrain": "AWD",
+      "id": "nc-a2738f517c",
+      "metaRank": 94,
+      "name": "Road Allround T1+ Shirakawa 06.1 A/M",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1994 Subaru Vivio RX-R",
+            "Comment": "",
+            "Design": "K4-GP VIVIO RACE CAR",
+            "Designer": "xR Tricky",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "Road Allround T1+ Shirakawa 06.1 A/M",
+            "Tuner": "ZVTCJAU",
+            "fill": "FFED7D31"
+          },
+          "row": 548,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.541,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tunerId": "zvtcjau"
+    },
+    {
+      "buildTags": [],
+      "carId": "1994-subaru-vivio-rx-r",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
       "drivetrain": "FWD",
       "id": "nc-a97095ebcc",
       "metaRank": 94,
@@ -97,15 +300,15 @@
           "raw": {
             "Car": "1994 Subaru Vivio RX-R",
             "Comment": "",
-            "Design": "",
-            "Designer": "",
+            "Design": "FUNAKI VIVO",
+            "Designer": "Wombi 62",
             "Drivetrain": "FWD",
             "Terrain": "Road",
             "Tune": "B critter",
             "Tuner": "IdolaHaniya",
             "fill": "FFED7D31"
           },
-          "row": 544,
+          "row": 549,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -157,48 +360,6 @@
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "caigou-yyy"
-    },
-    {
-      "buildTags": [],
-      "carId": "1994-subaru-vivio-rx-r",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "B",
-      "confidence": 0.8,
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-ea39f2380c",
-      "lapRefs": [
-        {
-          "time": "1:06.4",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川1:06.4",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 94,
-      "name": "B road AWD",
-      "observations": [
-        {
-          "raw": {},
-          "row": 193,
-          "sourceId": "noa-miyako",
-          "tab": "b-road"
-        }
-      ],
-      "role": "allround",
-      "score": 0.582,
-      "surface": "road",
-      "tier": "t1.5",
-      "tierSource": "meta-table",
-      "tires": "offroad",
-      "tunerId": "noa-miyako"
     },
     {
       "buildTags": [],

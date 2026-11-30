@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T19:15:39.233Z",
+  "generatedAt": "2026-11-30T01:26:46.756Z",
   "items": [
     {
       "buildTags": [
@@ -13291,42 +13291,6 @@
     },
     {
       "buildTags": [],
-      "carId": "1994-subaru-vivio-rx-r",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "A",
-      "credited": true,
-      "difficulty": "death",
-      "drivetrain": "RWD",
-      "fromMeta": true,
-      "id": "nc-297d31c72e",
-      "lapRefs": [
-        {
-          "time": "1:01.0",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川1:01.0",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 126,
-      "name": "A road RWD",
-      "role": "power",
-      "score": 0.451,
-      "sourceIds": [
-        "noa-miyako"
-      ],
-      "surface": "road",
-      "tier": "t1.5",
-      "tierSource": "meta-table",
-      "tires": "drift",
-      "tunerId": "noa-miyako"
-    },
-    {
-      "buildTags": [],
       "carId": "1990-alfa-romeo-se-048sp",
       "categories": [
         "meta"
@@ -19689,6 +19653,26 @@
       "tier": "meta",
       "tierSource": "meta-table",
       "tunerId": "iphanhan"
+    },
+    {
+      "buildTags": [],
+      "carId": "1994-subaru-vivio-rx-r",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "drivetrain": "AWD",
+      "id": "nc-3bfe7f8fb9",
+      "metaRank": 37,
+      "name": "B16 Dirt Allround OFFMETA Sunflower 03.6 A/M",
+      "score": 0.571,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "dirt",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tunerId": "zvtcjau"
     },
     {
       "buildTags": [],
@@ -29357,6 +29341,41 @@
       "tunerId": "k1z-jumpy"
     },
     {
+      "buildTags": [],
+      "carId": "1994-subaru-vivio-rx-r",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "id": "nc-5ab4890eaf",
+      "lapRefs": [
+        {
+          "time": "1:06.4",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:06.4",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 94,
+      "name": "B Road Grip Shirakawa 1:06.4",
+      "role": "allround",
+      "score": 0.582,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "noa-miyako"
+    },
+    {
       "buildTags": [
         "powerbuild"
       ],
@@ -36505,6 +36524,23 @@
       "tunerId": "letzelu"
     },
     {
+      "buildTags": [],
+      "carId": "1994-subaru-vivio-rx-r",
+      "categories": [],
+      "class": "B",
+      "drivetrain": "AWD",
+      "id": "nc-71b6c0d81f",
+      "name": "Wingardium VIVIO-SA",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": null,
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "thedannny"
+    },
+    {
       "buildTags": [
         "purist"
       ],
@@ -39059,6 +39095,26 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "f1r-patch"
+    },
+    {
+      "buildTags": [],
+      "carId": "1994-subaru-vivio-rx-r",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "drivetrain": "AWD",
+      "id": "nc-7a8a511f11",
+      "metaRank": 94,
+      "name": "B Road Strong",
+      "score": 0.541,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tunerId": "logikj"
     },
     {
       "buildTags": [
@@ -48277,6 +48333,43 @@
     },
     {
       "buildTags": [
+        "powerbuild"
+      ],
+      "carId": "1994-subaru-vivio-rx-r",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "credited": true,
+      "difficulty": "death",
+      "drivetrain": "RWD",
+      "id": "nc-9560b48215",
+      "lapRefs": [
+        {
+          "time": "1:01.0",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:01.0",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 126,
+      "name": "A Road RWD Powerbuild",
+      "role": "power",
+      "score": 0.451,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "drift",
+      "tunerId": "noa-miyako"
+    },
+    {
+      "buildTags": [
         "purist"
       ],
       "carId": "2004-maserati-mc12",
@@ -52479,6 +52572,26 @@
       "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "thedannny"
+    },
+    {
+      "buildTags": [],
+      "carId": "1994-subaru-vivio-rx-r",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "drivetrain": "AWD",
+      "id": "nc-a2738f517c",
+      "metaRank": 94,
+      "name": "Road Allround T1+ Shirakawa 06.1 A/M",
+      "score": 0.541,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tunerId": "zvtcjau"
     },
     {
       "buildTags": [
@@ -76157,42 +76270,6 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "slowbakedpanda"
-    },
-    {
-      "buildTags": [],
-      "carId": "1994-subaru-vivio-rx-r",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "B",
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-ea39f2380c",
-      "lapRefs": [
-        {
-          "time": "1:06.4",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川1:06.4",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 94,
-      "name": "B road AWD",
-      "role": "allround",
-      "score": 0.582,
-      "sourceIds": [
-        "noa-miyako"
-      ],
-      "surface": "road",
-      "tier": "t1.5",
-      "tierSource": "meta-table",
-      "tires": "offroad",
-      "tunerId": "noa-miyako"
     },
     {
       "buildTags": [
