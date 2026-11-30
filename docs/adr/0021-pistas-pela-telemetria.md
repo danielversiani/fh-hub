@@ -97,6 +97,7 @@ O jogo tem um recurso oficial, o **Data Out**, que envia a telemetria do carro (
   - **Por que não o YouTube:** o embed trazia a live inteira, os controles do player e um relógio impreciso. O recorte dá sincronia quadro a quadro e loop limpo.
   - **Na Irokawa:** o recorte é a volta 2 da live, que começa aos 31:01 do vídeo, e não aos 31:13 anotados antes.
 - **2026-11-14, publicada como protótipo:** o dono liberou a Irokawa (`published: true`) para servir de vitrine e colher opiniões, numa seção nova do site, o Paddock Lab (`/lab/`, [PRODUCT §5.6](../PRODUCT.md)). A página da pista mostra o aviso de trabalho em andamento e o botão "Dar opinião". As linhas do guia continuam marcadas como rascunho.
+- **2026-11-29, visual escuro como o do app** (pedido do dono: "sem o verde e o azul"): o chão e o céu do modelo seguem a análise 3D do app ([ADR-0025](0025-app-de-overlays-no-jogo.md)). O chão é quase preto e some no escuro ao longe, sem borda à vista. O céu vai do preto no horizonte ao cinza escuro no alto. A grama da beira da pista e as plantações também ficaram escuras. A pista, as caixas de brita e areia, as árvores, os prédios e a água mantêm as cores, para o lugar continuar reconhecível.
 
 ## Alternativas consideradas
 

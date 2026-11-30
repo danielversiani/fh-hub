@@ -31,14 +31,57 @@ interface Sample {
   section: SectionInfo;
 }
 
+/**
+ * The dark look of the app's 3D lap analysis (owner, 2026-11-29: "no green and no blue"): the
+ * ground is near black and fades into the dark far away, and the sky goes from black at the
+ * horizon to dark grey overhead. Only the ground and the sky are dark; the road, the run-offs and
+ * the scenery keep their colours so the place can still be recognised.
+ */
+const LOOK = {
+  /** Under the horizon and the fog: what the ground fades into far away. */
+  horizon: '#0a0b0c',
+  /** Overhead. */
+  sky: '#2a2d31',
+  /** The ground around the road, by the scene's ground type. */
+  ground: {
+    grass: '#0f1112',
+    'dry-grass': '#121211',
+    dirt: '#141210',
+    concrete: '#131415',
+    sand: '#151411',
+    snow: '#24272a',
+  } satisfies Record<TrackScene['ground'], string>,
+};
+
+/** The sky: a picture wrapped around the view, black up to the horizon, dark grey above. */
+function skyTexture(): THREE.CanvasTexture {
+  const c = document.createElement('canvas');
+  c.width = 4;
+  c.height = 512;
+  const g = c.getContext('2d')!;
+  // Top of the picture = straight up, the middle = the horizon, the bottom = straight down.
+  const grad = g.createLinearGradient(0, 0, 0, 512);
+  grad.addColorStop(0, LOOK.sky);
+  grad.addColorStop(0.38, LOOK.sky);
+  grad.addColorStop(0.46, '#1a1c1f');
+  grad.addColorStop(0.5, LOOK.horizon);
+  grad.addColorStop(1, LOOK.horizon);
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 4, 512);
+  const t = new THREE.CanvasTexture(c);
+  t.mapping = THREE.EquirectangularReflectionMapping;
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
 const COLORS = {
   asphalt: '#3a3b3d',
   concrete: '#8d8b86',
   dirt: '#8a6a45',
   gravel: '#9b9284',
   snow: '#e8eef2',
-  grass: '#4f7a34',
-  'dry-grass': '#8f8a4f',
+  grass: '#151718',
+  'dry-grass': '#1c1b18',
   sand: '#c9b37e',
   line: '#f2f2ee',
   curbRed: '#c8302c',
@@ -56,7 +99,7 @@ const COLORS = {
   hangar: '#cfd3d6',
   tank: '#e6e6e2',
   water: '#3f6f8f',
-  field: '#7d9a45',
+  field: '#131514',
   rocks: '#7a756d',
   stands: '#8c8f94',
   boards: ['#e9e4d6', '#2a63b0', '#f2f0ea', '#d9c43a', '#e9e4d6', '#2a63b0'],
@@ -304,6 +347,9 @@ function terrain(samples: readonly Sample[], ground: TrackScene['ground']): THRE
       cells.set(key, [...(cells.get(key) ?? []), f]);
     });
   const thin = samples.filter((_, i) => i % 6 === 0);
+  const near = new THREE.Color(LOOK.ground[ground]);
+  const far = new THREE.Color(LOOK.horizon);
+  const colors: number[] = [];
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i);
     const z = pos.getZ(i);
@@ -343,9 +389,18 @@ function terrain(samples: readonly Sample[], ground: TrackScene['ground']): THRE
     }
     const w = Math.min(1, Math.max(0, (nearest - 30) / 250));
     pos.setY(i, (low - 0.6) * (1 - w) + (avg - 0.6) * w);
+    // Into the horizon's black towards the edge, so the ground's end never shows against the sky.
+    const fade = Math.min(1, Math.max(0, (nearest - 120) / 200));
+    colors.push(
+      ...near
+        .clone()
+        .lerp(far, fade * fade)
+        .toArray(),
+    );
   }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
   g.computeVertexNormals();
-  const mesh = new THREE.Mesh(g, mat(COLORS[ground] ?? COLORS.grass));
+  const mesh = new THREE.Mesh(g, mat('#ffffff', { vertexColors: true }));
   mesh.receiveShadow = true;
   return mesh;
 }
@@ -427,7 +482,7 @@ function dressing(
         (f) => edge(f) + sign * shoulderOf(f),
         -4,
         -0.02,
-        mat(COLORS[ground] ?? COLORS.grass, { side: THREE.DoubleSide }),
+        mat(LOOK.ground[ground], { side: THREE.DoubleSide }),
         () => true,
         () => sign * 8,
       ),
@@ -1306,8 +1361,9 @@ export function mountTrack(
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const world = new THREE.Scene();
-  world.background = new THREE.Color('#b9d3e6');
-  world.fog = new THREE.Fog('#b9d3e6', 600, 2600);
+  const sky = skyTexture();
+  world.background = sky;
+  world.fog = new THREE.Fog(LOOK.horizon, 700, 3000);
 
   const samples = sampleRoad(track, scene);
   const center = new THREE.Box3()
@@ -1416,7 +1472,7 @@ export function mountTrack(
   if (!scene.landmarks.some((l) => l.type === 'arch' && l.at < 20)) root.add(gate);
 
   // Light: a high sun with soft shadows over the whole route.
-  world.add(new THREE.HemisphereLight('#dbe8f5', '#4d5a3a', 0.9));
+  world.add(new THREE.HemisphereLight('#e4e7ea', '#2a2c2f', 0.9));
   const sun = new THREE.DirectionalLight('#fff4e0', 2.2);
   const radius =
     new THREE.Box3()
@@ -1684,6 +1740,7 @@ export function mountTrack(
           }
         }
       });
+      sky.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
     },
