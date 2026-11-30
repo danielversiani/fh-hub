@@ -21,7 +21,29 @@ export interface ChannelDef {
   label: { 'pt-br': string; en: string };
   /** What the colours mean, under the tabs. */
   legend: { 'pt-br': string; en: string };
-  read(lap: Lap, i: number, scale: Scale): Reading;
+  /**
+   * The curtain at a row. Several readings are several curtains on the same wall, drawn over one
+   * another (the pedals: throttle and brake, so trail braking shows both).
+   */
+  read(lap: Lap, i: number, scale: Scale): Reading | readonly Reading[];
+  /** The value at a row, in the channel's units, for the readout. */
+  text(lap: Lap, i: number): string;
+  /** The colours the channel uses, for its button and the legend. */
+  swatch: readonly Rgb[];
+}
+
+/** A colour for CSS and canvas, from 0–1 channels. */
+export function css(c: Rgb, alpha = 1): string {
+  const v = (x: number) => Math.round(Math.max(0, Math.min(1, x)) * 255);
+  return alpha >= 1
+    ? `rgb(${v(c[0])},${v(c[1])},${v(c[2])})`
+    : `rgba(${v(c[0])},${v(c[1])},${v(c[2])},${alpha})`;
+}
+
+/** A channel's readings at a row, always as a list (one per curtain). */
+export function layersAt(def: ChannelDef, lap: Lap, i: number, scale: Scale): readonly Reading[] {
+  const r = def.read(lap, i, scale);
+  return Array.isArray(r) ? r : [r as Reading];
 }
 
 const GREEN: Rgb = [0.24, 0.86, 0.52];
@@ -49,12 +71,21 @@ export const CHANNELS: readonly ChannelDef[] = [
   {
     id: 'pedals',
     label: { 'pt-br': 'Pedais', en: 'Pedals' },
-    legend: { 'pt-br': 'verde: acelerador · vermelho: freio', en: 'green: throttle · red: brake' },
-    read(lap, i) {
-      const throttle = lap.col('throttle')[i] ?? 0;
-      const brake = lap.col('brake')[i] ?? 0;
-      return brake > throttle ? { h: brake, color: RED } : { h: throttle, color: GREEN };
+    legend: {
+      'pt-br': 'verde: acelerador · vermelho: freio (os dois juntos se sobrepõem)',
+      en: 'green: throttle · red: brake (both at once overlap)',
     },
+    // Two curtains, not the larger of the two: the owner modulates throttle and brake together
+    // (2026-11-27), and one curtain changing colour hid that.
+    read(lap, i) {
+      return [
+        { h: lap.col('throttle')[i] ?? 0, color: GREEN },
+        { h: lap.col('brake')[i] ?? 0, color: RED },
+      ];
+    },
+    text: (lap, i) =>
+      `${Math.round((lap.col('throttle')[i] ?? 0) * 100)}% / ${Math.round((lap.col('brake')[i] ?? 0) * 100)}%`,
+    swatch: [GREEN, RED],
   },
   {
     id: 'balance',
@@ -67,6 +98,8 @@ export const CHANNELS: readonly ChannelDef[] = [
       const v = lap.col('balance')[i] ?? 0;
       return { h: clamp01(Math.abs(v) / 1.2), color: v >= 0 ? ORANGE : PURPLE };
     },
+    text: (lap, i) => (lap.col('balance')[i] ?? 0).toFixed(2),
+    swatch: [PURPLE, ORANGE],
   },
   {
     id: 'rpm',
@@ -86,6 +119,11 @@ export const CHANNELS: readonly ChannelDef[] = [
             : mix(GREEN, YELLOW, share / 0.75);
       return { h: share, color };
     },
+    text(lap, i) {
+      const gear = lap.col('gear')[i] ?? 0;
+      return `${Math.round(lap.col('rpm')[i] ?? 0)} rpm · ${gear === 0 ? 'R' : gear}`;
+    },
+    swatch: [GREEN, YELLOW, RED],
   },
   {
     id: 'yaw',
@@ -98,6 +136,8 @@ export const CHANNELS: readonly ChannelDef[] = [
       const v = lap.col('yawRate')[i] ?? 0;
       return { h: clamp01(Math.abs(v) / 1.2), color: v >= 0 ? TEAL : MAGENTA };
     },
+    text: (lap, i) => `${(((lap.col('yawRate')[i] ?? 0) * 180) / Math.PI).toFixed(0)}°/s`,
+    swatch: [TEAL, MAGENTA],
   },
   {
     id: 'tyresF',
@@ -107,6 +147,8 @@ export const CHANNELS: readonly ChannelDef[] = [
       en: 'height: front tyre grip used · red: past the limit',
     },
     read: (lap, i) => grip(lap.col('slipF')[i] ?? 0),
+    text: (lap, i) => (lap.col('slipF')[i] ?? 0).toFixed(2),
+    swatch: [GREEN, ORANGE, RED],
   },
   {
     id: 'tyresR',
@@ -116,6 +158,8 @@ export const CHANNELS: readonly ChannelDef[] = [
       en: 'height: rear tyre grip used · red: past the limit',
     },
     read: (lap, i) => grip(lap.col('slipR')[i] ?? 0),
+    text: (lap, i) => (lap.col('slipR')[i] ?? 0).toFixed(2),
+    swatch: [GREEN, ORANGE, RED],
   },
   {
     id: 'speed',
@@ -125,6 +169,8 @@ export const CHANNELS: readonly ChannelDef[] = [
       const share = clamp01((lap.col('speed')[i] ?? 0) / scale.maxSpeed);
       return { h: share, color: mix(TEAL, YELLOW, share) };
     },
+    text: (lap, i) => `${Math.round(lap.col('speed')[i] ?? 0)} km/h`,
+    swatch: [TEAL, YELLOW],
   },
 ];
 

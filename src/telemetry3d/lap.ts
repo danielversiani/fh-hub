@@ -2,7 +2,8 @@ import { z } from 'zod';
 
 /**
  * A lap recorded by the Windows app (ADR-0025, app/src/ForzaPaddock.Core/Telemetry/RecordedLap.cs).
- * `Channels` names the columns of `Samples`, one row every ~2 m of the lap.
+ * `Channels` names the columns of `Samples`, one row every 2 units of the game's DistanceTraveled
+ * (`d`: about 5,950 per lap on any circuit, not metres; `Metres` is the length driven).
  */
 export const recordedLapSchema = z.object({
   Version: z.number().int(),
@@ -18,6 +19,8 @@ export const recordedLapSchema = z.object({
   IsBest: z.boolean(),
   Channels: z.array(z.string()).min(5),
   Samples: z.array(z.array(z.number())).min(2),
+  /** Missing in laps recorded before 2026-11-27. */
+  Metres: z.number().optional(),
 });
 
 export type RecordedLap = z.infer<typeof recordedLapSchema>;
@@ -33,6 +36,8 @@ export const lapMetaSchema = z.object({
   distance: z.number(),
   startX: z.number(),
   startZ: z.number(),
+  /** Length driven in metres; 0 for laps recorded before 2026-11-27. */
+  metres: z.number().default(0),
 });
 
 export type LapMeta = z.infer<typeof lapMetaSchema>;
@@ -73,32 +78,124 @@ export function toLap(input: unknown): Lap {
 
 /** Linear value of a column at a distance into the lap (clamped to the lap). */
 export function valueAt(lap: Lap, name: string, d: number): number {
-  const ds = lap.col('d');
+  return interpolate(lap, 'd', name, d);
+}
+
+/** Linear value of a column at a time into the lap, in seconds (clamped to the lap). */
+export function valueAtTime(lap: Lap, name: string, t: number): number {
+  return interpolate(lap, 't', name, t);
+}
+
+/** `name` where the column `key` (rising along the lap: `d` or `t`) is `at`. */
+function interpolate(lap: Lap, key: 'd' | 't', name: string, at: number): number {
+  const ks = lap.col(key);
   const v = lap.col(name);
-  if (d <= ds[0]!) return v[0]!;
+  if (at <= ks[0]!) return v[0]!;
   const last = lap.length - 1;
-  if (d >= ds[last]!) return v[last]!;
+  if (at >= ks[last]!) return v[last]!;
   let lo = 0;
   let hi = last;
   while (hi - lo > 1) {
     const mid = (lo + hi) >> 1;
-    if (ds[mid]! <= d) lo = mid;
+    if (ks[mid]! <= at) lo = mid;
     else hi = mid;
   }
-  const span = ds[hi]! - ds[lo]!;
-  const f = span > 0 ? (d - ds[lo]!) / span : 0;
+  const span = ks[hi]! - ks[lo]!;
+  const f = span > 0 ? (at - ks[lo]!) / span : 0;
   return v[lo]! + (v[hi]! - v[lo]!) * f;
 }
 
-/** Same car, class, kind and start (within 50 m), and a length within 3%: the same route. */
-export function sameRoute(a: LapMeta, b: LapMeta): boolean {
+/** Last distance of a lap (the game's count, `d`). */
+export function lapEnd(lap: Lap): number {
+  return lap.col('d')[lap.length - 1] || 1;
+}
+
+/** Duration of a lap in seconds, from its own clock. */
+export function lapDuration(lap: Lap): number {
+  return Math.max(lap.col('t')[lap.length - 1] ?? 0, 0.001);
+}
+
+/** Where a car was at a time into its lap: the point (game coordinates), its distance and heading. */
+export interface Spot {
+  x: number;
+  y: number;
+  z: number;
+  d: number;
+  /** Direction of travel on the map, radians from game +x towards game +z. */
+  heading: number;
+}
+
+export function spotAtTime(lap: Lap, t: number): Spot {
+  const d = valueAtTime(lap, 'd', t);
+  return spotAtDistance(lap, d);
+}
+
+export function spotAtDistance(lap: Lap, d: number): Spot {
+  const ahead = Math.min(lapEnd(lap), d + 6);
+  const behind = Math.max(0, ahead - 12);
+  const dx = valueAt(lap, 'x', ahead) - valueAt(lap, 'x', behind);
+  const dz = valueAt(lap, 'z', ahead) - valueAt(lap, 'z', behind);
+  return {
+    x: valueAt(lap, 'x', d),
+    y: valueAt(lap, 'y', d),
+    z: valueAt(lap, 'z', d),
+    d,
+    heading: Math.atan2(dz, dx),
+  };
+}
+
+/**
+ * Gap at a point of lap A: A's time there minus B's time at the same share of its lap (positive:
+ * A slower). The share, because the game's distance count differs a little between two laps.
+ */
+export function gapAt(a: Lap, b: Lap, dA: number): number {
+  return valueAt(a, 't', dA) - valueAt(b, 't', (dA / lapEnd(a)) * lapEnd(b));
+}
+
+/**
+ * Same kind and start (within 50 m), and a length within 3%: the same track, with any car. The
+ * length is the game's own count (about 5,950 for a lap of any circuit), so the start is what
+ * tells tracks apart.
+ */
+export function sameTrack(a: LapMeta, b: LapMeta): boolean {
   return (
-    a.carOrdinal === b.carOrdinal &&
-    a.carClass === b.carClass &&
     a.isLap === b.isLap &&
     Math.hypot(a.startX - b.startX, a.startZ - b.startZ) <= 50 &&
     Math.abs(a.distance - b.distance) <= Math.max(a.distance, b.distance) * 0.03
   );
+}
+
+/** The same track with the same car and class. */
+export function sameRoute(a: LapMeta, b: LapMeta): boolean {
+  return a.carOrdinal === b.carOrdinal && a.carClass === b.carClass && sameTrack(a, b);
+}
+
+export interface Track {
+  /** Circuits and point-to-point tracks are numbered apart, in the order first driven. */
+  number: number;
+  isLap: boolean;
+  /** The longest length in metres among its laps; 0 when none has it. */
+  metres: number;
+  /** Newest first. */
+  laps: LapMeta[];
+}
+
+/** The laps by track, the track driven most recently first. */
+export function groupTracks(metas: readonly LapMeta[]): Track[] {
+  const oldestFirst = [...metas].sort((x, y) => x.recordedAt.localeCompare(y.recordedAt));
+  const tracks: Track[] = [];
+  const counted = { lap: 0, run: 0 };
+  for (const m of oldestFirst) {
+    let track = tracks.find((t) => sameTrack(t.laps[0]!, m));
+    if (!track) {
+      track = { number: ++counted[m.isLap ? 'lap' : 'run'], isLap: m.isLap, metres: 0, laps: [] };
+      tracks.push(track);
+    }
+    track.laps.push(m);
+    track.metres = Math.max(track.metres, m.metres);
+  }
+  for (const t of tracks) t.laps.reverse();
+  return tracks.sort((x, y) => y.laps[0]!.recordedAt.localeCompare(x.laps[0]!.recordedAt));
 }
 
 /** Class letter in the game's PI order (FH6: 0..6 = D C B A S1 S2 R). */
