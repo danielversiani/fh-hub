@@ -115,7 +115,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   - **`worker/`:** o site recebe as voltas em `/api/collab/*`, num Worker do Cloudflare com Workers KV. É a única parte não estática do site, e o resto continua servido como arquivos;
   - **`pnpm collab`:** o dono convida (`invite`), lista (`invites`), cancela (`revoke`), baixa as voltas para `collab-inbox/<rota>/` (`pull`, fora do Git) e as apaga do servidor (`delete`). O nome de quem enviou fica interno;
   - **`pnpm collab:local`:** um recebimento de teste no próprio PC;
-  - **no Cloudflare:** o namespace KV `forzapaddock-collab` e o segredo `COLLAB_ADMIN_KEY` ([RUNBOOK §3e2](docs/RUNBOOK.md)).
+  - **no Cloudflare:** o namespace KV `forzapaddock-collab`. A chave do dono fica só no `.env` dele, e o site guarda apenas a impressão digital dela (SHA-256, no `wrangler.jsonc`) ([RUNBOOK §3e2](docs/RUNBOOK.md));
+  - **`/api/collab/status`:** diz se o armazenamento e a chave estão ligados, sem mostrar valores.
 - 2026-11-30: **Versão Colaborador do app e escolha de idioma** ([ADR-0025](docs/adr/0025-app-de-overlays-no-jogo.md), item 3):
   - **idioma do app:** Automático, Português ou English, em Ajustes, nas duas versões;
   - **`ForzaPaddockColaborador.exe`:** o colaborador cola o código de convite e envia a volta que quiser, como "minha volta" ou "benchmark" (em cima da linha de traçado do jogo), com uma observação. A versão pública não inclui o código de envio.

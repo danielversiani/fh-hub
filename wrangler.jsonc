@@ -17,7 +17,12 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"],
   },
-  // Collaborators' invites and laps (Workers KV, free plan). The ID is not a secret; the owner's
-  // key is the Worker secret COLLAB_ADMIN_KEY (docs/RUNBOOK.md §3e2).
+  // Collaborators' invites and laps (Workers KV, free plan). The ID is not a secret
+  // (docs/RUNBOOK.md §3e2).
   "kv_namespaces": [{ "binding": "COLLAB", "id": "531a505c0ae74309acbd8178dbf51640" }],
+  // The SHA-256 of the owner's key (the key itself is only in the owner's .env). A 256-bit random
+  // key cannot be found from its hash, so this is safe in a public repository.
+  "vars": {
+    "COLLAB_ADMIN_KEY_SHA256": "4646bea278fcc6348177b0260ceead4dbbe845128a408333e21d64fd7e1fd5e2",
+  },
 }

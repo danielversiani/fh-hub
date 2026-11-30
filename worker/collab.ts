@@ -136,10 +136,17 @@ function bearer(request: Request): string {
   return header.startsWith('Bearer ') ? header.slice(7).trim() : '';
 }
 
+/** The owner's key is set up, as a secret or as its hash. */
+const hasAdminKey = (env: Env) => Boolean(env.COLLAB_ADMIN_KEY || env.COLLAB_ADMIN_KEY_SHA256);
+
 /** Compares through hashes, so the time taken says nothing about the key. */
-async function sameKey(given: string, expected: string): Promise<boolean> {
-  if (!given || !expected) return false;
-  return (await sha256(given)) === (await sha256(expected));
+async function isAdmin(given: string, env: Env): Promise<boolean> {
+  if (!given) return false;
+  const hash = await sha256(given);
+  if (env.COLLAB_ADMIN_KEY && hash === (await sha256(env.COLLAB_ADMIN_KEY))) return true;
+  return (
+    Boolean(env.COLLAB_ADMIN_KEY_SHA256) && hash === env.COLLAB_ADMIN_KEY_SHA256!.toLowerCase()
+  );
 }
 
 async function inviteFor(kv: KvStore, code: string): Promise<Invite | null> {
@@ -242,18 +249,20 @@ export async function handleCollab(
   // Setup check, open to anyone: names and yes/no only, never a value.
   if (what === 'status' && request.method === 'GET') {
     const names = Object.keys(env).filter(
-      (k) => k !== 'COLLAB_ADMIN_KEY' && /admin|collab|key/i.test(k) && k !== 'COLLAB',
+      (k) =>
+        !['COLLAB_ADMIN_KEY', 'COLLAB_ADMIN_KEY_SHA256', 'COLLAB'].includes(k) &&
+        /admin|collab|key/i.test(k),
     );
     return json({
       store: typeof env.COLLAB?.get === 'function',
-      adminKey: typeof env.COLLAB_ADMIN_KEY === 'string' && env.COLLAB_ADMIN_KEY.length > 0,
+      adminKey: hasAdminKey(env),
       similarNames: names,
     });
   }
 
   // Admin calls: the owner's key.
-  if (!env.COLLAB_ADMIN_KEY) return fail(503, 'admin key not set on the Worker');
-  if (!(await sameKey(bearer(request), env.COLLAB_ADMIN_KEY))) return fail(401, 'admin only');
+  if (!hasAdminKey(env)) return fail(503, 'admin key not set on the Worker');
+  if (!(await isAdmin(bearer(request), env))) return fail(401, 'admin only');
 
   if (what === 'invites' && !id && request.method === 'POST') {
     let name: string;

@@ -94,8 +94,12 @@ O modo normal mostra fotos do mundo animado (`public/world/<lugar>.webp`, [ADR-0
 
 **Configuração no Cloudflare** (feita em 2026-11-30):
 1. **Armazenamento:** o namespace de Workers KV `forzapaddock-collab` (em **Storage & Databases → Workers KV**). O ID dele está no `wrangler.jsonc`, em `kv_namespaces` (binding `COLLAB`). O `wrangler.jsonc` também diz que o Worker (`worker/index.ts`) só roda em `/api/*` (`run_worker_first`).
-2. **Chave do dono:** o segredo `COLLAB_ADMIN_KEY`, em **Workers & Pages → forzapaddock → Settings → Variables and Secrets**. O mesmo valor fica no arquivo `.env` da raiz do projeto (`COLLAB_ADMIN_KEY=...`), que o Git ignora.
-3. **Conferir:** https://forzapaddock.racing/api/collab/status diz se o armazenamento (`store`) e a chave (`adminKey`) estão ligados. Também lista os nomes, nunca os valores, de configurações parecidas com a chave (`similarNames`), para achar uma chave com o nome errado. A chave tem de ser do tipo *Secret* e ficar nas variáveis do Worker, não nas variáveis de build. Uma variável do tipo *Text* é apagada a cada publicação.
+2. **Chave do dono:**
+   - **onde fica:** a chave está só no arquivo `.env` da raiz do projeto (`COLLAB_ADMIN_KEY=...`), que o Git ignora;
+   - **no site:** só vai a impressão digital dela (SHA-256), em `vars.COLLAB_ADMIN_KEY_SHA256` do `wrangler.jsonc`. A chave tem 256 bits aleatórios, então a impressão digital não a revela e pode ficar no repositório público. Assim o site não depende de um segredo no painel do Cloudflare;
+   - **outra opção:** o Worker também aceita a chave como segredo `COLLAB_ADMIN_KEY` (tipo *Secret*, em **Workers & Pages → forzapaddock → Settings → Variables and Secrets**);
+   - **para trocar:** gere outra chave no `.env` e ponha a impressão digital nova no `wrangler.jsonc` (`node -e "process.loadEnvFile('.env'); console.log(require('crypto').createHash('sha256').update(process.env.COLLAB_ADMIN_KEY).digest('hex'))"`).
+3. **Conferir:** https://forzapaddock.racing/api/collab/status diz se o armazenamento (`store`) e a chave (`adminKey`) estão ligados. Também lista os nomes, nunca os valores, de configurações parecidas com a chave (`similarNames`).
 
 **No dia a dia** (na raiz do projeto):
 - **Convidar alguém:** `pnpm collab invite "Nome da pessoa"`. Sai o código e uma mensagem pronta em português e em inglês para mandar junto com o `ForzaPaddockColaborador.exe`.
@@ -245,6 +249,6 @@ Reative em Actions → `sync` → *Enable workflow* e investigue por que não ho
 | `CLOUDFLARE_API_TOKEN` | GitHub → Settings → Secrets | Anual ou se vazar. Permissão mínima: Pages Edit |
 | `CLOUDFLARE_ACCOUNT_ID` | Idem | Não é sensível, mas fica junto |
 | `DISCORD_WEBHOOK_URL` | Idem | Se vazar: apagar o webhook no Discord e criar outro |
-| `COLLAB_ADMIN_KEY` | Cloudflare → Worker `forzapaddock` → Variables and Secrets, e o `.env` do dono | Se vazar: trocar nos dois lugares. Ela convida, cancela e baixa voltas; os códigos dos colaboradores não servem para isso |
+| `COLLAB_ADMIN_KEY` | Só no `.env` do dono. O site tem a impressão digital dela (`COLLAB_ADMIN_KEY_SHA256` no `wrangler.jsonc`) | Se vazar: gerar outra e trocar a impressão digital (RUNBOOK §3e2). Ela convida, cancela e baixa voltas; os códigos dos colaboradores não servem para isso |
 
 Nenhum segredo vai em arquivo do repositório. Se algum for commitado por engano, **revogue primeiro** e limpe o histórico depois.

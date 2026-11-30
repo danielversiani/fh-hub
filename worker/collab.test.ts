@@ -223,6 +223,18 @@ describe('admin calls', () => {
     expect((await call(e, 'POST', '/api/collab/invites', 'wrong', { name: 'X' })).status).toBe(401);
   });
 
+  it('also work with only the hash of the key in the config', async () => {
+    const hash = [
+      ...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ADMIN))),
+    ]
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
+    const e = { ...env(new MemoryKv(), null), COLLAB_ADMIN_KEY_SHA256: hash } as Env;
+    expect((await call(e, 'GET', '/api/collab/invites', ADMIN)).status).toBe(200);
+    expect((await call(e, 'GET', '/api/collab/invites', 'wrong')).status).toBe(401);
+    expect((await call(e, 'GET', '/api/collab/invites', hash)).status).toBe(401);
+  });
+
   it('are off until the key is set on the Worker', async () => {
     const e = env(new MemoryKv(), null);
     expect((await call(e, 'GET', '/api/collab/laps', ADMIN)).status).toBe(503);

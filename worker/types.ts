@@ -28,4 +28,9 @@ export interface Env {
   COLLAB: KvStore;
   /** The owner's key for the admin calls (a Worker secret; never in the repository). */
   COLLAB_ADMIN_KEY?: string;
+  /**
+   * Or the SHA-256 of that key, in hex (wrangler.jsonc `vars`). Safe to publish: the key is 256
+   * random bits, so its hash cannot be turned back into it, and no dashboard secret is needed.
+   */
+  COLLAB_ADMIN_KEY_SHA256?: string;
 }
