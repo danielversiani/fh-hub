@@ -95,6 +95,7 @@ O modo normal mostra fotos do mundo animado (`public/world/<lugar>.webp`, [ADR-0
 **Configuração no Cloudflare** (feita em 2026-11-30):
 1. **Armazenamento:** o namespace de Workers KV `forzapaddock-collab` (em **Storage & Databases → Workers KV**). O ID dele está no `wrangler.jsonc`, em `kv_namespaces` (binding `COLLAB`). O `wrangler.jsonc` também diz que o Worker (`worker/index.ts`) só roda em `/api/*` (`run_worker_first`).
 2. **Chave do dono:** o segredo `COLLAB_ADMIN_KEY`, em **Workers & Pages → forzapaddock → Settings → Variables and Secrets**. O mesmo valor fica no arquivo `.env` da raiz do projeto (`COLLAB_ADMIN_KEY=...`), que o Git ignora.
+3. **Conferir:** https://forzapaddock.racing/api/collab/status diz se o armazenamento (`store`) e a chave (`adminKey`) estão ligados. Também lista os nomes, nunca os valores, de configurações parecidas com a chave (`similarNames`), para achar uma chave com o nome errado. A chave tem de ser do tipo *Secret* e ficar nas variáveis do Worker, não nas variáveis de build. Uma variável do tipo *Text* é apagada a cada publicação.
 
 **No dia a dia** (na raiz do projeto):
 - **Convidar alguém:** `pnpm collab invite "Nome da pessoa"`. Sai o código e uma mensagem pronta em português e em inglês para mandar junto com o `ForzaPaddockColaborador.exe`.

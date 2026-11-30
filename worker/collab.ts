@@ -12,6 +12,8 @@ import type { Env, KvStore } from './types';
  * each lap is (owner, 2026-11-30), and is never shown on the site.
  *
  * Calls (JSON):
+ * - `GET /api/collab/status`: whether the store and the owner's key are set up, and the names (never
+ *   the values) of other settings that look like the key, to find a misnamed or misplaced one;
  * - `GET /api/collab/me`: the invite's name (the app checks a code with it);
  * - `POST /api/collab/laps`: one lap, with its kind (`lap` or `benchmark`: driven right on the
  *   game's suggested line, the owner's reference) and an optional note;
@@ -235,6 +237,18 @@ export async function handleCollab(
     await kv.put(key, JSON.stringify(stored), { metadata: meta });
     await kv.put(quotaKey, String(sent + 1), { expirationTtl: 2 * 24 * 3600 });
     return json({ id: key }, 201);
+  }
+
+  // Setup check, open to anyone: names and yes/no only, never a value.
+  if (what === 'status' && request.method === 'GET') {
+    const names = Object.keys(env).filter(
+      (k) => k !== 'COLLAB_ADMIN_KEY' && /admin|collab|key/i.test(k) && k !== 'COLLAB',
+    );
+    return json({
+      store: typeof env.COLLAB?.get === 'function',
+      adminKey: typeof env.COLLAB_ADMIN_KEY === 'string' && env.COLLAB_ADMIN_KEY.length > 0,
+      similarNames: names,
+    });
   }
 
   // Admin calls: the owner's key.

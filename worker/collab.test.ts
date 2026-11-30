@@ -199,6 +199,22 @@ describe('sending a lap', () => {
   });
 });
 
+describe('status', () => {
+  it('says what is set up, without any value', async () => {
+    const e = { ...env(), COLLAB_ADMIN_KEY_TYPO: 'x' } as Env;
+    const res = await call(e, 'GET', '/api/collab/status');
+    const text = await res.text();
+    expect(JSON.parse(text)).toEqual({
+      store: true,
+      adminKey: true,
+      similarNames: ['COLLAB_ADMIN_KEY_TYPO'],
+    });
+    expect(text).not.toContain(ADMIN);
+    const off = await call(env(new MemoryKv(), null), 'GET', '/api/collab/status');
+    expect(((await off.json()) as { adminKey: boolean }).adminKey).toBe(false);
+  });
+});
+
 describe('admin calls', () => {
   it('need the owner key', async () => {
     const e = env();
