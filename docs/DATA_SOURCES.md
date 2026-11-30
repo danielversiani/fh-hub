@@ -100,6 +100,7 @@ fhstats não é planilha: a amostra guarda os dados já extraídos da página (`
 - **Esboços pelo mapa ([ADR-0023](adr/0023-esbocos-de-pista-pelo-mapa.md)):** a mesma imagem da rota dá a linha central, e a distância da corrida na lista (por exemplo, "4.0 mi · 2 laps") dá o tamanho. A distância e as voltas de cada corrida ficam no cartão logo antes da imagem.
 - **O que fica no site** (`data/tracks/<rota>.json`): só o que vale para qualquer carro (traçado a cada 10 m com elevação e cambagem; curvas com direção, ângulo, raio, cambagem e inclinação; retas; saltos; lombadas; e estatísticas de elevação). Nada de velocidade.
 - **Cambagem:** é a rolagem do carro menos a rolagem do próprio carro na curva (ajustada a cada corrida pela aceleração lateral). É aproximada: positiva quando a pista inclina para dentro da curva.
+- **Voltas de colaboradores (2026-11-30):** pessoas convidadas pelo dono gravam voltas com a versão Colaborador do app e as enviam ao site. Cada uma recebe um código próprio e envia por vontade própria, uma volta de cada vez. As voltas ficam guardadas para o dono, que as baixa e revisa antes de usar. O nome de quem enviou fica interno e não vai ao site. Uma volta pode vir marcada como **benchmark**: em cima da linha de traçado que o jogo sugere, a referência para comparar as outras.
 - **Primeiras pistas (2026-11-14):** Irokawa Circuit, Hokubu Circuit, Daikoku Circuit, Electric Town Circuit, Satta Sprint, Tateyama Kurobe Sprint, Shimanoyama Sprint e Tokyo Railway Sprint.
 
 ### `logikj-playlist`: recomendações de LogikJ por evento

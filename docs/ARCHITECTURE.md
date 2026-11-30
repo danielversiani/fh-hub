@@ -11,7 +11,7 @@ O sistema tem três partes:
 2. **Site** (`src/`): site estático em Astro que lê esses JSONs e o conteúdo editorial (Markdown) e gera as páginas em PT-BR e EN.
 3. **Automação** (`.github/workflows/` + rotina do Claude): roda o pipeline de hora em hora, publica o site e, uma vez por semana, enriquece a curadoria da playlist via Pull Request.
 
-Não há servidor nem banco de dados na v1 ([ADR-0002](adr/0002-site-estatico-sem-banco.md)).
+Não há servidor nem banco de dados na v1 ([ADR-0002](adr/0002-site-estatico-sem-banco.md)). A única exceção é o recebimento das voltas de colaboradores (`worker/`, [ADR-0021](adr/0021-pistas-pela-telemetria.md), etapa 5): um Worker do Cloudflare que responde só em `/api/collab/*` e guarda as voltas enviadas até o dono baixá-las.
 
 ```mermaid
 flowchart LR
@@ -81,10 +81,13 @@ fh-hub/
 │  │                             # roles.ts (ranking do Forza Paddock, ADR-0017) e brain-afk.ts (ADR-0018)
 │  ├─ telemetry/                 # pistas pela telemetria (ADR-0021): gravação UDP, leitura dos pacotes, medidas, reconhecimento da rota
 │  ├─ tracks/                    # esboços de pista pelo mapa e traçados calculados (ADR-0023)
+│  ├─ collab/                    # voltas de colaboradores: pnpm collab invite | invites | revoke | pull | delete (ADR-0021)
 │  ├─ schema/                    # schemas zod: fonte única de verdade dos tipos
 │  ├─ lib/                       # http, tabelas, markdown, texto, similaridade, JSON estável, protobuf, qq-sheet
 │  ├─ testing.ts                 # roda os adaptadores sobre as fixtures (usado nos testes)
 │  └─ __fixtures__/              # amostras reais das fontes (ver DATA_SOURCES.md)
+├─ worker/                       # Worker do Cloudflare: só /api/collab/* (convites e voltas de colaboradores, ADR-0021); local.ts é um servidor de teste
+├─ collab-inbox/                 # git-ignored: voltas baixadas dos colaboradores, por rota (o nome de quem enviou fica só aqui)
 ├─ src/                          # site Astro
 │  ├─ pages/                     # rotas (PT-BR na raiz, EN em /en/)
 │  ├─ components/                # páginas e componentes estáticos (.astro)

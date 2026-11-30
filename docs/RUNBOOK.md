@@ -90,6 +90,27 @@ O modo normal mostra fotos do mundo animado (`public/world/<lugar>.webp`, [ADR-0
    - **Guia de traçado:** em `data/tracks/<rota>.lines.yaml`, com linhas (posição de −1 = carro encostado na borda direita a +1 = na esquerda), setas e textos por sequência. Uma linha com `visible: false` começa desligada.
    - Só marque `published: true` quando o dono aprovar. A pista passa a aparecer no Paddock Lab (`/lab/`), com o aviso de trabalho em andamento.
 
+## 3e2. Voltas de colaboradores ([ADR-0021](adr/0021-pistas-pela-telemetria.md), etapa 5)
+
+**Configuração no Cloudflare** (feita em 2026-11-30):
+1. **Armazenamento:** o namespace de Workers KV `forzapaddock-collab` (em **Storage & Databases → Workers KV**). O ID dele está no `wrangler.jsonc`, em `kv_namespaces` (binding `COLLAB`). O `wrangler.jsonc` também diz que o Worker (`worker/index.ts`) só roda em `/api/*` (`run_worker_first`).
+2. **Chave do dono:** o segredo `COLLAB_ADMIN_KEY`, em **Workers & Pages → forzapaddock → Settings → Variables and Secrets**. O mesmo valor fica no arquivo `.env` da raiz do projeto (`COLLAB_ADMIN_KEY=...`), que o Git ignora.
+
+**No dia a dia** (na raiz do projeto):
+- **Convidar alguém:** `pnpm collab invite "Nome da pessoa"`. Sai o código e uma mensagem pronta em português e em inglês para mandar junto com o `ForzaPaddockColaborador.exe`.
+- **Ver os convites:** `pnpm collab invites`. **Cancelar um:** `pnpm collab revoke <id>`.
+- **Baixar as voltas novas:** `pnpm collab pull`. Cada volta vai para `collab-inbox/<rota>/`, com a data, quem enviou, o tipo (`lap` ou `benchmark`), o carro e o tempo no nome do arquivo. A rota é reconhecida pelo formato, como na gravação de pistas. As voltas continuam guardadas no Cloudflare como cópia.
+- **Apagar do Cloudflare:** `pnpm collab delete <chave>` apaga uma volta, e `pnpm collab delete all-pulled` apaga todas as que já estão em `collab-inbox/`. O plano gratuito guarda até 1 GB, cerca de 4.000 voltas.
+- **Benchmark de uma pista:** grave uma volta com o carro exatamente em cima da linha de traçado do jogo, de preferência com o jogo dirigindo sozinho, e envie pela versão Colaborador marcando "Benchmark".
+
+**O app Colaborador:**
+- **Gerar o `.exe`:** na pasta `app/`, rode `dotnet build src/ForzaPaddock.App -c Release -p:Edition=Collaborator`. Ele sai como `ForzaPaddockColaborador.exe`.
+- **O que mandar ao colaborador:** só o `.exe` e o código de convite. O idioma se escolhe em Ajustes.
+- **Testar sem o Cloudflare:**
+  1. `pnpm collab:local` liga um recebimento de teste em `http://127.0.0.1:8787`, com a chave `local-admin`;
+  2. `ForzaPaddockColaborador.exe --collab-api http://127.0.0.1:8787` abre o app apontado para ele;
+  3. os comandos acima aceitam `--api=http://127.0.0.1:8787`.
+
 ## 3f. Esboço de uma pista ainda não gravada ([ADR-0023](adr/0023-esbocos-de-pista-pelo-mapa.md))
 
 1. Ache o id da rota (o nome em minúsculas com hífens, como `shirakawa-circuit`). A lista vem do labsgg e fica em cache em `.cache/tracks/labsgg/`.
@@ -216,5 +237,6 @@ Reative em Actions → `sync` → *Enable workflow* e investigue por que não ho
 | `CLOUDFLARE_API_TOKEN` | GitHub → Settings → Secrets | Anual ou se vazar. Permissão mínima: Pages Edit |
 | `CLOUDFLARE_ACCOUNT_ID` | Idem | Não é sensível, mas fica junto |
 | `DISCORD_WEBHOOK_URL` | Idem | Se vazar: apagar o webhook no Discord e criar outro |
+| `COLLAB_ADMIN_KEY` | Cloudflare → Worker `forzapaddock` → Variables and Secrets, e o `.env` do dono | Se vazar: trocar nos dois lugares. Ela convida, cancela e baixa voltas; os códigos dos colaboradores não servem para isso |
 
 Nenhum segredo vai em arquivo do repositório. Se algum for commitado por engano, **revogue primeiro** e limpe o histórico depois.
