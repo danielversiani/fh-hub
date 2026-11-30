@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-24T10:57:36.456Z",
+  "generatedAt": "2026-11-30T11:38:51.717Z",
   "items": [
     {
       "buildTags": [
@@ -27,7 +27,7 @@
             "Tuner": "F1R Kilian",
             "fill": "FFFF0000"
           },
-          "row": 2415,
+          "row": 2428,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -37,6 +37,43 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "f1r-kilian"
+    },
+    {
+      "buildTags": [
+        "purist"
+      ],
+      "carId": "1995-mitsubishi-lancer-evolution-iii-gsr",
+      "categories": [
+        "purist"
+      ],
+      "class": "A",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-5a0baa606c",
+      "name": "purist",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1995 Mitsubishi Lancer Evolution III GSR",
+            "Comment": "Purist",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "purist",
+            "Tuner": "RazkinzMango",
+            "fill": "FFFF0000"
+          },
+          "row": 2430,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "razkinzmango"
     },
     {
       "buildTags": [
@@ -64,7 +101,7 @@
             "Tuner": "CTE seasons",
             "fill": "FFFF0000"
           },
-          "row": 2414,
+          "row": 2427,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -101,7 +138,7 @@
             "Tuner": "Nomv1",
             "fill": "FFFF0000"
           },
-          "row": 2416,
+          "row": 2429,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -123,7 +160,7 @@
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "sc-152090134",
-      "metaRank": 56,
+      "metaRank": 57,
       "name": "A Dirt Grip",
       "observations": [
         {

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-24T10:57:36.456Z",
+  "generatedAt": "2026-11-30T11:38:51.717Z",
   "items": [
     {
       "buildTags": [],
@@ -8,7 +8,7 @@
         "meta"
       ],
       "class": "S1",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "credited": true,
       "difficulty": "very-easy",
       "drivetrain": "AWD",
@@ -36,7 +36,7 @@
         }
       ],
       "role": "allround",
-      "score": 0.676,
+      "score": 0.664,
       "surface": "road",
       "tier": "t0.5",
       "tierSource": "meta-table",
@@ -65,7 +65,7 @@
             "Tuner": "SRT Vandalism",
             "fill": "FF7030A0"
           },
-          "row": 1631,
+          "row": 1644,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -86,7 +86,7 @@
         "purist"
       ],
       "class": "S1",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "RWD",
       "id": "nc-2905de7f97",
       "metaRank": 19,
@@ -104,12 +104,12 @@
             "Tuner": "GamerLogicFTW",
             "fill": "FF7030A0"
           },
-          "row": 1635,
+          "row": 1648,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.616,
+      "score": 0.614,
       "surface": "road",
       "tier": "t0.5",
       "tierSource": "meta-table",
@@ -164,7 +164,64 @@
         "meta"
       ],
       "class": "S1",
-      "confidence": 0.8,
+      "confidence": 0.95,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "engine": "8.4L V10 + Centri",
+      "id": "nc-74c2380153",
+      "lapRefs": [
+        {
+          "time": "54.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 54.6 中低速优势 缺后段",
+      "metaNotesI18n": {
+        "en": "Advantage at low and medium speeds, no top end.",
+        "pt-br": "Vantagem em baixa e média velocidade, sem fôlego em alta."
+      },
+      "metaRank": 19,
+      "name": "Road Allround 54.6 Shira Clean",
+      "notes": "Awesome brakes, can handle aggressive trailbraking",
+      "observations": [
+        {
+          "raw": {
+            "Aero": "FA",
+            "Build": "Balanced",
+            "Car": "Ford Mustang GTD",
+            "Difficulty": "Very Easy",
+            "Driver": "LetzeLU",
+            "Drivetrain": "AWD",
+            "Engine": "8.4L V10 + Centri",
+            "Laptime": "0:54.677",
+            "Notes": "Awesome brakes, can handle aggressive trailbraking",
+            "Tier": "Offmeta < 55.000",
+            "Tires": "Rally",
+            "Tune": "LetzeLU",
+            "Tune Name": "Road Allround 54.6 Shira Clean"
+          },
+          "row": 23,
+          "sourceId": "letzelu-shirakawa",
+          "tab": "s1-800"
+        }
+      ],
+      "role": "allround",
+      "score": 0.678,
+      "surface": "road",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "letzelu"
+    },
+    {
+      "buildTags": [],
+      "carId": "2025-ford-mustang-gtd",
+      "categories": [
+        "meta"
+      ],
+      "class": "S1",
+      "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-a5374cb244",
       "metaRank": 19,
@@ -182,12 +239,12 @@
             "Tuner": "VF Tnhem",
             "fill": "FF7030A0"
           },
-          "row": 1633,
+          "row": 1646,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.616,
+      "score": 0.614,
       "surface": "road",
       "tier": "t0.5",
       "tierSource": "meta-table",
@@ -200,7 +257,7 @@
         "meta"
       ],
       "class": "S1",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-ad5158c426",
       "metaRank": 19,
@@ -218,12 +275,12 @@
             "Tuner": "zombiejesus52",
             "fill": "FF7030A0"
           },
-          "row": 1634,
+          "row": 1647,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.616,
+      "score": 0.614,
       "surface": "road",
       "tier": "t0.5",
       "tierSource": "meta-table",
@@ -236,7 +293,7 @@
         "meta"
       ],
       "class": "S1",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-c44c2c6172",
       "metaRank": 19,
@@ -254,12 +311,12 @@
             "Tuner": "K1Z Bard",
             "fill": "FF7030A0"
           },
-          "row": 1632,
+          "row": 1645,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.616,
+      "score": 0.614,
       "surface": "road",
       "tier": "t0.5",
       "tierSource": "meta-table",
@@ -382,7 +439,7 @@
         "meta"
       ],
       "class": "S1",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "credited": true,
       "difficulty": "very-easy",
       "drivetrain": "AWD",
@@ -409,7 +466,7 @@
         }
       ],
       "role": "allround",
-      "score": 0.664,
+      "score": 0.678,
       "shareCode": "760277793",
       "surface": "road",
       "tier": "t0.5",

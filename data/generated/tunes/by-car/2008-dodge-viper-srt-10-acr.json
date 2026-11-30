@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-24T10:57:36.456Z",
+  "generatedAt": "2026-11-30T11:38:51.717Z",
   "items": [
     {
       "buildTags": [],
@@ -23,7 +23,7 @@
             "Tuner": "TheDannny",
             "fill": "FFFF0000"
           },
-          "row": 1319,
+          "row": 1332,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -46,7 +46,7 @@
       "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-353abaa651",
-      "metaRank": 16,
+      "metaRank": 3,
       "name": "Road AWD Full Aero Grip",
       "observations": [
         {
@@ -61,14 +61,14 @@
             "Tuner": "LogikJ",
             "fill": "FF7030A0"
           },
-          "row": 1328,
+          "row": 1341,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.626,
+      "score": 0.652,
       "surface": "road",
-      "tier": "t0.5",
+      "tier": "meta",
       "tierSource": "meta-table",
       "tunerId": "logikj"
     },
@@ -87,16 +87,16 @@
       "id": "nc-5be177e171",
       "lapRefs": [
         {
-          "time": "54.3",
+          "time": "54.2",
           "track": "Shirakawa"
         }
       ],
-      "metaNotes": "白川 54.3",
+      "metaNotes": "白川 54.2",
       "metaNotesI18n": {
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 16,
+      "metaRank": 3,
       "name": "Road Handling Shirakawa 54.5 Clean",
       "observations": [
         {
@@ -121,9 +121,9 @@
         }
       ],
       "role": "allround",
-      "score": 0.693,
+      "score": 0.725,
       "surface": "road",
-      "tier": "t0.5",
+      "tier": "meta",
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "letzelu"
@@ -138,7 +138,7 @@
       "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-675bbff37e",
-      "metaRank": 16,
+      "metaRank": 3,
       "name": "2.1G Sprint Allrounder V1",
       "observations": [
         {
@@ -153,14 +153,14 @@
             "Tuner": "SlowBakedPanda",
             "fill": "FF7030A0"
           },
-          "row": 1330,
+          "row": 1343,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.626,
+      "score": 0.652,
       "surface": "road",
-      "tier": "t0.5",
+      "tier": "meta",
       "tierSource": "meta-table",
       "tunerId": "slowbakedpanda"
     },
@@ -172,51 +172,9 @@
       ],
       "class": "S1",
       "confidence": 0.95,
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-701461f05b",
-      "lapRefs": [
-        {
-          "time": "54.3",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川 54.3",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 16,
-      "name": "S1 road AWD",
-      "observations": [
-        {
-          "raw": {},
-          "row": 35,
-          "sourceId": "noa-miyako",
-          "tab": "s1-road"
-        }
-      ],
-      "role": "allround",
-      "score": 0.677,
-      "surface": "road",
-      "tier": "t0.5",
-      "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "noa-seako"
-    },
-    {
-      "buildTags": [],
-      "carId": "2008-dodge-viper-srt-10-acr",
-      "categories": [
-        "meta"
-      ],
-      "class": "S1",
-      "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-7b940f9761",
-      "metaRank": 16,
+      "metaRank": 3,
       "name": "VV10 Allround META Shirakawa 54.6 V2",
       "observations": [
         {
@@ -231,14 +189,14 @@
             "Tuner": "ZVTCJAU",
             "fill": "FF7030A0"
           },
-          "row": 1332,
+          "row": 1345,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.626,
+      "score": 0.652,
       "surface": "road",
-      "tier": "t0.5",
+      "tier": "meta",
       "tierSource": "meta-table",
       "tunerId": "zvtcjau"
     },
@@ -257,29 +215,29 @@
       "id": "nc-7c83a8c190",
       "lapRefs": [
         {
-          "time": "54.3",
+          "time": "54.2",
           "track": "Shirakawa"
         }
       ],
-      "metaNotes": "白川 54.3",
+      "metaNotes": "白川 54.2",
       "metaNotesI18n": {
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 16,
+      "metaRank": 3,
       "name": "S1 road AWD",
       "observations": [
         {
           "raw": {},
-          "row": 35,
+          "row": 8,
           "sourceId": "noa-miyako",
           "tab": "s1-road"
         }
       ],
       "role": "allround",
-      "score": 0.677,
+      "score": 0.708,
       "surface": "road",
-      "tier": "t0.5",
+      "tier": "meta",
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "msr-sam"
@@ -311,7 +269,7 @@
             "Tuner": "giron228",
             "fill": "FFFF0000"
           },
-          "row": 1325,
+          "row": 1338,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -332,7 +290,7 @@
       "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-9454fbd257",
-      "metaRank": 16,
+      "metaRank": 3,
       "name": "S1 Road AWD Allround Strong",
       "observations": [
         {
@@ -347,14 +305,14 @@
             "Tuner": "LogikJ",
             "fill": "FF7030A0"
           },
-          "row": 1329,
+          "row": 1342,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.626,
+      "score": 0.652,
       "surface": "road",
-      "tier": "t0.5",
+      "tier": "meta",
       "tierSource": "meta-table",
       "tunerId": "logikj"
     },
@@ -368,7 +326,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-9ad47c3fbc",
-      "metaRank": 46,
+      "metaRank": 47,
       "name": "Dirt Handling META V1",
       "observations": [
         {
@@ -383,7 +341,7 @@
             "Tuner": "ZVTCJAU",
             "fill": "FFFF0000"
           },
-          "row": 1320,
+          "row": 1333,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -416,7 +374,7 @@
             "Tuner": "Cast Haste",
             "fill": "FFFF0000"
           },
-          "row": 1318,
+          "row": 1331,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -426,6 +384,48 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "cast-haste"
+    },
+    {
+      "buildTags": [],
+      "carId": "2008-dodge-viper-srt-10-acr",
+      "categories": [
+        "meta"
+      ],
+      "class": "S1",
+      "confidence": 0.95,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-afa9ef8730",
+      "lapRefs": [
+        {
+          "time": "54.2",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 54.2",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 3,
+      "name": "S1 road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 8,
+          "sourceId": "noa-miyako",
+          "tab": "s1-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.708,
+      "surface": "road",
+      "tier": "meta",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "noa-miyako"
     },
     {
       "buildTags": [
@@ -440,7 +440,7 @@
       "confidence": 0.95,
       "drivetrain": "RWD",
       "id": "nc-ba981a5698",
-      "metaRank": 16,
+      "metaRank": 3,
       "name": "Purist Road | 17.6 Legend Island",
       "observations": [
         {
@@ -455,14 +455,14 @@
             "Tuner": "DRX Q3",
             "fill": "FF7030A0"
           },
-          "row": 1333,
+          "row": 1346,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.626,
+      "score": 0.652,
       "surface": "road",
-      "tier": "t0.5",
+      "tier": "meta",
       "tierSource": "meta-table",
       "tunerId": "drx-q3"
     },
@@ -480,16 +480,16 @@
       "id": "nc-c221249f27",
       "lapRefs": [
         {
-          "time": "54.3",
+          "time": "54.2",
           "track": "Shirakawa"
         }
       ],
-      "metaNotes": "白川 54.3",
+      "metaNotes": "白川 54.2",
       "metaNotesI18n": {
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 16,
+      "metaRank": 3,
       "name": "Road Allround 54.5 Shirakawa Clean",
       "observations": [
         {
@@ -504,15 +504,15 @@
             "Tuner": "LetzeLU",
             "fill": "FF7030A0"
           },
-          "row": 1327,
+          "row": 1340,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
       "role": "allround",
-      "score": 0.704,
+      "score": 0.735,
       "surface": "road",
-      "tier": "t0.5",
+      "tier": "meta",
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "letzelu"
@@ -532,16 +532,16 @@
       "id": "nc-c28db79159",
       "lapRefs": [
         {
-          "time": "54.3",
+          "time": "54.2",
           "track": "Shirakawa"
         }
       ],
-      "metaNotes": "白川 54.3",
+      "metaNotes": "白川 54.2",
       "metaNotesI18n": {
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 16,
+      "metaRank": 3,
       "name": "Road Handling Meta",
       "observations": [
         {
@@ -560,15 +560,15 @@
             "Tune": "LetzeLU",
             "Tune Name": "Road Handling Meta"
           },
-          "row": 29,
+          "row": 31,
           "sourceId": "letzelu-shirakawa",
           "tab": "s1-800"
         }
       ],
       "role": "allround",
-      "score": 0.693,
+      "score": 0.725,
       "surface": "road",
-      "tier": "t0.5",
+      "tier": "meta",
       "tierSource": "meta-table",
       "tires": "super-slick",
       "tunerId": "letzelu"
@@ -599,7 +599,7 @@
             "Tuner": "LetzeLU",
             "fill": "FFFF0000"
           },
-          "row": 1323,
+          "row": 1336,
           "sourceId": "kleis",
           "tab": "fh6"
         },
@@ -641,7 +641,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-f15ac2b4ef",
-      "metaRank": 46,
+      "metaRank": 47,
       "name": "A Dirt Boogie Woogie",
       "observations": [
         {
@@ -656,7 +656,7 @@
             "Tuner": "ATK Mang0",
             "fill": "FFFF0000"
           },
-          "row": 1316,
+          "row": 1329,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -677,7 +677,7 @@
       "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-f265069715",
-      "metaRank": 16,
+      "metaRank": 3,
       "name": "Alter Rim",
       "observations": [
         {
@@ -692,14 +692,14 @@
             "Tuner": "ZVTCJAU",
             "fill": "FF7030A0"
           },
-          "row": 1331,
+          "row": 1344,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.626,
+      "score": 0.652,
       "surface": "road",
-      "tier": "t0.5",
+      "tier": "meta",
       "tierSource": "meta-table",
       "tunerId": "zvtcjau"
     },
@@ -725,7 +725,7 @@
             "Tuner": "Cast Haste",
             "fill": "FFFF0000"
           },
-          "row": 1317,
+          "row": 1330,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -774,7 +774,7 @@
             "Tuner": "K1Z Bard",
             "fill": "FFFF0000"
           },
-          "row": 1322,
+          "row": 1335,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -797,7 +797,7 @@
       "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-fa46fab60a",
-      "metaRank": 16,
+      "metaRank": 3,
       "name": ":)",
       "observations": [
         {
@@ -812,14 +812,14 @@
             "Tuner": "Aeroplane7616",
             "fill": "FF7030A0"
           },
-          "row": 1326,
+          "row": 1339,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.626,
+      "score": 0.652,
       "surface": "road",
-      "tier": "t0.5",
+      "tier": "meta",
       "tierSource": "meta-table",
       "tunerId": "aeroplane7616"
     },
@@ -868,7 +868,7 @@
             "Tuner": "Cirno1X",
             "fill": "FFFF0000"
           },
-          "row": 1321,
+          "row": 1334,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -964,7 +964,7 @@
         "en": "Very strong handling; an edge on the tarmac sections.",
         "pt-br": "Muito bom nas curvas; vantagem nos trechos de asfalto."
       },
-      "metaRank": 46,
+      "metaRank": 47,
       "name": "A Dirt Grip Meta",
       "observations": [
         {
@@ -994,7 +994,7 @@
       "createdAt": "2026-06-28",
       "drivetrain": "AWD",
       "id": "sc-762849256",
-      "metaRank": 46,
+      "metaRank": 47,
       "name": "A700 Dirt or Road - Strong on Both",
       "notes": "Online, Rivals - Very strong grip/pace on dirt and road, can be used for either equally",
       "observations": [
@@ -1010,7 +1010,7 @@
             "Tuner": "LogikJ",
             "fill": "FFFF0000"
           },
-          "row": 1324,
+          "row": 1337,
           "sourceId": "kleis",
           "tab": "fh6"
         },
@@ -1042,16 +1042,16 @@
       "id": "sc-844085233",
       "lapRefs": [
         {
-          "time": "54.3",
+          "time": "54.2",
           "track": "Shirakawa"
         }
       ],
-      "metaNotes": "白川 54.3",
+      "metaNotes": "白川 54.2",
       "metaNotesI18n": {
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 16,
+      "metaRank": 3,
       "name": "S1 Handling-Allround",
       "observations": [
         {
@@ -1062,10 +1062,10 @@
         }
       ],
       "role": "allround",
-      "score": 0.693,
+      "score": 0.725,
       "shareCode": "844085233",
       "surface": "road",
-      "tier": "t0.5",
+      "tier": "meta",
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "letzelu"
@@ -1084,16 +1084,16 @@
       "id": "sc-978997490",
       "lapRefs": [
         {
-          "time": "54.3",
+          "time": "54.2",
           "track": "Shirakawa"
         }
       ],
-      "metaNotes": "白川 54.3",
+      "metaNotes": "白川 54.2",
       "metaNotesI18n": {
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 16,
+      "metaRank": 3,
       "name": "S1 road",
       "observations": [
         {
@@ -1104,10 +1104,10 @@
         }
       ],
       "role": "allround",
-      "score": 0.704,
+      "score": 0.735,
       "shareCode": "978997490",
       "surface": "road",
-      "tier": "t0.5",
+      "tier": "meta",
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "letzelu"

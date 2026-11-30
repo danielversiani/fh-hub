@@ -1,6 +1,45 @@
 {
-  "generatedAt": "2026-11-21T11:06:18.277Z",
+  "generatedAt": "2026-11-29T19:15:39.233Z",
   "items": [
+    {
+      "buildTags": [],
+      "carId": "1989-nissan-s-cargo",
+      "categories": [
+        "off-meta",
+        "meme"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-315e91c7bd",
+      "lapRefs": [
+        {
+          "time": "1:10.8",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:10.8 全段加速一般 高速弯很快 偏抓地 车尾可能甩",
+      "metaRank": 43,
+      "name": "B dirt AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 90,
+          "sourceId": "noa-miyako",
+          "tab": "b-dirt"
+        }
+      ],
+      "role": "handling",
+      "score": 0.62,
+      "surface": "dirt",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
+    },
     {
       "buildTags": [],
       "carId": "1989-nissan-s-cargo",
@@ -91,7 +130,7 @@
             "Tuner": "QuasarPole",
             "fill": "FFED7D31"
           },
-          "row": 477,
+          "row": 481,
           "sourceId": "kleis",
           "tab": "fh6"
         }

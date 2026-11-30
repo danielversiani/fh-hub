@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-24T10:57:36.456Z",
+  "generatedAt": "2026-11-30T11:38:51.717Z",
   "items": [
     {
       "buildTags": [],
@@ -23,7 +23,7 @@
             "Tuner": "koeseg",
             "fill": "FFFF0000"
           },
-          "row": 954,
+          "row": 966,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -59,12 +59,12 @@
             "Tuner": "VNX Ardent",
             "fill": "FF7030A0"
           },
-          "row": 959,
+          "row": 971,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.562,
+      "score": 0.572,
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
@@ -92,7 +92,7 @@
             "Tuner": "Cirno1X",
             "fill": "FFFF0000"
           },
-          "row": 953,
+          "row": 965,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -125,7 +125,7 @@
             "Tuner": "K1Z Bard",
             "fill": "FFFF0000"
           },
-          "row": 955,
+          "row": 967,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -163,7 +163,7 @@
             "Tune": "LetzeLU",
             "Tune Name": "Road Allround 1:00.0 Shira Clean"
           },
-          "row": 14,
+          "row": 15,
           "sourceId": "letzelu-shirakawa",
           "tab": "a700"
         }
@@ -200,16 +200,88 @@
             "Tuner": "Destrukdi",
             "fill": "FF7030A0"
           },
-          "row": 957,
+          "row": 969,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.562,
+      "score": 0.572,
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "destrukdi"
+    },
+    {
+      "buildTags": [],
+      "carId": "2016-audi-r8-v10-plus",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "S1",
+      "confidence": 0.95,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "engine": "5.2L V10 LMS",
+      "id": "nc-51b0e81594",
+      "lapRefs": [
+        {
+          "time": "54.9",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 54.9",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 34,
+      "name": "Road Allround 54.7 Shira Clean",
+      "observations": [
+        {
+          "raw": {
+            "Car": "2016 Audi R8 V10 plus",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "Road Allround 54.7 Shira Clean",
+            "Tuner": "LetzeLU",
+            "fill": "FF7030A0"
+          },
+          "row": 970,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        },
+        {
+          "raw": {
+            "Aero": "FA",
+            "Build": "Balanced",
+            "Car": "Audi R8 V10 Plus 16'",
+            "Difficulty": "Very Easy",
+            "Driver": "LetzeLU",
+            "Drivetrain": "AWD",
+            "Engine": "5.2L V10 LMS",
+            "Laptime": "0:54.752",
+            "Notes": "",
+            "Tier": "Offmeta < 55.000",
+            "Tires": "Rally",
+            "Tune": "LetzeLU",
+            "Tune Name": "Road Allround 54.7 Shira Clean"
+          },
+          "row": 27,
+          "sourceId": "letzelu-shirakawa",
+          "tab": "s1-800"
+        }
+      ],
+      "role": "allround",
+      "score": 0.703,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "letzelu"
     },
     {
       "buildTags": [],
@@ -233,7 +305,7 @@
             "Tuner": "TNR MaksJaga",
             "fill": "FF7030A0"
           },
-          "row": 956,
+          "row": 968,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -243,78 +315,6 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "tnr-maksjaga"
-    },
-    {
-      "buildTags": [],
-      "carId": "2016-audi-r8-v10-plus",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "S1",
-      "confidence": 0.95,
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "engine": "5.2L V10 LMS",
-      "id": "nc-cbce27cff7",
-      "lapRefs": [
-        {
-          "time": "54.9",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川 54.9",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 34,
-      "name": "Road Allround 54.9 Shirakawa Clean",
-      "observations": [
-        {
-          "raw": {
-            "Car": "2016 Audi R8 V10 plus",
-            "Comment": "",
-            "Design": "",
-            "Designer": "",
-            "Drivetrain": "AWD",
-            "Terrain": "Road",
-            "Tune": "Road Allround 54.9 Shirakawa Clean",
-            "Tuner": "LetzeLU",
-            "fill": "FF7030A0"
-          },
-          "row": 958,
-          "sourceId": "kleis",
-          "tab": "fh6"
-        },
-        {
-          "raw": {
-            "Aero": "FA",
-            "Build": "Balanced",
-            "Car": "Audi R8 V10 Plus",
-            "Difficulty": "Very Easy",
-            "Driver": "LetzeLU",
-            "Drivetrain": "AWD",
-            "Engine": "5.2L V10 LMS",
-            "Laptime": "0:54.969",
-            "Notes": "",
-            "Tier": "Offmeta < 55.000",
-            "Tires": "Rally",
-            "Tune": "LetzeLU",
-            "Tune Name": "Road Allround 54.9 Shirakawa Clean"
-          },
-          "row": 33,
-          "sourceId": "letzelu-shirakawa",
-          "tab": "s1-800"
-        }
-      ],
-      "role": "allround",
-      "score": 0.69,
-      "surface": "road",
-      "tier": "t1",
-      "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "letzelu"
     },
     {
       "buildTags": [],
@@ -335,7 +335,7 @@
           "tab": "horizon-6"
         }
       ],
-      "score": 0.552,
+      "score": 0.562,
       "shareCode": "114373165",
       "surface": "road",
       "tier": "t1",
@@ -388,7 +388,7 @@
       ],
       "recommended": true,
       "role": "allround",
-      "score": 0.618,
+      "score": 0.628,
       "shareCode": "583841781",
       "surface": "road",
       "tier": "t1",

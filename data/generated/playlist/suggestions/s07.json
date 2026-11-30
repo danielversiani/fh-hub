@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-18T21:58:38.004Z",
+  "generatedAt": "2026-11-30T11:38:51.717Z",
   "items": [
     {
       "carId": "2016-honda-s2260-alpha",
@@ -24,7 +24,7 @@
     {
       "carId": "2025-ford-mustang-gtd",
       "category": "meta",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "eventId": "s07--monthly-rivals--edo-circuit",
       "origin": "rules",
       "reasons": [
@@ -34,16 +34,24 @@
             "source": "noa-miyako",
             "tier": "t0.5"
           }
+        },
+        {
+          "key": "reason.laptime",
+          "params": {
+            "class": "S1",
+            "rank": 14,
+            "track": "Shirakawa"
+          }
         }
       ],
-      "score": 0.664,
+      "score": 0.678,
       "seasonId": "s07",
       "tuneId": "sc-760277793"
     },
     {
       "carId": "2025-ford-mustang-gtd",
       "category": "purist",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "eventId": "s07--monthly-rivals--edo-circuit",
       "needsGamertagSearch": true,
       "origin": "rules",
@@ -56,10 +64,18 @@
           }
         },
         {
+          "key": "reason.laptime",
+          "params": {
+            "class": "S1",
+            "rank": 14,
+            "track": "Shirakawa"
+          }
+        },
+        {
           "key": "reason.purist"
         }
       ],
-      "score": 0.616,
+      "score": 0.614,
       "seasonId": "s07",
       "tuneId": "nc-2905de7f97"
     }

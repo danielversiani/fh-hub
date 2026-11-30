@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-25T23:39:04.906Z",
+  "generatedAt": "2026-11-30T11:38:51.717Z",
   "items": [
     {
       "after": "32 Narai",
@@ -55590,6 +55590,687 @@
       },
       "kind": "added",
       "sourceId": "forza-paddock",
+      "surface": "road"
+    },
+    {
+      "after": "t0.5",
+      "at": "2026-11-26T08:23:02.249Z",
+      "carId": "1970-datsun-510",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|1970-datsun-510|B|dirt",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "B dirt AWD",
+      "at": "2026-11-26T08:23:02.249Z",
+      "carId": "1970-datsun-510",
+      "class": "B",
+      "entity": {
+        "id": "nc-eaf6aea49c",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "Seasonal TRIAL Purist Top 1%",
+      "at": "2026-11-26T08:23:02.249Z",
+      "carId": "2022-toyota-gr86",
+      "class": "A",
+      "entity": {
+        "id": "sc-164016935",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "forza-paddock",
+      "surface": "road"
+    },
+    {
+      "after": "Purist",
+      "at": "2026-11-26T08:23:02.249Z",
+      "carId": "2005-ford-gt",
+      "class": "A",
+      "entity": {
+        "id": "sc-407002704",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "forza-paddock",
+      "surface": "road"
+    },
+    {
+      "after": "Purist/Touge",
+      "at": "2026-11-26T08:23:02.249Z",
+      "carId": "2022-toyota-gr86",
+      "class": "B",
+      "entity": {
+        "id": "sc-680790287",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "forza-paddock",
+      "surface": "road"
+    },
+    {
+      "after": "t0.5",
+      "at": "2026-11-26T19:02:35.453Z",
+      "before": "meta",
+      "carId": "1964-chevrolet-impala-super-sport-409",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|1964-chevrolet-impala-super-sport-409|A|cross-country",
+        "type": "meta-ranking"
+      },
+      "kind": "tier-down",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country"
+    },
+    {
+      "after": "t0.5",
+      "at": "2026-11-26T19:02:35.453Z",
+      "carId": "1966-hillman-imp",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|1966-hillman-imp|B|dirt",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "t2",
+      "at": "2026-11-26T19:02:35.453Z",
+      "carId": "1966-hillman-imp",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|1966-hillman-imp|B|road",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "t1",
+      "at": "2026-11-26T19:02:35.453Z",
+      "before": "t0.5",
+      "carId": "2022-ford-f-150-lightning",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|2022-ford-f-150-lightning|A|cross-country",
+        "type": "meta-ranking"
+      },
+      "kind": "tier-down",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country"
+    },
+    {
+      "after": "t0.5",
+      "at": "2026-11-26T19:02:35.453Z",
+      "before": "meta",
+      "carId": "2025-bentley-continental-gt-speed",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|2025-bentley-continental-gt-speed|A|cross-country",
+        "type": "meta-ranking"
+      },
+      "kind": "tier-down",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country"
+    },
+    {
+      "after": "t1",
+      "at": "2026-11-26T19:02:35.453Z",
+      "carId": "2025-porsche-macan-gts",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|2025-porsche-macan-gts|A|cross-country",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country"
+    },
+    {
+      "after": "t1.5",
+      "at": "2026-11-26T19:02:35.453Z",
+      "carId": "2025-porsche-macan-gts",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|2025-porsche-macan-gts|A|road",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "A cross-country AWD",
+      "at": "2026-11-26T19:02:35.453Z",
+      "carId": "2025-porsche-macan-gts",
+      "class": "A",
+      "entity": {
+        "id": "nc-6781b9cee1",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2026-11-26T19:02:35.453Z",
+      "carId": "1966-hillman-imp",
+      "class": "B",
+      "entity": {
+        "id": "nc-c9a4d7dc31",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B road RWD",
+      "at": "2026-11-26T19:02:35.453Z",
+      "carId": "1965-alfa-romeo-giulia-sprint-gta-stradale",
+      "class": "B",
+      "entity": {
+        "id": "nc-cb714e8025",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "A road AWD",
+      "at": "2026-11-26T19:02:35.453Z",
+      "carId": "2025-porsche-macan-gts",
+      "class": "A",
+      "entity": {
+        "id": "nc-f0e351c1c7",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B dirt AWD",
+      "at": "2026-11-26T19:02:35.453Z",
+      "carId": "1966-hillman-imp",
+      "class": "B",
+      "entity": {
+        "id": "nc-f879117937",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "t1",
+      "at": "2026-11-27T19:58:55.023Z",
+      "carId": "2025-porsche-macan-gts",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|2025-porsche-macan-gts|A|dirt",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "t1",
+      "at": "2026-11-27T19:58:55.023Z",
+      "carId": "2025-porsche-macan-gts",
+      "class": "S1",
+      "entity": {
+        "id": "noa-miyako|2025-porsche-macan-gts|S1|cross-country",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country"
+    },
+    {
+      "after": "S1 cross-country AWD",
+      "at": "2026-11-27T19:58:55.023Z",
+      "carId": "2025-porsche-macan-gts",
+      "class": "S1",
+      "entity": {
+        "id": "nc-6334d32116",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country"
+    },
+    {
+      "after": "A dirt AWD",
+      "at": "2026-11-27T19:58:55.023Z",
+      "carId": "2025-porsche-macan-gts",
+      "class": "A",
+      "entity": {
+        "id": "nc-89cf085538",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "B Dirt OffMeta (High 55s Sekibe)",
+      "at": "2026-11-28T02:43:12.536Z",
+      "carId": "1966-hillman-imp",
+      "class": "B",
+      "entity": {
+        "id": "nc-007b1d934d",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "dirt"
+    },
+    {
+      "after": "purist",
+      "at": "2026-11-28T02:43:12.536Z",
+      "carId": "1968-alfa-romeo-autodelta-tipo-33-2-daytona",
+      "class": "A",
+      "entity": {
+        "id": "nc-01014a35de",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "road"
+    },
+    {
+      "after": "purist",
+      "at": "2026-11-28T02:43:12.536Z",
+      "carId": "1995-mitsubishi-lancer-evolution-iii-gsr",
+      "class": "A",
+      "entity": {
+        "id": "nc-5a0baa606c",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "road"
+    },
+    {
+      "after": "B Dirt Meta - British Honda Beat",
+      "at": "2026-11-28T02:43:12.536Z",
+      "carId": "1966-hillman-imp",
+      "class": "B",
+      "entity": {
+        "id": "nc-7e9d74f50b",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "dirt"
+    },
+    {
+      "after": "B Class Road Purist Stock Look | ~1:07 Shirakawa",
+      "at": "2026-11-28T02:43:12.536Z",
+      "carId": "2025-porsche-macan-gts",
+      "class": "B",
+      "entity": {
+        "id": "nc-ab4477a481",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "road"
+    },
+    {
+      "after": "midly interesting purist",
+      "at": "2026-11-28T02:43:12.536Z",
+      "carId": "1994-nissan-fairlady-z-version-s-twin-turbo",
+      "class": "A",
+      "entity": {
+        "id": "nc-b3ebf2f9e9",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "road"
+    },
+    {
+      "after": "Purist Widefella",
+      "at": "2026-11-28T11:49:49.302Z",
+      "carId": "1966-hillman-imp",
+      "class": "B",
+      "entity": {
+        "id": "nc-73d1b6cdc4",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "road"
+    },
+    {
+      "after": "S2 road AWD",
+      "at": "2026-11-28T11:49:49.302Z",
+      "carId": "1990-honda-19-101-motorsport-crx-wtac",
+      "class": "S2",
+      "entity": {
+        "id": "nc-7cafbe44b1",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "A road AWD",
+      "at": "2026-11-28T11:49:49.302Z",
+      "carId": "2010-lamborghini-murcielago-lp-670-4-sv",
+      "class": "A",
+      "entity": {
+        "id": "nc-ed795d40f7",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "t1",
+      "at": "2026-11-29T10:27:16.719Z",
+      "before": "t2",
+      "carId": "1989-nissan-pao",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|1989-nissan-pao|B|dirt",
+        "type": "meta-ranking"
+      },
+      "kind": "tier-up",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "t1",
+      "at": "2026-11-29T10:27:16.719Z",
+      "carId": "1989-nissan-s-cargo",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|1989-nissan-s-cargo|B|dirt",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "meta",
+      "at": "2026-11-29T10:27:16.719Z",
+      "before": "t0.5",
+      "carId": "2008-dodge-viper-srt-10-acr",
+      "class": "S1",
+      "entity": {
+        "id": "noa-miyako|2008-dodge-viper-srt-10-acr|S1|road",
+        "type": "meta-ranking"
+      },
+      "kind": "tier-up",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B dirt AWD",
+      "at": "2026-11-29T10:27:16.719Z",
+      "carId": "1989-nissan-s-cargo",
+      "class": "B",
+      "entity": {
+        "id": "nc-315e91c7bd",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "at": "2026-11-29T10:27:16.719Z",
+      "before": "S1 road AWD",
+      "carId": "2008-dodge-viper-srt-10-acr",
+      "class": "S1",
+      "entity": {
+        "id": "nc-701461f05b",
+        "type": "tune"
+      },
+      "kind": "removed",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "S1 road AWD",
+      "at": "2026-11-29T10:27:16.719Z",
+      "carId": "2008-dodge-viper-srt-10-acr",
+      "class": "S1",
+      "entity": {
+        "id": "nc-afa9ef8730",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "A road RWD",
+      "at": "2026-11-29T19:15:39.233Z",
+      "carId": "1991-honda-beat",
+      "class": "A",
+      "entity": {
+        "id": "nc-36ab4416d7",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "Road Purist Strong",
+      "at": "2026-11-29T19:15:39.233Z",
+      "carId": "1966-hillman-imp",
+      "class": "B",
+      "entity": {
+        "id": "nc-833f6f90a2",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "road"
+    },
+    {
+      "after": "B16 Dirt Allround OFFMETA Sunflower 03.6 A/M",
+      "at": "2026-11-30T01:26:46.756Z",
+      "carId": "1994-subaru-vivio-rx-r",
+      "class": "B",
+      "entity": {
+        "id": "nc-3bfe7f8fb9",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "dirt"
+    },
+    {
+      "after": "B Road Grip Shirakawa 1:06.4",
+      "at": "2026-11-30T01:26:46.756Z",
+      "carId": "1994-subaru-vivio-rx-r",
+      "class": "B",
+      "entity": {
+        "id": "nc-5ab4890eaf",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "road"
+    },
+    {
+      "after": "Wingardium VIVIO-SA",
+      "at": "2026-11-30T01:26:46.756Z",
+      "carId": "1994-subaru-vivio-rx-r",
+      "class": "B",
+      "entity": {
+        "id": "nc-71b6c0d81f",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": null
+    },
+    {
+      "after": "B Road Strong",
+      "at": "2026-11-30T01:26:46.756Z",
+      "carId": "1994-subaru-vivio-rx-r",
+      "class": "B",
+      "entity": {
+        "id": "nc-7a8a511f11",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "road"
+    },
+    {
+      "after": "A Road RWD Powerbuild",
+      "at": "2026-11-30T01:26:46.756Z",
+      "carId": "1994-subaru-vivio-rx-r",
+      "class": "A",
+      "entity": {
+        "id": "nc-9560b48215",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "road"
+    },
+    {
+      "after": "Road Allround T1+ Shirakawa 06.1 A/M",
+      "at": "2026-11-30T01:26:46.756Z",
+      "carId": "1994-subaru-vivio-rx-r",
+      "class": "B",
+      "entity": {
+        "id": "nc-a2738f517c",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "road"
+    },
+    {
+      "after": "Road Allround 54.9 Shirakawa",
+      "at": "2026-11-30T11:38:51.717Z",
+      "carId": "2018-lotus-exige-cup-430",
+      "class": "S1",
+      "entity": {
+        "id": "nc-144b768b4c",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "letzelu-shirakawa",
+      "surface": "road"
+    },
+    {
+      "after": "Road Allround 1:00.0 Shira Clean",
+      "at": "2026-11-30T11:38:51.717Z",
+      "carId": "2022-cadillac-ct4-v-blackwing",
+      "class": "A",
+      "entity": {
+        "id": "nc-22e2e19215",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "letzelu-shirakawa",
+      "surface": "road"
+    },
+    {
+      "after": "Road Allround 54.9 Shira Clean",
+      "at": "2026-11-30T11:38:51.717Z",
+      "carId": "2020-audi-r8-v10-performance",
+      "class": "S1",
+      "entity": {
+        "id": "nc-3740f856ea",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "road"
+    },
+    {
+      "after": "Road Allround 54.7 Shira Clean",
+      "at": "2026-11-30T11:38:51.717Z",
+      "carId": "2016-audi-r8-v10-plus",
+      "class": "S1",
+      "entity": {
+        "id": "nc-51b0e81594",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "road"
+    },
+    {
+      "after": "Road Allround 54.6 Shira Clean",
+      "at": "2026-11-30T11:38:51.717Z",
+      "carId": "2025-ford-mustang-gtd",
+      "class": "S1",
+      "entity": {
+        "id": "nc-74c2380153",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "letzelu-shirakawa",
+      "surface": "road"
+    },
+    {
+      "after": "FWD Road | K20 No Aero",
+      "at": "2026-11-30T11:38:51.717Z",
+      "carId": "2008-renault-megane-r26-r",
+      "class": "B",
+      "entity": {
+        "id": "nc-9d136568cb",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "road"
+    },
+    {
+      "at": "2026-11-30T11:38:51.717Z",
+      "before": "Road Allround 54.9 Shirakawa Clean",
+      "carId": "2016-audi-r8-v10-plus",
+      "class": "S1",
+      "entity": {
+        "id": "nc-cbce27cff7",
+        "type": "tune"
+      },
+      "kind": "removed",
+      "sourceId": "kleis",
+      "surface": "road"
+    },
+    {
+      "at": "2026-11-30T11:38:51.717Z",
+      "before": "Road Allround 55.1 Shira Clean",
+      "carId": "2020-audi-r8-v10-performance",
+      "class": "S1",
+      "entity": {
+        "id": "nc-d68f0cd1e9",
+        "type": "tune"
+      },
+      "kind": "removed",
+      "sourceId": "letzelu-shirakawa",
       "surface": "road"
     }
   ],

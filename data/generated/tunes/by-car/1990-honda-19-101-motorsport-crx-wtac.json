@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-24T10:57:36.456Z",
+  "generatedAt": "2026-11-30T11:38:51.717Z",
   "items": [
     {
       "buildTags": [],
@@ -19,12 +19,12 @@
         "en": "World record at Electric Town.",
         "pt-br": "Recorde mundial no Electric Town."
       },
-      "metaRank": 7,
+      "metaRank": 8,
       "name": "S1 road FWD",
       "observations": [
         {
           "raw": {},
-          "row": 16,
+          "row": 18,
           "sourceId": "noa-miyako",
           "tab": "s1-road"
         }
@@ -47,7 +47,7 @@
       "confidence": 0.8,
       "drivetrain": "FWD",
       "id": "nc-77350776df",
-      "metaRank": 7,
+      "metaRank": 8,
       "name": "Improved build and tune",
       "observations": [
         {
@@ -62,7 +62,7 @@
             "Tuner": "QuasarPole",
             "fill": "FF7030A0"
           },
-          "row": 1707,
+          "row": 1720,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -72,6 +72,42 @@
       "tier": "meta",
       "tierSource": "meta-table",
       "tunerId": "quasarpole"
+    },
+    {
+      "buildTags": [],
+      "carId": "1990-honda-19-101-motorsport-crx-wtac",
+      "categories": [
+        "meta"
+      ],
+      "class": "S2",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-7cafbe44b1",
+      "metaNotes": "霜山世界记录 毛豆世界纪录 仅限小赛道",
+      "metaNotesI18n": {
+        "en": "World record at Shimoyama and Edamame. Short tracks only.",
+        "pt-br": "Recorde mundial em Shimoyama e em Edamame. Só para pistas curtas."
+      },
+      "metaRank": 8,
+      "name": "S2 road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 18,
+          "sourceId": "noa-miyako",
+          "tab": "s2-road"
+        }
+      ],
+      "role": "handling",
+      "score": 0.713,
+      "surface": "road",
+      "tier": "meta",
+      "tierSource": "meta-table",
+      "tires": "super-slick",
+      "tunerId": "trviis"
     },
     {
       "buildTags": [],
@@ -98,7 +134,7 @@
             "Tuner": "dalwa XII",
             "fill": "FF0070C0"
           },
-          "row": 1708,
+          "row": 1721,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -134,7 +170,7 @@
             "Tuner": "K1Z Jumpy",
             "fill": "FF0070C0"
           },
-          "row": 1711,
+          "row": 1724,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -170,7 +206,7 @@
             "Tuner": "Raceboy77",
             "fill": "FF0070C0"
           },
-          "row": 1712,
+          "row": 1725,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -242,7 +278,7 @@
             "Tuner": "K1Z Gray",
             "fill": "FF0070C0"
           },
-          "row": 1710,
+          "row": 1723,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -309,7 +345,7 @@
       "class": "S1",
       "confidence": 0.8,
       "id": "sc-518782669",
-      "metaRank": 7,
+      "metaRank": 8,
       "name": "Electric Town",
       "notes": "Circuits and handling based street tracks.",
       "observations": [
@@ -366,7 +402,7 @@
             "Tuner": "ESV Mars",
             "fill": "FF0070C0"
           },
-          "row": 1709,
+          "row": 1722,
           "sourceId": "kleis",
           "tab": "fh6"
         }
