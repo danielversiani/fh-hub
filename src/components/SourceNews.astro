@@ -1,33 +1,10 @@
 ---
-import type { Tier } from '../../pipeline/schema/enums';
 import { localePath, t, type Locale, type MessageKey } from '../i18n';
 import { ClassChip, compareTunes, NewsTunes, TierChip } from '../islands/CarCard';
 import { buildBrowseData, type BrowseTune } from '../lib/browse';
 import { maps } from '../lib/data';
 import { carCardLabels } from '../lib/labels';
-
-/** A label as the source writes it; `tier` when it is Noa Miyako's scale (coloured chip). */
-export interface NewsChip {
-  label: string;
-  tier?: Tier;
-}
-
-/** One update of a reference source, already in the source's own words. */
-export interface NewsItem {
-  carId: string;
-  cls: string | null;
-  surface: string | null;
-  date: string;
-  kind: string;
-  magnitude: number;
-  before?: NewsChip;
-  after?: NewsChip;
-  tuners?: string;
-  /** Tuners of the entry (finds the updated tune among the site's tunes). */
-  tunerIds?: readonly string[];
-  /** The tune itself, when the update is a tune added to the source. */
-  tuneId?: string;
-}
+import type { NewsItem } from '../lib/news';
 
 interface Props {
   locale: Locale;
