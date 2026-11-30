@@ -31,7 +31,9 @@ namespace ForzaPaddock.Core.Telemetry
     /// <summary>
     /// One Forza Horizon "Data Out" packet: the 324-byte Horizon "Dash" layout (Forza's published
     /// Sled + Dash format, with 12 Horizon-only bytes at 232). FH6 quirks measured by FH Companion
-    /// (MIT, see THIRD_PARTY_NOTICES): tyre temperatures are in °F, and CurrentLap stays 0 in free roam.
+    /// (MIT, see THIRD_PARTY_NOTICES): tyre temperatures are in °F; IsRaceOn is 1 in free roam too (0 only
+    /// in pause and menus); CurrentLap stays 0 in free roam; DistanceTraveled is not metres (about 5,950
+    /// per lap on any circuit, the same at the same place on every lap).
     /// </summary>
     public sealed class Packet
     {
@@ -84,8 +86,11 @@ namespace ForzaPaddock.Core.Telemetry
         /// <summary>Menus and pauses send zeroed packets: those carry no car.</summary>
         public bool HasCar => IsRaceOn && CarOrdinal != 0;
 
-        /// <summary>A timed event is running (free roam sends no race time).</summary>
-        public bool InTimedEvent => IsRaceOn && (CurrentRaceTime > 0f || CurrentLap > 0f);
+        /// <summary>
+        /// A timed event is running: the lap clock runs. Not IsRaceOn (1 in free roam too) and not the race
+        /// time (the owner saw the delta box running in free roam with it, 2026-11-27).
+        /// </summary>
+        public bool InTimedEvent => HasCar && CurrentLap > 0f;
 
         public static float FahrenheitToCelsius(float f) => (f - 32f) * 5f / 9f;
 

@@ -7,7 +7,9 @@ namespace ForzaPaddock.Core.Telemetry
 {
     /// <summary>
     /// A finished lap (circuit) or run (sprint) with every channel the 3D telemetry view draws, one
-    /// row every <see cref="Step"/> metres. Kept only on the player's PC (ADR-0025).
+    /// row every <see cref="Step"/> units of the game's DistanceTraveled (about 5,950 per lap on any
+    /// circuit: not metres; <see cref="Metres"/> is the length driven). Kept only on the player's PC
+    /// (ADR-0025).
     /// </summary>
     /// <remarks>
     /// The file format is shared with the viewer (src/telemetry3d/lap.ts): <see cref="Channels"/>
@@ -19,7 +21,10 @@ namespace ForzaPaddock.Core.Telemetry
     {
         public const float Step = 2f;
 
-        /// <summary>Column names, in order. Units: m, s, m, km/h, 0–1, -1–1, rpm, rad/s, normalised slip.</summary>
+        /// <summary>
+        /// Column names, in order. Units: d in the game's DistanceTraveled units, t in s, x/y/z in m,
+        /// km/h, 0–1, -1–1, rpm, rad/s, normalised slip.
+        /// </summary>
         public static readonly string[] ChannelNames =
         {
             "d", "t", "x", "y", "z", "speed", "throttle", "brake", "steer", "rpm", "rpmMax", "gear",
@@ -40,6 +45,21 @@ namespace ForzaPaddock.Core.Telemetry
         [DataMember(Order = 11)] public bool IsBest;
         [DataMember(Order = 12)] public List<string> Channels = new List<string>(ChannelNames);
         [DataMember(Order = 13)] public List<float[]> Samples = new List<float[]>();
+        /// <summary>The length driven, in metres, from the positions.</summary>
+        [DataMember(Order = 14)] public float Metres;
+
+        /// <summary>Metres driven along rows of channels (a jump of 50 m or more is not driving).</summary>
+        public static float PathMetres(List<float[]> rows)
+        {
+            double sum = 0;
+            for (var i = 1; i < rows.Count; i++)
+            {
+                double dx = rows[i][2] - rows[i - 1][2], dy = rows[i][3] - rows[i - 1][3], dz = rows[i][4] - rows[i - 1][4];
+                var step = Math.Sqrt(dx * dx + dy * dy + dz * dz);
+                if (step < 50) sum += step;
+            }
+            return (float)sum;
+        }
 
         /// <summary>One row of channels for a packet, at a distance and time into the lap.</summary>
         public static float[] Row(Packet p, float d, float t)
@@ -61,7 +81,8 @@ namespace ForzaPaddock.Core.Telemetry
 
         /// <summary>
         /// A file name that sorts by date and carries what the list of laps needs (car, class, kind,
-        /// time, length and start), so the list is read without opening every file.
+        /// time, length in game units and in metres, and start), so the list is read without opening
+        /// every file.
         /// </summary>
         public string FileName()
         {
@@ -70,15 +91,18 @@ namespace ForzaPaddock.Core.Telemetry
                 ? at.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture)
                 : "00000000-000000";
             var start = Samples.Count > 0 ? Samples[0] : new float[5];
-            return string.Format(CultureInfo.InvariantCulture, "{0}_{1}-{2}_{3}_{4:0.000}_d{5:0}_s{6:0}_{7:0}.json",
-                stamp, CarOrdinal, CarClass, IsLap ? "lap" : "run", Time, Distance, start[2], start[4]);
+            return string.Format(CultureInfo.InvariantCulture, "{0}_{1}-{2}_{3}_{4:0.000}_d{5:0}_m{6:0}_s{7:0}_{8:0}.json",
+                stamp, CarOrdinal, CarClass, IsLap ? "lap" : "run", Time, Distance, Metres, start[2], start[4]);
         }
 
-        /// <summary>What <see cref="FileName"/> says, or null for a name it did not make.</summary>
+        /// <summary>
+        /// What <see cref="FileName"/> says, or null for a name it did not make. Files from before
+        /// 2026-11-27 have no length in metres (0).
+        /// </summary>
         public static LapInfo? Describe(string fileName)
         {
             var m = System.Text.RegularExpressions.Regex.Match(fileName,
-                @"^(\d{8})-(\d{6})_(-?\d+)-(\d+)_(lap|run)_(\d+(?:\.\d+)?)_d(\d+)_s(-?\d+)_(-?\d+)\.json$");
+                @"^(\d{8})-(\d{6})_(-?\d+)-(\d+)_(lap|run)_(\d+(?:\.\d+)?)_d(\d+)(?:_m(\d+))?_s(-?\d+)_(-?\d+)\.json$");
             if (!m.Success) return null;
             DateTime at;
             if (!DateTime.TryParseExact(m.Groups[1].Value + m.Groups[2].Value, "yyyyMMddHHmmss", CultureInfo.InvariantCulture,
@@ -92,8 +116,9 @@ namespace ForzaPaddock.Core.Telemetry
                 isLap = m.Groups[5].Value == "lap",
                 time = double.Parse(m.Groups[6].Value, CultureInfo.InvariantCulture),
                 distance = double.Parse(m.Groups[7].Value, CultureInfo.InvariantCulture),
-                startX = double.Parse(m.Groups[8].Value, CultureInfo.InvariantCulture),
-                startZ = double.Parse(m.Groups[9].Value, CultureInfo.InvariantCulture),
+                metres = m.Groups[8].Success ? double.Parse(m.Groups[8].Value, CultureInfo.InvariantCulture) : 0,
+                startX = double.Parse(m.Groups[9].Value, CultureInfo.InvariantCulture),
+                startZ = double.Parse(m.Groups[10].Value, CultureInfo.InvariantCulture),
             };
         }
 
@@ -114,6 +139,8 @@ namespace ForzaPaddock.Core.Telemetry
         [DataMember(Order = 7)] public double distance;
         [DataMember(Order = 8)] public double startX;
         [DataMember(Order = 9)] public double startZ;
+        /// <summary>Length driven in metres; 0 for files from before 2026-11-27.</summary>
+        [DataMember(Order = 10)] public double metres;
 #pragma warning restore IDE1006
     }
 }

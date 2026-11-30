@@ -64,5 +64,8 @@ public class PacketTests
     {
         Assert.False(SyntheticDrive.Menu(10).HasCar);
         Assert.False(new Packet { IsRaceOn = true, CarOrdinal = 3 }.InTimedEvent);
+        // Free roam: the race time may run, the lap clock does not.
+        Assert.False(new Packet { IsRaceOn = true, CarOrdinal = 3, CurrentRaceTime = 812f }.InTimedEvent);
+        Assert.True(new Packet { IsRaceOn = true, CarOrdinal = 3, CurrentLap = 0.5f }.InTimedEvent);
     }
 }

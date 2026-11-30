@@ -11,6 +11,12 @@ namespace ForzaPaddock.App.Overlay
     /// Clicks go through it to the game, except while editing, when it can be dragged and resized.
     /// It is the app's own window: nothing is injected into the game.
     /// </summary>
+    /// <remarks>
+    /// Cost (owner, 2026-11-29: the game lost 15 to 20 frames a second with the app on): the box is drawn
+    /// straight into the window's own picture in memory (premultiplied, the format Windows composes), not
+    /// into a bitmap copied into a new one at every picture; and a picture the same as the one on the
+    /// screen is not sent again, so Windows does not compose the screen again for nothing.
+    /// </remarks>
     internal sealed class OverlayWindow : Form
     {
         private const int WS_EX_LAYERED = 0x80000;
@@ -26,7 +32,13 @@ namespace ForzaPaddock.App.Overlay
         private const int ResizeGrip = 18;
 
         private bool _editing;
+        // The window's picture: a section of memory GDI and GDI+ both draw in, kept between pictures.
         private Bitmap? _buffer;
+        private IntPtr _dc, _section, _previous, _bits;
+        private Size _size;
+        // The last picture put on the screen, to skip sending the same one again.
+        private byte[] _shown = new byte[0];
+        private bool _shownValid;
 
         public OverlayWindow()
         {
@@ -67,24 +79,37 @@ namespace ForzaPaddock.App.Overlay
             }
         }
 
-        /// <summary>Draws the box with <paramref name="paint"/> and puts it on screen.</summary>
+        /// <summary>The last picture drawn (premultiplied; reused for OBS when the sizes match), or null.</summary>
+        public Bitmap? Picture => _buffer;
+
+        /// <summary>Pictures sent to the screen and pictures skipped as the same as the last (for the bench).</summary>
+        public int Sent { get; private set; }
+        public int Skipped { get; private set; }
+
+        /// <summary>Draws the box with <paramref name="paint"/> and puts it on screen when it changed.</summary>
         public void Render(Action<Graphics, Rectangle> paint)
         {
             var size = ClientSize;
             if (size.Width <= 0 || size.Height <= 0) return;
-            if (_buffer == null || _buffer.Size != size)
-            {
-                _buffer?.Dispose();
-                _buffer = new Bitmap(size.Width, size.Height, PixelFormat.Format32bppArgb);
-            }
-            using (var g = Graphics.FromImage(_buffer))
+            if (!Allocate(size)) return;
+            using (var g = Graphics.FromImage(_buffer!))
             {
                 g.Clear(Color.Transparent);
                 g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
                 g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
                 paint(g, new Rectangle(Point.Empty, size));
             }
-            Present(_buffer);
+            GdiFlush();
+            var length = _size.Width * 4 * _size.Height;
+            if (_shownValid && memcmp(_bits, _shown, (UIntPtr)length) == 0)
+            {
+                Skipped++;
+                return;
+            }
+            Marshal.Copy(_bits, _shown, 0, length);
+            _shownValid = true;
+            Present();
+            Sent++;
         }
 
         /// <summary>Keeps the box above the game, which can take the top spot when it gets focus.</summary>
@@ -92,6 +117,13 @@ namespace ForzaPaddock.App.Overlay
         {
             if (IsHandleCreated && Visible)
                 SetWindowPos(Handle, new IntPtr(-1), 0, 0, 0, 0, 0x1 | 0x2 | 0x10);
+        }
+
+        protected override void OnVisibleChanged(EventArgs e)
+        {
+            base.OnVisibleChanged(e);
+            // Shown again: the next picture goes to the screen even if it is the same as the last.
+            _shownValid = false;
         }
 
         protected override void WndProc(ref Message m)
@@ -104,40 +136,67 @@ namespace ForzaPaddock.App.Overlay
                 return;
             }
             base.WndProc(ref m);
-            if (m.Msg == WM_EXITSIZEMOVE) Placed?.Invoke(this, EventArgs.Empty);
+            if (m.Msg == WM_EXITSIZEMOVE)
+            {
+                _shownValid = false;
+                Placed?.Invoke(this, EventArgs.Empty);
+            }
         }
 
-        private void Present(Bitmap bitmap)
+        /// <summary>The picture's memory at this size, made again only when the size changes.</summary>
+        private bool Allocate(Size size)
         {
+            if (_buffer != null && _size == size) return true;
+            Free();
             var screenDc = GetDC(IntPtr.Zero);
-            var memDc = CreateCompatibleDC(screenDc);
-            var hBitmap = IntPtr.Zero;
-            var old = IntPtr.Zero;
             try
             {
-                hBitmap = bitmap.GetHbitmap(Color.FromArgb(0));
-                old = SelectObject(memDc, hBitmap);
-                var size = new SIZE { cx = bitmap.Width, cy = bitmap.Height };
-                var source = new POINT();
-                var top = new POINT { x = Left, y = Top };
-                var blend = new BLENDFUNCTION { BlendOp = 0, BlendFlags = 0, SourceConstantAlpha = 255, AlphaFormat = 1 };
-                UpdateLayeredWindow(Handle, screenDc, ref top, ref size, memDc, ref source, 0, ref blend, 2);
+                _dc = CreateCompatibleDC(screenDc);
             }
             finally
             {
                 ReleaseDC(IntPtr.Zero, screenDc);
-                if (hBitmap != IntPtr.Zero)
-                {
-                    SelectObject(memDc, old);
-                    DeleteObject(hBitmap);
-                }
-                DeleteDC(memDc);
             }
+            // Top-down rows (negative height), 32 bits a pixel: the layout a GDI+ bitmap expects.
+            var info = new BITMAPINFOHEADER { biSize = Marshal.SizeOf(typeof(BITMAPINFOHEADER)), biWidth = size.Width, biHeight = -size.Height, biPlanes = 1, biBitCount = 32 };
+            _section = CreateDIBSection(_dc, ref info, 0, out _bits, IntPtr.Zero, 0);
+            if (_section == IntPtr.Zero || _bits == IntPtr.Zero)
+            {
+                Free();
+                return false;
+            }
+            _previous = SelectObject(_dc, _section);
+            _buffer = new Bitmap(size.Width, size.Height, size.Width * 4, PixelFormat.Format32bppPArgb, _bits);
+            _size = size;
+            _shown = new byte[size.Width * 4 * size.Height];
+            _shownValid = false;
+            return true;
+        }
+
+        private void Free()
+        {
+            _buffer?.Dispose();
+            _buffer = null;
+            if (_dc != IntPtr.Zero && _previous != IntPtr.Zero) SelectObject(_dc, _previous);
+            if (_section != IntPtr.Zero) DeleteObject(_section);
+            if (_dc != IntPtr.Zero) DeleteDC(_dc);
+            _dc = _section = _previous = _bits = IntPtr.Zero;
+            _size = Size.Empty;
+            _shownValid = false;
+        }
+
+        private void Present()
+        {
+            var size = new SIZE { cx = _size.Width, cy = _size.Height };
+            var source = new POINT();
+            var top = new POINT { x = Left, y = Top };
+            var blend = new BLENDFUNCTION { BlendOp = 0, BlendFlags = 0, SourceConstantAlpha = 255, AlphaFormat = 1 };
+            UpdateLayeredWindow(Handle, IntPtr.Zero, ref top, ref size, _dc, ref source, 0, ref blend, 2);
         }
 
         protected override void Dispose(bool disposing)
         {
-            if (disposing) _buffer?.Dispose();
+            Free();
             base.Dispose(disposing);
         }
 
@@ -159,6 +218,22 @@ namespace ForzaPaddock.App.Overlay
             public byte BlendOp, BlendFlags, SourceConstantAlpha, AlphaFormat;
         }
 
+        [StructLayout(LayoutKind.Sequential)]
+        private struct BITMAPINFOHEADER
+        {
+            public int biSize;
+            public int biWidth;
+            public int biHeight;
+            public short biPlanes;
+            public short biBitCount;
+            public int biCompression;
+            public int biSizeImage;
+            public int biXPelsPerMeter;
+            public int biYPelsPerMeter;
+            public int biClrUsed;
+            public int biClrImportant;
+        }
+
         [DllImport("user32.dll", SetLastError = true)]
         private static extern bool UpdateLayeredWindow(IntPtr hwnd, IntPtr hdcDst, ref POINT pptDst, ref SIZE psize,
                                                        IntPtr hdcSrc, ref POINT pprSrc, int crKey, ref BLENDFUNCTION pblend, int dwFlags);
@@ -173,6 +248,12 @@ namespace ForzaPaddock.App.Overlay
         private static extern IntPtr CreateCompatibleDC(IntPtr hDC);
 
         [DllImport("gdi32.dll")]
+        private static extern IntPtr CreateDIBSection(IntPtr hdc, ref BITMAPINFOHEADER pbmi, uint usage, out IntPtr bits, IntPtr section, uint offset);
+
+        [DllImport("gdi32.dll")]
+        private static extern bool GdiFlush();
+
+        [DllImport("gdi32.dll")]
         private static extern bool DeleteDC(IntPtr hdc);
 
         [DllImport("gdi32.dll")]
@@ -180,6 +261,9 @@ namespace ForzaPaddock.App.Overlay
 
         [DllImport("gdi32.dll")]
         private static extern bool DeleteObject(IntPtr hObject);
+
+        [DllImport("msvcrt.dll", CallingConvention = CallingConvention.Cdecl)]
+        private static extern int memcmp(IntPtr a, byte[] b, UIntPtr count);
 
         [DllImport("user32.dll")]
         private static extern int GetWindowLong(IntPtr hWnd, int nIndex);

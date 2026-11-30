@@ -3,14 +3,21 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Globalization;
+using ForzaPaddock.Core.Catalog;
+using ForzaPaddock.Core.Presets;
+using ForzaPaddock.Core.Screens;
 using ForzaPaddock.Core.Telemetry;
 
 namespace ForzaPaddock.App.Overlay
 {
-    /// <summary>Draws each kind of box, in the site's look (graphite, lime accent, thin borders).</summary>
-    internal static class BoxPainter
+    /// <summary>
+    /// Draws each kind of box, in the site's look (graphite, lime accent, thin borders). The models of
+    /// the inputs and tyres boxes, the slip box and the ghost radar are in BoxPainter.Models.cs and
+    /// BoxPainter.Radar.cs.
+    /// </summary>
+    internal static partial class BoxPainter
     {
-        private static readonly Color Background = Color.FromArgb(225, 14, 16, 18);
+        /// <summary>The thin dividers inside a box.</summary>
         private static readonly Color Border = Color.FromArgb(60, 255, 255, 255);
         public static readonly Color Accent = Color.FromArgb(0xca, 0xff, 0x02);
         private static readonly Color Text = Color.FromArgb(0xf2, 0xf4, 0xf5);
@@ -34,28 +41,126 @@ namespace ForzaPaddock.App.Overlay
         };
 
         private static readonly Dictionary<long, Font> Fonts = new Dictionary<long, Font>();
+        private static readonly Dictionary<long, Font> DisplayFonts = new Dictionary<long, Font>();
+        private static readonly Color Clutch = Color.FromArgb(0x60, 0xA5, 0xFA);
 
-        public static void Paint(BoxKind kind, Graphics g, Rectangle r, Frame f)
+        /// <summary>Speeds in mph (the speedometer's unit choice); km/h otherwise.</summary>
+        public static bool Mph { get; set; }
+
+        /// <summary>The player's choices for what the boxes show (models, slip warnings).</summary>
+        public static BoxOptions Options { get; set; } = new BoxOptions();
+
+        /// <summary>The ghost radar's options.</summary>
+        public static ForzaPaddock.Core.Delta.GhostRadarDesign Radar { get; set; } = new ForzaPaddock.Core.Delta.GhostRadarDesign();
+
+        /// <summary>The delta bar's look: the radar takes its colours and its upper reference.</summary>
+        public static ForzaPaddock.Core.Delta.DeltaBarDesign DeltaLook { get; set; } = new ForzaPaddock.Core.Delta.DeltaBarDesign();
+
+        /// <summary>The boxes are being placed: the radar shows a made-up ghost when there is no event.</summary>
+        public static bool Editing { get; set; }
+        /// <summary>The box behind is light or missing: every text gets a dark shadow to read over the game.</summary>
+        [ThreadStatic] private static bool _shadow;
+
+        /// <param name="style">The background the player chose for the boxes (the site's dark box when null).</param>
+        /// <param name="delta">The delta bar's look (the default one when null).</param>
+        public static void Paint(BoxKind kind, Graphics g, Rectangle r, Frame f, BoxStyle? style = null, ForzaPaddock.Core.Delta.DeltaBarDesign? delta = null)
         {
-            Panel(g, r);
+            // The delta bar has its own painter and its own box.
+            if (kind == BoxKind.Delta)
+            {
+                var design = delta ?? new ForzaPaddock.Core.Delta.DeltaBarDesign();
+                DeltaBarPainter.Paint(g, r, design, ForzaPaddock.Core.Delta.DeltaBarReading.From(f.Delta, design.Top), 0.0);
+                return;
+            }
+            style = style ?? BoxStyle.Standard();
+            _shadow = style.TextNeedsShadow;
+            // The telemetry model of the inputs box has a round dial at its end: it draws its own background.
+            if (kind == BoxKind.Inputs && Options.Inputs == InputsModel.Telemetry)
+            {
+                Inputs(g, r, f, style);
+                return;
+            }
+            BoxBackground.Paint(g, new RectangleF(0f, 0f, r.Width, r.Height), style);
             switch (kind)
             {
-                case BoxKind.Delta:
-                    Delta(g, r, f);
-                    break;
                 case BoxKind.Inputs:
-                    Inputs(g, r, f);
+                    if (Options.Inputs == InputsModel.Wheel) InputsWheel(g, r, f);
+                    else InputsClassic(g, r, f);
                     break;
                 case BoxKind.Tyres:
-                    Tyres(g, r, f);
+                    if (Options.Tyres == TyresModel.Grid) Tyres(g, r, f);
+                    else TyresCar(g, r, f);
                     break;
                 case BoxKind.Slip:
                     Slip(g, r, f);
                     break;
+                case BoxKind.Radar:
+                    RadarBox(g, r, f);
+                    break;
                 case BoxKind.Car:
                     Car(g, r, f);
                     break;
+                case BoxKind.Tunes:
+                    Tunes(g, r, f.Screen);
+                    break;
+                case BoxKind.CarNotes:
+                    CarNotes(g, r, f.Screen);
+                    break;
             }
+        }
+
+        /// <summary>
+        /// What does not move in a box (titles, rings, lines) is drawn once into a picture kept for the box's
+        /// size, and copied at every picture (2026-11-29: the game lost frames with the app on). Off in the
+        /// bench, to compare.
+        /// </summary>
+        internal static bool KeepStill = true;
+
+        private sealed class Kept
+        {
+            public string Key = "";
+            public Bitmap? Picture;
+        }
+
+        private static readonly Dictionary<string, Kept> KeptLayers = new Dictionary<string, Kept>();
+
+        /// <summary>Draws a box's still part from its kept picture, made again when <paramref name="key"/> (what it shows) changes.</summary>
+        private static void DrawKept(Graphics g, string name, Rectangle r, string key, Action<Graphics> paint)
+        {
+            if (!KeepStill || !g.Transform.IsIdentity || r.Width <= 0 || r.Height <= 0)
+            {
+                paint(g);
+                return;
+            }
+            var id = name + "|" + r.Width + "x" + r.Height;
+            if (!KeptLayers.TryGetValue(id, out var kept))
+            {
+                if (KeptLayers.Count >= 8)
+                {
+                    foreach (var old in KeptLayers.Values) old.Picture?.Dispose();
+                    KeptLayers.Clear();
+                }
+                kept = new Kept();
+                KeptLayers[id] = kept;
+            }
+            if (kept.Picture == null || kept.Key != key)
+            {
+                kept.Picture?.Dispose();
+                kept.Picture = new Bitmap(r.Width, r.Height, System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
+                using (var kg = Graphics.FromImage(kept.Picture))
+                {
+                    kg.Clear(Color.Transparent);
+                    kg.SmoothingMode = g.SmoothingMode;
+                    kg.TextRenderingHint = g.TextRenderingHint;
+                    kg.TranslateTransform(-r.Left, -r.Top);
+                    paint(kg);
+                }
+                kept.Key = key;
+            }
+            var mode = g.InterpolationMode;
+            g.InterpolationMode = InterpolationMode.NearestNeighbor;
+            g.DrawImage(kept.Picture, r, 0, 0, r.Width, r.Height, GraphicsUnit.Pixel);
+            g.InterpolationMode = mode;
         }
 
         /// <summary>The editing frame: a dashed lime outline, the box name and the resize grip.</summary>
@@ -74,105 +179,118 @@ namespace ForzaPaddock.App.Overlay
                 g.FillPolygon(grip, new[] { new Point(r.Right - 2, r.Bottom - 16), new Point(r.Right - 2, r.Bottom - 2), new Point(r.Right - 16, r.Bottom - 2) });
         }
 
-        private static void Delta(Graphics g, Rectangle r, Frame f)
+        /// <summary>
+        /// The inputs box, after the owner's reference of 2026-11-28: a vertical "TELEMETRIA" label, the
+        /// last seconds of throttle (green) and brake (red), three bars for clutch, brake and throttle now,
+        /// and a round dial at the end with the gear and the speed, the steering as a white mark on its rim.
+        /// It fits any size: everything follows the box's height.
+        /// </summary>
+        private static void Inputs(Graphics g, Rectangle r, Frame f, BoxStyle style)
         {
-            var d = f.Delta;
-            var pad = Pad(r);
-            Title(g, r, T.Get("delta.title"));
-
-            var big = FontOf(r.Height * 0.40f, true);
-            string text;
-            Color color;
-            if (d.Delta.HasValue)
-            {
-                var v = d.Delta.Value;
-                text = (v >= 0 ? "+" : "−") + Math.Abs(v).ToString("0.00", CultureInfo.InvariantCulture);
-                color = Math.Abs(v) < 0.005f ? Text : v > 0 ? Bad : Good;
-            }
-            else
-            {
-                text = "—";
-                color = Muted;
-            }
-            DrawText(g, text, big, color, r.Left + pad, r.Top + r.Height * 0.26f);
-
-            var small = FontOf(r.Height * 0.15f, false);
-            var right = r.Right - pad;
-            var lapLabel = d.ReferenceIsLap || d.LapNumber > 0 ? T.Format("delta.lap", d.LapNumber + 1) : T.Get("delta.run");
-            DrawTextRight(g, lapLabel + "  " + LapTime(d.LapTime), small, Text, right, r.Top + r.Height * 0.30f);
-            string refText;
-            var refColor = Muted;
-            if (d.LastWasBest && d.LapTime < 6f)
-            {
-                refText = T.Get("delta.best");
-                refColor = Accent;
-            }
-            else
-            {
-                refText = d.ReferenceTime.HasValue ? T.Format("delta.ref", LapTime(d.ReferenceTime.Value)) : T.Get("delta.noRef");
-            }
-            DrawTextRight(g, refText, small, refColor, right, r.Top + r.Height * 0.52f);
-
-            // A bar from the centre: right and red when slower, left and green when faster (±2 s).
-            var barY = r.Bottom - pad * 0.8f - 4;
-            var barW = r.Width - 2 * pad;
-            using (var track = new SolidBrush(Color.FromArgb(50, 255, 255, 255)))
-                g.FillRectangle(track, r.Left + pad, barY, barW, 4);
-            if (d.Delta.HasValue)
-            {
-                var share = Math.Max(-1f, Math.Min(1f, d.Delta.Value / 2f));
-                var mid = r.Left + pad + barW / 2f;
-                var len = Math.Abs(share) * barW / 2f;
-                using (var fill = new SolidBrush(share > 0 ? Bad : Good))
-                    g.FillRectangle(fill, share > 0 ? mid : mid - len, barY, len, 4);
-            }
-        }
-
-        private static void Inputs(Graphics g, Rectangle r, Frame f)
-        {
-            var pad = Pad(r);
-            Title(g, r, T.Get("inputs.title"));
-            var p = f.Packet;
-            if (p != null && p.HasCar)
-            {
-                var info = Packet.GearName(p.Gear) + "  ·  " + p.SpeedKmh.ToString("0", CultureInfo.InvariantCulture) + " km/h";
-                DrawTextRight(g, info, FontOf(Math.Max(8f, r.Height * 0.12f), true), Text, r.Right - pad, r.Top + pad * 0.6f);
-            }
-
-            var top = r.Top + pad + r.Height * 0.16f;
-            var bars = 2 * 10 + 12;
-            var graph = new RectangleF(r.Left + pad, top, r.Width - 2 * pad - bars, r.Bottom - pad - top);
-            using (var grid = new Pen(Color.FromArgb(40, 255, 255, 255), 1f))
-            {
-                g.DrawLine(grid, graph.Left, graph.Top, graph.Right, graph.Top);
-                g.DrawLine(grid, graph.Left, graph.Top + graph.Height / 2, graph.Right, graph.Top + graph.Height / 2);
-                g.DrawLine(grid, graph.Left, graph.Bottom, graph.Right, graph.Bottom);
-            }
-
+            var h = (float)r.Height;
+            var pad = Math.Max(4f, h * 0.1f);
+            var radius = Math.Min(h / 2f - 1f, r.Width * 0.18f);
+            var centre = new PointF(r.Right - radius - 1f, r.Top + h / 2f);
+            BoxBackground.PaintWithDial(g, new RectangleF(r.Left, r.Top, r.Width, h), style, centre, radius);
             var trace = f.Trace;
+            var last = trace.Length > 0 ? trace[trace.Length - 1] : new InputSample();
+
+            // The label, written upward.
+            var column = Math.Max(14f, h * 0.2f);
+            var labelSize = Math.Max(7f, Math.Min(h * 0.11f, column * 0.62f));
+            var state = g.Save();
+            g.TranslateTransform(r.Left + 3f + column / 2f, r.Top + h / 2f);
+            g.RotateTransform(-90f);
+            DrawCentered(g, T.Get("inputs.label"), FontOf(labelSize, true), Color.FromArgb(225, 255, 255, 255), new RectangleF(-h / 2f, -column / 2f, h, column));
+            g.Restore(state);
+
+            // The three bars, just before the dial.
+            var barWidth = Math.Max(5f, h * 0.1f);
+            var barGap = Math.Max(3f, h * 0.035f);
+            var barsRight = centre.X - radius - pad * 0.6f;
+            var barsLeft = barsRight - barWidth * 3f - barGap * 2f;
+            var letterSize = Math.Max(6.5f, h * 0.085f);
+            var barTop = r.Top + pad + letterSize * 1.4f;
+            var bars = new[] { (T.Get("inputs.clutch"), last.Clutch, Clutch), (T.Get("inputs.brake"), last.Brake, Bad), (T.Get("inputs.throttle"), last.Throttle, Good) };
+            for (var i = 0; i < bars.Length; i++)
+            {
+                var (letter, value, colour) = bars[i];
+                var x = barsLeft + i * (barWidth + barGap);
+                DrawCentered(g, letter, FontOf(letterSize, true), Color.FromArgb(200, 255, 255, 255), new RectangleF(x - barGap, r.Top + pad * 0.6f, barWidth + barGap * 2f, letterSize * 1.4f));
+                Bar(g, new RectangleF(x, barTop, barWidth, r.Bottom - pad - barTop), value, colour);
+            }
+
+            // The graph: the last seconds of throttle and brake.
+            var graph = new RectangleF(r.Left + 3f + column, r.Top + pad, Math.Max(10f, barsLeft - pad * 0.8f - (r.Left + 3f + column)), h - pad * 2f);
+            using (var panel = new SolidBrush(Color.FromArgb(60, 0, 0, 0))) g.FillRectangle(panel, graph);
+            using (var frame = new Pen(Color.FromArgb(40, 255, 255, 255), 1f)) g.DrawRectangle(frame, graph.X, graph.Y, graph.Width, graph.Height);
             if (trace.Length >= 2)
             {
                 var end = trace[trace.Length - 1].T;
                 var window = (float)TelemetrySession.TraceWindowMs;
+                var inset = Math.Max(2f, h * 0.025f);
                 var throttle = new PointF[trace.Length];
                 var brake = new PointF[trace.Length];
-                var steer = new PointF[trace.Length];
                 for (var i = 0; i < trace.Length; i++)
                 {
-                    var s = trace[i];
-                    var x = graph.Right - (end - s.T) / window * graph.Width;
-                    throttle[i] = new PointF(x, graph.Bottom - s.Throttle * graph.Height);
-                    brake[i] = new PointF(x, graph.Bottom - s.Brake * graph.Height);
-                    steer[i] = new PointF(x, graph.Top + graph.Height / 2 - s.Steer * graph.Height / 2);
+                    var sample = trace[i];
+                    var x = graph.Right - inset - (end - sample.T) / window * (graph.Width - inset * 2f);
+                    throttle[i] = new PointF(x, graph.Bottom - inset - sample.Throttle * (graph.Height - inset * 2f));
+                    brake[i] = new PointF(x, graph.Bottom - inset - sample.Brake * (graph.Height - inset * 2f));
                 }
-                using (var pen = new Pen(Color.FromArgb(150, 255, 255, 255), 1.3f)) g.DrawLines(pen, steer);
-                using (var pen = new Pen(Good, 2f)) g.DrawLines(pen, throttle);
-                using (var pen = new Pen(Bad, 2f)) g.DrawLines(pen, brake);
+                var width = Math.Max(2f, h * 0.024f);
+                Trace(g, brake, Bad, width);
+                Trace(g, throttle, Good, width);
             }
 
-            var last = trace.Length > 0 ? trace[trace.Length - 1] : new InputSample();
-            Bar(g, new RectangleF(graph.Right + 10, graph.Top, 10, graph.Height), last.Throttle, Good);
-            Bar(g, new RectangleF(graph.Right + 22, graph.Top, 10, graph.Height), last.Brake, Bad);
+            Dial(g, centre, radius, f, last.Steer);
+        }
+
+        /// <summary>A trace line with a soft glow, round joints.</summary>
+        private static void Trace(Graphics g, PointF[] points, Color colour, float width)
+        {
+            using (var glow = new Pen(Color.FromArgb(60, colour), width * 2.6f) { LineJoin = LineJoin.Round, StartCap = LineCap.Round, EndCap = LineCap.Round })
+                g.DrawLines(glow, points);
+            using (var pen = new Pen(colour, width) { LineJoin = LineJoin.Round, StartCap = LineCap.Round, EndCap = LineCap.Round })
+                g.DrawLines(pen, points);
+        }
+
+        /// <summary>The round dial: gear, unit and speed, and the steering as a white mark on the rim (top = straight).</summary>
+        private static void Dial(Graphics g, PointF c, float radius, Frame f, float steer)
+        {
+            var face = RectangleF.Inflate(new RectangleF(c.X, c.Y, 0f, 0f), radius * 0.9f, radius * 0.9f);
+            using (var b = new SolidBrush(Color.FromArgb(_shadow ? 150 : 90, 0, 0, 0))) g.FillEllipse(b, face);
+            var rim = radius * 0.8f;
+            var ring = RectangleF.Inflate(new RectangleF(c.X, c.Y, 0f, 0f), rim, rim);
+            var thick = Math.Max(2.5f, radius * 0.11f);
+            using (var track = new Pen(Color.FromArgb(45, 255, 255, 255), thick)) g.DrawEllipse(track, ring);
+            // Full lock is 130° either side of the top.
+            var angle = -90f + Math.Max(-1f, Math.Min(1f, steer)) * 130f;
+            using (var mark = new Pen(Color.White, thick) { StartCap = LineCap.Round, EndCap = LineCap.Round })
+                g.DrawArc(mark, ring, angle - 11f, 22f);
+
+            var p = f.Packet;
+            var driving = p != null && p.HasCar;
+            var gear = driving ? Packet.GearName(p!.Gear) : "–";
+            var speed = driving ? ((int)Math.Round(Mph ? p!.Speed * 2.2369363f : p!.SpeedKmh)).ToString(CultureInfo.InvariantCulture) : "–";
+            var size = radius * 2f;
+            // Inside the rim: the gear above, the unit and the speed below.
+            DrawCentered(g, gear, Display(size * 0.3f), Color.White, new RectangleF(c.X - radius, c.Y - size * 0.34f, size, size * 0.34f));
+            DrawCentered(g, Mph ? "mph" : "km/h", FontOf(Math.Max(6.5f, size * 0.105f), true), Color.FromArgb(220, 255, 255, 255), new RectangleF(c.X - radius, c.Y - size * 0.01f, size, size * 0.13f));
+            DrawCentered(g, speed, Display(size * 0.19f), Color.White, new RectangleF(c.X - radius, c.Y + size * 0.1f, size, size * 0.22f));
+        }
+
+        /// <summary>The dial's numbers: Bahnschrift SemiBold, like the delta bar.</summary>
+        private static Font Display(float pixels)
+        {
+            var size = Math.Max(6f, pixels);
+            var key = (long)(size * 4);
+            if (!DisplayFonts.TryGetValue(key, out var font))
+            {
+                font = new Font("Bahnschrift SemiBold", (float)Math.Round(size * 4) / 4f, FontStyle.Regular, GraphicsUnit.Pixel);
+                DisplayFonts[key] = font;
+            }
+            return font;
         }
 
         private static void Tyres(Graphics g, Rectangle r, Frame f)
@@ -206,26 +324,6 @@ namespace ForzaPaddock.App.Overlay
             }
         }
 
-        private static void Slip(Graphics g, Rectangle r, Frame f)
-        {
-            var live = f.Slip.Any;
-            var s = live ? f.Slip : f.LastSlip;
-            var parts = new List<string>();
-            if (s.WheelSpin) parts.Add(T.Get("slip.spin"));
-            if (s.Lockup) parts.Add(T.Get("slip.lock"));
-            if (s.Balance == Balance.Understeer) parts.Add(T.Get("slip.under"));
-            if (s.Balance == Balance.Oversteer) parts.Add(T.Get("slip.over"));
-            var text = parts.Count > 0 ? string.Join("  ·  ", parts) : T.Get("slip.ok");
-            var severe = s.Lockup || s.Balance == Balance.Oversteer;
-            var tint = parts.Count == 0 ? Good : severe ? Bad : Warn;
-            var alpha = live ? 120 : 60;
-            using (var fill = new SolidBrush(Color.FromArgb(alpha, tint)))
-            using (var path = Rounded(new RectangleF(r.Left + 3, r.Top + 1, r.Width - 4, r.Height - 2), 7))
-                g.FillPath(fill, path);
-            var font = FontOf(Math.Min(r.Height * 0.42f, r.Width / Math.Max(8f, text.Length) * 1.5f), true);
-            DrawCentered(g, text, font, live ? Text : Color.FromArgb(180, Text), r);
-        }
-
         private static void Car(Graphics g, Rectangle r, Frame f)
         {
             var pad = Pad(r);
@@ -236,14 +334,20 @@ namespace ForzaPaddock.App.Overlay
                 DrawText(g, "—", FontOf(r.Height * 0.3f, true), Muted, r.Left + pad, r.Top + r.Height * 0.3f);
                 return;
             }
-            var big = FontOf(r.Height * 0.28f, true);
-            DrawText(g, T.Format("car.number", p.CarOrdinal), big, Text, r.Left + pad, r.Top + r.Height * 0.28f);
+            // The name with the year (or the number, until the app learns which car it is), the class and
+            // the build, then the tune most likely on it (owner, 2026-11-28).
+            var info = f.Car != null && f.Car.Ordinal == p.CarOrdinal ? f.Car : null;
+            var h = (float)r.Height;
+            var width = r.Width - pad * 2f;
+            var name = info?.Name ?? T.Format("car.number", p.CarOrdinal);
+            var big = Fit(g, name, h * 0.2f, true, width, 0.7f);
+            OneLine(g, name, big, info?.Name != null ? Text : Muted, r.Left + pad, r.Top + h * 0.2f, width);
 
             var cls = Packet.ClassName(p.CarClass);
             var badgeText = cls + " " + p.CarPerformanceIndex.ToString(CultureInfo.InvariantCulture);
-            var badgeFont = FontOf(r.Height * 0.17f, true);
+            var badgeFont = FontOf(h * 0.13f, true);
             var size = g.MeasureString(badgeText, badgeFont);
-            var badge = new RectangleF(r.Left + pad, r.Bottom - pad - size.Height - 2, size.Width + 8, size.Height + 2);
+            var badge = new RectangleF(r.Left + pad, r.Top + h * 0.47f, size.Width + 8, size.Height + 2);
             Color color;
             if (!ClassColors.TryGetValue(cls, out color)) color = Muted;
             using (var fill = new SolidBrush(color))
@@ -251,7 +355,252 @@ namespace ForzaPaddock.App.Overlay
                 g.FillPath(fill, path);
             DrawCentered(g, badgeText, badgeFont, Color.White, badge);
             var detail = Packet.DrivetrainName(p.DrivetrainType) + "  ·  " + T.Format("car.cylinders", p.NumCylinders);
-            DrawText(g, detail, FontOf(r.Height * 0.15f, false), Muted, badge.Right + pad * 0.8f, badge.Top + 1);
+            DrawText(g, detail, FontOf(h * 0.12f, false), Muted, badge.Right + pad * 0.8f, badge.Top + 1);
+
+            // The tune: its name, the tuner, and the share code when the Forza Paddock lists it.
+            var y = r.Top + h * 0.72f;
+            var line = FontOf(h * 0.12f, false);
+            var lineBold = FontOf(h * 0.12f, true);
+            var x = r.Left + pad;
+            if (info == null) return;
+            if (info.TuneName == null && info.TuneCreator == null)
+            {
+                OneLine(g, info.SaveFound ? T.Get("car.noTune") : T.Get("car.noSave"), line, Muted, x, y, width);
+                return;
+            }
+            var label = T.Get("car.tune");
+            x += OneLine(g, label, line, Muted, x, y, width) + Math.Max(3f, h * 0.04f);
+            var tuneName = string.IsNullOrEmpty(info.TuneName) ? "?" : info.TuneName!;
+            var by = string.IsNullOrEmpty(info.TuneCreator) ? "" : "  ·  " + info.TuneCreator;
+            var code = info.TuneCode != null ? "  ·  " + info.TuneCode : "";
+            // The code goes last and keeps its room; the name gives way first.
+            var codeWidth = code.Length > 0 ? g.MeasureString(code, lineBold, PointF.Empty, StringFormat.GenericTypographic).Width + 2f : 0f;
+            var byWidth = by.Length > 0 ? Math.Min(g.MeasureString(by, line, PointF.Empty, StringFormat.GenericTypographic).Width + 2f, width * 0.35f) : 0f;
+            var room = r.Right - pad - x - codeWidth - byWidth;
+            x += OneLine(g, tuneName, lineBold, Text, x, y, Math.Max(10f, room));
+            if (by.Length > 0) x += OneLine(g, by, line, Muted, x, y, byWidth);
+            if (code.Length > 0) OneLine(g, code, lineBold, Accent, x, y, r.Right - pad - x);
+        }
+
+        /// <summary>The font that fits a text in a width: smaller, down to <paramref name="least"/> of the size.</summary>
+        private static Font Fit(Graphics g, string text, float pixels, bool bold, float width, float least)
+        {
+            var font = FontOf(pixels, bold);
+            var w = g.MeasureString(text, font, PointF.Empty, StringFormat.GenericTypographic).Width;
+            if (w <= width || w <= 0f) return font;
+            return FontOf(Math.Max(pixels * least, pixels * width / w), bold);
+        }
+
+        /// <summary>One line cut with "…" to a width; returns the width used.</summary>
+        private static float OneLine(Graphics g, string text, Font font, Color color, float x, float y, float width)
+        {
+            if (width <= 4f || text.Length == 0) return 0f;
+            using (var format = new StringFormat(StringFormat.GenericTypographic) { Trimming = StringTrimming.EllipsisCharacter, FormatFlags = StringFormatFlags.NoWrap })
+            {
+                var used = Math.Min(width, g.MeasureString(text, font, PointF.Empty, format).Width + 1f);
+                var area = new RectangleF(x, y, used, font.Height * 1.25f);
+                ShadowOf(g, text, font, area, format);
+                using (var b = new SolidBrush(color)) g.DrawString(text, font, b, area, format);
+                return used;
+            }
+        }
+
+        /// <summary>
+        /// The Forza Paddock's tunes for the car on screen: on the tunes screen, first whether the tune
+        /// shown is one of them; then the list, the site's picks first, with the share code to search.
+        /// </summary>
+        private static void Tunes(Graphics g, Rectangle r, ScreenContext? screen)
+        {
+            var pad = Pad(r);
+            Title(g, r, T.Get("tunes.title"));
+            var size = Math.Max(11f, Math.Min(17f, r.Height / 15f));
+            var bold = FontOf(size * 1.1f, true);
+            var normal = FontOf(size, false);
+            var small = FontOf(size * 0.85f, false);
+            var lineH = size * 1.45f;
+            var x = r.Left + pad;
+            var width = r.Width - 2 * pad;
+            var y = r.Top + pad * 0.6f + Math.Max(7.5f, Math.Min(12f, r.Height * 0.12f)) * 1.6f;
+            if (screen == null) return;
+            if (!screen.CatalogLoaded)
+            {
+                Line(g, T.Get("tunes.noData"), normal, Muted, x, y, width);
+                return;
+            }
+            if (screen.Car == null)
+            {
+                Line(g, T.Get("tunes.unknownCar"), bold, Text, x, y, width);
+                var read = (screen.Info.CarYear?.ToString(CultureInfo.InvariantCulture) + " " + screen.Info.CarText).Trim();
+                Line(g, read, small, Muted, x, y + lineH, width);
+                return;
+            }
+            Line(g, screen.Car.name, bold, Text, x, y, width);
+            y += lineH * 1.15f;
+            // The tune on the car now, so the player need not open the tuning tab to check.
+            if (screen.Applied != null)
+            {
+                var listed = screen.AppliedVerdict?.Match == TuneMatch.Listed;
+                Line(g, T.Format("tunes.applied", screen.Applied.Name, screen.Applied.Creator) + (listed ? "  \u2713" : ""), small, listed ? Good : Muted, x, y, width);
+                y += lineH;
+            }
+            var verdict = screen.Verdict;
+            if (verdict != null && verdict.Match != TuneMatch.Unknown)
+            {
+                string text;
+                Color color;
+                switch (verdict.Match)
+                {
+                    case TuneMatch.Listed:
+                        text = T.Get("tunes.listed");
+                        color = Good;
+                        break;
+                    case TuneMatch.TunerListed:
+                        text = T.Format("tunes.tunerListed", verdict.Tune?.tunerName ?? "");
+                        color = Warn;
+                        break;
+                    default:
+                        text = T.Get("tunes.notListed");
+                        color = Muted;
+                        break;
+                }
+                Line(g, text, normal, color, x, y, width);
+                y += lineH * 1.1f;
+            }
+            if (screen.Tunes.Count == 0)
+            {
+                Line(g, T.Get("tunes.none"), normal, Muted, x, y, width);
+                return;
+            }
+            using (var pen = new Pen(Border, 1f)) g.DrawLine(pen, x, y, x + width, y);
+            y += lineH * 0.25f;
+            var room = (int)((r.Bottom - pad - y) / lineH);
+            var shown = Math.Min(screen.Tunes.Count, Math.Max(1, screen.Tunes.Count > room ? room - 1 : room));
+            for (var i = 0; i < shown; i++)
+            {
+                var onScreen = verdict != null && verdict.Match == TuneMatch.Listed && verdict.Tune == screen.Tunes[i];
+                TuneRow(g, screen.Tunes[i], onScreen, normal, small, x, y, width, lineH);
+                y += lineH;
+            }
+            if (shown < screen.Tunes.Count)
+                Line(g, T.Format("tunes.more", screen.Tunes.Count - shown), small, Muted, x, y + lineH * 0.1f, width);
+        }
+
+        /// <summary>
+        /// The car on screen: the tune the game wrote last for it (most likely the one on it), whether
+        /// the Forza Paddock lists that tune, and the player's own notes on the car and on that tune.
+        /// </summary>
+        private static void CarNotes(Graphics g, Rectangle r, ScreenContext? screen)
+        {
+            var pad = Pad(r);
+            Title(g, r, T.Get("carnotes.title"));
+            if (screen?.Car == null) return;
+            var size = Math.Max(11f, Math.Min(17f, r.Height / 11f));
+            var bold = FontOf(size * 1.1f, true);
+            var normal = FontOf(size, false);
+            var small = FontOf(size * 0.85f, false);
+            var lineH = size * 1.45f;
+            var x = r.Left + pad;
+            var width = r.Width - 2 * pad;
+            var y = r.Top + pad * 0.6f + Math.Max(7.5f, Math.Min(12f, r.Height * 0.12f)) * 1.6f;
+            Line(g, screen.Car.name, bold, Text, x, y, width);
+            y += lineH * 1.15f;
+
+            if (screen.Applied != null)
+            {
+                var tune = T.Format("garage.applied", screen.Applied.Name, screen.Applied.Creator);
+                var listed = screen.AppliedVerdict?.Match == TuneMatch.Listed;
+                var tag = listed ? T.Get("garage.inPaddock") : T.Get("garage.likely");
+                var tagWidth = g.MeasureString(tag, small).Width;
+                Line(g, tune, normal, Text, x, y, width - tagWidth - 6);
+                DrawText(g, tag, small, listed ? Good : Muted, x + width - tagWidth, y + (normal.Height - small.Height) / 2f);
+            }
+            else
+            {
+                var why = !screen.SaveFound ? T.Get("garage.noSave")
+                    : screen.Ordinal == null ? T.Get("garage.unknownNumber")
+                    : T.Get("garage.noTune");
+                Line(g, why, small, Muted, x, y, width);
+            }
+            y += lineH * 1.1f;
+            using (var pen = new Pen(Border, 1f)) g.DrawLine(pen, x, y, x + width, y);
+            y += lineH * 0.3f;
+
+            var carText = screen.Note?.text?.Trim() ?? "";
+            var tuneText = screen.Applied != null ? screen.Note?.TuneNote(screen.Applied.Creator, screen.Applied.Name) : null;
+            if (carText.Length == 0 && tuneText == null)
+            {
+                Paragraph(g, T.Get("notes.none"), small, Muted, x, y, width, r.Bottom - pad - y);
+                return;
+            }
+            if (carText.Length > 0) y += Paragraph(g, carText, normal, Text, x, y, width, r.Bottom - pad - y) + lineH * 0.3f;
+            if (tuneText != null && y < r.Bottom - pad - lineH)
+            {
+                DrawText(g, T.Get("notes.onTune"), small, Accent, x, y);
+                y += lineH * 0.9f;
+                Paragraph(g, tuneText, normal, Text, x, y, width, r.Bottom - pad - y);
+            }
+        }
+
+        /// <summary>Wrapped text in a band; returns the height used.</summary>
+        private static float Paragraph(Graphics g, string text, Font font, Color color, float x, float y, float width, float maxHeight)
+        {
+            if (maxHeight < font.Height || width <= 4) return 0f;
+            using (var format = new StringFormat { Trimming = StringTrimming.EllipsisWord })
+            {
+                var size = g.MeasureString(text, font, (int)width, format);
+                var height = Math.Min(size.Height, maxHeight);
+                // Whole lines only.
+                height = (float)Math.Floor(height / font.Height) * font.Height;
+                ShadowOf(g, text, font, new RectangleF(x, y, width, height), format);
+                using (var b = new SolidBrush(color))
+                    g.DrawString(text, font, b, new RectangleF(x, y, width, height), format);
+                return height;
+            }
+        }
+
+        private static void TuneRow(Graphics g, CatalogTune tune, bool onScreen, Font normal, Font small, float x, float y, float width, float lineH)
+        {
+            // Class badge.
+            var cls = tune.cls ?? "?";
+            var badgeSize = g.MeasureString("S2", small);
+            var badge = new RectangleF(x, y + (lineH - badgeSize.Height) / 2f, badgeSize.Width + 4, badgeSize.Height);
+            Color color;
+            if (!ClassColors.TryGetValue(cls, out color)) color = Muted;
+            using (var fill = new SolidBrush(color))
+            using (var path = Rounded(badge, 3))
+                g.FillPath(fill, path);
+            DrawCentered(g, cls, small, Color.White, badge);
+            var left = badge.Right + 6;
+            // The share code on the right, or a note that the tune has none (search the tuner in game).
+            var hasCode = !string.IsNullOrEmpty(tune.code);
+            var code = hasCode ? FormatCode(tune.code!) : T.Get("tunes.noCode");
+            var codeFont = hasCode ? normal : small;
+            var codeSize = g.MeasureString(code, codeFont);
+            DrawText(g, code, codeFont, hasCode ? Accent : Muted, x + width - codeSize.Width, y + (lineH - codeSize.Height) / 2f);
+            // Which sheets list it (Noa, Kleis, Attax Johnson\u2026), just before the code.
+            var source = tune.Sources();
+            var sourceWidth = source.Length > 0 ? g.MeasureString(source, small).Width : 0f;
+            var sourceX = x + width - codeSize.Width - 10 - sourceWidth;
+            if (source.Length > 0) DrawText(g, source, small, Muted, sourceX, y + (lineH - small.Height) / 2f);
+            var star = tune.recommended == true ? "\u2605 " : "";
+            var surface = T.Get("surface." + (tune.surface ?? "road"));
+            var text = star + tune.tunerName + " \u00b7 " + tune.name + " \u00b7 " + surface;
+            Line(g, text, normal, onScreen ? Good : Text, left, y + (lineH - normal.Height) / 2f, sourceX - 8 - left);
+        }
+
+        private static string FormatCode(string code) =>
+            code.Length == 9 ? code.Substring(0, 3) + " " + code.Substring(3, 3) + " " + code.Substring(6) : code;
+
+        /// <summary>One line of text, cut with an ellipsis when it does not fit.</summary>
+        private static void Line(Graphics g, string text, Font font, Color color, float x, float y, float width)
+        {
+            if (width <= 4) return;
+            using (var b = new SolidBrush(color))
+            using (var format = new StringFormat(StringFormatFlags.NoWrap) { Trimming = StringTrimming.EllipsisCharacter })
+            {
+                ShadowOf(g, text, font, new RectangleF(x, y, width, font.Height * 1.3f), format);
+                g.DrawString(text, font, b, new RectangleF(x, y, width, font.Height * 1.3f), format);
+            }
         }
 
         private static Color TempColor(float c)
@@ -274,15 +623,16 @@ namespace ForzaPaddock.App.Overlay
             using (var fill = new SolidBrush(color)) g.FillRectangle(fill, r.Left, r.Bottom - h, r.Width, h);
         }
 
-        private static void Panel(Graphics g, Rectangle r)
+        /// <summary>A dark copy of the text a pixel down and right, when the box behind is light or missing.</summary>
+        private static void ShadowOf(Graphics g, string text, Font font, RectangleF area, StringFormat? format = null)
         {
-            var rect = new RectangleF(0.5f, 0.5f, r.Width - 1.5f, r.Height - 1.5f);
-            using (var path = Rounded(rect, 8))
+            if (!_shadow) return;
+            area.Offset(1f, 1f);
+            using (var b = new SolidBrush(Color.FromArgb(190, 0, 0, 0)))
             {
-                using (var fill = new SolidBrush(Background)) g.FillPath(fill, path);
-                using (var pen = new Pen(Border, 1f)) g.DrawPath(pen, path);
+                if (format == null) g.DrawString(text, font, b, area.Location);
+                else g.DrawString(text, font, b, area, format);
             }
-            using (var stripe = new SolidBrush(Accent)) g.FillRectangle(stripe, 0, 8, 3, r.Height - 16);
         }
 
         private static void Title(Graphics g, Rectangle r, string text)
@@ -301,9 +651,10 @@ namespace ForzaPaddock.App.Overlay
             return m.ToString(CultureInfo.InvariantCulture) + ":" + s.ToString("00.0", CultureInfo.InvariantCulture);
         }
 
+        /// <summary>The site's corners: at most 2 px, whatever the caller asks (the owner chose square).</summary>
         private static GraphicsPath Rounded(RectangleF r, float radius)
         {
-            var d = Math.Max(1f, radius * 2);
+            var d = Math.Max(1f, Math.Min(radius, 2f) * 2);
             var path = new GraphicsPath();
             path.AddArc(r.Left, r.Top, d, d, 180, 90);
             path.AddArc(r.Right - d, r.Top, d, d, 270, 90);
@@ -328,6 +679,7 @@ namespace ForzaPaddock.App.Overlay
 
         private static void DrawText(Graphics g, string text, Font font, Color color, float x, float y)
         {
+            ShadowOf(g, text, font, new RectangleF(x, y, 0f, 0f));
             using (var b = new SolidBrush(color)) g.DrawString(text, font, b, x, y);
         }
 
@@ -341,7 +693,10 @@ namespace ForzaPaddock.App.Overlay
         {
             using (var b = new SolidBrush(color))
             using (var format = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
+            {
+                ShadowOf(g, text, font, area, format);
                 g.DrawString(text, font, b, area, format);
+            }
         }
     }
 }

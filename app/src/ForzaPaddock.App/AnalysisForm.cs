@@ -20,12 +20,15 @@ namespace ForzaPaddock.App
         private static bool _loaderSet;
         private readonly WebView2 _web = new WebView2 { Dock = DockStyle.Fill };
         private readonly LapStore _laps;
+        private bool _ready;
+        private string? _select;
 
         public AnalysisForm(LapStore laps)
         {
             _laps = laps;
             Text = T.Get("analysis.title");
-            BackColor = Color.FromArgb(0x12, 0x14, 0x17);
+            BackColor = Ui.Theme.Bg;
+            HandleCreated += (s, e) => Ui.Theme.DarkTitleBar(this);
             StartPosition = FormStartPosition.CenterScreen;
             var screen = Screen.PrimaryScreen.WorkingArea;
             Size = new Size(screen.Width * 3 / 4, screen.Height * 3 / 4);
@@ -83,7 +86,9 @@ namespace ForzaPaddock.App
             switch (message.type)
             {
                 case "ready":
+                    _ready = true;
                     PostList();
+                    if (_select != null) PostSelect(_select);
                     break;
                 case "load":
                     var text = _laps.Read(message.file ?? "");
@@ -102,6 +107,16 @@ namespace ForzaPaddock.App
             var list = Json.Write(_laps.List(), indent: false).Trim();
             _web.CoreWebView2?.PostWebMessageAsJson("{\"type\":\"list\",\"lang\":\"" + lang + "\",\"laps\":" + list + "}");
         }
+
+        /// <summary>Shows this lap as A (the "Open" button of the app's lap list).</summary>
+        public void ShowLap(string file)
+        {
+            _select = file;
+            if (_ready) PostSelect(file);
+        }
+
+        private void PostSelect(string file) =>
+            _web.CoreWebView2?.PostWebMessageAsJson("{\"type\":\"select\",\"file\":" + JsonString(file) + "}");
 
         /// <summary>A new lap while the window is open goes straight into the list.</summary>
         private void OnSaved()

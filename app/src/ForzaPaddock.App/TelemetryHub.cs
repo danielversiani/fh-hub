@@ -1,5 +1,6 @@
 using System;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.NetworkInformation;
@@ -23,11 +24,21 @@ namespace ForzaPaddock.App
         private Thread? _receiver;
         private Thread? _demo;
         private volatile bool _demoOn;
+        private readonly object _recordLock = new object();
+        private FileStream? _record;
 
-        public TelemetryHub(IReferenceStore store, LapStore laps)
+        /// <summary>A diagnostic recording stops at this size (about 4 hours of Data Out).</summary>
+        public const long RecordLimit = 300L * 1024 * 1024;
+
+        /// <param name="engines">Where learned engine curves are kept (this PC's file when null).</param>
+        public TelemetryHub(IReferenceStore store, LapStore laps, Core.Speedo.IEngineStore? engines = null)
         {
-            _session = new TelemetrySession(store);
-            _session.Laps.LapFinished += laps.Save;
+            _session = new TelemetrySession(store, engines ?? new FileEngineStore());
+            // Laps are kept for the 3D analysis only while recording (the owner's choice: no pile of laps nobody asked for).
+            _session.Laps.LapFinished += lap =>
+            {
+                if (_recordingLaps) laps.Save(lap);
+            };
         }
 
         public int ListenPort { get; private set; }
@@ -35,6 +46,15 @@ namespace ForzaPaddock.App
         /// <summary>Set when the port could not be opened.</summary>
         public string? Error { get; private set; }
         public bool DemoOn => _demoOn;
+
+        private volatile bool _recordingLaps;
+
+        /// <summary>Finished laps are saved for the 3D analysis (the player starts and stops it).</summary>
+        public bool RecordingLaps
+        {
+            get => _recordingLaps;
+            set => _recordingLaps = value;
+        }
 
         public void Start(int listenPort, int relayPort)
         {
@@ -103,6 +123,7 @@ namespace ForzaPaddock.App
                         // Nobody listening on the relay port is fine.
                     }
                 }
+                Record(data);
                 if (_demoOn) continue;
                 var p = Packet.Parse(data, data.Length);
                 if (p != null) Push(p);
@@ -112,6 +133,18 @@ namespace ForzaPaddock.App
         private void Push(Packet p)
         {
             lock (_lock) _session.Update(p, _clock.ElapsedMilliseconds);
+        }
+
+        /// <summary>Changes the session's settings (the slip warnings, the slope in the shift cues) under its lock.</summary>
+        public void Configure(Action<TelemetrySession> change)
+        {
+            lock (_lock) change(_session);
+        }
+
+        /// <summary>The thresholds of the speedometer's lights, per car (read on the telemetry thread).</summary>
+        public void SetSpeedoThresholds(Func<int, Core.Speedo.LightThresholds> thresholds)
+        {
+            lock (_lock) _session.Speedo.Thresholds = thresholds;
         }
 
         public Frame Snapshot()
@@ -155,6 +188,68 @@ namespace ForzaPaddock.App
             }
         }
 
+        /// <summary>The last car driven, from the Data Out (null before the first drive).</summary>
+        public Packet? LastCar()
+        {
+            lock (_lock) return _session.LastCar;
+        }
+
+        /// <summary>The diagnostic recording being written, or null.</summary>
+        public string? RecordingTo { get; private set; }
+
+        /// <summary>
+        /// Starts writing every packet as it arrives, untouched, to a file in the diagnostics folder, so
+        /// what the game really sends (in a pause, a rewind, free roam) can be studied. Only on this PC.
+        /// Format: "FPDIAG01", then per packet the UTC time in .NET ticks (8 bytes), the length (2 bytes)
+        /// and the bytes, little-endian.
+        /// </summary>
+        public string StartRecording()
+        {
+            lock (_recordLock)
+            {
+                if (_record != null && RecordingTo != null) return RecordingTo;
+                Directory.CreateDirectory(Paths.Diagnostics);
+                var path = Path.Combine(Paths.Diagnostics, DateTime.Now.ToString("yyyyMMdd-HHmmss", System.Globalization.CultureInfo.InvariantCulture) + ".fpdiag");
+                _record = new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.Read, 1 << 16);
+                var magic = System.Text.Encoding.ASCII.GetBytes("FPDIAG01");
+                _record.Write(magic, 0, magic.Length);
+                RecordingTo = path;
+                return path;
+            }
+        }
+
+        public void StopRecording()
+        {
+            lock (_recordLock)
+            {
+                _record?.Dispose();
+                _record = null;
+                RecordingTo = null;
+            }
+        }
+
+        private void Record(byte[] data)
+        {
+            lock (_recordLock)
+            {
+                if (_record == null) return;
+                try
+                {
+                    _record.Write(BitConverter.GetBytes(DateTime.UtcNow.Ticks), 0, 8);
+                    _record.Write(BitConverter.GetBytes((ushort)data.Length), 0, 2);
+                    _record.Write(data, 0, data.Length);
+                    if (_record.Length < RecordLimit) return;
+                }
+                catch (IOException)
+                {
+                    // A full disk ends the recording; the game goes on.
+                }
+                _record.Dispose();
+                _record = null;
+                RecordingTo = null;
+            }
+        }
+
         private void StopListener()
         {
             _listener?.Close();
@@ -164,10 +259,24 @@ namespace ForzaPaddock.App
             _receiver = null;
         }
 
+        /// <summary>A copy of the engine curve of the last car driven, or null.</summary>
+        public Core.Speedo.EngineCurve? Engine()
+        {
+            lock (_lock) return _session.Speedo.Engines.Current?.Copy();
+        }
+
+        /// <summary>Starts a build's engine curve again.</summary>
+        public void ForgetEngine(string key)
+        {
+            lock (_lock) _session.Speedo.Engines.Forget(key);
+        }
+
         public void Dispose()
         {
             _demoOn = false;
             StopListener();
+            StopRecording();
+            lock (_lock) _session.Speedo.Engines.Flush();
         }
     }
 }

@@ -5,7 +5,10 @@ using System.Runtime.Serialization;
 
 namespace ForzaPaddock.Core.Telemetry
 {
-    /// <summary>A point of a lap: distance from the lap start (m), time (s) and map position.</summary>
+    /// <summary>
+    /// A point of a lap: place from the lap start (D, in DistanceTraveled units, not metres), lap clock
+    /// (s) and map position (m).
+    /// </summary>
     [DataContract]
     public sealed class LapSample
     {
@@ -30,6 +33,9 @@ namespace ForzaPaddock.Core.Telemetry
     [DataContract]
     public sealed class LapReference
     {
+        /// <summary>How far past its end a reference still gives a time (DistanceTraveled units).</summary>
+        public const float EndSlack = 10f;
+
         /// <summary>Car ordinal and class, e.g. "247/4".</summary>
         [DataMember(Order = 1)] public string CarKey = "";
         /// <summary>True for a circuit lap, false for a whole sprint run.</summary>
@@ -39,13 +45,24 @@ namespace ForzaPaddock.Core.Telemetry
         [DataMember(Order = 5)] public string RecordedAt = "";
         [DataMember(Order = 6)] public List<LapSample> Samples = new List<LapSample>();
 
-        /// <summary>Time at a lap distance, or null outside the recorded part.</summary>
+        /// <summary>
+        /// Time at a lap distance, or null outside the recorded part. Up to <see cref="EndSlack"/>
+        /// past the end it goes on at the last speed: laps of one circuit end a few units apart.
+        /// </summary>
         public float? TimeAt(float d)
         {
             if (Samples.Count == 0) return null;
-            var i = IndexAfter(d);
+            var i = SamplePath.IndexAfter(Samples, d);
             if (i == 0) return null;
-            if (i == Samples.Count) return d <= Samples[i - 1].D + 0.01f ? Samples[i - 1].T : (float?)null;
+            if (i == Samples.Count)
+            {
+                var end = Samples[i - 1];
+                if (d <= end.D + 0.01f) return end.T;
+                if (d > end.D + EndSlack || i < 2) return null;
+                var before = Samples[i - 2];
+                var speed = end.T > before.T ? (end.D - before.D) / (end.T - before.T) : 0f;
+                return speed > 0f ? end.T + (d - end.D) / speed : (float?)null;
+            }
             var a = Samples[i - 1];
             var b = Samples[i];
             var f = b.D > a.D ? (d - a.D) / (b.D - a.D) : 0f;
@@ -53,39 +70,119 @@ namespace ForzaPaddock.Core.Telemetry
         }
 
         /// <summary>Map position at a lap distance (clamped to the recorded part).</summary>
-        public void PositionAt(float d, out float x, out float z)
-        {
-            var i = IndexAfter(d);
-            if (i <= 0)
-            {
-                x = Samples[0].X;
-                z = Samples[0].Z;
-                return;
-            }
-            if (i >= Samples.Count)
-            {
-                x = Samples[Samples.Count - 1].X;
-                z = Samples[Samples.Count - 1].Z;
-                return;
-            }
-            var a = Samples[i - 1];
-            var b = Samples[i];
-            var f = b.D > a.D ? (d - a.D) / (b.D - a.D) : 0f;
-            x = a.X + (b.X - a.X) * f;
-            z = a.Z + (b.Z - a.Z) * f;
-        }
+        public void PositionAt(float d, out float x, out float z) => SamplePath.PositionAt(Samples, d, out x, out z);
 
-        /// <summary>Index of the first sample beyond d (binary search; samples grow with D).</summary>
-        private int IndexAfter(float d)
+        /// <summary>
+        /// Where the lap was (its distance) when its clock read <paramref name="t"/>: the ghost's place.
+        /// Clamped to the recorded part (before the start: the start; after the end: the end).
+        /// </summary>
+        public float DistanceAtTime(float t)
         {
+            if (Samples.Count == 0) return 0f;
             int lo = 0, hi = Samples.Count;
             while (lo < hi)
             {
                 var mid = (lo + hi) / 2;
-                if (Samples[mid].D <= d) lo = mid + 1;
+                if (Samples[mid].T <= t) lo = mid + 1;
+                else hi = mid;
+            }
+            if (lo <= 0) return Samples[0].D;
+            if (lo >= Samples.Count) return Samples[Samples.Count - 1].D;
+            var a = Samples[lo - 1];
+            var b = Samples[lo];
+            var f = b.T > a.T ? (t - a.T) / (b.T - a.T) : 0f;
+            return a.D + (b.D - a.D) * f;
+        }
+
+        /// <summary>Metres driven from the start to each sample (made once, on first use).</summary>
+        private float[]? _metres;
+
+        /// <summary>Metres along the lap's path from its start to a lap distance (clamped to the recorded part).</summary>
+        public float MetresAt(float d)
+        {
+            if (Samples.Count == 0) return 0f;
+            var metres = Metres();
+            var i = SamplePath.IndexAfter(Samples, d);
+            if (i <= 0) return 0f;
+            if (i >= Samples.Count) return metres[metres.Length - 1];
+            var a = Samples[i - 1];
+            var b = Samples[i];
+            var f = b.D > a.D ? (d - a.D) / (b.D - a.D) : 0f;
+            return metres[i - 1] + (metres[i] - metres[i - 1]) * f;
+        }
+
+        /// <summary>The lap distance at so many metres along the path (clamped to the recorded part).</summary>
+        public float DistanceAtMetres(float m)
+        {
+            if (Samples.Count == 0) return 0f;
+            var metres = Metres();
+            int lo = 0, hi = metres.Length;
+            while (lo < hi)
+            {
+                var mid = (lo + hi) / 2;
+                if (metres[mid] <= m) lo = mid + 1;
+                else hi = mid;
+            }
+            if (lo <= 0) return Samples[0].D;
+            if (lo >= metres.Length) return Samples[Samples.Count - 1].D;
+            var span = metres[lo] - metres[lo - 1];
+            var f = span > 0f ? (m - metres[lo - 1]) / span : 0f;
+            return Samples[lo - 1].D + (Samples[lo].D - Samples[lo - 1].D) * f;
+        }
+
+        private float[] Metres()
+        {
+            var known = _metres;
+            if (known != null && known.Length == Samples.Count) return known;
+            var metres = new float[Samples.Count];
+            for (var i = 1; i < Samples.Count; i++)
+            {
+                var dx = Samples[i].X - Samples[i - 1].X;
+                var dz = Samples[i].Z - Samples[i - 1].Z;
+                metres[i] = metres[i - 1] + (float)Math.Sqrt(dx * dx + dz * dz);
+            }
+            _metres = metres;
+            return metres;
+        }
+    }
+
+    /// <summary>Lookups along samples that grow with distance.</summary>
+    internal static class SamplePath
+    {
+        /// <summary>Index of the first sample beyond d (binary search).</summary>
+        public static int IndexAfter(List<LapSample> samples, float d)
+        {
+            int lo = 0, hi = samples.Count;
+            while (lo < hi)
+            {
+                var mid = (lo + hi) / 2;
+                if (samples[mid].D <= d) lo = mid + 1;
                 else hi = mid;
             }
             return lo;
+        }
+
+        /// <summary>Map position at a distance (clamped to the recorded part; needs one sample).</summary>
+        public static void PositionAt(List<LapSample> samples, float d, out float x, out float z)
+        {
+            var i = IndexAfter(samples, d);
+            if (i <= 0)
+            {
+                x = samples[0].X;
+                z = samples[0].Z;
+                return;
+            }
+            if (i >= samples.Count)
+            {
+                x = samples[samples.Count - 1].X;
+                z = samples[samples.Count - 1].Z;
+                return;
+            }
+            var a = samples[i - 1];
+            var b = samples[i];
+            var f = b.D > a.D ? (d - a.D) / (b.D - a.D) : 0f;
+            x = a.X + (b.X - a.X) * f;
+            z = a.Z + (b.Z - a.Z) * f;
         }
     }
 
@@ -113,34 +210,122 @@ namespace ForzaPaddock.Core.Telemetry
         public float? LastLapTime;
         /// <summary>The last finished lap or run became the new reference.</summary>
         public bool LastWasBest;
+        /// <summary>
+        /// The gap here to each kind of reference, or null when there is none on this path yet: this car's
+        /// best ever (the same as <see cref="Delta"/>), the best of any car, this car's best since the app
+        /// opened, and this car's last finished lap or run.
+        /// </summary>
+        public RefGap? CarBest, AnyCar, Session, Previous;
+        /// <summary>The car's map position (m) and the way it is going (radians: 0 = +Z, π/2 = +X), for the radar.</summary>
+        public float X, Z, Heading;
+        /// <summary>The car has moved enough for <see cref="Heading"/> to mean something.</summary>
+        public bool HasHeading;
+    }
+
+    /// <summary>The gap to one reference at this point of the lap.</summary>
+    public sealed class RefGap
+    {
+        /// <summary>Seconds slower (positive) or faster (negative) than the reference at this point.</summary>
+        public float Delta;
+        /// <summary>The reference's whole lap or run time.</summary>
+        public float Time;
+        /// <summary>A circuit lap; false for a whole sprint run.</summary>
+        public bool IsLap;
+        /// <summary>The reference itself (never changed once kept), for the ghost on the radar.</summary>
+        public LapReference? Source;
+        /// <summary>Where the car is on this lap (lap distance), as the gap was taken.</summary>
+        public float At;
     }
 
     /// <summary>
-    /// Live delta against the player's own best, by distance: at each metre of the lap, how much
-    /// slower or faster than the reference at the same metre.
+    /// Live delta against the player's own best: at each point of the lap, how much slower or faster
+    /// than the reference at the same point.
     /// </summary>
     /// <remarks>
-    /// Circuits: a lap ends when the game's lap number changes, with the game's own lap time.
-    /// Sprints: the lap number stays 0, so the run ends when the event ends (race time stops,
-    /// resets, or the event closes). A sprint run only replaces the reference when it is as long
-    /// (within 3%) and faster, or clearly longer (the old one was abandoned midway).
-    /// Rewinds move distance and time back, and the samples past that point are dropped.
+    /// What Forza Horizon 6 sends, as measured by FH Companion (MIT, see THIRD_PARTY_NOTICES) and in
+    /// the owner's laps of 2026-11-27:
+    /// - IsRaceOn is 1 whenever the player drives, free roam included, and 0 in pause and menus.
+    /// - The lap clock (CurrentLap) runs only in an event; in free roam it stays at 0.
+    /// - DistanceTraveled is not metres: a lap of any circuit counts about 5,950. It is the progress
+    ///   along the route, the same at the same place on every lap within a few units. Here it is the
+    ///   lap's "where" (D); metres come from the positions.
+    /// - At the start the car rolls in with the clock running, and the clock jumps back at the go.
+    ///
+    /// So time is the game's lap clock, and place is DistanceTraveled counted from the lap's start:
+    /// - Pause and menus: the lap waits.
+    /// - The clock going back is a rewind when the car is where this lap was at that time, and the lap
+    ///   goes on from there. Back near zero, it is a restart or the next race. Near the start, it is
+    ///   the go, and the lap starts there. Anything else is another event.
+    /// - The lap number going down is a rewind across the line: back to the lap before.
+    /// - The car far from where it was, with the clock going on: another event (a fast travel).
+    /// - Driving 150 m with the clock stopped: free roam, and the event is over.
+    /// - Joined midway (the app started during a lap, or after a jump): the lap cannot become a
+    ///   reference, but the delta locks onto a reference whose path the car is on.
+    /// Circuits: a lap ends when the lap number goes up, with the game's lap time. Sprints: the lap
+    /// number stays 0, so the run ends when the event ends. A sprint run only replaces the reference
+    /// when it is as long (within 3%) and faster, or clearly longer (the old one was abandoned).
     /// </remarks>
     public sealed class LapTracker
     {
+        /// <summary>A sample every this many units of DistanceTraveled.</summary>
         public const float SampleStep = 5f;
+        /// <summary>Two laps start at the same place within this (m).</summary>
         public const float StartMatch = 30f;
+        /// <summary>The car is on a reference's path within this (m).</summary>
         public const float PathMatch = 40f;
+        /// <summary>A sprint run shorter than this (units) is not kept.</summary>
         public const float MinRunDistance = 200f;
+        /// <summary>
+        /// A run shorter than this (m or s) is not kept: the roll-in before the go is not a run (one of
+        /// 40 m and 2.8 s was recorded on 2026-11-27).
+        /// </summary>
+        public const float MinRunMetres = 200f, MinRunSeconds = 10f;
+        /// <summary>
+        /// A lap or a whole sprint counts about 5,950 units of DistanceTraveled on any route (measured on
+        /// circuits and sprints, 2026-11-27). Past this, the route is done.
+        /// </summary>
+        public const float RouteDone = 5920f;
+        /// <summary>
+        /// "Race off" packets (about 3 s) after the whole route before it counts as the finish: Rivals
+        /// sends 1.2 s of "race off" at each line before the next lap (2026-11-27).
+        /// </summary>
+        public const int FinishOffPackets = 200;
+        /// <summary>For the clock going back to be a rewind, the car is this close to where the lap was (m).</summary>
+        public const float RewindMatch = 8f;
+        /// <summary>A move between two packets beyond this, plus what the speed explains, is a jump (m).</summary>
+        public const float JumpMetres = 50f;
+        /// <summary>Driving this far with the lap clock stopped is free roam (m): more than the roll-in before the go.</summary>
+        public const float FreeRoamMetres = 150f;
+        /// <summary>To lock onto a reference midway, the car is this close to its path (m).</summary>
+        public const float LockMatch = 15f;
+        /// <summary>A lap clock back under this (s) is a restart or the next race.</summary>
+        public const float RestartClock = 1f;
+        /// <summary>The go comes within this many seconds of the clock starting.</summary>
+        public const float GoWindow = 15f;
 
         private readonly List<LapReference> _references = new List<LapReference>();
+        /// <summary>The best lap or run of each car and route since the app opened (in memory only).</summary>
+        private readonly List<LapReference> _session = new List<LapReference>();
+        /// <summary>The last finished lap or run of each car and route since the app opened (in memory only).</summary>
+        private readonly List<LapReference> _latest = new List<LapReference>();
         private readonly IReferenceStore? _store;
         private Segment? _segment;
+        /// <summary>The lap just finished, in case a rewind takes the car back across the line.</summary>
+        private Segment? _previous;
         private bool _inEvent;
         private bool _lapFinishedInEvent;
-        private float _lastRaceTime;
         private float? _lastLapTime;
         private bool _lastWasBest;
+        private float _freeRoamMetres;
+        private int _offPackets;
+        /// <summary>A line crossed with the lap clock stopped: the lap it started, and where.</summary>
+        private int _lineLap = -1;
+        private float _lineDistance, _lineX, _lineZ;
+        private bool _hasPosition;
+        private float _x, _y, _z;
+        /// <summary>Where the heading was last measured from, and the heading (the way the car moves).</summary>
+        private bool _hasAnchor, _hasHeading;
+        private float _anchorX, _anchorZ, _heading;
 
         public LapTracker(IReferenceStore? store = null)
         {
@@ -161,63 +346,204 @@ namespace ForzaPaddock.Core.Telemetry
 
         public void Update(Packet p)
         {
-            if (!p.InTimedEvent)
+            if (!p.HasCar)
             {
-                if (_inEvent) EndEvent();
+                // Pause and menus: the lap waits, it does not end. But at the end of a sprint, and at the
+                // last line of a circuit, the game sends no lap change, only "race off" (measured
+                // 2026-11-27): with the whole route behind, that is the finish, and it is kept now
+                // rather than when the next event starts.
+                _offPackets++;
+                if (_offPackets == FinishOffPackets && _segment != null && _segment.HasLast && _segment.LastD >= RouteDone) EndEvent();
                 State = DeltaState.None;
                 return;
             }
+            _offPackets = 0;
+            var moved = Moved(p);
+            if (!p.InTimedEvent)
+            {
+                // The lap clock stopped while driving: the countdown, the roll after the finish, or free
+                // roam. Only free roam goes on for 150 m.
+                if (_segment != null && p.LapNumber == _segment.LapNumber + 1 && CarKeyOf(p) == _segment.CarKey)
+                    FinishLap(_segment, p, next: false);
+                if (_inEvent)
+                {
+                    _freeRoamMetres += moved;
+                    if (_freeRoamMetres >= FreeRoamMetres) EndEvent();
+                }
+                State = DeltaState.None;
+                return;
+            }
+            _freeRoamMetres = 0f;
+            var clock = p.CurrentLap;
 
-            // A race clock back near zero is a restart (or the next event). A rewind also moves the
-            // clock back, but not to the start.
-            if (_inEvent && p.CurrentRaceTime < 1f && _lastRaceTime > 2f) EndEvent();
-            if (!_inEvent || _segment == null)
+            var seg = _segment;
+            if (seg != null)
+            {
+                if (CarKeyOf(p) != seg.CarKey)
+                {
+                    EndEvent();
+                }
+                else if (p.LapNumber == seg.LapNumber + 1)
+                {
+                    FinishLap(seg, p, next: true);
+                }
+                else if (p.LapNumber < seg.LapNumber)
+                {
+                    // Rewound across the line: back to the lap before, from where the car is.
+                    if (_previous != null && _previous.LapNumber == p.LapNumber && _previous.RewindTo(p))
+                        _segment = _previous;
+                    else
+                        EndEvent();
+                    _previous = null;
+                }
+                else if (p.LapNumber != seg.LapNumber)
+                {
+                    EndEvent();
+                }
+                else if (clock < seg.LastT - 0.05f)
+                {
+                    if (clock < RestartClock && seg.LastT > 2f) EndEvent();
+                    else if (seg.RewindTo(p)) { }
+                    else if (IsGo(seg, p)) _segment = new Segment(p, complete: true);
+                    else EndEvent();
+                }
+                else if (Jumped(seg, p))
+                {
+                    EndEvent();
+                }
+            }
+            else if (_inEvent)
+            {
+                // The clock runs again after a line crossed with it stopped: the next lap if the car is
+                // still there, or else the next race.
+                if (p.LapNumber == _lineLap && Near(_lineX, _lineZ, p.PositionX, p.PositionZ, JumpMetres + Math.Abs(p.Speed)))
+                    _segment = new Segment(p, complete: true, anchor: _lineDistance);
+                else
+                    EndEvent();
+                _lineLap = -1;
+            }
+
+            if (_segment == null)
             {
                 _inEvent = true;
                 _lapFinishedInEvent = false;
                 _lastLapTime = null;
                 _lastWasBest = false;
-                // Joined midway (the app started during the event): no reference from this part.
-                _segment = new Segment(p, complete: p.CurrentRaceTime < 1f);
-            }
-            _lastRaceTime = p.CurrentRaceTime;
-
-            if (p.LapNumber > _segment.LapNumber)
-            {
-                var lapTime = p.LastLap > 0f ? p.LastLap : p.CurrentRaceTime - _segment.StartRaceTime;
-                _lastWasBest = Finish(_segment, lapTime, isLap: true);
-                _lastLapTime = lapTime;
-                _lapFinishedInEvent = true;
-                _segment = new Segment(p, complete: true);
-            }
-            else if (p.LapNumber < _segment.LapNumber)
-            {
-                // Rewound across the line: the lap restarts midway and cannot be a reference.
-                _segment = new Segment(p, complete: false);
+                _previous = null;
+                // Joined midway (the app started during the lap): no reference from this part.
+                _segment = new Segment(p, complete: clock < RestartClock);
             }
 
-            var d = p.DistanceTraveled - _segment.StartDistance;
-            var t = p.CurrentRaceTime - _segment.StartRaceTime;
-            _segment.Add(d, t, p);
+            var s = _segment;
+            if (!s.Complete && s.Locked == null) LockOn(s, p);
+            var d = p.DistanceTraveled - s.Anchor;
+            s.Add(d, clock, p);
 
-            var reference = Match(_segment, d, p.PositionX, p.PositionZ);
+            var reference = Match(s, d, p.PositionX, p.PositionZ);
             var refTime = reference?.TimeAt(d);
             State = new DeltaState
             {
                 InEvent = true,
                 LapNumber = p.LapNumber,
-                LapTime = t,
-                Delta = refTime.HasValue ? t - refTime.Value : (float?)null,
+                LapTime = clock,
+                Delta = refTime.HasValue ? clock - refTime.Value : (float?)null,
                 ReferenceTime = reference?.Time,
                 ReferenceIsLap = reference?.IsLap ?? false,
                 LastLapTime = _lastLapTime,
                 LastWasBest = _lastWasBest,
+                CarBest = Gap(reference, d, clock),
+                AnyCar = Gap(MatchIn(_references, s, d, p.PositionX, p.PositionZ, anyCar: true), d, clock),
+                Session = Gap(MatchIn(_session, s, d, p.PositionX, p.PositionZ, anyCar: false), d, clock),
+                Previous = Gap(MatchIn(_latest, s, d, p.PositionX, p.PositionZ, anyCar: false), d, clock),
+                X = p.PositionX,
+                Z = p.PositionZ,
+                Heading = _heading,
+                HasHeading = _hasHeading,
             };
         }
+
+        private static RefGap? Gap(LapReference? r, float d, float clock)
+        {
+            var t = r?.TimeAt(d);
+            return t.HasValue ? new RefGap { Delta = clock - t.Value, Time = r!.Time, IsLap = r.IsLap, Source = r, At = d } : null;
+        }
+
+        /// <summary>Metres driven since the last packet with a car (jumps do not count).</summary>
+        private float Moved(Packet p)
+        {
+            var step = 0f;
+            if (_hasPosition)
+            {
+                var dx = p.PositionX - _x;
+                var dy = p.PositionY - _y;
+                var dz = p.PositionZ - _z;
+                step = (float)Math.Sqrt(dx * dx + dy * dy + dz * dz);
+                if (step > JumpMetres) step = 0f;
+            }
+            _hasPosition = true;
+            _x = p.PositionX;
+            _y = p.PositionY;
+            _z = p.PositionZ;
+            // The way the car moves, measured over 1.5 m so it does not shake (a jump starts again).
+            var hx = p.PositionX - _anchorX;
+            var hz = p.PositionZ - _anchorZ;
+            var far = hx * hx + hz * hz;
+            if (!_hasAnchor || far > JumpMetres * JumpMetres)
+            {
+                _hasAnchor = true;
+                _hasHeading = false;
+                _anchorX = p.PositionX;
+                _anchorZ = p.PositionZ;
+            }
+            else if (far >= 1.5f * 1.5f)
+            {
+                _heading = (float)Math.Atan2(hx, hz);
+                _hasHeading = true;
+                _anchorX = p.PositionX;
+                _anchorZ = p.PositionZ;
+            }
+            return step;
+        }
+
+        /// <summary>The game counted the next lap: the segment is a whole lap, from line to line.</summary>
+        private void FinishLap(Segment seg, Packet p, bool next)
+        {
+            var lapTime = p.LastLap > 0f ? p.LastLap : seg.LastT;
+            seg.CloseAtLine(p.DistanceTraveled - seg.Anchor, lapTime, p.PositionX, p.PositionZ);
+            _lastWasBest = Finish(seg, lapTime, isLap: true);
+            _lastLapTime = lapTime;
+            _lapFinishedInEvent = true;
+            _previous = seg;
+            if (next)
+            {
+                _segment = new Segment(p, complete: true);
+                return;
+            }
+            // The clock stopped at the line: the next lap starts when it runs again, or that was the last.
+            _segment = null;
+            _lineLap = p.LapNumber;
+            _lineDistance = p.DistanceTraveled;
+            _lineX = p.PositionX;
+            _lineZ = p.PositionZ;
+        }
+
+        /// <summary>The car is far from where it was, more than its speed explains.</summary>
+        private static bool Jumped(Segment seg, Packet p)
+        {
+            if (!seg.HasLast) return false;
+            var seconds = Math.Min(1f, unchecked(p.TimestampMs - seg.LastTimestamp) / 1000f);
+            return !Near(seg.LastX, seg.LastZ, p.PositionX, p.PositionZ, JumpMetres + Math.Abs(p.Speed) * seconds);
+        }
+
+        /// <summary>The clock jumped back early in the first lap, near where the car rolled in: the go.</summary>
+        private bool IsGo(Segment seg, Packet p) =>
+            seg.LapNumber == 0 && !_lapFinishedInEvent && seg.LastT < GoWindow &&
+            Near(seg.FirstX, seg.FirstZ, p.PositionX, p.PositionZ, 300f);
 
         private void EndEvent()
         {
             var seg = _segment;
+            seg?.Close();
             if (seg != null && seg.Samples.Count > 0)
             {
                 var last = seg.Samples[seg.Samples.Count - 1];
@@ -229,12 +555,15 @@ namespace ForzaPaddock.Core.Telemetry
                 {
                     // Some finishes do not change the lap number: accept the last lap when it is
                     // as long as the laps already finished on this route.
-                    var lap = FindSameRoute(seg.CarKey, true, seg.Samples);
+                    var lap = FindSameRoute(_references, seg.CarKey, true, seg.Samples);
                     if (lap != null && Math.Abs(last.D - lap.Distance) <= lap.Distance * 0.03f)
                         Finish(seg, last.T, isLap: true);
                 }
             }
             _segment = null;
+            _previous = null;
+            _freeRoamMetres = 0f;
+            _lineLap = -1;
             _inEvent = false;
         }
 
@@ -243,7 +572,7 @@ namespace ForzaPaddock.Core.Telemetry
         {
             if (!seg.Complete || seg.Samples.Count < 10 || seg.Samples[0].D > 15f || time <= 0f) return false;
             var distance = seg.Samples[seg.Samples.Count - 1].D;
-            if (!isLap && distance < MinRunDistance) return false;
+            if (!isLap && (distance < MinRunDistance || time < MinRunSeconds || RecordedLap.PathMetres(seg.Rows) < MinRunMetres)) return false;
             var kept = Keep(seg, time, isLap, distance);
             LapFinished?.Invoke(new RecordedLap
             {
@@ -258,6 +587,7 @@ namespace ForzaPaddock.Core.Telemetry
                 Distance = distance,
                 IsBest = kept,
                 Samples = new List<float[]>(seg.Rows),
+                Metres = RecordedLap.PathMetres(seg.Rows),
             });
             return kept;
         }
@@ -273,22 +603,34 @@ namespace ForzaPaddock.Core.Telemetry
                 RecordedAt = DateTime.UtcNow.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
                 Samples = new List<LapSample>(seg.Samples),
             };
-            var existing = FindSameRoute(seg.CarKey, isLap, candidate.Samples);
-            if (existing != null)
-            {
-                var sameLength = Math.Abs(distance - existing.Distance) <= existing.Distance * 0.03f;
-                var better = sameLength ? time < existing.Time : !isLap && distance > existing.Distance;
-                if (!better) return false;
-                _references.Remove(existing);
-            }
-            _references.Add(candidate);
+            // Best or not, it is the previous lap for the next one; and maybe the best since the app opened.
+            Replace(_latest, FindSameRoute(_latest, seg.CarKey, isLap, candidate.Samples), candidate);
+            var inSession = FindSameRoute(_session, seg.CarKey, isLap, candidate.Samples);
+            if (inSession == null || Beats(candidate, inSession)) Replace(_session, inSession, candidate);
+
+            var existing = FindSameRoute(_references, seg.CarKey, isLap, candidate.Samples);
+            if (existing != null && !Beats(candidate, existing)) return false;
+            Replace(_references, existing, candidate);
             _store?.Save(candidate, existing);
             return true;
         }
 
-        private LapReference? FindSameRoute(string carKey, bool isLap, List<LapSample> samples)
+        /// <summary>As long (within 3%) and faster, or a clearly longer run (the old one was abandoned).</summary>
+        private static bool Beats(LapReference candidate, LapReference existing)
         {
-            foreach (var r in _references)
+            var sameLength = Math.Abs(candidate.Distance - existing.Distance) <= existing.Distance * 0.03f;
+            return sameLength ? candidate.Time < existing.Time : !candidate.IsLap && candidate.Distance > existing.Distance;
+        }
+
+        private static void Replace(List<LapReference> list, LapReference? old, LapReference fresh)
+        {
+            if (old != null) list.Remove(old);
+            list.Add(fresh);
+        }
+
+        private static LapReference? FindSameRoute(List<LapReference> list, string carKey, bool isLap, List<LapSample> samples)
+        {
+            foreach (var r in list)
             {
                 if (r.CarKey != carKey || r.IsLap != isLap) continue;
                 if (SameRoute(r, samples)) return r;
@@ -314,17 +656,73 @@ namespace ForzaPaddock.Core.Telemetry
         /// <summary>The fastest reference for this car whose path matches the segment so far.</summary>
         private LapReference? Match(Segment seg, float d, float x, float z)
         {
-            LapReference? best = null;
-            foreach (var r in _references)
+            if (seg.Locked != null)
             {
-                if (r.CarKey != seg.CarKey || d > r.Distance) continue;
-                if (!Near(r.Samples[0].X, r.Samples[0].Z, seg.Samples[0].X, seg.Samples[0].Z, StartMatch)) continue;
+                var r = seg.Locked;
+                r.PositionAt(d, out var lx, out var lz);
+                if (d <= r.Distance + LapReference.EndSlack && Near(lx, lz, x, z, PathMatch)) return r;
+                // Off that path now: look again.
+                seg.Unlock();
+                return null;
+            }
+            return MatchIn(_references, seg, d, x, z, anyCar: false);
+        }
+
+        /// <summary>
+        /// The fastest reference of a list (of this car, or of any car) whose path matches the segment so
+        /// far. Joined midway and locked onto a reference, the lap's start is unknown: only the place counts.
+        /// </summary>
+        private static LapReference? MatchIn(List<LapReference> list, Segment seg, float d, float x, float z, bool anyCar)
+        {
+            if (seg.Samples.Count == 0 || (!seg.Complete && seg.Locked == null)) return null;
+            LapReference? best = null;
+            foreach (var r in list)
+            {
+                if ((!anyCar && r.CarKey != seg.CarKey) || d > r.Distance + LapReference.EndSlack) continue;
+                if (seg.Complete && !Near(r.Samples[0].X, r.Samples[0].Z, seg.Samples[0].X, seg.Samples[0].Z, StartMatch)) continue;
                 r.PositionAt(d, out var rx, out var rz);
                 if (!Near(rx, rz, x, z, PathMatch)) continue;
                 // Laps first: an abandoned first lap can also be stored as a short run.
                 if (best == null || (r.IsLap && !best.IsLap) || (r.IsLap == best.IsLap && r.Time < best.Time)) best = r;
             }
             return best;
+        }
+
+        /// <summary>
+        /// Joined midway: finds where the car is on a reference of this car, going the same way, and
+        /// counts the lap's place from there. Where a path crosses itself, the point whose time is
+        /// closest to the lap clock wins.
+        /// </summary>
+        private void LockOn(Segment seg, Packet p)
+        {
+            if (!seg.HasLast) return;
+            var hx = p.PositionX - seg.LastX;
+            var hz = p.PositionZ - seg.LastZ;
+            var heading = (float)Math.Sqrt(hx * hx + hz * hz);
+            if (heading < 0.3f) return;
+            LapReference? best = null;
+            float bestD = 0f, bestGap = float.MaxValue;
+            foreach (var r in _references)
+            {
+                if (r.CarKey != seg.CarKey) continue;
+                for (var i = 0; i + 1 < r.Samples.Count; i++)
+                {
+                    var a = r.Samples[i];
+                    if (!Near(a.X, a.Z, p.PositionX, p.PositionZ, LockMatch)) continue;
+                    var b = r.Samples[i + 1];
+                    var tx = b.X - a.X;
+                    var tz = b.Z - a.Z;
+                    var tl = (float)Math.Sqrt(tx * tx + tz * tz);
+                    if (tl < 0.01f || (hx * tx + hz * tz) / (heading * tl) < 0.7f) continue;
+                    var gap = Math.Abs(a.T - p.CurrentLap);
+                    if (gap >= bestGap) continue;
+                    var along = ((p.PositionX - a.X) * tx + (p.PositionZ - a.Z) * tz) / (tl * tl);
+                    best = r;
+                    bestGap = gap;
+                    bestD = a.D + (b.D - a.D) * Math.Max(0f, Math.Min(1f, along));
+                }
+            }
+            if (best != null) seg.Lock(best, p.DistanceTraveled - bestD);
         }
 
         private static LapSample SampleAt(List<LapSample> samples, float d)
@@ -345,16 +743,25 @@ namespace ForzaPaddock.Core.Telemetry
         {
             public readonly string CarKey;
             public readonly int LapNumber;
-            public readonly float StartDistance;
-            public readonly float StartRaceTime;
-            /// <summary>Started at the line: only then can it become a reference.</summary>
+            /// <summary>Started at the line (or the go): only then can it become a reference.</summary>
             public readonly bool Complete;
             public readonly List<LapSample> Samples = new List<LapSample>();
-            /// <summary>All channels, every <see cref="RecordedLap.Step"/> metres.</summary>
+            /// <summary>All channels, every <see cref="RecordedLap.Step"/> units.</summary>
             public readonly List<float[]> Rows = new List<float[]>();
             public readonly int CarOrdinal, CarClass, PerformanceIndex, Drivetrain;
+            public readonly float FirstX, FirstZ;
+            /// <summary>DistanceTraveled at the lap's start: the lap's place is DistanceTraveled minus this.</summary>
+            public float Anchor { get; private set; }
+            /// <summary>Joined midway and found on this reference.</summary>
+            public LapReference? Locked { get; private set; }
+            /// <summary>Where and when the last packet put the car.</summary>
+            public bool HasLast;
+            public float LastD, LastT, LastX, LastZ;
+            public uint LastTimestamp;
+            /// <summary>The last point with the clock running (after the finish it stops).</summary>
+            private LapSample? _lastRunning;
 
-            public Segment(Packet p, bool complete)
+            public Segment(Packet p, bool complete, float? anchor = null)
             {
                 Complete = complete;
                 CarOrdinal = p.CarOrdinal;
@@ -363,19 +770,28 @@ namespace ForzaPaddock.Core.Telemetry
                 Drivetrain = p.DrivetrainType;
                 CarKey = CarKeyOf(p);
                 LapNumber = p.LapNumber;
-                StartDistance = p.DistanceTraveled;
-                StartRaceTime = p.CurrentRaceTime;
+                Anchor = anchor ?? p.DistanceTraveled;
+                FirstX = p.PositionX;
+                FirstZ = p.PositionZ;
             }
 
             public void Add(float d, float t, Packet p)
             {
                 float x = p.PositionX, z = p.PositionZ;
+                HasLast = true;
+                LastD = d;
+                LastT = t;
+                LastX = x;
+                LastZ = z;
+                LastTimestamp = p.TimestampMs;
                 // Rewind: drop what lies past the point the game went back to.
                 while (Samples.Count > 0 && (Samples[Samples.Count - 1].D > d + 1f || Samples[Samples.Count - 1].T > t + 0.05f))
                     Samples.RemoveAt(Samples.Count - 1);
                 while (Rows.Count > 0 && (Rows[Rows.Count - 1][0] > d + 1f || Rows[Rows.Count - 1][1] > t + 0.05f))
                     Rows.RemoveAt(Rows.Count - 1);
                 d = Math.Max(0f, d);
+                if (_lastRunning == null || t > _lastRunning.T || t < _lastRunning.T - 0.05f)
+                    _lastRunning = new LapSample(d, t, x, z);
                 if (Rows.Count == 0 || (d >= Rows[Rows.Count - 1][0] + RecordedLap.Step && t > Rows[Rows.Count - 1][1]))
                     Rows.Add(RecordedLap.Row(p, d, t));
                 if (Samples.Count == 0)
@@ -384,8 +800,71 @@ namespace ForzaPaddock.Core.Telemetry
                     return;
                 }
                 var last = Samples[Samples.Count - 1];
-                // A frozen clock (after the finish line) adds nothing.
+                // A frozen clock adds nothing.
                 if (d >= last.D + SampleStep && t > last.T) Samples.Add(new LapSample(d, t, x, z));
+            }
+
+            /// <summary>
+            /// The clock went back: if the car is where this lap was when the clock read the same, it is
+            /// a rewind, and the lap's place is counted from there whatever DistanceTraveled did.
+            /// </summary>
+            public bool RewindTo(Packet p)
+            {
+                var clock = p.CurrentLap;
+                if (Samples.Count == 0 || clock < Samples[0].T - 0.05f) return false;
+                float d, x, z;
+                var i = 0;
+                while (i < Samples.Count && Samples[i].T <= clock) i++;
+                if (i >= Samples.Count)
+                {
+                    var last = Samples[Samples.Count - 1];
+                    d = last.D;
+                    x = last.X;
+                    z = last.Z;
+                }
+                else
+                {
+                    var a = Samples[i - 1 < 0 ? 0 : i - 1];
+                    var b = Samples[i];
+                    var f = b.T > a.T ? (clock - a.T) / (b.T - a.T) : 0f;
+                    d = a.D + (b.D - a.D) * f;
+                    x = a.X + (b.X - a.X) * f;
+                    z = a.Z + (b.Z - a.Z) * f;
+                }
+                if (!Near(x, z, p.PositionX, p.PositionZ, RewindMatch)) return false;
+                Anchor = p.DistanceTraveled - d;
+                return true;
+            }
+
+            public void Lock(LapReference reference, float anchor)
+            {
+                Locked = reference;
+                Anchor = anchor;
+                // What came before was counted from an unknown start.
+                Samples.Clear();
+                Rows.Clear();
+                _lastRunning = null;
+            }
+
+            public void Unlock() => Locked = null;
+
+            /// <summary>Ends the samples at the last point with the clock running, not up to 5 units before.</summary>
+            public void Close()
+            {
+                if (_lastRunning != null) Append(_lastRunning);
+            }
+
+            /// <summary>Ends the samples at the line, with the lap time the game gave.</summary>
+            public void CloseAtLine(float d, float t, float x, float z)
+            {
+                Close();
+                Append(new LapSample(d, t, x, z));
+            }
+
+            private void Append(LapSample s)
+            {
+                var last = Samples.Count > 0 ? Samples[Samples.Count - 1] : null;
+                if (last == null || (s.D > last.D + 0.01f && s.T > last.T)) Samples.Add(s);
             }
         }
 

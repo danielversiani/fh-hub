@@ -88,8 +88,8 @@ public class SessionTests
             now += 16;
             session.Update(p, now);
             var f = session.Snapshot(now);
-            // The clock is still at zero on the very first packet of the event.
-            if (p.CurrentRaceTime > 0f) Assert.True(BoxRules.ShouldShow(BoxKind.Delta, f));
+            // The lap clock is still at zero on the very first packet, and stops after the line.
+            Assert.Equal(p.CurrentLap > 0f, BoxRules.ShouldShow(BoxKind.Delta, f));
             if (f.Slip.Any && sliding == null) sliding = f;
         }
         Assert.NotNull(sliding);

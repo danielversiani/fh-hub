@@ -5,6 +5,7 @@ using System.Threading;
 using System.Globalization;
 using System.Net;
 using System.Net.Sockets;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using ForzaPaddock.Core.Telemetry;
 
@@ -17,10 +18,17 @@ namespace ForzaPaddock.App
         {
             // Before anything can touch WebView2: its DLLs live inside this .exe.
             WebView2Host.InstallResolver();
+            // The player's language, before any text is made (the pictures of --preview too).
+            T.Use(AppSettings.Load().Language);
             if (args.Length >= 2 && args[0] == "--preview-3d")
             {
                 Application.EnableVisualStyles();
-                Preview.Render3D(args[1]);
+                Preview.Render3D(args[1], args.Length >= 3 ? args[2] : null);
+                return;
+            }
+            if (args.Length >= 3 && args[0] == "--ocr")
+            {
+                Preview.Ocr(args[1], args.Skip(2).ToArray());
                 return;
             }
             if (args.Length >= 2 && args[0] == "--preview")
@@ -29,14 +37,52 @@ namespace ForzaPaddock.App
                 Preview.Render(args[1]);
                 return;
             }
+            if (args.Length >= 2 && args[0] == "--obs-bench")
+            {
+                Preview.ObsBench(args[1]);
+                return;
+            }
+            if (args.Length >= 2 && args[0] == "--perf-bench")
+            {
+                PerfBench.Run(args[1]);
+                return;
+            }
+            if (args.Length >= 2 && args[0] == "--obs-demo")
+            {
+                Preview.ObsDemo(int.Parse(args[1], CultureInfo.InvariantCulture));
+                return;
+            }
             if (args.Length >= 2 && args[0] == "--send-demo")
             {
                 SendDemo(int.Parse(args[1], CultureInfo.InvariantCulture));
                 return;
             }
+#if COLLABORATOR
+            // A local test server instead of the site (pnpm collab:local).
+            var api = Array.IndexOf(args, "--collab-api");
+            if (api >= 0 && api + 1 < args.Length) Collab.CollabClient.Api = args[api + 1];
+            var selfTest = Array.IndexOf(args, "--collab-selftest");
+            if (selfTest >= 0 && selfTest + 2 < args.Length)
+            {
+                Collab.CollabUi.SelfTest(args[selfTest + 1], args[selfTest + 2]);
+                return;
+            }
+#endif
             // One copy at a time: two would fight over the Data Out port.
             using (var single = new Mutex(true, "ForzaPaddock.App", out var first))
             {
+                // Restarted by the app itself (a new language): wait for the old copy to close.
+                if (!first && args.Contains("--restarted"))
+                {
+                    try
+                    {
+                        first = single.WaitOne(TimeSpan.FromSeconds(20));
+                    }
+                    catch (AbandonedMutexException)
+                    {
+                        first = true;
+                    }
+                }
                 if (!first)
                 {
                     MessageBox.Show(T.Get("already.running"), "Forza Paddock");
@@ -44,8 +90,46 @@ namespace ForzaPaddock.App
                 }
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
-                Application.Run(new MainForm(startHidden: args.Contains("--autostart")));
+                Power.KeepFullSpeed();
+                Application.Run(new MainForm(startHidden: args.Contains("--autostart"), loadPreset: args.Contains("--load-preset")));
                 GC.KeepAlive(single);
+            }
+        }
+
+        /// <summary>
+        /// Asks Windows not to slow the app down when it is in the background (the game has the focus):
+        /// Windows 11 can run such programs in "efficiency mode", with slower processors and coarser
+        /// timers, and the boxes would move in jumps. Ignored on Windows versions without it.
+        /// </summary>
+        private static class Power
+        {
+            [StructLayout(LayoutKind.Sequential)]
+            private struct ThrottlingState
+            {
+                public uint Version;
+                public uint ControlMask;
+                public uint StateMask;
+            }
+
+            private const int ProcessPowerThrottling = 4;
+            private const uint ExecutionSpeed = 0x1;
+            private const uint IgnoreTimerResolution = 0x4;
+
+            [DllImport("kernel32.dll", SetLastError = true)]
+            private static extern bool SetProcessInformation(IntPtr process, int informationClass, ref ThrottlingState information, uint size);
+
+            public static void KeepFullSpeed()
+            {
+                try
+                {
+                    // Control these two, with their state off: never throttled.
+                    var state = new ThrottlingState { Version = 1, ControlMask = ExecutionSpeed | IgnoreTimerResolution, StateMask = 0 };
+                    SetProcessInformation(Process.GetCurrentProcess().Handle, ProcessPowerThrottling, ref state, (uint)Marshal.SizeOf(typeof(ThrottlingState)));
+                }
+                catch (EntryPointNotFoundException)
+                {
+                    // Windows 7: no such thing.
+                }
             }
         }
 

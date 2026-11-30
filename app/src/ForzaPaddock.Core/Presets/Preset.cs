@@ -64,15 +64,30 @@ namespace ForzaPaddock.Core.Presets
             Name = name,
             Boxes = new List<BoxPlacement>
             {
-                new BoxPlacement(BoxKind.Delta, 0.42, 0.06, 0.16, 0.07),
-                new BoxPlacement(BoxKind.Inputs, 0.02, 0.76, 0.24, 0.13),
+                new BoxPlacement(BoxKind.Delta, 0.35, 0.03, 0.30, 0.11),
+                new BoxPlacement(BoxKind.Inputs, 0.02, 0.80, 0.30, 0.10),
                 new BoxPlacement(BoxKind.Tyres, 0.88, 0.62, 0.10, 0.16),
                 new BoxPlacement(BoxKind.Slip, 0.43, 0.70, 0.14, 0.05),
-                new BoxPlacement(BoxKind.Car, 0.02, 0.06, 0.16, 0.07),
+                new BoxPlacement(BoxKind.Car, 0.02, 0.06, 0.20, 0.10),
+                new BoxPlacement(BoxKind.Tunes, 0.70, 0.22, 0.27, 0.34),
+                new BoxPlacement(BoxKind.CarNotes, 0.02, 0.18, 0.26, 0.24),
             },
         };
 
         public BoxPlacement? Find(BoxKind kind) => Boxes.Find(b => b.KindValue == kind);
+
+        /// <summary>
+        /// Where a box goes when the player turns it on. The speedometer is not in the default preset (the
+        /// game shows its own), so it comes from here: low on the right, its height set by its design. The
+        /// ghost radar neither (it is new, and the delta bar already shows the gap).
+        /// </summary>
+        public static BoxPlacement Placement(BoxKind kind)
+        {
+            if (kind == BoxKind.Speedometer) return new BoxPlacement(BoxKind.Speedometer, 0.70, 0.62, 0.16, 0.28);
+            // The radar is not in the default preset either: on the left, a little taller than wide.
+            if (kind == BoxKind.Radar) return new BoxPlacement(BoxKind.Radar, 0.03, 0.44, 0.15, 0.30);
+            return Default("").Find(kind) ?? new BoxPlacement(kind, 0.4, 0.4, 0.2, 0.1);
+        }
     }
 
     /// <summary>Readable JSON through the serializer that ships with .NET Framework (no extra DLL).</summary>

@@ -6,95 +6,272 @@ using System.IO;
 using System.Linq;
 using System.Windows.Forms;
 using ForzaPaddock.App.Overlay;
+using ForzaPaddock.App.Screens;
+using ForzaPaddock.App.Speedo;
+using ForzaPaddock.App.Ui;
 using ForzaPaddock.Core.Presets;
 using ForzaPaddock.Core.Telemetry;
 
 namespace ForzaPaddock.App
 {
-    /// <summary>The app's own window: telemetry port, presets, and the options to start by itself.</summary>
+    /// <summary>
+    /// The app's window: a header with the page's name, what the app is receiving and the logo; the
+    /// pages; a floating dock to switch them (Wisp's layout, in the site's colours); and a footer.
+    /// It also holds what the pages share: the telemetry, the overlays, the presets and the stores.
+    /// </summary>
     internal sealed class MainForm : Form
     {
-        private static readonly Color Bg = Color.FromArgb(0x14, 0x16, 0x18);
-        private static readonly Color Panel = Color.FromArgb(0x1d, 0x20, 0x23);
-        private static readonly Color Fg = Color.FromArgb(0xe8, 0xea, 0xec);
-        private static readonly Color MutedFg = Color.FromArgb(0x9a, 0xa1, 0xa9);
-
-        private readonly AppSettings _settings;
-        private readonly TelemetryHub _hub;
-        private readonly LapStore _lapStore = new LapStore(Paths.Laps);
-        private AnalysisForm? _analysis;
-        private readonly OverlayManager _overlay;
         private readonly bool _startHidden;
-        private readonly bool _preview;
-        private readonly Timer _statusTimer = new Timer { Interval = 500 };
+        private readonly Timer _timer = new Timer { Interval = 100 };
         private readonly NotifyIcon _tray;
-        private List<Preset> _presets;
+        private readonly Header _header = new Header();
+        private readonly Panel _body = new Panel { Dock = DockStyle.Fill, BackColor = Theme.Bg };
+        private readonly DockNav _dock = new DockNav();
+        private readonly Footer _footer = new Footer();
+        private readonly Dictionary<string, Page> _pages = new Dictionary<string, Page>();
+        private readonly Dictionary<int, string> _carNames = new Dictionary<int, string>();
+        private AnalysisForm? _analysis;
+        private Page? _page;
+        private Frame? _sample;
 
-        private readonly Label _status = new Label();
-        private readonly Label _carLine = new Label();
-        private readonly NumericUpDown _listen = new NumericUpDown();
-        private readonly NumericUpDown _relay = new NumericUpDown();
-        private readonly ComboBox _presetBox = new ComboBox();
-        private readonly Button _load = new Button();
-        private readonly Button _edit = new Button();
-        private readonly Button _save = new Button();
-        private readonly Button _new = new Button();
-        private readonly Button _delete = new Button();
-        private readonly Button _demo = new Button();
-        private readonly CheckedListBox _kinds = new CheckedListBox();
-        private readonly Label _editHelp = new Label();
-        private readonly CheckBox _autostart = new CheckBox();
-        private readonly CheckBox _autoload = new CheckBox();
-        private readonly CheckBox _onlyGame = new CheckBox();
-        private bool _syncing;
-
-        /// <summary>Screen scale (1 at 100%): sizes below are written for 100% and multiplied.</summary>
-        private static float K = 1f;
-
-        private static int S(int px) => (int)Math.Round(px * K);
-
-        /// <param name="preview">Only drawn to a picture (--preview): no port, no tray icon, no saving.</param>
-        public MainForm(bool startHidden, bool preview = false)
+        /// <param name="preview">Only drawn to pictures (--preview): no port, no tray icon, no saving.</param>
+        /// <param name="loadPreset">Turn the boxes on at once (after a restart, when they were on).</param>
+        public MainForm(bool startHidden, bool preview = false, bool loadPreset = false)
         {
             _startHidden = startHidden;
-            _preview = preview;
-            // The DPI fonts are drawn at, which is what the layout has to follow.
-            using (var screen = Graphics.FromHwnd(IntPtr.Zero)) K = screen.DpiX / 96f;
-            _settings = AppSettings.Load();
-            _hub = new TelemetryHub(new FileReferenceStore(), _lapStore);
-            _overlay = new OverlayManager(_hub, new GameWindow()) { OnlyWithGameInFront = _settings.OnlyWithGameInFront };
-            _overlay.Moved += (s, e) => _save.Enabled = true;
-            _presets = PresetStore.LoadAll();
+            IsPreview = preview;
+            Theme.Init();
+            Settings = AppSettings.Load();
+            Speedo = new SpeedoStore(Settings, saves: !preview);
+            DeltaBar = new DeltaBarStore(Settings, saves: !preview);
+            Hub = new TelemetryHub(new FileReferenceStore(), Laps);
+            Hub.SetSpeedoThresholds(Speedo.ThresholdsFor);
+            if (!preview)
+            {
+                Catalog.Start();
+                News.Start();
+                Screens = new ScreenWatcher(Catalog, Garage, Hub.LastCar);
+            }
+            else
+            {
+                Catalog.LoadNow();
+            }
+            if (Settings.Boxes == null) Settings.Boxes = Core.Presets.BoxStyle.Standard();
+            Settings.Boxes.Clean();
+            if (Settings.BoxOptions == null) Settings.BoxOptions = new Core.Presets.BoxOptions();
+            Settings.BoxOptions.Clean();
+            if (Settings.Radar == null) Settings.Radar = new Core.Delta.GhostRadarDesign();
+            Settings.Radar.Clean();
+            Overlay = new OverlayManager(Hub, Game, Screens, Catalog, Speedo, DeltaBar)
+            {
+                OnlyWithGameInFront = Settings.OnlyWithGameInFront,
+                OnScreen = Settings.BoxesOnScreen,
+                BoxStyle = Settings.Boxes,
+            };
+            Overlay.Garage = Garage;
+            ApplyBoxOptions();
+            // Every move, resize or box added or removed is saved at once: no "Save" step to forget.
+            Overlay.Moved += (s, e) => SavePreset();
+            Presets = PresetStore.LoadAll();
+            Current = Presets.Find(p => p.Name == Settings.PresetName) ?? Presets[0];
+            if (!preview) Overlay.Preset = Current;
 
-            Text = "Forza Paddock";
+            Text = Edition.Title;
             Icon = LoadIcon();
-            BackColor = Bg;
-            ForeColor = Fg;
-            Font = new Font("Segoe UI", 9.5f);
-            FormBorderStyle = FormBorderStyle.FixedSingle;
-            MaximizeBox = false;
+            BackColor = Theme.Bg;
+            ForeColor = Theme.Text;
+            Font = Theme.Body();
             AutoScaleMode = AutoScaleMode.None;
-            ClientSize = new Size(S(560), S(660));
+            ClientSize = new Size(Theme.S(1080), Theme.S(760));
+            MinimumSize = new Size(Theme.S(760), Theme.S(600));
             StartPosition = FormStartPosition.CenterScreen;
+            DoubleBuffered = true;
 
-            _tray = new NotifyIcon { Icon = Icon, Text = "Forza Paddock", Visible = !preview };
+            _tray = new NotifyIcon { Icon = Icon, Text = Edition.Title, Visible = !preview };
             var menu = new ContextMenuStrip();
             menu.Items.Add(T.Get("tray.open"), null, (s, e) => ShowFromTray());
-            menu.Items.Add(T.Get("button.load"), null, (s, e) => ToggleLoaded());
+            menu.Items.Add(T.Get("button.load"), null, (s, e) => SetLoaded(!Overlay.Loaded));
             menu.Items.Add(T.Get("tray.exit"), null, (s, e) => Close());
             _tray.ContextMenuStrip = menu;
             _tray.DoubleClick += (s, e) => ShowFromTray();
 
-            BuildLayout();
-            FillPresets(_settings.PresetName);
-            RefreshStatus();
-            if (preview) return;
-            _hub.Start(_settings.ListenPort, _settings.RelayPort);
-            if (_settings.LoadPresetOnStart) SetLoaded(true);
+            Controls.Add(_body);
+            Controls.Add(_footer);
+            Controls.Add(_header);
+            Controls.Add(_dock);
+            _dock.BringToFront();
 
-            _statusTimer.Tick += (s, e) => RefreshStatus();
-            _statusTimer.Start();
-            RefreshStatus();
+            AddPage("home", Theme.Glyph.Home, T.Get("nav.home"), new HomePage(this));
+            AddPage("overlays", Theme.Glyph.Layers, T.Get("nav.overlays"), new OverlaysPage(this));
+            AddPage("speedo", Theme.Glyph.Speed, T.Get("nav.speedo"), new SpeedoPage(this));
+            AddPage("delta", Theme.Glyph.Timer, T.Get("nav.delta"), new DeltaPage(this));
+            AddPage("laps", Theme.Glyph.Chart, T.Get("nav.laps"), new LapsPage(this));
+            AddPage("notes", Theme.Glyph.Note, T.Get("nav.notes"), new NotesPage(this));
+            AddPage("connection", Theme.Glyph.Plug, T.Get("nav.connection"), new ConnectionPage(this));
+            AddPage("settings", Theme.Glyph.Settings, T.Get("nav.settings"), new SettingsPage(this));
+            _dock.Chosen += Go;
+            Go("home");
+
+            if (preview) return;
+            Hub.Start(Settings.ListenPort, Settings.RelayPort);
+            ApplyObs();
+            if (Settings.LoadPresetOnStart || loadPreset) SetLoaded(true);
+            _timer.Tick += (s, e) => Tick();
+            _timer.Start();
+        }
+
+        // What the pages share.
+        public bool IsPreview { get; }
+        public AppSettings Settings { get; }
+        public TelemetryHub Hub { get; }
+        public OverlayManager Overlay { get; }
+        /// <summary>The game's window: which screen it is on and whether it is in front.</summary>
+        public GameWindow Game { get; } = new GameWindow();
+
+        /// <summary>
+        /// A page's moving preview is worth drawing now: shown, the window not minimized, and the game not
+        /// in front. Behind the game nobody sees it, and each picture costs (owner, 2026-11-29: the game lost
+        /// frames with the app on).
+        /// </summary>
+        public bool Animates(Control preview) => preview.Visible && WindowState != FormWindowState.Minimized && !Game.InFront;
+        public LapStore Laps { get; } = new LapStore(Paths.Laps);
+        public CatalogStore Catalog { get; } = new CatalogStore();
+        public NewsStore News { get; } = new NewsStore();
+        public GarageStore Garage { get; } = new GarageStore();
+        public ScreenWatcher? Screens { get; }
+        public SpeedoStore Speedo { get; }
+        public DeltaBarStore DeltaBar { get; }
+        public List<Preset> Presets { get; private set; }
+        public Preset Current { get; private set; }
+
+        /// <summary>Raised after a preset is added, renamed, deleted or chosen.</summary>
+        public event Action? PresetsChanged;
+
+        private void AddPage(string key, string glyph, string label, Page page)
+        {
+            page.Dock = DockStyle.Fill;
+            page.Visible = false;
+            _pages[key] = page;
+            _body.Controls.Add(page);
+            _dock.Add(key, glyph, label);
+        }
+
+        /// <summary>Shows a page.</summary>
+        public void Go(string key)
+        {
+            if (!_pages.TryGetValue(key, out var page)) return;
+            if (_page != null) _page.Visible = false;
+            _page = page;
+            page.Visible = true;
+            _dock.Select(key);
+            _header.Title = page.Title;
+            page.Entered();
+            page.PerformLayout();
+            Tick();
+        }
+
+        /// <summary>The telemetry now (a moment of a made-up lap in --preview).</summary>
+        public Frame Live()
+        {
+            if (!IsPreview) return Hub.Snapshot();
+            return _sample ??= OverlayManager.SampleFrame();
+        }
+
+        /// <summary>A car's name from its number, once the app has learned it (else "").</summary>
+        public string CarName(int ordinal)
+        {
+            if (_carNames.TryGetValue(ordinal, out var known)) return known;
+            var id = Garage.View().Ordinals.CarOf(ordinal);
+            var name = id == null ? null : Catalog.Catalog?.cars.FirstOrDefault(c => c.id == id)?.name;
+            if (name != null) _carNames[ordinal] = name;
+            return name ?? "";
+        }
+
+        private void Tick()
+        {
+            var f = Live();
+            if (Hub.Error != null) _header.Status.Set(T.Get("status.busyShort"), Theme.Bad);
+            else if (Hub.DemoOn) _header.Status.Set(T.Get("status.demoShort"), Theme.Accent);
+            else if (f.Fresh) _header.Status.Set(f.Driving ? T.Format("status.receivingShort", f.PacketsPerSecond) : T.Get("status.menuShort"), Theme.Ok);
+            else _header.Status.Set(T.Format("status.waitingShort", Settings.ListenPort), Theme.Faint);
+            _footer.Status = Overlay.Loaded ? T.Format("footer.loaded", Current.Name) : T.Get("footer.unloaded");
+            _page?.Tick();
+        }
+
+        protected override void OnHandleCreated(EventArgs e)
+        {
+            base.OnHandleCreated(e);
+            Theme.DarkTitleBar(this);
+            if (!IsPreview) ApplyHotkey();
+        }
+
+        protected override void WndProc(ref Message m)
+        {
+            if (m.Msg == Hotkey.WM_HOTKEY && m.WParam.ToInt32() == RecordHotkeyId)
+            {
+                ToggleRecording(fromHotkey: true);
+                return;
+            }
+            base.WndProc(ref m);
+        }
+
+        // ---- Recording laps for the 3D analysis ----
+
+        private const int RecordHotkeyId = 0x4650;
+        private bool _hotkeyOn;
+
+        /// <summary>Why the recording keys could not be set ("" when they work, or there are none).</summary>
+        public string HotkeyError { get; private set; } = "";
+
+        /// <summary>Raised when recording starts or stops.</summary>
+        public event Action? RecordingChanged;
+
+        public void ToggleRecording(bool fromHotkey = false)
+        {
+            Hub.RecordingLaps = !Hub.RecordingLaps;
+            RecordingChanged?.Invoke();
+            // With the game in front the window is not seen: a notice over the game says what happened.
+            if (fromHotkey || !Visible || WindowState == FormWindowState.Minimized)
+                Overlay.Notice(Hub.RecordingLaps ? T.Get("laps.record.on") : T.Get("laps.record.off"), Hub.RecordingLaps);
+        }
+
+        /// <summary>Registers the recording keys from the settings (again after a change).</summary>
+        public void ApplyHotkey()
+        {
+            if (IsPreview || !IsHandleCreated) return;
+            if (_hotkeyOn) Hotkey.Unregister(Handle, RecordHotkeyId);
+            _hotkeyOn = false;
+            HotkeyError = "";
+            if (!Hotkey.TryParse(Settings.RecordHotkey, out var keys)) return;
+            _hotkeyOn = Hotkey.Register(Handle, RecordHotkeyId, keys);
+            if (!_hotkeyOn) HotkeyError = T.Format("laps.hotkey.taken", Hotkey.Text(keys));
+        }
+
+        // ---- OBS ----
+
+        /// <summary>The boxes for OBS, or null when it is off.</summary>
+        public Obs.ObsServer? ObsServer { get; private set; }
+
+        /// <summary>Starts, restarts or stops the OBS server from the settings.</summary>
+        public void ApplyObs()
+        {
+            Overlay.Obs = null;
+            ObsServer?.Dispose();
+            ObsServer = null;
+            Overlay.ObsSize = new Size(Math.Max(320, Settings.ObsWidth), Math.Max(180, Settings.ObsHeight));
+            Overlay.OnScreen = Settings.BoxesOnScreen;
+            if (IsPreview || !Settings.ObsOn) return;
+            ObsServer = new Obs.ObsServer(Settings.ObsPort, Settings.ObsNetwork);
+            ObsServer.Start();
+            if (ObsServer.Running) Overlay.Obs = ObsServer;
+        }
+
+        protected override void OnLayout(LayoutEventArgs levent)
+        {
+            base.OnLayout(levent);
+            var height = Theme.S(76);
+            var width = _dock.PreferredWidth;
+            _dock.SetBounds((ClientSize.Width - width) / 2, ClientSize.Height - _footer.Height - height - Theme.S(8), width, height);
         }
 
         protected override void SetVisibleCore(bool value)
@@ -111,14 +288,17 @@ namespace ForzaPaddock.App
         protected override void OnResize(EventArgs e)
         {
             base.OnResize(e);
-            if (WindowState == FormWindowState.Minimized) Hide();
+            if (WindowState == FormWindowState.Minimized && !IsPreview) Hide();
         }
 
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
-            _statusTimer.Dispose();
-            _overlay.Dispose();
-            _hub.Dispose();
+            _timer.Dispose();
+            if (_hotkeyOn) Hotkey.Unregister(Handle, RecordHotkeyId);
+            Overlay.Dispose();
+            ObsServer?.Dispose();
+            Screens?.Dispose();
+            Hub.Dispose();
             _tray.Visible = false;
             _tray.Dispose();
             base.OnFormClosed(e);
@@ -131,294 +311,197 @@ namespace ForzaPaddock.App
             Activate();
         }
 
-        private void BuildLayout()
+        // Actions the pages call.
+
+        public void SaveSettings()
         {
-            var root = new FlowLayoutPanel
+            if (!IsPreview) Settings.Save();
+        }
+
+        /// <summary>Puts the boxes' options, the radar's and the slope choice where they are used.</summary>
+        public void ApplyBoxOptions()
+        {
+            var options = Settings.BoxOptions!;
+            options.Clean();
+            Settings.Radar!.Clean();
+            var slope = Settings.SlopeAware;
+            Hub.Configure(s =>
             {
-                Dock = DockStyle.Fill,
-                FlowDirection = FlowDirection.TopDown,
-                WrapContents = false,
-                AutoScroll = true,
-                Padding = new Padding(S(16), S(12), S(16), S(12)),
-            };
-            Controls.Add(root);
-
-            var title = new Label { Text = "FORZA PADDOCK", AutoSize = true, ForeColor = BoxPainter.Accent, Font = new Font("Segoe UI", 15f, FontStyle.Bold) };
-            var subtitle = new Label { Text = T.Get("app.subtitle"), AutoSize = true, ForeColor = MutedFg, Margin = new Padding(S(3), 0, S(3), S(10)) };
-            root.Controls.Add(title);
-            root.Controls.Add(subtitle);
-
-            _status.AutoSize = true;
-            _status.MaximumSize = new Size(S(510), 0);
-            _status.Font = new Font("Segoe UI", 10f, FontStyle.Bold);
-            _carLine.AutoSize = true;
-            _carLine.ForeColor = MutedFg;
-            _carLine.Margin = new Padding(S(3), S(2), S(3), S(10));
-            root.Controls.Add(_status);
-            root.Controls.Add(_carLine);
-
-            // Telemetry.
-            root.Controls.Add(Heading(T.Get("group.telemetry")));
-            var ports = Row();
-            Setup(_listen, _settings.ListenPort);
-            Setup(_relay, _settings.RelayPort);
-            ports.Controls.Add(Caption(T.Get("label.listen")));
-            ports.Controls.Add(_listen);
-            ports.Controls.Add(Caption(T.Get("label.relay")));
-            ports.Controls.Add(_relay);
-            var apply = MakeButton(T.Get("button.apply"), (s, e) => ApplyPorts());
-            ports.Controls.Add(apply);
-            root.Controls.Add(ports);
-            root.Controls.Add(Help(T.Get("help.dataOut")));
-
-            // Boxes.
-            root.Controls.Add(Heading(T.Get("group.boxes")));
-            var presetRow = Row();
-            presetRow.Controls.Add(Caption(T.Get("label.preset")));
-            _presetBox.DropDownStyle = ComboBoxStyle.DropDownList;
-            _presetBox.Width = S(170);
-            _presetBox.SelectedIndexChanged += (s, e) => PresetChosen();
-            presetRow.Controls.Add(_presetBox);
-            Style(_load, T.Get("button.load"), (s, e) => ToggleLoaded());
-            presetRow.Controls.Add(_load);
-            root.Controls.Add(presetRow);
-
-            var editRow = Row();
-            Style(_edit, T.Get("button.edit"), (s, e) => ToggleEditing());
-            Style(_save, T.Get("button.save"), (s, e) => SavePreset());
-            Style(_new, T.Get("button.new"), (s, e) => NewPreset());
-            Style(_delete, T.Get("button.delete"), (s, e) => DeletePreset());
-            _save.Enabled = false;
-            editRow.Controls.AddRange(new Control[] { _edit, _save, _new, _delete });
-            root.Controls.Add(editRow);
-
-            _kinds.CheckOnClick = true;
-            _kinds.BackColor = Panel;
-            _kinds.ForeColor = Fg;
-            _kinds.BorderStyle = BorderStyle.None;
-            _kinds.Width = S(300);
-            _kinds.Height = S(100);
-            foreach (BoxKind k in Enum.GetValues(typeof(BoxKind))) _kinds.Items.Add(new KindItem(k));
-            _kinds.ItemCheck += (s, e) => KindChecked(e);
-            var kindsLabel = Caption(T.Get("label.inPreset"));
-            _editHelp.Text = T.Get("help.edit");
-            StyleHelp(_editHelp);
-            var editPanel = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, AutoSize = true, WrapContents = false, Name = "edit" };
-            editPanel.Controls.Add(kindsLabel);
-            editPanel.Controls.Add(_kinds);
-            editPanel.Controls.Add(_editHelp);
-            editPanel.Visible = false;
-            root.Controls.Add(editPanel);
-
-            Check(_autostart, T.Get("check.autostart"), Autostart.Enabled, () => Autostart.Enabled = _autostart.Checked);
-            Check(_autoload, T.Get("check.autoload"), _settings.LoadPresetOnStart, () =>
-            {
-                _settings.LoadPresetOnStart = _autoload.Checked;
-                _settings.Save();
+                options.ApplyTo(s.Slip);
+                s.Speedo.SlopeAware = slope;
             });
-            Check(_onlyGame, T.Get("check.onlyGame"), _settings.OnlyWithGameInFront, () =>
-            {
-                _settings.OnlyWithGameInFront = _onlyGame.Checked;
-                _overlay.OnlyWithGameInFront = _onlyGame.Checked;
-                _settings.Save();
-            });
-            root.Controls.Add(_autostart);
-            root.Controls.Add(_autoload);
-            root.Controls.Add(_onlyGame);
-
-            Style(_demo, T.Get("button.demo"), (s, e) => ToggleDemo());
-            var analysis = MakeButton(T.Get("button.analysis"), (s, e) => OpenAnalysis());
-            var tools = Row();
-            tools.Margin = new Padding(0, S(12), 0, S(6));
-            tools.Controls.Add(analysis);
-            tools.Controls.Add(_demo);
-            root.Controls.Add(tools);
-
-            var folder = new LinkLabel { Text = T.Get("link.folder"), AutoSize = true, LinkColor = BoxPainter.Accent, Margin = new Padding(S(3), S(6), S(3), S(3)) };
-            folder.LinkClicked += (s, e) =>
-            {
-                Directory.CreateDirectory(Paths.Root);
-                Process.Start("explorer.exe", "\"" + Paths.Root + "\"");
-            };
-            root.Controls.Add(folder);
-            root.Controls.Add(new Label
-            {
-                Text = "v" + Application.ProductVersion + " · forzapaddock.racing",
-                AutoSize = true,
-                ForeColor = MutedFg,
-                Margin = new Padding(S(3), S(8), S(3), S(3)),
-            });
+            Overlay.Options = options;
+            Overlay.Radar = Settings.Radar;
         }
 
-        private void RefreshStatus()
+        public void ApplyPorts(int listen, int relay)
         {
-            var f = _hub.Snapshot();
-            if (_hub.Error != null)
+            Settings.ListenPort = listen;
+            Settings.RelayPort = relay;
+            SaveSettings();
+            Hub.Start(listen, relay);
+            Tick();
+        }
+
+        public void UsePreset(Preset preset)
+        {
+            Current = preset;
+            if (!IsPreview) Overlay.Preset = preset;
+            Settings.PresetName = preset.Name;
+            SaveSettings();
+            PresetsChanged?.Invoke();
+        }
+
+        public void SetBox(BoxKind kind, bool present)
+        {
+            if (IsPreview) return;
+            Overlay.SetBox(kind, present);
+            SavePreset();
+            PresetsChanged?.Invoke();
+        }
+
+        /// <summary>
+        /// Closes the app and opens it again (a new language), with the boxes on if they were. The new
+        /// copy waits for this one to let go of the Data Out port.
+        /// </summary>
+        public void Restart()
+        {
+            if (IsPreview) return;
+            SaveSettings();
+            var args = "--restarted" + (Overlay.Loaded ? " --load-preset" : "");
+            var exe = Application.ExecutablePath;
+            Close();
+            System.Diagnostics.Process.Start(exe, args);
+        }
+
+        public void SetLoaded(bool loaded)
+        {
+            Overlay.Loaded = loaded;
+            if (_tray.ContextMenuStrip != null) _tray.ContextMenuStrip.Items[1].Text = loaded ? T.Get("button.unload") : T.Get("button.load");
+            Tick();
+        }
+
+        public void ToggleEditing()
+        {
+            Overlay.Editing = !Overlay.Editing;
+            Tick();
+        }
+
+        public void ToggleDemo()
+        {
+            Hub.SetDemo(!Hub.DemoOn);
+            Tick();
+        }
+
+        public void NewPreset()
+        {
+            var name = Dialogs.Ask(this, T.Get("button.newPreset"), T.Get("prompt.newPreset"))?.Trim();
+            if (string.IsNullOrEmpty(name)) return;
+            var copy = Json.Read<Preset>(Json.Write(Current)) ?? Preset.Default(name!);
+            copy.Name = name!;
+            Presets.RemoveAll(p => p.Name == name);
+            Presets.Add(copy);
+            PresetStore.Save(copy);
+            UsePreset(copy);
+        }
+
+        public void RenamePreset(Preset preset)
+        {
+            var name = Dialogs.Ask(this, T.Get("button.rename"), T.Get("prompt.renamePreset"), preset.Name)?.Trim();
+            if (string.IsNullOrEmpty(name) || name == preset.Name) return;
+            if (Presets.Any(p => p != preset && p.Name == name)) return;
+            PresetStore.Delete(preset);
+            preset.Name = name!;
+            PresetStore.Save(preset);
+            if (preset == Current)
             {
-                _status.Text = _hub.Error;
-                _status.ForeColor = Color.FromArgb(0xff, 0x5a, 0x5a);
+                Settings.PresetName = preset.Name;
+                SaveSettings();
             }
-            else if (_hub.DemoOn)
-            {
-                _status.Text = "● " + T.Get("status.demo");
-                _status.ForeColor = BoxPainter.Accent;
-            }
-            else if (f.Fresh)
-            {
-                _status.Text = "● " + (f.Driving ? T.Format("status.receiving", f.PacketsPerSecond) : T.Get("status.menu"));
-                _status.ForeColor = Color.FromArgb(0x3d, 0xdc, 0x84);
-            }
-            else
-            {
-                _status.Text = "○ " + T.Format("status.waiting", _settings.ListenPort);
-                _status.ForeColor = MutedFg;
-            }
-            var p = f.Packet;
-            _carLine.Text = p != null && p.HasCar
-                ? T.Format("status.car", p.CarOrdinal, Packet.ClassName(p.CarClass), p.CarPerformanceIndex, Packet.DrivetrainName(p.DrivetrainType))
-                : " ";
+            PresetsChanged?.Invoke();
         }
 
-        private void ApplyPorts()
+        public void DeletePreset(Preset preset)
         {
-            _settings.ListenPort = (int)_listen.Value;
-            _settings.RelayPort = (int)_relay.Value;
-            _settings.Save();
-            _hub.Start(_settings.ListenPort, _settings.RelayPort);
-            RefreshStatus();
-        }
-
-        private void FillPresets(string select)
-        {
-            _syncing = true;
-            _presetBox.Items.Clear();
-            foreach (var p in _presets) _presetBox.Items.Add(p.Name);
-            var index = _presets.FindIndex(p => p.Name == select);
-            _presetBox.SelectedIndex = index >= 0 ? index : 0;
-            _syncing = false;
-            PresetChosen();
-        }
-
-        private Preset Current => _presets[Math.Max(0, _presetBox.SelectedIndex)];
-
-        private void PresetChosen()
-        {
-            if (_syncing) return;
-            if (_preview) return;
-            _overlay.Preset = Current;
-            _settings.PresetName = Current.Name;
-            _settings.Save();
-            SyncKinds();
-            _save.Enabled = false;
-            _delete.Enabled = _presets.Count > 1;
-        }
-
-        private void SyncKinds()
-        {
-            _syncing = true;
-            for (var i = 0; i < _kinds.Items.Count; i++)
-                _kinds.SetItemChecked(i, Current.Find(((KindItem)_kinds.Items[i]).Kind) != null);
-            _syncing = false;
-        }
-
-        private void KindChecked(ItemCheckEventArgs e)
-        {
-            if (_syncing) return;
-            var kind = ((KindItem)_kinds.Items[e.Index]).Kind;
-            _overlay.SetBox(kind, e.NewValue == CheckState.Checked);
-            _save.Enabled = true;
-        }
-
-        private void ToggleLoaded() => SetLoaded(!_overlay.Loaded);
-
-        private void SetLoaded(bool loaded)
-        {
-            _overlay.Loaded = loaded;
-            _load.Text = loaded ? T.Get("button.unload") : T.Get("button.load");
-            if (_tray.ContextMenuStrip != null) _tray.ContextMenuStrip.Items[1].Text = _load.Text;
-        }
-
-        private void ToggleEditing()
-        {
-            var editing = !_overlay.Editing;
-            _overlay.Editing = editing;
-            _edit.Text = editing ? T.Get("button.editDone") : T.Get("button.edit");
-            Controls.Find("edit", true).First().Visible = editing;
+            if (Presets.Count <= 1) return;
+            if (!Dialogs.Confirm(this, T.Get("button.delete"), T.Format("prompt.delete", preset.Name), T.Get("button.delete"), danger: true)) return;
+            PresetStore.Delete(preset);
+            Presets.Remove(preset);
+            if (preset == Current) UsePreset(Presets[0]);
+            else PresetsChanged?.Invoke();
         }
 
         private void SavePreset()
         {
-            PresetStore.Save(Current);
-            _save.Enabled = false;
+            if (!IsPreview) PresetStore.Save(Current);
         }
 
-        private void NewPreset()
-        {
-            var name = Prompt(T.Get("prompt.newPreset"));
-            if (string.IsNullOrWhiteSpace(name)) return;
-            name = name!.Trim();
-            var copy = Json.Read<Preset>(Json.Write(Current)) ?? Preset.Default(name);
-            copy.Name = name;
-            _presets.RemoveAll(p => p.Name == name);
-            _presets.Add(copy);
-            PresetStore.Save(copy);
-            FillPresets(name);
-        }
-
-        private void DeletePreset()
-        {
-            if (_presets.Count <= 1) return;
-            var preset = Current;
-            if (MessageBox.Show(this, T.Format("prompt.delete", preset.Name), "Forza Paddock", MessageBoxButtons.OKCancel) != DialogResult.OK) return;
-            PresetStore.Delete(preset);
-            _presets.Remove(preset);
-            FillPresets(_presets[0].Name);
-        }
-
-        private void OpenAnalysis()
+        /// <summary>The 3D analysis, on a given lap when one is named.</summary>
+        public void OpenAnalysis(string? file)
         {
             if (_analysis == null || _analysis.IsDisposed)
             {
-                _analysis = new AnalysisForm(_lapStore) { Icon = Icon };
+                _analysis = new AnalysisForm(Laps) { Icon = Icon };
+                if (file != null) _analysis.ShowLap(file);
                 _analysis.Show();
             }
             else
             {
+                if (file != null) _analysis.ShowLap(file);
                 _analysis.WindowState = FormWindowState.Normal;
                 _analysis.Activate();
             }
         }
 
-        private void ToggleDemo()
+        public void OpenDataFolder(string? sub)
         {
-            _hub.SetDemo(!_hub.DemoOn);
-            _demo.Text = _hub.DemoOn ? T.Get("button.demoStop") : T.Get("button.demo");
-            RefreshStatus();
+            var folder = sub == null ? Paths.Root : Path.Combine(Paths.Root, sub);
+            Directory.CreateDirectory(folder);
+            Process.Start("explorer.exe", "\"" + folder + "\"");
         }
 
-        private string? Prompt(string question)
+        /// <summary>Draws every page to a PNG (for --preview).</summary>
+        public void RenderPages(string folder)
         {
-            using (var dialog = new Form
+            foreach (var key in _pages.Keys.ToList())
             {
-                Text = "Forza Paddock",
-                FormBorderStyle = FormBorderStyle.FixedDialog,
-                StartPosition = FormStartPosition.CenterParent,
-                ClientSize = new Size(S(320), S(110)),
-                MinimizeBox = false,
-                MaximizeBox = false,
-                BackColor = Bg,
-                ForeColor = Fg,
-                Font = Font,
-            })
+                Go(key);
+                foreach (var page in _pages.Values) page.Tick();
+                PerformLayout();
+                Application.DoEvents();
+                // The window's inside only, drawn back to front: a whole-window capture puts the dock
+                // under the page and draws an unthemed title bar.
+                Shoot(Path.Combine(folder, "main-" + key + ".png"));
+                // A page taller than the window: its bottom too.
+                var shown = _pages[key];
+                if (shown.Content.Height > shown.ClientSize.Height * 2)
+                {
+                    shown.AutoScrollPosition = new Point(0, shown.Content.Height / 2 - shown.ClientSize.Height / 3);
+                    shown.PerformLayout();
+                    Application.DoEvents();
+                    Shoot(Path.Combine(folder, "main-" + key + "-middle.png"));
+                }
+                if (shown.Content.Height > shown.ClientSize.Height + Theme.S(40))
+                {
+                    shown.AutoScrollPosition = new Point(0, shown.Content.Height);
+                    shown.PerformLayout();
+                    Application.DoEvents();
+                    Shoot(Path.Combine(folder, "main-" + key + "-end.png"));
+                    shown.AutoScrollPosition = Point.Empty;
+                }
+            }
+        }
+
+        private void Shoot(string path)
+        {
+            using (var shot = new Bitmap(ClientSize.Width, ClientSize.Height))
             {
-                var label = new Label { Text = question, Left = S(12), Top = S(12), AutoSize = true };
-                var box = new TextBox { Left = S(12), Top = S(36), Width = S(296) };
-                var ok = new Button { Text = T.Get("ok"), DialogResult = DialogResult.OK, Left = S(152), Top = S(72), Width = S(75) };
-                var cancel = new Button { Text = T.Get("cancel"), DialogResult = DialogResult.Cancel, Left = S(233), Top = S(72), Width = S(75) };
-                dialog.Controls.AddRange(new Control[] { label, box, ok, cancel });
-                dialog.AcceptButton = ok;
-                dialog.CancelButton = cancel;
-                return dialog.ShowDialog(this) == DialogResult.OK ? box.Text : null;
+                for (var i = Controls.Count - 1; i >= 0; i--)
+                {
+                    var c = Controls[i];
+                    if (c.Visible) c.DrawToBitmap(shot, c.Bounds);
+                }
+                shot.Save(path, System.Drawing.Imaging.ImageFormat.Png);
             }
         }
 
@@ -428,81 +511,89 @@ namespace ForzaPaddock.App
                 return s != null ? new Icon(s) : SystemIcons.Application;
         }
 
-        private static FlowLayoutPanel Row() => new FlowLayoutPanel { AutoSize = true, WrapContents = true, MaximumSize = new Size(S(520), 0), Margin = new Padding(0, S(2), 0, S(2)) };
-
-        private static Label Heading(string text) => new Label
+        /// <summary>The page's name on the left, the status pill in the middle, the logo on the right.</summary>
+        private sealed class Header : Surface
         {
-            Text = text.ToUpperInvariant(),
-            AutoSize = true,
-            ForeColor = MutedFg,
-            Font = new Font("Segoe UI", 9f, FontStyle.Bold),
-            Margin = new Padding(S(3), S(12), S(3), S(4)),
-        };
+            private string _title = "";
 
-        private static Label Caption(string text) => new Label { Text = text, AutoSize = true, Margin = new Padding(S(3), S(7), S(3), S(3)) };
-
-        private static Label Help(string text)
-        {
-            var l = new Label { Text = text };
-            StyleHelp(l);
-            return l;
-        }
-
-        private static void StyleHelp(Label l)
-        {
-            l.AutoSize = true;
-            l.MaximumSize = new Size(S(510), 0);
-            l.ForeColor = MutedFg;
-            l.Margin = new Padding(S(3), S(2), S(3), S(6));
-        }
-
-        private static void Setup(NumericUpDown n, int value)
-        {
-            n.Minimum = 0;
-            n.Maximum = 65535;
-            n.Value = Math.Max(0, Math.Min(65535, value));
-            n.Width = S(72);
-            n.BackColor = Panel;
-            n.ForeColor = Fg;
-        }
-
-        private static Button MakeButton(string text, EventHandler click)
-        {
-            var b = new Button();
-            Style(b, text, click);
-            return b;
-        }
-
-        private static void Style(Button b, string text, EventHandler click)
-        {
-            b.Text = text;
-            b.AutoSize = true;
-            b.FlatStyle = FlatStyle.Flat;
-            b.FlatAppearance.BorderColor = Color.FromArgb(0x3a, 0x3f, 0x44);
-            b.BackColor = Panel;
-            b.ForeColor = Fg;
-            b.Padding = new Padding(S(6), S(2), S(6), S(2));
-            b.Click += click;
-        }
-
-        private static void Check(CheckBox c, string text, bool value, Action changed)
-        {
-            c.Text = text;
-            c.AutoSize = true;
-            c.Checked = value;
-            c.CheckedChanged += (s, e) => changed();
-        }
-
-        private sealed class KindItem
-        {
-            public readonly BoxKind Kind;
-
-            public KindItem(BoxKind kind)
+            public Header()
             {
-                Kind = kind;
+                Dock = DockStyle.Top;
+                Height = Theme.S(76);
+                Controls.Add(Status);
             }
 
-            public override string ToString() => T.Get("box." + Kind);
+            // Made before the constructor runs: setting Height lays the header out.
+            public StatusPill Status { get; } = new StatusPill();
+
+            public string Title
+            {
+                get => _title;
+                set
+                {
+                    _title = value;
+                    Invalidate();
+                }
+            }
+
+            protected override void OnLayout(LayoutEventArgs levent)
+            {
+                var w = Math.Min(Theme.S(420), Width - Theme.S(400));
+                Status.SetBounds((Width - w) / 2, (Height - Theme.S(30)) / 2, Math.Max(Theme.S(160), w), Theme.S(30));
+            }
+
+            protected override void OnPaint(PaintEventArgs e)
+            {
+                var g = e.Graphics;
+                Theme.Smooth(g);
+                using (var b = new SolidBrush(Theme.Bg)) g.FillRectangle(b, ClientRectangle);
+                TextRenderer.DrawText(g, _title.ToUpper(System.Globalization.CultureInfo.CurrentCulture), Theme.Display(22f), new Rectangle(Theme.S(24), 0, Theme.S(320), Height), Theme.Text, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+                var logo = new RectangleF(Width - Theme.S(24) - Theme.S(176), (Height - Theme.S(30)) / 2f, Theme.S(30), Theme.S(30));
+                Theme.Logo(g, logo);
+                if (Edition.Collaborator)
+                {
+                    // The collaborators' app says so under the name, in the site's lime.
+                    var middle = Height / 2;
+                    TextRenderer.DrawText(g, "FORZA PADDOCK", Theme.Display(14f), new Rectangle((int)logo.Right + Theme.S(10), middle - Theme.S(19), Theme.S(150), Theme.S(22)), Theme.Text, TextFormatFlags.Bottom | TextFormatFlags.NoPadding);
+                    TextRenderer.DrawText(g, T.Get("edition.collab").ToUpper(System.Globalization.CultureInfo.CurrentCulture), Theme.Eyebrow, new Rectangle((int)logo.Right + Theme.S(11), middle + Theme.S(3), Theme.S(150), Theme.S(16)), Theme.Accent, TextFormatFlags.Top | TextFormatFlags.NoPadding);
+                }
+                else
+                {
+                    TextRenderer.DrawText(g, "FORZA PADDOCK", Theme.Display(14f), new Rectangle((int)logo.Right + Theme.S(10), 0, Theme.S(150), Height), Theme.Text, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+                }
+                using (var p = new Pen(Theme.Border)) g.DrawLine(p, Theme.S(24), Height - 1, Width - Theme.S(24), Height - 1);
+            }
+        }
+
+        /// <summary>The small print at the bottom: data stays here, and whether the boxes are on.</summary>
+        private sealed class Footer : Surface
+        {
+            private string _right = "";
+
+            public Footer()
+            {
+                Dock = DockStyle.Bottom;
+                Height = Theme.S(30);
+            }
+
+            public string Status
+            {
+                get => _right;
+                set
+                {
+                    if (_right == value) return;
+                    _right = value;
+                    Invalidate();
+                }
+            }
+
+            protected override void OnPaint(PaintEventArgs e)
+            {
+                var g = e.Graphics;
+                using (var b = new SolidBrush(Theme.Bg)) g.FillRectangle(b, ClientRectangle);
+                TextRenderer.DrawText(g, T.Get(Edition.Collaborator ? "footer.local.collab" : "footer.local") + "  ·  v" + Application.ProductVersion, Theme.Body(8f), new Rectangle(Theme.S(24), 0, Width / 2, Height - Theme.S(2)), Theme.Faint, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+                TextRenderer.DrawText(g, _right, Theme.Body(8f), new Rectangle(Width / 2, 0, Width / 2 - Theme.S(24), Height - Theme.S(2)), Theme.Faint, TextFormatFlags.VerticalCenter | TextFormatFlags.Right | TextFormatFlags.NoPadding);
+            }
         }
     }
 }

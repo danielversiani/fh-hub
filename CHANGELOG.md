@@ -7,6 +7,34 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 ## [Não lançado]
 
 ### Corrigido
+- 2026-11-28: **App: caixas travando no OBS** (o dono viu as caixas "a uns 6 quadros por segundo" nas gravações):
+  - o PNG de cada caixa é feito numa linha própria, com um codificador rápido, e a tela do app só copia a imagem;
+  - cada página do OBS recebe todas as caixas por uma conexão só. O navegador abre no máximo 6 por endereço, e um preset com mais caixas deixava algumas paradas;
+  - a imagem da tela vai direto para o OBS quando é pelo menos do mesmo tamanho, sem desenhar a caixa duas vezes;
+  - as caixas comuns passaram de 21 para cerca de 32 imagens por segundo;
+  - o app pede ao Windows para não deixá-lo mais lento em segundo plano;
+  - o cartão do OBS mostra as imagens por segundo de cada caixa.
+
+  Medido sem o jogo (`--obs-bench`); ainda falta conferir com o jogo e o OBS gravando.
+- 2026-11-28: **App: tamanhos da cena do OBS ilegíveis** (dono): os botões "1280 × 720", "1920 × 1080" e "2560 × 1440" cortavam o texto. Cada opção agora tem a largura do próprio texto.
+- 2026-11-27: **App: sprints e a última volta dos circuitos entram na hora** (apontado pelo dono): na chegada, o jogo só manda "corrida parada", sem mudar o número da volta. O app tratava isso como pausa e só gravava quando você saía do evento ou começava outro. A última volta de um circuito às vezes se perdia. Agora a rota completa (cerca de 5.950 unidades) mais 3 s de "corrida parada" contam como a chegada. A aproximação antes do "GO" não vira mais um registro de 40 m.
+- 2026-11-27: **App: caixa de tunes presa no carro anterior** (apontado pelo dono): a captura da tela pegava a própria caixa, e a faixa verde-limão dela passava pela moldura do cartão marcado. Agora o app apaga as próprias caixas da captura, e a moldura precisa ser um retângulo vazado de verdade.
+- 2026-11-27: **Análise 3D: pedais em duas cortinas** (dono): o acelerador e o freio têm cada um a sua cortina, verde e vermelha, que se sobrepõem quando os dois são usados juntos. Antes, uma cortina só mostrava o maior dos dois.
+- 2026-11-27: **App: delta, presets e análise 3D**, apontados pelo dono nos primeiros testes no jogo ([ADR-0025](docs/adr/0025-app-de-overlays-no-jogo.md)):
+  - **Corrida ou mundo aberto:** o app passa a usar o relógio da volta, que só corre num evento. Antes usava o tempo de corrida, que também corre no mundo aberto, e por isso a caixa de delta continuava correndo fora do evento.
+  - **"Distância percorrida" do jogo:** não está em metros. Toda volta dá cerca de 5.950 em qualquer circuito, como o FH Companion já tinha medido e as voltas do dono confirmaram. O app passa a usá-la só como "onde" na volta, e os metros saem das posições.
+  - **Pausa e rewind:** a volta fica esperando na pausa. No rewind, o app acha o ponto da volta em que o relógio marcava o mesmo tempo e continua dali, inclusive num rewind para antes da linha. Antes, o rewind descartava a volta.
+  - **Quando o delta some:** reinício ou próxima corrida (o relógio volta a zero), 150 m dirigindo no mundo aberto, uma viagem rápida (o carro aparece longe) ou troca de carro.
+  - **App aberto no meio da volta:** o delta aparece assim que o carro está no caminho de uma volta sua já gravada.
+  - **Fim da volta:** o delta não some mais nos últimos metros antes da linha.
+  - **Posição das caixas:** cada mudança no modo de edição é salva na hora. O botão "Salvar", que era fácil de esquecer, saiu.
+  - **Análise 3D:**
+    - a altura da cortina acompanha o tamanho da pista no mapa. Antes ela era calculada pela "distância" do jogo, igual em todas as pistas, e ficava enorme numa pista curta;
+    - a lista de voltas fica agrupada por pista e carro, e a volta B só oferece voltas da mesma pista;
+    - ao trocar de pista, a câmera vai até ela;
+    - cada volta nova guarda também o comprimento em metros.
+  - **Gravar diagnóstico:** uma opção nova grava os pacotes do jogo como chegam, só no PC, para conferir o que o jogo manda numa pausa, num rewind e no mundo aberto.
+
 - 2026-11-22: **Dados da tabela de Noa Miyako** (caso do Rallye Golf, apontado pelo dono):
   - **Dificuldade:** 中等 aparecia como "Fácil"; agora é "Médio" ([ADR-0020](docs/adr/0020-recomendacoes-do-forza-paddock.md)). Afeta 129 linhas.
   - **Células de texto formatado:** o leitor da planilha (QQ Docs) agora entende o texto formatado. Entram 268 observações que estavam de fora e 48 linhas do ranking cujo nome do carro estava formatado. As observações novas foram traduzidas ([ADR-0014](docs/adr/0014-traducao-dos-textos-das-fontes.md)), e as pistas Irokawa, Satta, Tateyama, Ito, Rurikoji, Nangan e Chiheisen passam a ser reconhecidas nos tempos.
@@ -16,6 +44,58 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - 2026-11-22: **Traçado otimizado da Shirakawa na T4 e na T7**, a partir do desenho do dono ([ADR-0023](docs/adr/0023-esbocos-de-pista-pelo-mapa.md)): nas duas curvas, a linha vem encostada no lado de fora e vira só no começo da curva, em vez de cruzar cedo e colar no lado de dentro. A saída da T4 é a mesma do "curva a curva". Na T7, ela atravessa a T6 para a direita, segue o muro e faz o ápice na borda do asfalto. A dica da curva 4 no guia ganhou essa orientação.
 
 ### Alterado
+- 2026-11-29: **Modelo 3D das pistas no visual escuro do app** (dono: "sem o verde e o azul"; [ADR-0021](docs/adr/0021-pistas-pela-telemetria.md)): chão quase preto que some ao longe e céu do preto no horizonte ao cinza escuro no alto, no lugar do chão verde e do céu azul. A grama da beira da pista também ficou escura; a pista e o cenário mantêm as cores.
+- 2026-11-29: **App mais leve no jogo** (dono: perdia 15 a 20 fps com o app ligado; [ADR-0025](docs/adr/0025-app-de-overlays-no-jogo.md)):
+  - **OBS aberto sem gravar:** a página `/layout` (ou `/box/…`) só pede a velocidade total quando o OBS grava, transmite ou está com o replay buffer ou a câmera virtual ligados. Fora disso, 2 imagens por segundo por caixa, o bastante para posicionar. Antes, com o OBS só aberto, o app fazia mais de 200 PNGs por segundo e o navegador do OBS desenhava todos;
+  - **cada caixa** é desenhada direto na imagem da própria janela, e um quadro igual ao da tela não é mandado de novo;
+  - **caixas que mudam pouco** (carro, tunes, notas, pneus, escorregamento) são desenhadas menos vezes por segundo;
+  - **barra de delta e radar:** o que não se mexe é desenhado uma vez e guardado (a imagem continua idêntica, conferido pixel por pixel);
+  - **prévias da janela** param quando o jogo está na frente;
+  - medido na tela do dono: desenhar as caixas dirigindo caiu de cerca de 570 a 770 ms de processador por segundo para 160 a 380 ms. O fps no jogo não foi medido;
+  - `--perf-bench` mede o custo de cada caixa do preset na tela do jogador.
+- 2026-11-29: **App: a lista "pra fazer depois" do dono** ([ADR-0025](docs/adr/0025-app-de-overlays-no-jogo.md)):
+  - **modelos da barra de delta:** a régua espelhada continua o padrão; entram as duas réguas e a régua com marcador (os mockups "B" e "C"), a barra cheia e a compacta;
+  - **radar do fantasma:** uma caixa nova com a referência da barra vista de cima, sozinha ou junto com a barra, configurada na página Delta. O fantasma 3D dentro do jogo ficou de fora (câmera de perseguição);
+  - **modelos da caixa de pedais:** telemetria (o padrão), clássico (a primeira caixa) e volante e pedais;
+  - **pneus:** em volta do carro visto de cima, com o contorno da aderência, ou a grade de antes;
+  - **escorregamento:** só avisa quando o escorregão vale (custa velocidade fora do freio, passa bem do limite ou dura), mostra quanto custou e as rodas que escorregam, com sensibilidade e tipos à escolha;
+  - **subidas e descidas na troca de marcha:** as luzes se antecipam pela subida da rotação, e numa subida que tira velocidade a seta de reduzir vem mais cedo. O ponto de troca continua o da curva do motor.
+- 2026-11-29: **Análise 3D: linha do topo das cortinas fina** (dono: "muito grossas"): virou uma linha de 1,6 px na tela, firme e um pouco mais clara que a cortina, em qualquer zoom.
+- 2026-11-28: **App: Início com as novidades das tabelas de tunes** (pedido do dono): no lugar da leitura ao vivo, a página mostra o mesmo resumo da página inicial do site, como uma lista no estilo do fh6meta: data, o que mudou, carro, classe e piso, antes → depois e tunadores. Clicar numa linha abre o carro no site. Para isso:
+  - o resumo saiu da página inicial para `src/lib/news.ts`, usado pela página e por um arquivo novo, `/data/news.json`;
+  - o app baixa esse arquivo ao abrir e guarda a última cópia.
+
+  **Só funciona depois que o site for publicado com esse arquivo**; antes disso, o Início diz que ainda não tem as novidades.
+- 2026-11-28: **App: caixa "Carro atual" com o nome e o tune** (pedido do dono): mostra o nome do carro com o ano (quando o app já aprendeu o número dele) e, embaixo, o tune provável, que é o último gravado no save para aquele carro, com o tunador e, se o site o lista, o código.
+- 2026-11-28: **Análise 3D, pedidos do dono:**
+  - **os carros:** uma seta para cada volta, A e B, onde cada uma estava no mesmo instante;
+  - **linha do tempo:** comprida, com "Tocar", que repete até pausar, e velocidade de 0,25× a 4×;
+  - **vários gráficos ao mesmo tempo:** cada cortina tem em cima uma linha sólida na própria cor, e a volta B vira uma linha tracejada;
+  - **gráficos 2D** embaixo da pista, com a diferença de tempo, ao lado dos valores no ponto;
+  - **lado a lado:** a volta A e a volta B em duas vistas que giram e aproximam juntas.
+- 2026-11-28: **App: a caixa de pedais e volante ganhou o visual de uma referência do dono:**
+  - o rótulo "TELEMETRIA" em pé;
+  - o gráfico de acelerador e freio;
+  - barras de embreagem, freio e acelerador;
+  - um mostrador redondo com a marcha, a velocidade e o volante na borda.
+
+  No preset padrão ela fica mais larga e mais baixa.
+- 2026-11-28: **App: barra de delta mais fina e mais larga,** a partir de uma referência do dono:
+  - traços finos com os segundos entre as fileiras;
+  - nomes e tempos numa linha embaixo;
+  - a letra Bahnschrift na largura normal;
+  - uma sombra suave no lugar do contorno grosso.
+
+  Ela vem com 40% da largura da tela.
+- 2026-11-28: **App:** as voltas para a análise 3D não são mais guardadas sozinhas; agora é preciso gravar.
+- 2026-11-28: **App:** a caixa "Delta da volta" virou a barra de delta. No preset padrão ela fica no alto, no meio, com 30% da largura da tela, e nunca fica menor que um quinto da largura.
+- 2026-11-27: **App: janela nova, com cara de produto** (pedido do dono, com o Wisp como inspiração; [ADR-0025](docs/adr/0025-app-de-overlays-no-jogo.md)):
+  - **organização do Wisp:** cabeçalho com o nome da página, uma pílula com o que o app está recebendo e o logo; páginas de cartões com um rótulo verde-limão, título e uma linha de explicação; chaves liga-desliga; e uma barra flutuante embaixo para trocar de página. Sugestão do agente, a confirmar com o dono;
+  - **cantos retos, como no site** (escolha do dono, no lugar dos cantos redondos do Wisp): 2 px, com a sombra dura do site nos cartões e no botão verde-limão, a barra verde-limão à esquerda e títulos em maiúsculas. As caixas sobre o jogo e a análise 3D também ficaram com cantos retos;
+  - **cores e letras do site:** fundo #0d0f10, cartões #16191b, destaque #caff02; títulos em Bahnschrift condensada (vem no Windows) e textos em Segoe UI. Barra de título e barras de rolagem escuras;
+  - **seis páginas:** Início (velocidade, marcha, giro e pedais ao vivo, o carro, a situação e o delta; e cartões de overlays, última volta e conexão), Overlays (preset em uso, cada caixa com o que mostra, e os presets), Voltas (a análise 3D e as últimas voltas, cada uma com "Abrir", que abre a análise nessa volta), Notas (a antiga janela "Notas dos carros", agora uma página), Conexão (estado do Data Out, portas, como ligar no jogo, SimHub e diagnóstico) e Ajustes;
+  - a análise 3D ganhou as mesmas cores, abas em pílula e a barra de título escura;
+  - `--preview` grava uma imagem por página (`main-<página>.png`).
 - 2026-11-25: **Abas por pulseira do "Comece aqui"**, revisadas pelo dono ([ADR-0024](docs/adr/0024-secao-de-guias-para-iniciantes.md)):
   - **corrida a corrida:** cada aba mostra o evento que vale a pulseira (o jogo define o carro) e as corridas que ela libera, pelo nome, com a restrição de cada uma (classe e grupo de carro) e um carro que entra nela. Depois vem uma caixa de tunes por carro, com as corridas em que ela serve;
   - os dados ficam em `data/guides/festival-races.yaml` (restrição e pulseira de 64 corridas, do guides4gamers), e a tabela sai de `<festival-races unlock="…">` (`src/lib/guide-races.ts`). Um teste confere se cada carro sugerido entra na restrição da corrida;
@@ -26,6 +106,48 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   - 2026-11-26: o dono conferiu no jogo as corridas de asfalto (todas iguais à fonte). Entram o Nissan GT-R 2012 no Narai-Juku e no Satta Sprint, o Corvette Stingray 2020 como primeira opção no Ito Sprint e o Viper com o tune do LetzeLU no Hokubu Circuit; "Track Life" passa a ser só os tipos "Track"; o guia diz que corrida sem classe aceita qualquer classe, que as corridas de rua não têm restrição de carro e que os touge só travam a classe.
 
 ### Adicionado
+- 2026-11-30: **Recebimento de voltas de colaboradores no site** ([ADR-0021](docs/adr/0021-pistas-pela-telemetria.md), etapa 5):
+  - **`worker/`:** o site recebe as voltas em `/api/collab/*`, num Worker do Cloudflare com Workers KV. É a única parte não estática do site, e o resto continua servido como arquivos;
+  - **`pnpm collab`:** o dono convida (`invite`), lista (`invites`), cancela (`revoke`), baixa as voltas para `collab-inbox/<rota>/` (`pull`, fora do Git) e as apaga do servidor (`delete`). O nome de quem enviou fica interno;
+  - **`pnpm collab:local`:** um recebimento de teste no próprio PC;
+  - **no Cloudflare:** o namespace KV `forzapaddock-collab` e o segredo `COLLAB_ADMIN_KEY` ([RUNBOOK §3e2](docs/RUNBOOK.md)).
+- 2026-11-30: **Versão Colaborador do app e escolha de idioma** ([ADR-0025](docs/adr/0025-app-de-overlays-no-jogo.md), item 3):
+  - **idioma do app:** Automático, Português ou English, em Ajustes, nas duas versões;
+  - **`ForzaPaddockColaborador.exe`:** o colaborador cola o código de convite e envia a volta que quiser, como "minha volta" ou "benchmark" (em cima da linha de traçado do jogo), com uma observação. A versão pública não inclui o código de envio.
+- 2026-11-28: **App: as caixas no OBS,** como no SimHub (pedido do dono):
+  - um link por caixa para uma fonte "Navegador" do OBS, e um link com todas as caixas do preset nos seus lugares, numa camada só, com fundo transparente;
+  - dá para deixar as caixas só no OBS, sem elas na tela, e para aceitar o OBS de um segundo PC da rede.
+- 2026-11-28: **App: caixa de fundo configurável** para as caixas: caixa, sombra suave ou nada, com opacidade, cor, borda e espessura, faixa lima e cantos. A barra de delta tem a sua, sem caixa por padrão.
+- 2026-11-28: **App: gravar voltas para a análise 3D só quando você quiser,** com um botão e um atalho que funciona com o jogo na frente (Ctrl+Alt+R por padrão, configurável). Um aviso aparece sobre o jogo. Também dá para apagar uma volta, ou todas.
+- 2026-11-28: **App: troca de marcha pela curva do motor** (pedido do dono: seguir o torque e a potência, não porcentagens fixas):
+  - **o velocímetro aprende,** para cada carro e tune, a potência e o torque com o acelerador no fundo e a relação de cada marcha. Isso fica guardado no PC, em `engines.json`;
+  - **a seta verde** aparece onde a marcha seguinte passa a puxar mais forte, e **a nova seta azul** quando uma marcha abaixo puxaria bem mais;
+  - **as luzes de troca** enchem pela faixa ideal de cada marcha e piscam no ponto de troca;
+  - **um gráfico novo na página Velocímetro** mostra a curva, os picos e o ponto de troca de cada marcha;
+  - até a curva ficar pronta, vale a zona vermelha do design, como antes.
+- 2026-11-28: **App: barra de delta nova** (pedido do dono; ele escolheu o desenho "A" entre três mockups; [ADR-0025](docs/adr/0025-app-de-overlays-no-jogo.md)):
+  - **uma régua horizontal** cujos traços acendem com brilho neon do zero até o delta, e o número anda por ela;
+  - **duas referências com nome:** embaixo, a melhor volta da sessão (desde que o app abriu); em cima, à escolha, o seu melhor com este carro, com qualquer carro ou a volta anterior;
+  - **a volta estimada,** menor, embaixo de tudo;
+  - **sem caixa por padrão;** fundo, cores, escala, casas decimais, brilho, contorno e o jeito de acender são escolhas do jogador, na página nova "Delta", com prévia ao vivo. O vermelho do padrão virou um coral mais legível, e há cinco pares de cores prontos.
+- 2026-11-28: **App: velocímetro configurável** (pedido do dono, "no estilo do FH Companion, com várias opções"; [ADR-0025](docs/adr/0025-app-de-overlays-no-jogo.md)):
+  - **uma caixa nova sobre o jogo,** ligada na página nova "Velocímetro". Ela tem um relógio próprio de 60 (ou 30) quadros por segundo, e o ponteiro anda suave entre os pacotes;
+  - **seis formatos:** mostrador redondo, arco, barra, coluna, painel digital e dois mostradores;
+  - **13 estilos prontos** (entre eles um no visual do site) e **dez temas de cores**;
+  - **um editor com seis seções:** mostrador, cores, luz e movimento, moldura e letra, e o que mostra (velocidade, marcha, seta de troca, rotação, luzes de troca, potência, turbo, pedais, luzes TC, ABS e STAB, relógio). Mexer em um estilo pronto cria uma cópia sua; os designs ficam em `speedometers/`, e dá para importar e exportar;
+  - **as luzes TC, ABS e STAB** usam os limites medidos pelo FH Companion, com um controle de sensibilidade para cada uma, que pode ser guardado por carro;
+  - unidades km/h ou mph e cv, hp ou kW.
+- 2026-11-27: **App: caixa "Carro, tune e notas", janela de notas e mais na caixa de tunes** (pedidos do dono, [ADR-0025](docs/adr/0025-app-de-overlays-no-jogo.md)):
+  - **caixa nova:** o carro marcado, o tune que provavelmente está nele (o último que o jogo gravou no save) e as notas do jogador sobre o carro e sobre esse tune;
+  - **janela "Notas dos carros":** busca entre os carros do site, um atalho para o carro que está na tela e notas por carro e por tune, salvas na hora;
+  - **caixa de tunes:** mostra no topo o tune que está no carro e, em cada tune, de qual planilha ele vem (Noa, Kleis, Attax Johnson, Letz…);
+  - **"Car Select":** a escolha de carro antes de um evento também é reconhecida;
+  - **save do jogo:** o app lê só os cabeçalhos dos tunes baixados, sem escrever nada, e aprende o número de cada carro no jogo.
+- 2026-11-27: **App: leitura da tela e caixa de tunes** (início da etapa 3 do [ADR-0025](docs/adr/0025-app-de-overlays-no-jogo.md), com os prints do dono):
+  - nos menus, o app lê a tela com o OCR do Windows, sem guardar a imagem. Ele reconhece a lista de carros, pelo cartão marcado com a moldura verde-limão, e a tela de tunes, onde lê o nome do tune, o carro e o criador;
+  - a caixa nova "Tunes do Forza Paddock" mostra os tunes do site para o carro, com a escolha do Forza Paddock primeiro e o código de compartilhamento. Na tela de tunes, ela diz se o tune mostrado está no site;
+  - os dados vêm do `/data/browse.json` do site, baixado quando o app abre e guardado para usar sem internet;
+  - por enquanto só com o jogo em inglês; faltam os prints em português.
 - 2026-11-26: **App Forza Paddock para Windows, etapa 1 (protótipo)** ([ADR-0025](docs/adr/0025-app-de-overlays-no-jogo.md), aceito pelo dono no mesmo dia):
   - **caixas sobre o jogo, em presets:** o jogador posiciona e redimensiona as caixas e salva o preset. Depois de "Carregar preset", cada caixa aparece e some sozinha conforme a situação. Há as opções de abrir com o Windows e de carregar o preset ao abrir;
   - **caixas de telemetria:** delta da volta (contra a melhor volta ou corrida do próprio jogador, com o mesmo carro e classe, guardada só no PC dele), gráfico de pedais e volante, pneus (temperatura e aderência), escorregamento (patinando, travando, saindo de frente ou de traseira) e o carro atual (número, classe, PI e tração);

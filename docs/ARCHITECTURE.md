@@ -12,7 +12,7 @@ O sistema tem quatro partes:
 3. **Automação** (`.github/workflows/` + rotina do Claude): roda o pipeline de hora em hora, publica o site e, uma vez por semana, enriquece a curadoria da playlist via Pull Request.
 4. **App para Windows** (`app/`): caixas por cima da tela do jogo, a partir da telemetria do próprio PC do jogador ([ADR-0025](adr/0025-app-de-overlays-no-jogo.md), [§4.1](#41-app-para-windows)).
 
-Não há servidor nem banco de dados na v1 ([ADR-0002](adr/0002-site-estatico-sem-banco.md)).
+Não há servidor nem banco de dados na v1 ([ADR-0002](adr/0002-site-estatico-sem-banco.md)). A única exceção é o recebimento das voltas de colaboradores (`worker/`, [ADR-0021](adr/0021-pistas-pela-telemetria.md), etapa 5): um Worker do Cloudflare que responde só em `/api/collab/*` e guarda as voltas enviadas até o dono baixá-las.
 
 ```mermaid
 flowchart LR
@@ -82,11 +82,14 @@ fh-hub/
 │  │                             # roles.ts (ranking do Forza Paddock, ADR-0017) e brain-afk.ts (ADR-0018)
 │  ├─ telemetry/                 # pistas pela telemetria (ADR-0021): gravação UDP, leitura dos pacotes, medidas, reconhecimento da rota
 │  ├─ tracks/                    # esboços de pista pelo mapa e traçados calculados (ADR-0023)
+│  ├─ collab/                    # voltas de colaboradores: pnpm collab invite | invites | revoke | pull | delete (ADR-0021)
 │  ├─ schema/                    # schemas zod: fonte única de verdade dos tipos
 │  ├─ lib/                       # http, tabelas, markdown, texto, similaridade, JSON estável, protobuf, qq-sheet
 │  ├─ testing.ts                 # roda os adaptadores sobre as fixtures (usado nos testes)
 │  └─ __fixtures__/              # amostras reais das fontes (ver DATA_SOURCES.md)
 ├─ app/                          # app para Windows em C# (ADR-0025): Core (lógica), App (WinForms) e testes; ver app/README.md
+├─ worker/                       # Worker do Cloudflare: só /api/collab/* (convites e voltas de colaboradores, ADR-0021); local.ts é um servidor de teste
+├─ collab-inbox/                 # git-ignored: voltas baixadas dos colaboradores, por rota (o nome de quem enviou fica só aqui)
 ├─ src/                          # site Astro
 │  ├─ pages/                     # rotas (PT-BR na raiz, EN em /en/)
 │  ├─ components/                # páginas e componentes estáticos (.astro)
@@ -181,9 +184,14 @@ Se existir enriquecimento da IA válido para a semana (`data/curation/weekly/<se
 - **Código:** C#, num pacote à parte do site (`app/`), com o .NET SDK. O jogador recebe um único `.exe` que roda no .NET Framework 4.8, que já vem no Windows. Detalhes, comandos e estrutura em [app/README.md](../app/README.md).
 - **Duas camadas:**
   - `ForzaPaddock.Core`: lógica pura e testável, com leitura do pacote, delta, escorregamento, gráfico de entradas, regras de quando cada caixa aparece e presets;
-  - `ForzaPaddock.App`: recepção UDP, janelas transparentes por cima do jogo, janela principal e arquivos no `%APPDATA%`.
+  - `ForzaPaddock.App`: recepção UDP, janelas transparentes por cima do jogo, janela principal (páginas em `Ui/`, no visual do site) e arquivos no `%APPDATA%`.
 - **Entrada:** o Data Out do jogo, só em `127.0.0.1`. O app recusa uma porta que outro programa já usa, e pode repassar os pacotes para outra porta (SimHub).
-- **Saída:** nada sai do PC na etapa 1. As referências de volta, as voltas gravadas, os presets e as opções ficam no `%APPDATA%\ForzaPaddock`.
+- **Saída:** na versão pública, nada sai do PC. As referências de volta, as voltas gravadas, os presets e as opções ficam no `%APPDATA%\ForzaPaddock`.
+- **Duas versões, um código:** `-p:Edition=Collaborator` faz o `ForzaPaddockColaborador.exe`, que tem a mais a pasta `Collab/`: o código de convite e o envio de uma volta escolhida para o `worker/`. A versão pública não compila essa pasta.
+- **Idioma:** Automático (o do Windows), Português ou English, escolhido em Ajustes e aplicado quando o app abre.
+- **Tela do jogo:** nos menus, o app lê a tela com o OCR do Windows, só na memória, e reconhece a lista de carros e a tela de tunes. A caixa de tunes usa o `/data/browse.json` do site, baixado quando o app abre e guardado para usar sem internet.
+- **Novidades:** o Início do app mostra o `/data/news.json`, o mesmo resumo das listas de referência da página inicial do site (`src/lib/news.ts`, gerado no build do site).
+- **Save do jogo:** só leitura dos cabeçalhos dos tunes baixados (nome e criador por número de carro). O app aprende a ligar o número do carro ao carro do site e guarda as notas do jogador no `%APPDATA%\ForzaPaddock`.
 - **Análise 3D:** a página de `src/telemetry3d/` roda dentro do app, no WebView2. O build do app roda `pnpm app:viewer`, e o script gerado vai dentro do `.exe`, junto com as DLLs do WebView2. A página pede ao app a lista de voltas e cada arquivo por mensagens, e nada vem da internet.
 - **CI:** `app.yml` roda os testes e gera o `.exe` em `windows-latest` a cada mudança em `app/`.
 

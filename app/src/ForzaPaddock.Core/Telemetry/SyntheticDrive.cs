@@ -34,22 +34,14 @@ namespace ForzaPaddock.Core.Telemetry
                 var accelerating = Math.Cos(phase) > 0;
                 var p = BasePacket(carOrdinal, carClass, clock);
 
+                Place(p, laps, s);
                 if (laps > 0)
                 {
-                    var angle = s / Radius;
-                    p.PositionX = Radius * (float)Math.Cos(angle);
-                    p.PositionZ = Radius * (float)Math.Sin(angle);
-                    // A hill on one side of the circle, so the 3D view has some relief.
-                    p.PositionY = 100f + 8f * (float)Math.Sin(angle * 2);
                     p.Steer = 40 + (int)(20 * Math.Sin(phase));
                     p.AngularVelocityY = v / Radius;
                 }
                 else
                 {
-                    // A long gentle S, so the start and the path are easy to tell apart.
-                    p.PositionX = s;
-                    p.PositionZ = 200f * (float)Math.Sin(s / 400f);
-                    p.PositionY = 50f + s * 0.01f;
                     p.Steer = (int)(60 * Math.Cos(s / 400f));
                     p.AngularVelocityY = v * 0.5f * (float)Math.Cos(s / 400f) / 400f;
                 }
@@ -95,6 +87,7 @@ namespace ForzaPaddock.Core.Telemetry
             for (var i = 0; i < Rate; i++)
             {
                 var p = BasePacket(carOrdinal, carClass, clock);
+                Place(p, laps, s + i);
                 p.DistanceTraveled = s + i;
                 p.CurrentRaceTime = t;
                 p.LapNumber = lap;
@@ -105,8 +98,44 @@ namespace ForzaPaddock.Core.Telemetry
             }
         }
 
+        /// <summary>Where the made-up road is at distance s.</summary>
+        private static void Place(Packet p, int laps, float s)
+        {
+            if (laps > 0)
+            {
+                var angle = s / Radius;
+                p.PositionX = Radius * (float)Math.Cos(angle);
+                p.PositionZ = Radius * (float)Math.Sin(angle);
+                // A hill on one side of the circle, so the 3D view has some relief.
+                p.PositionY = 100f + 8f * (float)Math.Sin(angle * 2);
+            }
+            else
+            {
+                // A long gentle S, so the start and the path are easy to tell apart.
+                p.PositionX = s;
+                p.PositionZ = 200f * (float)Math.Sin(s / 400f);
+                p.PositionY = 50f + s * 0.01f;
+            }
+        }
+
         /// <summary>A zeroed "race off" packet, as the game sends in menus.</summary>
         public static Packet Menu(uint clock) => new Packet { TimestampMs = clock };
+
+        /// <summary>Driving in free roam (no race clock) for some seconds, from a point.</summary>
+        public static IEnumerable<Packet> FreeRoam(float seconds, uint startClockMs = 1000, float x = 0f, float z = 0f,
+                                                   int carOrdinal = 247, int carClass = 4)
+        {
+            var clock = startClockMs;
+            for (var i = 0; i < seconds * Rate; i++)
+            {
+                var p = BasePacket(carOrdinal, carClass, clock);
+                p.PositionX = x + i * 0.3f;
+                p.PositionZ = z;
+                p.Speed = 18f;
+                yield return p;
+                clock += 1000u / Rate;
+            }
+        }
 
         private static Packet BasePacket(int carOrdinal, int carClass, uint clock) => new Packet
         {

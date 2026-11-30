@@ -18,13 +18,22 @@ namespace ForzaPaddock.App
         private int _processId;
         private DateTime _lastLookup = DateTime.MinValue;
 
-        /// <summary>The screen the game is on (the main screen when the game is not running).</summary>
+        private Rectangle _bounds;
+        private IntPtr _boundsOf = new IntPtr(-1);
+        private DateTime _boundsAt = DateTime.MinValue;
+
+        /// <summary>The screen the game is on (the main screen when the game is not running), looked up once a second.</summary>
         public Rectangle ScreenBounds
         {
             get
             {
                 Refresh();
-                return _window != IntPtr.Zero ? Screen.FromHandle(_window).Bounds : Screen.PrimaryScreen.Bounds;
+                var now = DateTime.UtcNow;
+                if (_boundsOf == _window && (now - _boundsAt).TotalSeconds < 1) return _bounds;
+                _bounds = _window != IntPtr.Zero ? Screen.FromHandle(_window).Bounds : Screen.PrimaryScreen.Bounds;
+                _boundsOf = _window;
+                _boundsAt = now;
+                return _bounds;
             }
         }
 
@@ -51,7 +60,9 @@ namespace ForzaPaddock.App
 
         private void Refresh()
         {
-            if ((DateTime.UtcNow - _lastLookup).TotalSeconds < 2 && (_window == IntPtr.Zero || IsWindow(_window))) return;
+            // A lookup lists every process: every 2 s while the game is not found, every 10 s once it is.
+            var age = (DateTime.UtcNow - _lastLookup).TotalSeconds;
+            if (_window == IntPtr.Zero ? age < 2 : age < 10 && IsWindow(_window)) return;
             _lastLookup = DateTime.UtcNow;
             _window = IntPtr.Zero;
             _processId = 0;

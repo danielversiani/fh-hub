@@ -1,0 +1,657 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Windows.Forms;
+using ForzaPaddock.Core.Presets;
+using ForzaPaddock.Core.Telemetry;
+
+namespace ForzaPaddock.App.Ui
+{
+    /// <summary>
+    /// Home: a card each for the overlays, the last lap and the connection, then what changed in the
+    /// reference lists (owner, 2026-11-28: the site's updates as a list, instead of the live dashboard).
+    /// </summary>
+    internal sealed class HomePage : Page
+    {
+        private readonly MainForm _app;
+        private readonly Card _overlays = new Card(T.Get("home.overlays.eyebrow"));
+        private readonly TextBlock _overlayState = new TextBlock("", Theme.BodySemibold(9.25f), Theme.Muted);
+        private readonly PillButton _load;
+        private readonly Card _lap = new Card(T.Get("home.lap.eyebrow"));
+        private readonly Card _connection = new Card(T.Get("home.connection.eyebrow"));
+        private readonly TextBlock _connectionState = new TextBlock("", Theme.BodySemibold(9.25f), Theme.Muted);
+        private readonly Card _newsCard = new Card(T.Get("news.eyebrow"), T.Get("news.title"), T.Get("news.description"));
+        private readonly TextBlock _newsState = new TextBlock("", Theme.Body(8.75f), Theme.Muted);
+        private readonly NewsList _news = new NewsList();
+        private string? _lastLapFile;
+
+        public HomePage(MainForm app) : base(T.Get("page.home"))
+        {
+            _app = app;
+            var columns = Content.Add(new Columns());
+
+            _overlays.Add(_overlayState);
+            var row = _overlays.Add(new Row());
+            _load = row.Add(new PillButton(T.Get("button.load"), PillKind.Primary, Theme.Glyph.Play, (s, e) => _app.SetLoaded(!_app.Overlay.Loaded)));
+            row.Add(new PillButton(T.Get("home.adjust"), PillKind.Ghost, null, (s, e) => _app.Go("overlays")));
+            columns.Add(_overlays);
+
+            var lapRow = _lap.Add(new Row());
+            lapRow.Add(new PillButton(T.Get("button.analysisShort"), PillKind.Secondary, Theme.Glyph.Chart, (s, e) => _app.OpenAnalysis(_lastLapFile)));
+            columns.Add(_lap);
+
+            _connection.Add(_connectionState);
+            var connRow = _connection.Add(new Row());
+            connRow.Add(new PillButton(T.Get("home.connectionButton"), PillKind.Secondary, Theme.Glyph.Plug, (s, e) => _app.Go("connection")));
+            columns.Add(_connection);
+
+            _newsCard.Add(_newsState);
+            _newsCard.Add(_news);
+            Content.Add(_newsCard);
+
+            _app.Laps.Saved += () =>
+            {
+                if (IsHandleCreated) BeginInvoke(new Action(RefreshLap));
+            };
+            _app.News.Changed += () =>
+            {
+                if (IsHandleCreated) BeginInvoke(new Action(RefreshNews));
+            };
+            RefreshNews();
+        }
+
+        public override void Entered()
+        {
+            RefreshLap();
+            RefreshNews();
+            if (!_app.IsPreview) _app.News.RefreshIfOld(TimeSpan.FromHours(1));
+            Tick();
+        }
+
+        public override void Tick()
+        {
+            var f = _app.Live();
+            var preset = _app.Current;
+            var count = preset.Boxes.Count(b => b.KindValue.HasValue);
+            if (_overlays.Title != preset.Name) _overlays.Refresh(preset.Name, T.Format("home.overlays.description", count));
+            var loaded = _app.Overlay.Loaded;
+            _overlayState.Text = _app.Overlay.Editing ? T.Get("home.overlays.editing") : loaded ? T.Get("home.overlays.loaded") : T.Get("home.overlays.unloaded");
+            _overlayState.ForeColor = loaded ? Theme.Accent : Theme.Muted;
+            _load.Set(loaded ? T.Get("button.unload") : T.Get("button.load"), loaded ? PillKind.Secondary : PillKind.Primary, loaded ? Theme.Glyph.Stop : Theme.Glyph.Play);
+
+            var title = T.Format("home.connection.title", _app.Settings.ListenPort);
+            if (_connection.Title != title) _connection.Refresh(title, T.Get("home.connection.description"));
+            _connectionState.Text = _app.Hub.Error != null ? T.Get("home.connection.busy")
+                : f.Fresh ? T.Format("home.connection.receiving", f.PacketsPerSecond) : T.Get("home.connection.waiting");
+            _connectionState.ForeColor = _app.Hub.Error != null ? Theme.Bad : f.Fresh ? Theme.Ok : Theme.Muted;
+        }
+
+        private void RefreshNews()
+        {
+            var feed = _app.News.Feed;
+            var busy = _app.News.Busy;
+            string state;
+            if (feed == null) state = busy ? T.Get("news.loading") : T.Get("news.none");
+            else if (!feed.sources.Any(s => s.items.Count > 0)) state = T.Get("news.empty");
+            else
+            {
+                var built = feed.GeneratedAt;
+                var culture = CultureInfo.GetCultureInfo(T.Portuguese ? "pt-BR" : "en-US");
+                state = built.HasValue ? T.Format("news.built", built.Value.ToLocalTime().ToString("d MMM, HH:mm", culture)) : "";
+                if (busy) state += (state.Length > 0 ? "  ·  " : "") + T.Get("news.refreshing");
+            }
+            if (_newsState.Text != state) _newsState.Text = state;
+            _news.Show(feed);
+            Content.PerformLayout();
+        }
+
+        private void RefreshLap()
+        {
+            var last = _app.Laps.List().FirstOrDefault();
+            _lastLapFile = last?.file;
+            if (last == null)
+            {
+                _lap.Refresh(T.Get("home.lap.none"), T.Get("home.lap.noneDescription"));
+                return;
+            }
+            _lap.Refresh(LapTime((float)last.time), LapsPage.Describe(_app, last));
+        }
+
+        internal static string LapTime(float seconds)
+        {
+            if (seconds < 0) seconds = 0;
+            var m = (int)(seconds / 60);
+            var s = seconds - m * 60;
+            return m.ToString(CultureInfo.InvariantCulture) + ":" + s.ToString("00.000", CultureInfo.InvariantCulture);
+        }
+    }
+
+    /// <summary>Overlays: load the preset, place the boxes, choose which boxes, and the presets.</summary>
+    internal sealed class OverlaysPage : Page
+    {
+        private readonly MainForm _app;
+        private readonly Card _current = new Card(T.Get("overlays.current.eyebrow")) { Highlight = true };
+        private readonly PillButton _load;
+        private readonly PillButton _edit;
+        private readonly PillButton _demo;
+        private readonly TextBlock _editHelp = new TextBlock(T.Get("help.edit"), Theme.Body(9f), Theme.Accent);
+        private readonly Card _boxes = new Card(T.Get("overlays.boxes.eyebrow"), T.Get("overlays.boxes.title"), T.Get("overlays.boxes.description"));
+        private readonly Dictionary<BoxKind, Toggle> _toggles = new Dictionary<BoxKind, Toggle>();
+        private readonly Card _presets = new Card(T.Get("overlays.presets.eyebrow"), T.Get("overlays.presets.title"), T.Get("overlays.presets.description"));
+        private readonly Card _style = new Card(T.Get("boxstyle.eyebrow"), T.Get("boxstyle.title"), T.Get("boxstyle.description"));
+        private readonly Card _content = new Card(T.Get("boxopts.eyebrow"), T.Get("boxopts.title"), T.Get("boxopts.description"));
+        private readonly List<Action<BoxOptions>> _optionLoaders = new List<Action<BoxOptions>>();
+        private readonly BoxStyleRows _styleRows;
+        private readonly Card _obs = new Card(T.Get("obs.eyebrow"), T.Get("obs.title"), T.Get("obs.description"));
+        private readonly Toggle _obsOn = new Toggle(T.Get("obs.on"), T.Get("obs.on.description"));
+        private readonly Toggle _onScreen = new Toggle(T.Get("obs.screen"), T.Get("obs.screen.description"));
+        private readonly Toggle _network = new Toggle(T.Get("obs.network"), T.Get("obs.network.description"));
+        private readonly Segmented _canvas = new Segmented(new[] { ("1280x720", "1280 × 720"), ("1920x1080", "1920 × 1080"), ("2560x1440", "2560 × 1440") });
+        private readonly TextBlock _obsStatus = new TextBlock("", Theme.Body(9f), Theme.Muted);
+        private readonly TextBlock _obsRates = new TextBlock("", Theme.Body(9f), Theme.Muted);
+        private readonly Stack _links = new Stack { Gap = Theme.S(6) };
+        // A slider sends many changes a second: the settings file is written once they stop.
+        private readonly Timer _saveTimer = new Timer { Interval = 400 };
+        private bool _loading;
+
+        public OverlaysPage(MainForm app) : base(T.Get("page.overlays"))
+        {
+            _app = app;
+            Content.Add(_current);
+            var row = _current.Add(new Row());
+            _load = row.Add(new PillButton(T.Get("button.load"), PillKind.Primary, Theme.Glyph.Play, (s, e) => _app.SetLoaded(!_app.Overlay.Loaded)));
+            _edit = row.Add(new PillButton(T.Get("button.edit"), PillKind.Secondary, Theme.Glyph.Edit, (s, e) => _app.ToggleEditing()));
+            _demo = row.Add(new PillButton(T.Get("button.demo"), PillKind.Ghost, Theme.Glyph.Game, (s, e) => _app.ToggleDemo()));
+            _current.Add(_editHelp);
+            _current.Show(_editHelp, false);
+
+            Content.Add(_boxes);
+            foreach (BoxKind kind in Enum.GetValues(typeof(BoxKind)))
+            {
+                var toggle = _boxes.Add(new Toggle(T.Get("box." + kind), T.Get("boxinfo." + kind)));
+                var k = kind;
+                toggle.CheckedChanged += (s, e) => _app.SetBox(k, toggle.Checked);
+                _toggles[kind] = toggle;
+            }
+            // What the boxes show: the models, and when the slip box warns.
+            Content.Add(_content);
+            OptionChoice("boxopts.inputs", Enum.GetNames(typeof(InputsModel)), "boxopts.inputs.", o => o.inputs, (o, v) => o.inputs = v);
+            OptionChoice("boxopts.tyres", Enum.GetNames(typeof(TyresModel)), "boxopts.tyres.", o => o.tyres, (o, v) => o.tyres = v);
+            _content.Add(new TextBlock(T.Get("boxopts.slip"), Theme.BodySemibold(9.5f)));
+            _content.Add(new TextBlock(T.Get("boxopts.slip.help"), Theme.Body(9f), Theme.Muted));
+            OptionChoice("boxopts.slip.sensitivity", Enum.GetNames(typeof(SlipSensitivity)), "boxopts.slip.sensitivity.", o => o.slipSensitivity, (o, v) => o.slipSensitivity = v);
+            OptionCheck("boxopts.warnSpin", o => o.warnSpin, (o, v) => o.warnSpin = v);
+            OptionCheck("boxopts.warnLock", o => o.warnLock, (o, v) => o.warnLock = v);
+            OptionCheck("boxopts.warnUnder", o => o.warnUnder, (o, v) => o.warnUnder = v);
+            OptionCheck("boxopts.warnOver", o => o.warnOver, (o, v) => o.warnOver = v);
+            OptionCheck("boxopts.slipCost", o => o.slipCost, (o, v) => o.slipCost = v);
+
+            // The background of the boxes.
+            Content.Add(_style);
+            _styleRows = new BoxStyleRows(() => _app.Settings.Boxes!, () =>
+            {
+                _saveTimer.Stop();
+                _saveTimer.Start();
+            }, c => _style.Add(c));
+            _saveTimer.Tick += (s, e) =>
+            {
+                _saveTimer.Stop();
+                _app.SaveSettings();
+            };
+
+            // OBS.
+            Content.Add(_obs);
+            _obs.Add(_obsOn);
+            _obs.Add(_obsStatus);
+            _obs.Add(_obsRates);
+            _obs.Add(_links);
+            var canvas = _obs.Add(new Row { Gap = Theme.S(10) });
+            canvas.Add(new TextBlock(T.Get("obs.canvas"), Theme.Body(9f), Theme.Muted) { SingleLine = true });
+            canvas.Add(_canvas);
+            _obs.Add(_onScreen);
+            _obs.Add(_network);
+            _obs.Add(new TextBlock(T.Get("obs.howto"), Theme.Body(9f), Theme.Muted));
+            _obsOn.CheckedChanged += (s, e) => ChangeObs(() => _app.Settings.ObsOn = _obsOn.Checked);
+            _network.CheckedChanged += (s, e) => ChangeObs(() => _app.Settings.ObsNetwork = _network.Checked);
+            _onScreen.CheckedChanged += (s, e) => ChangeObs(() => _app.Settings.BoxesOnScreen = _onScreen.Checked);
+            _canvas.ValueChanged += (s, e) => ChangeObs(() =>
+            {
+                var size = _canvas.Value.Split('x');
+                _app.Settings.ObsWidth = int.Parse(size[0], CultureInfo.InvariantCulture);
+                _app.Settings.ObsHeight = int.Parse(size[1], CultureInfo.InvariantCulture);
+            });
+
+            Content.Add(_presets);
+            _app.PresetsChanged += Rebuild;
+            Rebuild();
+        }
+
+        public override void Entered()
+        {
+            _loading = true;
+            _styleRows.Load();
+            foreach (var load in _optionLoaders) load(_app.Settings.BoxOptions!);
+            _obsOn.SetQuietly(_app.Settings.ObsOn);
+            _network.SetQuietly(_app.Settings.ObsNetwork);
+            _onScreen.SetQuietly(_app.Settings.BoxesOnScreen);
+            _canvas.SetQuietly(_app.Settings.ObsWidth.ToString(CultureInfo.InvariantCulture) + "x" + _app.Settings.ObsHeight.ToString(CultureInfo.InvariantCulture));
+            _loading = false;
+            Links();
+            Tick();
+        }
+
+        private void OptionChoice(string key, string[] names, string prefix, Func<BoxOptions, string> get, Action<BoxOptions, string> set)
+        {
+            var row = _content.Add(new ChoiceRow(T.Get(key), names.Select(n => (n, T.Get(prefix + n)))));
+            row.ValueChanged += (s, e) => ChangeOptions(o => set(o, row.Value));
+            _optionLoaders.Add(o => row.SetQuietly(get(o)));
+        }
+
+        private void OptionCheck(string key, Func<BoxOptions, bool> get, Action<BoxOptions, bool> set)
+        {
+            var row = _content.Add(new CheckRow(T.Get(key)));
+            row.CheckedChanged += (s, e) => ChangeOptions(o => set(o, row.Checked));
+            _optionLoaders.Add(o => row.SetQuietly(get(o)));
+        }
+
+        /// <summary>A model or a slip choice changed: the boxes follow at once, the file is written in a moment.</summary>
+        private void ChangeOptions(Action<BoxOptions> change)
+        {
+            if (_loading) return;
+            change(_app.Settings.BoxOptions!);
+            _app.ApplyBoxOptions();
+            _saveTimer.Stop();
+            _saveTimer.Start();
+        }
+
+        private void ChangeObs(Action change)
+        {
+            if (_loading) return;
+            change();
+            _app.SaveSettings();
+            _app.ApplyObs();
+            Links();
+        }
+
+        /// <summary>The links to paste in OBS: all the boxes in their places, and each box of the preset alone.</summary>
+        private void Links()
+        {
+            _links.Clear();
+            var server = _app.ObsServer;
+            if (!_app.Settings.ObsOn)
+            {
+                _obsStatus.Text = T.Get("obs.off");
+            }
+            else if (server == null || !server.Running)
+            {
+                _obsStatus.Text = server?.Error == "busy" ? T.Format("obs.busy", _app.Settings.ObsPort) : T.Format("obs.error", server?.Error ?? "");
+            }
+            else
+            {
+                _obsStatus.Text = T.Format("obs.running", server.Url(""));
+                Link(T.Get("obs.layout"), server.Url("/layout"));
+                foreach (var b in _app.Current.Boxes)
+                    if (b.KindValue.HasValue) Link(T.Get("box." + b.KindValue.Value), server.Url("/box/" + Overlay.OverlayManager.ObsId(b.KindValue.Value)));
+            }
+            PerformLayout();
+        }
+
+        private void Link(string name, string url)
+        {
+            var row = _links.Add(new Row { Gap = Theme.S(10) });
+            row.Add(new TextBlock(name, Theme.BodySemibold(9.5f)) { SingleLine = true });
+            row.Add(new TextBlock(url, Theme.Body(9.5f), Theme.Accent) { SingleLine = true }, fill: true);
+            PillButton? copy = null;
+            copy = row.Add(new PillButton(T.Get("obs.copy"), PillKind.Secondary, null, (s, e) =>
+            {
+                try
+                {
+                    Clipboard.SetText(url);
+                    copy!.Set(T.Get("obs.copied"));
+                }
+                catch (System.Runtime.InteropServices.ExternalException)
+                {
+                    // The clipboard is busy: the link is on the screen to copy by hand.
+                }
+            }));
+        }
+
+        public override void Tick()
+        {
+            var loaded = _app.Overlay.Loaded;
+            _load.Set(loaded ? T.Get("button.unload") : T.Get("button.load"), loaded ? PillKind.Secondary : PillKind.Primary, loaded ? Theme.Glyph.Stop : Theme.Glyph.Play);
+            var editing = _app.Overlay.Editing;
+            _edit.Set(editing ? T.Get("button.editDone") : T.Get("button.edit"), editing ? PillKind.Primary : PillKind.Secondary, editing ? Theme.Glyph.Check : Theme.Glyph.Edit);
+            if (_editHelp.Visible != editing) _current.Show(_editHelp, editing);
+            _demo.Set(_app.Hub.DemoOn ? T.Get("button.demoStop") : T.Get("button.demo"));
+            var description = editing ? T.Get("overlays.current.editing") : loaded ? T.Get("overlays.current.loaded") : T.Get("overlays.current.unloaded");
+            if (_current.Title != _app.Current.Name || _current.Description != description) _current.Refresh(_app.Current.Name, description);
+
+            // What reaches OBS now, box by box: tells a slow app from a slow OBS (2026-11-28).
+            var server = _app.ObsServer;
+            var rates = server != null && server.Running ? server.Rates() : null;
+            var text = rates == null ? "" : rates.Count == 0 ? T.Get("obs.rates.none")
+                : T.Format("obs.rates", string.Join("  ·  ", _app.Current.Boxes
+                    .Where(b => b.KindValue.HasValue && rates.ContainsKey(Overlay.OverlayManager.ObsId(b.KindValue.Value)))
+                    .Select(b => T.Get("box." + b.KindValue!.Value) + " " + Math.Round(rates[Overlay.OverlayManager.ObsId(b.KindValue!.Value)]).ToString(CultureInfo.InvariantCulture) + "/s")));
+            // OBS open but not recording: two pictures a second, on purpose (2026-11-29).
+            if (rates != null && rates.Count > 0 && !server!.AnyLive()) text += " " + T.Get("obs.idle");
+            if (_obsRates.Text != text)
+            {
+                _obsRates.Text = text;
+                _obs.PerformLayout();
+            }
+        }
+
+        /// <summary>The preset list and the switches, after a preset is added, renamed, deleted or chosen.</summary>
+        private void Rebuild()
+        {
+            foreach (var pair in _toggles) pair.Value.SetQuietly(_app.Current.Find(pair.Key) != null);
+            Links();
+            _presets.Clear();
+            foreach (var preset in _app.Presets)
+            {
+                var p = preset;
+                var inUse = p == _app.Current;
+                var row = _presets.Add(new Row());
+                var name = new TextBlock(p.Name, Theme.BodySemibold(10.5f)) { SingleLine = true };
+                row.Add(name, fill: true);
+                row.Add(new TextBlock(T.Format("overlays.presets.count", p.Boxes.Count(b => b.KindValue.HasValue)), Theme.Body(9f), Theme.Muted));
+                var use = row.Add(new PillButton(inUse ? T.Get("overlays.presets.inUse") : T.Get("overlays.presets.use"), inUse ? PillKind.Ghost : PillKind.Primary, inUse ? Theme.Glyph.Check : null, (s, e) => _app.UsePreset(p)));
+                use.Enabled = !inUse;
+                row.Add(new PillButton(T.Get("button.rename"), PillKind.Secondary, Theme.Glyph.Rename, (s, e) => _app.RenamePreset(p)));
+                var delete = row.Add(new PillButton(T.Get("button.delete"), PillKind.Danger, Theme.Glyph.Delete, (s, e) => _app.DeletePreset(p)));
+                delete.Enabled = _app.Presets.Count > 1;
+                _presets.Add(new Divider());
+            }
+            var add = _presets.Add(new Row());
+            add.Add(new PillButton(T.Get("button.newPreset"), PillKind.Secondary, Theme.Glyph.Add, (s, e) => _app.NewPreset()));
+            PerformLayout();
+            Tick();
+        }
+    }
+
+    /// <summary>Laps: the 3D analysis and the last laps recorded.</summary>
+    internal sealed class LapsPage : Page
+    {
+        private readonly MainForm _app;
+        private readonly Card _list = new Card(T.Get("laps.list.eyebrow"), T.Get("laps.list.title"), T.Get("laps.list.description"));
+        private readonly PillButton _record;
+        private readonly TextBlock _recordStatus = new TextBlock("", Theme.BodySemibold(9.5f), Theme.Muted);
+        private readonly HotkeyField _hotkey = new HotkeyField();
+        private readonly TextBlock _hotkeyStatus = new TextBlock("", Theme.Body(9f), Theme.Muted) { SingleLine = true };
+#if COLLABORATOR
+        private readonly Collab.SentLaps _sent = Collab.SentLaps.Load();
+#endif
+
+        public LapsPage(MainForm app) : base(T.Get("page.laps"))
+        {
+            _app = app;
+#if COLLABORATOR
+            Content.Add(Collab.CollabUi.MakeCard(app, () => Rebuild()));
+#endif
+            var hero = Content.Add(new Card(T.Get("laps.hero.eyebrow"), T.Get("laps.hero.title"), T.Get("laps.hero.description")) { Highlight = true });
+            var row = hero.Add(new Row());
+            _record = row.Add(new PillButton(T.Get("laps.record.start"), PillKind.Primary, Theme.Glyph.Record, (s, e) => _app.ToggleRecording()));
+            row.Add(new PillButton(T.Get("button.analysisShort"), PillKind.Secondary, Theme.Glyph.Chart, (s, e) => _app.OpenAnalysis(null)));
+            row.Add(new PillButton(T.Get("laps.folder"), PillKind.Ghost, Theme.Glyph.Folder, (s, e) => _app.OpenDataFolder("laps")));
+            hero.Add(_recordStatus);
+            var keys = hero.Add(new Row { Gap = Theme.S(10) });
+            keys.Add(new TextBlock(T.Get("laps.hotkey"), Theme.Body(9f), Theme.Muted) { SingleLine = true });
+            keys.Add(_hotkey);
+            keys.Add(_hotkeyStatus, fill: true);
+            _hotkey.ValueChanged += (s, e) =>
+            {
+                _app.Settings.RecordHotkey = _hotkey.Value;
+                _app.SaveSettings();
+                _app.ApplyHotkey();
+                RefreshRecording();
+            };
+            _app.RecordingChanged += RefreshRecording;
+            Content.Add(_list);
+            _app.Laps.Saved += () =>
+            {
+                if (IsHandleCreated) BeginInvoke(new Action(Rebuild));
+            };
+        }
+
+        public override void Entered()
+        {
+            _hotkey.Value = _app.Settings.RecordHotkey;
+            RefreshRecording();
+            Rebuild();
+        }
+
+        public override void Tick() => RefreshRecording();
+
+        private void RefreshRecording()
+        {
+            var on = _app.Hub.RecordingLaps;
+            _record.Set(on ? T.Get("laps.record.stop") : T.Get("laps.record.start"), on ? PillKind.Danger : PillKind.Primary, on ? Theme.Glyph.Stop : Theme.Glyph.Record);
+            var status = on ? T.Get("laps.record.statusOn") : T.Get("laps.record.statusOff");
+            if (_recordStatus.Text != status)
+            {
+                _recordStatus.Text = status;
+                _recordStatus.ForeColor = on ? Theme.Accent : Theme.Muted;
+                PerformLayout();
+            }
+            var keys = _app.HotkeyError.Length > 0 ? _app.HotkeyError : _app.Settings.RecordHotkey.Length > 0 ? T.Get("laps.hotkey.help") : T.Get("laps.hotkey.off");
+            if (_hotkeyStatus.Text != keys) _hotkeyStatus.Text = keys;
+        }
+
+        private void Rebuild()
+        {
+            _list.Clear();
+            var all = _app.Laps.List();
+            var laps = all.Take(15).ToList();
+            if (laps.Count == 0)
+            {
+                _list.Add(new TextBlock(T.Get("laps.none"), Theme.Body(9.5f), Theme.Muted));
+            }
+            else
+            {
+                var head = _list.Add(new Row());
+                head.Add(new TextBlock(T.Format("laps.count", all.Count), Theme.Body(9f), Theme.Muted) { SingleLine = true }, fill: true);
+                head.Add(new PillButton(T.Get("laps.deleteAll"), PillKind.Danger, Theme.Glyph.Delete, (s, e) => DeleteAll(all.Count)));
+            }
+            foreach (var lap in laps)
+            {
+                var file = lap.file;
+                var row = _list.Add(new Row());
+                row.Add(new TextBlock(HomePage.LapTime((float)lap.time), Theme.Display(14f)));
+                row.Add(new TextBlock(Describe(_app, lap), Theme.Body(9f), Theme.Muted) { SingleLine = true }, fill: true);
+                row.Add(new PillButton(T.Get("laps.open"), PillKind.Ghost, Theme.Glyph.Open, (s, e) => _app.OpenAnalysis(file)));
+#if COLLABORATOR
+                var sent = _sent.Find(file);
+                if (sent != null)
+                {
+                    row.Add(new TextBlock(T.Get(sent.Kind == "benchmark" ? "collab.sent.benchmark" : "collab.sent"), Theme.BodySemibold(9f), Theme.Accent) { SingleLine = true });
+                }
+                else
+                {
+                    var info = lap;
+                    row.Add(new PillButton(T.Get("collab.send"), PillKind.Secondary, Theme.Glyph.Send, async (s, e) =>
+                    {
+                        if (await Collab.CollabUi.SendAsync(_app, FindForm(), info, _sent)) Rebuild();
+                    }));
+                }
+#endif
+                row.Add(new PillButton(T.Get("button.delete"), PillKind.Ghost, Theme.Glyph.Delete, (s, e) => _app.Laps.Delete(file)));
+            }
+            PerformLayout();
+        }
+
+        private void DeleteAll(int count)
+        {
+            if (!Dialogs.Confirm(FindForm(), T.Get("laps.deleteAll"), T.Format("laps.deleteAll.question", count), T.Get("button.delete"), danger: true)) return;
+            _app.Laps.DeleteAll();
+        }
+
+        /// <summary>"Circuito · 1,1 km · 2010 Lamborghini… · 27/11 15:39".</summary>
+        internal static string Describe(MainForm app, Core.Telemetry.LapInfo lap)
+        {
+            var parts = new List<string> { lap.isLap ? T.Get("laps.circuit") : T.Get("laps.sprint") };
+            if (lap.metres > 0) parts.Add((lap.metres / 1000).ToString("0.0", CultureInfo.CurrentCulture) + " km");
+            var name = app.CarName(lap.carOrdinal);
+            parts.Add((name.Length > 0 ? name : T.Format("car.number", lap.carOrdinal)) + " " + Packet.ClassName(lap.carClass));
+            if (DateTime.TryParse(lap.recordedAt, CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out var at))
+                parts.Add(at.ToLocalTime().ToString("dd/MM HH:mm", CultureInfo.CurrentCulture));
+            return string.Join("  ·  ", parts);
+        }
+    }
+
+    /// <summary>Connection: the Data Out port, the relay, how to set the game, and the diagnostic recording.</summary>
+    internal sealed class ConnectionPage : Page
+    {
+        private readonly MainForm _app;
+        private readonly Card _status = new Card(T.Get("connection.status.eyebrow")) { Highlight = true };
+        private readonly Stat _rate = new Stat(T.Get("connection.rate"));
+        private readonly Stat _age = new Stat(T.Get("connection.age"));
+        private readonly Stat _car = new Stat(T.Get("connection.car"));
+        private readonly Field _listen;
+        private readonly Field _relay;
+        private readonly TextBlock _portMessage = new TextBlock("", Theme.Body(9f), Theme.Muted);
+        private readonly Toggle _record;
+        private long _lastPacketAt = -1;
+        private readonly System.Diagnostics.Stopwatch _clock = System.Diagnostics.Stopwatch.StartNew();
+
+        public ConnectionPage(MainForm app) : base(T.Get("page.connection"))
+        {
+            _app = app;
+            Content.Add(_status);
+            var stats = _status.Add(new Columns { StackBelow = 0, Gap = Theme.S(12) });
+            stats.Add(_rate);
+            stats.Add(_age);
+            stats.Add(_car);
+
+            var ports = Content.Add(new Card(T.Get("connection.ports.eyebrow"), T.Get("connection.ports.title"), T.Get("connection.ports.description")));
+            var row = ports.Add(new Row { Gap = Theme.S(10) });
+            row.Add(new TextBlock(T.Get("label.listen"), Theme.BodySemibold(9.25f)));
+            _listen = row.Add(new Field(_app.Settings.ListenPort.ToString(CultureInfo.InvariantCulture), numeric: true, width: 90));
+            row.Add(new TextBlock(T.Get("label.relayShort"), Theme.BodySemibold(9.25f)));
+            _relay = row.Add(new Field(_app.Settings.RelayPort.ToString(CultureInfo.InvariantCulture), numeric: true, width: 90));
+            row.Add(new PillButton(T.Get("button.apply"), PillKind.Primary, Theme.Glyph.Check, (s, e) => Apply()));
+            ports.Add(_portMessage);
+
+            var game = Content.Add(new Card(T.Get("connection.game.eyebrow"), T.Get("connection.game.title")));
+            for (var i = 1; i <= 4; i++)
+                game.Add(new TextBlock(i.ToString(CultureInfo.InvariantCulture) + ".  " + T.Get("connection.game.step" + i), Theme.Body(9.5f)));
+
+            var simhub = Content.Add(new Card(T.Get("connection.simhub.eyebrow"), T.Get("connection.simhub.title")));
+            simhub.Add(new TextBlock(T.Get("connection.simhub.text"), Theme.Body(9.5f), Theme.Muted));
+
+            var diag = Content.Add(new Card(T.Get("connection.diag.eyebrow"), T.Get("connection.diag.title")));
+            _record = diag.Add(new Toggle(T.Get("connection.diag.toggle"), T.Get("connection.diag.description")));
+            _record.CheckedChanged += (s, e) =>
+            {
+                if (_record.Checked) _app.Hub.StartRecording();
+                else _app.Hub.StopRecording();
+            };
+            var diagRow = diag.Add(new Row());
+            diagRow.Add(new PillButton(T.Get("connection.diag.folder"), PillKind.Secondary, Theme.Glyph.Folder, (s, e) => _app.OpenDataFolder("diagnostics")));
+        }
+
+        private void Apply()
+        {
+            int listen, relay;
+            if (!int.TryParse(_listen.Box.Text, NumberStyles.None, CultureInfo.InvariantCulture, out listen) || listen < 1 || listen > 65535 ||
+                !int.TryParse(_relay.Box.Text.Length == 0 ? "0" : _relay.Box.Text, NumberStyles.None, CultureInfo.InvariantCulture, out relay) || relay > 65535)
+            {
+                _portMessage.Text = T.Get("connection.ports.invalid");
+                _portMessage.ForeColor = Theme.Bad;
+                return;
+            }
+            _app.ApplyPorts(listen, relay);
+            _portMessage.Text = _app.Hub.Error ?? T.Format("connection.ports.applied", listen);
+            _portMessage.ForeColor = _app.Hub.Error != null ? Theme.Bad : Theme.Ok;
+        }
+
+        public override void Entered() => Tick();
+
+        public override void Tick()
+        {
+            var f = _app.Live();
+            _record.SetQuietly(_app.Hub.RecordingTo != null);
+            if (f.Fresh) _lastPacketAt = _clock.ElapsedMilliseconds;
+            string title, description;
+            if (_app.Hub.Error != null)
+            {
+                title = T.Get("connection.status.busy");
+                description = _app.Hub.Error;
+            }
+            else if (_app.Hub.DemoOn)
+            {
+                title = T.Get("status.demo");
+                description = T.Get("connection.status.demo");
+            }
+            else if (f.Fresh)
+            {
+                title = f.Driving ? T.Get("connection.status.driving") : T.Get("connection.status.menu");
+                description = T.Format("connection.status.port", _app.Settings.ListenPort);
+            }
+            else
+            {
+                title = T.Format("status.waiting", _app.Settings.ListenPort);
+                description = T.Get("connection.status.waitingHelp");
+            }
+            if (_status.Title != title || _status.Description != description) _status.Refresh(title, description);
+            _rate.Value = f.Fresh ? f.PacketsPerSecond.ToString(CultureInfo.InvariantCulture) + "/s" : "0/s";
+            _rate.ValueColor = f.Fresh ? Theme.Ok : Theme.Text;
+            _age.Value = _lastPacketAt < 0 ? "—" : FormatAge((_clock.ElapsedMilliseconds - _lastPacketAt) / 1000.0);
+            var p = f.Packet;
+            _car.Value = p != null && p.HasCar ? "#" + p.CarOrdinal.ToString(CultureInfo.InvariantCulture) + "  " + Packet.ClassName(p.CarClass) + " " + p.CarPerformanceIndex.ToString(CultureInfo.InvariantCulture) : "—";
+        }
+
+        private static string FormatAge(double seconds) =>
+            seconds < 1 ? T.Get("connection.now") : seconds < 120 ? ((int)seconds).ToString(CultureInfo.InvariantCulture) + " s" : ((int)(seconds / 60)).ToString(CultureInfo.InvariantCulture) + " min";
+    }
+
+    /// <summary>Settings: start with Windows, the boxes' behaviour, the data folder, and about.</summary>
+    internal sealed class SettingsPage : Page
+    {
+        public SettingsPage(MainForm app) : base(T.Get("page.settings"))
+        {
+            var start = Content.Add(new Card(T.Get("settings.start.eyebrow"), T.Get("settings.start.title")));
+            var autostart = start.Add(new Toggle(T.Get("check.autostart"), T.Get("settings.autostart.description"), Autostart.Enabled));
+            autostart.CheckedChanged += (s, e) => Autostart.Enabled = autostart.Checked;
+            var autoload = start.Add(new Toggle(T.Get("check.autoload"), T.Get("settings.autoload.description"), app.Settings.LoadPresetOnStart));
+            autoload.CheckedChanged += (s, e) =>
+            {
+                app.Settings.LoadPresetOnStart = autoload.Checked;
+                app.SaveSettings();
+            };
+
+            var boxes = Content.Add(new Card(T.Get("settings.boxes.eyebrow"), T.Get("settings.boxes.title")));
+            var onlyGame = boxes.Add(new Toggle(T.Get("check.onlyGame"), T.Get("settings.onlyGame.description"), app.Settings.OnlyWithGameInFront));
+            onlyGame.CheckedChanged += (s, e) =>
+            {
+                app.Settings.OnlyWithGameInFront = onlyGame.Checked;
+                app.Overlay.OnlyWithGameInFront = onlyGame.Checked;
+                app.SaveSettings();
+            };
+
+            var data = Content.Add(new Card(T.Get("settings.data.eyebrow"), T.Get(Edition.Collaborator ? "settings.data.title.collab" : "settings.data.title"), T.Get(Edition.Collaborator ? "settings.data.description.collab" : "settings.data.description")));
+            var row = data.Add(new Row());
+            row.Add(new PillButton(T.Get("link.folder"), PillKind.Secondary, Theme.Glyph.Folder, (s, e) => app.OpenDataFolder(null)));
+
+            var language = Content.Add(new Card(T.Get("settings.language.eyebrow"), T.Get("settings.language.title"), T.Get("settings.language.description")));
+            var languages = new Segmented(new[] { ("auto", T.Get("language.auto")), ("pt", T.Get("language.pt")), ("en", T.Get("language.en")) })
+            {
+                Value = app.Settings.Language == "pt" || app.Settings.Language == "en" ? app.Settings.Language : "auto",
+            };
+            languages.ValueChanged += (s, e) =>
+            {
+                app.Settings.Language = languages.Value;
+                app.SaveSettings();
+                if (Dialogs.Confirm(FindForm(), T.Get("language.restart.title"), T.Get("language.restart.question"), T.Get("language.restart.yes")))
+                    app.Restart();
+            };
+            language.Add(new Row()).Add(languages);
+
+            var about = Content.Add(new Card(T.Get("settings.about.eyebrow"), Edition.Title + " " + Application.ProductVersion, T.Get("settings.about.description")));
+            var links = about.Add(new Row());
+            links.Add(new PillButton("forzapaddock.racing", PillKind.Secondary, Theme.Glyph.Open, (s, e) => System.Diagnostics.Process.Start("https://forzapaddock.racing")));
+        }
+    }
+}
