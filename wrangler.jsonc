@@ -1,6 +1,9 @@
 // Cloudflare deploy (ADR-0012): the Astro build output in ./dist is served as static assets.
+// The Worker (worker/index.ts) runs only for /api/*, where collaborators' laps arrive (ADR-0021
+// step 5); every page is still a static file served without it.
 {
   "name": "forzapaddock",
+  "main": "worker/index.ts",
   // Custom domain (registered at Porkbun, DNS at Cloudflare). The workers.dev address keeps
   // working; every page names the .racing address as canonical.
   "routes": [
@@ -10,6 +13,11 @@
   "compatibility_date": "2026-10-01",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"],
   },
+  // Collaborators' invites and laps (Workers KV, free plan). The ID is not a secret; the owner's
+  // key is the Worker secret COLLAB_ADMIN_KEY (docs/RUNBOOK.md §3e2).
+  "kv_namespaces": [{ "binding": "COLLAB", "id": "531a505c0ae74309acbd8178dbf51640" }],
 }

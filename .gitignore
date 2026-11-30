@@ -8,6 +8,9 @@ dist/
 # pipeline caches and preview data (includes sources without publication permission — never commit)
 .cache/
 
+# collaborators' laps (ADR-0021 step 5): they carry the sender's name, which stays internal
+collab-inbox/
+
 # environment
 .env
 .env.local

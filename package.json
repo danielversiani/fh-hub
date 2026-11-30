@@ -19,6 +19,8 @@
     "telemetry:record": "tsx pipeline/telemetry/record.ts",
     "telemetry:process": "tsx pipeline/telemetry/process.ts",
     "tracks:sketch": "tsx pipeline/tracks/sketch.ts",
+    "collab": "tsx pipeline/collab/cli.ts",
+    "collab:local": "tsx worker/local.ts",
     "app:viewer": "vite build --config src/telemetry3d/vite.config.ts",
     "test": "vitest run",
     "test:watch": "vitest",
