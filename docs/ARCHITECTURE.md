@@ -193,7 +193,8 @@ Se existir enriquecimento da IA válido para a semana (`data/curation/weekly/<se
 - **Novidades:** o Início do app mostra o `/data/news.json`, o mesmo resumo das listas de referência da página inicial do site (`src/lib/news.ts`, gerado no build do site).
 - **Save do jogo:** só leitura dos cabeçalhos dos tunes baixados (nome e criador por número de carro). O app aprende a ligar o número do carro ao carro do site e guarda as notas do jogador no `%APPDATA%\ForzaPaddock`.
 - **Análise 3D:** a página de `src/telemetry3d/` roda dentro do app, no WebView2. O build do app roda `pnpm app:viewer`, e o script gerado vai dentro do `.exe`, junto com as DLLs do WebView2. A página pede ao app a lista de voltas e cada arquivo por mensagens, e nada vem da internet.
-- **CI:** `app.yml` roda os testes e gera o `.exe` em `windows-latest` a cada mudança em `app/`.
+- **CI:** `app.yml` roda os testes e monta as duas versões (`ForzaPaddock.exe` e `ForzaPaddockColaborador.exe`) em `windows-latest` a cada mudança em `app/`.
+- **Distribuição:** uma marca `app-v<versão>` faz o `app.yml` publicar uma release do GitHub com os dois `.exe`. A página `/app/` do site e a página dos colaboradores apontam para a release mais nova (`src/lib/site.ts`), e a versão mostrada vem de `app/Directory.Build.props` (`src/lib/app.ts`).
 
 ## 5. Agendamentos
 
@@ -202,7 +203,7 @@ Se existir enriquecimento da IA válido para a semana (`data/curation/weekly/<se
 | `sync.yml`: fontes de tunes e meta | De hora em hora, no minuto 17 (fora do pico do minuto 0) | Ingest → curate das fontes Google e QQ |
 | `sync.yml`: playlist | A cada 6 h; de hora em hora às quintas, das 12:00 às 20:00 UTC | Detecta a nova season (a virada é às quintas, por volta de 14:30 UTC, a confirmar) |
 | `ci.yml` | A cada PR e push na `main` | Lint, tipos, testes, `validate`, sync sobre fixtures e build |
-| `app.yml` | A cada PR e push na `main` que muda `app/` ou `src/telemetry3d/` | Testes do app e o `ForzaPaddock.exe` como artefato ([ADR-0025](adr/0025-app-de-overlays-no-jogo.md)) |
+| `app.yml` | A cada PR e push na `main` que muda `app/` ou `src/telemetry3d/`, e a cada marca `app-v*` | Testes do app e os dois `.exe` como artefato; com a marca, a release do GitHub ([ADR-0025](adr/0025-app-de-overlays-no-jogo.md)) |
 | `deploy.yml` ⏳ | A cada push na `main`. Mudanças só de dados: no máximo 1 deploy a cada 2 h | Build do Astro + deploy no Cloudflare Pages (Fase 1) |
 | Rotina semanal do Claude | Quinta-feira, depois que a nova season for detectada | Lê as sugestões por regras e abre um PR com o enriquecimento ([ADR-0008](adr/0008-curadoria-regras-e-ia.md)) |
 | `health.yml` | Diário | Resume a saúde das fontes e alerta no Discord |

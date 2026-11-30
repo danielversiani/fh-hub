@@ -24,3 +24,18 @@ export const labFeedbackUrl = (subject = '') =>
   `${FEEDBACK_URL}/new?title=${encodeURIComponent(`[Lab] ${subject}`)}`;
 
 export const MICROSOFT_RULES_URL = 'https://www.xbox.com/en-US/developers/rules';
+
+/**
+ * The Windows app (ADR-0025). The .exe files are GitHub release assets, built by the app workflow
+ * from a tag `app-v…`; "latest" always points at the newest release, so these links never change.
+ */
+export const APP_REPO_URL = 'https://github.com/danielversiani/fh-hub';
+export const APP_DOWNLOAD_URL = `${APP_REPO_URL}/releases/latest/download/ForzaPaddock.exe`;
+export const APP_SOURCE_URL = `${APP_REPO_URL}/tree/main/app`;
+/**
+ * The collaborators' edition and its page, which only invited people get (ADR-0021 step 5). The
+ * page is left out of the menu, the sitemap, llms.txt and search results; sending laps still
+ * needs each person's invite code, so the address being found does no harm.
+ */
+export const COLLAB_DOWNLOAD_URL = `${APP_REPO_URL}/releases/latest/download/ForzaPaddockColaborador.exe`;
+export const COLLAB_PAGE_PATH = '/app/colaborar-8q3z/';

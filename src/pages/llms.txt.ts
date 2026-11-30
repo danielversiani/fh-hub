@@ -30,6 +30,7 @@ export const GET: APIRoute = () => {
     `- [Festival Playlist](${SITE}/en/playlist/): this week's Festival Playlist events with suggested cars and tunes${season ? ` (current: ${season.seriesName}, ${season.season})` : ''}`,
     `- [Tuners](${SITE}/en/tuners/): the tuners whose tunes the site lists, each with a page of their tunes`,
     `- [Paddock Lab](${SITE}/en/lab/): prototypes, such as tracks measured from the game telemetry with a 3D model`,
+    `- [Windows app (beta)](${SITE}/en/app/): free boxes over the game from its official telemetry (speedometer, delta bar, ghost radar, the site's tunes for the chosen car) and a 3D analysis of your laps`,
     ...(tracks.length
       ? [
           '',

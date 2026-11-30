@@ -1,5 +1,7 @@
-# The Windows app (ADR-0025): tests and a build of ForzaPaddock.exe on every change to app/ or to
-# the 3D telemetry page it embeds (src/telemetry3d/).
+# The Windows app (ADR-0025): tests and a build of both editions on every change to app/ or to the
+# 3D telemetry page it embeds (src/telemetry3d/). A tag `app-v<version>` (e.g. app-v0.1.0-beta.1)
+# also publishes a GitHub release with both .exe files: the site's download links point at the
+# latest release (src/lib/site.ts).
 name: app
 
 on:
@@ -8,6 +10,7 @@ on:
   push:
     branches: [main]
     paths: ['app/**', 'src/telemetry3d/**', '.github/workflows/app.yml']
+    tags: ['app-v*']
 
 permissions:
   contents: read
@@ -29,9 +32,38 @@ jobs:
           dotnet-version: '10.0.x'
       - name: Test
         run: dotnet test app/tests/ForzaPaddock.Core.Tests --configuration Release
-      - name: Build
-        run: dotnet build app/src/ForzaPaddock.App --configuration Release
+      - name: Build the public app
+        run: dotnet build app/src/ForzaPaddock.App --configuration Release -p:OutDir=${{ github.workspace }}/out/public/
+      # The collaborators' edition (sends a chosen lap with an invite code; ADR-0021 step 5).
+      - name: Build the Collaborator edition
+        run: dotnet build app/src/ForzaPaddock.App --configuration Release -p:Edition=Collaborator -p:OutDir=${{ github.workspace }}/out/collab/
       - uses: actions/upload-artifact@v4
         with:
           name: ForzaPaddock
-          path: app/src/ForzaPaddock.App/bin/Release/net48/ForzaPaddock.exe
+          path: |
+            out/public/ForzaPaddock.exe
+            out/collab/ForzaPaddockColaborador.exe
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/app-v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ForzaPaddock
+          path: out
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="${TAG#app-v}"
+          gh release create "$TAG" \
+            out/public/ForzaPaddock.exe \
+            out/collab/ForzaPaddockColaborador.exe \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Forza Paddock app $version" \
+            --notes "Forza Paddock for Windows, $version. Download ForzaPaddock.exe (see https://forzapaddock.racing/app/). ForzaPaddockColaborador.exe is the edition for invited collaborators: it only sends laps with a personal invite code."

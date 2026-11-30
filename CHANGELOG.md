@@ -106,6 +106,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   - 2026-11-26: o dono conferiu no jogo as corridas de asfalto (todas iguais à fonte). Entram o Nissan GT-R 2012 no Narai-Juku e no Satta Sprint, o Corvette Stingray 2020 como primeira opção no Ito Sprint e o Viper com o tune do LetzeLU no Hokubu Circuit; "Track Life" passa a ser só os tipos "Track"; o guia diz que corrida sem classe aceita qualquer classe, que as corridas de rua não têm restrição de carro e que os touge só travam a classe.
 
 ### Adicionado
+- 2026-11-30: **App para Windows em beta no site** ([ADR-0025](docs/adr/0025-app-de-overlays-no-jogo.md)):
+  - **página `/app/`** (e `/en/app/`), ligada pelo Paddock Lab, com o download da versão 0.1.0-beta.1, a configuração do jogo, o que o app faz e o que ele lê e nunca faz;
+  - **página dos colaboradores,** fora do menu, do mapa do site e dos buscadores, com o download da versão Colaborador e o passo a passo para enviar voltas;
+  - **releases do GitHub:** uma marca `app-v<versão>` faz o workflow `app` publicar os dois `.exe`, e os botões do site apontam para a release mais nova;
+  - **`/data/news.json`:** as novidades das listas de referência, que a página inicial do app mostra, agora vão ao ar com o site.
 - 2026-11-30: **Recebimento de voltas de colaboradores no site** ([ADR-0021](docs/adr/0021-pistas-pela-telemetria.md), etapa 5):
   - **`worker/`:** o site recebe as voltas em `/api/collab/*`, num Worker do Cloudflare com Workers KV. É a única parte não estática do site, e o resto continua servido como arquivos;
   - **`pnpm collab`:** o dono convida (`invite`), lista (`invites`), cancela (`revoke`), baixa as voltas para `collab-inbox/<rota>/` (`pull`, fora do Git) e as apaga do servidor (`delete`). O nome de quem enviou fica interno;

@@ -1,0 +1,117 @@
+---
+import { t, type Locale } from '../i18n';
+import Base from '../layouts/Base.astro';
+import { appVersion } from '../lib/app';
+import { APP_DOWNLOAD_URL, APP_SOURCE_URL, labFeedbackUrl } from '../lib/site';
+
+interface Props {
+  locale: Locale;
+}
+
+/**
+ * The Windows app's page (ADR-0025): what it does, the download (the latest GitHub release) and
+ * how to set it up. A Paddock Lab project while it is in beta.
+ */
+const { locale } = Astro.props;
+const version = appVersion().replace('-beta.', ' beta ');
+const steps = [
+  'app.setup.dataOut',
+  'app.setup.open',
+  'app.setup.preset',
+  'app.setup.simhub',
+] as const;
+const features = [
+  'app.features.speedo',
+  'app.features.delta',
+  'app.features.inputs',
+  'app.features.tunes',
+  'app.features.analysis',
+  'app.features.obs',
+  'app.features.home',
+  'app.features.language',
+] as const;
+---
+
+<Base
+  locale={locale}
+  path="/app/"
+  title={t(locale, 'app.title')}
+  description={t(locale, 'app.description')}
+>
+  <p class="eyebrow text-season">{t(locale, 'app.kicker')}</p>
+  <h1 class="display mt-2 text-4xl sm:text-5xl">{t(locale, 'app.title')}</h1>
+  <p class="mt-4 max-w-3xl text-muted">{t(locale, 'app.lead')}</p>
+
+  <div
+    class="card mt-6 flex max-w-3xl flex-col gap-3 p-5"
+    style="border-left: 4px solid var(--color-accent)"
+  >
+    <p class="flex flex-wrap items-center gap-x-4 gap-y-3">
+      <a href={APP_DOWNLOAD_URL} class="btn-accent" data-download="app">
+        {t(locale, 'app.download')}
+      </a>
+      <a
+        href={APP_SOURCE_URL}
+        target="_blank"
+        rel="noopener"
+        class="text-sm text-muted hover:text-text"
+      >
+        {t(locale, 'app.source')} ▸
+      </a>
+    </p>
+    <p class="text-xs text-muted">{t(locale, 'app.downloadNote', { version })}</p>
+  </div>
+
+  {/* `.card` sets every border, so the warning stripe goes inline. */}
+  <aside class="card mt-4 max-w-3xl p-4" style="border-left: 4px solid var(--color-warn)">
+    <p class="eyebrow text-warn">Beta · {t(locale, 'lab.wipTitle')}</p>
+    <p class="mt-2 text-sm leading-relaxed">{t(locale, 'app.wipText')}</p>
+    <p class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+      <a href={labFeedbackUrl('App')} target="_blank" rel="noopener" class="btn-accent">
+        {t(locale, 'lab.feedback')}
+      </a>
+      <span class="text-xs text-muted">{t(locale, 'lab.feedbackHint')}</span>
+    </p>
+  </aside>
+
+  <section class="mt-10">
+    <h2 class="surface-divider">
+      <span>{t(locale, 'app.needs.title')}</span>
+    </h2>
+    <ul class="mt-3 flex max-w-3xl list-disc flex-col gap-1.5 pl-5 text-sm leading-relaxed">
+      <li>{t(locale, 'app.needs.game')}</li>
+      <li>{t(locale, 'app.needs.windows')}</li>
+      <li>{t(locale, 'app.needs.window')}</li>
+    </ul>
+  </section>
+
+  <section class="mt-10">
+    <h2 class="surface-divider">
+      <span>{t(locale, 'app.setup.title')}</span>
+    </h2>
+    <ol class="mt-3 flex max-w-3xl list-decimal flex-col gap-1.5 pl-5 text-sm leading-relaxed">
+      {steps.map((key) => (
+        <li>{t(locale, key)}</li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="mt-10">
+    <h2 class="surface-divider">
+      <span>{t(locale, 'app.features.title')}</span>
+    </h2>
+    <ul class="mt-3 flex max-w-3xl list-disc flex-col gap-1.5 pl-5 text-sm leading-relaxed">
+      {features.map((key) => (
+        <li>{t(locale, key)}</li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="mt-10">
+    <h2 class="surface-divider">
+      <span>{t(locale, 'app.privacy.title')}</span>
+    </h2>
+    <p class="mt-3 max-w-3xl text-sm leading-relaxed">{t(locale, 'app.privacy.reads')}</p>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed">{t(locale, 'app.privacy.never')}</p>
+  </section>
+</Base>

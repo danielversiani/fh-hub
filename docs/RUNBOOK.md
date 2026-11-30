@@ -104,12 +104,19 @@ O modo normal mostra fotos do mundo animado (`public/world/<lugar>.webp`, [ADR-0
 - **Benchmark de uma pista:** grave uma volta com o carro exatamente em cima da linha de traçado do jogo, de preferência com o jogo dirigindo sozinho, e envie pela versão Colaborador marcando "Benchmark".
 
 **O app Colaborador:**
-- **Gerar o `.exe`:** na pasta `app/`, rode `dotnet build src/ForzaPaddock.App -c Release -p:Edition=Collaborator`. Ele sai como `ForzaPaddockColaborador.exe`.
-- **O que mandar ao colaborador:** só o `.exe` e o código de convite. O idioma se escolhe em Ajustes.
+- **O que mandar ao colaborador:** o endereço da página dos colaboradores (`https://forzapaddock.racing` + `COLLAB_PAGE_PATH` de `src/lib/site.ts`; em inglês, com `/en` antes) e o código de convite. A página tem o download e o passo a passo, e o idioma do app se escolhe em Ajustes.
+- **Gerar o `.exe` no PC:** na pasta `app/`, rode `dotnet build src/ForzaPaddock.App -c Release -p:Edition=Collaborator`. Ele sai como `ForzaPaddockColaborador.exe`. O que vai ao site é o da release (§3e3).
 - **Testar sem o Cloudflare:**
   1. `pnpm collab:local` liga um recebimento de teste em `http://127.0.0.1:8787`, com a chave `local-admin`;
   2. `ForzaPaddockColaborador.exe --collab-api http://127.0.0.1:8787` abre o app apontado para ele;
   3. os comandos acima aceitam `--api=http://127.0.0.1:8787`.
+
+## 3e3. Publicar uma versão do app ([ADR-0025](adr/0025-app-de-overlays-no-jogo.md))
+
+1. Em `app/Directory.Build.props`, ajuste `VersionPrefix` (por exemplo `0.1.1`) e `VersionSuffix` (`beta.2`; vazio numa versão final).
+2. Faça o commit na `main` e envie a marca com a mesma versão: `git tag app-v0.1.1-beta.2` e `git push origin app-v0.1.1-beta.2`.
+3. O workflow `app` testa, monta as duas versões e cria a release no GitHub com `ForzaPaddock.exe` e `ForzaPaddockColaborador.exe`. Os botões do site passam a baixar essa versão na hora, porque apontam para a release mais nova. A versão escrita nas páginas muda no próximo deploy do site.
+4. Confira os dois downloads pelos botões das páginas.
 
 ## 3f. Esboço de uma pista ainda não gravada ([ADR-0023](adr/0023-esbocos-de-pista-pelo-mapa.md))
 

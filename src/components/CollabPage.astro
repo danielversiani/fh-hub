@@ -1,0 +1,88 @@
+---
+import { t, type Locale } from '../i18n';
+import Base from '../layouts/Base.astro';
+import { appVersion } from '../lib/app';
+import { COLLAB_DOWNLOAD_URL, COLLAB_PAGE_PATH, labFeedbackUrl } from '../lib/site';
+
+interface Props {
+  locale: Locale;
+}
+
+/**
+ * The collaborators' page (ADR-0021 step 5, ADR-0025 item 3): the Collaborator edition's download
+ * and how to send laps. The owner sends its address to each invited person; it is left out of the
+ * menu, the sitemap, llms.txt and search results.
+ */
+const { locale } = Astro.props;
+const version = appVersion().replace('-beta.', ' beta ');
+const steps = [
+  'collab.steps.dataOut',
+  'collab.steps.open',
+  'collab.steps.code',
+  'collab.steps.record',
+  'collab.steps.send',
+] as const;
+---
+
+<Base
+  locale={locale}
+  path={COLLAB_PAGE_PATH}
+  title={t(locale, 'collab.title')}
+  description={t(locale, 'collab.description')}
+  noindex
+>
+  <p class="eyebrow text-season">{t(locale, 'collab.kicker')}</p>
+  <h1 class="display mt-2 text-4xl sm:text-5xl">{t(locale, 'collab.title')}</h1>
+  <p class="mt-4 max-w-3xl text-muted">{t(locale, 'collab.lead')}</p>
+
+  <div
+    class="card mt-6 flex max-w-3xl flex-col gap-3 p-5"
+    style="border-left: 4px solid var(--color-accent)"
+  >
+    <p>
+      <a href={COLLAB_DOWNLOAD_URL} class="btn-accent" data-download="collab">
+        {t(locale, 'collab.download')}
+      </a>
+    </p>
+    <p class="text-xs text-muted">{t(locale, 'collab.downloadNote', { version })}</p>
+  </div>
+
+  <section class="mt-10">
+    <h2 class="surface-divider">
+      <span>{t(locale, 'collab.steps.title')}</span>
+    </h2>
+    <ol class="mt-3 flex max-w-3xl list-decimal flex-col gap-1.5 pl-5 text-sm leading-relaxed">
+      {steps.map((key) => (
+        <li>{t(locale, key)}</li>
+      ))}
+    </ol>
+    <p class="mt-3 max-w-3xl text-xs text-muted">{t(locale, 'collab.code.note')}</p>
+  </section>
+
+  <section class="mt-10">
+    <h2 class="surface-divider">
+      <span>{t(locale, 'collab.what.title')}</span>
+    </h2>
+    <ul class="mt-3 flex max-w-3xl list-disc flex-col gap-1.5 pl-5 text-sm leading-relaxed">
+      <li>{t(locale, 'collab.what.mine')}</li>
+      <li>{t(locale, 'collab.what.benchmark')}</li>
+    </ul>
+  </section>
+
+  <section class="mt-10">
+    <h2 class="surface-divider">
+      <span>{t(locale, 'collab.privacy.title')}</span>
+    </h2>
+    <p class="mt-3 max-w-3xl text-sm leading-relaxed">{t(locale, 'collab.privacy.text')}</p>
+  </section>
+
+  <aside class="card mt-10 max-w-3xl p-4" style="border-left: 4px solid var(--color-warn)">
+    <p class="eyebrow text-warn">Beta · {t(locale, 'lab.wipTitle')}</p>
+    <p class="mt-2 text-sm leading-relaxed">{t(locale, 'app.wipText')}</p>
+    <p class="mt-4">
+      <a href={labFeedbackUrl('Colaborador')} target="_blank" rel="noopener" class="btn-accent">
+        {t(locale, 'lab.feedback')}
+      </a>
+    </p>
+  </aside>
+</Base>

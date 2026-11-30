@@ -79,8 +79,9 @@ function trackShots() {
 
 const SITE = 'https://forzapaddock.racing';
 /** Pages left out of the sitemap: operations, not-found, and the old car list (a redirect). */
-// Guide drafts (/guides/draft/…) are for the owner's review only (ADR-0024).
-const NOT_IN_SITEMAP = /^(en\/)?((status|404|cars)\/?$|guides\/draft\/)/;
+// Guide drafts (/guides/draft/…) are for the owner's review only (ADR-0024); the collaborators'
+// page (/app/colaborar-…/) only for invited people (src/lib/site.ts).
+const NOT_IN_SITEMAP = /^(en\/)?((status|404|cars)\/?$|guides\/draft\/|app\/colaborar-)/;
 
 /**
  * Writes dist/sitemap.xml after the build: every page, with its PT-BR/EN pair as hreflang

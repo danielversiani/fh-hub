@@ -55,7 +55,7 @@ const nav: [MessageKey, string, string[]?][] = [
   ['nav.tuners', '/tuners/'],
   // Guides show in the menu once one is live (drafts only in development).
   ...(loadGuides(locale).length ? [['nav.guides', '/guides/'] as [MessageKey, string]] : []),
-  ['nav.lab', '/lab/', ['/tracks/']],
+  ['nav.lab', '/lab/', ['/tracks/', '/app/']],
 ];
 const current = Astro.url.pathname;
 // The live Festival Playlist season tints the whole site (see styles/global.css).
