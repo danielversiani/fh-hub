@@ -105,7 +105,7 @@ O modo normal mostra fotos do mundo animado (`public/world/<lugar>.webp`, [ADR-0
 - **Convidar alguém:** `pnpm collab invite "Nome da pessoa"`. Sai o código e uma mensagem pronta em português e em inglês para mandar junto com o `ForzaPaddockColaborador.exe`.
 - **Ver os convites:** `pnpm collab invites`. **Cancelar um:** `pnpm collab revoke <id>`.
 - **Baixar as voltas novas:** `pnpm collab pull`. Cada volta vai para `collab-inbox/<rota>/`, com a data, quem enviou, o tipo (`lap` ou `benchmark`), o carro e o tempo no nome do arquivo. A rota é reconhecida pelo formato, como na gravação de pistas. As voltas continuam guardadas no Cloudflare como cópia.
-- **Apagar do Cloudflare:** `pnpm collab delete <chave>` apaga uma volta, e `pnpm collab delete all-pulled` apaga todas as que já estão em `collab-inbox/`. O plano gratuito guarda até 1 GB, cerca de 4.000 voltas.
+- **Apagar do Cloudflare:** `pnpm collab delete <chave>` apaga uma volta, e `pnpm collab delete all-pulled` apaga todas as que já estão em `collab-inbox/`. O plano gratuito guarda até 1 GB, cerca de 4.000 voltas. A lista do servidor leva até um minuto para refletir uma volta apagada, um convite novo ou cancelado (é como o armazenamento do Cloudflare funciona).
 - **Benchmark de uma pista:** grave uma volta com o carro exatamente em cima da linha de traçado do jogo, de preferência com o jogo dirigindo sozinho, e envie pela versão Colaborador marcando "Benchmark".
 
 **O app Colaborador:**
