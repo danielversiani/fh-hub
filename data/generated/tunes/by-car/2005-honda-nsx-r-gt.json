@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T11:38:51.717Z",
+  "generatedAt": "2026-12-01T02:10:30.458Z",
   "items": [
     {
       "buildTags": [],
@@ -37,12 +37,14 @@
     {
       "buildTags": [],
       "carId": "2005-honda-nsx-r-gt",
-      "categories": [],
+      "categories": [
+        "meta"
+      ],
       "class": "A",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-54075aeb4b",
-      "metaRank": 159,
+      "metaRank": 4,
       "name": "A Road Handling v1.1",
       "observations": [
         {
@@ -62,9 +64,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.466,
+      "score": 0.695,
       "surface": "road",
-      "tier": "t3",
+      "tier": "meta-plus",
       "tierSource": "meta-table",
       "tunerId": "destrukdi"
     },
@@ -73,7 +75,7 @@
       "carId": "2005-honda-nsx-r-gt",
       "categories": [],
       "class": "A",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "credited": true,
       "difficulty": "very-easy",
       "drivetrain": "RWD",
@@ -90,23 +92,79 @@
         "en": "Very easy to drive; good for beginners to practise RWD.",
         "pt-br": "Muito fácil de pilotar; bom para iniciantes treinarem tração traseira."
       },
-      "metaRank": 159,
+      "metaRank": 161,
       "name": "A road RWD",
       "observations": [
         {
           "raw": {},
-          "row": 325,
+          "row": 329,
           "sourceId": "noa-miyako",
           "tab": "a-road"
         }
       ],
       "role": "allround",
-      "score": 0.488,
+      "score": 0.537,
       "surface": "road",
       "tier": "t3",
       "tierSource": "meta-table",
       "tires": "drift",
       "tunerId": "msr-sola"
+    },
+    {
+      "buildTags": [],
+      "carId": "2005-honda-nsx-r-gt",
+      "categories": [
+        "meta"
+      ],
+      "class": "A",
+      "confidence": 0.95,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "engine": "3.2L I6 + Centri",
+      "id": "nc-6e686a725e",
+      "lapRefs": [
+        {
+          "time": "59.2",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川59.2",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 4,
+      "name": "Road Allround 59.2 Shira Clean (Buffed Meta)",
+      "observations": [
+        {
+          "raw": {
+            "Aero": "FA",
+            "Build": "Balanced",
+            "Car": "Honda NSX-R GT",
+            "Difficulty": "Very Easy",
+            "Driver": "LetzeLU",
+            "Drivetrain": "AWD",
+            "Engine": "3.2L I6 + Centri",
+            "Laptime": "0:59.238",
+            "Notes": "",
+            "Tier": "Meta < 59.5",
+            "Tires": "Rally",
+            "Tune": "LetzeLU",
+            "Tune Name": "Road Allround 59.2 Shira Clean (Buffed Meta)"
+          },
+          "row": 5,
+          "sourceId": "letzelu-shirakawa",
+          "tab": "a700"
+        }
+      ],
+      "role": "allround",
+      "score": 0.779,
+      "surface": "road",
+      "tier": "meta-plus",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "letzelu"
     },
     {
       "buildTags": [],
@@ -147,13 +205,14 @@
       ],
       "carId": "2005-honda-nsx-r-gt",
       "categories": [
+        "meta",
         "purist"
       ],
       "class": "A",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "RWD",
       "id": "nc-72faf29c46",
-      "metaRank": 159,
+      "metaRank": 4,
       "name": "A Road | 1:01.7 Shira | Purist Rallies",
       "observations": [
         {
@@ -173,9 +232,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.466,
+      "score": 0.695,
       "surface": "road",
-      "tier": "t3",
+      "tier": "meta-plus",
       "tierSource": "meta-table",
       "tunerId": "darkz704"
     },
@@ -185,13 +244,14 @@
       ],
       "carId": "2005-honda-nsx-r-gt",
       "categories": [
+        "meta",
         "purist"
       ],
       "class": "A",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "RWD",
       "id": "nc-7c98246339",
-      "metaRank": 159,
+      "metaRank": 4,
       "name": "purist",
       "observations": [
         {
@@ -211,9 +271,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.466,
+      "score": 0.695,
       "surface": "road",
-      "tier": "t3",
+      "tier": "meta-plus",
       "tierSource": "meta-table",
       "tunerId": "razkinzmango"
     },
@@ -223,13 +283,14 @@
       ],
       "carId": "2005-honda-nsx-r-gt",
       "categories": [
+        "meta",
         "purist"
       ],
       "class": "A",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "RWD",
       "id": "nc-8787d4fa8d",
-      "metaRank": 159,
+      "metaRank": 4,
       "name": "Ein gutes Pferd stirbt in den Sielen",
       "observations": [
         {
@@ -249,9 +310,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.466,
+      "score": 0.695,
       "surface": "road",
-      "tier": "t3",
+      "tier": "meta-plus",
       "tierSource": "meta-table",
       "tunerId": "f1r-kilian"
     },
@@ -301,12 +362,12 @@
       "drivetrain": "RWD",
       "fromMeta": true,
       "id": "nc-fb03968206",
-      "metaRank": 51,
+      "metaRank": 54,
       "name": "S1 road RWD",
       "observations": [
         {
           "raw": {},
-          "row": 106,
+          "row": 112,
           "sourceId": "noa-miyako",
           "tab": "s1-road"
         }
@@ -322,11 +383,13 @@
     {
       "buildTags": [],
       "carId": "2005-honda-nsx-r-gt",
-      "categories": [],
+      "categories": [
+        "meta"
+      ],
       "class": "A",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "id": "sc-127028619",
-      "metaRank": 159,
+      "metaRank": 4,
       "name": "A Handling-Allround",
       "observations": [
         {
@@ -336,10 +399,10 @@
           "tab": "horizon-6"
         }
       ],
-      "score": 0.454,
+      "score": 0.685,
       "shareCode": "127028619",
       "surface": "road",
-      "tier": "t3",
+      "tier": "meta-plus",
       "tierSource": "meta-table",
       "tunerId": "attax-johnson"
     },
@@ -355,7 +418,7 @@
       "difficulty": "death",
       "drivetrain": "RWD",
       "id": "sc-148818830",
-      "metaRank": 51,
+      "metaRank": 54,
       "name": "S1 Speed",
       "observations": [
         {

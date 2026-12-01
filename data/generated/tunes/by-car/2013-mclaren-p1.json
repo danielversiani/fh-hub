@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-11-30T11:38:51.717Z",
+  "generatedAt": "2026-12-01T02:10:30.458Z",
   "items": [
     {
       "buildTags": [],
       "carId": "2013-mclaren-p1",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-3703c3a5b8",
-      "metaRank": 84,
+      "metaRank": 28,
       "name": "S1 Road",
       "observations": [
         {
@@ -31,9 +31,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.541,
+      "score": 0.616,
       "surface": "road",
-      "tier": "t1.5",
+      "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "k1z-howzer"
     },
@@ -108,13 +108,13 @@
       "buildTags": [],
       "carId": "2013-mclaren-p1",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-8817b3fd5e",
-      "metaRank": 84,
+      "metaRank": 28,
       "name": "S1 Road",
       "observations": [
         {
@@ -134,9 +134,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.541,
+      "score": 0.616,
       "surface": "road",
-      "tier": "t1.5",
+      "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "esv-lawrence"
     },
@@ -146,14 +146,14 @@
       ],
       "carId": "2013-mclaren-p1",
       "categories": [
-        "off-meta",
+        "meta",
         "purist"
       ],
       "class": "S1",
       "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-a5254eadfd",
-      "metaRank": 84,
+      "metaRank": 28,
       "name": "purist",
       "observations": [
         {
@@ -173,9 +173,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.541,
+      "score": 0.616,
       "surface": "road",
-      "tier": "t1.5",
+      "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "razkinzmango"
     },
@@ -218,6 +218,48 @@
       "tierSource": "meta-table",
       "tires": "super-slick",
       "tunerId": "msr-mian"
+    },
+    {
+      "buildTags": [],
+      "carId": "2013-mclaren-p1",
+      "categories": [
+        "meta"
+      ],
+      "class": "S1",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-f37f46425e",
+      "lapRefs": [
+        {
+          "time": "54.3",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川54.3",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 28,
+      "name": "S1 road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 59,
+          "sourceId": "noa-miyako",
+          "tab": "s1-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.676,
+      "surface": "road",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "noa-miyako"
     },
     {
       "buildTags": [
@@ -264,26 +306,12 @@
       "buildTags": [],
       "carId": "2013-mclaren-p1",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "confidence": 0.8,
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
       "id": "sc-330496592",
-      "lapRefs": [
-        {
-          "time": "55.5",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川 55.5 阻力低 操控优秀",
-      "metaNotesI18n": {
-        "en": "Low drag; excellent handling.",
-        "pt-br": "Pouco arrasto aerodinâmico; ótimo nas curvas."
-      },
-      "metaRank": 84,
+      "metaRank": 28,
       "name": "S1 Allround",
       "observations": [
         {
@@ -293,20 +321,18 @@
           "tab": "horizon-6"
         }
       ],
-      "role": "allround",
-      "score": 0.57,
+      "score": 0.604,
       "shareCode": "330496592",
       "surface": "road",
-      "tier": "t1.5",
+      "tier": "t0.5",
       "tierSource": "meta-table",
-      "tires": "rally",
       "tunerId": "letzelu"
     },
     {
       "buildTags": [],
       "carId": "2013-mclaren-p1",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "confidence": 0.85,
@@ -314,7 +340,7 @@
       "difficulty": "easy",
       "drivetrain": "AWD",
       "id": "sc-953250789",
-      "metaRank": 84,
+      "metaRank": 28,
       "name": "update",
       "observations": [
         {
@@ -335,10 +361,10 @@
         }
       ],
       "recommended": true,
-      "score": 0.574,
+      "score": 0.645,
       "shareCode": "953250789",
       "surface": "road",
-      "tier": "t1.5",
+      "tier": "t0.5",
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "mayurisakura"

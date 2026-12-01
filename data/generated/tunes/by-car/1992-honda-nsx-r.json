@@ -1,14 +1,30 @@
 {
-  "generatedAt": "2026-11-30T11:38:51.717Z",
+  "generatedAt": "2026-12-01T02:10:30.458Z",
   "items": [
     {
       "buildTags": [],
       "carId": "1992-honda-nsx-r",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "S1",
-      "confidence": 0.35,
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "nc-0aaf7f5cdf",
+      "lapRefs": [
+        {
+          "time": "55.0",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 55.0",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 53,
       "name": "S1 Road Grip",
       "observations": [
         {
@@ -28,20 +44,25 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "role": "allround",
+      "score": 0.62,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "slick",
       "tunerId": "noa-miyako"
     },
     {
       "buildTags": [],
       "carId": "1992-honda-nsx-r",
-      "categories": [],
+      "categories": [
+        "meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-1f02db0a2a",
+      "metaRank": 9,
       "name": "Rocket Bunny Road V1.1",
       "observations": [
         {
@@ -61,20 +82,23 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.646,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "meta",
+      "tierSource": "meta-table",
       "tunerId": "zombiejesus52"
     },
     {
       "buildTags": [],
       "carId": "1992-honda-nsx-r",
-      "categories": [],
+      "categories": [
+        "meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-2351e78252",
+      "metaRank": 9,
       "name": "A Road - LB Kit",
       "observations": [
         {
@@ -94,20 +118,23 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.646,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "meta",
+      "tierSource": "meta-table",
       "tunerId": "solololstice"
     },
     {
       "buildTags": [],
       "carId": "1992-honda-nsx-r",
-      "categories": [],
+      "categories": [
+        "meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-3106c3c181",
+      "metaRank": 9,
       "name": "stock tire technology",
       "observations": [
         {
@@ -127,10 +154,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.646,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "meta",
+      "tierSource": "meta-table",
       "tunerId": "destrukdi"
     },
     {
@@ -139,12 +166,14 @@
       ],
       "carId": "1992-honda-nsx-r",
       "categories": [
+        "meta",
         "purist"
       ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-31c27745d1",
+      "metaRank": 9,
       "name": "46.933 Narai Juku 1:01.850 Shirakawa Purist",
       "observations": [
         {
@@ -164,20 +193,23 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.646,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "meta",
+      "tierSource": "meta-table",
       "tunerId": "f1r-kilian"
     },
     {
       "buildTags": [],
       "carId": "1992-honda-nsx-r",
-      "categories": [],
+      "categories": [
+        "meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-3776732434",
+      "metaRank": 9,
       "name": "2.2G Circuit V2",
       "observations": [
         {
@@ -197,10 +229,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.646,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "meta",
+      "tierSource": "meta-table",
       "tunerId": "slowbakedpanda"
     },
     {
@@ -213,7 +245,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-5ca66ea1d1",
-      "metaRank": 49,
+      "metaRank": 48,
       "name": "A Dirt",
       "observations": [
         {
@@ -240,17 +272,61 @@
       "tunerId": "sr1-rain"
     },
     {
+      "buildTags": [],
+      "carId": "1992-honda-nsx-r",
+      "categories": [
+        "meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-63b0c5254e",
+      "lapRefs": [
+        {
+          "time": "59.3",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川59.3",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 9,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 20,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.713,
+      "surface": "road",
+      "tier": "meta",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "noa-miyako"
+    },
+    {
       "buildTags": [
         "purist"
       ],
       "carId": "1992-honda-nsx-r",
       "categories": [
+        "meta",
         "purist"
       ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-64598c62a3",
+      "metaRank": 9,
       "name": "Purist",
       "observations": [
         {
@@ -270,20 +346,23 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.646,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "meta",
+      "tierSource": "meta-table",
       "tunerId": "k1z-jumpy"
     },
     {
       "buildTags": [],
       "carId": "1992-honda-nsx-r",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "S1",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-6c78dc0661",
+      "metaRank": 53,
       "name": "S1 Road",
       "observations": [
         {
@@ -303,20 +382,23 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "k1z-jumpy"
     },
     {
       "buildTags": [],
       "carId": "1992-honda-nsx-r",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "S1",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-6d78a17082",
+      "metaRank": 53,
       "name": "S1 road",
       "observations": [
         {
@@ -336,10 +418,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "icefrice8724"
     },
     {
@@ -382,11 +464,14 @@
     {
       "buildTags": [],
       "carId": "1992-honda-nsx-r",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "S1",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-8f2ed48e45",
+      "metaRank": 53,
       "name": "S1 speed",
       "observations": [
         {
@@ -406,10 +491,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "jsr-chronic"
     },
     {
@@ -418,12 +503,14 @@
       ],
       "carId": "1992-honda-nsx-r",
       "categories": [
+        "meta",
         "purist"
       ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-9499e5b806",
+      "metaRank": 9,
       "name": "A Road Purist",
       "observations": [
         {
@@ -443,10 +530,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.646,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "meta",
+      "tierSource": "meta-table",
       "tunerId": "atk-mang0"
     },
     {
@@ -489,11 +576,14 @@
     {
       "buildTags": [],
       "carId": "1992-honda-nsx-r",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "S1",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-98e2a0b426",
+      "metaRank": 53,
       "name": "S1 EZ RWD",
       "observations": [
         {
@@ -513,20 +603,23 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "seeyeahboss"
     },
     {
       "buildTags": [],
       "carId": "1992-honda-nsx-r",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "S1",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-b4fe55f5cb",
+      "metaRank": 53,
       "name": "S1 road car",
       "observations": [
         {
@@ -546,10 +639,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "jsr-chronic"
     },
     {
@@ -588,11 +681,14 @@
     {
       "buildTags": [],
       "carId": "1992-honda-nsx-r",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "S1",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-d983a59b99",
+      "metaRank": 53,
       "name": "S1 AWD Slicks V8",
       "observations": [
         {
@@ -612,10 +708,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "thedannny"
     },
     {
@@ -624,12 +720,14 @@
       ],
       "carId": "1992-honda-nsx-r",
       "categories": [
+        "meta",
         "purist"
       ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-de371f2708",
+      "metaRank": 9,
       "name": "purist",
       "observations": [
         {
@@ -649,10 +747,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.646,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "meta",
+      "tierSource": "meta-table",
       "tunerId": "razkinzmango"
     },
     {
@@ -691,11 +789,14 @@
     {
       "buildTags": [],
       "carId": "1992-honda-nsx-r",
-      "categories": [],
+      "categories": [
+        "meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-ea2b19ba14",
+      "metaRank": 9,
       "name": "Strong AWD Balance",
       "observations": [
         {
@@ -715,19 +816,36 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.646,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "meta",
+      "tierSource": "meta-table",
       "tunerId": "destrukdi"
     },
     {
       "buildTags": [],
       "carId": "1992-honda-nsx-r",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "S1",
-      "confidence": 0.35,
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
       "id": "sc-166231445",
+      "lapRefs": [
+        {
+          "time": "55.0",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 55.0",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 53,
       "name": "S1 Allround",
       "observations": [
         {
@@ -737,11 +855,13 @@
           "tab": "horizon-6"
         }
       ],
-      "score": 0.446,
+      "role": "allround",
+      "score": 0.607,
       "shareCode": "166231445",
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "slick",
       "tunerId": "noa-miyako"
     },
     {
@@ -768,7 +888,7 @@
         "en": "Very strong handling; an edge on the tarmac sections.",
         "pt-br": "Muito bom nas curvas; vantagem nos trechos de asfalto."
       },
-      "metaRank": 49,
+      "metaRank": 48,
       "name": "A Dirt Grip Meta",
       "observations": [
         {
@@ -806,13 +926,16 @@
     {
       "buildTags": [],
       "carId": "1992-honda-nsx-r",
-      "categories": [],
+      "categories": [
+        "meta"
+      ],
       "class": "A",
-      "confidence": 0.4,
+      "confidence": 0.85,
       "createdAt": "2026-10-25",
       "difficulty": "easy",
       "drivetrain": "AWD",
       "id": "sc-965896135",
+      "metaRank": 9,
       "name": "Road Allround Rocket Bunny",
       "observations": [
         {
@@ -833,11 +956,11 @@
         }
       ],
       "recommended": true,
-      "score": 0.556,
+      "score": 0.675,
       "shareCode": "965896135",
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "meta",
+      "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "letzelu"
     }

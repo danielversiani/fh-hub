@@ -1,17 +1,18 @@
 {
-  "generatedAt": "2026-11-29T19:15:39.233Z",
+  "generatedAt": "2026-12-01T02:10:30.458Z",
   "items": [
     {
       "buildTags": [],
       "carId": "1994-honda-acty",
       "categories": [
+        "off-meta",
         "meme"
       ],
       "class": "B",
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-adab222e19",
-      "metaRank": 59,
+      "metaRank": 34,
       "name": "Dirt WR VTEC",
       "observations": [
         {
@@ -31,9 +32,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.4,
+      "score": 0.505,
       "surface": "dirt",
-      "tier": "t3",
+      "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "bluecarterex"
     },
@@ -78,6 +79,45 @@
       "buildTags": [],
       "carId": "1994-honda-acty",
       "categories": [
+        "off-meta",
+        "meme"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-e21d3e7b47",
+      "lapRefs": [
+        {
+          "time": "1:10.9",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:10.9 前中段加速快 弯速一般 没有后段只推荐圈图开 车尾甩需要抑制甩尾 有一定难度",
+      "metaRank": 34,
+      "name": "B dirt AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 72,
+          "sourceId": "noa-miyako",
+          "tab": "b-dirt"
+        }
+      ],
+      "role": "allround",
+      "score": 0.554,
+      "surface": "dirt",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
+    },
+    {
+      "buildTags": [],
+      "carId": "1994-honda-acty",
+      "categories": [
         "meme"
       ],
       "class": "C",
@@ -103,16 +143,14 @@
       "buildTags": [],
       "carId": "1994-honda-acty",
       "categories": [
+        "off-meta",
         "meme"
       ],
       "class": "B",
       "confidence": 0.85,
       "createdAt": "2026-05-10",
-      "credited": true,
-      "difficulty": "medium",
-      "drivetrain": "AWD",
       "id": "sc-584994637",
-      "metaRank": 59,
+      "metaRank": 34,
       "name": "B Dirt Grip",
       "observations": [
         {
@@ -122,25 +160,24 @@
           "tab": "online"
         }
       ],
-      "role": "allround",
-      "score": 0.435,
+      "score": 0.513,
       "shareCode": "584994637",
       "surface": "dirt",
-      "tier": "t3",
+      "tier": "t1",
       "tierSource": "meta-table",
-      "tires": "offroad",
       "tunerId": "noa-miyako"
     },
     {
       "buildTags": [],
       "carId": "1994-honda-acty",
       "categories": [
+        "off-meta",
         "meme"
       ],
       "class": "B",
       "confidence": 0.8,
       "id": "sc-938379144",
-      "metaRank": 59,
+      "metaRank": 34,
       "name": "B Dirt Allround",
       "observations": [
         {
@@ -150,10 +187,10 @@
           "tab": "horizon-6"
         }
       ],
-      "score": 0.388,
+      "score": 0.493,
       "shareCode": "938379144",
       "surface": "dirt",
-      "tier": "t3",
+      "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "ams-carver"
     }

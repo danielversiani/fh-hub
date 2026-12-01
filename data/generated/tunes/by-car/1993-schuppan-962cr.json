@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T11:38:51.717Z",
+  "generatedAt": "2026-12-01T02:10:30.458Z",
   "items": [
     {
       "buildTags": [],
@@ -87,13 +87,13 @@
       "buildTags": [],
       "carId": "1993-schuppan-962cr",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-2d73ef0d17",
-      "metaRank": 104,
+      "metaRank": 34,
       "name": "S1 AWD Allround Beast",
       "observations": [
         {
@@ -113,9 +113,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.541,
+      "score": 0.63,
       "surface": "road",
-      "tier": "t1.5",
+      "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "esv-lawrence"
     },
@@ -125,14 +125,14 @@
       ],
       "carId": "1993-schuppan-962cr",
       "categories": [
-        "off-meta",
+        "meta",
         "purist"
       ],
       "class": "S1",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "RWD",
       "id": "nc-335f1662bc",
-      "metaRank": 104,
+      "metaRank": 34,
       "name": "Purist upd Rally Tires",
       "observations": [
         {
@@ -152,11 +152,67 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.541,
+      "score": 0.63,
       "surface": "road",
-      "tier": "t1.5",
+      "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "drx-q3"
+    },
+    {
+      "buildTags": [],
+      "carId": "1993-schuppan-962cr",
+      "categories": [
+        "meta"
+      ],
+      "class": "S1",
+      "confidence": 0.95,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "engine": "4.0L F6 + Centri",
+      "id": "nc-3e2b5ed1a1",
+      "lapRefs": [
+        {
+          "time": "54.3",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川54.3",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 34,
+      "name": "Road Allround 54.3 Shira Clean (buffed meta)",
+      "observations": [
+        {
+          "raw": {
+            "Aero": "FA",
+            "Build": "Balanced",
+            "Car": "Schuppan 962C",
+            "Difficulty": "Brain AFK",
+            "Driver": "LetzeLU",
+            "Drivetrain": "AWD",
+            "Engine": "4.0L F6 + Centri",
+            "Laptime": "0:54.335",
+            "Notes": "",
+            "Tier": "Meta < 54.500",
+            "Tires": "Rally",
+            "Tune": "LetzeLU",
+            "Tune Name": "Road Allround 54.3 Shira Clean (buffed meta)"
+          },
+          "row": 10,
+          "sourceId": "letzelu-shirakawa",
+          "tab": "s1-800"
+        }
+      ],
+      "role": "allround",
+      "score": 0.698,
+      "surface": "road",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "letzelu"
     },
     {
       "buildTags": [
@@ -277,48 +333,6 @@
     {
       "buildTags": [],
       "carId": "1993-schuppan-962cr",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "S1",
-      "confidence": 0.8,
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-7de90f5b6d",
-      "lapRefs": [
-        {
-          "time": "55.7",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川 55.7 手感不错 可配合轻点手刹 出弯抓地力强",
-      "metaNotesI18n": {
-        "en": "Good feel; a dab of handbrake works. Lots of grip on corner exit.",
-        "pt-br": "Boa sensação; dá para usar um toque de freio de mão. Muita aderência na saída das curvas."
-      },
-      "metaRank": 104,
-      "name": "S1 road AWD",
-      "observations": [
-        {
-          "raw": {},
-          "row": 213,
-          "sourceId": "noa-miyako",
-          "tab": "s1-road"
-        }
-      ],
-      "role": "allround",
-      "score": 0.582,
-      "surface": "road",
-      "tier": "t1.5",
-      "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "caigou-yyy"
-    },
-    {
-      "buildTags": [],
-      "carId": "1993-schuppan-962cr",
       "categories": [],
       "class": "S1",
       "confidence": 0.35,
@@ -402,12 +416,12 @@
       "buildTags": [],
       "carId": "1993-schuppan-962cr",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "id": "sc-136005060",
-      "metaRank": 104,
+      "metaRank": 34,
       "name": "S1 Allround",
       "observations": [
         {
@@ -417,10 +431,10 @@
           "tab": "horizon-6"
         }
       ],
-      "score": 0.529,
+      "score": 0.62,
       "shareCode": "136005060",
       "surface": "road",
-      "tier": "t1.5",
+      "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "nalak28"
     },

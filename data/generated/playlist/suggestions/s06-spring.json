@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-25T23:39:04.906Z",
+  "generatedAt": "2026-12-01T02:10:30.458Z",
   "items": [
     {
       "carId": "2004-maserati-mc12",
@@ -67,7 +67,7 @@
           "key": "reason.laptime",
           "params": {
             "class": "S1",
-            "rank": 8,
+            "rank": 9,
             "track": "Shirakawa"
           }
         }
@@ -75,6 +75,34 @@
       "score": 0.631,
       "seasonId": "s06-spring",
       "tuneId": "sc-157872553"
+    },
+    {
+      "carId": "1993-schuppan-962cr",
+      "category": "meta",
+      "confidence": 0.95,
+      "eventId": "s06-spring--championship--dockside-drive",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t0.5"
+          }
+        },
+        {
+          "key": "reason.laptime",
+          "params": {
+            "class": "S1",
+            "rank": 5,
+            "track": "Shirakawa"
+          }
+        }
+      ],
+      "score": 0.698,
+      "seasonId": "s06-spring",
+      "tuneId": "nc-3e2b5ed1a1"
     },
     {
       "carId": "2002-ferrari-enzo-ferrari",
