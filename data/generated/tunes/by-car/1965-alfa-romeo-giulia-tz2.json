@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T02:10:30.458Z",
+  "generatedAt": "2026-12-01T19:21:38.881Z",
   "items": [
     {
       "buildTags": [
@@ -45,42 +45,6 @@
       "buildTags": [],
       "carId": "1965-alfa-romeo-giulia-tz2",
       "categories": [
-        "off-meta"
-      ],
-      "class": "A",
-      "confidence": 0.8,
-      "drivetrain": "AWD",
-      "id": "nc-55e8d4f3c8",
-      "metaRank": 22,
-      "name": "A Dirt",
-      "observations": [
-        {
-          "raw": {
-            "Car": "1965 Alfa Romeo Giulia TZ2",
-            "Comment": "",
-            "Design": "",
-            "Designer": "",
-            "Drivetrain": "AWD",
-            "Terrain": "Dirt/CC",
-            "Tune": "A Dirt",
-            "Tuner": "SR1 Rain",
-            "fill": "FFFF0000"
-          },
-          "row": 756,
-          "sourceId": "kleis",
-          "tab": "fh6"
-        }
-      ],
-      "score": 0.571,
-      "surface": "dirt",
-      "tier": "t1",
-      "tierSource": "meta-table",
-      "tunerId": "sr1-rain"
-    },
-    {
-      "buildTags": [],
-      "carId": "1965-alfa-romeo-giulia-tz2",
-      "categories": [
         "meta"
       ],
       "class": "B",
@@ -118,6 +82,42 @@
       "tierSource": "meta-table",
       "tires": "vintage",
       "tunerId": "lnvrtebrate"
+    },
+    {
+      "buildTags": [],
+      "carId": "1965-alfa-romeo-giulia-tz2",
+      "categories": [
+        "meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "drivetrain": "AWD",
+      "id": "nc-80e61dff78",
+      "metaRank": 2,
+      "name": "A Dirt Meta",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1965 Alfa Romeo Giulia TZ2",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "A Dirt Meta",
+            "Tuner": "SR1 Rain",
+            "fill": "FFFF0000"
+          },
+          "row": 757,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.646,
+      "surface": "dirt",
+      "tier": "meta",
+      "tierSource": "meta-table",
+      "tunerId": "sr1-rain"
     },
     {
       "buildTags": [],
@@ -207,7 +207,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-adf8893578",
-      "metaRank": 20,
+      "metaRank": 21,
       "name": "Top Tier S1 Dirt",
       "observations": [
         {
@@ -222,7 +222,7 @@
             "Tuner": "SR1 Rain",
             "fill": "FF7030A0"
           },
-          "row": 864,
+          "row": 1160,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -345,7 +345,7 @@
         "en": "Brutal acceleration and great grip on rough surfaces.",
         "pt-br": "Aceleração brutal e muita aderência em piso ruim."
       },
-      "metaRank": 20,
+      "metaRank": 21,
       "name": "Dirt Sprint Meta Ine 01.8Clean/Sekibe 50.2Clean",
       "observations": [
         {
@@ -368,7 +368,7 @@
       "buildTags": [],
       "carId": "1965-alfa-romeo-giulia-tz2",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "A",
       "confidence": 0.85,
@@ -379,17 +379,17 @@
       "id": "sc-174037628",
       "lapRefs": [
         {
-          "time": "1:05.8",
+          "time": "1:04.8",
           "track": "Ine"
         }
       ],
-      "metaNotes": "伊根 1:05.8 操控还行 前中段加速不错 后段一般",
-      "metaNotesI18n": {
-        "en": "Decent handling, good low and mid-range acceleration, average top end.",
-        "pt-br": "Curvas razoáveis, boa aceleração em baixa e média, mediano em alta."
-      },
-      "metaRank": 22,
+      "metaNotes": "伊根 1:04.8 操控还行 加速非常快 整体偏船",
+      "metaRank": 2,
       "name": "A Dirt V1",
+      "newerVersion": {
+        "date": "2026-12-01",
+        "sourceId": "noa-miyako"
+      },
       "observations": [
         {
           "raw": {},
@@ -399,10 +399,10 @@
         }
       ],
       "role": "allround",
-      "score": 0.626,
+      "score": 0.714,
       "shareCode": "174037628",
       "surface": "dirt",
-      "tier": "t1",
+      "tier": "meta",
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "caigou-yyy"

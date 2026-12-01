@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T02:10:30.458Z",
+  "generatedAt": "2026-12-01T19:21:38.881Z",
   "items": [
     {
       "buildTags": [
@@ -27,7 +27,7 @@
             "Tuner": "F1R Kilian",
             "fill": "FFFF0000"
           },
-          "row": 2428,
+          "row": 2434,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -37,6 +37,44 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "f1r-kilian"
+    },
+    {
+      "buildTags": [],
+      "carId": "1995-mitsubishi-lancer-evolution-iii-gsr",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-45f3593a55",
+      "lapRefs": [
+        {
+          "time": "1:05.5",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:05.5 前中段加速快 弯速很快 后胎略窄 低速开油注意车尾动态",
+      "metaRank": 40,
+      "name": "A dirt AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 84,
+          "sourceId": "noa-miyako",
+          "tab": "a-dirt"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "dirt",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
     },
     {
       "buildTags": [
@@ -64,7 +102,7 @@
             "Tuner": "RazkinzMango",
             "fill": "FFFF0000"
           },
-          "row": 2430,
+          "row": 2436,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -101,7 +139,7 @@
             "Tuner": "CTE seasons",
             "fill": "FFFF0000"
           },
-          "row": 2427,
+          "row": 2433,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -138,7 +176,7 @@
             "Tuner": "Nomv1",
             "fill": "FFFF0000"
           },
-          "row": 2429,
+          "row": 2435,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -160,7 +198,7 @@
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "sc-152090134",
-      "metaRank": 56,
+      "metaRank": 59,
       "name": "A Dirt Grip",
       "observations": [
         {

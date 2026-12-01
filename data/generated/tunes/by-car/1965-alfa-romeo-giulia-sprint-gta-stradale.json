@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T02:10:30.458Z",
+  "generatedAt": "2026-12-01T19:21:38.881Z",
   "items": [
     {
       "buildTags": [],
@@ -23,7 +23,7 @@
             "Tuner": "TheDannny",
             "fill": "FFFF0000"
           },
-          "row": 754,
+          "row": 755,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -56,7 +56,7 @@
             "Tuner": "KapienPL",
             "fill": "FFFF0000"
           },
-          "row": 752,
+          "row": 753,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -218,39 +218,6 @@
       "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "slowbakedpanda"
-    },
-    {
-      "buildTags": [],
-      "carId": "1965-alfa-romeo-giulia-sprint-gta-stradale",
-      "categories": [],
-      "class": "A",
-      "confidence": 0.35,
-      "drivetrain": "AWD",
-      "id": "nc-59087bbf8e",
-      "name": "A Dirt :)",
-      "observations": [
-        {
-          "raw": {
-            "Car": "1965 Alfa Romeo Giulia Sprint GTA Stradale",
-            "Comment": "",
-            "Design": "",
-            "Designer": "",
-            "Drivetrain": "AWD",
-            "Terrain": "Dirt/CC",
-            "Tune": "A Dirt :)",
-            "Tuner": "SR1 Rain",
-            "fill": "FFFF0000"
-          },
-          "row": 753,
-          "sourceId": "kleis",
-          "tab": "fh6"
-        }
-      ],
-      "score": 0.474,
-      "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
-      "tunerId": "sr1-rain"
     },
     {
       "buildTags": [],
@@ -550,6 +517,39 @@
     {
       "buildTags": [],
       "carId": "1965-alfa-romeo-giulia-sprint-gta-stradale",
+      "categories": [],
+      "class": "A",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-f17d47a3ab",
+      "name": "Off Meta A Dirt (52s Sekibe)",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1965 Alfa Romeo Giulia Sprint GTA Stradale",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "Off Meta A Dirt (52s Sekibe)",
+            "Tuner": "SR1 Rain",
+            "fill": "FFFF0000"
+          },
+          "row": 754,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "sr1-rain"
+    },
+    {
+      "buildTags": [],
+      "carId": "1965-alfa-romeo-giulia-sprint-gta-stradale",
       "categories": [
         "meta"
       ],
@@ -605,7 +605,7 @@
             "Tuner": "ZVTCJAU",
             "fill": "FFFF0000"
           },
-          "row": 755,
+          "row": 756,
           "sourceId": "kleis",
           "tab": "fh6"
         }

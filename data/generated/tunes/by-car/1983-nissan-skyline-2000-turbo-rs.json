@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T11:38:51.717Z",
+  "generatedAt": "2026-12-01T19:21:38.881Z",
   "items": [
     {
       "buildTags": [],
@@ -25,12 +25,12 @@
         "en": "Good cornering speed and handling.",
         "pt-br": "Boa velocidade de curva e bom nas curvas."
       },
-      "metaRank": 62,
+      "metaRank": 63,
       "name": "B road RWD",
       "observations": [
         {
           "raw": {},
-          "row": 128,
+          "row": 130,
           "sourceId": "noa-miyako",
           "tab": "b-road"
         }
@@ -65,7 +65,7 @@
             "Tuner": "SR1 Rain",
             "fill": "FFFF0000"
           },
-          "row": 2462,
+          "row": 2469,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -126,7 +126,7 @@
       "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-c5ca26f9f9",
-      "metaRank": 62,
+      "metaRank": 63,
       "name": "Purist",
       "observations": [
         {
@@ -141,7 +141,7 @@
             "Tuner": "DarkZ704",
             "fill": "FFED7D31"
           },
-          "row": 464,
+          "row": 465,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -151,6 +151,39 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "darkz704"
+    },
+    {
+      "buildTags": [],
+      "carId": "1983-nissan-skyline-2000-turbo-rs",
+      "categories": [],
+      "class": "A",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-e1ba38681f",
+      "name": "A Road 3.2 I6",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1983 Nissan Skyline 2000 Turbo RS",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "A Road 3.2 I6",
+            "Tuner": "o NOMEL o",
+            "fill": "FFFF0000"
+          },
+          "row": 2470,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "o-nomel-o"
     }
   ],
   "schemaVersion": 1

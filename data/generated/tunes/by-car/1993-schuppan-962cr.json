@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-01T02:10:30.458Z",
+  "generatedAt": "2026-12-01T19:21:38.881Z",
   "items": [
     {
       "buildTags": [],
       "carId": "1993-schuppan-962cr",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "confidence": 0.8,
@@ -16,33 +16,25 @@
       "id": "nc-122de11122",
       "lapRefs": [
         {
-          "time": "1:01.7",
+          "time": "1:00.7",
           "track": "Ine"
-        },
-        {
-          "time": "2:52.772",
-          "track": "Nukabira"
         }
       ],
-      "metaNotes": "伊根01.7 糠平2:52.772 AION调校有前空 更加操控 菜狗调校原厂前空 更均衡 低速弯推头 操控优秀",
-      "metaNotesI18n": {
-        "en": "AION's tune has a front splitter and leans handling; CaiGou's uses the stock front aero and is more balanced. Understeers in slow corners, but handling is excellent.",
-        "pt-br": "A tune de AION tem aerofólio dianteiro e é mais voltada para curvas; a de CaiGou usa o aerofólio de fábrica e é mais equilibrada. Sai de frente nas lentas, mas a dirigibilidade é ótima."
-      },
-      "metaRank": 25,
+      "metaNotes": "伊根 1:00.7 全段加速飞快 弯速也快 车头有点不老实 注意控车",
+      "metaRank": 9,
       "name": "S1 dirt AWD",
       "observations": [
         {
           "raw": {},
-          "row": 54,
+          "row": 20,
           "sourceId": "noa-miyako",
           "tab": "s1-dirt"
         }
       ],
-      "role": "handling",
-      "score": 0.62,
+      "role": "allround",
+      "score": 0.713,
       "surface": "dirt",
-      "tier": "t1",
+      "tier": "meta",
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "caigou-yyy"
@@ -51,13 +43,13 @@
       "buildTags": [],
       "carId": "1993-schuppan-962cr",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-1720b7b515",
-      "metaRank": 25,
+      "metaRank": 9,
       "name": "Good S1 Dirt",
       "observations": [
         {
@@ -72,14 +64,14 @@
             "Tuner": "SR1 Rain",
             "fill": "FF7030A0"
           },
-          "row": 2806,
+          "row": 2816,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.571,
+      "score": 0.646,
       "surface": "dirt",
-      "tier": "t1",
+      "tier": "meta",
       "tierSource": "meta-table",
       "tunerId": "sr1-rain"
     },
@@ -93,7 +85,7 @@
       "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-2d73ef0d17",
-      "metaRank": 34,
+      "metaRank": 35,
       "name": "S1 AWD Allround Beast",
       "observations": [
         {
@@ -108,7 +100,7 @@
             "Tuner": "ESV Lawrence",
             "fill": "FF7030A0"
           },
-          "row": 2808,
+          "row": 2818,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -132,7 +124,7 @@
       "confidence": 0.95,
       "drivetrain": "RWD",
       "id": "nc-335f1662bc",
-      "metaRank": 34,
+      "metaRank": 35,
       "name": "Purist upd Rally Tires",
       "observations": [
         {
@@ -147,7 +139,7 @@
             "Tuner": "DRX Q3",
             "fill": "FF7030A0"
           },
-          "row": 2809,
+          "row": 2819,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -182,7 +174,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 34,
+      "metaRank": 35,
       "name": "Road Allround 54.3 Shira Clean (buffed meta)",
       "observations": [
         {
@@ -190,7 +182,7 @@
             "Aero": "FA",
             "Build": "Balanced",
             "Car": "Schuppan 962C",
-            "Difficulty": "Brain AFK",
+            "Difficulty": "Very Easy",
             "Driver": "LetzeLU",
             "Drivetrain": "AWD",
             "Engine": "4.0L F6 + Centri",
@@ -220,13 +212,13 @@
       ],
       "carId": "1993-schuppan-962cr",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-4b2fe33ebe",
-      "metaRank": 25,
+      "metaRank": 9,
       "name": "S1 Dirt / Stock Look",
       "observations": [
         {
@@ -241,14 +233,14 @@
             "Tuner": "VER Polaksz",
             "fill": "FF7030A0"
           },
-          "row": 2807,
+          "row": 2817,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.571,
+      "score": 0.646,
       "surface": "dirt",
-      "tier": "t1",
+      "tier": "meta",
       "tierSource": "meta-table",
       "tunerId": "ver-polaksz"
     },
@@ -277,7 +269,7 @@
             "Tuner": "IceFrice8724",
             "fill": "FF0070C0"
           },
-          "row": 2810,
+          "row": 2820,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -352,7 +344,7 @@
             "Tuner": "Fenrir3268",
             "fill": "FF7030A0"
           },
-          "row": 2804,
+          "row": 2814,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -369,31 +361,13 @@
       ],
       "carId": "1993-schuppan-962cr",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "confidence": 0.85,
       "createdAt": "2026-06-05",
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
       "id": "sc-117749041",
-      "lapRefs": [
-        {
-          "time": "1:01.7",
-          "track": "Ine"
-        },
-        {
-          "time": "2:52.772",
-          "track": "Nukabira"
-        }
-      ],
-      "metaNotes": "伊根01.7 糠平2:52.772 AION调校有前空 更加操控 菜狗调校原厂前空 更均衡 低速弯推头 操控优秀",
-      "metaNotesI18n": {
-        "en": "AION's tune has a front splitter and leans handling; CaiGou's uses the stock front aero and is more balanced. Understeers in slow corners, but handling is excellent.",
-        "pt-br": "A tune de AION tem aerofólio dianteiro e é mais voltada para curvas; a de CaiGou usa o aerofólio de fábrica e é mais equilibrada. Sai de frente nas lentas, mas a dirigibilidade é ótima."
-      },
-      "metaRank": 25,
+      "metaRank": 9,
       "name": "4.0 Dirt Full Aero Grip V1.2",
       "observations": [
         {
@@ -403,13 +377,11 @@
           "tab": "online"
         }
       ],
-      "role": "handling",
-      "score": 0.623,
+      "score": 0.648,
       "shareCode": "117749041",
       "surface": "dirt",
-      "tier": "t1",
+      "tier": "meta",
       "tierSource": "meta-table",
-      "tires": "offroad",
       "tunerId": "aions580pio"
     },
     {
@@ -421,7 +393,7 @@
       "class": "S1",
       "confidence": 0.95,
       "id": "sc-136005060",
-      "metaRank": 34,
+      "metaRank": 35,
       "name": "S1 Allround",
       "observations": [
         {
@@ -442,14 +414,14 @@
       "buildTags": [],
       "carId": "1993-schuppan-962cr",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "confidence": 0.85,
       "createdAt": "2026-06-06",
       "drivetrain": "AWD",
       "id": "sc-144254269",
-      "metaRank": 25,
+      "metaRank": 9,
       "name": "S1 Dirt AWD Strong",
       "notes": "Onlie, Rivals - Very strong early off meta",
       "observations": [
@@ -465,7 +437,7 @@
             "Tuner": "LogikJ",
             "fill": "FF7030A0"
           },
-          "row": 2805,
+          "row": 2815,
           "sourceId": "kleis",
           "tab": "fh6"
         },
@@ -476,10 +448,10 @@
           "tab": "online-picks"
         }
       ],
-      "score": 0.652,
+      "score": 0.722,
       "shareCode": "144254269",
       "surface": "dirt",
-      "tier": "t1",
+      "tier": "meta",
       "tierSource": "meta-table",
       "tunerId": "logikj"
     },

@@ -1,6 +1,48 @@
 {
-  "generatedAt": "2026-11-30T11:38:51.717Z",
+  "generatedAt": "2026-12-01T19:21:38.881Z",
   "items": [
+    {
+      "buildTags": [],
+      "carId": "2017-ford-focus-rs",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-cb37e26af0",
+      "lapRefs": [
+        {
+          "time": "1:05.5",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:05.5",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 46,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 96,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "noa-miyako"
+    },
     {
       "buildTags": [],
       "carId": "2017-ford-focus-rs",
@@ -23,7 +65,7 @@
             "Tuner": "VER EnderAU",
             "fill": "FFFF0000"
           },
-          "row": 1605,
+          "row": 1611,
           "sourceId": "kleis",
           "tab": "fh6"
         }

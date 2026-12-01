@@ -1,6 +1,42 @@
 {
-  "generatedAt": "2026-12-01T02:10:30.458Z",
+  "generatedAt": "2026-12-01T19:21:38.881Z",
   "items": [
+    {
+      "buildTags": [],
+      "carId": "2025-porsche-macan-gts",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "drivetrain": "AWD",
+      "id": "nc-5076d59dec",
+      "metaRank": 36,
+      "name": "A Dirt/CC Strong",
+      "observations": [
+        {
+          "raw": {
+            "Car": "2025 Porsche Macan GTS",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "A Dirt/CC Strong",
+            "Tuner": "LogikJ",
+            "fill": "FFFF0000"
+          },
+          "row": 2783,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.571,
+      "surface": "cross-country",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tunerId": "logikj"
+    },
     {
       "buildTags": [],
       "carId": "2025-porsche-macan-gts",
@@ -101,12 +137,12 @@
         }
       ],
       "metaNotes": "伊根 1:05.8 前中段加速还行 弯速不错 355后胎宽出弯不错",
-      "metaRank": 39,
+      "metaRank": 42,
       "name": "A dirt AWD",
       "observations": [
         {
           "raw": {},
-          "row": 82,
+          "row": 88,
           "sourceId": "noa-miyako",
           "tab": "a-dirt"
         }
@@ -146,7 +182,7 @@
             "Tuner": "Saeenu",
             "fill": "FFED7D31"
           },
-          "row": 517,
+          "row": 518,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -181,12 +217,12 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 124,
+      "metaRank": 125,
       "name": "A road AWD",
       "observations": [
         {
           "raw": {},
-          "row": 253,
+          "row": 255,
           "sourceId": "noa-miyako",
           "tab": "a-road"
         }

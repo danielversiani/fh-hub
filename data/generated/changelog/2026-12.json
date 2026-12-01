@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T02:10:30.458Z",
+  "generatedAt": "2026-12-01T19:21:38.881Z",
   "items": [
     {
       "at": "2026-12-01T02:10:30.458Z",
@@ -223,6 +223,385 @@
       },
       "kind": "added",
       "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "meta",
+      "at": "2026-12-01T19:21:38.881Z",
+      "before": "t1",
+      "carId": "1965-alfa-romeo-giulia-tz2",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|1965-alfa-romeo-giulia-tz2|A|dirt",
+        "type": "meta-ranking"
+      },
+      "kind": "tier-up",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "meta",
+      "at": "2026-12-01T19:21:38.881Z",
+      "before": "t1",
+      "carId": "1993-schuppan-962cr",
+      "class": "S1",
+      "entity": {
+        "id": "noa-miyako|1993-schuppan-962cr|S1|dirt",
+        "type": "meta-ranking"
+      },
+      "kind": "tier-up",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "t1",
+      "at": "2026-12-01T19:21:38.881Z",
+      "carId": "1998-subaru-impreza-22b-sti-version",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|1998-subaru-impreza-22b-sti-version|A|dirt",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "t1",
+      "at": "2026-12-01T19:21:38.881Z",
+      "carId": "2001-mitsubishi-lancer-evolution-vi-gsr-tm-edition",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|2001-mitsubishi-lancer-evolution-vi-gsr-tm-edition|A|dirt",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "t1",
+      "at": "2026-12-01T19:21:38.881Z",
+      "carId": "2008-mitsubishi-lancer-evolution-x-gsr",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|2008-mitsubishi-lancer-evolution-x-gsr|B|dirt",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "t1",
+      "at": "2026-12-01T19:21:38.881Z",
+      "carId": "2017-ford-focus-rs",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|2017-ford-focus-rs|B|road",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "purist",
+      "at": "2026-12-01T19:21:38.881Z",
+      "carId": "2008-bmw-m3",
+      "class": "A",
+      "entity": {
+        "id": "nc-04809bf6d2",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "road"
+    },
+    {
+      "after": "Purist, got centri since update",
+      "at": "2026-12-01T19:21:38.881Z",
+      "carId": "2001-mitsubishi-lancer-evolution-vi-gsr-tm-edition",
+      "class": "A",
+      "entity": {
+        "id": "nc-0c70e704fb",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "road"
+    },
+    {
+      "after": "A dirt AWD",
+      "at": "2026-12-01T19:21:38.881Z",
+      "carId": "1998-subaru-impreza-22b-sti-version",
+      "class": "A",
+      "entity": {
+        "id": "nc-181a50a833",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "purist",
+      "at": "2026-12-01T19:21:38.881Z",
+      "carId": "1997-bmw-m3",
+      "class": "A",
+      "entity": {
+        "id": "nc-1f34af9749",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "road"
+    },
+    {
+      "after": "A road AWD",
+      "at": "2026-12-01T19:21:38.881Z",
+      "carId": "1998-nissan-silvia-ks-aero",
+      "class": "A",
+      "entity": {
+        "id": "nc-391a33e558",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "A Dirt OffMeta (52s Sekibe)",
+      "at": "2026-12-01T19:21:38.881Z",
+      "carId": "1991-peugeot-205-rallye",
+      "class": "A",
+      "entity": {
+        "id": "nc-3a3eab1568",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "dirt"
+    },
+    {
+      "after": "A dirt AWD",
+      "at": "2026-12-01T19:21:38.881Z",
+      "carId": "1995-mitsubishi-lancer-evolution-iii-gsr",
+      "class": "A",
+      "entity": {
+        "id": "nc-45f3593a55",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "A Dirt/CC Strong",
+      "at": "2026-12-01T19:21:38.881Z",
+      "carId": "2025-porsche-macan-gts",
+      "class": "A",
+      "entity": {
+        "id": "nc-5076d59dec",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "cross-country"
+    },
+    {
+      "at": "2026-12-01T19:21:38.881Z",
+      "before": "A Dirt",
+      "carId": "1965-alfa-romeo-giulia-tz2",
+      "class": "A",
+      "entity": {
+        "id": "nc-55e8d4f3c8",
+        "type": "tune"
+      },
+      "kind": "removed",
+      "sourceId": "kleis",
+      "surface": "dirt"
+    },
+    {
+      "at": "2026-12-01T19:21:38.881Z",
+      "before": "A Dirt :)",
+      "carId": "1965-alfa-romeo-giulia-sprint-gta-stradale",
+      "class": "A",
+      "entity": {
+        "id": "nc-59087bbf8e",
+        "type": "tune"
+      },
+      "kind": "removed",
+      "sourceId": "kleis",
+      "surface": "dirt"
+    },
+    {
+      "after": "B Class Road No Aero | A3 1.8 TFSI | ~1:06 Shirakawa",
+      "at": "2026-12-01T19:21:38.881Z",
+      "carId": "2020-audi-rs-3-sedan",
+      "class": "B",
+      "entity": {
+        "id": "nc-62c8c69993",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "road"
+    },
+    {
+      "after": "A dirt AWD",
+      "at": "2026-12-01T19:21:38.881Z",
+      "carId": "2001-mitsubishi-lancer-evolution-vi-gsr-tm-edition",
+      "class": "A",
+      "entity": {
+        "id": "nc-6b2b71a740",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "Strong A Dirt (52s Sekibe)",
+      "at": "2026-12-01T19:21:38.881Z",
+      "carId": "1968-dodge-dart-hemi-super-stock",
+      "class": "A",
+      "entity": {
+        "id": "nc-6c9fb77ebc",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "dirt"
+    },
+    {
+      "after": "1:01.821 | Shirakawa purist",
+      "at": "2026-12-01T19:21:38.881Z",
+      "carId": "1997-bmw-m3",
+      "class": "A",
+      "entity": {
+        "id": "nc-728d56c020",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "road"
+    },
+    {
+      "after": "A Dirt Meta",
+      "at": "2026-12-01T19:21:38.881Z",
+      "carId": "1965-alfa-romeo-giulia-tz2",
+      "class": "A",
+      "entity": {
+        "id": "nc-80e61dff78",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "dirt"
+    },
+    {
+      "at": "2026-12-01T19:21:38.881Z",
+      "before": "S1 road AWD",
+      "carId": "2005-ford-gt",
+      "class": "S1",
+      "entity": {
+        "id": "nc-b7b5ef429e",
+        "type": "tune"
+      },
+      "kind": "removed",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "Bavarian Scoundrel | 1.07 Shirakawa",
+      "at": "2026-12-01T19:21:38.881Z",
+      "carId": "1997-bmw-m3",
+      "class": "A",
+      "entity": {
+        "id": "nc-c81f4eb8e7",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "road"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2026-12-01T19:21:38.881Z",
+      "carId": "2017-ford-focus-rs",
+      "class": "B",
+      "entity": {
+        "id": "nc-cb37e26af0",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "A road AWD",
+      "at": "2026-12-01T19:21:38.881Z",
+      "carId": "1998-nissan-silvia-ks-aero",
+      "class": "A",
+      "entity": {
+        "id": "nc-d7f7ba299e",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "A Road 3.2 I6",
+      "at": "2026-12-01T19:21:38.881Z",
+      "carId": "1983-nissan-skyline-2000-turbo-rs",
+      "class": "A",
+      "entity": {
+        "id": "nc-e1ba38681f",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "road"
+    },
+    {
+      "after": "Off Meta A Dirt (52s Sekibe)",
+      "at": "2026-12-01T19:21:38.881Z",
+      "carId": "1965-alfa-romeo-giulia-sprint-gta-stradale",
+      "class": "A",
+      "entity": {
+        "id": "nc-f17d47a3ab",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "dirt"
+    },
+    {
+      "after": "B dirt AWD",
+      "at": "2026-12-01T19:21:38.881Z",
+      "carId": "2008-mitsubishi-lancer-evolution-x-gsr",
+      "class": "B",
+      "entity": {
+        "id": "nc-fc733a0e2f",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "(WIP)",
+      "at": "2026-12-01T19:21:38.881Z",
+      "carId": "2023-porsche-911-gt3-rs",
+      "class": "S1",
+      "entity": {
+        "id": "nc-fdaeba32ec",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "letzelu-shirakawa",
       "surface": "road"
     }
   ],
