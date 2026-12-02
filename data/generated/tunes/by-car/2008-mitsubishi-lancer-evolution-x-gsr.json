@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T19:21:38.881Z",
+  "generatedAt": "2026-12-02T16:09:36.878Z",
   "items": [
     {
       "buildTags": [],
@@ -54,17 +54,55 @@
         }
       ],
       "metaNotes": "伊根 1:10.6 全段加速有点慢 弯速非常快",
-      "metaRank": 42,
+      "metaRank": 43,
       "name": "B dirt AWD",
       "observations": [
         {
           "raw": {},
-          "row": 88,
+          "row": 90,
           "sourceId": "noa-miyako",
           "tab": "b-dirt"
         }
       ],
       "role": "handling",
+      "score": 0.62,
+      "surface": "dirt",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
+    },
+    {
+      "buildTags": [],
+      "carId": "2008-mitsubishi-lancer-evolution-x-gsr",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-fe2675bf3b",
+      "lapRefs": [
+        {
+          "time": "1:05.9",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:05.9 全段加速一般 弯速快 手感很不错",
+      "metaRank": 45,
+      "name": "A dirt AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 94,
+          "sourceId": "noa-miyako",
+          "tab": "a-dirt"
+        }
+      ],
+      "role": "allround",
       "score": 0.62,
       "surface": "dirt",
       "tier": "t1",

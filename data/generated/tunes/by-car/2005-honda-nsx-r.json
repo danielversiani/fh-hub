@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T19:21:38.881Z",
+  "generatedAt": "2026-12-02T16:09:36.878Z",
   "items": [
     {
       "buildTags": [
@@ -7,12 +7,14 @@
       ],
       "carId": "2005-honda-nsx-r",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-0d0af7796d",
+      "metaRank": 72,
       "name": "Purist Road",
       "observations": [
         {
@@ -32,11 +34,49 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "mcr-ginza"
+    },
+    {
+      "buildTags": [],
+      "carId": "2005-honda-nsx-r",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-4dcc1076b3",
+      "lapRefs": [
+        {
+          "time": "59.8",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川59.8 Hokaze的吃地雷，Ane3tr的高速弯更推头",
+      "metaRank": 72,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 148,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-hokaze"
     },
     {
       "buildTags": [
@@ -76,17 +116,57 @@
       "tunerId": "koeseg"
     },
     {
+      "buildTags": [],
+      "carId": "2005-honda-nsx-r",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-97ed904606",
+      "lapRefs": [
+        {
+          "time": "59.8",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川59.8 Hokaze的吃地雷，Ane3tr的高速弯更推头",
+      "metaRank": 72,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 148,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-ane3tr"
+    },
+    {
       "buildTags": [
         "purist"
       ],
       "carId": "2005-honda-nsx-r",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-9f16fa8cbb",
+      "metaRank": 72,
       "name": "purist",
       "observations": [
         {
@@ -106,10 +186,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "razkinzmango"
     },
     {
@@ -118,12 +198,14 @@
       ],
       "carId": "2005-honda-nsx-r",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-aff886f0a8",
+      "metaRank": 72,
       "name": "A Road Purist",
       "observations": [
         {
@@ -143,10 +225,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "cte-seasons"
     },
     {
@@ -155,12 +237,14 @@
       ],
       "carId": "2005-honda-nsx-r",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-f5a3bea639",
+      "metaRank": 72,
       "name": "A Road Purist",
       "observations": [
         {
@@ -180,19 +264,22 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "logikj"
     },
     {
       "buildTags": [],
       "carId": "2005-honda-nsx-r",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "id": "sc-110890238",
+      "metaRank": 72,
       "name": "A Allround",
       "observations": [
         {
@@ -202,11 +289,11 @@
           "tab": "horizon-6"
         }
       ],
-      "score": 0.446,
+      "score": 0.559,
       "shareCode": "110890238",
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "letzelu"
     },
     {
@@ -214,12 +301,15 @@
         "full-aero"
       ],
       "carId": "2005-honda-nsx-r",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.4,
+      "confidence": 0.85,
       "createdAt": "2026-07-01",
       "drivetrain": "AWD",
       "id": "sc-447024784",
+      "metaRank": 72,
       "name": "Road AWD Full Aero Stock Engine",
       "notes": "Online, Seasonal - Easy and fast",
       "observations": [
@@ -230,11 +320,11 @@
           "tab": "online-picks"
         }
       ],
-      "score": 0.481,
+      "score": 0.569,
       "shareCode": "447024784",
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "logikj"
     }
   ],

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T19:21:38.881Z",
+  "generatedAt": "2026-12-02T16:09:36.878Z",
   "items": [
     {
       "carId": "1965-shelby-cobra-daytona-coupe",
@@ -367,11 +367,11 @@
       "firstSeen": "2026-11-26",
       "rank": 20,
       "role": "alternative",
-      "since": "2026-12-01",
+      "since": "2026-12-02",
       "sources": 1,
       "surface": "cross-country",
       "tier": "off-meta",
-      "updated": "2026-12-01"
+      "updated": "2026-12-02"
     },
     {
       "carId": "2018-mercedes-benz-x-class",
@@ -1079,22 +1079,6 @@
       "updated": "2026-11-17"
     },
     {
-      "carId": "2019-toyota-4runner-trd-pro",
-      "class": "B",
-      "evidence": [
-        {
-          "label": "T0.5",
-          "sourceId": "noa-miyako"
-        }
-      ],
-      "firstSeen": "2026-05-19",
-      "rank": 8,
-      "role": "alternative",
-      "sources": 1,
-      "surface": "cross-country",
-      "tier": "off-meta"
-    },
-    {
       "carId": "2011-bmw-x5-m",
       "class": "B",
       "evidence": [
@@ -1104,7 +1088,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 9,
+      "rank": 8,
       "role": "alternative",
       "sources": 1,
       "surface": "cross-country",
@@ -1120,6 +1104,22 @@
         }
       ],
       "firstSeen": "2026-11-22",
+      "rank": 9,
+      "role": "alternative",
+      "sources": 1,
+      "surface": "cross-country",
+      "tier": "off-meta"
+    },
+    {
+      "carId": "2019-toyota-4runner-trd-pro",
+      "class": "B",
+      "evidence": [
+        {
+          "label": "T1",
+          "sourceId": "noa-miyako"
+        }
+      ],
+      "firstSeen": "2026-05-19",
       "rank": 10,
       "role": "alternative",
       "sources": 1,
@@ -1172,7 +1172,7 @@
       "sources": 2,
       "surface": "cross-country",
       "tier": "meta",
-      "updated": "2026-11-02"
+      "updated": "2026-08-23"
     },
     {
       "carId": "2020-ford-super-duty-f-450-drw-platinum",
@@ -1794,11 +1794,11 @@
       "firstSeen": "2026-11-27",
       "rank": 6,
       "role": "alternative",
-      "since": "2026-12-01",
+      "since": "2026-12-02",
       "sources": 1,
       "surface": "cross-country",
       "tier": "off-meta",
-      "updated": "2026-12-01"
+      "updated": "2026-12-02"
     },
     {
       "carId": "1999-dodge-viper-gts-acr-forza-edition",
@@ -1970,11 +1970,11 @@
       "firstSeen": "2026-11-12",
       "rank": 6,
       "role": "other",
-      "since": "2026-12-01",
+      "since": "2026-12-02",
       "sources": 1,
       "surface": "cross-country",
       "tier": "other",
-      "updated": "2026-12-01"
+      "updated": "2026-12-02"
     },
     {
       "carId": "1999-dodge-viper-gts-acr-forza-edition",
@@ -2091,7 +2091,7 @@
       "tier": "off-meta"
     },
     {
-      "carId": "1984-honda-city-e-ii",
+      "carId": "1977-holden-torana-a9x",
       "class": "A",
       "evidence": [
         {
@@ -2105,6 +2105,28 @@
       ],
       "firstSeen": "2026-05-19",
       "rank": 4,
+      "role": "alternative",
+      "since": "2026-05-30",
+      "sources": 2,
+      "surface": "dirt",
+      "tier": "off-meta",
+      "updated": "2026-08-23"
+    },
+    {
+      "carId": "1984-honda-city-e-ii",
+      "class": "A",
+      "evidence": [
+        {
+          "label": "T1",
+          "sourceId": "noa-miyako"
+        },
+        {
+          "label": "Meta",
+          "sourceId": "fhstats"
+        }
+      ],
+      "firstSeen": "2026-05-19",
+      "rank": 5,
       "role": "alternative",
       "since": "2026-08-03",
       "sources": 2,
@@ -2126,7 +2148,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 5,
+      "rank": 6,
       "role": "alternative",
       "since": "2026-06-10",
       "sources": 2,
@@ -2148,7 +2170,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 6,
+      "rank": 7,
       "role": "alternative",
       "since": "2026-05-27",
       "sources": 2,
@@ -2170,7 +2192,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 7,
+      "rank": 8,
       "role": "alternative",
       "since": "2026-08-23",
       "sources": 2,
@@ -2192,7 +2214,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 8,
+      "rank": 9,
       "role": "alternative",
       "since": "2026-05-08",
       "sources": 2,
@@ -2214,11 +2236,33 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 9,
+      "rank": 10,
       "role": "alternative",
       "sources": 2,
       "surface": "dirt",
       "tier": "off-meta"
+    },
+    {
+      "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
+      "class": "A",
+      "evidence": [
+        {
+          "label": "T1",
+          "sourceId": "noa-miyako"
+        },
+        {
+          "label": "Dirt Allround",
+          "sourceId": "attax-johnson"
+        }
+      ],
+      "firstSeen": "2026-05-19",
+      "rank": 11,
+      "role": "alternative",
+      "since": "2026-12-02",
+      "sources": 2,
+      "surface": "dirt",
+      "tier": "off-meta",
+      "updated": "2026-12-02"
     },
     {
       "carId": "1972-mazda-cosmo-110s-series-ii",
@@ -2234,7 +2278,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 10,
+      "rank": 12,
       "role": "alternative",
       "since": "2026-08-06",
       "sources": 2,
@@ -2256,7 +2300,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 11,
+      "rank": 13,
       "role": "alternative",
       "since": "2026-09-10",
       "sources": 2,
@@ -2274,7 +2318,7 @@
         }
       ],
       "firstSeen": "2026-11-12",
-      "rank": 12,
+      "rank": 14,
       "rivalsTop10": 2,
       "role": "alternative",
       "since": "2026-11-12",
@@ -2304,7 +2348,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 13,
+      "rank": 15,
       "role": "alternative",
       "since": "2026-05-10",
       "sources": 3,
@@ -2323,7 +2367,7 @@
         }
       ],
       "firstSeen": "2026-11-22",
-      "rank": 14,
+      "rank": 16,
       "rivalsTop10": 5,
       "role": "alternative",
       "sources": 2,
@@ -2343,7 +2387,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 15,
+      "rank": 17,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -2359,7 +2403,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 16,
+      "rank": 18,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -2375,7 +2419,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 17,
+      "rank": 19,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -2391,7 +2435,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 18,
+      "rank": 20,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -2407,11 +2451,29 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 19,
+      "rank": 21,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
       "tier": "off-meta"
+    },
+    {
+      "carId": "1991-peugeot-205-rallye",
+      "class": "A",
+      "evidence": [
+        {
+          "label": "T0.5",
+          "sourceId": "noa-miyako"
+        }
+      ],
+      "firstSeen": "2026-12-02",
+      "rank": 22,
+      "role": "alternative",
+      "since": "2026-12-02",
+      "sources": 1,
+      "surface": "dirt",
+      "tier": "off-meta",
+      "updated": "2026-12-02"
     },
     {
       "carId": "1996-toyota-starlet-glanza-v",
@@ -2423,7 +2485,7 @@
         }
       ],
       "firstSeen": "2026-11-10",
-      "rank": 20,
+      "rank": 23,
       "role": "alternative",
       "since": "2026-11-11",
       "sources": 1,
@@ -2441,11 +2503,29 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 21,
+      "rank": 24,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
       "tier": "off-meta"
+    },
+    {
+      "carId": "2021-hyundai-i20-n",
+      "class": "A",
+      "evidence": [
+        {
+          "label": "T0.5",
+          "sourceId": "noa-miyako"
+        }
+      ],
+      "firstSeen": "2026-12-02",
+      "rank": 25,
+      "role": "alternative",
+      "since": "2026-12-02",
+      "sources": 1,
+      "surface": "dirt",
+      "tier": "off-meta",
+      "updated": "2026-12-02"
     },
     {
       "carId": "1965-shelby-cobra-427-s-c",
@@ -2457,7 +2537,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 22,
+      "rank": 26,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -2473,7 +2553,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 23,
+      "rank": 27,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -2489,7 +2569,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 24,
+      "rank": 28,
       "role": "alternative",
       "since": "2026-12-01",
       "sources": 1,
@@ -2507,13 +2587,13 @@
         }
       ],
       "firstSeen": "2026-11-19",
-      "rank": 25,
+      "rank": 29,
       "role": "alternative",
-      "since": "2026-12-01",
+      "since": "2026-12-02",
       "sources": 1,
       "surface": "dirt",
       "tier": "off-meta",
-      "updated": "2026-12-01"
+      "updated": "2026-12-02"
     },
     {
       "carId": "1985-toyota-sprinter-trueno-gt-apex-forza-edition",
@@ -2525,7 +2605,7 @@
         }
       ],
       "firstSeen": "2026-11-22",
-      "rank": 26,
+      "rank": 30,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -2541,7 +2621,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 27,
+      "rank": 31,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -2557,11 +2637,29 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 28,
+      "rank": 32,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
       "tier": "off-meta"
+    },
+    {
+      "carId": "1997-nissan-stagea-rs-four-v",
+      "class": "A",
+      "evidence": [
+        {
+          "label": "T1",
+          "sourceId": "noa-miyako"
+        }
+      ],
+      "firstSeen": "2026-12-02",
+      "rank": 33,
+      "role": "alternative",
+      "since": "2026-12-02",
+      "sources": 1,
+      "surface": "dirt",
+      "tier": "off-meta",
+      "updated": "2026-12-02"
     },
     {
       "carId": "1998-subaru-impreza-22b-sti-version",
@@ -2573,7 +2671,7 @@
         }
       ],
       "firstSeen": "2026-12-01",
-      "rank": 29,
+      "rank": 34,
       "role": "alternative",
       "since": "2026-11-05",
       "sources": 1,
@@ -2591,7 +2689,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 30,
+      "rank": 35,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -2607,29 +2705,13 @@
         }
       ],
       "firstSeen": "2026-12-01",
-      "rank": 31,
+      "rank": 36,
       "role": "alternative",
       "since": "2026-12-01",
       "sources": 1,
       "surface": "dirt",
       "tier": "off-meta",
       "updated": "2026-12-01"
-    },
-    {
-      "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
-      "class": "A",
-      "evidence": [
-        {
-          "label": "Dirt Allround",
-          "sourceId": "attax-johnson"
-        }
-      ],
-      "firstSeen": "2026-05-19",
-      "rank": 32,
-      "role": "alternative",
-      "sources": 1,
-      "surface": "dirt",
-      "tier": "off-meta"
     },
     {
       "carId": "2005-subaru-impreza-wrx-sti",
@@ -2641,11 +2723,29 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 33,
+      "rank": 37,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
       "tier": "off-meta"
+    },
+    {
+      "carId": "2008-mitsubishi-lancer-evolution-x-gsr",
+      "class": "A",
+      "evidence": [
+        {
+          "label": "T1",
+          "sourceId": "noa-miyako"
+        }
+      ],
+      "firstSeen": "2026-12-02",
+      "rank": 38,
+      "role": "alternative",
+      "since": "2026-12-02",
+      "sources": 1,
+      "surface": "dirt",
+      "tier": "off-meta",
+      "updated": "2026-12-02"
     },
     {
       "carId": "2016-ford-mustang-shelby-gt350r",
@@ -2657,7 +2757,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 34,
+      "rank": 39,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -2673,13 +2773,13 @@
         }
       ],
       "firstSeen": "2026-11-17",
-      "rank": 35,
+      "rank": 40,
       "role": "alternative",
-      "since": "2026-12-01",
+      "since": "2026-12-02",
       "sources": 1,
       "surface": "dirt",
       "tier": "off-meta",
-      "updated": "2026-12-01"
+      "updated": "2026-12-02"
     },
     {
       "carId": "2018-deberti-ford-mustang-gt",
@@ -2691,7 +2791,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 36,
+      "rank": 41,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -2707,7 +2807,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 37,
+      "rank": 42,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -2723,7 +2823,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 38,
+      "rank": 43,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -2739,13 +2839,13 @@
         }
       ],
       "firstSeen": "2026-11-27",
-      "rank": 39,
+      "rank": 44,
       "role": "alternative",
-      "since": "2026-12-01",
+      "since": "2026-12-02",
       "sources": 1,
       "surface": "dirt",
       "tier": "off-meta",
-      "updated": "2026-12-01"
+      "updated": "2026-12-02"
     },
     {
       "carId": "2018-porsche-cayenne-turbo",
@@ -2757,7 +2857,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 40,
+      "rank": 45,
       "role": "alternative",
       "since": "2026-07-02",
       "sources": 1,
@@ -2916,7 +3016,7 @@
       ],
       "firstSeen": "2026-05-19",
       "rank": 6,
-      "rivalsTop10": 1,
+      "rivalsTop10": 2,
       "role": "meta",
       "since": "2026-06-30",
       "sources": 3,
@@ -3196,30 +3296,6 @@
       "updated": "2026-08-23"
     },
     {
-      "carId": "1977-holden-torana-a9x",
-      "class": "A",
-      "evidence": [
-        {
-          "label": "T1",
-          "sourceId": "noa-miyako"
-        },
-        {
-          "label": "Meta",
-          "sourceId": "fhstats"
-        }
-      ],
-      "firstSeen": "2026-05-19",
-      "rank": 11,
-      "rivalsTop10": 1,
-      "role": "other",
-      "since": "2026-05-30",
-      "sources": 3,
-      "surface": "dirt",
-      "tier": "other",
-      "updated": "2026-08-23",
-      "wellKnown": true
-    },
-    {
       "carId": "2554-amg-transport-dynamics-m12s-warthog-cst",
       "class": "A",
       "evidence": [
@@ -3233,7 +3309,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 12,
+      "rank": 11,
       "role": "other",
       "since": "2026-08-23",
       "sources": 2,
@@ -3251,7 +3327,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 13,
+      "rank": 12,
       "rivalsTop10": 1,
       "role": "other",
       "sources": 2,
@@ -3268,7 +3344,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 14,
+      "rank": 13,
       "rivalsTop10": 1,
       "role": "other",
       "since": "2026-07-04",
@@ -3287,7 +3363,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 15,
+      "rank": 14,
       "role": "other",
       "sources": 1,
       "surface": "dirt",
@@ -3307,7 +3383,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 16,
+      "rank": 15,
       "role": "other",
       "since": "2026-05-08",
       "sources": 2,
@@ -3329,7 +3405,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 17,
+      "rank": 16,
       "role": "other",
       "since": "2026-06-19",
       "sources": 2,
@@ -3351,7 +3427,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 18,
+      "rank": 17,
       "rivalsTop10": 1,
       "role": "other",
       "since": "2026-08-23",
@@ -3416,6 +3492,28 @@
       "wellKnown": true
     },
     {
+      "carId": "2017-abarth-124-spider",
+      "class": "B",
+      "evidence": [
+        {
+          "label": "T1",
+          "sourceId": "noa-miyako"
+        },
+        {
+          "label": "Strong",
+          "sourceId": "fhstats"
+        }
+      ],
+      "firstSeen": "2026-05-19",
+      "rank": 3,
+      "role": "alternative",
+      "since": "2026-07-23",
+      "sources": 2,
+      "surface": "dirt",
+      "tier": "off-meta",
+      "updated": "2026-12-02"
+    },
+    {
       "carId": "1973-bmw-2002-turbo",
       "class": "B",
       "evidence": [
@@ -3429,7 +3527,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 3,
+      "rank": 4,
       "role": "alternative",
       "since": "2026-08-04",
       "sources": 2,
@@ -3451,7 +3549,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 4,
+      "rank": 5,
       "role": "alternative",
       "since": "2026-05-24",
       "sources": 2,
@@ -3473,7 +3571,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 5,
+      "rank": 6,
       "role": "alternative",
       "since": "2026-07-25",
       "sources": 2,
@@ -3495,7 +3593,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 6,
+      "rank": 7,
       "role": "alternative",
       "since": "2026-08-09",
       "sources": 2,
@@ -3517,7 +3615,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 7,
+      "rank": 8,
       "role": "alternative",
       "since": "2026-07-03",
       "sources": 2,
@@ -3543,7 +3641,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 8,
+      "rank": 9,
       "role": "alternative",
       "since": "2026-08-23",
       "sources": 3,
@@ -3570,7 +3668,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 9,
+      "rank": 10,
       "role": "alternative",
       "since": "2026-06-18",
       "sources": 3,
@@ -3597,7 +3695,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 10,
+      "rank": 11,
       "role": "alternative",
       "since": "2026-08-23",
       "sources": 3,
@@ -3616,13 +3714,13 @@
         }
       ],
       "firstSeen": "2026-11-19",
-      "rank": 11,
+      "rank": 12,
       "role": "alternative",
-      "since": "2026-12-01",
+      "since": "2026-12-02",
       "sources": 1,
       "surface": "dirt",
       "tier": "off-meta",
-      "updated": "2026-12-01"
+      "updated": "2026-12-02"
     },
     {
       "carId": "2001-acura-integra-type-r",
@@ -3634,7 +3732,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 12,
+      "rank": 13,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -3650,7 +3748,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 13,
+      "rank": 14,
       "role": "alternative",
       "since": "2026-11-05",
       "sources": 1,
@@ -3668,13 +3766,13 @@
         }
       ],
       "firstSeen": "2026-11-26",
-      "rank": 14,
+      "rank": 15,
       "role": "alternative",
-      "since": "2026-12-01",
+      "since": "2026-12-02",
       "sources": 1,
       "surface": "dirt",
       "tier": "off-meta",
-      "updated": "2026-12-01"
+      "updated": "2026-12-02"
     },
     {
       "carId": "1970-datsun-510",
@@ -3686,7 +3784,7 @@
         }
       ],
       "firstSeen": "2026-11-26",
-      "rank": 15,
+      "rank": 16,
       "role": "alternative",
       "since": "2026-11-26",
       "sources": 1,
@@ -3704,7 +3802,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 16,
+      "rank": 17,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -3720,7 +3818,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 17,
+      "rank": 18,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -3736,7 +3834,7 @@
         }
       ],
       "firstSeen": "2026-11-10",
-      "rank": 18,
+      "rank": 19,
       "role": "alternative",
       "since": "2026-11-11",
       "sources": 1,
@@ -3754,7 +3852,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 19,
+      "rank": 20,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -3770,32 +3868,16 @@
         }
       ],
       "firstSeen": "2026-11-17",
-      "rank": 20,
+      "rank": 21,
       "role": "alternative",
-      "since": "2026-12-01",
+      "since": "2026-12-02",
       "sources": 1,
       "surface": "dirt",
       "tier": "off-meta",
-      "updated": "2026-12-01"
+      "updated": "2026-12-02"
     },
     {
       "carId": "1968-plymouth-barracuda-formula-s",
-      "class": "B",
-      "evidence": [
-        {
-          "label": "T1",
-          "sourceId": "noa-miyako"
-        }
-      ],
-      "firstSeen": "2026-05-19",
-      "rank": 21,
-      "role": "alternative",
-      "sources": 1,
-      "surface": "dirt",
-      "tier": "off-meta"
-    },
-    {
-      "carId": "1970-honda-n600",
       "class": "B",
       "evidence": [
         {
@@ -3811,6 +3893,22 @@
       "tier": "off-meta"
     },
     {
+      "carId": "1970-honda-n600",
+      "class": "B",
+      "evidence": [
+        {
+          "label": "T1",
+          "sourceId": "noa-miyako"
+        }
+      ],
+      "firstSeen": "2026-05-19",
+      "rank": 23,
+      "role": "alternative",
+      "sources": 1,
+      "surface": "dirt",
+      "tier": "off-meta"
+    },
+    {
       "carId": "1989-nissan-s-cargo",
       "class": "B",
       "evidence": [
@@ -3820,7 +3918,7 @@
         }
       ],
       "firstSeen": "2026-11-29",
-      "rank": 23,
+      "rank": 24,
       "role": "alternative",
       "since": "2026-11-17",
       "sources": 1,
@@ -3838,7 +3936,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 24,
+      "rank": 25,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -3854,7 +3952,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 25,
+      "rank": 26,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -3870,7 +3968,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 26,
+      "rank": 27,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -3886,7 +3984,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 27,
+      "rank": 28,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -3902,7 +4000,7 @@
         }
       ],
       "firstSeen": "2026-12-01",
-      "rank": 28,
+      "rank": 29,
       "role": "alternative",
       "since": "2026-12-01",
       "sources": 1,
@@ -3920,7 +4018,7 @@
         }
       ],
       "firstSeen": "2026-11-12",
-      "rank": 29,
+      "rank": 30,
       "role": "alternative",
       "since": "2026-11-12",
       "sources": 1,
@@ -3938,7 +4036,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 30,
+      "rank": 31,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -3954,7 +4052,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 31,
+      "rank": 32,
       "role": "alternative",
       "since": "2026-06-08",
       "sources": 1,
@@ -4536,28 +4634,6 @@
       "updated": "2026-08-23"
     },
     {
-      "carId": "2017-abarth-124-spider",
-      "class": "B",
-      "evidence": [
-        {
-          "label": "T3",
-          "sourceId": "noa-miyako"
-        },
-        {
-          "label": "Strong",
-          "sourceId": "fhstats"
-        }
-      ],
-      "firstSeen": "2026-05-19",
-      "rank": 15,
-      "role": "other",
-      "since": "2026-07-23",
-      "sources": 2,
-      "surface": "dirt",
-      "tier": "other",
-      "updated": "2026-08-23"
-    },
-    {
       "carId": "1962-lincoln-continental",
       "class": "B",
       "evidence": [
@@ -4567,7 +4643,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 16,
+      "rank": 15,
       "rivalsTop10": 3,
       "role": "other",
       "sources": 2,
@@ -4584,7 +4660,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 17,
+      "rank": 16,
       "rivalsTop10": 2,
       "role": "other",
       "sources": 2,
@@ -4601,7 +4677,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 18,
+      "rank": 17,
       "rivalsPicks": 1,
       "role": "other",
       "sources": 2,
@@ -4626,7 +4702,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 19,
+      "rank": 18,
       "rivalsTop10": 1,
       "role": "other",
       "since": "2026-05-07",
@@ -4646,7 +4722,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 20,
+      "rank": 19,
       "role": "other",
       "sources": 1,
       "surface": "dirt",
@@ -4662,7 +4738,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 21,
+      "rank": 20,
       "role": "other",
       "sources": 1,
       "surface": "dirt",
@@ -5350,11 +5426,11 @@
       "firstSeen": "2026-05-19",
       "rank": 6,
       "role": "alternative",
-      "since": "2026-12-01",
+      "since": "2026-12-02",
       "sources": 1,
       "surface": "dirt",
       "tier": "off-meta",
-      "updated": "2026-12-01"
+      "updated": "2026-12-02"
     },
     {
       "carId": "1985-toyota-sprinter-trueno-gt-apex-forza-edition",
@@ -5471,7 +5547,7 @@
       ],
       "firstSeen": "2026-05-19",
       "rank": 1,
-      "rivalsTop10": 67,
+      "rivalsTop10": 68,
       "rivalsWins": 7,
       "role": "meta",
       "since": "2026-08-27",
@@ -5523,7 +5599,7 @@
       "firstSeen": "2026-05-19",
       "rank": 3,
       "rivalsPicks": 25,
-      "rivalsTop10": 48,
+      "rivalsTop10": 47,
       "rivalsWins": 5,
       "role": "meta",
       "since": "2026-05-26",
@@ -6650,7 +6726,7 @@
       "tier": "off-meta"
     },
     {
-      "carId": "2007-alfa-romeo-8c-competizione",
+      "carId": "2005-honda-nsx-r",
       "class": "A",
       "evidence": [
         {
@@ -6660,17 +6736,24 @@
         {
           "label": "Allround",
           "sourceId": "attax-johnson"
+        },
+        {
+          "label": "Pick",
+          "sourceId": "logikj"
         }
       ],
       "firstSeen": "2026-05-19",
       "rank": 16,
       "role": "alternative",
-      "sources": 2,
+      "since": "2026-07-01",
+      "sources": 3,
       "surface": "road",
-      "tier": "off-meta"
+      "tier": "off-meta",
+      "updated": "2026-12-01",
+      "wellKnown": true
     },
     {
-      "carId": "2009-mercedes-benz-sl-65-amg-black-series",
+      "carId": "2007-alfa-romeo-8c-competizione",
       "class": "A",
       "evidence": [
         {
@@ -6690,7 +6773,7 @@
       "tier": "off-meta"
     },
     {
-      "carId": "2010-lamborghini-murcielago-lp-670-4-sv",
+      "carId": "2009-mercedes-benz-sl-65-amg-black-series",
       "class": "A",
       "evidence": [
         {
@@ -6704,6 +6787,26 @@
       ],
       "firstSeen": "2026-05-19",
       "rank": 18,
+      "role": "alternative",
+      "sources": 2,
+      "surface": "road",
+      "tier": "off-meta"
+    },
+    {
+      "carId": "2010-lamborghini-murcielago-lp-670-4-sv",
+      "class": "A",
+      "evidence": [
+        {
+          "label": "T1",
+          "sourceId": "noa-miyako"
+        },
+        {
+          "label": "Allround",
+          "sourceId": "attax-johnson"
+        }
+      ],
+      "firstSeen": "2026-05-19",
+      "rank": 19,
       "role": "alternative",
       "since": "2026-07-07",
       "sources": 2,
@@ -6725,7 +6828,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 19,
+      "rank": 20,
       "role": "alternative",
       "sources": 2,
       "surface": "road",
@@ -6745,7 +6848,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 20,
+      "rank": 21,
       "role": "alternative",
       "since": "2026-06-19",
       "sources": 2,
@@ -6767,7 +6870,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 21,
+      "rank": 22,
       "role": "alternative",
       "sources": 2,
       "surface": "road",
@@ -6787,7 +6890,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 22,
+      "rank": 23,
       "role": "alternative",
       "sources": 2,
       "surface": "road",
@@ -6807,7 +6910,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 23,
+      "rank": 24,
       "role": "alternative",
       "since": "2026-06-15",
       "sources": 2,
@@ -6829,7 +6932,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 24,
+      "rank": 25,
       "role": "alternative",
       "sources": 2,
       "surface": "road",
@@ -6849,7 +6952,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 25,
+      "rank": 26,
       "role": "alternative",
       "sources": 2,
       "surface": "road",
@@ -6869,7 +6972,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 26,
+      "rank": 27,
       "role": "alternative",
       "sources": 2,
       "surface": "road",
@@ -6889,7 +6992,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 27,
+      "rank": 28,
       "role": "alternative",
       "sources": 2,
       "surface": "road",
@@ -6909,7 +7012,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 28,
+      "rank": 29,
       "role": "alternative",
       "since": "2026-12-01",
       "sources": 2,
@@ -6931,7 +7034,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 29,
+      "rank": 30,
       "role": "alternative",
       "sources": 2,
       "surface": "road",
@@ -6951,7 +7054,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 30,
+      "rank": 31,
       "role": "alternative",
       "sources": 2,
       "surface": "road",
@@ -6971,7 +7074,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 31,
+      "rank": 32,
       "role": "alternative",
       "sources": 2,
       "surface": "road",
@@ -6991,13 +7094,13 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 32,
+      "rank": 33,
       "role": "alternative",
-      "since": "2026-12-01",
+      "since": "2026-12-02",
       "sources": 2,
       "surface": "road",
       "tier": "off-meta",
-      "updated": "2026-12-01"
+      "updated": "2026-12-02"
     },
     {
       "carId": "2005-honda-nsx-r-gt",
@@ -7013,7 +7116,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 33,
+      "rank": 34,
       "role": "alternative",
       "since": "2026-12-01",
       "sources": 2,
@@ -7031,7 +7134,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 34,
+      "rank": 35,
       "rivalsPicks": 1,
       "role": "alternative",
       "sources": 2,
@@ -7052,7 +7155,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 35,
+      "rank": 36,
       "role": "alternative",
       "sources": 2,
       "surface": "road",
@@ -7072,7 +7175,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 36,
+      "rank": 37,
       "role": "alternative",
       "sources": 2,
       "surface": "road",
@@ -7092,7 +7195,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 37,
+      "rank": 38,
       "role": "alternative",
       "sources": 2,
       "surface": "road",
@@ -7112,7 +7215,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 38,
+      "rank": 39,
       "role": "alternative",
       "since": "2026-11-07",
       "sources": 2,
@@ -7134,7 +7237,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 39,
+      "rank": 40,
       "role": "alternative",
       "since": "2026-06-26",
       "sources": 2,
@@ -7156,35 +7259,13 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 40,
+      "rank": 41,
       "role": "alternative",
       "since": "2026-10-11",
       "sources": 2,
       "surface": "road",
       "tier": "off-meta",
       "updated": "2026-10-11"
-    },
-    {
-      "carId": "2005-honda-nsx-r",
-      "class": "A",
-      "evidence": [
-        {
-          "label": "Allround",
-          "sourceId": "attax-johnson"
-        },
-        {
-          "label": "Pick",
-          "sourceId": "logikj"
-        }
-      ],
-      "firstSeen": "2026-05-19",
-      "rank": 41,
-      "role": "alternative",
-      "since": "2026-07-01",
-      "sources": 2,
-      "surface": "road",
-      "tier": "off-meta",
-      "updated": "2026-07-01"
     },
     {
       "carId": "1992-honda-nsx-r",
@@ -7197,7 +7278,7 @@
       ],
       "firstSeen": "2026-12-01",
       "rank": 42,
-      "rivalsTop10": 5,
+      "rivalsTop10": 6,
       "role": "alternative",
       "since": "2026-10-25",
       "sources": 2,
@@ -7736,11 +7817,11 @@
       "firstSeen": "2026-11-19",
       "rank": 74,
       "role": "alternative",
-      "since": "2026-12-01",
+      "since": "2026-12-02",
       "sources": 1,
       "surface": "road",
       "tier": "off-meta",
-      "updated": "2026-12-01"
+      "updated": "2026-12-02"
     },
     {
       "carId": "1987-mercedes-benz-amg-hammer-coupe",
@@ -8130,11 +8211,11 @@
       "firstSeen": "2026-11-12",
       "rank": 98,
       "role": "alternative",
-      "since": "2026-12-01",
+      "since": "2026-12-02",
       "sources": 1,
       "surface": "road",
       "tier": "off-meta",
-      "updated": "2026-12-01"
+      "updated": "2026-12-02"
     },
     {
       "carId": "2017-ford-focus-rs",
@@ -8555,7 +8636,7 @@
       "tier": "off-meta"
     },
     {
-      "carId": "1999-dodge-viper-gts-acr",
+      "carId": "1997-nissan-stagea-rs-four-v",
       "class": "A",
       "evidence": [
         {
@@ -8566,12 +8647,14 @@
       "firstSeen": "2026-05-19",
       "rank": 125,
       "role": "alternative",
+      "since": "2026-12-02",
       "sources": 1,
       "surface": "road",
-      "tier": "off-meta"
+      "tier": "off-meta",
+      "updated": "2026-12-02"
     },
     {
-      "carId": "2001-acura-integra-type-r",
+      "carId": "1999-dodge-viper-gts-acr",
       "class": "A",
       "evidence": [
         {
@@ -8587,7 +8670,7 @@
       "tier": "off-meta"
     },
     {
-      "carId": "2010-volkswagen-golf-r",
+      "carId": "2001-acura-integra-type-r",
       "class": "A",
       "evidence": [
         {
@@ -8603,7 +8686,7 @@
       "tier": "off-meta"
     },
     {
-      "carId": "2014-bmw-m4-coupe",
+      "carId": "2010-volkswagen-golf-r",
       "class": "A",
       "evidence": [
         {
@@ -8619,7 +8702,7 @@
       "tier": "off-meta"
     },
     {
-      "carId": "2014-volkswagen-golf-r",
+      "carId": "2014-bmw-m4-coupe",
       "class": "A",
       "evidence": [
         {
@@ -8635,7 +8718,7 @@
       "tier": "off-meta"
     },
     {
-      "carId": "2020-toyota-gr-supra",
+      "carId": "2014-volkswagen-golf-r",
       "class": "A",
       "evidence": [
         {
@@ -8651,7 +8734,7 @@
       "tier": "off-meta"
     },
     {
-      "carId": "2024-ferrari-purosangue",
+      "carId": "2020-toyota-gr-supra",
       "class": "A",
       "evidence": [
         {
@@ -8667,6 +8750,22 @@
       "tier": "off-meta"
     },
     {
+      "carId": "2024-ferrari-purosangue",
+      "class": "A",
+      "evidence": [
+        {
+          "label": "T1.5",
+          "sourceId": "noa-miyako"
+        }
+      ],
+      "firstSeen": "2026-05-19",
+      "rank": 132,
+      "role": "alternative",
+      "sources": 1,
+      "surface": "road",
+      "tier": "off-meta"
+    },
+    {
       "carId": "2025-porsche-macan-gts",
       "class": "A",
       "evidence": [
@@ -8676,13 +8775,13 @@
         }
       ],
       "firstSeen": "2026-11-26",
-      "rank": 132,
+      "rank": 133,
       "role": "alternative",
-      "since": "2026-12-01",
+      "since": "2026-12-02",
       "sources": 1,
       "surface": "road",
       "tier": "off-meta",
-      "updated": "2026-12-01"
+      "updated": "2026-12-02"
     },
     {
       "carId": "1985-toyota-sprinter-trueno-gt-apex-forza-edition",
@@ -8760,7 +8859,7 @@
       "firstSeen": "2026-05-19",
       "rank": 3,
       "rivalsPicks": 16,
-      "rivalsTop10": 53,
+      "rivalsTop10": 52,
       "rivalsWins": 4,
       "role": "meta",
       "since": "2026-08-19",
@@ -9171,11 +9270,11 @@
       "firstSeen": "2026-11-22",
       "rank": 15,
       "role": "other",
-      "since": "2026-12-01",
+      "since": "2026-12-02",
       "sources": 1,
       "surface": "road",
       "tier": "other",
-      "updated": "2026-12-01"
+      "updated": "2026-12-02"
     },
     {
       "carId": "2011-audi-rs-5-coupe",
@@ -9434,22 +9533,6 @@
       "tier": "other"
     },
     {
-      "carId": "1997-nissan-stagea-rs-four-v",
-      "class": "A",
-      "evidence": [
-        {
-          "label": "T3",
-          "sourceId": "noa-miyako"
-        }
-      ],
-      "firstSeen": "2026-05-19",
-      "rank": 30,
-      "role": "other",
-      "sources": 1,
-      "surface": "road",
-      "tier": "other"
-    },
-    {
       "carId": "2001-mitsubishi-lancer-evolution-vi-gsr-tm-edition",
       "class": "A",
       "evidence": [
@@ -9463,7 +9546,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 31,
+      "rank": 30,
       "role": "other",
       "sources": 2,
       "surface": "road",
@@ -9479,7 +9562,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 32,
+      "rank": 31,
       "role": "other",
       "sources": 1,
       "surface": "road",
@@ -9495,7 +9578,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 33,
+      "rank": 32,
       "role": "other",
       "sources": 1,
       "surface": "road",
@@ -9511,7 +9594,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 34,
+      "rank": 33,
       "role": "other",
       "sources": 1,
       "surface": "road",
@@ -9527,7 +9610,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 35,
+      "rank": 34,
       "role": "other",
       "sources": 1,
       "surface": "road",
@@ -9543,7 +9626,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 36,
+      "rank": 35,
       "role": "other",
       "sources": 1,
       "surface": "road",
@@ -9563,7 +9646,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 37,
+      "rank": 36,
       "role": "other",
       "sources": 2,
       "surface": "road",
@@ -9579,7 +9662,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 38,
+      "rank": 37,
       "role": "other",
       "sources": 1,
       "surface": "road",
@@ -9599,7 +9682,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 39,
+      "rank": 38,
       "role": "other",
       "sources": 2,
       "surface": "road",
@@ -9615,7 +9698,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 40,
+      "rank": 39,
       "role": "other",
       "sources": 1,
       "surface": "road",
@@ -10381,11 +10464,11 @@
       "firstSeen": "2026-11-19",
       "rank": 42,
       "role": "alternative",
-      "since": "2026-12-01",
+      "since": "2026-12-02",
       "sources": 1,
       "surface": "road",
       "tier": "off-meta",
-      "updated": "2026-12-01"
+      "updated": "2026-12-02"
     },
     {
       "carId": "1991-honda-cr-x-sir",
@@ -10849,7 +10932,7 @@
       "firstSeen": "2026-05-19",
       "rank": 1,
       "rivalsPicks": 1,
-      "rivalsTop10": 185,
+      "rivalsTop10": 187,
       "rivalsWins": 18,
       "role": "meta",
       "since": "2026-08-19",
@@ -10905,7 +10988,7 @@
       "firstSeen": "2026-05-19",
       "rank": 3,
       "rivalsPicks": 31,
-      "rivalsTop10": 48,
+      "rivalsTop10": 47,
       "rivalsWins": 3,
       "role": "meta",
       "since": "2026-08-19",
@@ -11042,11 +11125,11 @@
       "rank": 4,
       "rivalsTop10": 4,
       "role": "other",
-      "since": "2026-12-01",
+      "since": "2026-12-02",
       "sources": 2,
       "surface": "road",
       "tier": "other",
-      "updated": "2026-12-01"
+      "updated": "2026-12-02"
     },
     {
       "carId": "1993-nissan-240sx",
@@ -11124,11 +11207,11 @@
       "firstSeen": "2026-11-26",
       "rank": 8,
       "role": "other",
-      "since": "2026-12-01",
+      "since": "2026-12-02",
       "sources": 1,
       "surface": "road",
       "tier": "other",
-      "updated": "2026-12-01"
+      "updated": "2026-12-02"
     },
     {
       "carId": "1972-chevrolet-k-10-custom",
@@ -11450,7 +11533,7 @@
       "tier": "off-meta"
     },
     {
-      "carId": "1970-chevrolet-chevelle-super-sport-454",
+      "carId": "1965-austin-healey-3000-mkiii",
       "class": "C",
       "evidence": [
         {
@@ -11460,14 +11543,13 @@
       ],
       "firstSeen": "2026-05-19",
       "rank": 5,
-      "rivalsTop10": 1,
       "role": "alternative",
-      "sources": 2,
+      "sources": 1,
       "surface": "road",
       "tier": "off-meta"
     },
     {
-      "carId": "1965-austin-healey-3000-mkiii",
+      "carId": "1970-chevrolet-chevelle-super-sport-454",
       "class": "C",
       "evidence": [
         {
@@ -11772,7 +11854,7 @@
       "firstSeen": "2026-05-19",
       "rank": 1,
       "rivalsPicks": 1,
-      "rivalsTop10": 166,
+      "rivalsTop10": 169,
       "rivalsWins": 21,
       "role": "meta",
       "since": "2026-08-19",
@@ -11858,7 +11940,7 @@
       ],
       "firstSeen": "2026-05-19",
       "rank": 4,
-      "rivalsTop10": 5,
+      "rivalsTop10": 4,
       "role": "meta",
       "sources": 4,
       "surface": "road",
@@ -11998,7 +12080,7 @@
       "firstSeen": "2026-05-19",
       "rank": 1,
       "rivalsPicks": 2,
-      "rivalsTop10": 8,
+      "rivalsTop10": 9,
       "rivalsWins": 1,
       "role": "other",
       "since": "2026-08-19",
@@ -12063,7 +12145,7 @@
       "firstSeen": "2026-05-19",
       "rank": 4,
       "rivalsPicks": 1,
-      "rivalsTop10": 9,
+      "rivalsTop10": 8,
       "role": "other",
       "sources": 4,
       "surface": "road",
@@ -12181,11 +12263,11 @@
       "rank": 11,
       "rivalsTop10": 1,
       "role": "other",
-      "since": "2026-12-01",
+      "since": "2026-12-02",
       "sources": 2,
       "surface": "road",
       "tier": "other",
-      "updated": "2026-12-01"
+      "updated": "2026-12-02"
     },
     {
       "carId": "2021-sierra-cars-700r",
@@ -13187,28 +13269,6 @@
       "tier": "off-meta"
     },
     {
-      "carId": "2021-bmw-m4-competition-coupe-welcome-pack",
-      "class": "S1",
-      "evidence": [
-        {
-          "label": "T1",
-          "sourceId": "noa-miyako"
-        },
-        {
-          "label": "Pick",
-          "sourceId": "logikj"
-        }
-      ],
-      "firstSeen": "2026-05-19",
-      "rank": 20,
-      "role": "alternative",
-      "since": "2026-05-18",
-      "sources": 2,
-      "surface": "road",
-      "tier": "off-meta",
-      "updated": "2026-05-18"
-    },
-    {
       "carId": "2021-mclaren-765lt-coupe",
       "class": "S1",
       "evidence": [
@@ -13222,7 +13282,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 21,
+      "rank": 20,
       "role": "alternative",
       "sources": 2,
       "surface": "road",
@@ -13242,7 +13302,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 22,
+      "rank": 21,
       "role": "alternative",
       "sources": 2,
       "surface": "road",
@@ -13262,7 +13322,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 23,
+      "rank": 22,
       "role": "alternative",
       "sources": 2,
       "surface": "road",
@@ -13282,7 +13342,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 24,
+      "rank": 23,
       "role": "alternative",
       "sources": 2,
       "surface": "road",
@@ -13302,7 +13362,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 25,
+      "rank": 24,
       "role": "alternative",
       "since": "2026-12-01",
       "sources": 2,
@@ -13320,7 +13380,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 26,
+      "rank": 25,
       "rivalsPicks": 1,
       "role": "alternative",
       "sources": 2,
@@ -13341,7 +13401,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 27,
+      "rank": 26,
       "role": "alternative",
       "sources": 2,
       "surface": "road",
@@ -13361,7 +13421,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 28,
+      "rank": 27,
       "role": "alternative",
       "since": "2026-10-11",
       "sources": 2,
@@ -13383,13 +13443,35 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 29,
+      "rank": 28,
       "role": "alternative",
       "since": "2026-08-23",
       "sources": 2,
       "surface": "road",
       "tier": "off-meta",
       "updated": "2026-08-23"
+    },
+    {
+      "carId": "2021-bmw-m4-competition-coupe-welcome-pack",
+      "class": "S1",
+      "evidence": [
+        {
+          "label": "T0.5",
+          "sourceId": "noa-miyako"
+        },
+        {
+          "label": "Pick",
+          "sourceId": "logikj"
+        }
+      ],
+      "firstSeen": "2026-05-19",
+      "rank": 29,
+      "role": "alternative",
+      "since": "2026-05-18",
+      "sources": 2,
+      "surface": "road",
+      "tier": "off-meta",
+      "updated": "2026-12-02"
     },
     {
       "carId": "2024-nissan-gt-r-nismo",
@@ -13429,11 +13511,11 @@
       "firstSeen": "2026-05-19",
       "rank": 31,
       "role": "alternative",
-      "since": "2026-12-01",
+      "since": "2026-12-02",
       "sources": 2,
       "surface": "road",
       "tier": "off-meta",
-      "updated": "2026-12-01"
+      "updated": "2026-12-02"
     },
     {
       "carId": "2023-audi-r8-coupe-v10-gt-rwd",
@@ -14224,7 +14306,7 @@
       "firstSeen": "2026-05-19",
       "rank": 1,
       "rivalsPicks": 12,
-      "rivalsTop10": 213,
+      "rivalsTop10": 211,
       "rivalsWins": 21,
       "role": "meta",
       "since": "2026-10-07",
@@ -14462,7 +14544,7 @@
       "firstSeen": "2026-05-19",
       "rank": 9,
       "rivalsPicks": 15,
-      "rivalsTop10": 15,
+      "rivalsTop10": 17,
       "rivalsWins": 2,
       "role": "meta",
       "since": "2026-08-19",
@@ -15523,7 +15605,7 @@
       "firstSeen": "2026-05-19",
       "rank": 1,
       "rivalsPicks": 18,
-      "rivalsTop10": 90,
+      "rivalsTop10": 91,
       "rivalsWins": 14,
       "role": "meta",
       "since": "2026-08-19",
@@ -15553,7 +15635,7 @@
       "firstSeen": "2026-05-19",
       "rank": 2,
       "rivalsPicks": 9,
-      "rivalsTop10": 126,
+      "rivalsTop10": 125,
       "rivalsWins": 16,
       "role": "meta",
       "since": "2026-08-19",
@@ -15923,11 +16005,11 @@
       "firstSeen": "2026-05-19",
       "rank": 9,
       "role": "other",
-      "since": "2026-12-01",
+      "since": "2026-12-02",
       "sources": 2,
       "surface": "road",
       "tier": "other",
-      "updated": "2026-12-01"
+      "updated": "2026-12-02"
     },
     {
       "carId": "2013-mclaren-p1",

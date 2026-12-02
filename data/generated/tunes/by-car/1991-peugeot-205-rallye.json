@@ -1,14 +1,55 @@
 {
-  "generatedAt": "2026-12-01T19:21:38.881Z",
+  "generatedAt": "2026-12-02T16:09:36.878Z",
   "items": [
     {
       "buildTags": [],
       "carId": "1991-peugeot-205-rallye",
-      "categories": [],
+      "categories": [
+        "meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-3842810b15",
+      "lapRefs": [
+        {
+          "time": "1:05.3",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:05.3 前中段加速非常快 弯速一般 前后胎宽差值大 有时需要手刹 有一点难度",
+      "metaRank": 20,
+      "name": "A dirt AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 43,
+          "sourceId": "noa-miyako",
+          "tab": "a-dirt"
+        }
+      ],
+      "role": "allround",
+      "score": 0.61,
+      "surface": "dirt",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
+    },
+    {
+      "buildTags": [],
+      "carId": "1991-peugeot-205-rallye",
+      "categories": [
+        "meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-3a3eab1568",
+      "metaRank": 20,
       "name": "A Dirt OffMeta (52s Sekibe)",
       "observations": [
         {
@@ -28,10 +69,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.55,
       "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
       "tunerId": "sr1-rain"
     }
   ],

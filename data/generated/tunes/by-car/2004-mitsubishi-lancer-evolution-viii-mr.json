@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T19:21:38.881Z",
+  "generatedAt": "2026-12-02T16:09:36.878Z",
   "items": [
     {
       "buildTags": [
@@ -76,11 +76,14 @@
         "full-aero"
       ],
       "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-5fde02bb75",
+      "metaRank": 43,
       "name": "Dirt Full Aero V1",
       "observations": [
         {
@@ -100,10 +103,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "aions580pio"
     },
     {
@@ -186,12 +189,14 @@
       ],
       "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-c37c468857",
+      "metaRank": 43,
       "name": "A Dirt Purist",
       "observations": [
         {
@@ -211,10 +216,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "kapienpl"
     },
     {
@@ -223,12 +228,14 @@
       ],
       "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-ebff4e03b7",
+      "metaRank": 43,
       "name": "Purist Dirt",
       "observations": [
         {
@@ -248,19 +255,60 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "kcnaxii"
     },
     {
       "buildTags": [],
       "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-f43c3aef98",
+      "lapRefs": [
+        {
+          "time": "1:05.6",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:05.6 前中段加速快 弯速快 365后胎出弯很快",
+      "metaRank": 43,
+      "name": "A dirt AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 90,
+          "sourceId": "noa-miyako",
+          "tab": "a-dirt"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "dirt",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
+    },
+    {
+      "buildTags": [],
+      "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
       "id": "sc-136103240",
+      "metaRank": 43,
       "name": "A Dirt Allround",
       "observations": [
         {
@@ -270,11 +318,11 @@
           "tab": "horizon-6"
         }
       ],
-      "score": 0.446,
+      "score": 0.559,
       "shareCode": "136103240",
       "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "kapienpl"
     }
   ],

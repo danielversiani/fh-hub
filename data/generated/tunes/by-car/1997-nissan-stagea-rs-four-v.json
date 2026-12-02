@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T19:21:38.881Z",
+  "generatedAt": "2026-12-02T16:09:36.878Z",
   "items": [
     {
       "buildTags": [],
@@ -46,42 +46,78 @@
     {
       "buildTags": [],
       "carId": "1997-nissan-stagea-rs-four-v",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
       "confidence": 0.8,
       "credited": true,
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "fromMeta": true,
-      "id": "nc-77f8962e23",
+      "id": "nc-38aa4ca049",
       "lapRefs": [
         {
-          "time": "1:02.6",
+          "time": "1:05.9",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:05.9 加速有点一般 弯速不错",
+      "metaRank": 50,
+      "name": "A dirt AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 104,
+          "sourceId": "noa-miyako",
+          "tab": "a-dirt"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "dirt",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
+    },
+    {
+      "buildTags": [],
+      "carId": "1997-nissan-stagea-rs-four-v",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-d760b0b9aa",
+      "lapRefs": [
+        {
+          "time": "1:00.9",
           "track": "Shirakawa"
         }
       ],
-      "metaNotes": "白川02.6，强度能玩，注意重心转移，有R34前脸的瓦罐车那还说啥了",
-      "metaNotesI18n": {
-        "en": "Strong enough to play; mind the weight transfer. A wagon with an R34 face, need we say more?",
-        "pt-br": "Forte o bastante para jogar; atenção à transferência de peso. Uma perua com a frente do R34, precisa dizer mais?"
-      },
-      "metaRank": 163,
+      "metaNotes": "白川 1:00.9 中段加速还行 刹车容易锁死",
+      "metaRank": 123,
       "name": "A road AWD",
       "observations": [
         {
           "raw": {},
-          "row": 333,
+          "row": 251,
           "sourceId": "noa-miyako",
           "tab": "a-road"
         }
       ],
       "role": "allround",
-      "score": 0.488,
+      "score": 0.582,
       "surface": "road",
-      "tier": "t3",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tires": "rally",
-      "tunerId": "msr-sola"
+      "tunerId": "caigou-yyy"
     },
     {
       "buildTags": [
@@ -89,13 +125,14 @@
       ],
       "carId": "1997-nissan-stagea-rs-four-v",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "A",
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-e0b6063588",
-      "metaRank": 163,
+      "metaRank": 123,
       "name": "Purist No Kit",
       "observations": [
         {
@@ -115,9 +152,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.466,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "keerj"
     }

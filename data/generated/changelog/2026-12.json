@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T19:21:38.881Z",
+  "generatedAt": "2026-12-02T16:09:36.878Z",
   "items": [
     {
       "at": "2026-12-01T02:10:30.458Z",
@@ -603,6 +603,257 @@
       "kind": "added",
       "sourceId": "letzelu-shirakawa",
       "surface": "road"
+    },
+    {
+      "after": "t0.5",
+      "at": "2026-12-02T16:09:36.878Z",
+      "carId": "1991-peugeot-205-rallye",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|1991-peugeot-205-rallye|A|dirt",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "t1",
+      "at": "2026-12-02T16:09:36.878Z",
+      "carId": "1997-nissan-stagea-rs-four-v",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|1997-nissan-stagea-rs-four-v|A|dirt",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "t1.5",
+      "at": "2026-12-02T16:09:36.878Z",
+      "before": "t3",
+      "carId": "1997-nissan-stagea-rs-four-v",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|1997-nissan-stagea-rs-four-v|A|road",
+        "type": "meta-ranking"
+      },
+      "kind": "tier-up",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "t1",
+      "at": "2026-12-02T16:09:36.878Z",
+      "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|2004-mitsubishi-lancer-evolution-viii-mr|A|dirt",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "t1",
+      "at": "2026-12-02T16:09:36.878Z",
+      "carId": "2005-honda-nsx-r",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|2005-honda-nsx-r|A|road",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "t1",
+      "at": "2026-12-02T16:09:36.878Z",
+      "carId": "2008-mitsubishi-lancer-evolution-x-gsr",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|2008-mitsubishi-lancer-evolution-x-gsr|A|dirt",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "t1",
+      "at": "2026-12-02T16:09:36.878Z",
+      "before": "t3",
+      "carId": "2017-abarth-124-spider",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|2017-abarth-124-spider|B|dirt",
+        "type": "meta-ranking"
+      },
+      "kind": "tier-up",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "t1",
+      "at": "2026-12-02T16:09:36.878Z",
+      "before": "t0.5",
+      "carId": "2019-toyota-4runner-trd-pro",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|2019-toyota-4runner-trd-pro|B|cross-country",
+        "type": "meta-ranking"
+      },
+      "kind": "tier-down",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country"
+    },
+    {
+      "after": "t0.5",
+      "at": "2026-12-02T16:09:36.878Z",
+      "before": "t1",
+      "carId": "2021-bmw-m4-competition-coupe-welcome-pack",
+      "class": "S1",
+      "entity": {
+        "id": "noa-miyako|2021-bmw-m4-competition-coupe-welcome-pack|S1|road",
+        "type": "meta-ranking"
+      },
+      "kind": "tier-up",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "t0.5",
+      "at": "2026-12-02T16:09:36.878Z",
+      "carId": "2021-hyundai-i20-n",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|2021-hyundai-i20-n|A|dirt",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "A dirt AWD",
+      "at": "2026-12-02T16:09:36.878Z",
+      "carId": "1991-peugeot-205-rallye",
+      "class": "A",
+      "entity": {
+        "id": "nc-3842810b15",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "A dirt AWD",
+      "at": "2026-12-02T16:09:36.878Z",
+      "carId": "1997-nissan-stagea-rs-four-v",
+      "class": "A",
+      "entity": {
+        "id": "nc-38aa4ca049",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "A road AWD",
+      "at": "2026-12-02T16:09:36.878Z",
+      "carId": "2005-honda-nsx-r",
+      "class": "A",
+      "entity": {
+        "id": "nc-4dcc1076b3",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "at": "2026-12-02T16:09:36.878Z",
+      "before": "A road AWD",
+      "carId": "1997-nissan-stagea-rs-four-v",
+      "class": "A",
+      "entity": {
+        "id": "nc-77f8962e23",
+        "type": "tune"
+      },
+      "kind": "removed",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "A road AWD",
+      "at": "2026-12-02T16:09:36.878Z",
+      "carId": "2005-honda-nsx-r",
+      "class": "A",
+      "entity": {
+        "id": "nc-97ed904606",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "A dirt AWD",
+      "at": "2026-12-02T16:09:36.878Z",
+      "carId": "2021-hyundai-i20-n",
+      "class": "A",
+      "entity": {
+        "id": "nc-d4880f2200",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "A road AWD",
+      "at": "2026-12-02T16:09:36.878Z",
+      "carId": "1997-nissan-stagea-rs-four-v",
+      "class": "A",
+      "entity": {
+        "id": "nc-d760b0b9aa",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "A dirt AWD",
+      "at": "2026-12-02T16:09:36.878Z",
+      "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
+      "class": "A",
+      "entity": {
+        "id": "nc-f43c3aef98",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "A dirt AWD",
+      "at": "2026-12-02T16:09:36.878Z",
+      "carId": "2008-mitsubishi-lancer-evolution-x-gsr",
+      "class": "A",
+      "entity": {
+        "id": "nc-fe2675bf3b",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
     }
   ],
   "schemaVersion": 1

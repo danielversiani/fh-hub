@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T19:21:38.881Z",
+  "generatedAt": "2026-12-02T16:09:36.878Z",
   "items": [
     {
       "buildTags": [],
@@ -37,12 +37,23 @@
     {
       "buildTags": [],
       "carId": "2017-abarth-124-spider",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "B",
       "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "nc-109518c39e",
-      "metaRank": 57,
+      "lapRefs": [
+        {
+          "time": "1:10.6",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:10.6 弯速很快 加速比较一般 比较好控",
+      "metaRank": 30,
       "name": "B Dirt",
       "observations": [
         {
@@ -62,10 +73,12 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.466,
+      "role": "allround",
+      "score": 0.62,
       "surface": "dirt",
-      "tier": "t3",
+      "tier": "t1",
       "tierSource": "meta-table",
+      "tires": "offroad",
       "tunerId": "sr1-rain"
     },
     {
@@ -141,12 +154,14 @@
     {
       "buildTags": [],
       "carId": "2017-abarth-124-spider",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "B",
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-48a9d484d8",
-      "metaRank": 57,
+      "metaRank": 30,
       "name": "B Dirt AWD",
       "observations": [
         {
@@ -166,9 +181,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.466,
+      "score": 0.571,
       "surface": "dirt",
-      "tier": "t3",
+      "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "logikj"
     },
@@ -346,7 +361,9 @@
     {
       "buildTags": [],
       "carId": "2017-abarth-124-spider",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "B",
       "confidence": 0.85,
       "createdAt": "2026-07-23",
@@ -356,17 +373,17 @@
       "id": "sc-143586924",
       "lapRefs": [
         {
-          "time": "1:12.8",
+          "time": "1:10.6",
           "track": "Ine"
         }
       ],
-      "metaNotes": "伊根 1:12.8 弯速比较快 单后但是不会很推 比较好控",
-      "metaNotesI18n": {
-        "en": "Quite fast in corners; rear wing only, but does not understeer much. Easy to control.",
-        "pt-br": "Bem rápido nas curvas; só asa traseira, mas não sai muito de frente. Fácil de controlar."
-      },
-      "metaRank": 57,
+      "metaNotes": "伊根 1:10.6 弯速很快 加速比较一般 比较好控",
+      "metaRank": 30,
       "name": "B Dirt Girp",
+      "newerVersion": {
+        "date": "2026-12-02",
+        "sourceId": "noa-miyako"
+      },
       "observations": [
         {
           "raw": {},
@@ -376,10 +393,10 @@
         }
       ],
       "role": "allround",
-      "score": 0.505,
+      "score": 0.629,
       "shareCode": "143586924",
       "surface": "dirt",
-      "tier": "t3",
+      "tier": "t1",
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "caigou-yyy"
