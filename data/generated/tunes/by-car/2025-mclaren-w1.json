@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T19:21:38.881Z",
+  "generatedAt": "2026-12-03T18:13:09.672Z",
   "items": [
     {
       "buildTags": [
@@ -13,7 +13,7 @@
       "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-083e929179",
-      "metaRank": 13,
+      "metaRank": 14,
       "name": "jester",
       "observations": [
         {
@@ -28,7 +28,7 @@
             "Tuner": "Ax1435",
             "fill": "FF0070C0"
           },
-          "row": 2335,
+          "row": 2353,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -105,12 +105,12 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 31,
+      "metaRank": 33,
       "name": "S1 dirt AWD",
       "observations": [
         {
           "raw": {},
-          "row": 67,
+          "row": 71,
           "sourceId": "noa-miyako",
           "tab": "s1-dirt"
         }
@@ -122,6 +122,42 @@
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "kapienpl"
+    },
+    {
+      "buildTags": [],
+      "carId": "2025-mclaren-w1",
+      "categories": [
+        "meta"
+      ],
+      "class": "S2",
+      "confidence": 0.8,
+      "drivetrain": "AWD",
+      "id": "nc-686ab41127",
+      "metaRank": 14,
+      "name": "S2-Road V3",
+      "observations": [
+        {
+          "raw": {
+            "Car": "2025 McLaren W1",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "S2-Road V3",
+            "Tuner": "F1R Barcode",
+            "fill": "FF0070C0"
+          },
+          "row": 2351,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.616,
+      "surface": "road",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tunerId": "f1r-barcode"
     },
     {
       "buildTags": [],
@@ -163,7 +199,7 @@
             "Tuner": "LetzeLU",
             "fill": "FF7030A0"
           },
-          "row": 2330,
+          "row": 2348,
           "sourceId": "kleis",
           "tab": "fh6"
         },
@@ -234,7 +270,7 @@
             "Tuner": "WIL Eclipse",
             "fill": "FF7030A0"
           },
-          "row": 2332,
+          "row": 2350,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -312,7 +348,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 13,
+      "metaRank": 14,
       "name": "S2 48.3 Shirakawa Clean",
       "observations": [
         {
@@ -327,7 +363,7 @@
             "Tuner": "WIL Eclipse",
             "fill": "FF0070C0"
           },
-          "row": 2334,
+          "row": 2352,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -339,42 +375,6 @@
       "tierSource": "meta-table",
       "tires": "super-slick",
       "tunerId": "wil-eclipse"
-    },
-    {
-      "buildTags": [],
-      "carId": "2025-mclaren-w1",
-      "categories": [
-        "meta"
-      ],
-      "class": "S2",
-      "confidence": 0.8,
-      "drivetrain": "AWD",
-      "id": "nc-d8be300dde",
-      "metaRank": 13,
-      "name": "S2-Road V3",
-      "observations": [
-        {
-          "raw": {
-            "Car": "2025 McLaren W1",
-            "Comment": "",
-            "Design": "",
-            "Designer": "",
-            "Drivetrain": "AWD",
-            "Terrain": "Road",
-            "Tune": "S2-Road V3",
-            "Tuner": "ESV Barcode",
-            "fill": "FF0070C0"
-          },
-          "row": 2333,
-          "sourceId": "kleis",
-          "tab": "fh6"
-        }
-      ],
-      "score": 0.616,
-      "surface": "road",
-      "tier": "t0.5",
-      "tierSource": "meta-table",
-      "tunerId": "esv-barcode"
     },
     {
       "buildTags": [],
@@ -422,7 +422,7 @@
             "Tuner": "WIL Eclipse",
             "fill": "FF7030A0"
           },
-          "row": 2331,
+          "row": 2349,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -472,7 +472,7 @@
       "class": "S2",
       "confidence": 0.8,
       "id": "sc-601110628",
-      "metaRank": 13,
+      "metaRank": 14,
       "name": "S2 Handling-Allround",
       "observations": [
         {
@@ -499,7 +499,7 @@
       "confidence": 0.85,
       "createdAt": "2026-09-14",
       "id": "sc-659046251",
-      "metaRank": 13,
+      "metaRank": 14,
       "name": "S2 Road/Street Strong",
       "notes": "Provisional Strong pick with Meta potential; promising early Street results, but not enough breadth or dominance for Meta yet.",
       "observations": [

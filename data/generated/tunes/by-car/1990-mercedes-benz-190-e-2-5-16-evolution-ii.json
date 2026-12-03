@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T19:21:38.881Z",
+  "generatedAt": "2026-12-03T18:13:09.672Z",
   "items": [
     {
       "buildTags": [],
@@ -23,7 +23,7 @@
             "Tuner": "SR1 Rain",
             "fill": "FFFF0000"
           },
-          "row": 2383,
+          "row": 2403,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -56,7 +56,7 @@
             "Tuner": "ZVTCJAU",
             "fill": "FFFF0000"
           },
-          "row": 2384,
+          "row": 2404,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -70,11 +70,14 @@
     {
       "buildTags": [],
       "carId": "1990-mercedes-benz-190-e-2-5-16-evolution-ii",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-18c0d08bb0",
+      "metaRank": 59,
       "name": "Mafia boss v2.0",
       "observations": [
         {
@@ -89,15 +92,15 @@
             "Tuner": "Nomv1",
             "fill": "FFED7D31"
           },
-          "row": 443,
+          "row": 448,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "nomv1"
     },
     {
@@ -122,7 +125,7 @@
             "Tuner": "ShaggyScroll660",
             "fill": "FFFF0000"
           },
-          "row": 2382,
+          "row": 2402,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -155,7 +158,7 @@
             "Tuner": "Myra Driving",
             "fill": "FFFF0000"
           },
-          "row": 2386,
+          "row": 2406,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -188,7 +191,7 @@
             "Tuner": "Cast Haste",
             "fill": "FFFF0000"
           },
-          "row": 2381,
+          "row": 2401,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -205,12 +208,14 @@
       ],
       "carId": "1990-mercedes-benz-190-e-2-5-16-evolution-ii",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-64212797dc",
+      "metaRank": 59,
       "name": "Pure mafia",
       "observations": [
         {
@@ -225,25 +230,66 @@
             "Tuner": "Nomv1",
             "fill": "FFED7D31"
           },
-          "row": 444,
+          "row": 449,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "nomv1"
     },
     {
       "buildTags": [],
       "carId": "1990-mercedes-benz-190-e-2-5-16-evolution-ii",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-7aeae4688b",
+      "lapRefs": [
+        {
+          "time": "1:05.1",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:05.1 2.0版本没防滚架没解悬挂，手感会比较怪",
+      "metaRank": 59,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 122,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-hokaze"
+    },
+    {
+      "buildTags": [],
+      "carId": "1990-mercedes-benz-190-e-2-5-16-evolution-ii",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-bdb1fac8e0",
+      "metaRank": 59,
       "name": "Road 1.0",
       "observations": [
         {
@@ -258,15 +304,15 @@
             "Tuner": "NDL RB38",
             "fill": "FFED7D31"
           },
-          "row": 442,
+          "row": 447,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "ndl-rb38"
     },
     {
@@ -295,7 +341,7 @@
             "Tuner": "keerj",
             "fill": "FFFF0000"
           },
-          "row": 2385,
+          "row": 2405,
           "sourceId": "kleis",
           "tab": "fh6"
         }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T16:09:36.878Z",
+  "generatedAt": "2026-12-03T18:13:09.672Z",
   "items": [
     {
       "buildTags": [],
@@ -23,7 +23,7 @@
             "Tuner": "KapienPL",
             "fill": "FF7030A0"
           },
-          "row": 1292,
+          "row": 1306,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -73,7 +73,7 @@
             "Tuner": "LetzeLU",
             "fill": "FF7030A0"
           },
-          "row": 1294,
+          "row": 1308,
           "sourceId": "kleis",
           "tab": "fh6"
         },
@@ -110,7 +110,7 @@
       "buildTags": [],
       "carId": "2018-chevrolet-camaro-zl1-1le",
       "categories": [
-        "meta"
+        "off-meta"
       ],
       "class": "A",
       "confidence": 0.95,
@@ -129,7 +129,7 @@
         "en": "The best-feeling rally tire setup; very strong handling; recommended for circuits.",
         "pt-br": "O pneu de rali com a melhor sensação; muito forte nas curvas; recomendado para circuitos."
       },
-      "metaRank": 16,
+      "metaRank": 48,
       "name": "1959 Plymouth Atomic Punk Bubbletop",
       "observations": [
         {
@@ -144,15 +144,15 @@
             "Tuner": "K1Z Bard",
             "fill": "FFFF0000"
           },
-          "row": 1038,
+          "row": 1052,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
       "role": "allround",
-      "score": 0.665,
+      "score": 0.618,
       "surface": "road",
-      "tier": "t0.5",
+      "tier": "t1",
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "k1z-bard"
@@ -179,7 +179,7 @@
             "Tuner": "SR1 Rain",
             "fill": "FF7030A0"
           },
-          "row": 1293,
+          "row": 1307,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -194,14 +194,14 @@
       "buildTags": [],
       "carId": "2018-chevrolet-camaro-zl1-1le",
       "categories": [
-        "meta"
+        "off-meta"
       ],
       "class": "A",
       "confidence": 0.95,
       "drivetrain": "AWD",
       "engine": "8.4L V10 + Centri",
       "id": "nc-9b918be557",
-      "metaRank": 16,
+      "metaRank": 48,
       "name": "Road Allround Beast",
       "observations": [
         {
@@ -216,7 +216,7 @@
             "Tuner": "LetzeLU",
             "fill": "FFFF0000"
           },
-          "row": 1039,
+          "row": 1053,
           "sourceId": "kleis",
           "tab": "fh6"
         },
@@ -241,9 +241,9 @@
           "tab": "a700"
         }
       ],
-      "score": 0.705,
+      "score": 0.668,
       "surface": "road",
-      "tier": "t0.5",
+      "tier": "t1",
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "letzelu"
@@ -270,7 +270,7 @@
             "Tuner": "BluecarterEX",
             "fill": "FF7030A0"
           },
-          "row": 1291,
+          "row": 1305,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -285,7 +285,7 @@
       "buildTags": [],
       "carId": "2018-chevrolet-camaro-zl1-1le",
       "categories": [
-        "meta"
+        "off-meta"
       ],
       "class": "A",
       "confidence": 0.95,
@@ -305,20 +305,20 @@
         "en": "The best-feeling rally tire setup; very strong handling; recommended for circuits.",
         "pt-br": "O pneu de rali com a melhor sensação; muito forte nas curvas; recomendado para circuitos."
       },
-      "metaRank": 16,
+      "metaRank": 48,
       "name": "A road AWD",
       "observations": [
         {
           "raw": {},
-          "row": 35,
+          "row": 100,
           "sourceId": "noa-miyako",
           "tab": "a-road"
         }
       ],
       "role": "allround",
-      "score": 0.665,
+      "score": 0.618,
       "surface": "road",
-      "tier": "t0.5",
+      "tier": "t1",
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "msr-sam"
@@ -369,12 +369,12 @@
       "buildTags": [],
       "carId": "2018-chevrolet-camaro-zl1-1le",
       "categories": [
-        "meta"
+        "off-meta"
       ],
       "class": "A",
       "confidence": 0.95,
       "id": "sc-117544334",
-      "metaRank": 16,
+      "metaRank": 48,
       "name": "A Handling-Allround",
       "observations": [
         {
@@ -384,10 +384,10 @@
           "tab": "horizon-6"
         }
       ],
-      "score": 0.629,
+      "score": 0.591,
       "shareCode": "117544334",
       "surface": "road",
-      "tier": "t0.5",
+      "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "letzelu"
     },

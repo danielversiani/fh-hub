@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T19:21:38.881Z",
+  "generatedAt": "2026-12-03T18:13:09.672Z",
   "items": [
     {
       "buildTags": [],
@@ -25,12 +25,12 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 68,
+      "metaRank": 64,
       "name": "A road RWD",
       "observations": [
         {
           "raw": {},
-          "row": 140,
+          "row": 132,
           "sourceId": "noa-miyako",
           "tab": "a-road"
         }
@@ -56,7 +56,7 @@
       "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-5bca89ff5e",
-      "metaRank": 68,
+      "metaRank": 64,
       "name": "Purist",
       "observations": [
         {
@@ -71,7 +71,7 @@
             "Tuner": "SilvaSUPERBEE",
             "fill": "FFFF0000"
           },
-          "row": 1549,
+          "row": 1563,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -81,6 +81,39 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "silvasuperbee"
+    },
+    {
+      "buildTags": [],
+      "carId": "1973-ford-xb-falcon-gt",
+      "categories": [],
+      "class": "B",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-7dd641586a",
+      "name": "B Dirt (Low 57s Sekibe)",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1973 Ford XB Falcon GT",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "B Dirt (Low 57s Sekibe)",
+            "Tuner": "SR1 Rain",
+            "fill": "FFED7D31"
+          },
+          "row": 300,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "sr1-rain"
     },
     {
       "buildTags": [],

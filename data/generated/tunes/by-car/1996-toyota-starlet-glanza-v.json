@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T16:09:36.878Z",
+  "generatedAt": "2026-12-03T18:13:09.672Z",
   "items": [
     {
       "buildTags": [
@@ -29,12 +29,12 @@
             "Tuner": "major esus",
             "fill": "FFED7D31"
           },
-          "row": 621,
+          "row": 634,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.571,
+      "score": 0.44,
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
@@ -65,7 +65,7 @@
             "Tuner": "Rocklxd",
             "fill": "FFFF0000"
           },
-          "row": 2927,
+          "row": 2962,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -98,7 +98,7 @@
             "Tuner": "o NOMEL o",
             "fill": "FFED7D31"
           },
-          "row": 615,
+          "row": 628,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -131,7 +131,7 @@
             "Tuner": "KapienPL",
             "fill": "FF7030A0"
           },
-          "row": 2928,
+          "row": 2963,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -153,19 +153,13 @@
       "class": "B",
       "confidence": 0.8,
       "credited": true,
-      "difficulty": "very-easy",
+      "difficulty": "death",
       "drivetrain": "FWD",
       "id": "nc-1d67925cde",
-      "lapRefs": [
-        {
-          "time": "1:06.0",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川1:06.0",
+      "metaNotes": "阻力低后段好弯速高",
       "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
+        "en": "Low drag, strong top end and high cornering speed.",
+        "pt-br": "Pouco arrasto, bom fôlego no fim e curvas rápidas."
       },
       "metaRank": 75,
       "name": "B Road Powerbuild",
@@ -182,17 +176,17 @@
             "Tuner": "Noa Miyako",
             "fill": "FFED7D31"
           },
-          "row": 623,
+          "row": 636,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "role": "allround",
-      "score": 0.62,
+      "role": "power",
+      "score": 0.488,
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
-      "tires": "offroad",
+      "tires": "stock",
       "tunerId": "noa-miyako"
     },
     {
@@ -220,12 +214,12 @@
             "Tuner": "DRX Q3",
             "fill": "FFED7D31"
           },
-          "row": 619,
+          "row": 632,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.571,
+      "score": 0.44,
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
@@ -255,12 +249,12 @@
         "en": "The best high-power FWD on rally tires; can fight for the win. Easier throttle control than on drift tires, but a little slower in corners.",
         "pt-br": "O melhor tração dianteira potente com pneus de rali; dá para brigar. Mais fácil de controlar no acelerador que com pneus de drift, mas um pouco mais lento nas curvas."
       },
-      "metaRank": 109,
+      "metaRank": 105,
       "name": "A road FWD",
       "observations": [
         {
           "raw": {},
-          "row": 222,
+          "row": 214,
           "sourceId": "noa-miyako",
           "tab": "a-road"
         }
@@ -342,12 +336,12 @@
             "Tuner": "CTE seasons",
             "fill": "FFED7D31"
           },
-          "row": 617,
+          "row": 630,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.571,
+      "score": 0.44,
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
@@ -362,19 +356,13 @@
       "class": "B",
       "confidence": 0.8,
       "credited": true,
-      "difficulty": "very-easy",
+      "difficulty": "death",
       "drivetrain": "FWD",
       "id": "nc-b5a604827e",
-      "lapRefs": [
-        {
-          "time": "1:06.0",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川1:06.0",
+      "metaNotes": "阻力低后段好弯速高",
       "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
+        "en": "Low drag, strong top end and high cornering speed.",
+        "pt-br": "Pouco arrasto, bom fôlego no fim e curvas rápidas."
       },
       "metaRank": 75,
       "name": "B Road Grip Meta V1.2 Shirakawa 1:04.5",
@@ -391,17 +379,17 @@
             "Tuner": "Noa Miyako",
             "fill": "FFED7D31"
           },
-          "row": 622,
+          "row": 635,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "role": "allround",
-      "score": 0.62,
+      "role": "power",
+      "score": 0.488,
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
-      "tires": "offroad",
+      "tires": "stock",
       "tunerId": "noa-miyako"
     },
     {
@@ -429,12 +417,12 @@
             "Tuner": "CTE seasons",
             "fill": "FFED7D31"
           },
-          "row": 618,
+          "row": 631,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.571,
+      "score": 0.44,
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
@@ -468,12 +456,12 @@
             "Tuner": "K1Z Bard",
             "fill": "FFED7D31"
           },
-          "row": 620,
+          "row": 633,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.571,
+      "score": 0.44,
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
@@ -504,7 +492,7 @@
             "Tuner": "SR1 Rain",
             "fill": "FFED7D31"
           },
-          "row": 616,
+          "row": 629,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -582,12 +570,12 @@
             "Tuner": "SlowBakedPanda",
             "fill": "FFED7D31"
           },
-          "row": 624,
+          "row": 637,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.571,
+      "score": 0.44,
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
@@ -597,7 +585,7 @@
       "buildTags": [],
       "carId": "1996-toyota-starlet-glanza-v",
       "categories": [
-        "meta"
+        "off-meta"
       ],
       "class": "A",
       "confidence": 0.8,
@@ -617,20 +605,20 @@
         "en": "Low drag, strong top end and high cornering speed.",
         "pt-br": "Pouco arrasto, bom fôlego no fim e curvas rápidas."
       },
-      "metaRank": 33,
+      "metaRank": 104,
       "name": "A road FWD",
       "observations": [
         {
           "raw": {},
-          "row": 69,
+          "row": 212,
           "sourceId": "noa-miyako",
           "tab": "a-road"
         }
       ],
       "role": "power",
-      "score": 0.545,
+      "score": 0.488,
       "surface": "road",
-      "tier": "t0.5",
+      "tier": "t1",
       "tierSource": "meta-table",
       "tires": "drift",
       "tunerId": "noa-miyako"

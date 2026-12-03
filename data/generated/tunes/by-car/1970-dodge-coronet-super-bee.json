@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T19:21:38.881Z",
+  "generatedAt": "2026-12-03T18:13:09.672Z",
   "items": [
     {
       "buildTags": [],
@@ -66,7 +66,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 43,
+      "metaRank": 42,
       "name": "B Road Sprint",
       "observations": [
         {
@@ -81,7 +81,7 @@
             "Tuner": "Noa Miyako",
             "fill": "FFED7D31"
           },
-          "row": 272,
+          "row": 273,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -107,7 +107,7 @@
       "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-580cc9f4cc",
-      "metaRank": 55,
+      "metaRank": 50,
       "name": "Purist",
       "observations": [
         {
@@ -122,12 +122,12 @@
             "Tuner": "SilvaSUPERBEE",
             "fill": "FFFF0000"
           },
-          "row": 1103,
+          "row": 1117,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.571,
+      "score": 0.44,
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
@@ -142,33 +142,29 @@
       "class": "A",
       "confidence": 0.8,
       "credited": true,
-      "difficulty": "hard",
+      "difficulty": "death",
       "drivetrain": "RWD",
       "fromMeta": true,
       "id": "nc-5a3b6134be",
       "lapRefs": [
         {
-          "time": "1:00.7",
+          "time": "1:00.6",
           "track": "Shirakawa"
         }
       ],
-      "metaNotes": "白川1:00.7 超级推重比加魔法拐弯 涡轮在3000转起压 需要十分小心地控油 中高速图强势",
-      "metaNotesI18n": {
-        "en": "Huge power-to-weight and magic cornering. The turbo spools from 3000 rpm: be very careful with the throttle. Strong on medium and high-speed tracks.",
-        "pt-br": "Relação peso-potência absurda e curvas mágicas. O turbo enche a partir de 3000 rpm: controle o acelerador com muito cuidado. Forte em pistas de média e alta velocidade."
-      },
-      "metaRank": 62,
+      "metaNotes": "白川1:00.6 超级推重比加魔法拐弯 涡轮在3000转起压 需要十分小心地控油 中高速图强势",
+      "metaRank": 50,
       "name": "A road RWD",
       "observations": [
         {
           "raw": {},
-          "row": 128,
+          "row": 104,
           "sourceId": "noa-miyako",
           "tab": "a-road"
         }
       ],
       "role": "power",
-      "score": 0.526,
+      "score": 0.488,
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
@@ -230,7 +226,7 @@
       "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-7f818feb31",
-      "metaRank": 55,
+      "metaRank": 50,
       "name": "purist",
       "observations": [
         {
@@ -245,12 +241,12 @@
             "Tuner": "F1R Poproki",
             "fill": "FFFF0000"
           },
-          "row": 1102,
+          "row": 1116,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.571,
+      "score": 0.44,
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
@@ -264,9 +260,47 @@
       ],
       "class": "A",
       "confidence": 0.8,
+      "credited": true,
+      "difficulty": "death",
+      "drivetrain": "RWD",
+      "fromMeta": true,
+      "id": "nc-a49f04b69d",
+      "lapRefs": [
+        {
+          "time": "1:00.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:00.6 超级推重比加魔法拐弯 涡轮在3000转起压 需要十分小心地控油 中高速图强势",
+      "metaRank": 50,
+      "name": "A road RWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 104,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "power",
+      "score": 0.488,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "drift",
+      "tunerId": "msr-pyke"
+    },
+    {
+      "buildTags": [],
+      "carId": "1970-dodge-coronet-super-bee",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-b5084e2ead",
-      "metaRank": 55,
+      "metaRank": 50,
       "name": "AIO meta? | 1:00.711 Shirakawa",
       "observations": [
         {
@@ -281,12 +315,12 @@
             "Tuner": "DarkZ704",
             "fill": "FFFF0000"
           },
-          "row": 1101,
+          "row": 1115,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.571,
+      "score": 0.44,
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
@@ -305,7 +339,7 @@
       "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-cf2d5cdeaf",
-      "metaRank": 43,
+      "metaRank": 42,
       "name": "Purist",
       "observations": [
         {
@@ -320,7 +354,7 @@
             "Tuner": "DRX Q3",
             "fill": "FFED7D31"
           },
-          "row": 273,
+          "row": 274,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -355,12 +389,12 @@
         "en": "Good handling.",
         "pt-br": "Bom nas curvas."
       },
-      "metaRank": 45,
+      "metaRank": 44,
       "name": "B road RWD",
       "observations": [
         {
           "raw": {},
-          "row": 94,
+          "row": 92,
           "sourceId": "noa-miyako",
           "tab": "b-road"
         }
@@ -426,7 +460,7 @@
         "en": "Strong AWD car on rally tires; stable, easy to drive, works in any weather and copes with grass.",
         "pt-br": "Carro forte de tração integral com pneus de rali; estável, fácil de pilotar, serve para qualquer clima e aguenta grama."
       },
-      "metaRank": 55,
+      "metaRank": 52,
       "name": "A Allround",
       "observations": [
         {

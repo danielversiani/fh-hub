@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T19:21:38.881Z",
+  "generatedAt": "2026-12-03T18:13:09.672Z",
   "items": [
     {
       "buildTags": [
@@ -27,7 +27,7 @@
             "Tuner": "ZaZ490",
             "fill": "FFFF0000"
           },
-          "row": 3079,
+          "row": 3114,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -64,7 +64,7 @@
             "Tuner": "DRX Q3",
             "fill": "FFFF0000"
           },
-          "row": 3076,
+          "row": 3111,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -97,7 +97,7 @@
             "Tuner": "K1Z Bard",
             "fill": "FFFF0000"
           },
-          "row": 3078,
+          "row": 3113,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -130,7 +130,7 @@
             "Tuner": "Aeroplane7616",
             "fill": "FFFF0000"
           },
-          "row": 3074,
+          "row": 3109,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -140,6 +140,48 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "aeroplane7616"
+    },
+    {
+      "buildTags": [],
+      "carId": "2011-volkswagen-scirocco-r",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-6f78464466",
+      "lapRefs": [
+        {
+          "time": "1:06.0",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:06.0",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 106,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 217,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.582,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "noa-miyako"
     },
     {
       "buildTags": [],
@@ -163,7 +205,7 @@
             "Tuner": "DRX Q3",
             "fill": "FFFF0000"
           },
-          "row": 3075,
+          "row": 3110,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -196,7 +238,7 @@
             "Tuner": "IceFrice8724",
             "fill": "FFFF0000"
           },
-          "row": 3077,
+          "row": 3112,
           "sourceId": "kleis",
           "tab": "fh6"
         }

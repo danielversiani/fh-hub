@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T16:09:36.878Z",
+  "generatedAt": "2026-12-03T18:13:09.672Z",
   "items": [
     {
       "buildTags": [],
@@ -64,7 +64,7 @@
             "Tuner": "SR1 Rain",
             "fill": "FF7030A0"
           },
-          "row": 2816,
+          "row": 2849,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -100,7 +100,7 @@
             "Tuner": "ESV Lawrence",
             "fill": "FF7030A0"
           },
-          "row": 2818,
+          "row": 2853,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -139,7 +139,7 @@
             "Tuner": "DRX Q3",
             "fill": "FF7030A0"
           },
-          "row": 2819,
+          "row": 2854,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -233,7 +233,7 @@
             "Tuner": "VER Polaksz",
             "fill": "FF7030A0"
           },
-          "row": 2817,
+          "row": 2850,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -254,7 +254,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-4fa1b5d12d",
-      "metaRank": 22,
+      "metaRank": 23,
       "name": "S2 road",
       "observations": [
         {
@@ -269,7 +269,7 @@
             "Tuner": "IceFrice8724",
             "fill": "FF0070C0"
           },
-          "row": 2820,
+          "row": 2855,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -279,6 +279,42 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "icefrice8724"
+    },
+    {
+      "buildTags": [],
+      "carId": "1993-schuppan-962cr",
+      "categories": [
+        "meta"
+      ],
+      "class": "S1",
+      "confidence": 0.95,
+      "drivetrain": "AWD",
+      "id": "nc-661d33163c",
+      "metaRank": 37,
+      "name": "No Aero F6 Road | 14.9 Legend Island",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1993 Schuppan 962CR",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "No Aero F6 Road | 14.9 Legend Island",
+            "Tuner": "DRX Q3",
+            "fill": "FF7030A0"
+          },
+          "row": 2851,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.63,
+      "surface": "road",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tunerId": "drx-q3"
     },
     {
       "buildTags": [],
@@ -304,12 +340,12 @@
         "en": "Strong in fast corners; so-so brakes.",
         "pt-br": "Forte em curvas rápidas; freio mediano."
       },
-      "metaRank": 22,
+      "metaRank": 23,
       "name": "S2 road RWD",
       "observations": [
         {
           "raw": {},
-          "row": 48,
+          "row": 50,
           "sourceId": "noa-miyako",
           "tab": "s2-road"
         }
@@ -344,7 +380,7 @@
             "Tuner": "Fenrir3268",
             "fill": "FF7030A0"
           },
-          "row": 2814,
+          "row": 2847,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -354,6 +390,42 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "fenrir3268"
+    },
+    {
+      "buildTags": [],
+      "carId": "1993-schuppan-962cr",
+      "categories": [
+        "meta"
+      ],
+      "class": "S1",
+      "confidence": 0.95,
+      "drivetrain": "AWD",
+      "id": "nc-b409a4a4b9",
+      "metaRank": 37,
+      "name": "No Aero Stock Motor | 15.9 Legend Island",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1993 Schuppan 962CR",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "No Aero Stock Motor | 15.9 Legend Island",
+            "Tuner": "DRX Q3",
+            "fill": "FF7030A0"
+          },
+          "row": 2852,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.63,
+      "surface": "road",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tunerId": "drx-q3"
     },
     {
       "buildTags": [
@@ -437,7 +509,7 @@
             "Tuner": "LogikJ",
             "fill": "FF7030A0"
           },
-          "row": 2815,
+          "row": 2848,
           "sourceId": "kleis",
           "tab": "fh6"
         },
@@ -466,7 +538,7 @@
       "drivetrain": "AWD",
       "engine": "3.8 F6TT",
       "id": "sc-672518568",
-      "metaRank": 22,
+      "metaRank": 23,
       "name": "AWD Allround",
       "observations": [
         {

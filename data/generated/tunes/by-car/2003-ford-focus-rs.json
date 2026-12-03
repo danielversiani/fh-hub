@@ -1,18 +1,62 @@
 {
-  "generatedAt": "2026-12-01T19:21:38.881Z",
+  "generatedAt": "2026-12-03T18:13:09.672Z",
   "items": [
+    {
+      "buildTags": [],
+      "carId": "2003-ford-focus-rs",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "FWD",
+      "fromMeta": true,
+      "id": "nc-18e82f69a7",
+      "lapRefs": [
+        {
+          "time": "1:06.4",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:06.4",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 87,
+      "name": "B road FWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 179,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.517,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "k1z-bard"
+    },
     {
       "buildTags": [
         "purist"
       ],
       "carId": "2003-ford-focus-rs",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "FWD",
       "id": "nc-314ae492d4",
+      "metaRank": 87,
       "name": "Purist",
       "observations": [
         {
@@ -27,16 +71,138 @@
             "Tuner": "DRX Q3",
             "fill": "FFED7D31"
           },
-          "row": 307,
+          "row": 312,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.475,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "drx-q3"
+    },
+    {
+      "buildTags": [],
+      "carId": "2003-ford-focus-rs",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "FWD",
+      "fromMeta": true,
+      "id": "nc-591ba742b4",
+      "lapRefs": [
+        {
+          "time": "1:06.4",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:06.4",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 87,
+      "name": "B road FWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 179,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.517,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "noa-miyako"
+    },
+    {
+      "buildTags": [
+        "stock-look"
+      ],
+      "carId": "2003-ford-focus-rs",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "drivetrain": "FWD",
+      "id": "nc-7376cc3bf8",
+      "metaRank": 87,
+      "name": "FWD Stock Look | i4 Centri Update | 06.7 Shirakawa",
+      "observations": [
+        {
+          "raw": {
+            "Car": "2003 Ford Focus RS",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "FWD",
+            "Terrain": "Road",
+            "Tune": "FWD Stock Look | i4 Centri Update | 06.7 Shirakawa",
+            "Tuner": "DRX Q3",
+            "fill": "FFED7D31"
+          },
+          "row": 311,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.475,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tunerId": "drx-q3"
+    },
+    {
+      "buildTags": [],
+      "carId": "2003-ford-focus-rs",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-aa5f25d7a1",
+      "lapRefs": [
+        {
+          "time": "1:06.7",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:06.7",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 113,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 232,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.545,
+      "surface": "road",
+      "tier": "t2",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "noa-miyako"
     },
     {
       "buildTags": [],
@@ -60,7 +226,7 @@
             "Tuner": "DRX Q3",
             "fill": "FFFF0000"
           },
-          "row": 1588,
+          "row": 1605,
           "sourceId": "kleis",
           "tab": "fh6"
         }

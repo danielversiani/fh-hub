@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T16:09:36.878Z",
+  "generatedAt": "2026-12-03T18:13:09.672Z",
   "items": [
     {
       "buildTags": [],
@@ -23,12 +23,12 @@
         "en": "On stock suspension, mind the weight transfer; good feel.",
         "pt-br": "Com a suspensão de fábrica, cuidado com a transferência de peso; boa sensação."
       },
-      "metaRank": 168,
+      "metaRank": 170,
       "name": "A road AWD",
       "observations": [
         {
           "raw": {},
-          "row": 343,
+          "row": 347,
           "sourceId": "noa-miyako",
           "tab": "a-road"
         }
@@ -42,6 +42,44 @@
       "tunerId": "msr-sola"
     },
     {
+      "buildTags": [],
+      "carId": "2005-subaru-legacy-b4-2-0-gt",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-34eb750fc4",
+      "lapRefs": [
+        {
+          "time": "1:05.9",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:05.9 加速和弯速都还行 比较均衡",
+      "metaRank": 40,
+      "name": "A dirt AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 84,
+          "sourceId": "noa-miyako",
+          "tab": "a-dirt"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "dirt",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
+    },
+    {
       "buildTags": [
         "purist"
       ],
@@ -53,7 +91,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-68a1477f39",
-      "metaRank": 168,
+      "metaRank": 170,
       "name": "Purist Traffic Car",
       "observations": [
         {
@@ -68,7 +106,7 @@
             "Tuner": "NEPOSHA",
             "fill": "FFFF0000"
           },
-          "row": 2872,
+          "row": 2907,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -91,7 +129,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-74b05cd3f2",
-      "metaRank": 168,
+      "metaRank": 170,
       "name": "Purist",
       "observations": [
         {
@@ -106,7 +144,7 @@
             "Tuner": "K1Z Bard",
             "fill": "FFFF0000"
           },
-          "row": 2871,
+          "row": 2906,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -129,7 +167,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-c0b22e7af3",
-      "metaRank": 168,
+      "metaRank": 170,
       "name": "Purist",
       "observations": [
         {
@@ -144,7 +182,7 @@
             "Tuner": "scaans",
             "fill": "FFFF0000"
           },
-          "row": 2873,
+          "row": 2908,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -181,7 +219,7 @@
             "Tuner": "LogikJ",
             "fill": "FFED7D31"
           },
-          "row": 562,
+          "row": 575,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -218,7 +256,7 @@
             "Tuner": "AriettaJP",
             "fill": "FFED7D31"
           },
-          "row": 563,
+          "row": 576,
           "sourceId": "kleis",
           "tab": "fh6"
         }

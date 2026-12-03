@@ -1,6 +1,77 @@
 {
-  "generatedAt": "2026-12-02T16:09:36.878Z",
+  "generatedAt": "2026-12-03T18:13:09.672Z",
   "items": [
+    {
+      "buildTags": [],
+      "carId": "1980-subaru-brat-gl",
+      "categories": [],
+      "class": "B",
+      "confidence": 0.8,
+      "drivetrain": "AWD",
+      "id": "nc-06ec1c5b05",
+      "metaRank": 61,
+      "name": "Rear Aero Dirt(Shift@5.1K)Circuit T3+ Sunflower 05.1 M/C",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1980 Subaru Brat GL",
+            "Comment": "",
+            "Design": "HIKARI & NOZOMI",
+            "Designer": "Laranaraa",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "Rear Aero Dirt(Shift@5.1K)Circuit T3+ Sunflower 05.1 M/C",
+            "Tuner": "ZVTCJAU",
+            "fill": "FFED7D31"
+          },
+          "row": 558,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.466,
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "meta-table",
+      "tunerId": "zvtcjau"
+    },
+    {
+      "buildTags": [
+        "purist"
+      ],
+      "carId": "1980-subaru-brat-gl",
+      "categories": [
+        "purist"
+      ],
+      "class": "C",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-2ee7e69c31",
+      "name": "Purist C Dirt (M/C)",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1980 Subaru Brat GL",
+            "Comment": "",
+            "Design": "HOTWHEELS BRUMBY",
+            "Designer": "CarlMetro",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "Purist C Dirt (M/C)",
+            "Tuner": "TheDannny",
+            "fill": "FFFFC000"
+          },
+          "row": 81,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "thedannny"
+    },
     {
       "buildTags": [],
       "carId": "1980-subaru-brat-gl",
@@ -16,29 +87,25 @@
       "id": "nc-8a6e6af5c1",
       "lapRefs": [
         {
-          "time": "1:06.6",
+          "time": "1:05.7",
           "track": "Ine"
         }
       ],
-      "metaNotes": "伊根 1:06.6 前中段加速很快 弯速不错 小车比较灵活 整体比较好控 需要8500转换挡",
-      "metaNotesI18n": {
-        "en": "Strong low and mid-range acceleration and good cornering; small and nimble, easy to control. Shift at 8,500 rpm.",
-        "pt-br": "Acelera muito em baixa e média e é bom nas curvas; carro pequeno e ágil, fácil de controlar. Troque de marcha a 8.500 rpm."
-      },
-      "metaRank": 61,
+      "metaNotes": "伊根 1:05.7 前中段加速很快 高速弯弯速不错 虽然面板侧G不佳 但是实际弯速很不错",
+      "metaRank": 41,
       "name": "A dirt AWD",
       "observations": [
         {
           "raw": {},
-          "row": 127,
+          "row": 86,
           "sourceId": "noa-miyako",
           "tab": "a-dirt"
         }
       ],
       "role": "allround",
-      "score": 0.545,
+      "score": 0.62,
       "surface": "dirt",
-      "tier": "t2",
+      "tier": "t1",
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "caigou-yyy"

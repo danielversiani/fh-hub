@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T19:21:38.881Z",
+  "generatedAt": "2026-12-03T18:13:09.672Z",
   "items": [
     {
       "buildTags": [
@@ -27,7 +27,7 @@
             "Tuner": "KapienPL",
             "fill": "FFFF0000"
           },
-          "row": 1568,
+          "row": 1584,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -37,6 +37,183 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "kapienpl"
+    },
+    {
+      "buildTags": [],
+      "carId": "1992-ford-escort-rs-cosworth",
+      "categories": [],
+      "class": "A",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-423a4418ac",
+      "name": "A Dirt - BUFFED Strong All-Around (Takashiro Trail 2.01.9)",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1992 Ford Escort RS Cosworth",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "A Dirt - BUFFED Strong All-Around (Takashiro Trail 2.01.9)",
+            "Tuner": "Falken JP",
+            "fill": "FFFF0000"
+          },
+          "row": 1583,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "falken-jp"
+    },
+    {
+      "buildTags": [],
+      "carId": "1992-ford-escort-rs-cosworth",
+      "categories": [],
+      "class": "B",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-4f726a0b18",
+      "name": "ROAD T1",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1992 Ford Escort RS Cosworth",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "ROAD T1",
+            "Tuner": "Syokora996",
+            "fill": "FFED7D31"
+          },
+          "row": 308,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "syokora996"
+    },
+    {
+      "buildTags": [
+        "purist"
+      ],
+      "carId": "1992-ford-escort-rs-cosworth",
+      "categories": [
+        "purist"
+      ],
+      "class": "B",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-eedece614a",
+      "name": "Road Purist",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1992 Ford Escort RS Cosworth",
+            "Comment": "Purist",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "Road Purist",
+            "Tuner": "LogikJ",
+            "fill": "FFED7D31"
+          },
+          "row": 307,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "logikj"
+    },
+    {
+      "buildTags": [
+        "purist"
+      ],
+      "carId": "1992-ford-escort-rs-cosworth",
+      "categories": [
+        "purist"
+      ],
+      "class": "A",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-f4e837ac77",
+      "name": "Purist",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1992 Ford Escort RS Cosworth",
+            "Comment": "Purist",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "Purist",
+            "Tuner": "K1Z Suimin",
+            "fill": "FFFF0000"
+          },
+          "row": 1585,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "k1z-suimin"
+    },
+    {
+      "buildTags": [
+        "purist"
+      ],
+      "carId": "1992-ford-escort-rs-cosworth",
+      "categories": [
+        "purist"
+      ],
+      "class": "A",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-f92b22313b",
+      "name": "Dirty Purist",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1992 Ford Escort RS Cosworth",
+            "Comment": "Purist",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "Dirty Purist",
+            "Tuner": "Cast Haste",
+            "fill": "FFFF0000"
+          },
+          "row": 1582,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": null,
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "cast-haste"
     }
   ],
   "schemaVersion": 1

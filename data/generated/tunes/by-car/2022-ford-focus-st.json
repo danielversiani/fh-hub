@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T19:21:38.881Z",
+  "generatedAt": "2026-12-03T18:13:09.672Z",
   "items": [
     {
       "buildTags": [
@@ -14,7 +14,7 @@
       "confidence": 0.8,
       "drivetrain": "FWD",
       "id": "nc-0af6342c80",
-      "metaRank": 22,
+      "metaRank": 20,
       "name": "purist",
       "observations": [
         {
@@ -29,7 +29,7 @@
             "Tuner": "ZaZ490",
             "fill": "FFFF0000"
           },
-          "row": 1632,
+          "row": 1649,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -53,7 +53,7 @@
       "confidence": 0.8,
       "drivetrain": "FWD",
       "id": "nc-8b95988a8a",
-      "metaRank": 22,
+      "metaRank": 20,
       "name": "Purist",
       "observations": [
         {
@@ -68,7 +68,7 @@
             "Tuner": "DRX Q3",
             "fill": "FFFF0000"
           },
-          "row": 1631,
+          "row": 1648,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -103,12 +103,12 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 22,
+      "metaRank": 20,
       "name": "A road FWD",
       "observations": [
         {
           "raw": {},
-          "row": 47,
+          "row": 43,
           "sourceId": "noa-miyako",
           "tab": "a-road"
         }
@@ -134,7 +134,7 @@
       "confidence": 0.8,
       "drivetrain": "FWD",
       "id": "nc-b3390a9add",
-      "metaRank": 22,
+      "metaRank": 20,
       "name": "Purist RC",
       "observations": [
         {
@@ -149,7 +149,7 @@
             "Tuner": "AMS Carver",
             "fill": "FFFF0000"
           },
-          "row": 1630,
+          "row": 1647,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -164,12 +164,54 @@
       "buildTags": [],
       "carId": "2022-ford-focus-st",
       "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-e88d20c0dd",
+      "lapRefs": [
+        {
+          "time": "1:05.8",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:05.8",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 51,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 106,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "noa-miyako"
+    },
+    {
+      "buildTags": [],
+      "carId": "2022-ford-focus-st",
+      "categories": [
         "meta"
       ],
       "class": "A",
       "confidence": 0.8,
       "id": "sc-101694492",
-      "metaRank": 22,
+      "metaRank": 20,
       "name": "A Allround",
       "observations": [
         {

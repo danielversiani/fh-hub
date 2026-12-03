@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T19:21:38.881Z",
+  "generatedAt": "2026-12-03T18:13:09.672Z",
   "items": [
     {
       "buildTags": [
@@ -30,7 +30,7 @@
             "Tuner": "DRX Q3",
             "fill": "FFED7D31"
           },
-          "row": 164,
+          "row": 165,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -40,6 +40,42 @@
       "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "drx-q3"
+    },
+    {
+      "buildTags": [],
+      "carId": "1965-alfa-romeo-giulia-tz2",
+      "categories": [
+        "meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "drivetrain": "AWD",
+      "id": "nc-65eb8ede88",
+      "metaRank": 2,
+      "name": "Meta A Dirt Rally Susp",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1965 Alfa Romeo Giulia TZ2",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "Meta A Dirt Rally Susp",
+            "Tuner": "KapienPL",
+            "fill": "FFFF0000"
+          },
+          "row": 770,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.646,
+      "surface": "dirt",
+      "tier": "meta",
+      "tierSource": "meta-table",
+      "tunerId": "kapienpl"
     },
     {
       "buildTags": [],
@@ -108,7 +144,7 @@
             "Tuner": "SR1 Rain",
             "fill": "FFFF0000"
           },
-          "row": 757,
+          "row": 771,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -118,48 +154,6 @@
       "tier": "meta",
       "tierSource": "meta-table",
       "tunerId": "sr1-rain"
-    },
-    {
-      "buildTags": [],
-      "carId": "1965-alfa-romeo-giulia-tz2",
-      "categories": [
-        "meta"
-      ],
-      "class": "A",
-      "confidence": 0.8,
-      "credited": true,
-      "difficulty": "death",
-      "drivetrain": "RWD",
-      "fromMeta": true,
-      "id": "nc-868dbfdba0",
-      "lapRefs": [
-        {
-          "time": "58.9",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川58.9",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 7,
-      "name": "A road RWD",
-      "observations": [
-        {
-          "raw": {},
-          "row": 16,
-          "sourceId": "noa-miyako",
-          "tab": "a-road"
-        }
-      ],
-      "role": "power",
-      "score": 0.582,
-      "surface": "road",
-      "tier": "meta",
-      "tierSource": "meta-table",
-      "tires": "drift",
-      "tunerId": "msr-sam"
     },
     {
       "buildTags": [],
@@ -207,7 +201,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-adf8893578",
-      "metaRank": 21,
+      "metaRank": 23,
       "name": "Top Tier S1 Dirt",
       "observations": [
         {
@@ -222,7 +216,7 @@
             "Tuner": "SR1 Rain",
             "fill": "FF7030A0"
           },
-          "row": 1160,
+          "row": 1174,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -279,48 +273,6 @@
       "buildTags": [],
       "carId": "1965-alfa-romeo-giulia-tz2",
       "categories": [
-        "meta"
-      ],
-      "class": "A",
-      "confidence": 0.8,
-      "credited": true,
-      "difficulty": "death",
-      "drivetrain": "RWD",
-      "fromMeta": true,
-      "id": "nc-e0e4f24037",
-      "lapRefs": [
-        {
-          "time": "58.9",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川58.9",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 7,
-      "name": "A road RWD",
-      "observations": [
-        {
-          "raw": {},
-          "row": 16,
-          "sourceId": "noa-miyako",
-          "tab": "a-road"
-        }
-      ],
-      "role": "power",
-      "score": 0.582,
-      "surface": "road",
-      "tier": "meta",
-      "tierSource": "meta-table",
-      "tires": "drift",
-      "tunerId": "noa-miyako"
-    },
-    {
-      "buildTags": [],
-      "carId": "1965-alfa-romeo-giulia-tz2",
-      "categories": [
         "off-meta"
       ],
       "class": "S1",
@@ -345,7 +297,7 @@
         "en": "Brutal acceleration and great grip on rough surfaces.",
         "pt-br": "Aceleração brutal e muita aderência em piso ruim."
       },
-      "metaRank": 21,
+      "metaRank": 23,
       "name": "Dirt Sprint Meta Ine 01.8Clean/Sekibe 50.2Clean",
       "observations": [
         {

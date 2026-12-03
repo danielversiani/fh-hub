@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T19:21:38.881Z",
+  "generatedAt": "2026-12-03T18:13:09.672Z",
   "items": [
     {
       "buildTags": [
@@ -27,7 +27,7 @@
             "Tuner": "VER Korben",
             "fill": "FFFF0000"
           },
-          "row": 2463,
+          "row": 2484,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -64,7 +64,7 @@
             "Tuner": "AMS Carver",
             "fill": "FFFF0000"
           },
-          "row": 2460,
+          "row": 2481,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -101,7 +101,7 @@
             "Tuner": "DarkZ704",
             "fill": "FFFF0000"
           },
-          "row": 2462,
+          "row": 2483,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -138,7 +138,7 @@
             "Tuner": "KapienPL",
             "fill": "FFFF0000"
           },
-          "row": 2461,
+          "row": 2482,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -175,7 +175,7 @@
             "Tuner": "AIONS580Pio",
             "fill": "FFFF0000"
           },
-          "row": 2459,
+          "row": 2480,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -185,6 +185,41 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "aions580pio"
+    },
+    {
+      "buildTags": [
+        "stock-look"
+      ],
+      "carId": "2006-mitsubishi-lancer-evolution-ix-mr",
+      "categories": [],
+      "class": "B",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-6808d3aef2",
+      "name": "Stock Look | 06.9 Shirakawa",
+      "observations": [
+        {
+          "raw": {
+            "Car": "2006 Mitsubishi Lancer Evolution IX MR",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "Stock Look | 06.9 Shirakawa",
+            "Tuner": "DRX Q3",
+            "fill": "FFED7D31"
+          },
+          "row": 466,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "drx-q3"
     }
   ],
   "schemaVersion": 1

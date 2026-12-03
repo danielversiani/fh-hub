@@ -1,14 +1,17 @@
 {
-  "generatedAt": "2026-12-01T19:21:38.881Z",
+  "generatedAt": "2026-12-03T18:13:09.672Z",
   "items": [
     {
       "buildTags": [],
       "carId": "2023-bmw-m2-forza-edition",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-1f2e27664d",
+      "metaRank": 43,
       "name": "A Road Grip",
       "observations": [
         {
@@ -23,15 +26,15 @@
             "Tuner": "x R A P 7 U R 3 x",
             "fill": "FFFF0000"
           },
-          "row": 969,
+          "row": 983,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "x-r-a-p-7-u-r-3-x"
     },
     {
@@ -56,7 +59,7 @@
             "Tuner": "DRX Q3",
             "fill": "FF7030A0"
           },
-          "row": 1282,
+          "row": 1296,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -89,7 +92,7 @@
             "Tuner": "SR1 Rain",
             "fill": "FF7030A0"
           },
-          "row": 1279,
+          "row": 1293,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -122,7 +125,7 @@
             "Tuner": "Nomv1",
             "fill": "FF7030A0"
           },
-          "row": 1281,
+          "row": 1295,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -155,7 +158,7 @@
             "Tuner": "DRX Q3",
             "fill": "FF7030A0"
           },
-          "row": 1280,
+          "row": 1294,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -190,7 +193,7 @@
             "Tuner": "ESV Vini",
             "fill": "FF7030A0"
           },
-          "row": 1283,
+          "row": 1297,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -204,11 +207,14 @@
     {
       "buildTags": [],
       "carId": "2023-bmw-m2-forza-edition",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-8fc48181c7",
+      "metaRank": 43,
       "name": "A Allround Road",
       "observations": [
         {
@@ -223,16 +229,58 @@
             "Tuner": "ESV Lawrence",
             "fill": "FFFF0000"
           },
-          "row": 968,
+          "row": 982,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "esv-lawrence"
+    },
+    {
+      "buildTags": [],
+      "carId": "2023-bmw-m2-forza-edition",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-ca898e52f4",
+      "lapRefs": [
+        {
+          "time": "1:00.5",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:00.5",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 43,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 90,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-hokaze"
     },
     {
       "buildTags": [],
