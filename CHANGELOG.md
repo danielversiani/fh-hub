@@ -7,6 +7,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 ## [Não lançado]
 
 ### Corrigido
+- 2026-12-03: **Playlist nova sem entrar no site** (avisado pelo dono, na estreia da Série 8 "Horizon Holidays"). Eram dois atrasos somados:
+  - o forza.net ainda não tinha publicado a semana nova na tabela oficial (às 17:07 UTC, 2 h 37 min depois da virada, a página dizia "City Life - Spring … through December 3");
+  - o `sync` agendado "de hora em hora" roda só umas 3 vezes por dia no GitHub (8 h entre execuções em média) e estava havia 25 h sem rodar. Mesmo com o forza.net em dia, a semana nova podia levar um dia para chegar.
+
+  Agora, de 48 h antes do fim da semana até a semana nova aparecer, a execução do `sync` fica de vigia: lê a playlist do forza.net a cada 30 min, repete o sync completo a cada 2 h e começa sozinha a execução seguinte (`.github/scripts/sync.sh`, `pnpm playlist:watch`). No dia da virada, o site também passa para a semana nova às 14:30 UTC em vez de só no dia seguinte, quando a tabela já tem as datas dela. Ver [RUNBOOK §1b](docs/RUNBOOK.md#1b-a-playlist-nova-não-apareceu-no-site).
 - 2026-11-28: **App: caixas travando no OBS** (o dono viu as caixas "a uns 6 quadros por segundo" nas gravações):
   - o PNG de cada caixa é feito numa linha própria, com um codificador rápido, e a tela do app só copia a imagem;
   - cada página do OBS recebe todas as caixas por uma conexão só. O navegador abre no máximo 6 por endereço, e um preset com mais caixas deixava algumas paradas;

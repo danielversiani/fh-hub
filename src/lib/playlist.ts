@@ -1,5 +1,6 @@
 import type { EventTarget, PlaylistEvent } from '../../pipeline/schema/entities';
 import { slugify } from '../../pipeline/lib/text';
+import { WEEKLY_RESET_UTC } from '../../pipeline/normalize/playlist';
 import { formatNumber, t, tMaybe, type Locale, type MessageKey } from '../i18n';
 
 const RARITY_KEYS = new Set<string>(
@@ -93,4 +94,4 @@ export function requirementText(locale: Locale, event: PlaylistEvent): string {
 
 /** Approximate reset time of the weekly playlist (Thursday, ~14:30 UTC). */
 export const seasonEndsAt = (endsOn: string | undefined): string | undefined =>
-  endsOn ? `${endsOn}T14:30:00Z` : undefined;
+  endsOn ? `${endsOn}T${WEEKLY_RESET_UTC}` : undefined;

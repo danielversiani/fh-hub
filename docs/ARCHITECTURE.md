@@ -101,7 +101,9 @@ fh-hub/
 │  ├─ tracks/                    # modelo 3D das pistas (ADR-0021): scene3d.ts (pista, cenário, câmera) e guides.ts (checkpoints, linhas)
 │  ├─ telemetry3d/               # análise 3D das voltas (ADR-0025): cortina de telemetria em three.js; `pnpm app:viewer` gera o script que o app embute
 │  └─ content/guides/            # guias para iniciantes (ADR-0024): um .md por guia e idioma, cabeçalho validado em lib/guide-header.ts
-└─ .github/workflows/            # ci.yml, sync.yml, app.yml (⏳ deploy.yml, health.yml)
+└─ .github/
+   ├─ workflows/                 # ci.yml, sync.yml, app.yml (⏳ deploy.yml, health.yml)
+   └─ scripts/sync.sh            # o sync agendado: passadas, commit e a vigia da virada da playlist (§5)
 ```
 
 **Um único pacote** (não monorepo): menos configuração e mais fácil para quem herdar. O pipeline e o site compartilham os schemas de `pipeline/schema/`.
@@ -124,7 +126,7 @@ Cada fonte declarada em `data/sources.yaml` informa um **fetcher** (como baixar)
 
 **Boas maneiras com as fontes:**
 - `User-Agent` identificável (`fh-hub-sync/<versão> (+<url do site>)`).
-- No máximo 1 requisição/s por host; no máximo uma sincronização por hora.
+- No máximo 1 requisição/s por host; no máximo uma sincronização completa por hora. Exceção: perto da virada da playlist, só a página da playlist do forza.net (um arquivo) é lida a cada 30 min (§5).
 - Nunca enviar dados para as fontes, só leitura.
 
 Saída do ingest: registros brutos tipados por fonte, convertidos para uma forma comum (`SourceObservation`) com **proveniência**: `sourceId`, aba, número da linha e `fetchedAt`.
@@ -200,11 +202,11 @@ Se existir enriquecimento da IA válido para a semana (`data/curation/weekly/<se
 
 | Job | Quando | O que faz |
 |---|---|---|
-| `sync.yml`: fontes de tunes e meta | De hora em hora, no minuto 17 (fora do pico do minuto 0) | Ingest → curate das fontes Google e QQ |
-| `sync.yml`: playlist | A cada 6 h; de hora em hora às quintas, das 12:00 às 20:00 UTC | Detecta a nova season (a virada é às quintas, por volta de 14:30 UTC, a confirmar) |
+| `sync.yml` | Pedido de hora em hora, no minuto 17 (fora do pico do minuto 0). **Na prática o GitHub começa só umas 3 execuções por dia:** de 2026-11-08 a 2026-12-03, 8 h entre elas em média, às vezes mais de 20 h | Sync de todas as fontes públicas e commit em `data/` quando algo muda (`.github/scripts/sync.sh`) |
+| `sync.yml`: virada da playlist | De 48 h antes do fim da semana ao vivo até o forza.net publicar a semana nova (no máximo 7 dias depois do fim) | A execução não termina depois do sync: lê a playlist do forza.net a cada 30 min e repete o sync completo a cada 2 h. Perto do limite de 6 h de um job, ela mesma começa a próxima execução. A virada é às quintas, por volta de 14:30 UTC (`WEEKLY_RESET_UTC`, a confirmar). Regra em `playlistWatch` (`pipeline/normalize/playlist.ts`); `pnpm playlist:watch` diz se ela está valendo |
 | `ci.yml` | A cada PR e push na `main` | Lint, tipos, testes, `validate`, sync sobre fixtures e build |
 | `app.yml` | A cada PR e push na `main` que muda `app/` ou `src/telemetry3d/`, e a cada marca `app-v*` | Testes do app e os dois `.exe` como artefato; com a marca, a release do GitHub ([ADR-0025](adr/0025-app-de-overlays-no-jogo.md)) |
-| `deploy.yml` ⏳ | A cada push na `main`. Mudanças só de dados: no máximo 1 deploy a cada 2 h | Build do Astro + deploy no Cloudflare Pages (Fase 1) |
+| Deploy no Cloudflare (Workers Builds, ligado ao repositório) | A cada push na `main`, inclusive os commits de dados do sync | Build do Astro e publicação; o resultado aparece como a verificação "Workers Builds: forzapaddock" do commit. O `deploy.yml` com o limite de 1 deploy de dados a cada 2 h ([ADR-0012](adr/0012-hospedagem-cloudflare-pages.md)) ainda não existe ⏳ |
 | Rotina semanal do Claude | Quinta-feira, depois que a nova season for detectada | Lê as sugestões por regras e abre um PR com o enriquecimento ([ADR-0008](adr/0008-curadoria-regras-e-ia.md)) |
 | `health.yml` | Diário | Resume a saúde das fontes e alerta no Discord |
 
@@ -232,6 +234,7 @@ O limite de 1 deploy a cada 2 h existe porque o plano gratuito do Cloudflare Pag
 | Erro de identificação de carro (tune no carro errado) | Fuzzy só com limiar alto e restrição por marca; o resto vai para revisão humana |
 | Limite de builds do Cloudflare | Deploy limitado a 1 a cada 2 h para mudanças só de dados |
 | GitHub desativa workflows agendados após 60 dias sem atividade (repositórios públicos) | Os commits do bot contam como atividade; `health.yml` alerta se o sync parar |
+| GitHub atrasa ou pula execuções agendadas: o `sync` de hora em hora roda umas 3 vezes por dia | Na virada da playlist, a execução fica de vigia e começa a próxima sozinha (§5). As fontes de tunes seguem com cerca de 8 h de atraso médio. Resolveria um gatilho de fora do GitHub (ex.: um Cron Trigger do Cloudflare chamando o `workflow_dispatch`), mas ele exige um token do GitHub guardado no Cloudflare e um ADR |
 | Crescimento do repositório com commits de dados | Dados gerados têm poucos MB e diffs pequenos; reavaliar armazenamento externo (ex.: R2) se o repositório passar de 1 GB |
 
 ## 9. Índice de decisões

@@ -99,6 +99,81 @@ export function buildSeasons(playlist: RawPlaylist): PlaylistSeason[] {
   });
 }
 
+/**
+ * Approximate time of the weekly playlist change (Thursdays, ARCHITECTURE §5): a season dated
+ * "until December 3" is live until December 3 at this time.
+ */
+export const WEEKLY_RESET_UTC = '14:30:00Z';
+
+/** The moment a season date (`startsOn` or `endsOn`) turns over: that day at the weekly reset. */
+export const seasonBoundary = (date: string): number => Date.parse(`${date}T${WEEKLY_RESET_UTC}`);
+
+/**
+ * The season live at `now`. forza.net can take a while to switch after Thursday's change: once
+ * the season it names is over, the one whose dates cover `now` takes its place (owner,
+ * 2026-11-14). While forza.net has no row for the new week, the ended season is returned.
+ */
+export function liveSeason(
+  seasons: readonly PlaylistSeason[],
+  now: Date,
+): PlaylistSeason | undefined {
+  const flagged = seasons.find((s) => s.current);
+  const t = now.getTime();
+  if (!flagged?.endsOn || t < seasonBoundary(flagged.endsOn)) return flagged;
+  const next = seasons.find(
+    (s) =>
+      s.startsOn && s.endsOn && seasonBoundary(s.startsOn) <= t && t < seasonBoundary(s.endsOn),
+  );
+  return next ? { ...next, current: true } : flagged;
+}
+
+/** The scheduled sync starts checking forza.net for the next week this long before it is due. */
+export const WATCH_BEFORE_MS = 48 * 3_600_000;
+/** It stops after this long without a new week: by then forza.net has probably changed. */
+export const WATCH_AFTER_MS = 7 * DAY;
+
+export interface PlaylistWatch {
+  watch: boolean;
+  reason: string;
+}
+
+const utc = (ms: number) => `${new Date(ms).toISOString().slice(0, 16).replace('T', ' ')} UTC`;
+
+/**
+ * Whether the scheduled sync should keep checking forza.net for the next playlist week
+ * (.github/workflows/sync.yml): from 48 h before the live season ends until forza.net
+ * publishes the next one, for at most 7 days after. GitHub starts the hourly schedule only a
+ * few times a day, so without this the new week could reach the site a day late.
+ */
+export function playlistWatch(seasons: readonly PlaylistSeason[], now: Date): PlaylistWatch {
+  const live = liveSeason(seasons, now);
+  if (!live?.endsOn) return { watch: false, reason: 'the live season is unknown' };
+  const end = seasonBoundary(live.endsOn);
+  const t = now.getTime();
+  if (t < end - WATCH_BEFORE_MS) {
+    return {
+      watch: false,
+      reason: `${live.id} ends ${utc(end)}; watching from ${utc(end - WATCH_BEFORE_MS)}`,
+    };
+  }
+  if (t < end) {
+    return {
+      watch: true,
+      reason: `${live.id} ends ${utc(end)}; checking forza.net for the next week`,
+    };
+  }
+  if (t - end <= WATCH_AFTER_MS) {
+    return {
+      watch: true,
+      reason: `${live.id} ended ${utc(end)}; the next week is not on forza.net yet`,
+    };
+  }
+  return {
+    watch: false,
+    reason: `${live.id} ended ${utc(end)} and forza.net still has no next week; check the source (RUNBOOK §1b)`,
+  };
+}
+
 export type EventCategory =
   | 'championship'
   | 'trial'
