@@ -119,7 +119,7 @@ O projeto já tem um programa para Windows, o Forza Paddock Recorder (`tools/rec
 ## Atualizações
 
 - **2026-11-26, análise 3D das voltas** (pedido do dono, com uma imagem de referência de telemetria de simulador): um gráfico em 3D da pista com uma "cortina" ao longo da borda. A altura e a cor da cortina mostram um canal da volta: pedais, equilíbrio, giro, guinada, pneus dianteiros, pneus traseiros e velocidade. A volta A é preenchida e contornada em azul; a volta B, para comparar, é contornada em laranja.
-  - **Gravador da versão pública (item 3):** o app guarda toda volta ou corrida terminada, com todos os canais a cada cerca de 2 m, só no PC do jogador. Ficam as 200 mais recentes.
+  - **Gravador da versão pública (item 3):** o app guarda toda volta ou corrida terminada, com todos os canais a cada cerca de 2 m, só no PC do jogador. Ficavam só as 200 mais recentes; desde 2026-11-30, ficam todas, até o jogador apagar (veja abaixo).
   - **Uma página para o app e o site:** o gráfico é uma página em TypeScript com three.js (`src/telemetry3d/`), que o site já usa. O app mostra essa página numa janela própria com o WebView2, o navegador embutido do Windows. O site pode usar a mesma página depois.
   - **WebView2:** já vem no Windows 11 e chega ao Windows 10 com o Edge. Se faltar, o app oferece a página para instalar. As DLLs dele e o script da página vão dentro do `.exe`, que passa a ter cerca de 2 MB e continua sendo um arquivo só.
   - **Nada sai do PC:** a página recebe as voltas do próprio app por mensagens e não carrega nada da internet.
@@ -151,9 +151,20 @@ O projeto já tem um programa para Windows, o Forza Paddock Recorder (`tools/rec
   - **Versão Colaborador (item 3, etapa 5):** é um `.exe` à parte (`ForzaPaddockColaborador.exe`, feito com `-p:Edition=Collaborator`). A versão pública nem compila o código de envio (`Collab/`), então continua sem enviar nada.
   - **Como a Colaborador envia:**
     - a pessoa cola o código de convite que recebeu do dono, na página Voltas;
-    - em cada volta da lista aparece "Enviar";
+    - em cada volta da lista aparece "Enviar" (e, desde o mesmo dia, também na análise 3D);
     - antes de enviar, ela diz se é a sua volta ou um benchmark (em cima da linha do jogo) e pode escrever uma observação;
     - a volta vai para o site ([ADR-0021](0021-pistas-pela-telemetria.md), etapa 5) e fica marcada como enviada.
   - **O que não vai:** nada da tela, do save ou do PC, e nada é enviado sozinho.
   - **Ainda não entram na Colaborador:** as notas de pista e a tabela de carros aprendida (item 5).
+- **2026-11-30, todas as voltas gravadas** (pedido do dono, depois de gravar uma volta de benchmark em cada circuito): o app guardava só as 200 voltas mais recentes e apagava as outras sem avisar, e a página Voltas só mostrava 15.
+  - **Só o jogador apaga:** o limite de 200 saiu. Cada volta ocupa cerca de 180 KB, então mil voltas dão uns 180 MB.
+  - **Página Voltas:** mostra todas, por pista, com filtros, favoritas e a melhor de cada carro. "Limpar voltas" apaga as que não forem favoritas nem a melhor de cada carro em cada pista (o jogador escolhe o que fica), mostra antes quantas vão e pede confirmação.
+  - **Análise 3D:** ganhou os mesmos botões: favorita, apagar e, só na Colaborador, enviar. A página só pede: quem pergunta, apaga e envia é o app. A versão pública continua sem código de envio.
+- **2026-12-01, caixas de tunes e de notas piscando** (visto pelo dono na escolha de carros e de tunes):
+  - **Causa:** o app pintava de preto as próprias caixas antes de ler a tela. Com uma caixa em cima do nome do carro ou do tune, como no preset "Padrão", ele não lia mais nada e escondia a caixa. Aí lia a tela de novo, e a caixa voltava. Reproduzido com os prints do dono.
+  - **O jogo é lido por trás das caixas:** só no instante da cópia, o app pede ao Windows para deixar as próprias janelas fora da captura (`WDA_EXCLUDEFROMCAPTURE`, do Windows 10 2004 em diante) e depois desfaz. As caixas continuam aparecendo nos prints. Uma gravação da tela inteira pode perdê-las por alguns quadros nos menus, e a fonte "Navegador" do OBS não muda. Só as janelas do app são alteradas, nada do jogo.
+  - **Menos leituras:** o OCR roda quando algo muda fora das caixas e, no máximo, a cada 3 segundos com a tela parada. Antes, rodava a cada segundo.
+  - **Uma leitura ruim não esconde mais a caixa:** depois dela, o app lê de novo logo em seguida e só esconde na segunda falha seguida. Ao dirigir ou trocar de janela, as caixas somem na hora, como antes.
+  - **Onde o Windows não permite:** as caixas continuam pintadas de preto, e o que foi lido antes de elas aparecerem vale enquanto o resto da tela não mudar.
+  - **Descartado:** deixar as caixas sempre fora das capturas (elas sumiriam dos prints e das gravações da tela) e copiar a janela do jogo em vez da tela (mexeria com a janela dele).
 - **2026-11-28, caixa de fundo e gravação de voltas** (pedidos do dono): as caixas ganharam opções de fundo (caixa, sombra ou nada, com opacidade e borda). As voltas da análise 3D passaram a ser guardadas só enquanto o jogador grava (botão ou atalho global do Windows), e podem ser apagadas no app.

@@ -33,6 +33,15 @@ namespace ForzaPaddock.App.Ui
     {
     }
 
+    /// <summary>
+    /// An option, or a row of a list: a thin line sets it apart from the next one, to follow it from
+    /// its name on the left to its value on the right in a wide window (owner, 2026-11-30).
+    /// </summary>
+    internal interface IRuled
+    {
+        bool Ruled { get; }
+    }
+
     /// <summary>Double-buffered panel painted by the app, on the colour of what is behind it.</summary>
     internal class Surface : Panel
     {
@@ -44,10 +53,15 @@ namespace ForzaPaddock.App.Ui
     }
 
     /// <summary>Children one under another, full width, in the order added. Its height follows them.</summary>
-    internal class Stack : Surface, IMeasure
+    internal class Stack : Surface, IMeasure, IRuled
     {
         private readonly List<Control> _items = new List<Control>();
         private readonly HashSet<Control> _hidden = new HashSet<Control>();
+        /// <summary>Where the lines between options go.</summary>
+        private List<int> _rules = new List<int>();
+
+        /// <summary>The stack itself is one of its parent's rows (a list among options).</summary>
+        public bool Ruled { get; set; }
 
         public int Gap { get; set; } = Theme.S(12);
 
@@ -102,13 +116,33 @@ namespace ForzaPaddock.App.Ui
             var inner = ClientSize.Width - Padding.Horizontal;
             if (inner <= 0) return;
             var y = Padding.Top + HeaderHeight(inner);
+            var rules = new List<int>();
+            Control? previous = null;
             foreach (var c in _items)
             {
                 if (_hidden.Contains(c)) continue;
                 var h = Sizing.HeightFor(c, inner);
                 c.SetBounds(Padding.Left, y, inner, h);
+                // In the middle of the gap between two options.
+                if (h > 0 && previous is IRuled a && a.Ruled && c is IRuled b && b.Ruled) rules.Add(y - (Gap + 1) / 2);
+                if (h > 0) previous = c;
                 y += h + Gap;
             }
+            if (rules.SequenceEqual(_rules)) return;
+            _rules = rules;
+            Invalidate();
+        }
+
+        protected void PaintRules(Graphics g)
+        {
+            using (var b = new SolidBrush(Theme.Border))
+                foreach (var y in _rules) g.FillRectangle(b, Padding.Left, y, ClientSize.Width - Padding.Horizontal, Math.Max(1, Theme.S(1)));
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            base.OnPaint(e);
+            PaintRules(e.Graphics);
         }
     }
 
@@ -227,13 +261,17 @@ namespace ForzaPaddock.App.Ui
                 y += Theme.S(2);
                 TextRenderer.DrawText(g, Description, Theme.Body(9f), new Rectangle(x, y, width, DescriptionHeight(width)), Theme.Muted, TextFormatFlags.WordBreak | TextFormatFlags.NoPadding);
             }
+            PaintRules(g);
         }
     }
 
     /// <summary>Children side by side; a child marked to fill takes the room left. Centred vertically.</summary>
-    internal sealed class Row : Surface, IMeasure
+    internal sealed class Row : Surface, IMeasure, IRuled
     {
         private readonly List<(Control control, bool fill)> _items = new List<(Control, bool)>();
+
+        /// <summary>A row of a list, set apart from the next by a thin line.</summary>
+        public bool Ruled { get; set; }
 
         public int Gap { get; set; } = Theme.S(8);
 
@@ -527,10 +565,12 @@ namespace ForzaPaddock.App.Ui
     }
 
     /// <summary>A setting that is on or off: its name and what it does, and a switch on the right.</summary>
-    internal sealed class Toggle : Control, IMeasure
+    internal sealed class Toggle : Control, IMeasure, IRuled
     {
         private bool _checked;
         private bool _hover;
+
+        public bool Ruled => true;
 
         public Toggle(string text, string description = "", bool value = false)
         {
@@ -795,9 +835,23 @@ namespace ForzaPaddock.App.Ui
             Width = PreferredWidth;
         }
 
-        private int ItemWidth => Theme.S(88);
+        private int _room = int.MaxValue;
+
+        /// <summary>
+        /// Each page's slot: 88 px, narrower when the window cannot hold them all (nine pages since the
+        /// controller lab of 2026-12-02 did not fit the narrowest window, 760 px). Labels end with "…".
+        /// </summary>
+        private int ItemWidth => Math.Max(Theme.S(60), Math.Min(Theme.S(88), (_room - Theme.S(16) - Theme.CardShadow) / Math.Max(1, _items.Count)));
 
         public int PreferredWidth => _items.Count * ItemWidth + Theme.S(16) + Theme.CardShadow;
+
+        /// <summary>The widest the bar may be (the window's width less a margin).</summary>
+        public void FitTo(int room)
+        {
+            if (room == _room) return;
+            _room = room;
+            Invalidate();
+        }
 
         public void Select(string key)
         {

@@ -140,14 +140,27 @@ namespace ForzaPaddock.App.Collab
 
         [DataMember(Order = 1)] public List<Entry> Laps = new List<Entry>();
 
-        private static string FilePath => Path.Combine(Paths.Root, "collab-sent.json");
+        /// <summary>On their way now (not kept in the file).</summary>
+        public HashSet<string> Sending { get; private set; } = new HashSet<string>();
 
-        public static SentLaps Load()
+        /// <summary>"lap" or "benchmark" for a lap already sent, "sending" meanwhile, "" otherwise.</summary>
+        public string StateOf(string file) => Sending.Contains(file) ? "sending" : Find(file)?.Kind ?? "";
+
+        /// <summary>The reader does not run the initialisers above.</summary>
+        [OnDeserialized]
+        private void Ready(StreamingContext context) => Sending = new HashSet<string>();
+
+        private string _path = "";
+
+        /// <param name="lapsFolder">The list is kept beside this folder (a copy of the laps has its own).</param>
+        public static SentLaps Load(string lapsFolder)
         {
-            var text = Paths.ReadText(FilePath);
-            var sent = text == null ? null : Json.Read<SentLaps>(text);
-            if (sent != null && sent.Laps == null) sent.Laps = new List<Entry>();
-            return sent ?? new SentLaps();
+            var path = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(lapsFolder))!, "collab-sent.json");
+            var text = Paths.ReadText(path);
+            var sent = (text == null ? null : Json.Read<SentLaps>(text)) ?? new SentLaps();
+            if (sent.Laps == null) sent.Laps = new List<Entry>();
+            sent._path = path;
+            return sent;
         }
 
         public Entry? Find(string file) => Laps.Find(e => e.File == file);
@@ -156,7 +169,14 @@ namespace ForzaPaddock.App.Collab
         {
             Laps.RemoveAll(e => e.File == file);
             Laps.Add(new Entry { File = file, Kind = kind, Id = id, SentAt = DateTime.UtcNow.ToString("o", CultureInfo.InvariantCulture) });
-            Paths.WriteText(FilePath, Json.Write(this));
+            try
+            {
+                Paths.WriteText(_path, Json.Write(this));
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            {
+                // It was sent: the lists say so until the app closes.
+            }
         }
     }
 }

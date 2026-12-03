@@ -12,6 +12,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   - o `sync` agendado "de hora em hora" roda só umas 3 vezes por dia no GitHub (8 h entre execuções em média) e estava havia 25 h sem rodar. Mesmo com o forza.net em dia, a semana nova podia levar um dia para chegar.
 
   Agora, de 48 h antes do fim da semana até a semana nova aparecer, a execução do `sync` fica de vigia: lê a playlist do forza.net a cada 30 min, repete o sync completo a cada 2 h e começa sozinha a execução seguinte (`.github/scripts/sync.sh`, `pnpm playlist:watch`). No dia da virada, o site também passa para a semana nova às 14:30 UTC em vez de só no dia seguinte, quando a tabela já tem as datas dela. Ver [RUNBOOK §1b](docs/RUNBOOK.md#1b-a-playlist-nova-não-apareceu-no-site).
+- 2026-12-01: **App: caixas de tunes e de notas piscando nos menus** (apontado pelo dono; [ADR-0025](docs/adr/0025-app-de-overlays-no-jogo.md)): uma caixa em cima do nome do carro ou do tune escondia o que o app precisa ler. Agora o app lê o jogo por trás das próprias caixas. Também lê menos vezes quando nada muda e só esconde a caixa depois de duas leituras ruins seguidas. Falta conferir no jogo.
+- 2026-11-30: **App: voltas antigas apagadas sem avisar** ([ADR-0025](docs/adr/0025-app-de-overlays-no-jogo.md)): a cada volta gravada, o app apagava as mais antigas e guardava só as 200 mais recentes. Agora ele guarda todas, e só o jogador apaga. A 0.1.0-beta.1 ainda tem esse limite.
+- 2026-11-30: **App: caixas distorcidas no OBS em cenas 21:9** (apontado pelo dono, com uma cena de 3440 × 1440):
+  - **tamanhos novos** em "Tamanho da cena do OBS": 2560 × 1080, 3440 × 1440 e 3840 × 1600 (21:9), e 3840 × 1080 e 5120 × 1440 (32:9), além dos 16:9;
+  - **a página do OBS nunca estica uma caixa:** com o tamanho errado no app, ela mantém a forma e continua do mesmo lado da tela. Antes, a barra de delta e o velocímetro ficavam 34% mais largos numa cena 21:9 com um tamanho 16:9;
+  - **a imagem da tela** só vai para o OBS quando tem a mesma proporção; senão, a caixa é desenhada de novo.
 - 2026-11-28: **App: caixas travando no OBS** (o dono viu as caixas "a uns 6 quadros por segundo" nas gravações):
   - o PNG de cada caixa é feito numa linha própria, com um codificador rápido, e a tela do app só copia a imagem;
   - cada página do OBS recebe todas as caixas por uma conexão só. O navegador abre no máximo 6 por endereço, e um preset com mais caixas deixava algumas paradas;
@@ -111,6 +117,42 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   - 2026-11-26: o dono conferiu no jogo as corridas de asfalto (todas iguais à fonte). Entram o Nissan GT-R 2012 no Narai-Juku e no Satta Sprint, o Corvette Stingray 2020 como primeira opção no Ito Sprint e o Viper com o tune do LetzeLU no Hokubu Circuit; "Track Life" passa a ser só os tipos "Track"; o guia diz que corrida sem classe aceita qualquer classe, que as corridas de rua não têm restrição de carro e que os touge só travam a classe.
 
 ### Adicionado
+- 2026-12-03: **App: vibrações de escorregamento no estilo do Race Element e gravação do Race Element** (pedido do dono; [ADR-0026](docs/adr/0026-gatilhos-e-vibracao-do-dualsense.md)):
+  - **as vibrações de escorregamento:** o pulso do freio e o tremor da patinagem viraram vibrações que fazem o que o Race Element faz, medido na gravação do dono:
+    - usam o escorregamento total do pneu (freada e curva juntas);
+    - começam antes do limite (25% dele na dianteira ou na traseira);
+    - ficam mais rápidas com a soma dos dois eixos: de 3 a 87 Hz no freio e de 6 a 96 Hz no acelerador.
+
+    Na gravação, ligam e desligam como o Race Element em 100% dos pacotes, com a frequência a 2 ou 3 Hz da dele. Cada uma tem na página: onde começa em cada eixo, onde chega à frequência máxima, as duas frequências, a intensidade e o pedal mínimo;
+  - **gravar o Race Element:** um cartão novo põe o app no meio, entre o Race Element e o DSX. Ele repassa tudo sem mudar o que o jogador sente e anota cada comando com a telemetria, para refazer e comparar os efeitos. O jogador troca a porta do DSX no Race Element para 6970 enquanto grava;
+  - o `--preview` agora tira uma imagem por tela nas páginas muito longas.
+
+  O dono gravou 13 minutos; a gravação guardava cada resposta do DSX e encheu os 200 MB, então agora guarda a resposta só quando ela muda. Falta o teste A/B no jogo.
+- 2026-12-03: **App: efeitos ao vivo no DualSense** (etapa 2, aprovada pelo dono; [ADR-0026](docs/adr/0026-gatilhos-e-vibracao-do-dualsense.md), agora aceita). Com **Efeitos ao vivo** ligado na página Controle, o controle segue o carro pela telemetria:
+  - **L2:** peso do freio e um pulso quando a roda trava ou o ABS age;
+  - **R2:** peso leve, tremor quando a roda de tração patina e zumbido no limitador;
+  - **corpo do controle:** zebras e bordas do lado delas, poças e batidas;
+  - **opções desligadas no começo:** a troca de marcha e o ronco do motor, pedido do dono;
+  - **asfalto liso não vibra**, também pedido do dono.
+
+  Cada efeito tem liga/desliga e força, tudo salvo. O interruptor começa desligado.
+
+  **Aviso de troca e ajuste fino** (segundo teste do dono):
+  - o zumbido no limitador virou um aviso de troca no ponto ideal, aprendido por carro, no R2, no corpo ou nos dois;
+  - cada efeito que vibra ganhou frequência, além da força;
+  - um botão por efeito o toca fora da pista;
+  - a página mostra o que o app mandou para os gatilhos com o carro andando e avisa para desligar os efeitos de gatilho do próprio jogo, que podem apagar os do app.
+
+  **Freio progressivo:** depois do primeiro teste no jogo, em que o dono sentiu o freio "fixo num ponto pré-determinado", o peso do freio virou uma curva até o "peso no fim do curso", com um ajuste de "Curva progressiva", também no laboratório. O peso padrão subiu para 75%. Os gatilhos ficam livres nos menus, nas pausas, após 2 s sem telemetria e ao fechar, e a página avisa se o DSX está aberto. Falta testar no jogo.
+- 2026-12-02: **App: laboratório do controle DualSense** (pedido do dono; [ADR-0026](docs/adr/0026-gatilhos-e-vibracao-do-dualsense.md), proposta): a página nova **Controle** testa, fora do jogo, efeitos nos gatilhos L2 e R2 (freio que endurece, parede no ponto de travar, ABS, patinagem, peso no acelerador) e oito amostras de vibração do corpo, com força e intensidade. O app só escreve no controle quando o jogador aperta um botão e mexe só nos gatilhos; a vibração do corpo toca como som nos canais 3 e 4, só pelo cabo. Inclui o passo a passo do teste sem o DSX e `--pad-probe`, que procura o controle sem escrever nele. A barra de páginas agora estreita as vagas para caber na janela mais estreita. Testado pelo dono em 2026-12-03 com o DualSense Edge pelo USB: gatilhos e vibração funcionam e, com o DSX fechado, o jogo recebe o controle e o efeito continua nos gatilhos. A página avisa quando a placa de som do controle está desligada no Windows.
+- 2026-11-30: **App: todas as voltas, favoritas e limpeza** (pedidos do dono; [ADR-0025](docs/adr/0025-app-de-overlays-no-jogo.md)):
+  - **página Voltas com todas as voltas** (antes, só as 15 últimas), por pista, com filtros de pista, carro e favoritas, quantas são e quanto espaço ocupam;
+  - **favoritas:** uma estrela em cada volta, na lista e na análise 3D;
+  - **"Limpar voltas"**, no lugar de "Apagar todas": guarda as favoritas e a melhor volta de cada carro em cada pista (dá para desmarcar cada opção) e mostra antes quantas voltas vão e quanto espaço isso libera;
+  - **análise 3D:** botões para marcar como favorita, enviar (só na versão Colaborador) e apagar cada volta, e o nome do carro quando o app o conhece;
+  - **apagar uma volta** agora pede confirmação;
+  - **linha fina entre as opções** em todas as páginas, para seguir cada uma da esquerda à direita em tela cheia;
+  - `--preview` também desenha o app na menor janela e em tela larga, com voltas de outra pasta e em outro idioma (`--lang`).
 - 2026-11-30: **App para Windows em beta no site** ([ADR-0025](docs/adr/0025-app-de-overlays-no-jogo.md)):
   - **página `/app/`** (e `/en/app/`), ligada pelo Paddock Lab, com o download da versão 0.1.0-beta.1, a configuração do jogo, o que o app faz e o que ele lê e nunca faz;
   - **página dos colaboradores,** fora do menu, do mapa do site e dos buscadores, com o download da versão Colaborador e o passo a passo para enviar voltas;

@@ -223,6 +223,105 @@ public class ScreenTests
         Assert.Equal(3, context.Tunes.Count);
     }
 
+    /// <summary>A grid of white cards with a thin lime frame around one of them, as bytes.</summary>
+    private static byte[] Picture(int column, int row, int width = 1720, int height = 720)
+    {
+        var bgra = new byte[width * height * 4];
+        for (var y = 0; y < height; y++)
+        {
+            for (var x = 0; x < width; x++)
+            {
+                var (inX, inY) = (x % 240, y % 190);
+                var card = inX < 220 && inY < 170;
+                var edge = inX < 2 || inX >= 218 || inY < 2 || inY >= 168;
+                var lime = card && edge && x / 240 == column && y / 190 == row;
+                var (b, g, r) = lime ? (2, 255, 202) : card ? (255, 255, 255) : (110, 120, 40);
+                var at = (y * width + x) * 4;
+                bgra[at] = (byte)b;
+                bgra[at + 1] = (byte)g;
+                bgra[at + 2] = (byte)r;
+                bgra[at + 3] = 255;
+            }
+        }
+        return bgra;
+    }
+
+    private static ScreenLook Look(byte[] bgra, params Box[] covered) => ScreenLook.Of(bgra, 1720, 720, 1720 * 4, covered);
+
+    [Fact]
+    public void AScreenWithNothingNewIsNotReadAgain()
+    {
+        var read = Look(Picture(2, 1));
+        Assert.True(Look(Picture(2, 1)).AddsNothingTo(read));
+        Assert.False(Look(Picture(2, 1)).AddsNothingTo(null));
+
+        // A counter in the corner (a frames-per-second number) is not a new screen.
+        var counter = Picture(2, 1);
+        for (var y = 2; y < 12; y++)
+            for (var x = 1650; x < 1690; x++)
+                counter[(y * 1720 + x) * 4 + 1] = 0;
+        Assert.True(Look(counter).AddsNothingTo(read));
+
+        // Another card is chosen, and only the thin frame tells.
+        Assert.False(Look(Picture(3, 1)).AddsNothingTo(read));
+        Assert.False(Look(Picture(2, 2)).AddsNothingTo(read));
+        // Another size of screen.
+        Assert.False(ScreenLook.Of(Picture(2, 1, 1280), 1280, 720, 1280 * 4, new Box[0]).AddsNothingTo(read));
+    }
+
+    [Fact]
+    public void TheAppsOwnBoxesAreNotAChangeInTheScreen()
+    {
+        // Over the chosen card (column 2, row 1), whole.
+        var box = new Box(460, 180, 260, 200);
+        var read = Look(Picture(2, 1));
+        // The box came up over the card: what can still be seen is the same.
+        Assert.True(Look(Picture(2, 1), box).AddsNothingTo(read));
+        // Another card is chosen, outside the box.
+        Assert.False(Look(Picture(4, 1), box).AddsNothingTo(read));
+        // It was read with the box in the way, and the box is gone: there is something new to see.
+        Assert.False(Look(Picture(2, 1)).AddsNothingTo(Look(Picture(2, 1), box)));
+        // Nothing can be seen at all: it cannot be called the same.
+        Assert.False(Look(Picture(600, 200), new Box(0, 0, 1720, 720)).AddsNothingTo(read));
+    }
+
+    [Fact]
+    public void OneBadReadingDoesNotHideTheBoxes()
+    {
+        var catalog = Catalog();
+        ScreenContext Of(ScreenInfo info) => ScreenContext.Build(info, catalog);
+        var car = Of(ScreenParser.Read(MyCars, W, H, new Box(568, 160, 260, 196)));
+        var tunes = Of(ScreenParser.Read(Tunes, W, H, null));
+        var nothing = Of(new ScreenInfo());
+        Assert.NotNull(car.Car);
+        Assert.NotNull(tunes.Car);
+
+        var hold = new ScreenHold();
+        Assert.Same(nothing, hold.Take(nothing));
+        Assert.False(hold.Unsure);
+
+        // Something to show comes up at once, and so does another screen.
+        Assert.Same(car, hold.Take(car));
+        Assert.Same(tunes, hold.Take(tunes));
+
+        // One bad reading: the box stays, and the app reads again soon.
+        Assert.Same(tunes, hold.Take(nothing));
+        Assert.True(hold.Unsure);
+        Assert.Same(tunes, hold.Take(tunes));
+        Assert.False(hold.Unsure);
+
+        // Two in a row: the player left that screen.
+        Assert.Same(tunes, hold.Take(nothing));
+        Assert.Same(nothing, hold.Take(nothing));
+        Assert.False(hold.Unsure);
+
+        // Driving, or another window in front: nothing is kept.
+        hold.Take(car);
+        hold.Clear();
+        Assert.Null(hold.Shown);
+        Assert.Same(nothing, hold.Take(nothing));
+    }
+
     [Fact]
     public void FindsTheLimeFrameAroundTheChosenCard()
     {

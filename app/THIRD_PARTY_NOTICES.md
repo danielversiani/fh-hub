@@ -44,3 +44,43 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## DualSense: efeitos de gatilho de John "Nielk1" Klein
+
+O formato dos efeitos dos gatilhos adaptativos (`app/src/ForzaPaddock.Core/Pad/TriggerEffect.cs`) segue o [TriggerEffectGenerator](https://gist.github.com/Nielk1/6d54cc2c00d2201ccb8c2720ad7538db) de John "Nielk1" Klein: os modos Off, Feedback, Weapon e Vibration, as 10 zonas com força de 3 bits e o arredondamento da rampa. O código do Forza Paddock foi reescrito a partir desse formato, com o aviso abaixo.
+
+```text
+MIT License
+
+Copyright (c) 2021-2022 John "Nielk1" Klein
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## DualSense: HorizonHaptics
+
+O [HorizonHaptics](https://github.com/haritha99ch/HorizonHaptics) (licença MIT) mostrou o caminho que o app segue com o DualSense: escrever só os bytes dos gatilhos e tocar a vibração do corpo como som nos canais 3 e 4 da placa do controle, a partir do Data Out. Nenhum código dele foi copiado; os sons das amostras foram feitos do zero. O aviso da página Controle para desligar os efeitos de gatilho do próprio jogo segue a orientação do README dele (2026-12-03).
+
+## DualSense: Race Element e DSX
+
+O [Race Element](https://github.com/RiddleTime/Race-Element) (GPL-3.0) e o DSX são programas que o dono usa. Nenhum código deles é usado. As vibrações de escorregamento começam com os números da configuração do Race Element do dono: o início em 25% do limite e as faixas de frequência. A gravação do Race Element só repassa e anota, no PC do jogador e quando ele pede, as mensagens que o Race Element manda ao DSX. O formato delas (JSON por UDP, na porta do arquivo de configuração do DSX) é tratado como fato do protocolo.
+
+## DualSense: o formato do relatório
+
+O layout do relatório de saída (IDs 0x02 e 0x31, bits de validade, posição dos gatilhos, sequência e CRC do Bluetooth) é um fato público, documentado, entre outros, pelo driver `hid-playstation` do Linux (GPL-2.0). Só esses fatos foram usados; nenhum código foi copiado.

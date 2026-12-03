@@ -11,16 +11,24 @@ using ForzaPaddock.Core.Telemetry;
 namespace ForzaPaddock.App.Screens
 {
     /// <summary>
-    /// Reads the game's screen about once a second while a context box could show (ADR-0025, item 4):
-    /// in the menus, with the game in front. The capture lives only in memory, and the app's own
-    /// boxes are blanked out of it before reading: otherwise the box would read itself (its lime
-    /// stripe looked like the chosen card's frame, and the car it showed stuck, 2026-11-27).
+    /// Looks at the game's screen about once a second while a context box could show (ADR-0025, item
+    /// 4): in the menus, with the game in front. The picture lives only in memory. It is read only
+    /// when there is something new in it.
+    ///
+    /// The app's own boxes must not be read: their lime stripe looked like the chosen card's frame,
+    /// and the car shown stuck (2026-11-27). Nor can they hide the game from the app, or they blink
+    /// (2026-12-01). So the game is read behind them (<see cref="SeeThrough"/>). Where Windows cannot
+    /// do that, they are blanked out, and what was read before they came up stays.
     /// </summary>
     internal sealed class ScreenWatcher : IDisposable
     {
         public const int IntervalMs = 1000;
-        /// <summary>A screen read stays valid this long without a new reading.</summary>
-        public const int StaleMs = 2500;
+        /// <summary>After a reading worse than what is shown, the next one comes sooner.</summary>
+        public const int UnsureMs = 350;
+        /// <summary>A screen with nothing new is read again after this long anyway: the change may be behind a box.</summary>
+        public const int RereadMs = 3000;
+        /// <summary>What was read stays valid this long when the screen cannot be looked at (a busy PC).</summary>
+        public const int StaleMs = 5000;
 
         private readonly OcrReader _ocr = new OcrReader();
         private readonly CatalogStore _catalog;
@@ -29,8 +37,13 @@ namespace ForzaPaddock.App.Screens
         private readonly Thread _thread;
         private volatile bool _running = true;
         private Rectangle? _request;
-        private IReadOnlyList<Rectangle> _masks = new Rectangle[0];
+        private IReadOnlyList<OwnBox> _boxes = new OwnBox[0];
         private DateTime _learnedFromSaveAt = DateTime.MinValue;
+        // Only the reading thread uses these: what is shown, and the picture last read.
+        private readonly ScreenHold _hold = new ScreenHold();
+        private ScreenLook? _look;
+        private DateTime _readAt = DateTime.MinValue;
+        private byte[] _pixels = new byte[0];
         private readonly object _lock = new object();
         private ScreenContext? _state;
         private DateTime _stateAt = DateTime.MinValue;
@@ -47,15 +60,15 @@ namespace ForzaPaddock.App.Screens
         public bool Available => _ocr.Available;
 
         /// <summary>
-        /// Set by the overlay each tick: the game's screen to read (or null to stop reading), and where
-        /// the app's boxes are on the screen.
+        /// Set by the overlay each tick: the game's screen to read (or null to stop reading), and the
+        /// app's boxes on the screen.
         /// </summary>
-        public void Want(Rectangle? screen, IReadOnlyList<Rectangle>? masks = null)
+        public void Want(Rectangle? screen, IReadOnlyList<OwnBox>? boxes = null)
         {
             lock (_lock)
             {
                 _request = screen;
-                _masks = masks ?? new Rectangle[0];
+                _boxes = boxes ?? new OwnBox[0];
             }
         }
 
@@ -77,17 +90,23 @@ namespace ForzaPaddock.App.Screens
             {
                 var started = DateTime.UtcNow;
                 Rectangle? screen;
-                IReadOnlyList<Rectangle> masks;
+                IReadOnlyList<OwnBox> boxes;
                 lock (_lock)
                 {
                     screen = _request;
-                    masks = _masks;
+                    boxes = _boxes;
+                    if (!screen.HasValue) _state = null;
                 }
-                if (screen.HasValue && _ocr.Available)
+                if (!screen.HasValue)
+                {
+                    _hold.Clear();
+                    _look = null;
+                }
+                else if (_ocr.Available)
                 {
                     try
                     {
-                        var context = ReadOnce(screen.Value, masks);
+                        var context = ReadOnce(screen.Value, boxes);
                         if (context.Car != null) LastCar = context.Car;
                         lock (_lock)
                         {
@@ -100,34 +119,68 @@ namespace ForzaPaddock.App.Screens
                         // The screen could not be copied (a secure desktop, a mode change): try again later.
                     }
                 }
-                var wait = IntervalMs - (int)(DateTime.UtcNow - started).TotalMilliseconds;
-                Thread.Sleep(Math.Max(100, wait));
+                var interval = _hold.Unsure ? UnsureMs : IntervalMs;
+                Thread.Sleep(Math.Max(100, interval - (int)(DateTime.UtcNow - started).TotalMilliseconds));
             }
         }
 
-        private ScreenContext ReadOnce(Rectangle screen, IReadOnlyList<Rectangle> masks)
+        private ScreenContext ReadOnce(Rectangle screen, IReadOnlyList<OwnBox> boxes)
+        {
+            var catalog = _catalog.Catalog;
+            if (catalog != null && (DateTime.UtcNow - _learnedFromSaveAt).TotalSeconds >= 30)
+            {
+                _garage.View();
+                _garage.LearnFromSave(catalog);
+                _learnedFromSaveAt = DateTime.UtcNow;
+            }
+            var stride = Picture(screen, boxes, out var look, out var isNew);
+            if (!isNew) return _hold.Refresh(ScreenContext.Build(_hold.Shown!.Info, catalog, _garage.View()));
+            _look = look;
+            _readAt = DateTime.UtcNow;
+            var context = Read(_ocr, _pixels, screen.Width, screen.Height, stride, catalog, _garage.View());
+            if (catalog != null && LearnCurrentCar(context.Info, catalog))
+                context = ScreenContext.Build(context.Info, catalog, _garage.View());
+            return _hold.Take(context);
+        }
+
+        /// <summary>
+        /// Puts in <see cref="_pixels"/> a picture of the game without the app's boxes, and says whether
+        /// it is worth reading. Returns the bytes in each of its rows.
+        /// </summary>
+        private int Picture(Rectangle screen, IReadOnlyList<OwnBox> boxes, out ScreenLook look, out bool isNew)
         {
             using (var shot = new Bitmap(screen.Width, screen.Height, PixelFormat.Format32bppArgb))
+            using (var g = Graphics.FromImage(shot))
             {
-                using (var g = Graphics.FromImage(shot))
+                void Copy() => g.CopyFromScreen(screen.Location, Point.Empty, screen.Size, CopyPixelOperation.SourceCopy);
+                Copy();
+                var covered = new List<Core.Screens.Box>();
+                using (var black = new SolidBrush(Color.Black))
                 {
-                    g.CopyFromScreen(screen.Location, Point.Empty, screen.Size, CopyPixelOperation.SourceCopy);
-                    // The app's own boxes, if the capture took them, are not the game.
-                    using (var black = new SolidBrush(Color.Black))
-                        foreach (var m in masks) g.FillRectangle(black, m.X - screen.X, m.Y - screen.Y, m.Width, m.Height);
+                    foreach (var box in boxes)
+                    {
+                        var r = new Rectangle(box.Bounds.X - screen.X, box.Bounds.Y - screen.Y, box.Bounds.Width, box.Bounds.Height);
+                        g.FillRectangle(black, r);
+                        covered.Add(new Core.Screens.Box(r.X, r.Y, r.Width, r.Height));
+                    }
                 }
-                var pixels = Pixels(shot, out var stride);
-                var catalog = _catalog.Catalog;
-                if (catalog != null && (DateTime.UtcNow - _learnedFromSaveAt).TotalSeconds >= 30)
+                var stride = Pixels(shot, ref _pixels);
+                look = ScreenLook.Of(_pixels, screen.Width, screen.Height, stride, covered);
+                var still = _hold.Shown != null && !_hold.Unsure && look.AddsNothingTo(_look);
+                isNew = !still || (DateTime.UtcNow - _readAt).TotalMilliseconds >= RereadMs;
+                if (!isNew || boxes.Count == 0) return stride;
+
+                if (SeeThrough.Copy(boxes, Copy))
                 {
-                    _garage.View();
-                    _garage.LearnFromSave(catalog);
-                    _learnedFromSaveAt = DateTime.UtcNow;
+                    stride = Pixels(shot, ref _pixels);
+                    look = ScreenLook.Of(_pixels, screen.Width, screen.Height, stride, new Core.Screens.Box[0]);
                 }
-                var context = Read(_ocr, pixels, screen.Width, screen.Height, stride, catalog, _garage.View());
-                if (catalog != null && LearnCurrentCar(context.Info, catalog))
-                    context = ScreenContext.Build(context.Info, catalog, _garage.View());
-                return context;
+                else if (still)
+                {
+                    // With the boxes blanked out it would only show less than what was already read.
+                    isNew = false;
+                }
+                return stride;
             }
         }
 
@@ -157,17 +210,18 @@ namespace ForzaPaddock.App.Screens
             return ScreenContext.Build(info, catalog, garage);
         }
 
-        private static byte[] Pixels(Bitmap bitmap, out int stride)
+        /// <summary>Copies the picture's pixels to <paramref name="bytes"/>, kept from one picture to the next.</summary>
+        private static int Pixels(Bitmap bitmap, ref byte[] bytes)
         {
             var data = bitmap.LockBits(new Rectangle(0, 0, bitmap.Width, bitmap.Height), ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
             try
             {
-                stride = Math.Abs(data.Stride);
-                var bytes = new byte[stride * bitmap.Height];
+                var stride = Math.Abs(data.Stride);
+                if (bytes.Length != stride * bitmap.Height) bytes = new byte[stride * bitmap.Height];
                 Marshal.Copy(data.Scan0, bytes, 0, bytes.Length);
                 // The screen has no transparency: make every pixel opaque for the OCR.
                 for (var i = 3; i < bytes.Length; i += 4) bytes[i] = 255;
-                return bytes;
+                return stride;
             }
             finally
             {

@@ -78,8 +78,10 @@ namespace ForzaPaddock.App.Ui
     }
 
     /// <summary>Base of the editor's rows: a label on the left, painted on the colour behind.</summary>
-    internal abstract class EditorRow : Control, IMeasure
+    internal abstract class EditorRow : Control, IMeasure, IRuled
     {
+        public bool Ruled => true;
+
         protected EditorRow(string label)
         {
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
@@ -88,7 +90,7 @@ namespace ForzaPaddock.App.Ui
         }
 
         /// <summary>Where the editing part starts, as a share of the width.</summary>
-        protected virtual float LabelShare => 0.46f;
+        public float LabelShare { get; set; } = 0.46f;
 
         protected int EditorLeft => (int)(Width * LabelShare);
 
@@ -299,6 +301,14 @@ namespace ForzaPaddock.App.Ui
         public void SetQuietly(string value)
         {
             _value = value;
+            Invalidate();
+        }
+
+        /// <summary>Another list of choices (the one chosen stays).</summary>
+        public void SetOptions(IEnumerable<(string value, string label)> options)
+        {
+            _options.Clear();
+            _options.AddRange(options);
             Invalidate();
         }
 

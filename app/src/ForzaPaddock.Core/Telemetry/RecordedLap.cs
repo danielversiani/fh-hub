@@ -141,6 +141,18 @@ namespace ForzaPaddock.Core.Telemetry
         [DataMember(Order = 9)] public double startZ;
         /// <summary>Length driven in metres; 0 for files from before 2026-11-27.</summary>
         [DataMember(Order = 10)] public double metres;
+        /// <summary>The player marked it (<see cref="LapStore.SetFavorite"/>).</summary>
+        [DataMember(Order = 11)] public bool favorite;
+        /// <summary>The car's name when the app knows it; filled for the 3D view.</summary>
+        [DataMember(Order = 12)] public string carName = "";
+        /// <summary>
+        /// Collaborators' app: "lap" or "benchmark" once sent, "sending" meanwhile, "" otherwise;
+        /// filled for the 3D view.
+        /// </summary>
+        [DataMember(Order = 13)] public string sent = "";
 #pragma warning restore IDE1006
+
+        /// <summary>The file's size (not sent to the 3D view).</summary>
+        public long Bytes;
     }
 }

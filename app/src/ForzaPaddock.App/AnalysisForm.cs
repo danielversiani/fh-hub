@@ -6,6 +6,7 @@ using System.Runtime.Serialization;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using ForzaPaddock.Core.Presets;
+using ForzaPaddock.Core.Telemetry;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
@@ -20,12 +21,15 @@ namespace ForzaPaddock.App
         private static bool _loaderSet;
         private readonly WebView2 _web = new WebView2 { Dock = DockStyle.Fill };
         private readonly LapStore _laps;
+        private readonly MainForm? _app;
         private bool _ready;
         private string? _select;
 
-        public AnalysisForm(LapStore laps)
+        /// <param name="app">Sends and deletes laps, and knows the cars' names; none in --preview-3d.</param>
+        public AnalysisForm(LapStore laps, MainForm? app = null)
         {
             _laps = laps;
+            _app = app;
             Text = T.Get("analysis.title");
             BackColor = Ui.Theme.Bg;
             HandleCreated += (s, e) => Ui.Theme.DarkTitleBar(this);
@@ -34,7 +38,7 @@ namespace ForzaPaddock.App
             Size = new Size(screen.Width * 3 / 4, screen.Height * 3 / 4);
             Controls.Add(_web);
             Load += async (s, e) => await StartAsync();
-            _laps.Saved += OnSaved;
+            _laps.Changed += OnChanged;
         }
 
         /// <summary>Raised once the page shows its first laps (used by --preview-3d).</summary>
@@ -98,14 +102,41 @@ namespace ForzaPaddock.App
                 case "shown":
                     Shown3D?.Invoke(this, EventArgs.Empty);
                     break;
+                case "favorite":
+                case "send":
+                case "delete":
+                    // After this event: a question inside it would hold the page up.
+                    BeginInvoke(new Action(() => Act(message.type, message.file ?? "")));
+                    break;
             }
+        }
+
+        /// <summary>The buttons beside each lap, the same as in the app's list.</summary>
+        private void Act(string action, string file)
+        {
+            var lap = _laps.List().Find(l => l.file == file);
+            if (lap == null || IsDisposed) return;
+            if (_app == null)
+            {
+                if (action == "favorite") _laps.SetFavorite(file, !lap.favorite);
+                return;
+            }
+            if (action == "favorite") _app.ToggleFavorite(this, lap);
+            else if (action == "send") _app.SendLap(this, lap);
+            else _app.DeleteLap(this, lap);
         }
 
         private void PostList()
         {
             var lang = T.Portuguese ? "pt-br" : "en";
-            var list = Json.Write(_laps.List(), indent: false).Trim();
-            _web.CoreWebView2?.PostWebMessageAsJson("{\"type\":\"list\",\"lang\":\"" + lang + "\",\"laps\":" + list + "}");
+            var laps = _laps.List();
+            foreach (var lap in laps)
+            {
+                lap.carName = _app?.CarName(lap.carOrdinal) ?? "";
+                lap.sent = _app?.SentAs(lap.file) ?? "";
+            }
+            _web.CoreWebView2?.PostWebMessageAsJson("{\"type\":\"list\",\"lang\":\"" + lang + "\",\"canSend\":" + (Edition.Collaborator ? "true" : "false") +
+                                                    ",\"laps\":" + Json.Write(laps, indent: false).Trim() + "}");
         }
 
         /// <summary>Shows this lap as A (the "Open" button of the app's lap list).</summary>
@@ -118,15 +149,19 @@ namespace ForzaPaddock.App
         private void PostSelect(string file) =>
             _web.CoreWebView2?.PostWebMessageAsJson("{\"type\":\"select\",\"file\":" + JsonString(file) + "}");
 
-        /// <summary>A new lap while the window is open goes straight into the list.</summary>
-        private void OnSaved()
+        /// <summary>A lap recorded, deleted, marked or sent while the window is open: the list follows.</summary>
+        private void OnChanged()
         {
-            if (IsHandleCreated && !IsDisposed) BeginInvoke(new Action(PostList));
+            if (IsHandleCreated && !IsDisposed)
+                BeginInvoke(new Action(() =>
+                {
+                    if (_ready && !IsDisposed) PostList();
+                }));
         }
 
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
-            _laps.Saved -= OnSaved;
+            _laps.Changed -= OnChanged;
             base.OnFormClosed(e);
         }
 

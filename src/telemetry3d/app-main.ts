@@ -8,6 +8,7 @@ import {
   lapDuration,
   lapEnd,
   lapMetaSchema,
+  nextAfter,
   sameRoute,
   sameTrack,
   spotAtTime,
@@ -27,7 +28,8 @@ import { z } from 'zod';
  *
  * The owner's asks of 2026-11-28: a car for each lap moving on the track, a long timeline with a
  * play mode that loops until paused, several channels at once, 2D charts under the 3D view, and
- * the two laps side by side with one camera.
+ * the two laps side by side with one camera. Of 2026-11-30: send a lap from here, where it is
+ * easier to tell which is which. The page only asks: the app shows the questions, and does the rest.
  */
 
 interface WebViewHost {
@@ -64,6 +66,13 @@ const TEXT = {
     play: 'Tocar',
     pause: 'Pausar',
     atPoint: 'no ponto da volta A',
+    favorite: 'Marcar como favorita',
+    unfavorite: 'Tirar das favoritas',
+    remove: 'Apagar',
+    send: 'Enviar',
+    sending: 'Enviando…',
+    sentLap: 'Enviada',
+    sentBenchmark: 'Enviada (benchmark)',
     hint: 'Arraste para mover · botão direito para girar · roda para aproximar · 1 a 7 ligam e desligam gráficos · espaço: tocar/pausar · S: lado a lado · G: gráficos 2D',
   },
   en: {
@@ -85,6 +94,13 @@ const TEXT = {
     play: 'Play',
     pause: 'Pause',
     atPoint: "at lap A's point",
+    favorite: 'Mark as a favourite',
+    unfavorite: 'Remove from favourites',
+    remove: 'Delete',
+    send: 'Send',
+    sending: 'Sending…',
+    sentLap: 'Sent',
+    sentBenchmark: 'Sent (benchmark)',
     hint: 'Drag to move · right button to rotate · wheel to zoom · 1 to 7 turn graphs on and off · space: play/pause · S: side by side · G: 2D charts',
   },
 } as const;
@@ -93,6 +109,8 @@ const inbound = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('list'),
     lang: z.enum(['pt-br', 'en']),
+    /** Only the collaborators' app sends laps. */
+    canSend: z.boolean().default(false),
     laps: z.array(lapMetaSchema),
   }),
   z.object({ type: z.literal('lap'), file: z.string(), data: z.unknown() }),
@@ -118,6 +136,19 @@ const STYLE = `
   .laps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
   .laps label { font: 600 13px "Bahnschrift SemiBold", "Segoe UI", sans-serif; letter-spacing: .04em; text-transform: uppercase; }
   .laps select { width: 300px; }
+  .slot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-right: 8px; }
+  .slot label { margin-right: 4px; }
+  .act { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 31px; min-width: 31px; padding: 0 7px; border-radius: 2px; border: 1px solid transparent;
+         background: transparent; color: var(--muted); font: 600 13px "Bahnschrift SemiBold", "Segoe UI", sans-serif; cursor: pointer; }
+  .act svg { width: 16px; height: 16px; display: block; }
+  .act:hover { background: #22272a; color: #f2f4f5; }
+  .act.star.on { color: var(--accent); }
+  .act.remove:hover { color: #f87171; }
+  .act.send { padding: 0 12px; background: #1e2225; border-color: var(--line); color: #f2f4f5; }
+  .act.send:hover { background: #272c30; border-color: var(--muted); }
+  .sent { padding: 0 8px; color: var(--accent); font: 600 13px "Bahnschrift SemiBold", "Segoe UI", sans-serif; }
+  .sent.wait { color: var(--muted); }
+  .app.none .stage > :not(.empty), .app.none .timeline, .app.none .bottom { display: none; }
   .bar { display: flex; flex-wrap: wrap; gap: 4px; }
   .stage { position: relative; min-height: 0; overflow: hidden; }
   .stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -171,6 +202,29 @@ function el<K extends keyof HTMLElementTagNameMap>(
   return node;
 }
 
+/** Icons of the lap's buttons, drawn here (16 × 16). */
+const ICONS = {
+  star: 'M8 1.6l1.95 4.1 4.45.6-3.25 3.1.8 4.45L8 11.7l-3.95 2.15.8-4.45L1.6 6.3l4.45-.6z',
+  send: 'M1.8 8L14.2 2.2 10.6 13.8 7.6 9.4zM7.6 9.4L14.2 2.2',
+  remove: 'M2.8 4.2h10.4M6 4.2V2.4h4v1.8M4.2 4.2l.6 9.4h6.4l.6-9.4M6.6 6.8v4.4M9.4 6.8v4.4',
+} as const;
+
+function icon(name: keyof typeof ICONS, filled = false): SVGSVGElement {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 16 16');
+  svg.setAttribute('aria-hidden', 'true');
+  const path = document.createElementNS(ns, 'path');
+  path.setAttribute('d', ICONS[name]);
+  path.setAttribute('fill', filled ? 'currentColor' : 'none');
+  path.setAttribute('stroke', 'currentColor');
+  path.setAttribute('stroke-width', '1.2');
+  path.setAttribute('stroke-linejoin', 'round');
+  path.setAttribute('stroke-linecap', 'round');
+  svg.append(path);
+  return svg;
+}
+
 function loadPrefs(): Prefs {
   const fallback: Prefs = { channels: ['pedals'], split: false, charts: true, speed: 1 };
   try {
@@ -211,6 +265,7 @@ function start() {
   const host = window.chrome?.webview;
   let lang: Lang = navigator.language.toLowerCase().startsWith('pt') ? 'pt-br' : 'en';
   let metas: LapMeta[] = [];
+  let canSend = false;
   const cache = new Map<string, Lap>();
   let on: ChannelId[] = [...prefs.channels];
   let split = prefs.split;
@@ -357,12 +412,68 @@ function start() {
           minute: '2-digit',
         });
     const kind = m.isLap ? TEXT[lang].lap : TEXT[lang].run;
-    const star = best ? ` ★ ${TEXT[lang].best}` : '';
-    return `${when} · ${kind} ${formatTime(m.time)}${star}`;
+    // The star is the player's mark, as in the app's list; the best lap is said in words.
+    const star = m.favorite ? '★ ' : '';
+    const marks = (best ? ` · ${TEXT[lang].best}` : '') + (m.sent ? ` · ${sentText(m)}` : '');
+    return `${star}${when} · ${kind} ${formatTime(m.time)}${marks}`;
+  }
+
+  function sentText(m: LapMeta): string {
+    const text = TEXT[lang];
+    return m.sent === 'sending'
+      ? text.sending
+      : m.sent === 'benchmark'
+        ? text.sentBenchmark
+        : text.sentLap;
   }
 
   function carName(m: LapMeta): string {
-    return `${TEXT[lang].car} ${m.carOrdinal} ${className(m.carClass)}`;
+    return `${m.carName || `${TEXT[lang].car} ${m.carOrdinal}`} ${className(m.carClass)}`;
+  }
+
+  /** A lap's choice with its buttons: star, send (or how it was sent) and delete. */
+  function slot(
+    id: string,
+    label: string,
+    colour: string,
+    select: HTMLElement,
+    file: string,
+  ): HTMLElement {
+    const box = el(
+      'div',
+      { className: 'slot' },
+      el('label', { style: `color:${colour}`, for: id }, label),
+      select,
+    );
+    const m = metas.find((x) => x.file === file);
+    if (!m || !host) return box;
+    const text = TEXT[lang];
+    const act = (type: 'favorite' | 'send' | 'delete', name: string, ...content: Node[]) => {
+      const b = el('button', { type: 'button', title: name, 'aria-label': name }, ...content);
+      b.addEventListener('click', () => host.postMessage({ type, file }));
+      return b;
+    };
+    const star = act(
+      'favorite',
+      m.favorite ? text.unfavorite : text.favorite,
+      icon('star', m.favorite),
+    );
+    star.className = 'act star' + (m.favorite ? ' on' : '');
+    star.setAttribute('aria-pressed', String(m.favorite));
+    box.append(star);
+    if (m.sent) {
+      const wait = m.sent === 'sending' ? ' wait' : '';
+      box.append(el('span', { className: 'sent' + wait }, sentText(m)));
+    } else if (canSend) {
+      const send = act('send', text.send, icon('send'));
+      send.className = 'act send';
+      send.append(text.send);
+      box.append(send);
+    }
+    const remove = act('delete', text.remove, icon('remove'));
+    remove.className = 'act remove';
+    box.append(remove);
+    return box;
   }
 
   function trackName(t: Track): string {
@@ -402,10 +513,13 @@ function start() {
   }
 
   function renderLaps() {
+    app.classList.toggle('none', metas.length === 0);
     if (metas.length === 0) {
       empty.textContent = TEXT[lang].empty;
       stage.append(empty);
       laps.style.display = readout.style.display = 'none';
+      lapA = lapB = undefined;
+      playing = false;
       return;
     }
     empty.remove();
@@ -427,13 +541,15 @@ function start() {
     );
     selectA.value = fileA;
     selectB.value = fileB;
-    laps.replaceChildren(
-      el('label', { style: `color:${LAP_A_COLOR}`, for: 'lapA' }, TEXT[lang].lapA),
-      selectA,
-      el('label', { style: `color:${LAP_B_COLOR}`, for: 'lapB' }, TEXT[lang].lapB),
-      selectB,
-    );
+    renderSlots();
     request();
+  }
+
+  function renderSlots() {
+    laps.replaceChildren(
+      slot('lapA', TEXT[lang].lapA, LAP_A_COLOR, selectA, fileA),
+      slot('lapB', TEXT[lang].lapB, LAP_B_COLOR, selectB, fileB),
+    );
   }
 
   selectA.addEventListener('change', () => {
@@ -443,6 +559,7 @@ function start() {
   });
   selectB.addEventListener('change', () => {
     fileB = selectB.value;
+    renderSlots();
     request();
   });
 
@@ -461,12 +578,15 @@ function start() {
     const changed = a !== lapA || b !== lapB;
     lapA = a;
     lapB = b;
-    view.setChannels(on);
-    view.setSplit(split && !!b);
-    view.setLaps(a, b);
-    if (changed) time = Math.min(time, lapDuration(a));
-    renderBar();
-    refreshCharts();
+    // The same two laps (one was only starred or sent): the 3D view stays as it is.
+    if (changed) {
+      view.setChannels(on);
+      view.setSplit(split && !!b);
+      view.setLaps(a, b);
+      time = Math.min(time, lapDuration(a));
+      renderBar();
+      refreshCharts();
+    }
     if (!announced) {
       announced = true;
       requestAnimationFrame(() => host?.postMessage({ type: 'shown' }));
@@ -598,7 +718,11 @@ function start() {
     const message = parsed.data;
     if (message.type === 'list') {
       lang = message.lang;
+      canSend = message.canSend;
+      const shown = metas.find((m) => m.file === fileA);
       metas = [...message.laps].sort((x, y) => y.recordedAt.localeCompare(x.recordedAt));
+      // Lap A was deleted: the next one on its track (not when the app named a lap to open).
+      if (shown && !metas.some((m) => m.file === fileA)) fileA = nextAfter(shown, metas);
       renderBar();
       renderLaps();
     } else if (message.type === 'select') {
@@ -641,6 +765,7 @@ async function loadFromUrl(receive: (data: unknown) => void) {
       file: url,
       recordedAt: lap.RecordedAt,
       carOrdinal: lap.CarOrdinal,
+      carName: '',
       carClass: lap.CarClass,
       isLap: lap.IsLap,
       time: lap.Time,
@@ -648,6 +773,8 @@ async function loadFromUrl(receive: (data: unknown) => void) {
       startX: xs[lap.Channels.indexOf('x')] ?? 0,
       startZ: xs[lap.Channels.indexOf('z')] ?? 0,
       metres: lap.Metres ?? 0,
+      favorite: false,
+      sent: '',
     });
     files.push({ file: url, data });
   }

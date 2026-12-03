@@ -79,10 +79,16 @@ function listen(ids) {
   });
   source.addEventListener('hide', e => { const b = boxes[e.data]; if (b) { b.next = null; b.canvas.style.visibility = 'hidden'; } });
 }
+// A picture is never stretched: when the source in OBS has another shape than the scene size picked in
+// the app, the box keeps its own shape inside its area (2026-11-30: a 21:9 scene with a 16:9 size), and
+// stays on its side of the screen (a box at the right edge stays at the right edge).
 function place(b, p) {
   const s = b.canvas.style;
-  if (single) { s.left = '0'; s.top = '0'; s.width = '100%'; s.height = '100%'; s.objectFit = 'contain'; return; }
+  s.objectFit = 'contain';
+  if (single) { s.left = '0'; s.top = '0'; s.width = '100%'; s.height = '100%'; return; }
   s.left = (p.x * 100) + '%'; s.top = (p.y * 100) + '%'; s.width = (p.w * 100) + '%'; s.height = (p.h * 100) + '%';
+  const side = (at, size) => (size < 1 ? Math.min(1, Math.max(0, at / (1 - size))) : 0.5) * 100 + '%';
+  s.objectPosition = side(p.x, p.w) + ' ' + side(p.y, p.h);
 }
 async function layout() {
   try {

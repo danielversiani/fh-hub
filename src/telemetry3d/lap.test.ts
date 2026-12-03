@@ -4,6 +4,7 @@ import {
   groupTracks,
   lapDuration,
   lapMetaSchema,
+  nextAfter,
   sameRoute,
   sameTrack,
   spotAtTime,
@@ -53,6 +54,20 @@ describe('laps by track', () => {
 
   it('reads laps from before the length in metres', () => {
     expect(meta('d', '2026-11-27T14:00:00Z', [0, 0]).metres).toBe(0);
+  });
+
+  it('reads the marks of a lap, and lists without them (older apps)', () => {
+    expect(short1).toMatchObject({ favorite: false, carName: '', sent: '' });
+    const marked = meta('e', '2026-11-30T17:36:45Z', [0, 0], { favorite: true, sent: 'benchmark' });
+    expect(marked).toMatchObject({ favorite: true, sent: 'benchmark' });
+    expect(() => meta('f', '2026-11-30T17:36:45Z', [0, 0], { sent: 'x' as never })).toThrow();
+  });
+
+  it('after a lap is deleted, stays on its track when there are laps left there', () => {
+    expect(nextAfter(short1, [long1, short2])).toBe('b');
+    expect(nextAfter(short1, [long1])).toBe('c');
+    expect(nextAfter(undefined, [long1, short2])).toBe('c');
+    expect(nextAfter(short1, [])).toBe('');
   });
 });
 

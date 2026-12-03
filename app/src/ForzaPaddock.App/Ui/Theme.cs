@@ -109,6 +109,11 @@ namespace ForzaPaddock.App.Ui
             public const string Car = "";
             /// <summary>Paper plane (Segoe Fluent Icons).</summary>
             public const string Send = "\uE724";
+            /// <summary>A star, outlined and filled (favourites).</summary>
+            public const string Star = "\uE734";
+            public const string StarFilled = "\uE735";
+            /// <summary>Undo, a curved arrow back (Segoe Fluent Icons).</summary>
+            public const string Undo = "";
             /// <summary>Stopwatch (Segoe Fluent Icons).</summary>
             public const string Timer = "";
         }

@@ -44,6 +44,8 @@ namespace ForzaPaddock.App.Ui
         /// <summary>Tells something, with one button to close.</summary>
         public static void Tell(IWin32Window? owner, string title, string text)
         {
+            // The window that asked may have closed while a lap was being sent.
+            if (owner is Control control && control.IsDisposed) owner = null;
             using (var form = Frame(title, out var stack))
             {
                 stack.Add(new TextBlock(text, Theme.Body(9.75f), Theme.Text));
@@ -82,12 +84,13 @@ namespace ForzaPaddock.App.Ui
             return form;
         }
 
-        internal static void Buttons(Stack stack, Form form, string yes, PillKind kind)
+        /// <summary>Cancel and the button that says yes, which comes back.</summary>
+        internal static PillButton Buttons(Stack stack, Form form, string yes, PillKind kind)
         {
             var row = stack.Add(new Row());
             row.Spring();
             row.Add(new PillButton(T.Get("cancel"), PillKind.Ghost, null, (s, e) => form.DialogResult = DialogResult.Cancel));
-            row.Add(new PillButton(yes, kind, null, (s, e) => form.DialogResult = DialogResult.OK));
+            return row.Add(new PillButton(yes, kind, null, (s, e) => form.DialogResult = DialogResult.OK));
         }
 
         internal static void Fit(Form form, Stack stack)

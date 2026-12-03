@@ -132,41 +132,44 @@ namespace ForzaPaddock.App.Collab
             File.WriteAllLines(report, lines);
         }
 
-        /// <summary>Asks what the lap is and sends it; true when the site kept it.</summary>
-        public static async System.Threading.Tasks.Task<bool> SendAsync(MainForm app, IWin32Window? owner, LapInfo lap, SentLaps sent)
+        /// <summary>Asks what the lap is and sends it, once: the lists say "sending" until the site answers.</summary>
+        public static async void Send(MainForm app, IWin32Window owner, LapInfo lap, SentLaps sent)
         {
+            if (sent.StateOf(lap.file).Length > 0) return;
             if (app.Settings.CollabCode.Length == 0 || app.Settings.CollabName.Length == 0)
             {
                 Dialogs.Tell(owner, T.Get("collab.send.title"), T.Get("collab.send.needCode"));
-                return false;
+                return;
             }
             string kind;
             string note;
             using (var form = SendForm(app, lap, out var kinds, out var field))
             {
-                if (form.ShowDialog(owner) != DialogResult.OK) return false;
+                if (form.ShowDialog(owner) != DialogResult.OK) return;
                 kind = kinds.Value;
                 note = field.Box.Text.Trim();
             }
-            string text;
-            try
-            {
-                text = File.ReadAllText(Path.Combine(Paths.Laps, lap.file));
-            }
-            catch (IOException)
+            var text = app.Laps.Read(lap.file);
+            if (text == null)
             {
                 Dialogs.Tell(owner, T.Get("collab.send.title"), T.Get("collab.send.missing"));
-                return false;
+                return;
             }
-            var answer = await CollabClient.SendAsync(app.Settings.CollabCode, text, kind, note);
-            if (!answer.Ok)
+            sent.Sending.Add(lap.file);
+            app.Laps.NotifyChanged();
+            CollabClient.Answer answer;
+            try
             {
-                Dialogs.Tell(owner, T.Get("collab.send.title"), answer.Problem);
-                return false;
+                answer = await CollabClient.SendAsync(app.Settings.CollabCode, text, kind, note);
+                if (answer.Ok) sent.Add(lap.file, kind, answer.Value);
             }
-            sent.Add(lap.file, kind, answer.Value);
-            Dialogs.Tell(owner, T.Get("collab.send.title"), T.Get(kind == "benchmark" ? "collab.send.doneBenchmark" : "collab.send.done"));
-            return true;
+            finally
+            {
+                sent.Sending.Remove(lap.file);
+                app.Laps.NotifyChanged();
+            }
+            Dialogs.Tell(owner, T.Get("collab.send.title"),
+                         answer.Ok ? T.Get(kind == "benchmark" ? "collab.send.doneBenchmark" : "collab.send.done") : answer.Problem);
         }
     }
 }
