@@ -1,4 +1,5 @@
 import { updateFixtures } from './commands/fixtures';
+import { checkPlaylistWatch } from './commands/playlist-watch';
 import { sync, type InputMode } from './commands/sync';
 import { validate } from './commands/validate';
 
@@ -13,6 +14,9 @@ const HELP = `Usage: pnpm <command> [options]
     --public-only    skip sources without publication permission (scheduled workflow)
   fixtures:update  Download fresh samples into pipeline/__fixtures__ [--source=a,b]
   validate         Validate sources.yaml, manual data, generated data and i18n keys
+  playlist:watch   Print "watch" while the next playlist week is due and not published yet,
+                   else "idle"; the reason goes to stderr (used by the sync workflow)
+    --now=<iso>      pretend it is this time, e.g. --now=2026-12-03T15:00:00Z
 `;
 
 function parseFlags(args: string[]) {
@@ -26,6 +30,10 @@ function parseFlags(args: string[]) {
     // PowerShell turns "a,b" into "a b", so accept both separators.
     sourceIds: typeof source === 'string' ? source.split(/[,\s]+/).filter(Boolean) : undefined,
     has: (name: string) => flags.has(name),
+    value: (name: string) => {
+      const value = flags.get(name);
+      return typeof value === 'string' ? value : undefined;
+    },
   };
 }
 
@@ -57,6 +65,15 @@ async function main(): Promise<number> {
       for (const e of errors) console.error(`✗ ${e}`);
       console.log(errors.length ? `\n${errors.length} problem(s) found` : '✓ everything valid');
       return errors.length ? 1 : 0;
+    }
+    case 'playlist-watch': {
+      const nowFlag = flags.value('now');
+      const now = nowFlag ? new Date(nowFlag) : new Date();
+      if (Number.isNaN(now.getTime())) throw new Error(`--now: not a date: ${nowFlag}`);
+      const { watch, reason } = checkPlaylistWatch(now);
+      console.error(`playlist: ${reason}`);
+      console.log(watch ? 'watch' : 'idle');
+      return 0;
     }
     default:
       console.log(HELP);

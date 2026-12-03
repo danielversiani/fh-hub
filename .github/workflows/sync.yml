@@ -1,8 +1,9 @@
 name: sync
 
-# Reads the sources every hour and commits data/ when something changed (ARCHITECTURE §5).
-# Only sources that may be published are synced here (`--public-only`, ADR-0010): granted,
-# not-required and, during the pre-launch, prelaunch (ADR-0015).
+# Reads the sources and commits data/ when something changed (ARCHITECTURE §5). Only sources
+# that may be published are synced here (`--public-only`, ADR-0016). GitHub starts this hourly
+# schedule only a few times a day, so while the weekly playlist change is due or late the run
+# stays up and keeps checking, then starts the next run itself (.github/scripts/sync.sh).
 on:
   schedule:
     - cron: '17 * * * *'
@@ -14,6 +15,8 @@ on:
 
 permissions:
   contents: write
+  # sync.sh starts the next run while the new playlist week is still pending.
+  actions: write
 
 concurrency:
   group: sync
@@ -22,7 +25,9 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # Up to 5 h while the playlist change is pending (each pass has its own 15 min limit); the
+    # job limit on GitHub is 6 h.
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v4
@@ -31,24 +36,11 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Sync sources
+      - name: Sync sources (and watch for the next playlist week)
         env:
           SOURCES: ${{ inputs.sources }}
+          GH_TOKEN: ${{ github.token }}
+        # Runs a copy: the script moves the checkout to the newest commit before each pass.
         run: |
-          if [ -n "$SOURCES" ]; then
-            pnpm sync --public-only --source="$SOURCES"
-          else
-            pnpm sync --public-only
-          fi
-      - run: pnpm validate
-      - name: Commit changes
-        run: |
-          if [ -z "$(git status --porcelain data)" ]; then
-            echo "No data changes."
-            exit 0
-          fi
-          git config user.name "fh-hub-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
-          git commit -m "chore(data): sync $(date -u +'%Y-%m-%d %H:%M') UTC"
-          git push
+          cp .github/scripts/sync.sh "$RUNNER_TEMP/sync.sh"
+          bash "$RUNNER_TEMP/sync.sh"

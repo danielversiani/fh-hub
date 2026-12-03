@@ -16,6 +16,7 @@
     "sync": "tsx pipeline/cli.ts sync",
     "fixtures:update": "tsx pipeline/cli.ts fixtures",
     "validate": "tsx pipeline/cli.ts validate",
+    "playlist:watch": "tsx pipeline/cli.ts playlist-watch",
     "telemetry:record": "tsx pipeline/telemetry/record.ts",
     "telemetry:process": "tsx pipeline/telemetry/process.ts",
     "tracks:sketch": "tsx pipeline/tracks/sketch.ts",

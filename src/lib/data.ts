@@ -25,6 +25,7 @@ import type {
   TuneIndexEntry,
   Tuner,
 } from '../../pipeline/schema/entities';
+import { liveSeason } from '../../pipeline/normalize/playlist';
 
 /**
  * Build-time data access. Reads data/generated (public) or, with `pnpm dev:preview`,
@@ -112,19 +113,11 @@ export function loadStats() {
 }
 
 /**
- * The live season. forza.net can take a while to switch after Thursday's change: once the flagged
- * season is over, the one whose dates cover today takes its place (owner, 2026-11-14).
+ * The live season when the site is built (pipeline/normalize/playlist.ts): when forza.net is
+ * late with Thursday's change, the week whose dates cover the build time takes its place.
  */
-export const currentSeason = (): PlaylistSeason | undefined => {
-  const seasons = loadSeasons();
-  const flagged = seasons.find((s) => s.current);
-  const today = new Date().toISOString().slice(0, 10);
-  if (!flagged?.endsOn || today <= flagged.endsOn) return flagged;
-  const next = seasons.find(
-    (s) => s.startsOn && s.endsOn && s.startsOn <= today && today < s.endsOn,
-  );
-  return next ? { ...next, current: true } : flagged;
-};
+export const currentSeason = (): PlaylistSeason | undefined =>
+  liveSeason(loadSeasons(), new Date());
 
 export const loadHighlights = () => readItems<Highlight>('highlights.json');
 export const loadRoles = () => readItems<CarRole>('roles.json');

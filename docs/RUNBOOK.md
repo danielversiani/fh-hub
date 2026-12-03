@@ -14,11 +14,28 @@
 
 ## 1. Rotina semanal (quinta-feira, depois da virada da playlist)
 
-1. Conferir se a nova season apareceu em `data/generated/playlist/seasons.json`.
+1. Conferir se a nova season apareceu em `data/generated/playlist/seasons.json`. Ela entra sozinha; se não entrou, §1b.
 2. Ver `data/review/unparsed-requirements.json`: restrições que as regras não entenderam. Formato novo e recorrente → adicionar em `pipeline/normalize/requirement.ts` com um teste em `requirement.test.ts`.
 3. Revisar o **PR semanal da IA** (§9).
 4. Conferir `data/review/unmatched-cars.json`: carros novos da season costumam aparecer aqui (§4).
 5. Abrir a página da playlist no site e conferir visualmente.
+
+## 1b. A playlist nova não apareceu no site
+
+**Como a semana nova chega:** a playlist vem só da tabela oficial do forza.net ([ADR-0009](adr/0009-playlist-fonte-oficial.md)). O site muda de semana quando o forza.net muda a frase *search "&lt;série&gt; - &lt;estação&gt;" for the seasonal events available through &lt;dia&gt;* e, numa série nova, acrescenta as linhas dela. Perto da virada, o workflow `sync` fica de vigia ([ARCHITECTURE §5](ARCHITECTURE.md#5-agendamentos)): de 48 h antes do fim da semana até a semana nova aparecer, ele lê a playlist a cada 30 min e começa sozinho a execução seguinte. Depois do commit, o Cloudflare publica o site em poucos minutos.
+
+1. **Quem está atrasado, o site ou o forza.net?** Na raiz do projeto, rode `pnpm sync --public-only --source=forza-playlist --dry-run`. A linha `playlist: … live: <semana> (until <dia>)` mostra o que o forza.net diz agora.
+   - Se for a semana antiga, o atraso é do forza.net, e o site pega a semana nova sozinho quando ela sair.
+   - Foi o caso da Série 8 (Horizon Holidays), que começou em 2026-12-03: às 17:07 UTC a tabela ainda dizia "City Life - Spring … through December 3", e a página não era editada desde 2026-11-24.
+2. **A vigia está valendo?** `pnpm playlist:watch` responde `watch` ou `idle`, com o motivo. `--now=2026-12-03T15:00:00Z` simula outro momento.
+3. **O sync está rodando?** GitHub → Actions → `sync`.
+   - Na janela da virada, uma execução fica "em andamento" por até 5 h e depois começa a seguinte.
+   - Execuções agendadas **canceladas** nesse período são normais: enquanto uma roda, o GitHub guarda só uma na fila.
+4. **Para forçar agora:** Actions → `sync` → *Run workflow*, sem preencher as fontes. Se a semana nova já estiver no forza.net, ela entra nessa execução.
+5. **Uma semana inteira sem a semana nova:** a vigia para, e `pnpm playlist:watch` diz "check the source". Abra forza.net/fh6playlists.
+   - Se a página mudou de lugar ou de formato, siga o §3 com a fonte `forza-playlist`.
+   - Se ela parou de ser atualizada, o plano B do [ADR-0009](adr/0009-playlist-fonte-oficial.md) é preencher a semana à mão (⏳ `data/manual/playlist-override/`, ainda não implementado).
+6. **Testar o laço sem esperar** (para quem programa): `SYNC_PLAYLIST_EVERY`, `SYNC_FULL_EVERY` e `SYNC_BUDGET` (em segundos) encurtam os intervalos de `.github/scripts/sync.sh`. Rode num repositório de teste, com `pnpm` e `gh` falsos no `PATH`: o script faz commit e push de verdade.
 
 ## 2. Alerta: "fonte X falhando"
 
@@ -241,6 +258,8 @@ O modo normal mostra fotos do mundo animado (`public/world/<lugar>.webp`, [ADR-0
 
 O GitHub desativa workflows agendados de repositórios públicos após 60 dias sem atividade.
 Reative em Actions → `sync` → *Enable workflow* e investigue por que não houve commits (fontes paradas? bot sem permissão?).
+
+Horas sem execução não querem dizer que ele parou: o agendamento "de hora em hora" vira umas 3 execuções por dia, às vezes com mais de 20 h entre elas ([ARCHITECTURE §8](ARCHITECTURE.md#8-riscos-técnicos-conhecidos)). Para sincronizar na hora, use Actions → `sync` → *Run workflow*.
 
 ## 12. Segredos
 

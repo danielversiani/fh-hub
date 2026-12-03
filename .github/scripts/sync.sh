@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+# Scheduled data sync, run by .github/workflows/sync.yml (ARCHITECTURE §5).
+#
+# 1. A full sync of the public sources; data/ is committed and pushed when it changed.
+# 2. While the next weekly playlist is due or late (`pnpm playlist:watch`), the run stays up:
+#    it reads forza.net's playlist every 30 min and repeats the full sync every 2 h. GitHub
+#    starts the hourly schedule only a few times a day (8 h apart on average, sometimes 20+ h),
+#    which kept a new week off the site for a day (RUNBOOK §1b).
+# 3. Close to the job's time limit, if the week is still pending, it starts the next run itself.
+set -euo pipefail
+
+BRANCH="${GITHUB_REF_NAME:-main}"
+SOURCES="${SOURCES:-}"
+# In seconds. The SYNC_* variables only exist to try the loop quickly (RUNBOOK §1b).
+PLAYLIST_EVERY="${SYNC_PLAYLIST_EVERY:-$((30 * 60))}"
+FULL_EVERY="${SYNC_FULL_EVERY:-$((2 * 60 * 60))}"
+# sync.yml's timeout-minutes leaves room for the last pass after this.
+BUDGET="${SYNC_BUDGET:-$((5 * 60 * 60))}"
+started=$(date +%s)
+failed=0
+
+git config user.name "fh-hub-bot"
+git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+# Each pass starts from the newest commit: code or data may have been pushed meanwhile.
+refresh() {
+  git fetch -q --depth=1 origin "$BRANCH" || return 1
+  git reset -q --hard FETCH_HEAD || return 1
+  pnpm install --frozen-lockfile --prefer-offline > /dev/null || return 1
+}
+
+# Sync ('' = every source), validate, and push data/ when it changed. Every step is checked
+# by hand: `set -e` does not apply inside a function called from `if`.
+sync_once() {
+  local args=(--public-only)
+  [ -n "$1" ] && args+=(--source="$1")
+  timeout 15m pnpm sync "${args[@]}" || return 1
+  pnpm validate || return 1
+  if [ -z "$(git status --porcelain data)" ]; then
+    echo "No data changes."
+    return 0
+  fi
+  git add data || return 1
+  git commit -q -m "chore(data): sync $(date -u +'%Y-%m-%d %H:%M') UTC" || return 1
+  git push -q origin "HEAD:$BRANCH" || return 1
+}
+
+# A failed pass (a source down, a push that lost a race) is retried by the next one; the run
+# still ends red so the failure shows in GitHub Actions.
+pass() {
+  echo "::group::Sync ${1:-all sources} ($(date -u +'%H:%M') UTC)"
+  if ! { refresh && sync_once "$1"; }; then
+    echo "::warning::Sync of ${1:-all sources} failed; the next pass tries again."
+    failed=1
+  fi
+  echo "::endgroup::"
+}
+
+pass "$SOURCES"
+
+# A manual run for chosen sources, or on another branch, does a single pass.
+if [ -n "$SOURCES" ] || [ "$BRANCH" != main ]; then exit "$failed"; fi
+
+last_full=$(date +%s)
+while [ "$(pnpm -s playlist:watch)" = watch ]; do
+  if (($(date +%s) - started + PLAYLIST_EVERY > BUDGET)); then
+    echo "The next playlist week is still pending: starting the next run."
+    gh workflow run sync.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
+    break
+  fi
+  sleep "$PLAYLIST_EVERY"
+  if (($(date +%s) - last_full >= FULL_EVERY)); then
+    pass ''
+    last_full=$(date +%s)
+  else
+    pass forza-playlist
+  fi
+done
+exit "$failed"
