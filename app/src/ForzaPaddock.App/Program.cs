@@ -33,11 +33,6 @@ namespace ForzaPaddock.App
                 Preview.Render3D(args[1], args.Length >= 3 ? args[2] : null);
                 return;
             }
-            if (args.Length >= 2 && args[0] == "--see-through")
-            {
-                Preview.SeeThroughCheck(args[1]);
-                return;
-            }
             if (args.Length >= 3 && args[0] == "--ocr")
             {
                 Preview.Ocr(args[1], args.Skip(2).ToArray());
@@ -49,26 +44,9 @@ namespace ForzaPaddock.App
                 Preview.Render(args[1], args.Length >= 3 ? args[2] : null);
                 return;
             }
-            if (args.Length >= 2 && args[0] == "--obs-bench")
-            {
-                Preview.ObsBench(args[1]);
-                return;
-            }
-            if (args.Length >= 1 && args[0] == "--pad-probe")
-            {
-                var silent = Array.IndexOf(args, "--silent-test");
-                Pad.PadProbeReport.Write(args.Length >= 2 && args[1] != "--silent-test" ? args[1] : null,
-                                         silent >= 0 && silent + 1 < args.Length ? args[silent + 1] : null);
-                return;
-            }
             if (args.Length >= 2 && args[0] == "--perf-bench")
             {
                 PerfBench.Run(args[1]);
-                return;
-            }
-            if (args.Length >= 2 && args[0] == "--obs-demo")
-            {
-                Preview.ObsDemo(int.Parse(args[1], CultureInfo.InvariantCulture));
                 return;
             }
             if (args.Length >= 2 && args[0] == "--send-demo")
@@ -154,7 +132,7 @@ namespace ForzaPaddock.App
 
         /// <summary>
         /// <c>--send-demo &lt;port&gt;</c>: sends three made-up laps to that port on this PC, like the
-        /// game's Data Out, to test the app (or the relay) without the game. For developers.
+        /// game's Data Out, to test the app without the game. For developers.
         /// </summary>
         private static void SendDemo(int port)
         {

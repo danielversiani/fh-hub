@@ -9,14 +9,14 @@ using ForzaPaddock.Core.Telemetry;
 namespace ForzaPaddock.App.Pad
 {
     /// <summary>
-    /// The DualSense (ADR-0026): the lab (stage 1), which sets the triggers and plays the body haptics
-    /// only when the player asks, and the live effects (stage 2), which follow the car from the Data Out
-    /// once the player turns them on. Nothing is written when the app opens; the triggers are let go in
+    /// The DualSense (ADR-0026): the test buttons, which set a trigger or play a body effect only when
+    /// the player asks, and the live effects, which follow the car from the Data Out once the player
+    /// turns them on. Nothing is written when the app opens; the triggers are let go in
     /// the menus and pauses, after <see cref="StaleMs"/> without telemetry and when the app closes, but
     /// only if this app set them.
     /// </summary>
     /// <remarks>
-    /// Threads: the window's thread runs the lab and <see cref="Tick"/>; the telemetry thread runs
+    /// Threads: the window's thread runs the tests and <see cref="Tick"/>; the telemetry thread runs
     /// <see cref="OnPacket"/>. Everything that touches the controller is under one lock. Starting the
     /// sound can take a moment, so the live part never starts it on the telemetry thread.
     /// </remarks>
@@ -45,7 +45,7 @@ namespace ForzaPaddock.App.Pad
         private bool _wroteTriggers;
         private PadFeel _feel = new PadFeel();
 
-        // The live part's own record: what it last sent, so the lab's effects stand in the menus.
+        // The live part's own record: what it last sent, so a test's effect stands in the menus.
         private TriggerEffect _liveLeft = TriggerEffect.Off, _liveRight = TriggerEffect.Off;
         private bool _liveHolds;
         private long _lastWrite;
@@ -56,13 +56,11 @@ namespace ForzaPaddock.App.Pad
         private long _rumbleRetry = long.MinValue / 2;
         private long _outOfCarSince = long.MinValue;
         private int _changes;
-        private int _writes;
         // A trigger effect tried from the page, let go after TestMs (the window's thread). A slip effect
         // sweeps from its start to its top over the test, as a slide that grows.
         private TriggerEffect? _testLeft, _testRight;
         private long _testUntil = long.MinValue;
         private FeelEffect? _testSweep;
-        private volatile bool _paused;
         // The window's thread only: whether the sound is still moving under the rumble.
         private long _framesSeen, _framesAt;
 
@@ -87,29 +85,6 @@ namespace ForzaPaddock.App.Pad
         /// <summary>True while live packets are coming in with a car on the road.</summary>
         public bool LiveDriving { get; private set; }
 
-        /// <summary>What the live part last sent to each trigger with a car on the road, to show on the page.</summary>
-        public TriggerEffect LiveLeft { get; private set; } = TriggerEffect.Off;
-        public TriggerEffect LiveRight { get; private set; } = TriggerEffect.Off;
-
-        /// <summary>How many times the live part wrote to the triggers since the app opened.</summary>
-        public int LiveWrites => Volatile.Read(ref _writes);
-
-        /// <summary>
-        /// The live effects stand still, without turning the player's switch off: while the app passes
-        /// Race Element's messages to DSX, DSX has the triggers.
-        /// </summary>
-        public bool Paused
-        {
-            get => _paused;
-            set
-            {
-                if (_paused == value) return;
-                _paused = value;
-                if (value) LeaveLive();
-                Interlocked.Increment(ref _changes);
-            }
-        }
-
         /// <summary>The player's live choices (the app's settings hold the same object).</summary>
         public PadFeel Feel
         {
@@ -121,7 +96,7 @@ namespace ForzaPaddock.App.Pad
             }
         }
 
-        /// <summary>The body haptics overall (the lab's samples and the live effects).</summary>
+        /// <summary>The body haptics overall (the tests and the live effects).</summary>
         public float HapticVolume
         {
             get => _feel.body;
@@ -153,37 +128,10 @@ namespace ForzaPaddock.App.Pad
             Interlocked.Increment(ref _changes);
         }
 
-        /// <summary>Sets the triggers given (null leaves one as it is). False if the controller could not take it.</summary>
-        public bool SetTriggers(TriggerEffect? left, TriggerEffect? right)
+        /// <summary>Lets go of both triggers. False if the controller could not take it.</summary>
+        public bool Release()
         {
-            lock (_gate) return Write(left, right);
-        }
-
-        /// <summary>Sends the current effects again (to see whether another program keeps wiping them).</summary>
-        public bool Resend()
-        {
-            lock (_gate) return TriggersHeld && Write(Left, Right);
-        }
-
-        public bool Release() => SetTriggers(TriggerEffect.Off, TriggerEffect.Off);
-
-        /// <summary>Plays a sample; the sound card is looked up again, so turning it on in Windows works at once.</summary>
-        public bool Play(HapticSample sample)
-        {
-            var played = _speaker.Play(HapticSamples.Make(sample));
-            if (_speaker.Probe.Found || _speaker.Probe.State != 0)
-            {
-                Speaker = _speaker.Probe;
-                Interlocked.Increment(ref _changes);
-            }
-            return played;
-        }
-
-        /// <summary>Stops every sound; the live rumble comes back with the next packet on the road.</summary>
-        public void StopHaptics()
-        {
-            _speaker.StopAll();
-            EndRumble();
+            lock (_gate) return Write(TriggerEffect.Off, TriggerEffect.Off);
         }
 
         /// <summary>Turns the live effects on or off; off lets go of what they set.</summary>
@@ -230,7 +178,7 @@ namespace ForzaPaddock.App.Pad
         public void OnPacket(Packet p, bool shiftNow)
         {
             var feel = _feel;
-            if (!feel.live || _paused) return;
+            if (!feel.live) return;
             try
             {
                 var now = _clock.ElapsedMilliseconds;
@@ -238,7 +186,7 @@ namespace ForzaPaddock.App.Pad
                 lock (_gate)
                 {
                     // Turned off while this packet waited: what it would write was already let go.
-                    if (!feel.live || _paused) return;
+                    if (!feel.live) return;
                     Interlocked.Exchange(ref _lastPacket, now);
                     LiveDriving = p.HasCar;
                     var (left, right) = _liveTriggers.Update(p, feel, now, shiftNow);
@@ -252,12 +200,6 @@ namespace ForzaPaddock.App.Pad
                             _liveRight = right;
                             _liveHolds = !left.Equals(TriggerEffect.Off) || !right.Equals(TriggerEffect.Off);
                             _lastWrite = now;
-                            Interlocked.Increment(ref _writes);
-                            if (p.HasCar)
-                            {
-                                LiveLeft = left;
-                                LiveRight = right;
-                            }
                         }
                     }
 
@@ -284,7 +226,7 @@ namespace ForzaPaddock.App.Pad
             var now = _clock.ElapsedMilliseconds;
             if (_testUntil != long.MinValue && now >= _testUntil) EndTest();
             else if (_testSweep != null) Sweep(now);
-            if (!_feel.live || _paused) return;
+            if (!_feel.live) return;
             // The sound stopped under the rumble (the cable pulled out): it starts again with the next packet.
             if (Volatile.Read(ref _rumble) == RumbleOn)
             {
@@ -312,7 +254,7 @@ namespace ForzaPaddock.App.Pad
                 if (_testSweep == null || _testUntil == long.MinValue) return;
                 var progress = 1f - (_testUntil - now) / (float)TestMs;
                 var (left, right) = LiveTriggers.Sample(_testSweep.Value, _feel, progress);
-                // Something else took the trigger (the lab, the live part): the test is over.
+                // Something else took the trigger (another test, the live part): the test is over.
                 if ((_testLeft != null && !Left.Equals(_testLeft)) || (_testRight != null && !Right.Equals(_testRight)))
                 {
                     _testSweep = null;

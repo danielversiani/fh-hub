@@ -138,7 +138,9 @@ O modo normal mostra fotos do mundo animado (`public/world/<lugar>.webp`, [ADR-0
 1. Em `app/Directory.Build.props`, ajuste `VersionPrefix` (por exemplo `0.1.1`) e `VersionSuffix` (`beta.2`; vazio numa versão final).
 2. Faça o commit na `main` e envie a marca com a mesma versão: `git tag app-v0.1.1-beta.2` e `git push origin app-v0.1.1-beta.2`.
 3. O workflow `app` testa, monta as duas versões e cria a release no GitHub com `ForzaPaddock.exe` e `ForzaPaddockColaborador.exe`. Os botões do site passam a baixar essa versão na hora, porque apontam para a release mais nova. A versão escrita nas páginas muda no próximo deploy do site.
-4. Confira os dois downloads pelos botões das páginas.
+4. **Aviso no app:** o deploy do site que vem do commit na `main` também atualiza o `/data/app.json`, e os apps abertos (da 0.1.1-beta.2 em diante) mostram o aviso de versão nova em até 6 horas. Envie a marca logo depois do merge: até a release ficar pronta, uns minutos depois, o botão do aviso ainda baixa a versão anterior.
+5. Confira os dois downloads pelos botões das páginas e o `https://forzapaddock.racing/data/app.json`.
+6. Quem está numa versão sem o aviso (a 0.1.0-beta.1) precisa ser avisado por fora, por exemplo os colaboradores, pela mensagem do convite.
 
 ## 3f. Esboço de uma pista ainda não gravada ([ADR-0023](adr/0023-esbocos-de-pista-pelo-mapa.md))
 

@@ -167,4 +167,10 @@ O projeto já tem um programa para Windows, o Forza Paddock Recorder (`tools/rec
   - **Uma leitura ruim não esconde mais a caixa:** depois dela, o app lê de novo logo em seguida e só esconde na segunda falha seguida. Ao dirigir ou trocar de janela, as caixas somem na hora, como antes.
   - **Onde o Windows não permite:** as caixas continuam pintadas de preto, e o que foi lido antes de elas aparecerem vale enquanto o resto da tela não mudar.
   - **Descartado:** deixar as caixas sempre fora das capturas (elas sumiriam dos prints e das gravações da tela) e copiar a janela do jogo em vez da tela (mexeria com a janela dele).
+- **2026-12-03, aviso de versão nova e 0.1.1-beta.2** (pedido do dono, ao pedir a beta 2: *"Seria bom avisar né?"*; item 8):
+  - **Como o app sabe:** o site publica `/data/app.json`, com a versão de `app/Directory.Build.props`, a mesma da página de download. O app o baixa ao abrir e a cada 6 horas; sai só o pedido, como no `/data/news.json`.
+  - **Como avisa:** um cartão no alto do Início, com "Baixar a versão nova", e a versão nova no rodapé. Na versão pública, o botão abre a página de download; na Colaborador, baixa o `ForzaPaddockColaborador.exe` da release mais nova, para não pôr o endereço da página dos colaboradores dentro do app.
+  - **Não atualiza sozinho** (sugestão minha): trocar o próprio `.exe` costuma ser barrado pelo antivírus e pelo Windows, e o jogador perde o controle de quando atualizar.
+  - **Limite:** vale da 0.1.1-beta.2 em diante. Quem está na 0.1.0-beta.1 precisa ser avisado por fora.
+  - **Limpeza na mesma versão:** saíram os restos de teste da página Controle ([ADR-0026](0026-gatilhos-e-vibracao-do-dualsense.md)) e quatro modos de teste por linha de comando; o "Gravar diagnóstico" foi para Ajustes → Suporte.
 - **2026-11-28, caixa de fundo e gravação de voltas** (pedidos do dono): as caixas ganharam opções de fundo (caixa, sombra ou nada, com opacidade e borda). As voltas da análise 3D passaram a ser guardadas só enquanto o jogador grava (botão ou atalho global do Windows), e podem ser apagadas no app.
