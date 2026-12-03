@@ -16,8 +16,8 @@ using ForzaPaddock.Core.Telemetry;
 namespace ForzaPaddock.App
 {
     /// <summary>
-    /// <c>ForzaPaddock.exe --preview &lt;folder&gt;</c>: draws every box (with a moment of a made-up lap)
-    /// and the main window to PNG files, to review the look without the game. Then exits.
+    /// <c>ForzaPaddock.exe --preview &lt;folder&gt; [laps folder]</c>: draws every box (with a moment of a
+    /// made-up lap) and the main window to PNG files, to review the look without the game. Then exits.
     /// </summary>
     internal static class Preview
     {
@@ -119,6 +119,65 @@ namespace ForzaPaddock.App
                 }
             }
             File.WriteAllText(Path.Combine(folder, "ocr-report.txt"), report.ToString(), new UTF8Encoding(false));
+        }
+
+        /// <summary>
+        /// <c>--see-through &lt;file&gt;</c>: checks that this PC can read the game behind the app's
+        /// boxes. Shows a small dark box in the bottom left corner for about a second, copies the
+        /// screen with it and behind it, and writes to &lt;file&gt; what each copy has there.
+        /// </summary>
+        public static void SeeThroughCheck(string file)
+        {
+            var screen = Screen.PrimaryScreen.Bounds;
+            var spot = new Rectangle(screen.Left, screen.Bottom - 32, 64, 32);
+            var colour = Color.FromArgb(30, 45, 60);
+            var report = new StringBuilder();
+            using (var window = new OverlayWindow { Bounds = spot })
+            using (var shot = new Bitmap(spot.Width, spot.Height, PixelFormat.Format32bppArgb))
+            using (var g = Graphics.FromImage(shot))
+            {
+                void Copy() => g.CopyFromScreen(spot.Location, Point.Empty, spot.Size, CopyPixelOperation.SourceCopy);
+                void Wait(int ms)
+                {
+                    var until = DateTime.UtcNow.AddMilliseconds(ms);
+                    while (DateTime.UtcNow < until)
+                    {
+                        Application.DoEvents();
+                        System.Threading.Thread.Sleep(5);
+                    }
+                }
+                void Report(string what)
+                {
+                    var same = 0;
+                    for (var y = 0; y < spot.Height; y++)
+                        for (var x = 0; x < spot.Width; x++)
+                            if (shot.GetPixel(x, y).ToArgb() == colour.ToArgb()) same++;
+                    var middle = shot.GetPixel(spot.Width / 2, spot.Height / 2);
+                    report.AppendLine(what + ": " + 100 * same / (spot.Width * spot.Height) + "% box · middle " + middle.R + "," + middle.G + "," + middle.B);
+                }
+
+                Copy();
+                Report("before the box");
+                window.Show();
+                window.Bounds = spot;
+                window.Render((gg, r) => gg.Clear(colour));
+                Wait(250);
+                Copy();
+                Report("with the box");
+                var boxes = new[] { new OwnBox(window.Bounds, window.Handle) };
+                for (var i = 0; i < 5; i++)
+                {
+                    var clock = System.Diagnostics.Stopwatch.StartNew();
+                    var done = SeeThrough.Copy(boxes, Copy);
+                    clock.Stop();
+                    if (done) Report("behind the box (" + clock.ElapsedMilliseconds + " ms)");
+                    else report.AppendLine("behind the box: Windows cannot");
+                    Wait(80);
+                    Copy();
+                    Report("with the box again");
+                }
+            }
+            File.WriteAllText(file, report.ToString(), new UTF8Encoding(false));
         }
 
         private static void SpeedoSheet(string path, Core.Speedo.SpeedoReading reading)
@@ -295,8 +354,8 @@ namespace ForzaPaddock.App
             {
                 server.Start();
                 report.AppendLine("running: " + server.Running + (server.Error != null ? " (" + server.Error + ")" : ""));
-                server.SetLayout(new[] { new Obs.ObsServer.Place { Id = "delta", X = 0.3, Y = 0.02, W = 0.4, H = 0.0833 } });
                 var design = new DeltaBarDesign();
+                server.SetLayout(new[] { DemoPlace(design) });
                 using (var picture = new Bitmap(768, (int)(768 * design.Aspect), PixelFormat.Format32bppArgb))
                 {
                     using (var g = Graphics.FromImage(picture))
@@ -557,6 +616,10 @@ namespace ForzaPaddock.App
             return count;
         }
 
+        /// <summary>Where the demo's delta bar sits on a 1920 × 1080 scene, with its design's own shape, as the app places it.</summary>
+        private static Obs.ObsServer.Place DemoPlace(DeltaBarDesign design) =>
+            new Obs.ObsServer.Place { Id = "delta", X = 0.3, Y = 0.02, W = 0.4, H = 0.4 * 1920 * design.Aspect / 1080 };
+
         /// <summary>
         /// <c>--obs-demo &lt;seconds&gt;</c>: serves a moving delta bar on port 8939 (/layout, /box/delta),
         /// to check the OBS page in a browser without the game. Then exits.
@@ -567,8 +630,8 @@ namespace ForzaPaddock.App
             {
                 server.Start();
                 if (!server.Running) return;
-                server.SetLayout(new[] { new Obs.ObsServer.Place { Id = "delta", X = 0.3, Y = 0.02, W = 0.4, H = 0.0833 } });
                 var design = new DeltaBarDesign();
+                server.SetLayout(new[] { DemoPlace(design) });
                 using (var picture = new Bitmap(768, (int)(768 * design.Aspect), PixelFormat.Format32bppArgb))
                 {
                     var clock = System.Diagnostics.Stopwatch.StartNew();
@@ -625,7 +688,8 @@ namespace ForzaPaddock.App
             return null;
         }
 
-        public static void Render(string folder)
+        /// <param name="lapsFrom">A folder of laps to show (use a copy); the player's when null. Only read.</param>
+        public static void Render(string folder, string? lapsFrom = null)
         {
             Directory.CreateDirectory(folder);
             var frame = OverlayManager.SampleFrame();
@@ -683,7 +747,7 @@ namespace ForzaPaddock.App
                 picture.Save(Path.Combine(folder, "engine-curve.png"), ImageFormat.Png);
             }
 
-            using (var form = new MainForm(startHidden: false, preview: true))
+            using (var form = new MainForm(startHidden: false, preview: true, lapsFolder: lapsFrom))
             {
                 // The home page's news: a news.json put in the folder (the site's /data/news.json), if any.
                 var news = Path.Combine(folder, "news.json");
@@ -696,23 +760,33 @@ namespace ForzaPaddock.App
                 Application.DoEvents();
                 // One picture per page: main-home.png, main-overlays.png and so on.
                 form.RenderPages(folder);
-#if COLLABORATOR
                 var laps = form.Laps.List();
+                using (var clean = Ui.LapCleanup.Make(laps, out _)) ShootDialog(clean, Path.Combine(folder, "laps-clean.png"));
+#if COLLABORATOR
                 if (laps.Count > 0)
-                    using (var send = Collab.CollabUi.SendForm(form, laps[0], out _, out _))
-                    {
-                        send.StartPosition = FormStartPosition.Manual;
-                        send.Location = new Point(-4000, -4000);
-                        send.ShowInTaskbar = false;
-                        send.Show();
-                        Application.DoEvents();
-                        using (var picture = new Bitmap(send.ClientSize.Width, send.ClientSize.Height))
-                        {
-                            send.Controls[0].DrawToBitmap(picture, new Rectangle(Point.Empty, send.ClientSize));
-                            picture.Save(Path.Combine(folder, "collab-send.png"), ImageFormat.Png);
-                        }
-                    }
+                    using (var send = Collab.CollabUi.SendForm(form, laps[0], out _, out _)) ShootDialog(send, Path.Combine(folder, "collab-send.png"));
 #endif
+                // The narrowest window, and one as wide as the screen: a row must still be easy to follow.
+                form.ClientSize = new Size(Ui.Theme.S(760), Ui.Theme.S(760));
+                Application.DoEvents();
+                form.RenderPages(folder, "narrow-");
+                form.Size = new Size(Math.Min(SystemInformation.MaxWindowTrackSize.Width, Ui.Theme.S(2560)), Ui.Theme.S(1200));
+                Application.DoEvents();
+                form.RenderPages(folder, "wide-");
+            }
+        }
+
+        private static void ShootDialog(Form dialog, string path)
+        {
+            dialog.StartPosition = FormStartPosition.Manual;
+            dialog.Location = new Point(-4000, -4000);
+            dialog.ShowInTaskbar = false;
+            dialog.Show();
+            Application.DoEvents();
+            using (var picture = new Bitmap(dialog.ClientSize.Width, dialog.ClientSize.Height))
+            {
+                dialog.Controls[0].DrawToBitmap(picture, new Rectangle(Point.Empty, dialog.ClientSize));
+                picture.Save(path, ImageFormat.Png);
             }
         }
     }

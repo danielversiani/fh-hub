@@ -50,7 +50,7 @@ namespace ForzaPaddock.App.Ui
             _newsCard.Add(_news);
             Content.Add(_newsCard);
 
-            _app.Laps.Saved += () =>
+            _app.Laps.Changed += () =>
             {
                 if (IsHandleCreated) BeginInvoke(new Action(RefreshLap));
             };
@@ -147,10 +147,15 @@ namespace ForzaPaddock.App.Ui
         private readonly Toggle _obsOn = new Toggle(T.Get("obs.on"), T.Get("obs.on.description"));
         private readonly Toggle _onScreen = new Toggle(T.Get("obs.screen"), T.Get("obs.screen.description"));
         private readonly Toggle _network = new Toggle(T.Get("obs.network"), T.Get("obs.network.description"));
-        private readonly Segmented _canvas = new Segmented(new[] { ("1280x720", "1280 × 720"), ("1920x1080", "1920 × 1080"), ("2560x1440", "2560 × 1440") });
+        private readonly ChoiceRow _canvas = new ChoiceRow(T.Get("obs.canvas"), new[]
+        {
+            ("1280x720", "1280 × 720 (16:9)"), ("1920x1080", "1920 × 1080 (16:9)"), ("2560x1440", "2560 × 1440 (16:9)"),
+            ("2560x1080", "2560 × 1080 (21:9)"), ("3440x1440", "3440 × 1440 (21:9)"), ("3840x1600", "3840 × 1600 (21:9)"),
+            ("3840x1080", "3840 × 1080 (32:9)"), ("5120x1440", "5120 × 1440 (32:9)"),
+        });
         private readonly TextBlock _obsStatus = new TextBlock("", Theme.Body(9f), Theme.Muted);
         private readonly TextBlock _obsRates = new TextBlock("", Theme.Body(9f), Theme.Muted);
-        private readonly Stack _links = new Stack { Gap = Theme.S(6) };
+        private readonly Stack _links = new Stack { Gap = Theme.S(6), Ruled = true };
         // A slider sends many changes a second: the settings file is written once they stop.
         private readonly Timer _saveTimer = new Timer { Interval = 400 };
         private bool _loading;
@@ -206,9 +211,7 @@ namespace ForzaPaddock.App.Ui
             _obs.Add(_obsStatus);
             _obs.Add(_obsRates);
             _obs.Add(_links);
-            var canvas = _obs.Add(new Row { Gap = Theme.S(10) });
-            canvas.Add(new TextBlock(T.Get("obs.canvas"), Theme.Body(9f), Theme.Muted) { SingleLine = true });
-            canvas.Add(_canvas);
+            _obs.Add(_canvas);
             _obs.Add(_onScreen);
             _obs.Add(_network);
             _obs.Add(new TextBlock(T.Get("obs.howto"), Theme.Body(9f), Theme.Muted));
@@ -299,7 +302,7 @@ namespace ForzaPaddock.App.Ui
 
         private void Link(string name, string url)
         {
-            var row = _links.Add(new Row { Gap = Theme.S(10) });
+            var row = _links.Add(new Row { Gap = Theme.S(10), Ruled = true });
             row.Add(new TextBlock(name, Theme.BodySemibold(9.5f)) { SingleLine = true });
             row.Add(new TextBlock(url, Theme.Body(9.5f), Theme.Accent) { SingleLine = true }, fill: true);
             PillButton? copy = null;
@@ -372,7 +375,7 @@ namespace ForzaPaddock.App.Ui
         }
     }
 
-    /// <summary>Laps: the 3D analysis and the last laps recorded.</summary>
+    /// <summary>Laps: the 3D analysis and every lap recorded.</summary>
     internal sealed class LapsPage : Page
     {
         private readonly MainForm _app;
@@ -381,9 +384,18 @@ namespace ForzaPaddock.App.Ui
         private readonly TextBlock _recordStatus = new TextBlock("", Theme.BodySemibold(9.5f), Theme.Muted);
         private readonly HotkeyField _hotkey = new HotkeyField();
         private readonly TextBlock _hotkeyStatus = new TextBlock("", Theme.Body(9f), Theme.Muted) { SingleLine = true };
-#if COLLABORATOR
-        private readonly Collab.SentLaps _sent = Collab.SentLaps.Load();
-#endif
+        private readonly TextBlock _count = new TextBlock("", Theme.Body(9f), Theme.Muted) { SingleLine = true };
+        private readonly Row _head;
+        private readonly Columns _filters = new Columns { Gap = Theme.S(20), StackBelow = Theme.S(620) };
+        private readonly ChoiceRow _track = new ChoiceRow(T.Get("laps.filter.track"), new (string, string)[0]) { LabelShare = 0.24f };
+        private readonly ChoiceRow _car = new ChoiceRow(T.Get("laps.filter.car"), new (string, string)[0]) { LabelShare = 0.24f };
+        private readonly CheckRow _onlyFavorites = new CheckRow(T.Get("laps.filter.favorites"));
+        private readonly TextBlock _empty = new TextBlock("", Theme.Body(9.5f), Theme.Muted);
+        private readonly LapList _laps;
+        /// <summary>A lap of the track chosen in the filter (its number can change when laps are deleted).</summary>
+        private LapInfo? _trackLap;
+        private List<LapInfo> _all = new List<LapInfo>();
+        private List<LapTrack> _tracks = new List<LapTrack>();
 
         public LapsPage(MainForm app) : base(T.Get("page.laps"))
         {
@@ -410,9 +422,30 @@ namespace ForzaPaddock.App.Ui
             };
             _app.RecordingChanged += RefreshRecording;
             Content.Add(_list);
-            _app.Laps.Saved += () =>
+            _head = _list.Add(new Row());
+            _head.Add(_count, fill: true);
+            _head.Add(new PillButton(T.Get("laps.clean"), PillKind.Secondary, Theme.Glyph.Delete, (s, e) => LapCleanup.Ask(FindForm(), _app.Laps)));
+            _list.Add(_filters);
+            _filters.Add(_track);
+            _filters.Add(_car);
+            _filters.Add(_onlyFavorites);
+            _list.Add(_empty);
+            _laps = _list.Add(new LapList(app));
+            _track.ValueChanged += (s, e) =>
             {
-                if (IsHandleCreated) BeginInvoke(new Action(Rebuild));
+                _trackLap = _tracks.Find(t => t.Oldest.file == _track.Value)?.Oldest;
+                Filter();
+            };
+            _car.ValueChanged += (s, e) => Filter();
+            _onlyFavorites.CheckedChanged += (s, e) => Filter();
+            _app.Laps.Changed += () =>
+            {
+                if (IsHandleCreated)
+                    BeginInvoke(new Action(() =>
+                    {
+                        // Out of sight, the list is read again when the page comes back.
+                        if (Visible) Rebuild();
+                    }));
             };
         }
 
@@ -440,63 +473,82 @@ namespace ForzaPaddock.App.Ui
             if (_hotkeyStatus.Text != keys) _hotkeyStatus.Text = keys;
         }
 
+        /// <summary>Reads the laps again, with the filters as they were when they still make sense.</summary>
         private void Rebuild()
         {
-            _list.Clear();
-            var all = _app.Laps.List();
-            var laps = all.Take(15).ToList();
-            if (laps.Count == 0)
-            {
-                _list.Add(new TextBlock(T.Get("laps.none"), Theme.Body(9.5f), Theme.Muted));
-            }
-            else
-            {
-                var head = _list.Add(new Row());
-                head.Add(new TextBlock(T.Format("laps.count", all.Count), Theme.Body(9f), Theme.Muted) { SingleLine = true }, fill: true);
-                head.Add(new PillButton(T.Get("laps.deleteAll"), PillKind.Danger, Theme.Glyph.Delete, (s, e) => DeleteAll(all.Count)));
-            }
-            foreach (var lap in laps)
-            {
-                var file = lap.file;
-                var row = _list.Add(new Row());
-                row.Add(new TextBlock(HomePage.LapTime((float)lap.time), Theme.Display(14f)));
-                row.Add(new TextBlock(Describe(_app, lap), Theme.Body(9f), Theme.Muted) { SingleLine = true }, fill: true);
-                row.Add(new PillButton(T.Get("laps.open"), PillKind.Ghost, Theme.Glyph.Open, (s, e) => _app.OpenAnalysis(file)));
-#if COLLABORATOR
-                var sent = _sent.Find(file);
-                if (sent != null)
-                {
-                    row.Add(new TextBlock(T.Get(sent.Kind == "benchmark" ? "collab.sent.benchmark" : "collab.sent"), Theme.BodySemibold(9f), Theme.Accent) { SingleLine = true });
-                }
-                else
-                {
-                    var info = lap;
-                    row.Add(new PillButton(T.Get("collab.send"), PillKind.Secondary, Theme.Glyph.Send, async (s, e) =>
-                    {
-                        if (await Collab.CollabUi.SendAsync(_app, FindForm(), info, _sent)) Rebuild();
-                    }));
-                }
-#endif
-                row.Add(new PillButton(T.Get("button.delete"), PillKind.Ghost, Theme.Glyph.Delete, (s, e) => _app.Laps.Delete(file)));
-            }
+            _all = _app.Laps.List();
+            _tracks = LapLibrary.Tracks(_all);
+            var track = _trackLap == null ? null : _tracks.Find(t => LapLibrary.SameTrack(t.Oldest, _trackLap));
+            _trackLap = track?.Oldest;
+            _track.SetOptions(new[] { ("", T.Get("laps.filter.allTracks")) }.Concat(_tracks.Select(t => (t.Oldest.file, TrackName(t)))));
+            _track.SetQuietly(track?.Oldest.file ?? "");
+            var cars = _all.GroupBy(l => l.carOrdinal)
+                .Select(g => (value: g.Key.ToString(CultureInfo.InvariantCulture), label: CarName(_app, g.Key)))
+                .OrderBy(c => c.label, StringComparer.CurrentCultureIgnoreCase)
+                .ToList();
+            _car.SetOptions(new[] { ("", T.Get("laps.filter.allCars")) }.Concat(cars));
+            if (!cars.Any(c => c.value == _car.Value)) _car.SetQuietly("");
+            Filter();
+        }
+
+        private void Filter()
+        {
+            var shown = _tracks
+                .Where(t => _trackLap == null || t.Oldest == _trackLap)
+                .Select(t => (track: t, laps: t.Laps.Where(Matches).ToList()))
+                .Where(t => t.laps.Count > 0)
+                .ToList();
+            var count = shown.Sum(t => t.laps.Count);
+            var text = LapCleanup.Count(_all.Count) + "  ·  " + LapCleanup.Size(_all.Sum(l => l.Bytes));
+            var favorites = _all.Count(l => l.favorite);
+            if (favorites > 0) text += "  ·  " + (favorites == 1 ? T.Get("laps.favorites.one") : T.Format("laps.favorites.many", favorites));
+            if (count < _all.Count) text = T.Format("laps.showing", count) + "  ·  " + text;
+            _count.Text = text;
+            _empty.Text = T.Get(_all.Count == 0 ? "laps.none" : "laps.filter.none");
+            _list.Show(_head, _all.Count > 0);
+            _list.Show(_filters, _all.Count > 0);
+            _list.Show(_empty, count == 0);
+            _list.Show(_laps, count > 0);
+            // The best are of all the laps, whatever the filters hide.
+            _laps.Show(shown, LapLibrary.Best(_all));
             PerformLayout();
         }
 
-        private void DeleteAll(int count)
+        private bool Matches(LapInfo lap) =>
+            (!_onlyFavorites.Checked || lap.favorite) &&
+            (_car.Value.Length == 0 || lap.carOrdinal.ToString(CultureInfo.InvariantCulture) == _car.Value);
+
+        /// <summary>"Circuito 3 · 4,7 km", as the 3D analysis names it.</summary>
+        internal static string TrackName(LapTrack track)
         {
-            if (!Dialogs.Confirm(FindForm(), T.Get("laps.deleteAll"), T.Format("laps.deleteAll.question", count), T.Get("button.delete"), danger: true)) return;
-            _app.Laps.DeleteAll();
+            var name = T.Get(track.IsLap ? "laps.circuit" : "laps.sprint") + " " + track.Number.ToString(CultureInfo.InvariantCulture);
+            return track.Metres > 0 ? name + " · " + (track.Metres / 1000).ToString("0.#", T.Culture) + " km" : name;
         }
 
+        private static string CarName(MainForm app, int ordinal)
+        {
+            var name = app.CarName(ordinal);
+            return name.Length > 0 ? name : T.Format("car.number", ordinal);
+        }
+
+        /// <summary>The car's name, or its number, and its class.</summary>
+        internal static string CarOf(MainForm app, LapInfo lap) =>
+            CarName(app, lap.carOrdinal) + " " + Packet.ClassName(lap.carClass);
+
+        /// <summary>"30/11 14:36".</summary>
+        internal static string When(LapInfo lap) =>
+            DateTime.TryParse(lap.recordedAt, CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out var at)
+                ? at.ToLocalTime().ToString("dd/MM HH:mm", T.Culture)
+                : "";
+
         /// <summary>"Circuito · 1,1 km · 2010 Lamborghini… · 27/11 15:39".</summary>
-        internal static string Describe(MainForm app, Core.Telemetry.LapInfo lap)
+        internal static string Describe(MainForm app, LapInfo lap)
         {
             var parts = new List<string> { lap.isLap ? T.Get("laps.circuit") : T.Get("laps.sprint") };
-            if (lap.metres > 0) parts.Add((lap.metres / 1000).ToString("0.0", CultureInfo.CurrentCulture) + " km");
-            var name = app.CarName(lap.carOrdinal);
-            parts.Add((name.Length > 0 ? name : T.Format("car.number", lap.carOrdinal)) + " " + Packet.ClassName(lap.carClass));
-            if (DateTime.TryParse(lap.recordedAt, CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out var at))
-                parts.Add(at.ToLocalTime().ToString("dd/MM HH:mm", CultureInfo.CurrentCulture));
+            if (lap.metres > 0) parts.Add((lap.metres / 1000).ToString("0.0", T.Culture) + " km");
+            parts.Add(CarOf(app, lap));
+            var when = When(lap);
+            if (when.Length > 0) parts.Add(when);
             return string.Join("  ·  ", parts);
         }
     }

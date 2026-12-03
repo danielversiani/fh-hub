@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Windows.Forms;
 using ForzaPaddock.App.Overlay;
+using ForzaPaddock.App.Pad;
 using ForzaPaddock.App.Screens;
 using ForzaPaddock.App.Speedo;
 using ForzaPaddock.App.Ui;
@@ -36,8 +37,13 @@ namespace ForzaPaddock.App
 
         /// <param name="preview">Only drawn to pictures (--preview): no port, no tray icon, no saving.</param>
         /// <param name="loadPreset">Turn the boxes on at once (after a restart, when they were on).</param>
-        public MainForm(bool startHidden, bool preview = false, bool loadPreset = false)
+        /// <param name="lapsFolder">Another folder of laps (--preview with a copy); the player's when null.</param>
+        public MainForm(bool startHidden, bool preview = false, bool loadPreset = false, string? lapsFolder = null)
         {
+            Laps = new LapStore(lapsFolder ?? Paths.Laps);
+#if COLLABORATOR
+            _sent = Collab.SentLaps.Load(Laps.Folder);
+#endif
             _startHidden = startHidden;
             IsPreview = preview;
             Theme.Init();
@@ -46,6 +52,7 @@ namespace ForzaPaddock.App
             DeltaBar = new DeltaBarStore(Settings, saves: !preview);
             Hub = new TelemetryHub(new FileReferenceStore(), Laps);
             Hub.SetSpeedoThresholds(Speedo.ThresholdsFor);
+            Relay = new DsxRelay(Hub, Controller);
             if (!preview)
             {
                 Catalog.Start();
@@ -62,6 +69,9 @@ namespace ForzaPaddock.App
             Settings.BoxOptions.Clean();
             if (Settings.Radar == null) Settings.Radar = new Core.Delta.GhostRadarDesign();
             Settings.Radar.Clean();
+            if (Settings.Pad == null) Settings.Pad = new Core.Pad.PadFeel();
+            Settings.Pad.Clean();
+            Controller.Feel = Settings.Pad;
             Overlay = new OverlayManager(Hub, Game, Screens, Catalog, Speedo, DeltaBar)
             {
                 OnlyWithGameInFront = Settings.OnlyWithGameInFront,
@@ -108,11 +118,13 @@ namespace ForzaPaddock.App
             AddPage("laps", Theme.Glyph.Chart, T.Get("nav.laps"), new LapsPage(this));
             AddPage("notes", Theme.Glyph.Note, T.Get("nav.notes"), new NotesPage(this));
             AddPage("connection", Theme.Glyph.Plug, T.Get("nav.connection"), new ConnectionPage(this));
+            AddPage("pad", Theme.Glyph.Game, T.Get("nav.pad"), new PadPage(Controller, Relay, SaveSettings, () => OpenDataFolder("diagnostics")));
             AddPage("settings", Theme.Glyph.Settings, T.Get("nav.settings"), new SettingsPage(this));
             _dock.Chosen += Go;
             Go("home");
 
             if (preview) return;
+            Hub.PacketSink = Controller.OnPacket;
             Hub.Start(Settings.ListenPort, Settings.RelayPort);
             ApplyObs();
             if (Settings.LoadPresetOnStart || loadPreset) SetLoaded(true);
@@ -127,6 +139,10 @@ namespace ForzaPaddock.App
         public OverlayManager Overlay { get; }
         /// <summary>The game's window: which screen it is on and whether it is in front.</summary>
         public GameWindow Game { get; } = new GameWindow();
+        /// <summary>The controller lab (ADR-0026): it writes to the DualSense only when the player asks.</summary>
+        public PadLab Controller { get; } = new PadLab();
+        /// <summary>Passes Race Element's messages to DSX and writes them down, only while the player records.</summary>
+        public DsxRelay Relay { get; }
 
         /// <summary>
         /// A page's moving preview is worth drawing now: shown, the window not minimized, and the game not
@@ -134,7 +150,7 @@ namespace ForzaPaddock.App
         /// frames with the app on).
         /// </summary>
         public bool Animates(Control preview) => preview.Visible && WindowState != FormWindowState.Minimized && !Game.InFront;
-        public LapStore Laps { get; } = new LapStore(Paths.Laps);
+        public LapStore Laps { get; }
         public CatalogStore Catalog { get; } = new CatalogStore();
         public NewsStore News { get; } = new NewsStore();
         public GarageStore Garage { get; } = new GarageStore();
@@ -195,6 +211,7 @@ namespace ForzaPaddock.App
             else if (f.Fresh) _header.Status.Set(f.Driving ? T.Format("status.receivingShort", f.PacketsPerSecond) : T.Get("status.menuShort"), Theme.Ok);
             else _header.Status.Set(T.Format("status.waitingShort", Settings.ListenPort), Theme.Faint);
             _footer.Status = Overlay.Loaded ? T.Format("footer.loaded", Current.Name) : T.Get("footer.unloaded");
+            Controller.Tick();
             _page?.Tick();
         }
 
@@ -270,6 +287,7 @@ namespace ForzaPaddock.App
         {
             base.OnLayout(levent);
             var height = Theme.S(76);
+            _dock.FitTo(ClientSize.Width - Theme.S(24));
             var width = _dock.PreferredWidth;
             _dock.SetBounds((ClientSize.Width - width) / 2, ClientSize.Height - _footer.Height - height - Theme.S(8), width, height);
         }
@@ -298,7 +316,9 @@ namespace ForzaPaddock.App
             Overlay.Dispose();
             ObsServer?.Dispose();
             Screens?.Dispose();
+            Relay.Dispose();
             Hub.Dispose();
+            Controller.Dispose();
             _tray.Visible = false;
             _tray.Dispose();
             base.OnFormClosed(e);
@@ -436,12 +456,54 @@ namespace ForzaPaddock.App
             if (!IsPreview) PresetStore.Save(Current);
         }
 
+        // ---- Recorded laps: the Laps page and the 3D analysis use the same actions ----
+
+#if COLLABORATOR
+        // One copy for both: two would write over each other's list of sent laps.
+        private readonly Collab.SentLaps _sent;
+#endif
+
+        /// <summary>This edition sends laps (the collaborators' one).</summary>
+        public bool CanSend => Edition.Collaborator;
+
+        /// <summary>"lap" or "benchmark" for a lap already sent, "sending" meanwhile, "" otherwise.</summary>
+        public string SentAs(string file)
+        {
+#if COLLABORATOR
+            return _sent.StateOf(file);
+#else
+            return "";
+#endif
+        }
+
+        /// <summary>Asks what the lap is and sends it (nothing happens in the public edition).</summary>
+        public void SendLap(IWin32Window owner, LapInfo lap)
+        {
+#if COLLABORATOR
+            Collab.CollabUi.Send(this, owner, lap, _sent);
+#endif
+        }
+
+        public void ToggleFavorite(IWin32Window owner, LapInfo lap)
+        {
+            if (!Laps.SetFavorite(lap.file, !lap.favorite))
+                Dialogs.Tell(owner, T.Get("laps.favorite.add"), T.Get("laps.favorite.unreadable"));
+        }
+
+        /// <summary>Deletes a lap after asking.</summary>
+        public void DeleteLap(IWin32Window owner, LapInfo lap)
+        {
+            var question = T.Format("laps.delete.question", HomePage.LapTime((float)lap.time) + "  ·  " + LapsPage.Describe(this, lap));
+            if (lap.favorite) question += " " + T.Get("laps.delete.favorite");
+            if (Dialogs.Confirm(owner, T.Get("laps.delete"), question, T.Get("button.delete"), danger: true)) Laps.Delete(new[] { lap.file });
+        }
+
         /// <summary>The 3D analysis, on a given lap when one is named.</summary>
         public void OpenAnalysis(string? file)
         {
             if (_analysis == null || _analysis.IsDisposed)
             {
-                _analysis = new AnalysisForm(Laps) { Icon = Icon };
+                _analysis = new AnalysisForm(Laps, this) { Icon = Icon };
                 if (file != null) _analysis.ShowLap(file);
                 _analysis.Show();
             }
@@ -461,7 +523,7 @@ namespace ForzaPaddock.App
         }
 
         /// <summary>Draws every page to a PNG (for --preview).</summary>
-        public void RenderPages(string folder)
+        public void RenderPages(string folder, string prefix = "main-")
         {
             foreach (var key in _pages.Keys.ToList())
             {
@@ -471,7 +533,7 @@ namespace ForzaPaddock.App
                 Application.DoEvents();
                 // The window's inside only, drawn back to front: a whole-window capture puts the dock
                 // under the page and draws an unthemed title bar.
-                Shoot(Path.Combine(folder, "main-" + key + ".png"));
+                Shoot(Path.Combine(folder, prefix + key + ".png"));
                 // A page taller than the window: its bottom too.
                 var shown = _pages[key];
                 if (shown.Content.Height > shown.ClientSize.Height * 2)
@@ -479,14 +541,26 @@ namespace ForzaPaddock.App
                     shown.AutoScrollPosition = new Point(0, shown.Content.Height / 2 - shown.ClientSize.Height / 3);
                     shown.PerformLayout();
                     Application.DoEvents();
-                    Shoot(Path.Combine(folder, "main-" + key + "-middle.png"));
+                    Shoot(Path.Combine(folder, prefix + key + "-middle.png"));
+                }
+                // A very tall page (the controller's): one shot per screen too, so nothing in between is missed.
+                if (shown.Content.Height > shown.ClientSize.Height * 3)
+                {
+                    var step = shown.ClientSize.Height * 4 / 5;
+                    for (int y = step, n = 1; y < shown.Content.Height - shown.ClientSize.Height; y += step, n++)
+                    {
+                        shown.AutoScrollPosition = new Point(0, y);
+                        shown.PerformLayout();
+                        Application.DoEvents();
+                        Shoot(Path.Combine(folder, prefix + key + "-p" + n.ToString(System.Globalization.CultureInfo.InvariantCulture) + ".png"));
+                    }
                 }
                 if (shown.Content.Height > shown.ClientSize.Height + Theme.S(40))
                 {
                     shown.AutoScrollPosition = new Point(0, shown.Content.Height);
                     shown.PerformLayout();
                     Application.DoEvents();
-                    Shoot(Path.Combine(folder, "main-" + key + "-end.png"));
+                    Shoot(Path.Combine(folder, prefix + key + "-end.png"));
                     shown.AutoScrollPosition = Point.Empty;
                 }
             }

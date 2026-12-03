@@ -20,10 +20,22 @@ namespace ForzaPaddock.App
             WebView2Host.InstallResolver();
             // The player's language, before any text is made (the pictures of --preview too).
             T.Use(AppSettings.Load().Language);
+            // Another language for the pictures of --preview, without touching the settings.
+            var language = Array.IndexOf(args, "--lang");
+            if (language >= 0 && language + 1 < args.Length)
+            {
+                T.Use(args[language + 1]);
+                args = args.Where((a, i) => i != language && i != language + 1).ToArray();
+            }
             if (args.Length >= 2 && args[0] == "--preview-3d")
             {
                 Application.EnableVisualStyles();
                 Preview.Render3D(args[1], args.Length >= 3 ? args[2] : null);
+                return;
+            }
+            if (args.Length >= 2 && args[0] == "--see-through")
+            {
+                Preview.SeeThroughCheck(args[1]);
                 return;
             }
             if (args.Length >= 3 && args[0] == "--ocr")
@@ -34,12 +46,19 @@ namespace ForzaPaddock.App
             if (args.Length >= 2 && args[0] == "--preview")
             {
                 Application.EnableVisualStyles();
-                Preview.Render(args[1]);
+                Preview.Render(args[1], args.Length >= 3 ? args[2] : null);
                 return;
             }
             if (args.Length >= 2 && args[0] == "--obs-bench")
             {
                 Preview.ObsBench(args[1]);
+                return;
+            }
+            if (args.Length >= 1 && args[0] == "--pad-probe")
+            {
+                var silent = Array.IndexOf(args, "--silent-test");
+                Pad.PadProbeReport.Write(args.Length >= 2 && args[1] != "--silent-test" ? args[1] : null,
+                                         silent >= 0 && silent + 1 < args.Length ? args[silent + 1] : null);
                 return;
             }
             if (args.Length >= 2 && args[0] == "--perf-bench")

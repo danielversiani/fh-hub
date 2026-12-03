@@ -189,6 +189,11 @@ Se existir enriquecimento da IA válido para a semana (`data/curation/weekly/<se
   - `ForzaPaddock.App`: recepção UDP, janelas transparentes por cima do jogo, janela principal (páginas em `Ui/`, no visual do site) e arquivos no `%APPDATA%`.
 - **Entrada:** o Data Out do jogo, só em `127.0.0.1`. O app recusa uma porta que outro programa já usa, e pode repassar os pacotes para outra porta (SimHub).
 - **Saída:** na versão pública, nada sai do PC. As referências de volta, as voltas gravadas, os presets e as opções ficam no `%APPDATA%\ForzaPaddock`.
+- **Controle DualSense** ([ADR-0026](adr/0026-gatilhos-e-vibracao-do-dualsense.md)): o app escreve nos gatilhos adaptativos (relatório HID que muda só os gatilhos) e toca a vibração do corpo como som nos canais 3 e 4 da placa do controle (WASAPI).
+  - **Laboratório:** escreve só quando o jogador aperta um botão.
+  - **Efeitos ao vivo:** quando o jogador os liga, cada pacote do Data Out chega pelo `TelemetryHub.PacketSink`, com o aviso de troca do velocímetro, e vira efeito de gatilho e vibração. Os gatilhos ficam livres nos menus, nas pausas, sem telemetria por 2 s e ao fechar.
+  - **Gravar o Race Element:** só quando o jogador pede, o app escuta na porta 6970 do próprio PC e repassa tudo ao DSX sem mudar nada, anotando cada mensagem com a telemetria do mesmo trecho. Serve para comparar os efeitos dele com os do app. Enquanto isso, o app não escreve no controle.
+  - **Onde fica o código:** formatos, sons e a lógica dos efeitos ficam em `ForzaPaddock.Core/Pad`, testados sem o controle; a parte do Windows fica em `ForzaPaddock.App/Pad`.
 - **Duas versões, um código:** `-p:Edition=Collaborator` faz o `ForzaPaddockColaborador.exe`, que tem a mais a pasta `Collab/`: o código de convite e o envio de uma volta escolhida para o `worker/`. A versão pública não compila essa pasta.
 - **Idioma:** Automático (o do Windows), Português ou English, escolhido em Ajustes e aplicado quando o app abre.
 - **Tela do jogo:** nos menus, o app lê a tela com o OCR do Windows, só na memória, e reconhece a lista de carros e a tela de tunes. A caixa de tunes usa o `/data/browse.json` do site, baixado quando o app abre e guardado para usar sem internet.

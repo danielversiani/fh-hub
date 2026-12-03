@@ -132,8 +132,29 @@ namespace ForzaPaddock.App
 
         private void Push(Packet p)
         {
-            lock (_lock) _session.Update(p, _clock.ElapsedMilliseconds);
+            var sink = PacketSink;
+            bool shiftNow;
+            lock (_lock)
+            {
+                _session.Update(p, _clock.ElapsedMilliseconds);
+                shiftNow = sink != null && Core.Speedo.SpeedoMath.ShiftUp(_session.Speedo.Reading, ShiftRedline);
+            }
+            sink?.Invoke(p, shiftNow);
         }
+
+        /// <summary>
+        /// Also gets every packet, on the telemetry thread and outside the session's lock (the DualSense's
+        /// live effects, ADR-0026), with whether the speedometer says to shift up now: full throttle at
+        /// the ideal point of the engine's learned curve, a reaction time early. It must be quick and must
+        /// not throw.
+        /// </summary>
+        public Action<Packet, bool>? PacketSink { get; set; }
+
+        /// <summary>
+        /// The shift point (share of the top rpm) while a car's curve is still being learned; after that
+        /// the curve decides. The speedometer's red zone starts here by default.
+        /// </summary>
+        public float ShiftRedline { get; set; } = 0.9f;
 
         /// <summary>Changes the session's settings (the slip warnings, the slope in the shift cues) under its lock.</summary>
         public void Configure(Action<TelemetrySession> change)

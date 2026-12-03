@@ -312,8 +312,9 @@ namespace ForzaPaddock.App.Overlay
 
         /// <summary>
         /// A box drawn for OBS, at its size on the OBS canvas (without the editing frame). When the box on
-        /// the screen is at least that big (the game at 1920 × 1080 or more, OBS at 1920 × 1080), its
-        /// picture is sent as it is and the OBS page scales it, instead of drawing the box a second time.
+        /// the screen is at least that big and has the same shape (the game and OBS both at 16:9, or both
+        /// at 21:9), its picture is sent as it is and the OBS page scales it, instead of drawing the box a
+        /// second time.
         /// </summary>
         private void PublishToObs(BoxKind kind, BoxPlacement b, Action<Graphics, Rectangle> paint, OverlayWindow? onScreen = null)
         {
@@ -322,7 +323,7 @@ namespace ForzaPaddock.App.Overlay
             if (obs == null || !obs.Wants(ObsId(kind))) return;
             var size = SizeOn(b, ObsSize);
             var drawn = onScreen != null && onScreen.Visible && !_editing ? onScreen.Picture : null;
-            if (drawn != null && drawn.Width >= size.Width - 2 && drawn.Height >= size.Height - 2)
+            if (drawn != null && PictureFit.CanStandIn(drawn.Width, drawn.Height, size.Width, size.Height))
             {
                 obs.Publish(ObsId(kind), drawn);
                 return;
@@ -362,7 +363,7 @@ namespace ForzaPaddock.App.Overlay
             // The screen is read only when a context box could show: in the menus, the game in front.
             var readScreen = _loaded && !_editing && !frame.Driving && !_hub.DemoOn && _game.InFront &&
                              _preset?.Find(BoxKind.Tunes) != null;
-            var shown = _windows.Values.Where(w => w.Visible).Select(w => w.Bounds).ToList();
+            var shown = _windows.Values.Where(w => w.Visible).Select(w => new OwnBox(w.Bounds, w.Handle)).ToList();
             _screens?.Want(readScreen ? _game.ScreenBounds : (Rectangle?)null, shown);
             frame.Screen = readScreen ? _screens?.State : null;
             if (frame.Packet != null && frame.Packet.HasCar && _preset?.Find(BoxKind.Car) != null) frame.Car = CarInfoFor(frame.Packet.CarOrdinal);

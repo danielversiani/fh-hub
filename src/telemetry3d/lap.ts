@@ -38,6 +38,12 @@ export const lapMetaSchema = z.object({
   startZ: z.number(),
   /** Length driven in metres; 0 for laps recorded before 2026-11-27. */
   metres: z.number().default(0),
+  /** The player's star. */
+  favorite: z.boolean().default(false),
+  /** The car's name, when the app knows it. */
+  carName: z.string().default(''),
+  /** Collaborators' app: how the lap was sent, "sending" meanwhile, empty otherwise. */
+  sent: z.enum(['', 'sending', 'lap', 'benchmark']).default(''),
 });
 
 export type LapMeta = z.infer<typeof lapMetaSchema>;
@@ -168,6 +174,15 @@ export function sameTrack(a: LapMeta, b: LapMeta): boolean {
 /** The same track with the same car and class. */
 export function sameRoute(a: LapMeta, b: LapMeta): boolean {
   return a.carOrdinal === b.carOrdinal && a.carClass === b.carClass && sameTrack(a, b);
+}
+
+/**
+ * The lap to show when `gone` left the list (deleted): the newest left on its track, or else the
+ * newest of all.
+ */
+export function nextAfter(gone: LapMeta | undefined, left: readonly LapMeta[]): string {
+  const next = (gone && left.find((m) => sameTrack(m, gone))) ?? left[0];
+  return next?.file ?? '';
 }
 
 export interface Track {

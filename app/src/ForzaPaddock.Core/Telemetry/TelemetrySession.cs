@@ -59,14 +59,8 @@ namespace ForzaPaddock.Core.Telemetry
     {
         public static bool ShouldShow(BoxKind kind, Frame f)
         {
-            // Context boxes follow the screen, not the driving. On a car list, only for a car the site
-            // knows: another screen with a lime frame and a year in it must not bring the box up.
-            if (kind == BoxKind.Tunes)
-            {
-                var s = f.Screen;
-                return s != null && s.Info.Kind != ScreenKind.None &&
-                       (s.Info.Kind == ScreenKind.Tunes || s.Car != null || !s.CatalogLoaded);
-            }
+            // Context boxes follow the screen, not the driving.
+            if (kind == BoxKind.Tunes) return f.Screen != null && f.Screen.HasSomethingToShow;
             if (kind == BoxKind.CarNotes) return f.Screen != null && f.Screen.Info.Kind != ScreenKind.None && f.Screen.Car != null;
             if (!f.Driving) return false;
             switch (kind)

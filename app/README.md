@@ -192,9 +192,14 @@ Sem caixa, ou com uma caixa clara (menos de 55%), os textos ganham uma sombra pa
 
 ### Leitura da tela (caixas de contexto)
 
-Nos menus, com o jogo na frente e um preset com a caixa "Tunes do Forza Paddock" carregado, o app lê a tela uma vez por segundo com o OCR que vem no Windows. A imagem fica só na memória: não é salva nem enviada.
+Nos menus, com o jogo na frente e um preset com a caixa "Tunes do Forza Paddock" carregado, o app olha a tela cerca de uma vez por segundo. Quando algo muda, ou a cada 3 segundos com ela parada, lê a tela com o OCR que vem no Windows. A imagem fica só na memória: não é salva nem enviada.
 
-**As caixas do próprio app saem da captura:** o app pinta de preto o lugar delas antes de ler. Sem isso, a faixa verde-limão da caixa parecia a moldura de um cartão, e a caixa lia o próprio texto: ela ficava presa no carro anterior (visto pelo dono em 2026-11-27).
+**O app lê o jogo por trás das próprias caixas:**
+- **Por que elas não podem ser lidas:** a faixa verde-limão da caixa parecia a moldura de um cartão, e a caixa lia o próprio texto. Ela ficava presa no carro anterior (visto pelo dono em 2026-11-27).
+- **Por que não basta pintá-las de preto:** uma caixa em cima do nome do carro ou do tune escondia o que o app precisa ler. Ela sumia, o app voltava a ler e ela reaparecia, sem parar (visto pelo dono em 2026-12-01).
+- **Como funciona:** só no instante da cópia, o Windows deixa as caixas fora da captura (Windows 10 2004 ou mais novo). Elas continuam aparecendo nos prints. Num Windows mais antigo, o app as pinta de preto, e elas ainda podem piscar ao trocar de carro se estiverem em cima do cartão.
+- **Comparar sem ler:** para saber se algo mudou, o app compara cerca de 77 mil pontos da tela (em 3440 × 1440) e ignora as áreas das caixas.
+- **Tolerância:** uma leitura ruim não esconde a caixa. O app lê de novo logo em seguida e só esconde na segunda falha seguida.
 
 **Telas que ele conhece hoje** (pelos prints do dono, com o jogo em inglês, em 2026-11-27):
 - **Lista de carros** ("My Cars", e "Car Select" antes de um evento): o app acha a moldura verde-limão do cartão marcado e lê o modelo e a linha "ano e marca". A moldura precisa ter dois lados da mesma altura, ligados em cima e embaixo, e ser vazada por dentro, com os cantos arredondados. Por isso um carro verde-limão ou a faixa de uma caixa não contam. Sem moldura, vale o carro atual na barra de cima.
@@ -244,13 +249,22 @@ Na página **Voltas**, **Análise 3D** abre a pista em 3D com "cortinas" de tele
 
 **Como as voltas entram:** só enquanto você grava (pedido do dono em 2026-11-28, para não juntar lixo).
 - **Gravar voltas:** o botão na página Voltas, ou o atalho, que funciona com o jogo na frente (Ctrl+Alt+R por padrão; clique no campo "Atalho" e aperte outras teclas, ou Backspace para nenhum). Ao usar o atalho, um aviso aparece por 2,5 s sobre o jogo: "Gravando voltas" ou "Gravação parada".
-- **Toda volta ou corrida que você terminar gravando** fica guardada (as 200 mais recentes). Parado, nada novo é guardado, mas o delta continua: as melhores voltas, que ele usa, são guardadas sempre.
+- **Toda volta ou corrida que você terminar gravando** fica guardada até você apagar. Parado, nada novo é guardado, mas o delta continua: as melhores voltas, que ele usa, são guardadas sempre.
 - **Gravar começa desligado** a cada vez que o app abre.
-- **Apagar:** cada volta da lista tem "Apagar"; "Apagar todas" pergunta antes e não dá para desfazer.
 
-**Lista de voltas:**
-- **Volta A:** agrupada por pista e carro ("Circuito 2 · 1,1 km · Carro 1173 A"), com a pista corrida por último no topo.
-- **Pistas:** numeradas na ordem em que você correu nelas, e reconhecidas pelo ponto de largada. O nome do evento depende da leitura da tela, que fica para a etapa 3.
+**A página Voltas** (2026-11-30, pedido do dono, que só via as 15 últimas):
+- **Todas as voltas:** agrupadas por pista, com os mesmos nomes da análise 3D. A lista tem rolagem própria e só desenha as linhas que aparecem, então aguenta centenas de voltas. No alto, quantas são e quanto espaço ocupam (cerca de 180 KB por volta).
+- **Filtros:** pista, carro e só as favoritas.
+- **Em cada volta:** a estrela marca como favorita, "Abrir" mostra na análise 3D, "Enviar" (só na versão Colaborador) e a lixeira apaga, depois de perguntar. "Melhor" marca a volta mais rápida de cada carro e classe naquela pista.
+- **Limpar voltas:** você escolhe o que fica (as favoritas e a melhor volta de cada carro em cada pista; um carro usado em mais de uma classe guarda a melhor de cada uma). A janela diz quantas voltas ficam, quantas serão apagadas e quanto espaço cada grupo ocupa. Não dá para desfazer. Com nada marcado, ela avisa em vermelho que tudo será apagado.
+- **O app nunca apaga voltas sozinho.** Até a 0.1.0-beta.1, ele guardava só as 200 mais recentes e apagava as outras sem avisar. Uma versão antiga, se gravar uma volta, ainda faz isso, até com as favoritas.
+- **Favoritas:** ficam em `laps/favorites.json`, junto das voltas. Se o arquivo não puder ser lido, o app não grava por cima dele, e "Limpar voltas" não apaga nada.
+
+**Na análise 3D:** cada volta (A e B) tem ao lado os mesmos botões: estrela, "Enviar" (só na Colaborador) e apagar. As perguntas são as da página Voltas, e as duas janelas se atualizam juntas. Ao apagar a volta A, a análise passa para a mais recente da mesma pista. Na lista, "★" é favorita, "melhor" vem escrito, e uma volta já enviada diz isso.
+
+**Lista de voltas da análise 3D:**
+- **Volta A:** agrupada por pista e carro ("Circuito 2 · 1,1 km · 2004 Maserati MC12 S1", ou o número do carro, se o app ainda não souber o nome), com a pista corrida por último no topo.
+- **Pistas:** numeradas na ordem em que você correu nelas, e reconhecidas pelo ponto de largada. Apagar voltas pode mudar os números, porque eles seguem as voltas que restam. O número muda igual na página Voltas e na análise 3D. O nome do evento depende da leitura da tela, que fica para a etapa 3.
 - **Volta B:** só oferece voltas da mesma pista da A. Ao trocar a A de pista, a B passa para a melhor volta do mesmo carro nessa pista, ou de outro carro, se não houver.
 
 **O que se vê:**
@@ -259,6 +273,88 @@ Na página **Voltas**, **Análise 3D** abre a pista em 3D com "cortinas" de tele
 - **Altura da cortina:** acompanha o tamanho da pista no mapa, 3% do lado maior, entre 3 e 60 m, para a cortina não ficar enorme numa pista curta.
 
 **WebView2:** a janela usa o WebView2, que já vem no Windows 11. Se ele faltar, o app oferece a página para instalar.
+
+### Controle DualSense
+
+A página **Controle** faz o app sentir a pista nos gatilhos adaptativos e nas mãos, num DualSense (ou DualSense Edge), sem o DSX nem o Race Element ([ADR-0026](../docs/adr/0026-gatilhos-e-vibracao-do-dualsense.md)). Ela tem duas partes: os efeitos ao vivo, que seguem o carro pela telemetria (etapa 2), e o laboratório, que testa efeitos e amostras fora do jogo (etapa 1).
+
+#### Efeitos ao vivo
+
+- **Como ligar:** feche o DSX, deixe o controle no cabo USB, ligue **Efeitos ao vivo** e dirija. O jogo continua recebendo o controle pelo Steam Input. O interruptor começa desligado, e ao abrir o app não escreve nada no controle.
+- **L2:**
+  - **Peso do freio:** o gatilho endurece do começo ao fim do curso, numa curva. O controle faz a curva sozinho, zona por zona, sem esperar a telemetria.
+    - **"Peso no fim do curso":** a força no fundo do curso.
+    - **"Curva progressiva":** em 0%, o peso cresce por igual; quanto mais alto, mais leve no começo e mais firme no fim.
+    - **Para um freio leve:** o controle tem só 8 níveis de força. Abaixo de uns 50% sobram poucos degraus, e o peso vira um ponto fixo. Para um freio leve e progressivo, use o peso alto e a curva alta.
+  - **Vibração quando os pneus começam a escorregar na freada, em reta ou em curva:** faz o que o Race Element faz, medido nos comandos dele.
+    - Usa o escorregamento total do pneu, que junta a freada e a curva. Por isso também vibra quando você freia já virando.
+    - Começa antes do limite: quando a dianteira ou a traseira passa de 25% dele, para você sentir o carro saindo e não só depois de perder. Só conta com o freio a partir de 3%.
+    - A frequência sobe com a soma da dianteira e da traseira: de uma batida lenta (3 Hz) até um zumbido (87 Hz), que chega quando a soma dá 620% do limite. A intensidade fica fixa.
+- **R2:**
+  - **Peso do acelerador:** um peso leve.
+  - **Vibração quando os pneus começam a escorregar no acelerador, patinando ou de lado:** igual à do freio, de 6 a 96 Hz, com o acelerador a partir de 15%.
+    - Começa com a traseira passando de 25% do limite. A dianteira só conta a partir de 330%, como no Race Element do dono.
+    - A frequência máxima chega quando a soma dá 340%.
+    - **Num carro de tração dianteira,** a patinagem da frente quase não vibra com esse padrão. Baixe o "começa quando a dianteira passa de" (sugestão minha).
+  - **Aviso de troca de marcha, no ponto ideal:** vibra quando o velocímetro diz para subir a marcha, com o acelerador no fundo. O ponto vem da curva de força que o app aprende de cada carro, um tempo de reação antes. Até aprender, vale o começo da faixa vermelha (90% do giro). Em "Onde sentir": no R2, no corpo do controle ou nos dois. Ele vem antes do tremor de patinagem. Substituiu o zumbido no limitador, a pedido do dono.
+- **Corpo do controle** (só pelo cabo):
+  - **Zebras e bordas:** vibram do lado em que estão.
+  - **Asfalto liso:** não vibra.
+  - **Poças d'água.**
+  - **Batidas e aterrissagens.**
+  - **Opções que começam desligadas:** um toque a cada troca de marcha e o ronco do motor.
+- **Ajustes:**
+  - cada efeito tem liga/desliga e força;
+  - os que vibram têm também a frequência, em Hz: o aviso de troca, as zebras, as poças, as batidas e a troca de marcha. O ronco do motor segue o giro;
+  - as duas vibrações de escorregamento têm:
+    - intensidade;
+    - onde começam, separado para a dianteira e a traseira, em % do limite do pneu;
+    - a soma em que chegam à frequência máxima;
+    - a frequência no começo e a máxima;
+    - o pedal mínimo;
+  - há uma força geral da vibração do corpo, a mesma das amostras do laboratório;
+  - **Voltar ao padrão** refaz os efeitos sem mexer no interruptor;
+  - tudo fica salvo nas configurações do app.
+- **Testar:** um botão por efeito toca o efeito com os ajustes da página, fora da pista. Os dos gatilhos ficam 3 segundos, e as zebras têm um botão para cada lado. O teste das vibrações de escorregamento sobe da frequência do começo até a máxima nesses 3 segundos.
+- **Os efeitos de gatilho do próprio jogo:** se o FH6 tiver efeitos de gatilho próprios, desligue-os nas opções de controle do jogo. Com os dois ligados, o jogo e o app brigam pelos gatilhos e um apaga o outro; o HorizonHaptics dá o mesmo aviso. Ainda não sabemos se o FH6 tem essa opção nem o nome dela.
+- **Linha "Último envio dirigindo":** mostra o que o app mandou para o L2 e o R2 com o carro andando e quantos envios fez. Se ela mostra o peso, mas o gatilho não muda, outro programa (o jogo, o Steam) está escrevendo por cima.
+- **Quando os gatilhos ficam livres:**
+  - nos menus e nas pausas;
+  - depois de 2 segundos sem telemetria;
+  - ao desligar a função e ao fechar o app.
+- **A vibração do próprio jogo:** a vibração clássica, que o jogo manda pelo Steam, soma com a do app. Se ficar forte demais, baixe-a nas opções do jogo.
+- **DSX aberto:** a página avisa. Os dois brigariam pelos gatilhos.
+- **O status "Ao vivo"** mostra desligado, esperando o jogo, dirigindo ou pausado (gravando o Race Element).
+
+#### Gravar os efeitos do Race Element
+
+Para refazer no app o que o Race Element faz com o DSX, e depois comparar os dois. O app fica no meio do caminho: repassa ao DSX tudo o que o Race Element manda, sem mudar nada do que você sente, e anota cada comando junto com a telemetria do jogo.
+
+1. Deixe o DSX e o Race Element abertos, como sempre, com os efeitos de gatilho do Race Element ligados.
+2. Aperte **Começar a gravar** no cartão "Gravar os efeitos do Race Element".
+3. No Race Element, nas opções do DSX, troque a porta UDP de 6969 para 6970.
+4. Dirija de 5 a 10 minutos: freadas fortes, com e sem travar; saídas de curva com e sem patinar; e um pouco de direção normal.
+5. Aperte **Parar** e volte a porta do Race Element para 6969. Sem o app no meio, o que vai para a 6970 não chega ao DSX.
+
+- **Enquanto grava:** os efeitos ao vivo do app ficam parados, e o app não escreve nada no controle. O cartão mostra quantos comandos chegaram. Se nenhum chegar em 15 segundos, ele avisa para conferir a porta.
+- **Os arquivos** ficam em `%APPDATA%\ForzaPaddock\diagnostics` (botão **Abrir a pasta das gravações**): `<data>.dsx.jsonl`, com os comandos, e `<data>.fpdiag`, com a telemetria do mesmo trecho.
+- **Quanto cabe:** cerca de uma hora. O arquivo de comandos para de crescer em 200 MB, e o repasse ao DSX continua. Na primeira gravação, ele encheu em 13 minutos, porque guardava cada resposta do DSX; agora guarda a resposta só quando ela muda.
+
+#### Laboratório
+
+- **Nada toca sozinho:** o laboratório só escreve no controle quando você aperta Aplicar, Soltar ou uma amostra. Com os efeitos ao vivo ligados, eles tomam o lugar do teste assim que você dirige.
+- **Gatilhos (L2 e R2):** escolha um efeito para cada um (freio que endurece no curso, freio com parede no ponto de travar, ABS pulsando, rodas patinando, peso leve no acelerador ou nenhum), a força e, nos que tremem, a frequência. Funcionam pelo cabo e pelo Bluetooth.
+- **Vibração do corpo:** oito amostras (zebra de cada lado, asfalto, terra, cascalho, troca de marcha, batida e motor subindo), com a intensidade. Só pelo cabo USB: os dois atuadores tocam como som, nos canais 3 e 4 da placa de som do controle, que precisa estar ligada ("Permitir") e em 4 canais nas configurações de som do Windows. A página avisa quando ela está desligada. Ligá-la não faz o controle tocar som: o app manda silêncio nos canais 1 e 2. Só não a deixe como saída padrão, senão o som do PC vai para o controle.
+- **Só os gatilhos:** o app mexe só nos gatilhos. A vibração clássica, a luz e os LEDs continuam com quem já os controla (o Steam Input ou o jogo).
+- **Ao fechar:** se o app deixou um efeito nos gatilhos, ele os solta. Se o app travar, tirar o cabo também solta.
+- **Escondido:** se o DSX estiver aberto, o HidHide esconde o controle do app, e a página avisa. Feche o DSX; se continuar escondido, desligue o "Device Hiding" no HidHide ou ponha o Forza Paddock na lista de programas liberados.
+- **O teste com o Steam:** a página traz o passo a passo. Marque "Reenviar o efeito a cada segundo" para ver se outro programa apaga os efeitos.
+
+O laboratório não grava nada no PC; os efeitos ao vivo guardam só as escolhas do jogador, nas configurações.
+
+### Linhas entre as opções
+
+Em todas as páginas, uma linha fina separa uma opção da outra, e também as voltas, as listas e os links do OBS (2026-11-30, pedido do dono, que em tela cheia não conseguia seguir uma opção do nome, à esquerda, até o valor, à direita). Na lista de voltas, a linha sob o mouse também fica mais clara. No código, o `Stack` desenha a linha entre duas peças com `IRuled` (chave, controle deslizante, lista, cor e caixa de marcar). Uma `Row` ou um `Stack` entra quando tem `Ruled = true`.
 
 ### Idioma
 
@@ -270,7 +366,7 @@ Em **Ajustes → Idioma do app**: Automático (o idioma do Windows), Português 
 
 1. **O código:** no alto da página **Voltas**, cole o código de convite que você recebeu e aperte "Confirmar código". O app confere o código no site e mostra de quem ele é.
 2. **Gravar:** como sempre, com "Gravar voltas" ou o atalho.
-3. **Enviar:** na lista, cada volta tem "Enviar". Antes de enviar, você escolhe:
+3. **Enviar:** na página Voltas e na análise 3D, cada volta tem "Enviar". Enquanto ela vai, o app mostra "Enviando…" e não deixa enviar a mesma volta de novo. Antes de enviar, você escolhe:
    - **Minha volta:** o seu traçado, do seu jeito;
    - **Benchmark: a linha do jogo:** o carro exatamente em cima da linha de traçado que o jogo sugere, de preferência com o jogo dirigindo sozinho. É a referência com que as outras linhas são comparadas.
 
@@ -288,7 +384,7 @@ Tudo fica em `%APPDATA%\ForzaPaddock`. A versão pública não envia nada; a ver
 | `settings.json` | Porta, repasse e opções |
 | `presets/` | Um arquivo por preset |
 | `references/` | Suas melhores voltas, que o delta usa |
-| `laps/` | As últimas 200 voltas e corridas gravadas, com todos os canais, para a análise 3D |
+| `laps/` | Todas as voltas e corridas gravadas, com todos os canais, para a análise 3D (cerca de 180 KB cada), até você apagar. As favoritas ficam em `laps/favorites.json` |
 | `car-ordinals.json` | Os números dos carros no jogo que o app já aprendeu |
 | `notes.json` | Suas notas sobre os carros e os tunes |
 | `speedometers/` | Seus designs de velocímetro, um arquivo por design. Os estilos prontos vêm dentro do app |
@@ -315,11 +411,13 @@ O jogador não precisa instalar nada: o app roda no .NET Framework 4.8, que vem 
 | `dotnet build src/ForzaPaddock.App -c Release -p:Edition=Collaborator` | Gera a versão Colaborador, `ForzaPaddockColaborador.exe`, com a pasta `Collab/` (código de convite e envio). Sem essa opção, `Collab/` fica de fora |
 | `ForzaPaddockColaborador.exe --collab-api <url>` | Abre a versão Colaborador apontada para outro recebimento, como o de teste do site (`pnpm collab:local`, `http://127.0.0.1:8787`) |
 | `ForzaPaddockColaborador.exe --collab-api <url> --collab-selftest <código> <arquivo>` | Sem janela: confere o código, confere que um código errado é recusado e envia a volta gravada mais recente como benchmark. Escreve o resultado no arquivo. Recusa-se a enviar para o site de verdade |
-| `ForzaPaddock.exe --preview <pasta>` | Desenha no idioma escolhido em Ajustes. Na versão Colaborador, desenha também a janela de envio (`collab-send.png`). Desenha em PNG as caixas e cada página da janela (`main-<página>.png`, e o meio e o fim das páginas longas), com uma corrida inventada, todos os estilos de velocímetro (`speedo-accelerating.png`, `speedo-braking.png`) a barra de delta em oito visuais e momentos (`deltabar-looks.png`), a curva de um motor inventado (`engine-curve.png`) e o servidor do OBS de ponta a ponta (`obs-check.txt`, `obs-frame.png`), para revisar o visual sem o jogo |
+| `ForzaPaddock.exe --preview <pasta> [pasta de voltas]` | Desenha no idioma escolhido em Ajustes (ou em outro, com `--lang pt` ou `--lang en` no fim), com as suas voltas ou as de outra pasta (use uma cópia; só lê). Desenha a janela "Limpar voltas" (`laps-clean.png`) e, na versão Colaborador, a de envio (`collab-send.png`). Desenha em PNG as caixas e cada página da janela, no tamanho normal (`main-<página>.png`), no menor (`narrow-…`) e em tela larga (`wide-…`), com o meio e o fim das páginas longas (e uma imagem por tela nas muito longas, `main-<página>-p1.png`…), com uma corrida inventada, todos os estilos de velocímetro (`speedo-accelerating.png`, `speedo-braking.png`) a barra de delta em oito visuais e momentos (`deltabar-looks.png`), a curva de um motor inventado (`engine-curve.png`) e o servidor do OBS de ponta a ponta (`obs-check.txt`, `obs-frame.png`), para revisar o visual sem o jogo |
+| `ForzaPaddock.exe --see-through <arquivo>` | Confere se este PC consegue ler o jogo por trás das caixas. Mostra uma caixinha escura no canto de baixo, à esquerda, por cerca de um segundo, copia a tela com ela e por trás dela, e escreve o resultado no arquivo |
 | `ForzaPaddock.exe --ocr <pasta> <imagem>…` | Lê prints do jogo como o app lê a tela (moldura, OCR, regras das telas e dados do site) e grava em `<pasta>` o que entendeu e a caixa de tunes que mostraria |
 | `ForzaPaddock.exe --obs-demo <segundos>` | Serve uma barra de delta em movimento na porta 8939 (`/layout`, `/box/delta`), para conferir a página do OBS num navegador sem o jogo |
 | `ForzaPaddock.exe --perf-bench <pasta>` | Mede quanto cada caixa do seu preset custa por quadro no tamanho da sua tela, com a corrida inventada: desenhar, pôr na janela (fora de todas as telas, nada aparece) e fazer o PNG do OBS, e quantos milissegundos por segundo isso dá dirigindo. Confere também, pixel por pixel, que as partes guardadas da barra de delta e do radar não mudam a imagem. Lê suas configurações, o preset e os velocímetros; não grava nada seu. Escreve `perf-bench.txt` |
 | `ForzaPaddock.exe --obs-bench <pasta>` | Liga as caixas de verdade com a corrida inventada, manda para o OBS na porta 8939 e conta quantas imagens por segundo cada caixa entrega a uma página, só no OBS e também na tela (as caixas aparecem por alguns segundos). Escreve `obs-bench.txt`; não lê nem grava nada seu |
+| `ForzaPaddock.exe --pad-probe [arquivo] [--silent-test <nome da placa de som>]` | Procura o DualSense sem escrever nada nele: o lado HID (modelo, cabo ou Bluetooth, tamanho do relatório) e a placa de som. Com `--silent-test`, toca por um segundo, em volume zero, na placa cujo nome contém o texto (por exemplo `"Steam Streaming Speakers"`): confere o código de áudio do Windows sem controle e sem som. Escreve no arquivo ou no console |
 | `ForzaPaddock.exe --send-demo <porta>` | Manda três voltas inventadas para a porta, como o Data Out do jogo, para testar a recepção e o repasse |
 | `ForzaPaddock.exe --preview-3d <pasta> [pasta de voltas]` | Abre a análise 3D e salva imagens em `<pasta>`, inclusive trocando a volta A de pista. Sem a pasta de voltas, grava três voltas inventadas em `<pasta>\laps`; com ela, só lê as voltas que estão lá (use uma cópia) |
 
@@ -337,9 +435,13 @@ app/
 │  ├─ Telemetry/InputTrace.cs     # últimos segundos de pedais e volante
 │  ├─ Telemetry/TelemetrySession.cs # junta tudo num Frame; BoxRules diz quando cada caixa aparece
 │  ├─ Telemetry/RecordedLap.cs    # volta gravada com todos os canais (formato lido por src/telemetry3d/lap.ts)
+│  ├─ Telemetry/LapStore.cs       # os arquivos das voltas e as favoritas; nunca apaga sozinho
+│  ├─ Telemetry/LapLibrary.cs     # voltas por pista, a melhor de cada carro e o que uma limpeza apaga (regras iguais às de lap.ts)
+│  ├─ TextFile.cs                 # grava por um arquivo temporário, para nunca deixar meio arquivo
 │  ├─ Telemetry/SyntheticDrive.cs # corrida inventada (teste sem o jogo e testes)
 │  ├─ Screens/ScreenReading.cs    # regras das telas (linhas do OCR → carro e tune) e a moldura do cartão marcado
 │  ├─ Screens/ScreenContext.cs    # a tela lida, com o carro e os tunes do site
+│  ├─ Screens/ScreenHold.cs       # se a tela mudou (sem ler) e o que as caixas mantêm entre uma leitura e outra
 │  ├─ Catalog/TuneCatalog.cs      # carros e tunes do /data/browse.json: achar o carro, ordenar, julgar o tune, nome da planilha
 │  ├─ Catalog/NewsFeed.cs         # as novidades das listas de referência do /data/news.json (o Início)
 │  ├─ Garage/Garage.cs            # tunes do save (cabeçalho), tune provável, números dos carros, notas e o que a caixa do carro diz
@@ -348,6 +450,13 @@ app/
 │  ├─ Speedo/EngineCurve.cs       # a curva do motor e as relações das marchas aprendidas, o ponto de troca, a faixa ideal e a redução
 │  ├─ Delta/DeltaBar.cs           # a barra de delta: os modelos, todas as opções, as cores prontas, o que ela mostra, a volta estimada e a demonstração
 │  ├─ Delta/GhostRadar.cs         # o radar do fantasma: as opções, onde a referência estava neste tempo de volta, e a demonstração
+│  ├─ Pad/TriggerEffect.cs        # os 11 bytes de cada efeito de gatilho do DualSense (formatos de Nielk1, MIT)
+│  ├─ Pad/DualSenseReport.cs      # o relatório que muda só os gatilhos, por USB e Bluetooth (com o CRC-32)
+│  ├─ Pad/TriggerSamples.cs       # os efeitos do laboratório (freio, parede, ABS, patinagem, peso) a partir da força de 0 a 1
+│  ├─ Pad/Haptics.cs              # a vibração do corpo: os sons das amostras, feitos aqui, e a mistura nos canais 3 e 4
+│  ├─ Pad/LiveFeel.cs             # os efeitos ao vivo: as escolhas do jogador, os gatilhos e a vibração a partir de cada pacote
+│  ├─ Pad/DsxCapture.cs           # o arquivo da gravação do Race Element (uma linha JSON por mensagem) e a porta do DSX
+│  ├─ Presets/PictureFit.cs       # quando a imagem de uma caixa na tela serve também para o OBS (tamanho e proporção)
 │  ├─ Presets/BoxOptions.cs       # o que as caixas mostram: os modelos de pedais e pneus e os avisos de escorregamento
 │  └─ Presets/Preset.cs           # presets e JSON
 ├─ src/ForzaPaddock.App/          # o app Windows (WinForms, net48), com o Core compilado dentro
@@ -358,6 +467,12 @@ app/
 │  ├─ Overlay/BoxPainter.Models.cs # os modelos de pedais e pneus e a caixa de escorregamento
 │  ├─ Overlay/BoxPainter.Radar.cs # o radar do fantasma
 │  ├─ Overlay/BoxBackground.cs    # a caixa de fundo: caixa, sombra suave ou nada, com opacidade, borda e cantos
+│  ├─ Pad/DualSenseHid.cs         # acha o DualSense (HID, SetupAPI) e escreve os relatórios dos gatilhos; avisa se o HidHide o esconde
+│  ├─ Pad/PadSpeaker.cs           # toca a vibração do corpo na placa de som do controle (WASAPI, modo compartilhado), só enquanto algo toca
+│  ├─ Pad/PadLab.cs               # o laboratório e os efeitos ao vivo: procurar, aplicar, soltar; cada pacote vira gatilho e vibração
+│  ├─ Pad/PadProbeReport.cs       # --pad-probe: o que o app acha do controle, sem escrever nele
+│  ├─ Pad/UdpRelay.cs             # repassa mensagens UDP sem mudar nada, nos dois sentidos, só no 127.0.0.1 e no ::1
+│  ├─ Pad/DsxRelay.cs             # a gravação do Race Element: o repasse ao DSX, o arquivo dos comandos e a telemetria junto
 │  ├─ PerfBench.cs                # --perf-bench: quanto cada caixa custa por quadro na sua tela
 │  ├─ Obs/ObsServer.cs            # as caixas para o OBS: um servidor local que manda cada caixa em PNG quando ela muda
 │  ├─ Obs/FastPng.cs              # PNG rápido (sem filtro, deflate no nível mais rápido) para as imagens do OBS
@@ -368,8 +483,10 @@ app/
 │  ├─ Collab/CollabUi.cs          # só no Colaborador: o cartão do código na página Voltas e a janela de envio
 │  ├─ MainForm.cs, Strings.cs     # janela principal (cabeçalho, páginas, barra de baixo, rodapé), textos em PT-BR e EN e o idioma escolhido
 │  ├─ Ui/Theme.cs                 # cores, letras, ícones, cantos e sombra do site, barra de título escura
-│  ├─ Ui/Widgets.cs               # peças da janela: cartão, pílula, chave, campo, lista, barra de páginas
+│  ├─ Ui/Widgets.cs               # peças da janela: cartão, pílula, chave, campo, lista, barra de páginas (que estreita as vagas numa janela estreita)
 │  ├─ Ui/NewsList.cs              # a lista de novidades das listas de referência, no Início
+│  ├─ Ui/LapList.cs               # a lista de todas as voltas, que desenha só as linhas à vista
+│  ├─ Ui/LapCleanup.cs            # a janela "Limpar voltas"
 │  ├─ Ui/Pages.cs                 # páginas Início, Overlays, Voltas, Conexão e Ajustes
 │  ├─ Ui/NotesPage.cs             # página Notas
 │  ├─ Ui/Dialogs.cs               # perguntas no visual do app (nome do preset, confirmar)
@@ -378,6 +495,7 @@ app/
 │  ├─ Ui/DeltaPage.cs             # página Delta: mostrar ou não, prévia ao vivo e todas as opções da barra
 │  ├─ Ui/EditorWidgets.cs         # peças do editor: controle deslizante, caixa de marcar, lista, cor, seção
 │  ├─ Ui/BoxStyleRows.cs          # as opções da caixa de fundo (página Overlays e página Delta)
+│  ├─ Ui/PadPage.cs               # página Controle: os efeitos ao vivo e o laboratório dos gatilhos e da vibração do DualSense
 │  ├─ Ui/HotkeyField.cs           # o campo onde se aperta o atalho
 │  ├─ Speedo/SpeedoPainter.cs     # o desenho de todo velocímetro (no jogo, na prévia e na galeria) e a suavização do ponteiro
 │  ├─ Speedo/SpeedoStore.cs       # designs (estilos e os seus), o design em uso, unidades e sensibilidade das luzes
@@ -386,21 +504,77 @@ app/
 │  ├─ AnalysisForm.cs             # janela da análise 3D (WebView2 com a página de src/telemetry3d)
 │  ├─ WebView2Host.cs             # DLLs do WebView2 e script da página carregados de dentro do .exe
 │  ├─ Screens/OcrReader.cs        # o OCR do Windows (WinRT, pelo pacote Microsoft.Windows.SDK.Contracts, só referência)
-│  ├─ Screens/ScreenWatcher.cs    # captura a tela do jogo nos menus, uma vez por segundo
+│  ├─ Screens/ScreenWatcher.cs    # olha a tela do jogo nos menus, uma vez por segundo, e lê quando algo muda
+│  ├─ Screens/SeeThrough.cs       # copia a tela por trás das caixas do app
 │  ├─ Screens/CatalogStore.cs     # baixa e guarda os dados do site
 │  ├─ Screens/NewsStore.cs        # baixa e guarda as novidades do site (/data/news.json)
 │  ├─ Screens/GarageStore.cs      # lê o save (só leitura), aprende os números dos carros, guarda as notas
-│  └─ Storage.cs                  # settings, presets, referências, voltas gravadas e "abrir com o Windows"
+│  └─ Storage.cs                  # settings, presets, referências e "abrir com o Windows"
 └─ tests/ForzaPaddock.Core.Tests/ # xUnit
 ```
 
 ### Decisões de implementação
+
+- **DualSense** ([ADR-0026](../docs/adr/0026-gatilhos-e-vibracao-do-dualsense.md)):
+  - **Gatilhos:** o relatório de saída marca como válidos só os bits dos gatilhos (0x04 o direito, 0x08 o esquerdo), então o resto do controle fica com quem já o controla. Por USB é o relatório 0x02; pelo Bluetooth, o 0x31 com número de sequência, a marca 0x10 e o CRC-32 da semente 0xA2 seguida dos bytes 0 a 73. O Windows quer o tamanho de saída do próprio aparelho, e o app completa com zeros. O controle é aberto em modo compartilhado e nada é lido dele.
+  - **Efeitos:** os formatos seguem o gerador de John "Nielk1" Klein (MIT), inclusive o arredondamento da rampa. Valores fora da faixa são puxados para dentro, para um efeito calculado ao vivo nunca virar um relatório inválido.
+  - **Vibração do corpo:** pelo WASAPI do Windows, por COM escrito à mão, sem biblioteca nova. O app escreve no formato da própria placa (float ou PCM de 16, 24 ou 32 bits), mantém uns 25 ms na fila e para o som depois de 8 s em silêncio.
+  - **Achar o controle:** pelos aparelhos HID que o Windows mostra ao app (Sony, 0x0CE6 ou 0x0DF2). Se nenhum aparece, mas o Windows tem um DualSense, o HidHide o está escondendo. A placa de som é procurada em todos os estados, para separar "desligada no Windows" de "ausente"; entradas que sobraram de outra porta USB e não podem ser lidas (0xE000020B) são puladas.
+  - **Efeitos ao vivo:**
+    - **Onde roda:** cada pacote chega à página pelo `TelemetryHub.PacketSink`, no fio da telemetria e fora da trava da sessão. Junto vai o "suba a marcha agora" do velocímetro (`SpeedoMath.ShiftUp`), calculado dentro da trava. Os cálculos ficam no núcleo (`LiveTriggers`, `LiveHaptics`), testados sem o controle.
+    - **Escrita nos gatilhos:** só quando o efeito muda, mais um reenvio a cada 1 s com o carro andando. O app compara com o que ele mesmo mandou por último, então um efeito do laboratório fica nos menus até você dirigir.
+    - **Curva do freio** (`TriggerSamples.BrakeCurve`):
+      - a zona 0, com o gatilho solto, fica livre;
+      - as zonas 1 a 9 vão do nível 1 ao "peso no fim do curso", com a fração do curso elevada a 1 + 2 × curva;
+      - os arredondamentos vão para longe do zero.
+      - Na força máxima com a curva em 50%, os níveis ficam 1, 1, 1, 2, 3, 4, 5, 6 e 8. Antes era uma reta de 1 até a força.
+    - **Vibrações de escorregamento** (`LiveTriggers.Slipping` e `SlipShake`, 2026-12-03). A regra foi medida nos comandos que o Race Element mandou ao DSX, ao lado da telemetria:
+      - **o número:** o escorregamento total de cada pneu (`TireCombinedSlip`, freada e curva juntas), o maior de cada eixo;
+      - **quando liga:** se a dianteira passa do começo dela ou a traseira passa do começo dela, com o pedal no mínimo pedido. O freio usa 25% e 25%, a partir de 3% de pedal; o acelerador usa 330% e 25%, a partir de 15%;
+      - **a frequência:** vai em linha reta da "frequência no começo" até a máxima, com a dianteira mais a traseira dividida pela soma da frequência máxima (620% no freio e 340% no acelerador);
+      - **a intensidade:** o nível da força (1 a 8), fixo, em todo o curso do gatilho (efeito de vibração a partir da zona 0);
+      - **sem segurar:** segue cada pacote, como o Race Element. Com uma espera de 90 ms, o R2 vibrava 8% do tempo em que o Race Element não vibrava;
+      - **arquivos salvos antes:** um arquivo das versões anteriores recebe os números novos nesses dois efeitos, mas mantém o liga/desliga. O campo que falta fica marcado como ausente ao ler;
+      - **conferido com a gravação** do dono (13 min com o carro 412, de tração integral): o app liga e desliga como o Race Element em 100% dos pacotes, nos dois gatilhos. A frequência fica a 2 Hz (L2) e 3 Hz (R2) da dele na mediana, e até 5 Hz em 90% do tempo;
+      - **o que o Race Element manda e o app não copia:**
+        - um efeito de resistência ("Feedback", força 0 a 8 junto com o escorregamento) antes de cada vibração, na mesma mensagem. A vibração vem depois e toma o lugar dele, e o dono nunca sentiu resistência;
+        - o gatilho livre ("Normal") quando nada escorrega;
+        - cerca de 250 mensagens por segundo por gatilho; o app escreve só quando o efeito muda.
+      - aviso de troca enquanto o velocímetro manda subir a marcha (acelerador a 80% ou mais, no ponto da curva aprendida, 0,2 s antes); até a curva ser conhecida, o ponto é 90% do giro máximo;
+      - cada pulso fica 90 ms, para não piscar entre dois pacotes.
+    - **A vibração contínua:** zebras, poças, motor e o aviso de troca no corpo vêm de uma voz só, que suaviza as mudanças em 10 ms. O alvo dela (`RumbleTarget`) é trocado inteiro a cada pacote. A frequência das zebras é o tom de cada batida; a das poças é o corte do ruído, com o nível compensado para não mudar a força. O aviso no corpo pulsa 12 vezes por segundo, para não se confundir com uma zebra. As batidas são toques soltos, com pausa de 150 ms entre elas.
+    - **Testes:** os botões usam a mesma síntese do ao vivo (`LiveHaptics.Sample`, `LiveTriggers.Sample`). Um efeito de gatilho testado é solto depois de 3 s, se ainda for ele que está no gatilho.
+    - **Ligar o som sem travar a telemetria:** ligar o som do controle pode levar um instante, então isso acontece fora do fio da telemetria. A voz acaba 2 s depois de sair do carro, e a placa de som fecha 8 s depois. Se o som parar debaixo dela (cabo tirado), ela recomeça no pacote seguinte.
+    - **Sem controle:** o app procura de novo a cada 5 s, sem escrever.
+    - **Simulação com as gravações do dono** (cerca de 50 min na pista, 2026-12-03, antes das vibrações de escorregamento):
+      - de 1 a 4 escritas por segundo nos gatilhos;
+      - pulso de freio em cerca de 9% do tempo, patinagem em 12 a 15%, limitador em 0,1% (antes de virar o aviso de troca);
+      - zebras em 6 a 9%, batidas em menos de 1 por minuto.
+      - **Com as vibrações de escorregamento na regra do Race Element** (a gravação de 2026-12-03, 13 min):
+        - a do freio fica ligada em 99% do tempo com o freio acima de 3%, com mediana de 37 Hz;
+        - a do acelerador fica ligada em 57% do tempo com o acelerador acima de 15%, com mediana de 42 Hz;
+        - são cerca de 32 escritas por segundo nos gatilhos.
+    - **Gravação do Race Element** (`DsxRelay`, `UdpRelay`):
+      - escuta na 6970, no 127.0.0.1 e no ::1, e manda cada mensagem para a porta do DSX (`%LOCALAPPDATA%\DSX\DSX_UDP_PortNumber.txt`, 6969 se não houver);
+      - as respostas do DSX voltam pelo mesmo soquete para quem escreveu por último;
+      - primeiro repassa, depois anota: se o arquivo falhar ou passar de 200 MB, o repasse continua;
+      - a resposta do DSX (o mesmo estado a cada comando, só a hora muda) é anotada só quando muda fora a hora (`DsxCapture.ReplyKey`);
+      - o aviso de porta inalcançável do Windows (`SIO_UDP_CONNRESET`) fica desligado, para o repasse sobreviver ao DSX fechar e abrir;
+      - o arquivo `.dsx.jsonl` tem uma linha de cabeçalho (portas, início e o nome do `.fpdiag`) e uma linha por mensagem: hora UTC em ticks, quem mandou (`re` ou `dsx`) e o texto, ou base64 se não for texto. É o mesmo relógio do `.fpdiag`;
+      - o app pausa os próprios efeitos ao vivo (`PadLab.Paused`) até parar;
+      - **conferido** sem o DSX nem o controle, com um DSX falso numa porta qualquer: o repasse nos dois sentidos, pelo IPv4 e pelo IPv6, a volta depois de o destino fechar e abrir, a porta ocupada e a porta livre depois de parar.
+  - **Barra de páginas:** com nove páginas, as vagas de 88 px não cabiam na janela mais estreita (760 px). Agora elas estreitam até 60 px para caber.
 
 - **O que o FH6 manda** (medido pelo FH Companion e conferido nas voltas do dono em 2026-11-27):
   - **"Corrida ligada" (`IsRaceOn`):** fica em 1 sempre que se dirige, também no mundo aberto. Vai a 0 só na pausa e nos menus.
   - **Relógio da volta (`CurrentLap`):** só corre num evento; no mundo aberto fica em 0. É ele que diz se você está numa corrida.
   - **"Distância percorrida" (`DistanceTraveled`):** não vem em metros. Toda volta de qualquer circuito conta cerca de 5.950, e o mesmo ponto da pista dá o mesmo número em todas as voltas, com diferença de poucas unidades. O app usa esse número como "onde" na volta. Os metros saem das posições.
   - **Largada:** o carro anda até a linha com o relógio correndo, e o relógio volta um pouco no "GO".
+  - **Zebras e piso** (gravações de 2026-11-27, medido em 2026-12-03):
+    - o campo de zebra (`WheelOnRumbleStrip`, bytes 116 a 131) chega sempre zerado;
+    - o campo de piso (`SurfaceRumble`, bytes 148 a 163) só assume 0; 0,1; 0,12; 0,24 ou 0,6. Ele vem de um lado por vez, em trechos curtos, e fica em 0 no asfalto liso. Por isso as zebras do app usam esse campo.
+  - **Poças** (`PuddleDepth`, bytes 132 a 147): nunca passaram de zero nas gravações.
+  - **Aceleração:** inclui a gravidade (a mediana do módulo fica perto de 14 m/s²). Saltos de mais de 20 m/s² entre dois pacotes acontecem cerca de 0,6 vez por minuto, que é o que o app conta como batida ou aterrissagem.
 - **Delta:** o tempo é o relógio da volta do jogo, e o ponto da pista é a "distância percorrida" contada desde o início da volta.
   - **Circuito:** a volta fecha quando o número da volta muda no jogo, com o tempo do próprio jogo.
   - **Sprint:** o número fica em 0, então a corrida inteira vira a referência quando o evento termina. Ela só substitui a anterior se tiver o mesmo tamanho (até 3% de diferença) e for mais rápida, ou se for bem mais longa, porque a anterior foi abandonada.
@@ -424,12 +598,16 @@ app/
 - **Porta ocupada:** no Windows, um programa escutando em `127.0.0.1` pega os pacotes de outro que escuta em todos os endereços, como o SimHub, e o outro para de receber sem aviso. Por isso o app confere se a porta já tem dono e se recusa a usá-la.
 - **Só `127.0.0.1`:** o app só escuta pacotes do próprio PC. Assim o firewall do Windows não pergunta nada. O console (segunda tela) fica para depois.
 - **OBS:** ligado em Overlays › As caixas no OBS, o app abre um servidor web na porta 8930, só para este PC. O formato é o do SimHub: um link por caixa (`/box/delta`, `/box/speedometer`…), para uma fonte "Navegador" do OBS. Há também `/layout`, com todas as caixas do preset nos seus lugares, numa camada só.
-  - **Como as caixas chegam:** cada caixa é desenhada pelo mesmo código do jogo, no tamanho da cena do OBS (1920 × 1080 por padrão), e vai em PNG com transparência, por Server-Sent Events, quando muda.
+  - **Como as caixas chegam:** cada caixa é desenhada pelo mesmo código do jogo, no tamanho da cena do OBS escolhido no app (1920 × 1080 por padrão; há tamanhos 16:9, 21:9 e 32:9), e vai em PNG com transparência, por Server-Sent Events, quando muda.
+  - **Proporção (2026-11-30, o dono viu as caixas distorcidas numa cena de 3440 × 1440, porque o app só oferecia tamanhos 16:9):**
+    - a página nunca estica uma caixa. Se a fonte no OBS tem outra proporção que a escolhida no app, a caixa mantém a forma dentro da área dela e continua do mesmo lado da tela;
+    - a imagem da tela só é reaproveitada no OBS quando tem a mesma proporção da que seria desenhada para ele (`PictureFit`). Antes bastava ser grande o bastante;
+    - para tudo ficar no mesmo lugar e tamanho, o tamanho no app, a fonte e a cena do OBS devem ser iguais.
   - **Custo:** uma caixa só é desenhada para o OBS enquanto uma página a está olhando.
   - **Fluidez (2026-11-28, o dono viu as caixas "a uns 6 quadros por segundo" nas gravações):**
     - o PNG é feito numa linha própria por caixa, com um codificador rápido (`Obs/FastPng.cs`); a linha da tela só copia a imagem, e uma imagem que não deu tempo de mandar é pulada, sem atrasar as seguintes;
     - cada página do OBS recebe todas as caixas por uma conexão só (`/events?ids=…`): o navegador abre no máximo 6 por endereço, e um preset com mais caixas ficava com algumas paradas;
-    - quando a caixa na tela é pelo menos do tamanho da do OBS, a mesma imagem vai para o OBS, sem desenhar duas vezes;
+    - quando a caixa na tela é pelo menos do tamanho da do OBS e tem a mesma proporção, a mesma imagem vai para o OBS, sem desenhar duas vezes;
     - as caixas comuns passaram de 21 para cerca de 32 imagens por segundo: o relógio do Windows bate a cada 15,6 ms, e o antigo intervalo de 33 ms virava 47 ms;
     - o app pede ao Windows para não o deixar mais lento em segundo plano ("modo de eficiência" do Windows 11), já que o jogo fica na frente;
     - o cartão do OBS mostra quantas imagens por segundo cada caixa está mandando, para separar um app lento de um OBS lento;

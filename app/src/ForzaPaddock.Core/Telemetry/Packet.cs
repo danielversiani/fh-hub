@@ -53,6 +53,16 @@ namespace ForzaPaddock.Core.Telemetry
         /// <summary>0 = rolling, positive = spinning, negative = locking.</summary>
         public WheelSet TireSlipRatio;
         public WheelSet WheelRotationSpeed;
+        /// <summary>
+        /// How deep each wheel is in a puddle (0 = dry). The "on a rumble strip" flags before it (bytes
+        /// 116–131) are always 0 in FH6, so they are not read.
+        /// </summary>
+        public WheelSet PuddleDepth;
+        /// <summary>
+        /// How much the ground shakes each wheel. FH6 sends a few fixed values (0.1, 0.12, 0.24, 0.6) on
+        /// kerbs and road edges, one side at a time, and 0 on smooth asphalt (the owner's laps of 2026-11-27).
+        /// </summary>
+        public WheelSet SurfaceRumble;
         public WheelSet TireSlipAngle;
         /// <summary>Above 1 the tyre has passed its grip limit.</summary>
         public WheelSet TireCombinedSlip;
@@ -146,6 +156,8 @@ namespace ForzaPaddock.Core.Telemetry
                 SuspensionTravel = Wheels(data, 68),
                 TireSlipRatio = Wheels(data, 84),
                 WheelRotationSpeed = Wheels(data, 100),
+                PuddleDepth = Wheels(data, 132),
+                SurfaceRumble = Wheels(data, 148),
                 TireSlipAngle = Wheels(data, 164),
                 TireCombinedSlip = Wheels(data, 180),
                 CarOrdinal = I32(data, 212),
@@ -203,6 +215,8 @@ namespace ForzaPaddock.Core.Telemetry
             W(b, 68, SuspensionTravel);
             W(b, 84, TireSlipRatio);
             W(b, 100, WheelRotationSpeed);
+            W(b, 132, PuddleDepth);
+            W(b, 148, SurfaceRumble);
             W(b, 164, TireSlipAngle);
             W(b, 180, TireCombinedSlip);
             W(b, 212, CarOrdinal);

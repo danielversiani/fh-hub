@@ -36,6 +36,12 @@ namespace ForzaPaddock.Core.Screens
         public bool CatalogLoaded { get; }
         /// <summary>The car in the catalog, or null when the name read matches none for sure.</summary>
         public CatalogCar? Car { get; private set; }
+        /// <summary>
+        /// The tunes box has something to say. On a car list, only for a car the site knows: another
+        /// screen with a lime frame and a year in it must not bring the box up.
+        /// </summary>
+        public bool HasSomethingToShow =>
+            Info.Kind != ScreenKind.None && (Info.Kind == ScreenKind.Tunes || Car != null || !CatalogLoaded);
         /// <summary>The car's tunes, the Forza Paddock's picks first.</summary>
         public IReadOnlyList<CatalogTune> Tunes { get; private set; } = new CatalogTune[0];
         /// <summary>On the tunes screen: what the catalog says of the tune shown.</summary>

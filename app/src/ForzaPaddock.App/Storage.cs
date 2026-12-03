@@ -29,27 +29,9 @@ namespace ForzaPaddock.App
         public static readonly string Local =
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ForzaPaddock");
 
-        /// <summary>Writes through a temporary file, so a crash never leaves half a file.</summary>
-        public static void WriteText(string path, string text)
-        {
-            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            var tmp = path + ".tmp";
-            File.WriteAllText(tmp, text, new UTF8Encoding(false));
-            if (File.Exists(path)) File.Delete(path);
-            File.Move(tmp, path);
-        }
+        public static void WriteText(string path, string text) => Core.TextFile.Write(path, text);
 
-        public static string? ReadText(string path)
-        {
-            try
-            {
-                return File.Exists(path) ? File.ReadAllText(path, Encoding.UTF8) : null;
-            }
-            catch (IOException)
-            {
-                return null;
-            }
-        }
+        public static string? ReadText(string path) => Core.TextFile.Read(path);
     }
 
     [DataContract]
@@ -107,6 +89,9 @@ namespace ForzaPaddock.App
         /// <summary>The collaborators' app: the invite code and the name the site gave for it ("" = none).</summary>
         [DataMember(Order = 31)] public string CollabCode = "";
         [DataMember(Order = 32)] public string CollabName = "";
+
+        /// <summary>The DualSense's live effects (ADR-0026, stage 2): off until the player turns them on.</summary>
+        [DataMember(Order = 33)] public ForzaPaddock.Core.Pad.PadFeel? Pad = new ForzaPaddock.Core.Pad.PadFeel();
 
         /// <summary>
         /// The reader does not run the initialisers above: without this, an older file (without the
@@ -242,106 +227,6 @@ namespace ForzaPaddock.App
             var name = string.Format(CultureInfo.InvariantCulture, "{0}_{1}_{2:0}_{3:0}_{4:0}.json",
                 r.CarKey.Replace('/', '-'), r.IsLap ? "lap" : "run", s.X, s.Z, r.Distance);
             return Path.Combine(Paths.References, name);
-        }
-    }
-
-    /// <summary>
-    /// Every finished lap with all its channels, for the 3D view (ADR-0025: only on this PC). The newest
-    /// <see cref="Keep"/> laps are kept.
-    /// </summary>
-    internal sealed class LapStore
-    {
-        public const int Keep = 200;
-
-        public LapStore(string folder)
-        {
-            Folder = folder;
-        }
-
-        public string Folder { get; }
-
-        /// <summary>Raised after a lap is written (on the telemetry thread).</summary>
-        public event Action? Saved;
-
-        public void Save(RecordedLap lap)
-        {
-            try
-            {
-                Paths.WriteText(Path.Combine(Folder, lap.FileName()), Json.Write(lap, indent: false));
-                Prune();
-            }
-            catch (IOException)
-            {
-                return;
-            }
-            Saved?.Invoke();
-        }
-
-        /// <summary>Deletes one lap (only a name this store makes).</summary>
-        public bool Delete(string fileName)
-        {
-            var name = Path.GetFileName(fileName);
-            if (name != fileName || RecordedLap.Describe(name) == null) return false;
-            var path = Path.Combine(Folder, name);
-            try
-            {
-                if (File.Exists(path)) File.Delete(path);
-            }
-            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
-            {
-                return false;
-            }
-            Saved?.Invoke();
-            return true;
-        }
-
-        /// <summary>Deletes every recorded lap; the count deleted.</summary>
-        public int DeleteAll()
-        {
-            var count = 0;
-            foreach (var lap in List())
-            {
-                try
-                {
-                    File.Delete(Path.Combine(Folder, lap.file));
-                    count++;
-                }
-                catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
-                {
-                    // In use: it stays.
-                }
-            }
-            Saved?.Invoke();
-            return count;
-        }
-
-        /// <summary>The laps, newest first, read from the file names only.</summary>
-        public List<LapInfo> List()
-        {
-            if (!Directory.Exists(Folder)) return new List<LapInfo>();
-            return Directory.GetFiles(Folder, "*.json")
-                .Select(f => RecordedLap.Describe(Path.GetFileName(f)))
-                .Where(i => i != null)
-                .Select(i => i!)
-                .OrderByDescending(i => i.recordedAt, StringComparer.Ordinal)
-                .ToList();
-        }
-
-        /// <summary>A lap file's JSON, only for names this store makes (no paths from outside).</summary>
-        public string? Read(string fileName)
-        {
-            var name = Path.GetFileName(fileName);
-            if (name != fileName || RecordedLap.Describe(name) == null) return null;
-            return Paths.ReadText(Path.Combine(Folder, name));
-        }
-
-        private void Prune()
-        {
-            var old = Directory.GetFiles(Folder, "*.json")
-                .Where(f => RecordedLap.Describe(Path.GetFileName(f)) != null)
-                .OrderByDescending(f => Path.GetFileName(f), StringComparer.Ordinal)
-                .Skip(Keep);
-            foreach (var f in old) File.Delete(f);
         }
     }
 
