@@ -52,11 +52,11 @@ namespace ForzaPaddock.App
             DeltaBar = new DeltaBarStore(Settings, saves: !preview);
             Hub = new TelemetryHub(new FileReferenceStore(), Laps);
             Hub.SetSpeedoThresholds(Speedo.ThresholdsFor);
-            Relay = new DsxRelay(Hub, Controller);
             if (!preview)
             {
                 Catalog.Start();
                 News.Start();
+                Updates.Start();
                 Screens = new ScreenWatcher(Catalog, Garage, Hub.LastCar);
             }
             else
@@ -118,7 +118,7 @@ namespace ForzaPaddock.App
             AddPage("laps", Theme.Glyph.Chart, T.Get("nav.laps"), new LapsPage(this));
             AddPage("notes", Theme.Glyph.Note, T.Get("nav.notes"), new NotesPage(this));
             AddPage("connection", Theme.Glyph.Plug, T.Get("nav.connection"), new ConnectionPage(this));
-            AddPage("pad", Theme.Glyph.Game, T.Get("nav.pad"), new PadPage(Controller, Relay, SaveSettings, () => OpenDataFolder("diagnostics")));
+            AddPage("pad", Theme.Glyph.Game, T.Get("nav.pad"), new PadPage(Controller, SaveSettings));
             AddPage("settings", Theme.Glyph.Settings, T.Get("nav.settings"), new SettingsPage(this));
             _dock.Chosen += Go;
             Go("home");
@@ -139,10 +139,8 @@ namespace ForzaPaddock.App
         public OverlayManager Overlay { get; }
         /// <summary>The game's window: which screen it is on and whether it is in front.</summary>
         public GameWindow Game { get; } = new GameWindow();
-        /// <summary>The controller lab (ADR-0026): it writes to the DualSense only when the player asks.</summary>
+        /// <summary>The DualSense (ADR-0026): it writes to the controller only when the player tests an effect or turns the live effects on.</summary>
         public PadLab Controller { get; } = new PadLab();
-        /// <summary>Passes Race Element's messages to DSX and writes them down, only while the player records.</summary>
-        public DsxRelay Relay { get; }
 
         /// <summary>
         /// A page's moving preview is worth drawing now: shown, the window not minimized, and the game not
@@ -153,6 +151,8 @@ namespace ForzaPaddock.App
         public LapStore Laps { get; }
         public CatalogStore Catalog { get; } = new CatalogStore();
         public NewsStore News { get; } = new NewsStore();
+        /// <summary>Whether a newer version of the app is out (the site's /data/app.json).</summary>
+        public UpdateStore Updates { get; } = new UpdateStore();
         public GarageStore Garage { get; } = new GarageStore();
         public ScreenWatcher? Screens { get; }
         public SpeedoStore Speedo { get; }
@@ -211,6 +211,9 @@ namespace ForzaPaddock.App
             else if (f.Fresh) _header.Status.Set(f.Driving ? T.Format("status.receivingShort", f.PacketsPerSecond) : T.Get("status.menuShort"), Theme.Ok);
             else _header.Status.Set(T.Format("status.waitingShort", Settings.ListenPort), Theme.Faint);
             _footer.Status = Overlay.Loaded ? T.Format("footer.loaded", Current.Name) : T.Get("footer.unloaded");
+            if (!IsPreview) Updates.RefreshIfOld();
+            var newer = Updates.Newer;
+            _footer.NewVersion = newer == null ? "" : T.Format("footer.update", newer);
             Controller.Tick();
             _page?.Tick();
         }
@@ -316,7 +319,6 @@ namespace ForzaPaddock.App
             Overlay.Dispose();
             ObsServer?.Dispose();
             Screens?.Dispose();
-            Relay.Dispose();
             Hub.Dispose();
             Controller.Dispose();
             _tray.Visible = false;
@@ -643,6 +645,7 @@ namespace ForzaPaddock.App
         private sealed class Footer : Surface
         {
             private string _right = "";
+            private string _update = "";
 
             public Footer()
             {
@@ -661,11 +664,30 @@ namespace ForzaPaddock.App
                 }
             }
 
+            /// <summary>"new version: 0.1.1-beta.3" after this copy's version, or empty.</summary>
+            public string NewVersion
+            {
+                get => _update;
+                set
+                {
+                    if (_update == value) return;
+                    _update = value;
+                    Invalidate();
+                }
+            }
+
             protected override void OnPaint(PaintEventArgs e)
             {
                 var g = e.Graphics;
                 using (var b = new SolidBrush(Theme.Bg)) g.FillRectangle(b, ClientRectangle);
-                TextRenderer.DrawText(g, T.Get(Edition.Collaborator ? "footer.local.collab" : "footer.local") + "  ·  v" + Application.ProductVersion, Theme.Body(8f), new Rectangle(Theme.S(24), 0, Width / 2, Height - Theme.S(2)), Theme.Faint, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+                var flags = TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding;
+                var left = T.Get(Edition.Collaborator ? "footer.local.collab" : "footer.local") + "  ·  v" + Application.ProductVersion;
+                TextRenderer.DrawText(g, left, Theme.Body(8f), new Rectangle(Theme.S(24), 0, Width / 2, Height - Theme.S(2)), Theme.Faint, flags);
+                if (_update.Length > 0)
+                {
+                    var x = Theme.S(24) + TextRenderer.MeasureText(g, left, Theme.Body(8f), Size.Empty, flags).Width;
+                    TextRenderer.DrawText(g, "  ·  " + _update, Theme.BodySemibold(8f), new Rectangle(x, 0, Math.Max(0, Width / 2 - x), Height - Theme.S(2)), Theme.Accent, flags);
+                }
                 TextRenderer.DrawText(g, _right, Theme.Body(8f), new Rectangle(Width / 2, 0, Width / 2 - Theme.S(24), Height - Theme.S(2)), Theme.Faint, TextFormatFlags.VerticalCenter | TextFormatFlags.Right | TextFormatFlags.NoPadding);
             }
         }

@@ -117,6 +117,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   - 2026-11-26: o dono conferiu no jogo as corridas de asfalto (todas iguais à fonte). Entram o Nissan GT-R 2012 no Narai-Juku e no Satta Sprint, o Corvette Stingray 2020 como primeira opção no Ito Sprint e o Viper com o tune do LetzeLU no Hokubu Circuit; "Track Life" passa a ser só os tipos "Track"; o guia diz que corrida sem classe aceita qualquer classe, que as corridas de rua não têm restrição de carro e que os touge só travam a classe.
 
 ### Adicionado
+- 2026-12-03: **App 0.1.1-beta.2: aviso de versão nova e limpeza** (pedidos do dono; [ADR-0025](docs/adr/0025-app-de-overlays-no-jogo.md), [ADR-0026](docs/adr/0026-gatilhos-e-vibracao-do-dualsense.md)):
+  - **aviso de versão nova:** o app pergunta ao site a versão mais nova, ao abrir e a cada 6 horas, no `/data/app.json` (novo, feito com o site a partir de `app/Directory.Build.props`). Quando há uma, o Início mostra um cartão com "Baixar a versão nova", e o rodapé mostra a versão. O app não se atualiza sozinho (sugestão minha). Vale da 0.1.1-beta.2 em diante;
+  - **limpeza da página Controle:** saíram o laboratório de efeitos de gatilho, as amostras de vibração do corpo, a gravação do Race Element e a linha "Último envio dirigindo". O "Como usar sem o DSX" virou "Como ligar", e o texto do fim ficou curto, para o jogador;
+  - **"Gravar diagnóstico"** foi da página Conexão para Ajustes → Suporte;
+  - **modos de teste retirados:** `--see-through`, `--obs-demo`, `--obs-bench` e `--pad-probe`;
+  - **página de download:** o DualSense entrou na lista do que o app tem.
 - 2026-12-03: **App: vibrações de escorregamento no estilo do Race Element e gravação do Race Element** (pedido do dono; [ADR-0026](docs/adr/0026-gatilhos-e-vibracao-do-dualsense.md)):
   - **as vibrações de escorregamento:** o pulso do freio e o tremor da patinagem viraram vibrações que fazem o que o Race Element faz, medido na gravação do dono:
     - usam o escorregamento total do pneu (freada e curva juntas);

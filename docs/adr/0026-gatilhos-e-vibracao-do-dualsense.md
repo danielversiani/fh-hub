@@ -172,4 +172,8 @@ O [ADR-0025](0025-app-de-overlays-no-jogo.md) cobre o que o app lê e mostra, ma
     - não mandar a resistência que a vibração apaga;
     - escrever só quando o efeito muda, e não 250 vezes por segundo.
     - Num carro de tração dianteira, o padrão herdado do Race Element (dianteira a partir de 330% no acelerador) quase não vibra com a patinagem da frente; a página permite baixar.
-  - **Próximo passo:** o teste A/B no jogo, com o DSX e o Race Element fechados para o app, e abertos para comparar.
+  - **Próximo passo:** o teste A/B no jogo, com o DSX e o Race Element fechados para o app, e abertos para comparar (feito; veja abaixo).
+- **2026-12-03, teste no jogo e limpeza para a 0.1.1-beta.2.** O dono testou as vibrações novas no jogo: *"Já fiz o teste com o nosso, ficou bom. Não precisei comparar com o outro pq já tinha uma memória muscular boa pra saber que ficou bem igual."* Em seguida, pediu a beta 2 e uma limpeza, porque o app *"tá cheio de resquícios de testes"*.
+  - **O que saiu da página Controle:** o laboratório de efeitos de gatilho (com o reenvio a cada segundo, para o teste com o Steam), as amostras de vibração do corpo, a gravação do Race Element e a linha "Último envio dirigindo". Também saiu o `--pad-probe`. O código continua no histórico do Git (`git log --all -S DsxRelay`).
+  - **O que ficou:** o status do controle, os efeitos ao vivo com um botão de teste por efeito, o "Soltar gatilhos" e o passo a passo, agora "Como ligar".
+  - **Continua em aberto:** por que o peso do L2 parado não aparece no jogo (o jogo ou o Steam pode estar escrevendo por cima). Para investigar, o "Gravar diagnóstico" está agora em Ajustes → Suporte.

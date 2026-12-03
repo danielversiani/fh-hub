@@ -9,12 +9,15 @@ using ForzaPaddock.Core.Telemetry;
 namespace ForzaPaddock.App.Ui
 {
     /// <summary>
-    /// Home: a card each for the overlays, the last lap and the connection, then what changed in the
-    /// reference lists (owner, 2026-11-28: the site's updates as a list, instead of the live dashboard).
+    /// Home: a notice when a newer version of the app is out, a card each for the overlays, the last
+    /// lap and the connection, then what changed in the reference lists (owner, 2026-11-28: the site's
+    /// updates as a list, instead of the live dashboard).
     /// </summary>
     internal sealed class HomePage : Page
     {
         private readonly MainForm _app;
+        private readonly Card _update = new Card(T.Get("update.eyebrow")) { Highlight = true };
+        private bool _updateShown = true;
         private readonly Card _overlays = new Card(T.Get("home.overlays.eyebrow"));
         private readonly TextBlock _overlayState = new TextBlock("", Theme.BodySemibold(9.25f), Theme.Muted);
         private readonly PillButton _load;
@@ -29,6 +32,8 @@ namespace ForzaPaddock.App.Ui
         public HomePage(MainForm app) : base(T.Get("page.home"))
         {
             _app = app;
+            Content.Add(_update);
+            _update.Add(new Row()).Add(new PillButton(T.Get("update.download"), PillKind.Primary, Theme.Glyph.Open, (s, e) => System.Diagnostics.Process.Start(Edition.DownloadUrl)));
             var columns = Content.Add(new Columns());
 
             _overlays.Add(_overlayState);
@@ -58,13 +63,35 @@ namespace ForzaPaddock.App.Ui
             {
                 if (IsHandleCreated) BeginInvoke(new Action(RefreshNews));
             };
+            _app.Updates.Changed += () =>
+            {
+                if (IsHandleCreated) BeginInvoke(new Action(RefreshUpdate));
+            };
             RefreshNews();
+            RefreshUpdate();
+        }
+
+        /// <summary>The notice shows only while a newer version is out.</summary>
+        private void RefreshUpdate()
+        {
+            var newer = _app.Updates.Newer;
+            if (newer != null)
+            {
+                var title = T.Format("update.title", newer);
+                if (_update.Title != title)
+                    _update.Refresh(title, T.Format(Edition.Collaborator ? "update.description.collab" : "update.description", Screens.UpdateStore.Current));
+            }
+            if (_updateShown == (newer != null)) return;
+            _updateShown = newer != null;
+            Content.Show(_update, _updateShown);
+            Content.PerformLayout();
         }
 
         public override void Entered()
         {
             RefreshLap();
             RefreshNews();
+            RefreshUpdate();
             if (!_app.IsPreview) _app.News.RefreshIfOld(TimeSpan.FromHours(1));
             Tick();
         }
@@ -553,7 +580,7 @@ namespace ForzaPaddock.App.Ui
         }
     }
 
-    /// <summary>Connection: the Data Out port, the relay, how to set the game, and the diagnostic recording.</summary>
+    /// <summary>Connection: the Data Out port, the relay, and how to set the game and SimHub.</summary>
     internal sealed class ConnectionPage : Page
     {
         private readonly MainForm _app;
@@ -564,7 +591,6 @@ namespace ForzaPaddock.App.Ui
         private readonly Field _listen;
         private readonly Field _relay;
         private readonly TextBlock _portMessage = new TextBlock("", Theme.Body(9f), Theme.Muted);
-        private readonly Toggle _record;
         private long _lastPacketAt = -1;
         private readonly System.Diagnostics.Stopwatch _clock = System.Diagnostics.Stopwatch.StartNew();
 
@@ -592,16 +618,6 @@ namespace ForzaPaddock.App.Ui
 
             var simhub = Content.Add(new Card(T.Get("connection.simhub.eyebrow"), T.Get("connection.simhub.title")));
             simhub.Add(new TextBlock(T.Get("connection.simhub.text"), Theme.Body(9.5f), Theme.Muted));
-
-            var diag = Content.Add(new Card(T.Get("connection.diag.eyebrow"), T.Get("connection.diag.title")));
-            _record = diag.Add(new Toggle(T.Get("connection.diag.toggle"), T.Get("connection.diag.description")));
-            _record.CheckedChanged += (s, e) =>
-            {
-                if (_record.Checked) _app.Hub.StartRecording();
-                else _app.Hub.StopRecording();
-            };
-            var diagRow = diag.Add(new Row());
-            diagRow.Add(new PillButton(T.Get("connection.diag.folder"), PillKind.Secondary, Theme.Glyph.Folder, (s, e) => _app.OpenDataFolder("diagnostics")));
         }
 
         private void Apply()
@@ -624,7 +640,6 @@ namespace ForzaPaddock.App.Ui
         public override void Tick()
         {
             var f = _app.Live();
-            _record.SetQuietly(_app.Hub.RecordingTo != null);
             if (f.Fresh) _lastPacketAt = _clock.ElapsedMilliseconds;
             string title, description;
             if (_app.Hub.Error != null)
@@ -659,11 +674,15 @@ namespace ForzaPaddock.App.Ui
             seconds < 1 ? T.Get("connection.now") : seconds < 120 ? ((int)seconds).ToString(CultureInfo.InvariantCulture) + " s" : ((int)(seconds / 60)).ToString(CultureInfo.InvariantCulture) + " min";
     }
 
-    /// <summary>Settings: start with Windows, the boxes' behaviour, the data folder, and about.</summary>
+    /// <summary>Settings: start with Windows, the boxes' behaviour, the data folder, the language, support and about.</summary>
     internal sealed class SettingsPage : Page
     {
+        private readonly MainForm _app;
+        private readonly Toggle _record;
+
         public SettingsPage(MainForm app) : base(T.Get("page.settings"))
         {
+            _app = app;
             var start = Content.Add(new Card(T.Get("settings.start.eyebrow"), T.Get("settings.start.title")));
             var autostart = start.Add(new Toggle(T.Get("check.autostart"), T.Get("settings.autostart.description"), Autostart.Enabled));
             autostart.CheckedChanged += (s, e) => Autostart.Enabled = autostart.Checked;
@@ -701,9 +720,23 @@ namespace ForzaPaddock.App.Ui
             };
             language.Add(new Row()).Add(languages);
 
+            // The game's packets as they arrive, to look into a problem a player reports.
+            var support = Content.Add(new Card(T.Get("settings.support.eyebrow"), T.Get("settings.support.title"), T.Get("settings.support.description")));
+            _record = support.Add(new Toggle(T.Get("settings.support.toggle"), T.Get("settings.support.toggle.description")));
+            _record.CheckedChanged += (s, e) =>
+            {
+                if (_record.Checked) app.Hub.StartRecording();
+                else app.Hub.StopRecording();
+            };
+            support.Add(new Row()).Add(new PillButton(T.Get("settings.support.folder"), PillKind.Secondary, Theme.Glyph.Folder, (s, e) => app.OpenDataFolder("diagnostics")));
+
             var about = Content.Add(new Card(T.Get("settings.about.eyebrow"), Edition.Title + " " + Application.ProductVersion, T.Get("settings.about.description")));
             var links = about.Add(new Row());
             links.Add(new PillButton("forzapaddock.racing", PillKind.Secondary, Theme.Glyph.Open, (s, e) => System.Diagnostics.Process.Start("https://forzapaddock.racing")));
         }
+
+        public override void Entered() => Tick();
+
+        public override void Tick() => _record.SetQuietly(_app.Hub.RecordingTo != null);
     }
 }

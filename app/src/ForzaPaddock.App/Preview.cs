@@ -121,65 +121,6 @@ namespace ForzaPaddock.App
             File.WriteAllText(Path.Combine(folder, "ocr-report.txt"), report.ToString(), new UTF8Encoding(false));
         }
 
-        /// <summary>
-        /// <c>--see-through &lt;file&gt;</c>: checks that this PC can read the game behind the app's
-        /// boxes. Shows a small dark box in the bottom left corner for about a second, copies the
-        /// screen with it and behind it, and writes to &lt;file&gt; what each copy has there.
-        /// </summary>
-        public static void SeeThroughCheck(string file)
-        {
-            var screen = Screen.PrimaryScreen.Bounds;
-            var spot = new Rectangle(screen.Left, screen.Bottom - 32, 64, 32);
-            var colour = Color.FromArgb(30, 45, 60);
-            var report = new StringBuilder();
-            using (var window = new OverlayWindow { Bounds = spot })
-            using (var shot = new Bitmap(spot.Width, spot.Height, PixelFormat.Format32bppArgb))
-            using (var g = Graphics.FromImage(shot))
-            {
-                void Copy() => g.CopyFromScreen(spot.Location, Point.Empty, spot.Size, CopyPixelOperation.SourceCopy);
-                void Wait(int ms)
-                {
-                    var until = DateTime.UtcNow.AddMilliseconds(ms);
-                    while (DateTime.UtcNow < until)
-                    {
-                        Application.DoEvents();
-                        System.Threading.Thread.Sleep(5);
-                    }
-                }
-                void Report(string what)
-                {
-                    var same = 0;
-                    for (var y = 0; y < spot.Height; y++)
-                        for (var x = 0; x < spot.Width; x++)
-                            if (shot.GetPixel(x, y).ToArgb() == colour.ToArgb()) same++;
-                    var middle = shot.GetPixel(spot.Width / 2, spot.Height / 2);
-                    report.AppendLine(what + ": " + 100 * same / (spot.Width * spot.Height) + "% box · middle " + middle.R + "," + middle.G + "," + middle.B);
-                }
-
-                Copy();
-                Report("before the box");
-                window.Show();
-                window.Bounds = spot;
-                window.Render((gg, r) => gg.Clear(colour));
-                Wait(250);
-                Copy();
-                Report("with the box");
-                var boxes = new[] { new OwnBox(window.Bounds, window.Handle) };
-                for (var i = 0; i < 5; i++)
-                {
-                    var clock = System.Diagnostics.Stopwatch.StartNew();
-                    var done = SeeThrough.Copy(boxes, Copy);
-                    clock.Stop();
-                    if (done) Report("behind the box (" + clock.ElapsedMilliseconds + " ms)");
-                    else report.AppendLine("behind the box: Windows cannot");
-                    Wait(80);
-                    Copy();
-                    Report("with the box again");
-                }
-            }
-            File.WriteAllText(file, report.ToString(), new UTF8Encoding(false));
-        }
-
         private static void SpeedoSheet(string path, Core.Speedo.SpeedoReading reading)
         {
             const int tile = 360;
@@ -477,117 +418,6 @@ namespace ForzaPaddock.App
             File.WriteAllText(Path.Combine(folder, "obs-check.txt"), report.ToString(), new UTF8Encoding(false));
         }
 
-        /// <summary>
-        /// <c>--obs-bench &lt;folder&gt;</c>: the real boxes (every box of the default preset and the
-        /// speedometer) on the made-up drive, sent to OBS on a test port, and how many pictures a second
-        /// each box gets to a page: first with the boxes only in OBS, then also on the screen (they show
-        /// for a few seconds). Nothing of the player's is read or written. Writes obs-bench.txt.
-        /// </summary>
-        public static void ObsBench(string folder)
-        {
-            Directory.CreateDirectory(folder);
-            var report = new StringBuilder();
-            var settings = new AppSettings();
-            var speedo = new Speedo.SpeedoStore(settings, saves: false);
-            var deltaBar = new DeltaBarStore(settings, saves: false);
-            var hub = new TelemetryHub(new NoReferences(), new LapStore(Path.Combine(folder, "laps")), new NoEngines());
-            hub.SetSpeedoThresholds(speedo.ThresholdsFor);
-            hub.SetDemo(true);
-            var preset = Preset.Default("bench");
-            preset.Boxes.Add(Preset.Placement(BoxKind.Speedometer));
-            const int seconds = 6;
-            using (var server = new Obs.ObsServer(8939, network: false))
-            {
-                server.Start();
-                report.AppendLine("server: " + server.Running);
-                foreach (var onScreen in new[] { false, true })
-                {
-                    using (var overlay = new OverlayManager(hub, new GameWindow(), null, null, speedo, deltaBar) { OnlyWithGameInFront = false, OnScreen = onScreen, Obs = server })
-                    {
-                        overlay.Preset = preset;
-                        overlay.Loaded = true;
-                        var ids = string.Join(",", preset.Boxes.Select(b => OverlayManager.ObsId(b.KindValue!.Value)));
-                        var counts = new System.Collections.Generic.Dictionary<string, int>();
-                        var reader = new System.Threading.Thread(() => counts = CountFramesById(8939, "/events?ids=" + ids, seconds * 1000));
-                        reader.Start();
-                        using (var host = new Form { ShowInTaskbar = false, StartPosition = FormStartPosition.Manual, Location = new Point(-4000, -4000), Size = new Size(10, 10) })
-                        {
-                            var stop = new Timer { Interval = seconds * 1000 + 300 };
-                            stop.Tick += (s, e) =>
-                            {
-                                stop.Stop();
-                                host.Close();
-                            };
-                            stop.Start();
-                            Application.Run(host);
-                            stop.Dispose();
-                        }
-                        reader.Join(4000);
-                        report.AppendLine(onScreen ? "boxes on the screen and in OBS:" : "boxes only in OBS:");
-                        foreach (var id in ids.Split(','))
-                            report.AppendLine(string.Format(CultureInfo.InvariantCulture, "  {0}: {1:0.0} pictures a second", id, (counts.TryGetValue(id, out var n) ? n : 0) / (double)seconds));
-                    }
-                }
-            }
-            hub.SetDemo(false);
-            File.WriteAllText(Path.Combine(folder, "obs-bench.txt"), report.ToString(), new UTF8Encoding(false));
-        }
-
-        private sealed class NoReferences : IReferenceStore
-        {
-            public System.Collections.Generic.IEnumerable<LapReference> Load() => new LapReference[0];
-
-            public void Save(LapReference reference, LapReference? replaced)
-            {
-            }
-        }
-
-        private sealed class NoEngines : Core.Speedo.IEngineStore
-        {
-            public System.Collections.Generic.IEnumerable<Core.Speedo.EngineCurve> Load() => new Core.Speedo.EngineCurve[0];
-
-            public void Save(System.Collections.Generic.IEnumerable<Core.Speedo.EngineCurve> curves)
-            {
-            }
-        }
-
-        /// <summary>"frame" events per box that a page gets in the given time.</summary>
-        private static System.Collections.Generic.Dictionary<string, int> CountFramesById(int port, string path, int milliseconds)
-        {
-            var counts = new System.Collections.Generic.Dictionary<string, int>();
-            var clock = System.Diagnostics.Stopwatch.StartNew();
-            using (var client = new System.Net.Sockets.TcpClient("127.0.0.1", port))
-            using (var stream = client.GetStream())
-            {
-                stream.ReadTimeout = 2500;
-                var request = Encoding.ASCII.GetBytes("GET " + path + " HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n");
-                stream.Write(request, 0, request.Length);
-                using (var reader = new StreamReader(stream, Encoding.ASCII))
-                {
-                    try
-                    {
-                        string? line;
-                        var frame = false;
-                        while (clock.ElapsedMilliseconds < milliseconds && (line = reader.ReadLine()) != null)
-                        {
-                            if (line == "event: frame") frame = true;
-                            else if (frame && line.StartsWith("data: ", StringComparison.Ordinal))
-                            {
-                                var id = line.Substring(6, Math.Max(0, line.IndexOf(' ', 6) - 6));
-                                counts[id] = (counts.TryGetValue(id, out var n) ? n : 0) + 1;
-                                frame = false;
-                            }
-                        }
-                    }
-                    catch (IOException)
-                    {
-                        // Timed out waiting: done.
-                    }
-                }
-            }
-            return counts;
-        }
-
         /// <summary>How many "frame" events a page gets in the given time.</summary>
         private static int CountFrames(int port, string path, int milliseconds)
         {
@@ -619,36 +449,6 @@ namespace ForzaPaddock.App
         /// <summary>Where the demo's delta bar sits on a 1920 × 1080 scene, with its design's own shape, as the app places it.</summary>
         private static Obs.ObsServer.Place DemoPlace(DeltaBarDesign design) =>
             new Obs.ObsServer.Place { Id = "delta", X = 0.3, Y = 0.02, W = 0.4, H = 0.4 * 1920 * design.Aspect / 1080 };
-
-        /// <summary>
-        /// <c>--obs-demo &lt;seconds&gt;</c>: serves a moving delta bar on port 8939 (/layout, /box/delta),
-        /// to check the OBS page in a browser without the game. Then exits.
-        /// </summary>
-        public static void ObsDemo(int seconds)
-        {
-            using (var server = new Obs.ObsServer(8939, network: false))
-            {
-                server.Start();
-                if (!server.Running) return;
-                var design = new DeltaBarDesign();
-                server.SetLayout(new[] { DemoPlace(design) });
-                using (var picture = new Bitmap(768, (int)(768 * design.Aspect), PixelFormat.Format32bppArgb))
-                {
-                    var clock = System.Diagnostics.Stopwatch.StartNew();
-                    while (clock.Elapsed.TotalSeconds < seconds)
-                    {
-                        var time = clock.Elapsed.TotalSeconds;
-                        using (var g = Graphics.FromImage(picture))
-                        {
-                            g.Clear(Color.Transparent);
-                            DeltaBarPainter.Paint(g, new RectangleF(0, 0, picture.Width, picture.Height), design, DeltaBarDemo.At(time, design.Top), time);
-                        }
-                        server.Publish("delta", picture);
-                        System.Threading.Thread.Sleep(16);
-                    }
-                }
-            }
-        }
 
         private static string Get(int port, string path)
         {
@@ -752,6 +552,9 @@ namespace ForzaPaddock.App
                 // The home page's news: a news.json put in the folder (the site's /data/news.json), if any.
                 var news = Path.Combine(folder, "news.json");
                 if (File.Exists(news)) form.News.Use(Screens.NewsStore.Parse(File.ReadAllText(news)));
+                // The new-version notice: an app.json put in the folder (the site's /data/app.json), if any.
+                var version = Path.Combine(folder, "app.json");
+                if (File.Exists(version)) form.Updates.Use(Core.AppVersion.FromSite(File.ReadAllText(version)));
                 // Laid out off screen: controls only draw once the window has been shown.
                 form.StartPosition = FormStartPosition.Manual;
                 form.Location = new Point(-4000, -4000);

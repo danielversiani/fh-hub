@@ -44,20 +44,10 @@ namespace ForzaPaddock.App.Pad
         private static readonly string[] PadNames = { "DualSense", "Wireless Controller" };
 
         private readonly object _gate = new object();
-        private readonly string[] _names;
-        private readonly bool _needActuators;
         private Thread? _thread;
         private long _frames;
         private volatile bool _stop;
         private float _volume = 1f;
-
-        /// <param name="names">Parts of the sound card's name to look for (another card only for the silent self-test).</param>
-        /// <param name="needActuators">Whether the card must have channels 3 and 4.</param>
-        public PadSpeaker(string[]? names = null, bool needActuators = true)
-        {
-            _names = names ?? PadNames;
-            _needActuators = needActuators;
-        }
 
         public HapticMixer? Mixer { get; private set; }
 
@@ -178,8 +168,8 @@ namespace ForzaPaddock.App.Pad
 
         private bool Start()
         {
-            Probe = Find(_names);
-            if (_needActuators ? !Probe.HasActuators : !Probe.Found)
+            Probe = Find(PadNames);
+            if (!Probe.HasActuators)
             {
                 Error = Probe.Error;
                 return false;

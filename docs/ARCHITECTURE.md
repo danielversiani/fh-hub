@@ -190,14 +190,14 @@ Se existir enriquecimento da IA válido para a semana (`data/curation/weekly/<se
 - **Entrada:** o Data Out do jogo, só em `127.0.0.1`. O app recusa uma porta que outro programa já usa, e pode repassar os pacotes para outra porta (SimHub).
 - **Saída:** na versão pública, nada sai do PC. As referências de volta, as voltas gravadas, os presets e as opções ficam no `%APPDATA%\ForzaPaddock`.
 - **Controle DualSense** ([ADR-0026](adr/0026-gatilhos-e-vibracao-do-dualsense.md)): o app escreve nos gatilhos adaptativos (relatório HID que muda só os gatilhos) e toca a vibração do corpo como som nos canais 3 e 4 da placa do controle (WASAPI).
-  - **Laboratório:** escreve só quando o jogador aperta um botão.
+  - **Botões de teste:** escrevem só quando o jogador aperta um.
   - **Efeitos ao vivo:** quando o jogador os liga, cada pacote do Data Out chega pelo `TelemetryHub.PacketSink`, com o aviso de troca do velocímetro, e vira efeito de gatilho e vibração. Os gatilhos ficam livres nos menus, nas pausas, sem telemetria por 2 s e ao fechar.
-  - **Gravar o Race Element:** só quando o jogador pede, o app escuta na porta 6970 do próprio PC e repassa tudo ao DSX sem mudar nada, anotando cada mensagem com a telemetria do mesmo trecho. Serve para comparar os efeitos dele com os do app. Enquanto isso, o app não escreve no controle.
   - **Onde fica o código:** formatos, sons e a lógica dos efeitos ficam em `ForzaPaddock.Core/Pad`, testados sem o controle; a parte do Windows fica em `ForzaPaddock.App/Pad`.
 - **Duas versões, um código:** `-p:Edition=Collaborator` faz o `ForzaPaddockColaborador.exe`, que tem a mais a pasta `Collab/`: o código de convite e o envio de uma volta escolhida para o `worker/`. A versão pública não compila essa pasta.
 - **Idioma:** Automático (o do Windows), Português ou English, escolhido em Ajustes e aplicado quando o app abre.
 - **Tela do jogo:** nos menus, o app lê a tela com o OCR do Windows, só na memória, e reconhece a lista de carros e a tela de tunes. A caixa de tunes usa o `/data/browse.json` do site, baixado quando o app abre e guardado para usar sem internet.
 - **Novidades:** o Início do app mostra o `/data/news.json`, o mesmo resumo das listas de referência da página inicial do site (`src/lib/news.ts`, gerado no build do site).
+- **Versão nova:** ao abrir e a cada 6 horas, o app baixa o `/data/app.json` (`src/pages/data/app.json.ts`, com a versão de `app/Directory.Build.props`) e, se houver uma versão mais nova, avisa no Início e no rodapé. Ele não se atualiza sozinho: o jogador baixa o arquivo novo.
 - **Save do jogo:** só leitura dos cabeçalhos dos tunes baixados (nome e criador por número de carro). O app aprende a ligar o número do carro ao carro do site e guarda as notas do jogador no `%APPDATA%\ForzaPaddock`.
 - **Análise 3D:** a página de `src/telemetry3d/` roda dentro do app, no WebView2. O build do app roda `pnpm app:viewer`, e o script gerado vai dentro do `.exe`, junto com as DLLs do WebView2. A página pede ao app a lista de voltas e cada arquivo por mensagens, e nada vem da internet.
 - **CI:** `app.yml` roda os testes e monta as duas versões (`ForzaPaddock.exe` e `ForzaPaddockColaborador.exe`) em `windows-latest` a cada mudança em `app/`.

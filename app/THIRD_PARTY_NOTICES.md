@@ -79,7 +79,7 @@ O [HorizonHaptics](https://github.com/haritha99ch/HorizonHaptics) (licença MIT)
 
 ## DualSense: Race Element e DSX
 
-O [Race Element](https://github.com/RiddleTime/Race-Element) (GPL-3.0) e o DSX são programas que o dono usa. Nenhum código deles é usado. As vibrações de escorregamento começam com os números da configuração do Race Element do dono: o início em 25% do limite e as faixas de frequência. A gravação do Race Element só repassa e anota, no PC do jogador e quando ele pede, as mensagens que o Race Element manda ao DSX. O formato delas (JSON por UDP, na porta do arquivo de configuração do DSX) é tratado como fato do protocolo.
+O [Race Element](https://github.com/RiddleTime/Race-Element) (GPL-3.0) e o DSX são programas que o dono usa. Nenhum código deles é usado. As vibrações de escorregamento começam com os números da configuração do Race Element do dono: o início em 25% do limite e as faixas de frequência. A gravação do Race Element, que ficou no app de 2026-12-03 até a limpeza da 0.1.1-beta.2, só repassava e anotava, no PC do jogador e quando ele pedia, as mensagens que o Race Element manda ao DSX. Com ela, a regra das vibrações de escorregamento foi medida. O formato delas (JSON por UDP, na porta do arquivo de configuração do DSX) é tratado como fato do protocolo.
 
 ## DualSense: o formato do relatório
 

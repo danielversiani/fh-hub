@@ -16,5 +16,13 @@ namespace ForzaPaddock.App
 
         /// <summary>The app's name in the window and the tray.</summary>
         public static string Title => Collaborator ? "Forza Paddock " + T.Get("edition.collab") : "Forza Paddock";
+
+        /// <summary>
+        /// Where the player gets a newer copy: the download page, in the app's language, or for the
+        /// Collaborator edition its file in the latest release (the same link as on its page).
+        /// </summary>
+        public static string DownloadUrl => Collaborator
+            ? "https://github.com/danielversiani/fh-hub/releases/latest/download/ForzaPaddockColaborador.exe"
+            : T.Portuguese ? "https://forzapaddock.racing/app/" : "https://forzapaddock.racing/en/app/";
     }
 }
