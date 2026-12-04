@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T11:44:19.667Z",
+  "generatedAt": "2026-12-04T14:17:29.577Z",
   "items": [
     {
       "at": "2026-12-01T02:10:30.458Z",
@@ -3346,6 +3346,32 @@
       "kind": "added",
       "sourceId": "noa-miyako",
       "surface": "road"
+    },
+    {
+      "after": "t1",
+      "at": "2026-12-04T14:17:29.577Z",
+      "carId": "1983-nissan-skyline-2000-turbo-rs",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|1983-nissan-skyline-2000-turbo-rs|B|dirt",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "B dirt AWD",
+      "at": "2026-12-04T14:17:29.577Z",
+      "carId": "1983-nissan-skyline-2000-turbo-rs",
+      "class": "B",
+      "entity": {
+        "id": "nc-c1d57ef042",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
     }
   ],
   "schemaVersion": 1
