@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T18:13:09.672Z",
+  "generatedAt": "2026-12-04T09:42:53.620Z",
   "items": [
     {
       "buildTags": [],
@@ -10,43 +10,43 @@
       "class": "S1",
       "confidence": 0.95,
       "credited": true,
-      "difficulty": "very-easy",
+      "difficulty": "medium",
       "drivetrain": "AWD",
       "fromMeta": true,
       "id": "nc-316ee6c8f9",
       "lapRefs": [
         {
-          "time": "55.9",
+          "time": "55.6",
           "track": "Shirakawa"
         }
       ],
-      "metaNotes": "白川 55.9 虽然没有拉力胎快 但是好开很多 后悬挂还是有小问题 不过好上手很多 更加均衡",
+      "metaNotes": "白川 55.6 动力很强 空力较差 但是弯速尚可 适合冲刺 此车调校方法较为极端 虽然上限更高但是较难控制 车尾微滑 后悬挂有些不稳定 谨慎驾驶",
       "metaNotesI18n": {
-        "en": "Not as fast as the rally-tire version, but much easier; the rear suspension still has small issues. More balanced.",
-        "pt-br": "Não é tão rápido quanto a versão com pneus de rally, mas é muito mais fácil; a suspensão traseira ainda tem pequenos problemas. Mais equilibrado."
+        "en": "Lots of power, weak aero, but acceptable cornering; good for sprints. An extreme tune: higher ceiling but hard to control, with a slightly loose rear and a somewhat unstable rear suspension. Drive carefully.",
+        "pt-br": "Muita potência, aerodinâmica fraca, mas curvas aceitáveis; bom para sprints. A tune é extrema: teto mais alto, porém difícil de controlar, com traseira levemente solta e suspensão traseira um pouco instável. Pilote com cuidado."
       },
-      "metaRank": 106,
+      "metaRank": 122,
       "name": "S1 road AWD",
       "observations": [
         {
           "raw": {},
-          "row": 217,
+          "row": 250,
           "sourceId": "noa-miyako",
           "tab": "s1-road"
         },
         {
           "raw": {},
-          "row": 219,
+          "row": 252,
           "sourceId": "noa-miyako",
           "tab": "s1-road"
         }
       ],
-      "role": "allround",
-      "score": 0.567,
+      "role": "power",
+      "score": 0.48,
       "surface": "road",
-      "tier": "t1.5",
+      "tier": "t2",
       "tierSource": "meta-table",
-      "tires": "semi-slick",
+      "tires": "rally",
       "tunerId": "caigou-yyy"
     },
     {
@@ -59,7 +59,7 @@
       "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-4075488965",
-      "metaRank": 106,
+      "metaRank": 122,
       "name": "S1 Allround Beast",
       "observations": [
         {
@@ -79,9 +79,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.533,
+      "score": 0.452,
       "surface": "road",
-      "tier": "t1.5",
+      "tier": "t2",
       "tierSource": "meta-table",
       "tunerId": "esv-lawrence"
     },
@@ -96,7 +96,7 @@
       "drivetrain": "RWD",
       "engine": "8.4L V10 + Centri",
       "id": "nc-74a3f9d5de",
-      "metaRank": 106,
+      "metaRank": 122,
       "name": "Road RWD Allround Fast",
       "notes": "shines on longer high speed tracks",
       "observations": [
@@ -121,9 +121,9 @@
           "tab": "s1-800"
         }
       ],
-      "score": 0.542,
+      "score": 0.461,
       "surface": "road",
-      "tier": "t1.5",
+      "tier": "t2",
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "letzelu"
@@ -207,7 +207,7 @@
       "confidence": 0.95,
       "drivetrain": "RWD",
       "id": "nc-979de8b5dc",
-      "metaRank": 106,
+      "metaRank": 122,
       "name": "Purist",
       "observations": [
         {
@@ -227,9 +227,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.533,
+      "score": 0.452,
       "surface": "road",
-      "tier": "t1.5",
+      "tier": "t2",
       "tierSource": "meta-table",
       "tunerId": "k1z-jumpy"
     },
@@ -242,7 +242,7 @@
       "class": "S1",
       "confidence": 0.95,
       "id": "nc-a652b46e3a",
-      "metaRank": 106,
+      "metaRank": 122,
       "name": "S1 Allround",
       "observations": [
         {
@@ -252,9 +252,9 @@
           "tab": "horizon-6"
         }
       ],
-      "score": 0.522,
+      "score": 0.442,
       "surface": "road",
-      "tier": "t1.5",
+      "tier": "t2",
       "tierSource": "meta-table",
       "tunerId": "letzelu-nalak28"
     },
@@ -268,7 +268,7 @@
       "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-af16f850ed",
-      "metaRank": 106,
+      "metaRank": 122,
       "name": "S1 Road No Wing AWD",
       "observations": [
         {
@@ -288,9 +288,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.533,
+      "score": 0.452,
       "surface": "road",
-      "tier": "t1.5",
+      "tier": "t2",
       "tierSource": "meta-table",
       "tunerId": "ndl-ramen"
     },
@@ -307,7 +307,7 @@
       "confidence": 0.95,
       "drivetrain": "RWD",
       "id": "nc-f0183e0c22",
-      "metaRank": 106,
+      "metaRank": 122,
       "name": "Purist black wheels ~56 shirakawa",
       "observations": [
         {
@@ -327,9 +327,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.533,
+      "score": 0.452,
       "surface": "road",
-      "tier": "t1.5",
+      "tier": "t2",
       "tierSource": "meta-table",
       "tunerId": "nomv1"
     },
@@ -345,7 +345,7 @@
       "difficulty": "medium",
       "drivetrain": "AWD",
       "id": "sc-220033138",
-      "metaRank": 106,
+      "metaRank": 122,
       "name": "surely more drivable",
       "observations": [
         {
@@ -366,10 +366,10 @@
         }
       ],
       "recommended": true,
-      "score": 0.55,
+      "score": 0.473,
       "shareCode": "220033138",
       "surface": "road",
-      "tier": "t1.5",
+      "tier": "t2",
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "ank-x-natsu"

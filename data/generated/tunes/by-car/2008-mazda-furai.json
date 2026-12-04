@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T18:13:09.672Z",
+  "generatedAt": "2026-12-04T09:42:53.620Z",
   "items": [
     {
       "buildTags": [],
@@ -10,7 +10,7 @@
       "class": "S2",
       "confidence": 0.8,
       "id": "nc-06110b826d",
-      "metaRank": 1,
+      "metaRank": 2,
       "name": "S2 Handling-Allround",
       "observations": [
         {
@@ -36,7 +36,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-0add285787",
-      "metaRank": 1,
+      "metaRank": 2,
       "name": "Slick Tire Ver1",
       "observations": [
         {
@@ -72,7 +72,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-25c6243487",
-      "metaRank": 1,
+      "metaRank": 2,
       "name": "S2 AWD Handling Meta",
       "observations": [
         {
@@ -167,20 +167,20 @@
         "en": "Nimble AWD handling car.",
         "pt-br": "Tração integral ágil, voltada para curvas."
       },
-      "metaRank": 1,
+      "metaRank": 8,
       "name": "S2 road AWD",
       "observations": [
         {
           "raw": {},
-          "row": 3,
+          "row": 18,
           "sourceId": "noa-miyako",
           "tab": "s2-road"
         }
       ],
       "role": "handling",
-      "score": 0.751,
+      "score": 0.713,
       "surface": "road",
-      "tier": "meta-plus",
+      "tier": "meta",
       "tierSource": "meta-table",
       "tires": "super-slick",
       "tunerId": "letzelu"
@@ -209,20 +209,20 @@
         "en": "Nimble AWD handling car.",
         "pt-br": "Tração integral ágil, voltada para curvas."
       },
-      "metaRank": 1,
+      "metaRank": 8,
       "name": "S2 road AWD",
       "observations": [
         {
           "raw": {},
-          "row": 3,
+          "row": 18,
           "sourceId": "noa-miyako",
           "tab": "s2-road"
         }
       ],
       "role": "handling",
-      "score": 0.751,
+      "score": 0.713,
       "surface": "road",
-      "tier": "meta-plus",
+      "tier": "meta",
       "tierSource": "meta-table",
       "tires": "super-slick",
       "tunerId": "caigou-yyy"
@@ -237,7 +237,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-db3bec215c",
-      "metaRank": 1,
+      "metaRank": 2,
       "name": "New V6 All Around Meta",
       "observations": [
         {
@@ -273,7 +273,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-e9d1c94542",
-      "metaRank": 1,
+      "metaRank": 2,
       "name": "New S2",
       "observations": [
         {
@@ -309,7 +309,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-f928ba8dec",
-      "metaRank": 1,
+      "metaRank": 2,
       "name": "S2 Circuit",
       "observations": [
         {
@@ -369,7 +369,7 @@
       "drivetrain": "AWD",
       "engine": "Stock",
       "id": "sc-118867198",
-      "metaRank": 1,
+      "metaRank": 2,
       "name": "S2 Meta",
       "observations": [
         {
@@ -437,7 +437,7 @@
       "class": "S2",
       "confidence": 0.8,
       "id": "sc-135787217",
-      "metaRank": 1,
+      "metaRank": 2,
       "name": "S2 Road Grip Meta 3.2G Furai V1.1",
       "notes": "Road Circuits, sprints and Street",
       "observations": [

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T18:13:09.672Z",
+  "generatedAt": "2026-12-04T09:42:53.620Z",
   "items": [
     {
       "buildTags": [],
@@ -37,6 +37,48 @@
     {
       "buildTags": [],
       "carId": "2020-hyundai-i30-n",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-4f30099897",
+      "lapRefs": [
+        {
+          "time": "1:05.8",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:05.8",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 58,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 120,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "noa-miyako"
+    },
+    {
+      "buildTags": [],
+      "carId": "2020-hyundai-i30-n",
       "categories": [],
       "class": "A",
       "confidence": 0.35,
@@ -65,6 +107,48 @@
       "surface": "road",
       "tier": "t3",
       "tierSource": "default",
+      "tunerId": "k1z-bard"
+    },
+    {
+      "buildTags": [],
+      "carId": "2020-hyundai-i30-n",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-9de91f72ab",
+      "lapRefs": [
+        {
+          "time": "1:05.8",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:05.8",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 58,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 120,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
       "tunerId": "k1z-bard"
     },
     {

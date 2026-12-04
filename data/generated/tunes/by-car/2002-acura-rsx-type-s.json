@@ -1,13 +1,58 @@
 {
-  "generatedAt": "2026-11-11T22:00:42.304Z",
+  "generatedAt": "2026-12-04T09:42:53.620Z",
   "items": [
     {
       "buildTags": [],
       "carId": "2002-acura-rsx-type-s",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "FWD",
+      "fromMeta": true,
+      "id": "nc-3e1ae6cbc9",
+      "lapRefs": [
+        {
+          "time": "1:07.0",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:07.0",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 105,
+      "name": "B road FWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 216,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.545,
+      "surface": "road",
+      "tier": "t2",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "noa-miyako"
+    },
+    {
+      "buildTags": [],
+      "carId": "2002-acura-rsx-type-s",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
       "id": "sc-465667330",
+      "metaRank": 105,
       "name": "B Allround",
       "observations": [
         {
@@ -17,11 +62,11 @@
           "tab": "horizon-6"
         }
       ],
-      "score": 0.446,
+      "score": 0.499,
       "shareCode": "465667330",
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t2",
+      "tierSource": "meta-table",
       "tunerId": "k1z-bard"
     }
   ],

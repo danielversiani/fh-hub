@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T18:13:09.672Z",
+  "generatedAt": "2026-12-04T09:42:53.620Z",
   "items": [
     {
       "buildTags": [],
@@ -11,7 +11,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-1e304b0a94",
-      "metaRank": 49,
+      "metaRank": 74,
       "name": "S1 road",
       "observations": [
         {
@@ -31,9 +31,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.505,
+      "score": 0.475,
       "surface": "road",
-      "tier": "t1",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "inayamei"
     },
@@ -47,7 +47,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-1ecb00a24b",
-      "metaRank": 49,
+      "metaRank": 74,
       "name": "S1 Road / Dirt - Multidisciplinary",
       "observations": [
         {
@@ -67,9 +67,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.505,
+      "score": 0.475,
       "surface": "road",
-      "tier": "t1",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "k1z-bard"
     },
@@ -383,20 +383,20 @@
         "en": "Weak low and mid-range acceleration, average top end; average in slow corners and good in medium and fast ones. Off-road tires: needs some technique.",
         "pt-br": "Aceleração fraca em baixa e média, mediana em alta; mediano nas curvas lentas e bom nas médias e rápidas. Pneus off-road: pede alguma técnica."
       },
-      "metaRank": 49,
+      "metaRank": 74,
       "name": "S1 road AWD",
       "observations": [
         {
           "raw": {},
-          "row": 102,
+          "row": 153,
           "sourceId": "noa-miyako",
           "tab": "s1-road"
         }
       ],
       "role": "handling",
-      "score": 0.554,
+      "score": 0.517,
       "surface": "road",
-      "tier": "t1",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "msr-mian"
@@ -476,7 +476,7 @@
       "class": "S1",
       "confidence": 0.8,
       "id": "sc-350346496",
-      "metaRank": 49,
+      "metaRank": 74,
       "name": "S1 Allround",
       "observations": [
         {
@@ -486,10 +486,10 @@
           "tab": "horizon-6"
         }
       ],
-      "score": 0.493,
+      "score": 0.463,
       "shareCode": "350346496",
       "surface": "road",
-      "tier": "t1",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "k1z-bard"
     },

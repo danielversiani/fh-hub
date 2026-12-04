@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T19:21:38.881Z",
+  "generatedAt": "2026-12-04T09:42:53.620Z",
   "items": [
     {
       "carId": "2016-honda-s2260-alpha",
@@ -23,7 +23,7 @@
     },
     {
       "carId": "2025-ford-mustang-gtd",
-      "category": "meta",
+      "category": "off-meta",
       "confidence": 0.95,
       "eventId": "s07--monthly-rivals--edo-circuit",
       "origin": "rules",
@@ -32,7 +32,7 @@
           "key": "reason.tierCredited",
           "params": {
             "source": "noa-miyako",
-            "tier": "t0.5"
+            "tier": "t1"
           }
         },
         {
@@ -44,7 +44,7 @@
           }
         }
       ],
-      "score": 0.678,
+      "score": 0.63,
       "seasonId": "s07",
       "tuneId": "sc-760277793"
     },
@@ -60,7 +60,7 @@
           "key": "reason.tier",
           "params": {
             "source": "noa-miyako",
-            "tier": "t0.5"
+            "tier": "t1"
           }
         },
         {
@@ -75,7 +75,7 @@
           "key": "reason.purist"
         }
       ],
-      "score": 0.614,
+      "score": 0.576,
       "seasonId": "s07",
       "tuneId": "nc-2905de7f97"
     }

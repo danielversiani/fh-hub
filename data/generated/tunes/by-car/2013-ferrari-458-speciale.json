@@ -1,17 +1,15 @@
 {
-  "generatedAt": "2026-12-03T18:13:09.672Z",
+  "generatedAt": "2026-12-04T09:42:53.620Z",
   "items": [
     {
       "buildTags": [],
       "carId": "2013-ferrari-458-speciale",
-      "categories": [
-        "off-meta"
-      ],
+      "categories": [],
       "class": "S1",
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-5f33b021d8",
-      "metaRank": 129,
+      "metaRank": 131,
       "name": "S1 Class - Road Racing - Stock Engine",
       "observations": [
         {
@@ -31,18 +29,16 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.511,
+      "score": 0.466,
       "surface": "road",
-      "tier": "t2",
+      "tier": "t3",
       "tierSource": "meta-table",
       "tunerId": "vnx-ardent"
     },
     {
       "buildTags": [],
       "carId": "2013-ferrari-458-speciale",
-      "categories": [
-        "off-meta"
-      ],
+      "categories": [],
       "class": "S1",
       "confidence": 0.8,
       "credited": true,
@@ -61,20 +57,20 @@
         "en": "Good acceleration and top speed, average in corners; unbalanced aero makes it understeer a bit.",
         "pt-br": "Boa aceleração e velocidade máxima, curvas medianas; a aerodinâmica desequilibrada faz sair um pouco de frente."
       },
-      "metaRank": 129,
+      "metaRank": 131,
       "name": "S1 road AWD",
       "observations": [
         {
           "raw": {},
-          "row": 264,
+          "row": 269,
           "sourceId": "noa-miyako",
           "tab": "s1-road"
         }
       ],
       "role": "allround",
-      "score": 0.545,
+      "score": 0.488,
       "surface": "road",
-      "tier": "t2",
+      "tier": "t3",
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "msr-sola"
@@ -82,13 +78,11 @@
     {
       "buildTags": [],
       "carId": "2013-ferrari-458-speciale",
-      "categories": [
-        "off-meta"
-      ],
+      "categories": [],
       "class": "S1",
       "confidence": 0.8,
       "id": "sc-133458941",
-      "metaRank": 129,
+      "metaRank": 131,
       "name": "S1 Allround",
       "observations": [
         {
@@ -98,10 +92,10 @@
           "tab": "horizon-6"
         }
       ],
-      "score": 0.499,
+      "score": 0.454,
       "shareCode": "133458941",
       "surface": "road",
-      "tier": "t2",
+      "tier": "t3",
       "tierSource": "meta-table",
       "tunerId": "letzelu"
     }

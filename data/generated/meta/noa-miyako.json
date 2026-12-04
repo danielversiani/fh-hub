@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T18:13:09.672Z",
+  "generatedAt": "2026-12-04T09:42:53.620Z",
   "items": [
     {
       "carId": "1986-honda-civic-si",
@@ -5173,7 +5173,7 @@
       ]
     },
     {
-      "carId": "2017-ford-focus-rs",
+      "carId": "1992-ford-escort-rs-cosworth",
       "class": "B",
       "difficulty": "very-easy",
       "drivetrain": "AWD",
@@ -5201,6 +5201,34 @@
       ]
     },
     {
+      "carId": "2017-ford-focus-rs",
+      "class": "B",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "1:05.5",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川1:05.5",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 47,
+      "role": "allround",
+      "row": 98,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "b-road",
+      "tier": "t1",
+      "tires": "rally",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
       "carId": "1968-ford-mustang-gt-2-2-fastback",
       "class": "B",
       "difficulty": "very-easy",
@@ -5216,9 +5244,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 47,
+      "rank": 48,
       "role": "allround",
-      "row": 98,
+      "row": 100,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -5244,9 +5272,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 48,
+      "rank": 49,
       "role": "power",
-      "row": 100,
+      "row": 102,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -5272,9 +5300,9 @@
         "en": "Easy throttle control; feels understeery. With the street gearbox, drive in 4th and 5th gear.",
         "pt-br": "Acelerador fácil de controlar; sai de frente. Com o câmbio de rua, use 4ª e 5ª marchas."
       },
-      "rank": 49,
+      "rank": 50,
       "role": "power",
-      "row": 102,
+      "row": 104,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -5300,9 +5328,9 @@
         "en": "Weak brakes: be careful.",
         "pt-br": "Freio fraco: cuidado."
       },
-      "rank": 50,
+      "rank": 51,
       "role": "power",
-      "row": 104,
+      "row": 106,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -5328,16 +5356,17 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 51,
+      "rank": 52,
       "role": "allround",
-      "row": 106,
+      "row": 108,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
       "tier": "t1",
       "tires": "rally",
       "tunerIds": [
-        "noa-miyako"
+        "noa-miyako",
+        "k1z-bard"
       ]
     },
     {
@@ -5356,9 +5385,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 52,
+      "rank": 53,
       "role": "allround",
-      "row": 108,
+      "row": 110,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -5384,9 +5413,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 53,
+      "rank": 54,
       "role": "allround",
-      "row": 110,
+      "row": 112,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -5412,9 +5441,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 54,
+      "rank": 55,
       "role": "allround",
-      "row": 112,
+      "row": 114,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -5440,9 +5469,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 55,
+      "rank": 56,
       "role": "allround",
-      "row": 114,
+      "row": 116,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -5468,9 +5497,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 56,
+      "rank": 57,
       "role": "allround",
-      "row": 116,
+      "row": 118,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -5478,6 +5507,35 @@
       "tires": "street",
       "tunerIds": [
         "msr-ane3tr"
+      ]
+    },
+    {
+      "carId": "2020-hyundai-i30-n",
+      "class": "B",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "1:05.8",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川1:05.8",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 58,
+      "role": "allround",
+      "row": 120,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "b-road",
+      "tier": "t1",
+      "tires": "rally",
+      "tunerIds": [
+        "noa-miyako",
+        "k1z-bard"
       ]
     },
     {
@@ -5496,9 +5554,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 57,
+      "rank": 59,
       "role": "allround",
-      "row": 118,
+      "row": 122,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -5524,9 +5582,9 @@
         "en": "Great low and mid-range acceleration; soft suspension and average brakes make its behaviour changeable. A bit tricky.",
         "pt-br": "Ótima aceleração em baixa e média; suspensão mole e freio mediano deixam o comportamento variável. Um pouco difícil."
       },
-      "rank": 58,
+      "rank": 60,
       "role": "allround",
-      "row": 120,
+      "row": 124,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -5548,9 +5606,9 @@
         }
       ],
       "notes": "白川1:05.1 2.0版本没防滚架没解悬挂，手感会比较怪",
-      "rank": 59,
+      "rank": 61,
       "role": "allround",
-      "row": 122,
+      "row": 126,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -5576,9 +5634,9 @@
         "en": "Good in corners, slightly slow off the line, good top end; narrow front tires, sometimes understeers. Easy to control; shift before the redline.",
         "pt-br": "Bom nas curvas, largada um pouco lenta, bom em alta; pneus dianteiros estreitos, às vezes sai de frente. Fácil de controlar; troque de marcha antes da faixa vermelha."
       },
-      "rank": 60,
+      "rank": 62,
       "role": "allround",
-      "row": 124,
+      "row": 128,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -5605,9 +5663,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 61,
+      "rank": 63,
       "role": "allround",
-      "row": 126,
+      "row": 130,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -5633,9 +5691,9 @@
         "en": "Good handling and pulls well at the top end.",
         "pt-br": "Bom nas curvas e com fôlego no fim."
       },
-      "rank": 62,
+      "rank": 64,
       "role": "allround",
-      "row": 128,
+      "row": 132,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -5662,9 +5720,9 @@
         "en": "Good cornering speed and handling.",
         "pt-br": "Boa velocidade de curva e bom nas curvas."
       },
-      "rank": 63,
+      "rank": 65,
       "role": "power",
-      "row": 130,
+      "row": 134,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -5690,9 +5748,9 @@
         "en": "Low drag and strong top end.",
         "pt-br": "Pouco arrasto e bom fôlego no fim."
       },
-      "rank": 64,
+      "rank": 66,
       "role": "power",
-      "row": 132,
+      "row": 136,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -5718,9 +5776,9 @@
         "en": "An edge in cornering speed.",
         "pt-br": "Vantagem na velocidade de curva."
       },
-      "rank": 65,
+      "rank": 67,
       "role": "power",
-      "row": 134,
+      "row": 138,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -5746,9 +5804,9 @@
         "en": "Easy throttle control.",
         "pt-br": "Acelerador fácil de controlar."
       },
-      "rank": 66,
+      "rank": 68,
       "role": "power",
-      "row": 136,
+      "row": 140,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -5774,9 +5832,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 67,
+      "rank": 69,
       "role": "power",
-      "row": 138,
+      "row": 142,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -5802,9 +5860,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 68,
+      "rank": 70,
       "role": "power",
-      "row": 140,
+      "row": 144,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -5830,9 +5888,9 @@
         "en": "Strong acceleration.",
         "pt-br": "Acelera muito."
       },
-      "rank": 70,
+      "rank": 72,
       "role": "power",
-      "row": 144,
+      "row": 148,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -5860,9 +5918,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 71,
+      "rank": 73,
       "role": "allround",
-      "row": 146,
+      "row": 150,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -5888,9 +5946,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 72,
+      "rank": 74,
       "role": "allround",
-      "row": 148,
+      "row": 152,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -5916,9 +5974,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 73,
+      "rank": 75,
       "role": "allround",
-      "row": 150,
+      "row": 154,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -5933,9 +5991,9 @@
       "class": "B",
       "difficulty": "very-easy",
       "drivetrain": "AWD",
-      "rank": 74,
+      "rank": 76,
       "role": "allround",
-      "row": 152,
+      "row": 156,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -5955,9 +6013,9 @@
         "en": "Low drag, strong top end and high cornering speed.",
         "pt-br": "Pouco arrasto, bom fôlego no fim e curvas rápidas."
       },
-      "rank": 75,
+      "rank": 77,
       "role": "power",
-      "row": 154,
+      "row": 158,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -5983,14 +6041,42 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 76,
+      "rank": 78,
       "role": "allround",
-      "row": 156,
+      "row": 160,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
       "tier": "t1",
       "tires": "street",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
+      "carId": "1983-volvo-242-turbo-evolution",
+      "class": "B",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "1:05.8",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川1:05.8",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 79,
+      "role": "allround",
+      "row": 162,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "b-road",
+      "tier": "t1",
+      "tires": "rally",
       "tunerIds": [
         "noa-miyako"
       ]
@@ -6011,41 +6097,13 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 77,
+      "rank": 80,
       "role": "allround",
-      "row": 158,
+      "row": 164,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
       "tier": "t1",
-      "tires": "rally",
-      "tunerIds": [
-        "noa-miyako"
-      ]
-    },
-    {
-      "carId": "2017-abarth-124-spider",
-      "class": "B",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "1:06.4",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川1:06.4",
-      "notesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "rank": 78,
-      "role": "allround",
-      "row": 161,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "b-road",
-      "tier": "t1.5",
       "tires": "rally",
       "tunerIds": [
         "noa-miyako"
@@ -6067,9 +6125,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 79,
+      "rank": 81,
       "role": "allround",
-      "row": 163,
+      "row": 167,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -6095,9 +6153,9 @@
         "en": "1.7 version: decent low-end acceleration, average mid-range, weak top end; good handling throughout (nearly A-class level). A funny look, with two rear wings!",
         "pt-br": "Versão 1.7: aceleração razoável em baixa, mediana na média e fraca em alta; bom nas curvas em toda a faixa (quase no nível da classe A). Visual engraçado, com duas asas traseiras!"
       },
-      "rank": 80,
+      "rank": 82,
       "role": "allround",
-      "row": 165,
+      "row": 169,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -6123,42 +6181,14 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 81,
+      "rank": 83,
       "role": "allround",
-      "row": 167,
+      "row": 171,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
       "tier": "t1.5",
       "tires": "offroad",
-      "tunerIds": [
-        "noa-miyako"
-      ]
-    },
-    {
-      "carId": "1970-chevrolet-chevelle-super-sport-454",
-      "class": "B",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "1:06.4",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川1:06.4 均衡稳定好开",
-      "notesI18n": {
-        "en": "Balanced, stable and easy to drive.",
-        "pt-br": "Equilibrado, estável e fácil de pilotar."
-      },
-      "rank": 82,
-      "role": "allround",
-      "row": 169,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "b-road",
-      "tier": "t1.5",
-      "tires": "rally",
       "tunerIds": [
         "noa-miyako"
       ]
@@ -6173,9 +6203,9 @@
         "en": "Handling is okay.",
         "pt-br": "Comportamento nas curvas razoável."
       },
-      "rank": 83,
+      "rank": 84,
       "role": "power",
-      "row": 171,
+      "row": 173,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -6201,9 +6231,9 @@
         "en": "Use the tune titled \"No Aero\".",
         "pt-br": "Use a tune com \"No Aero\" no título."
       },
-      "rank": 84,
+      "rank": 85,
       "role": "power",
-      "row": 173,
+      "row": 175,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -6229,9 +6259,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 85,
+      "rank": 86,
       "role": "allround",
-      "row": 175,
+      "row": 177,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -6257,34 +6287,6 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 86,
-      "role": "allround",
-      "row": 177,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "b-road",
-      "tier": "t1.5",
-      "tires": "rally",
-      "tunerIds": [
-        "noa-miyako"
-      ]
-    },
-    {
-      "carId": "2003-ford-focus-rs",
-      "class": "B",
-      "difficulty": "medium",
-      "drivetrain": "FWD",
-      "lapRefs": [
-        {
-          "time": "1:06.4",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川1:06.4",
-      "notesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
       "rank": 87,
       "role": "allround",
       "row": 179,
@@ -6294,64 +6296,7 @@
       "tier": "t1.5",
       "tires": "rally",
       "tunerIds": [
-        "noa-miyako",
-        "k1z-bard"
-      ]
-    },
-    {
-      "carId": "2020-ford-super-duty-f-450-drw-platinum",
-      "class": "B",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "1:06.4",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川1:06.4",
-      "notesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "rank": 88,
-      "role": "allround",
-      "row": 181,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "b-road",
-      "tier": "t1.5",
-      "tires": "rally",
-      "tunerIds": [
         "noa-miyako"
-      ]
-    },
-    {
-      "carId": "2004-honda-civic-type-r",
-      "class": "B",
-      "difficulty": "very-easy",
-      "drivetrain": "FWD",
-      "lapRefs": [
-        {
-          "time": "1:06.4",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川1:06.4",
-      "notesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "rank": 89,
-      "role": "allround",
-      "row": 183,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "b-road",
-      "tier": "t1.5",
-      "tires": "rally",
-      "tunerIds": [
-        "msr-sola"
       ]
     },
     {
@@ -6370,9 +6315,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 90,
+      "rank": 88,
       "role": "allround",
-      "row": 185,
+      "row": 181,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -6399,9 +6344,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 92,
+      "rank": 90,
       "role": "allround",
-      "row": 189,
+      "row": 185,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -6427,9 +6372,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 93,
+      "rank": 91,
       "role": "allround",
-      "row": 191,
+      "row": 187,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -6455,9 +6400,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 94,
+      "rank": 92,
       "role": "allround",
-      "row": 193,
+      "row": 189,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -6468,24 +6413,24 @@
       ]
     },
     {
-      "carId": "2018-mercedes-benz-x-class",
+      "carId": "2012-mini-john-cooper-works-gp",
       "class": "B",
       "difficulty": "very-easy",
-      "drivetrain": "AWD",
+      "drivetrain": "FWD",
       "lapRefs": [
         {
-          "time": "1:06.4",
+          "time": "1:06.1",
           "track": "Shirakawa"
         }
       ],
-      "notes": "白川1:06.4 均衡好开",
+      "notes": "白川1:06.1",
       "notesI18n": {
-        "en": "Balanced and easy to drive.",
-        "pt-br": "Equilibrado e fácil de pilotar."
+        "en": "",
+        "pt-br": ""
       },
-      "rank": 95,
+      "rank": 93,
       "role": "allround",
-      "row": 195,
+      "row": 191,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -6511,9 +6456,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 96,
+      "rank": 94,
       "role": "allround",
-      "row": 197,
+      "row": 193,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -6539,9 +6484,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 97,
+      "rank": 95,
       "role": "allround",
-      "row": 199,
+      "row": 195,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -6567,42 +6512,14 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 98,
+      "rank": 96,
       "role": "allround",
-      "row": 201,
+      "row": 197,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
       "tier": "t1.5",
       "tires": "street",
-      "tunerIds": [
-        "noa-miyako"
-      ]
-    },
-    {
-      "carId": "1989-porsche-944-turbo",
-      "class": "B",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "1:06.4",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川1:06.4",
-      "notesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "rank": 99,
-      "role": "allround",
-      "row": 203,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "b-road",
-      "tier": "t1.5",
-      "tires": "rally",
       "tunerIds": [
         "noa-miyako"
       ]
@@ -6623,42 +6540,14 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 101,
+      "rank": 98,
       "role": "allround",
-      "row": 207,
+      "row": 201,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
       "tier": "t1.5",
       "tires": "rally",
-      "tunerIds": [
-        "noa-miyako"
-      ]
-    },
-    {
-      "carId": "1994-subaru-vivio-rx-r",
-      "class": "B",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "1:06.4",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川1:06.4",
-      "notesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "rank": 102,
-      "role": "allround",
-      "row": 209,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "b-road",
-      "tier": "t1.5",
-      "tires": "offroad",
       "tunerIds": [
         "noa-miyako"
       ]
@@ -6679,9 +6568,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 103,
+      "rank": 99,
       "role": "allround",
-      "row": 211,
+      "row": 203,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -6707,9 +6596,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 104,
+      "rank": 100,
       "role": "allround",
-      "row": 213,
+      "row": 205,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -6735,9 +6624,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 105,
+      "rank": 101,
       "role": "power",
-      "row": 215,
+      "row": 207,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -6763,9 +6652,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 106,
+      "rank": 102,
       "role": "allround",
-      "row": 217,
+      "row": 209,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -6791,9 +6680,9 @@
         "en": "Very well-rounded and easy to drive.",
         "pt-br": "Muito completo e fácil de pilotar."
       },
-      "rank": 107,
+      "rank": 103,
       "role": "allround",
-      "row": 219,
+      "row": 211,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -6804,13 +6693,69 @@
       ]
     },
     {
+      "carId": "2017-abarth-124-spider",
+      "class": "B",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "1:06.4",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川1:06.4",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 104,
+      "role": "allround",
+      "row": 214,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "b-road",
+      "tier": "t2",
+      "tires": "rally",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
+      "carId": "2002-acura-rsx-type-s",
+      "class": "B",
+      "difficulty": "very-easy",
+      "drivetrain": "FWD",
+      "lapRefs": [
+        {
+          "time": "1:07.0",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川1:07.0",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 105,
+      "role": "allround",
+      "row": 216,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "b-road",
+      "tier": "t2",
+      "tires": "offroad",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
       "carId": "2001-acura-integra-type-r",
       "class": "B",
       "difficulty": "very-easy",
       "drivetrain": "FWD",
-      "rank": 109,
+      "rank": 106,
       "role": "allround",
-      "row": 224,
+      "row": 218,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -6836,9 +6781,37 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 110,
+      "rank": 107,
       "role": "allround",
-      "row": 226,
+      "row": 220,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "b-road",
+      "tier": "t2",
+      "tires": "rally",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
+      "carId": "1970-chevrolet-chevelle-super-sport-454",
+      "class": "B",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "1:06.4",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川1:06.4 均衡稳定好开",
+      "notesI18n": {
+        "en": "Balanced, stable and easy to drive.",
+        "pt-br": "Equilibrado, estável e fácil de pilotar."
+      },
+      "rank": 108,
+      "role": "allround",
+      "row": 222,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -6864,9 +6837,9 @@
         "en": "Very quick low and mid-range acceleration.",
         "pt-br": "Acelera muito rápido em baixa e média."
       },
-      "rank": 111,
+      "rank": 109,
       "role": "allround",
-      "row": 228,
+      "row": 224,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -6886,9 +6859,9 @@
         "en": "Endless top-end acceleration.",
         "pt-br": "Aceleração em alta que não acaba nunca."
       },
-      "rank": 112,
+      "rank": 110,
       "role": "power",
-      "row": 230,
+      "row": 226,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -6897,6 +6870,63 @@
       "tunerIds": [
         "msr-sam",
         "noa-miyako"
+      ]
+    },
+    {
+      "carId": "2020-ford-super-duty-f-450-drw-platinum",
+      "class": "B",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "1:06.4",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川1:06.4",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 111,
+      "role": "allround",
+      "row": 228,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "b-road",
+      "tier": "t2",
+      "tires": "rally",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
+      "carId": "2003-ford-focus-rs",
+      "class": "B",
+      "difficulty": "medium",
+      "drivetrain": "FWD",
+      "lapRefs": [
+        {
+          "time": "1:06.4",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川1:06.4",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 112,
+      "role": "allround",
+      "row": 230,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "b-road",
+      "tier": "t2",
+      "tires": "rally",
+      "tunerIds": [
+        "noa-miyako",
+        "k1z-bard"
       ]
     },
     {
@@ -6928,6 +6958,34 @@
       ]
     },
     {
+      "carId": "2019-ginetta-g40-junior",
+      "class": "B",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "1:06.9",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 1:06.9 弯速很快 加速龟爬 后段没有 很好开",
+      "notesI18n": {
+        "en": "Very fast in corners, accelerates like a tortoise and has no top end. Very easy to drive.",
+        "pt-br": "Muito rápido nas curvas, acelera como tartaruga e sem fôlego em alta. Muito fácil de pilotar."
+      },
+      "rank": 114,
+      "role": "allround",
+      "row": 234,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "b-road",
+      "tier": "t2",
+      "tires": "rally",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
       "carId": "1974-honda-civic-rs",
       "class": "B",
       "difficulty": "very-easy",
@@ -6943,9 +7001,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 114,
+      "rank": 115,
       "role": "allround",
-      "row": 234,
+      "row": 236,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -6953,6 +7011,34 @@
       "tires": "offroad",
       "tunerIds": [
         "noa-miyako"
+      ]
+    },
+    {
+      "carId": "2004-honda-civic-type-r",
+      "class": "B",
+      "difficulty": "very-easy",
+      "drivetrain": "FWD",
+      "lapRefs": [
+        {
+          "time": "1:06.4",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川1:06.4",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 116,
+      "role": "allround",
+      "row": 238,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "b-road",
+      "tier": "t2",
+      "tires": "rally",
+      "tunerIds": [
+        "msr-sola"
       ]
     },
     {
@@ -6971,9 +7057,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 115,
+      "rank": 117,
       "role": "allround",
-      "row": 236,
+      "row": 240,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -6988,9 +7074,9 @@
       "class": "B",
       "difficulty": "very-easy",
       "drivetrain": "AWD",
-      "rank": 116,
+      "rank": 118,
       "role": "allround",
-      "row": 238,
+      "row": 242,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -7016,9 +7102,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 117,
+      "rank": 119,
       "role": "allround",
-      "row": 240,
+      "row": 244,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -7029,53 +7115,24 @@
       ]
     },
     {
-      "carId": "2010-renault-megane-rs-250",
+      "carId": "2018-mercedes-benz-x-class",
       "class": "B",
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "lapRefs": [
         {
-          "time": "1:06.6",
+          "time": "1:06.4",
           "track": "Shirakawa"
         }
       ],
-      "notes": "白川1:06.6",
+      "notes": "白川1:06.4 均衡好开",
       "notesI18n": {
-        "en": "",
-        "pt-br": ""
+        "en": "Balanced and easy to drive.",
+        "pt-br": "Equilibrado e fácil de pilotar."
       },
-      "rank": 118,
+      "rank": 120,
       "role": "allround",
-      "row": 242,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "b-road",
-      "tier": "t2",
-      "tires": "rally",
-      "tunerIds": [
-        "noa-miyako",
-        "msr-sam"
-      ]
-    },
-    {
-      "carId": "2019-ginetta-g40-junior",
-      "class": "B",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "1:06.9",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 1:06.9 弯速很快 加速龟爬 后段没有 很好开",
-      "notesI18n": {
-        "en": "Very fast in corners, accelerates like a tortoise and has no top end. Very easy to drive.",
-        "pt-br": "Muito rápido nas curvas, acelera como tartaruga e sem fôlego em alta. Muito fácil de pilotar."
-      },
-      "rank": 119,
-      "role": "allround",
-      "row": 244,
+      "row": 246,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -7101,9 +7158,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 120,
+      "rank": 121,
       "role": "allround",
-      "row": 246,
+      "row": 248,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -7129,9 +7186,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 121,
+      "rank": 122,
       "role": "allround",
-      "row": 248,
+      "row": 250,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -7139,6 +7196,91 @@
       "tires": "rally",
       "tunerIds": [
         "msr-hokaze"
+      ]
+    },
+    {
+      "carId": "1989-porsche-944-turbo",
+      "class": "B",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "1:06.4",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川1:06.4",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 123,
+      "role": "allround",
+      "row": 252,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "b-road",
+      "tier": "t2",
+      "tires": "rally",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
+      "carId": "2010-renault-megane-rs-250",
+      "class": "B",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "1:06.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川1:06.6",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 124,
+      "role": "allround",
+      "row": 254,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "b-road",
+      "tier": "t2",
+      "tires": "rally",
+      "tunerIds": [
+        "noa-miyako",
+        "msr-sam"
+      ]
+    },
+    {
+      "carId": "1994-subaru-vivio-rx-r",
+      "class": "B",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "1:06.4",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川1:06.4",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 125,
+      "role": "allround",
+      "row": 256,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "b-road",
+      "tier": "t2",
+      "tires": "offroad",
+      "tunerIds": [
+        "noa-miyako"
       ]
     },
     {
@@ -7157,9 +7299,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 122,
+      "rank": 126,
       "role": "handling",
-      "row": 250,
+      "row": 258,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -7174,9 +7316,9 @@
       "class": "B",
       "difficulty": "death",
       "drivetrain": "FWD",
-      "rank": 123,
+      "rank": 127,
       "role": "power",
-      "row": 252,
+      "row": 260,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -7202,9 +7344,9 @@
         "en": "Weak low-end acceleration, decent mid-range and good top end (411 top speed); poor in slow corners, average elsewhere. An out-of-this-world CVT: 400 km/h in 1st gear!",
         "pt-br": "Aceleração fraca em baixa, razoável na média e boa em alta (máxima de 411); fraco nas curvas lentas e mediano nas outras. Um câmbio CVT de outro planeta: 400 km/h em 1ª marcha!"
       },
-      "rank": 124,
+      "rank": 128,
       "role": "power",
-      "row": 254,
+      "row": 262,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -7231,9 +7373,9 @@
         "en": "Great handling, weak acceleration; feels like the Beat: understeers and rotates at the same time.",
         "pt-br": "Ótimo nas curvas, aceleração fraca; lembra o Beat: sai de frente e ao mesmo tempo gira."
       },
-      "rank": 125,
+      "rank": 129,
       "role": "handling",
-      "row": 256,
+      "row": 264,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -7259,9 +7401,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 126,
+      "rank": 130,
       "role": "allround",
-      "row": 259,
+      "row": 267,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -7281,9 +7423,9 @@
         "en": "Purist tune for the stock-look crowd; a bit slower and slightly understeers.",
         "pt-br": "Tune purista, para quem quer o visual original; um pouco mais lenta e sai um pouco de frente."
       },
-      "rank": 127,
+      "rank": 131,
       "role": "allround",
-      "row": 261,
+      "row": 269,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -7303,9 +7445,9 @@
         "en": "Very comfortable handling, but poor acceleration.",
         "pt-br": "Muito confortável nas curvas, mas acelera mal."
       },
-      "rank": 128,
+      "rank": 132,
       "role": "allround",
-      "row": 263,
+      "row": 271,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "b-road",
@@ -13886,6 +14028,34 @@
       ]
     },
     {
+      "carId": "1986-mazda-trmnl-racing-rx-7",
+      "class": "A",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "1:00.7",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川1:00.7",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 122,
+      "role": "allround",
+      "row": 249,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "a-road",
+      "tier": "t1.5",
+      "tires": "rally",
+      "tunerIds": [
+        "k1z-bard"
+      ]
+    },
+    {
       "carId": "1997-mitsubishi-gto",
       "class": "A",
       "difficulty": "medium",
@@ -13901,9 +14071,9 @@
         "en": "Decent acceleration, average cornering; with a 265 rear tire the rear slides quite a bit.",
         "pt-br": "Aceleração razoável, curvas medianas; com pneu traseiro de 265 a traseira escapa bastante."
       },
-      "rank": 122,
+      "rank": 123,
       "role": "allround",
-      "row": 249,
+      "row": 251,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -13926,9 +14096,9 @@
         }
       ],
       "notes": "白川 1:00.9 中段加速还行 刹车容易锁死",
-      "rank": 123,
+      "rank": 124,
       "role": "allround",
-      "row": 251,
+      "row": 253,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -13954,9 +14124,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 124,
+      "rank": 125,
       "role": "allround",
-      "row": 253,
+      "row": 255,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -13982,9 +14152,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 125,
+      "rank": 126,
       "role": "allround",
-      "row": 255,
+      "row": 257,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -14010,9 +14180,9 @@
         "en": "Beats the GT-R after the fourth balance change.",
         "pt-br": "Supera o GT-R depois do quarto ajuste de equilíbrio."
       },
-      "rank": 126,
+      "rank": 127,
       "role": "power",
-      "row": 257,
+      "row": 259,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -14038,9 +14208,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 127,
+      "rank": 128,
       "role": "allround",
-      "row": 259,
+      "row": 261,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -14066,9 +14236,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 128,
+      "rank": 129,
       "role": "allround",
-      "row": 261,
+      "row": 263,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -14083,9 +14253,9 @@
       "class": "A",
       "difficulty": "hard",
       "drivetrain": "RWD",
-      "rank": 129,
+      "rank": 130,
       "role": "power",
-      "row": 263,
+      "row": 265,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -14100,9 +14270,9 @@
       "class": "A",
       "difficulty": "hard",
       "drivetrain": "RWD",
-      "rank": 130,
+      "rank": 131,
       "role": "power",
-      "row": 265,
+      "row": 267,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -14128,9 +14298,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 131,
+      "rank": 132,
       "role": "power",
-      "row": 267,
+      "row": 269,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -14156,9 +14326,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 132,
+      "rank": 133,
       "role": "allround",
-      "row": 269,
+      "row": 271,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -14188,9 +14358,9 @@
         "en": "Clean lap. Good mid-range acceleration and strong in fast corners; takes some skill.",
         "pt-br": "Volta limpa. Boa aceleração média e ótimo em curvas rápidas; exige alguma habilidade."
       },
-      "rank": 133,
+      "rank": 134,
       "role": "power",
-      "row": 271,
+      "row": 273,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -14217,9 +14387,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 134,
+      "rank": 135,
       "role": "allround",
-      "row": 273,
+      "row": 275,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -14245,9 +14415,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 135,
+      "rank": 136,
       "role": "allround",
-      "row": 275,
+      "row": 277,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -14274,9 +14444,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 136,
+      "rank": 137,
       "role": "allround",
-      "row": 277,
+      "row": 279,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -14284,34 +14454,6 @@
       "tires": "rally",
       "tunerIds": [
         "k1z-bard"
-      ]
-    },
-    {
-      "carId": "2011-alfa-romeo-giulietta-quadrifoglio-verde",
-      "class": "A",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "1:01.2",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川1:01.2",
-      "notesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "rank": 137,
-      "role": "allround",
-      "row": 280,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "a-road",
-      "tier": "t2",
-      "tires": "rally",
-      "tunerIds": [
-        "noa-miyako"
       ]
     },
     {
@@ -14343,6 +14485,34 @@
       ]
     },
     {
+      "carId": "2011-alfa-romeo-giulietta-quadrifoglio-verde",
+      "class": "A",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "1:01.2",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川1:01.2",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 139,
+      "role": "allround",
+      "row": 284,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "a-road",
+      "tier": "t2",
+      "tires": "rally",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
       "carId": "2003-aston-martin-db7-gt",
       "class": "A",
       "difficulty": "very-easy",
@@ -14358,35 +14528,6 @@
         "en": "Average acceleration and handling, easy to control. MSR Mian's tune is a little looser, with a higher ceiling.",
         "pt-br": "Aceleração e curvas medianas, fácil de controlar. A tune de MSR Mian é um pouco mais solta, com teto mais alto."
       },
-      "rank": 139,
-      "role": "allround",
-      "row": 284,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "a-road",
-      "tier": "t2",
-      "tires": "rally",
-      "tunerIds": [
-        "caigou-yyy",
-        "msr-mian"
-      ]
-    },
-    {
-      "carId": "1987-pontiac-firebird-trans-am-gta",
-      "class": "A",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "1:01.3",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川1:01.3 非常帅的车",
-      "notesI18n": {
-        "en": "A really good-looking car.",
-        "pt-br": "Carro muito bonito."
-      },
       "rank": 140,
       "role": "allround",
       "row": 286,
@@ -14396,119 +14537,8 @@
       "tier": "t2",
       "tires": "rally",
       "tunerIds": [
-        "msr-sola"
-      ]
-    },
-    {
-      "carId": "2018-porsche-718-cayman-gts",
-      "class": "A",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "1:01.7",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川1:01.7 均衡好开 加速略差",
-      "notesI18n": {
-        "en": "Balanced and easy to drive, slightly weak acceleration.",
-        "pt-br": "Equilibrado e fácil de pilotar, aceleração um pouco fraca."
-      },
-      "rank": 141,
-      "role": "allround",
-      "row": 288,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "a-road",
-      "tier": "t2",
-      "tires": "rally",
-      "tunerIds": [
-        "msr-sola"
-      ]
-    },
-    {
-      "carId": "2008-honda-civic-type-r-fd2",
-      "class": "A",
-      "difficulty": "hard",
-      "drivetrain": "FWD",
-      "lapRefs": [
-        {
-          "time": "1:01.8",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川1:01.8，需要控油，中马力前驱，起步较慢",
-      "notesI18n": {
-        "en": "Needs throttle control; mid-power FWD; slow launch.",
-        "pt-br": "Exige controle do acelerador; tração dianteira de potência média; largada lenta."
-      },
-      "rank": 142,
-      "role": "power",
-      "row": 290,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "a-road",
-      "tier": "t2",
-      "tires": "drift",
-      "tunerIds": [
-        "msr-sola"
-      ]
-    },
-    {
-      "carId": "2022-honda-e",
-      "class": "A",
-      "difficulty": "medium",
-      "drivetrain": "RWD",
-      "lapRefs": [
-        {
-          "time": "1:01.9",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 1:01.9 加，前中偏差，中后一般 拐，全段差 （勉强能玩一点，实战中图一乐）",
-      "notesI18n": {
-        "en": "Weak low and mid-range acceleration, average top end; poor handling. Playable, but just for fun.",
-        "pt-br": "Aceleração fraca em baixa e média, mediana em alta; curvas fracas. Dá para brincar, mas é só para se divertir."
-      },
-      "rank": 143,
-      "role": "power",
-      "row": 292,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "a-road",
-      "tier": "t2",
-      "tires": "offroad",
-      "tunerIds": [
+        "caigou-yyy",
         "msr-mian"
-      ]
-    },
-    {
-      "carId": "1965-ford-mustang-gt-coupe",
-      "class": "A",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "1:01.5",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川1:01.5干净圈",
-      "notesI18n": {
-        "en": "Clean lap.",
-        "pt-br": "Volta limpa."
-      },
-      "rank": 144,
-      "role": "allround",
-      "row": 294,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "a-road",
-      "tier": "t2",
-      "tires": "rally",
-      "tunerIds": [
-        "noa-miyako"
       ]
     },
     {
@@ -14527,9 +14557,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 145,
+      "rank": 141,
       "role": "allround",
-      "row": 296,
+      "row": 288,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -14555,9 +14585,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 146,
+      "rank": 142,
       "role": "allround",
-      "row": 298,
+      "row": 290,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -14583,9 +14613,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 147,
+      "rank": 143,
       "role": "allround",
-      "row": 300,
+      "row": 292,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -14611,9 +14641,9 @@
         "en": "Weak acceleration throughout, decent handling (no aero).",
         "pt-br": "Aceleração fraca em toda a faixa, curvas razoáveis (sem aero)."
       },
-      "rank": 148,
+      "rank": 144,
       "role": "allround",
-      "row": 302,
+      "row": 294,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -14639,9 +14669,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 149,
+      "rank": 145,
       "role": "allround",
-      "row": 304,
+      "row": 296,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -14667,9 +14697,9 @@
         "en": "Street weight-reduction version: decent acceleration, average handling. Two rear wings! (best driven with ABS on)",
         "pt-br": "Versão de rua com redução de peso: aceleração razoável, curvas medianas. Duas asas traseiras! (melhor pilotar com ABS ligado)"
       },
-      "rank": 150,
+      "rank": 146,
       "role": "allround",
-      "row": 306,
+      "row": 298,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -14695,14 +14725,145 @@
         "en": "Race weight-reduction version: decent acceleration; average in slow corners, good in medium and fast ones. Two rear wings!",
         "pt-br": "Versão de corrida com redução de peso: aceleração razoável; mediano nas curvas lentas, bom nas médias e rápidas. Duas asas traseiras!"
       },
-      "rank": 151,
+      "rank": 147,
       "role": "allround",
-      "row": 308,
+      "row": 300,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
       "tier": "t2",
       "tires": "rally",
+      "tunerIds": [
+        "msr-mian"
+      ]
+    },
+    {
+      "carId": "2013-cadillac-xts-limousine",
+      "class": "A",
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "1:01.9",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川1:01.9",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 148,
+      "role": "allround",
+      "row": 302,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "a-road",
+      "tier": "t2",
+      "tires": "slick",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
+      "carId": "1965-ford-mustang-gt-coupe",
+      "class": "A",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "1:01.5",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川1:01.5干净圈",
+      "notesI18n": {
+        "en": "Clean lap.",
+        "pt-br": "Volta limpa."
+      },
+      "rank": 149,
+      "role": "allround",
+      "row": 304,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "a-road",
+      "tier": "t2",
+      "tires": "rally",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
+      "carId": "2019-ginetta-g40-junior",
+      "class": "A",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "rank": 150,
+      "role": "handling",
+      "row": 306,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "a-road",
+      "tier": "t2",
+      "tires": "super-slick",
+      "tunerIds": [
+        "noa-miyako",
+        "k1z-bard",
+        "greeteddust8"
+      ]
+    },
+    {
+      "carId": "2008-honda-civic-type-r-fd2",
+      "class": "A",
+      "difficulty": "hard",
+      "drivetrain": "FWD",
+      "lapRefs": [
+        {
+          "time": "1:01.8",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川1:01.8，需要控油，中马力前驱，起步较慢",
+      "notesI18n": {
+        "en": "Needs throttle control; mid-power FWD; slow launch.",
+        "pt-br": "Exige controle do acelerador; tração dianteira de potência média; largada lenta."
+      },
+      "rank": 151,
+      "role": "power",
+      "row": 308,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "a-road",
+      "tier": "t2",
+      "tires": "drift",
+      "tunerIds": [
+        "msr-sola"
+      ]
+    },
+    {
+      "carId": "2022-honda-e",
+      "class": "A",
+      "difficulty": "medium",
+      "drivetrain": "RWD",
+      "lapRefs": [
+        {
+          "time": "1:01.9",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 1:01.9 加，前中偏差，中后一般 拐，全段差 （勉强能玩一点，实战中图一乐）",
+      "notesI18n": {
+        "en": "Weak low and mid-range acceleration, average top end; poor handling. Playable, but just for fun.",
+        "pt-br": "Aceleração fraca em baixa e média, mediana em alta; curvas fracas. Dá para brincar, mas é só para se divertir."
+      },
+      "rank": 152,
+      "role": "power",
+      "row": 310,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "a-road",
+      "tier": "t2",
+      "tires": "offroad",
       "tunerIds": [
         "msr-mian"
       ]
@@ -14723,9 +14884,9 @@
         "en": "A huge brick: accelerates well, but will not turn.",
         "pt-br": "Um tijolão: acelera bem, mas não faz curva."
       },
-      "rank": 152,
+      "rank": 153,
       "role": "allround",
-      "row": 310,
+      "row": 312,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -14751,9 +14912,9 @@
         "en": "Beats the GT-R after the fourth balance change.",
         "pt-br": "Supera o GT-R depois do quarto ajuste de equilíbrio."
       },
-      "rank": 153,
+      "rank": 154,
       "role": "power",
-      "row": 312,
+      "row": 314,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -14779,9 +14940,9 @@
         "en": "Purist tune.",
         "pt-br": "Tune purista."
       },
-      "rank": 154,
+      "rank": 155,
       "role": "allround",
-      "row": 314,
+      "row": 316,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -14789,6 +14950,62 @@
       "tires": "rally",
       "tunerIds": [
         "k1z-bard"
+      ]
+    },
+    {
+      "carId": "1987-pontiac-firebird-trans-am-gta",
+      "class": "A",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "1:01.3",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川1:01.3 非常帅的车",
+      "notesI18n": {
+        "en": "A really good-looking car.",
+        "pt-br": "Carro muito bonito."
+      },
+      "rank": 156,
+      "role": "allround",
+      "row": 318,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "a-road",
+      "tier": "t2",
+      "tires": "rally",
+      "tunerIds": [
+        "msr-sola"
+      ]
+    },
+    {
+      "carId": "2018-porsche-718-cayman-gts",
+      "class": "A",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "1:01.7",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川1:01.7 均衡好开 加速略差",
+      "notesI18n": {
+        "en": "Balanced and easy to drive, slightly weak acceleration.",
+        "pt-br": "Equilibrado e fácil de pilotar, aceleração um pouco fraca."
+      },
+      "rank": 157,
+      "role": "allround",
+      "row": 320,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "a-road",
+      "tier": "t2",
+      "tires": "rally",
+      "tunerIds": [
+        "msr-sola"
       ]
     },
     {
@@ -14807,9 +15024,9 @@
         "en": "Usable, but far behind the Glanza.",
         "pt-br": "Dá para usar, mas fica bem atrás do Glanza."
       },
-      "rank": 155,
+      "rank": 158,
       "role": "power",
-      "row": 316,
+      "row": 322,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -14835,9 +15052,9 @@
         "en": "Takes technique: the rear is twitchy. The stock gearbox is a touch faster, but launch in second gear.",
         "pt-br": "Exige técnica: a traseira é arisca. O câmbio original é um pouquinho mais rápido, mas é melhor largar em segunda."
       },
-      "rank": 156,
+      "rank": 159,
       "role": "allround",
-      "row": 318,
+      "row": 324,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -14863,9 +15080,9 @@
         "en": "Weak low-end acceleration, average mid-range and good top end (411 top speed); average handling. An out-of-this-world CVT: 400 km/h in 1st gear!",
         "pt-br": "Aceleração fraca em baixa, mediana na média e boa em alta (máxima de 411); dirigibilidade mediana. Um câmbio CVT de outro planeta: 400 km/h em 1ª marcha!"
       },
-      "rank": 157,
+      "rank": 160,
       "role": "power",
-      "row": 320,
+      "row": 326,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -14874,53 +15091,6 @@
       "tunerIds": [
         "msr-mian",
         "k1z-bard"
-      ]
-    },
-    {
-      "carId": "2019-ginetta-g40-junior",
-      "class": "A",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "rank": 158,
-      "role": "handling",
-      "row": 322,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "a-road",
-      "tier": "t2",
-      "tires": "super-slick",
-      "tunerIds": [
-        "noa-miyako",
-        "k1z-bard",
-        "greeteddust8"
-      ]
-    },
-    {
-      "carId": "2013-cadillac-xts-limousine",
-      "class": "A",
-      "difficulty": "medium",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "1:01.9",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川1:01.9",
-      "notesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "rank": 159,
-      "role": "allround",
-      "row": 324,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "a-road",
-      "tier": "t2",
-      "tires": "slick",
-      "tunerIds": [
-        "noa-miyako"
       ]
     },
     {
@@ -14939,35 +15109,6 @@
         "en": "Weak acceleration, average cornering.",
         "pt-br": "Aceleração fraca, curvas medianas."
       },
-      "rank": 160,
-      "role": "allround",
-      "row": 327,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "a-road",
-      "tier": "t3",
-      "tires": "rally",
-      "tunerIds": [
-        "k1z-bard",
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "2014-ford-fpv-limited-edition-pursuit-ute",
-      "class": "A",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "1:02.5",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川1:02.5 手感不错 玩具车",
-      "notesI18n": {
-        "en": "Good feel; a toy car.",
-        "pt-br": "Boa sensação; um carro de brinquedo."
-      },
       "rank": 161,
       "role": "allround",
       "row": 329,
@@ -14977,259 +15118,8 @@
       "tier": "t3",
       "tires": "rally",
       "tunerIds": [
-        "msr-sola"
-      ]
-    },
-    {
-      "carId": "2015-land-rover-range-rover-sport-svr",
-      "class": "A",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "1:02.3",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川1:02.3",
-      "notesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "rank": 162,
-      "role": "allround",
-      "row": 331,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "a-road",
-      "tier": "t3",
-      "tires": "rally",
-      "tunerIds": [
-        "msr-sola"
-      ]
-    },
-    {
-      "carId": "2019-lamborghini-urus",
-      "class": "A",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "1:02.6",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川1:02.6 弯道不错，加速略差",
-      "notesI18n": {
-        "en": "Good in corners, slightly weak acceleration.",
-        "pt-br": "Bom nas curvas, acelera um pouco mal."
-      },
-      "rank": 163,
-      "role": "allround",
-      "row": 333,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "a-road",
-      "tier": "t3",
-      "tires": "rally",
-      "tunerIds": [
-        "msr-sola"
-      ]
-    },
-    {
-      "carId": "1988-lamborghini-countach-lp5000-qv",
-      "class": "A",
-      "difficulty": "very-easy",
-      "drivetrain": "RWD",
-      "lapRefs": [
-        {
-          "time": "1:02.4",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川1:02.4 Purist纯粹调校",
-      "notesI18n": {
-        "en": "Purist tune.",
-        "pt-br": "Tune purista."
-      },
-      "rank": 164,
-      "role": "allround",
-      "row": 335,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "a-road",
-      "tier": "t3",
-      "tires": "drift",
-      "tunerIds": [
-        "noa-miyako"
-      ]
-    },
-    {
-      "carId": "2023-lotus-emira",
-      "class": "A",
-      "difficulty": "very-easy",
-      "drivetrain": "RWD",
-      "lapRefs": [
-        {
-          "time": "1:02.7",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川1:02.7 Purist纯粹调校",
-      "notesI18n": {
-        "en": "Purist tune.",
-        "pt-br": "Tune purista."
-      },
-      "rank": 165,
-      "role": "allround",
-      "row": 337,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "a-road",
-      "tier": "t3",
-      "tires": "drift",
-      "tunerIds": [
-        "noa-miyako"
-      ]
-    },
-    {
-      "carId": "2005-honda-nsx-r-gt",
-      "class": "A",
-      "difficulty": "very-easy",
-      "drivetrain": "RWD",
-      "lapRefs": [
-        {
-          "time": "1:02.3",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川02.3 非常好开 适合新手练习后驱",
-      "notesI18n": {
-        "en": "Very easy to drive; good for beginners to practise RWD.",
-        "pt-br": "Muito fácil de pilotar; bom para iniciantes treinarem tração traseira."
-      },
-      "rank": 166,
-      "role": "allround",
-      "row": 339,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "a-road",
-      "tier": "t3",
-      "tires": "drift",
-      "tunerIds": [
-        "msr-sola"
-      ]
-    },
-    {
-      "carId": "1994-mazda-mx-5-miata",
-      "class": "A",
-      "difficulty": "death",
-      "drivetrain": "RWD",
-      "rank": 168,
-      "role": "power",
-      "row": 343,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "a-road",
-      "tier": "t3",
-      "tires": "drift",
-      "tunerIds": [
-        "noa-miyako"
-      ]
-    },
-    {
-      "carId": "1969-dodge-charger-r-t",
-      "class": "A",
-      "difficulty": "hard",
-      "drivetrain": "RWD",
-      "notes": "有v8dsc和77v12两个版本 都特别好控",
-      "notesI18n": {
-        "en": "Two versions, V8 DSC and 77 V12; both are very easy to control.",
-        "pt-br": "Tem duas versões, V8 DSC e 77 V12; as duas são muito fáceis de controlar."
-      },
-      "rank": 169,
-      "role": "power",
-      "row": 345,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "a-road",
-      "tier": "t3",
-      "tires": "drift",
-      "tunerIds": [
-        "msr-sam"
-      ]
-    },
-    {
-      "carId": "2005-subaru-legacy-b4-2-0-gt",
-      "class": "A",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "1:02.9",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川1:02.9(脏） 原厂悬注意重心转移，手感不错",
-      "notesI18n": {
-        "en": "On stock suspension, mind the weight transfer; good feel.",
-        "pt-br": "Com a suspensão de fábrica, cuidado com a transferência de peso; boa sensação."
-      },
-      "rank": 170,
-      "role": "allround",
-      "row": 347,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "a-road",
-      "tier": "t3",
-      "tires": "rally",
-      "tunerIds": [
-        "msr-sola"
-      ]
-    },
-    {
-      "carId": "2001-mitsubishi-lancer-evolution-vi-gsr-tm-edition",
-      "class": "A",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "1:03.2",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川1:03.2 手感不错",
-      "notesI18n": {
-        "en": "Good feel.",
-        "pt-br": "Boa sensação."
-      },
-      "rank": 171,
-      "role": "allround",
-      "row": 349,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "a-road",
-      "tier": "t3",
-      "tires": "rally",
-      "tunerIds": [
-        "msr-sola"
-      ]
-    },
-    {
-      "carId": "1985-toyota-sprinter-trueno-gt-apex",
-      "class": "A",
-      "difficulty": "hard",
-      "drivetrain": "RWD",
-      "rank": 172,
-      "role": "power",
-      "row": 351,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "a-road",
-      "tier": "t3",
-      "tires": "drift",
-      "tunerIds": [
-        "noa-miyako"
+        "k1z-bard",
+        "caigou-yyy"
       ]
     },
     {
@@ -15248,9 +15138,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 173,
+      "rank": 162,
       "role": "allround",
-      "row": 353,
+      "row": 331,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -15276,9 +15166,9 @@
         "en": "A bit under-powered with weak acceleration, but at least it turns. And it has a light bar!",
         "pt-br": "Força um pouco abaixo e aceleração fraca, mas pelo menos faz curva. E tem sirene!"
       },
-      "rank": 174,
+      "rank": 163,
       "role": "allround",
-      "row": 355,
+      "row": 333,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -15304,9 +15194,9 @@
         "en": "Accelerates like a tortoise, cornering just about acceptable and understeers a little on exit.",
         "pt-br": "Acelera como tartaruga, curvas apenas aceitáveis e sai um pouco de frente na saída."
       },
-      "rank": 175,
+      "rank": 164,
       "role": "allround",
-      "row": 357,
+      "row": 335,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -15321,9 +15211,9 @@
       "class": "A",
       "difficulty": "very-easy",
       "drivetrain": "AWD",
-      "rank": 176,
+      "rank": 165,
       "role": "allround",
-      "row": 359,
+      "row": 337,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -15349,6 +15239,269 @@
         "en": "A restless rear, a little hard to control.",
         "pt-br": "Traseira inquieta, um pouco difícil de controlar."
       },
+      "rank": 166,
+      "role": "allround",
+      "row": 339,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "a-road",
+      "tier": "t3",
+      "tires": "rally",
+      "tunerIds": [
+        "caigou-yyy"
+      ]
+    },
+    {
+      "carId": "1969-dodge-charger-r-t",
+      "class": "A",
+      "difficulty": "hard",
+      "drivetrain": "RWD",
+      "notes": "有v8dsc和77v12两个版本 都特别好控",
+      "notesI18n": {
+        "en": "Two versions, V8 DSC and 77 V12; both are very easy to control.",
+        "pt-br": "Tem duas versões, V8 DSC e 77 V12; as duas são muito fáceis de controlar."
+      },
+      "rank": 167,
+      "role": "power",
+      "row": 341,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "a-road",
+      "tier": "t3",
+      "tires": "drift",
+      "tunerIds": [
+        "msr-sam"
+      ]
+    },
+    {
+      "carId": "2014-ford-fpv-limited-edition-pursuit-ute",
+      "class": "A",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "1:02.5",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川1:02.5 手感不错 玩具车",
+      "notesI18n": {
+        "en": "Good feel; a toy car.",
+        "pt-br": "Boa sensação; um carro de brinquedo."
+      },
+      "rank": 168,
+      "role": "allround",
+      "row": 343,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "a-road",
+      "tier": "t3",
+      "tires": "rally",
+      "tunerIds": [
+        "msr-sola"
+      ]
+    },
+    {
+      "carId": "2005-honda-nsx-r-gt",
+      "class": "A",
+      "difficulty": "very-easy",
+      "drivetrain": "RWD",
+      "lapRefs": [
+        {
+          "time": "1:02.3",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川02.3 非常好开 适合新手练习后驱",
+      "notesI18n": {
+        "en": "Very easy to drive; good for beginners to practise RWD.",
+        "pt-br": "Muito fácil de pilotar; bom para iniciantes treinarem tração traseira."
+      },
+      "rank": 169,
+      "role": "allround",
+      "row": 345,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "a-road",
+      "tier": "t3",
+      "tires": "drift",
+      "tunerIds": [
+        "msr-sola"
+      ]
+    },
+    {
+      "carId": "2019-lamborghini-urus",
+      "class": "A",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "1:02.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川1:02.6 弯道不错，加速略差",
+      "notesI18n": {
+        "en": "Good in corners, slightly weak acceleration.",
+        "pt-br": "Bom nas curvas, acelera um pouco mal."
+      },
+      "rank": 170,
+      "role": "allround",
+      "row": 347,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "a-road",
+      "tier": "t3",
+      "tires": "rally",
+      "tunerIds": [
+        "msr-sola"
+      ]
+    },
+    {
+      "carId": "1988-lamborghini-countach-lp5000-qv",
+      "class": "A",
+      "difficulty": "very-easy",
+      "drivetrain": "RWD",
+      "lapRefs": [
+        {
+          "time": "1:02.4",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川1:02.4 Purist纯粹调校",
+      "notesI18n": {
+        "en": "Purist tune.",
+        "pt-br": "Tune purista."
+      },
+      "rank": 171,
+      "role": "allround",
+      "row": 349,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "a-road",
+      "tier": "t3",
+      "tires": "drift",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
+      "carId": "2015-land-rover-range-rover-sport-svr",
+      "class": "A",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "1:02.3",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川1:02.3",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 172,
+      "role": "allround",
+      "row": 351,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "a-road",
+      "tier": "t3",
+      "tires": "rally",
+      "tunerIds": [
+        "msr-sola"
+      ]
+    },
+    {
+      "carId": "2023-lotus-emira",
+      "class": "A",
+      "difficulty": "very-easy",
+      "drivetrain": "RWD",
+      "lapRefs": [
+        {
+          "time": "1:02.7",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川1:02.7 Purist纯粹调校",
+      "notesI18n": {
+        "en": "Purist tune.",
+        "pt-br": "Tune purista."
+      },
+      "rank": 173,
+      "role": "allround",
+      "row": 353,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "a-road",
+      "tier": "t3",
+      "tires": "drift",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
+      "carId": "1994-mazda-mx-5-miata",
+      "class": "A",
+      "difficulty": "death",
+      "drivetrain": "RWD",
+      "rank": 174,
+      "role": "power",
+      "row": 355,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "a-road",
+      "tier": "t3",
+      "tires": "drift",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
+      "carId": "2001-mitsubishi-lancer-evolution-vi-gsr-tm-edition",
+      "class": "A",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "1:03.2",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川1:03.2 手感不错",
+      "notesI18n": {
+        "en": "Good feel.",
+        "pt-br": "Boa sensação."
+      },
+      "rank": 175,
+      "role": "allround",
+      "row": 357,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "a-road",
+      "tier": "t3",
+      "tires": "rally",
+      "tunerIds": [
+        "msr-sola"
+      ]
+    },
+    {
+      "carId": "2005-subaru-legacy-b4-2-0-gt",
+      "class": "A",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "1:02.9",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川1:02.9(脏） 原厂悬注意重心转移，手感不错",
+      "notesI18n": {
+        "en": "On stock suspension, mind the weight transfer; good feel.",
+        "pt-br": "Com a suspensão de fábrica, cuidado com a transferência de peso; boa sensação."
+      },
       "rank": 177,
       "role": "allround",
       "row": 361,
@@ -15358,7 +15511,7 @@
       "tier": "t3",
       "tires": "rally",
       "tunerIds": [
-        "caigou-yyy"
+        "msr-sola"
       ]
     },
     {
@@ -16931,9 +17084,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 3,
+      "rank": 4,
       "role": "allround",
-      "row": 8,
+      "row": 10,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -16961,9 +17114,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 4,
+      "rank": 5,
       "role": "allround",
-      "row": 10,
+      "row": 12,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -16990,9 +17143,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 5,
+      "rank": 6,
       "role": "allround",
-      "row": 12,
+      "row": 14,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -17021,9 +17174,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 6,
+      "rank": 7,
       "role": "allround",
-      "row": 14,
+      "row": 16,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -17043,9 +17196,9 @@
         "en": "World record at the Highway Circuit.",
         "pt-br": "Recorde mundial no Highway Circuit."
       },
-      "rank": 7,
+      "rank": 8,
       "role": "power",
-      "row": 16,
+      "row": 18,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -17066,9 +17219,9 @@
         "en": "World record at Electric Town.",
         "pt-br": "Recorde mundial no Electric Town."
       },
-      "rank": 8,
+      "rank": 9,
       "role": "handling",
-      "row": 18,
+      "row": 20,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -17094,9 +17247,9 @@
         "en": "Very fast in corners with low drag, and holds its own in acceleration and top speed.",
         "pt-br": "Muito rápido nas curvas e com arrasto baixo, sem perder na aceleração nem na velocidade final."
       },
-      "rank": 9,
+      "rank": 10,
       "role": "allround",
-      "row": 20,
+      "row": 22,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -17117,9 +17270,9 @@
         "en": "World record at Edamame and Shimoyama.",
         "pt-br": "Recorde mundial em Edamame e em Shimoyama."
       },
-      "rank": 10,
+      "rank": 11,
       "role": "handling",
-      "row": 22,
+      "row": 24,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -17146,9 +17299,9 @@
         "en": "Slightly slow steering, strong acceleration, very strong in corners and great mechanical grip in slow ones.",
         "pt-br": "Direção um pouco lenta, acelera muito, muito forte nas curvas e ótima aderência mecânica nas lentas."
       },
-      "rank": 11,
+      "rank": 12,
       "role": "allround",
-      "row": 25,
+      "row": 27,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -17176,34 +17329,6 @@
         "en": "Slightly weak brakes, excellent acceleration throughout.",
         "pt-br": "Freio um pouco fraco, aceleração excelente em toda a faixa."
       },
-      "rank": 12,
-      "role": "allround",
-      "row": 27,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t0.5",
-      "tires": "rally",
-      "tunerIds": [
-        "msr-mian"
-      ]
-    },
-    {
-      "carId": "2021-bmw-m4-competition-coupe-welcome-pack",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "54.6",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 54.6",
-      "notesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
       "rank": 13,
       "role": "allround",
       "row": 29,
@@ -17213,37 +17338,7 @@
       "tier": "t0.5",
       "tires": "rally",
       "tunerIds": [
-        "k1z-bard",
-        "letzelu"
-      ]
-    },
-    {
-      "carId": "2020-chevrolet-corvette-stingray-coupe",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "54.6",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 54.6",
-      "notesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "rank": 14,
-      "role": "allround",
-      "row": 31,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t0.5",
-      "tires": "semi-slick",
-      "tunerIds": [
-        "noa-miyako",
-        "letzelu"
+        "msr-mian"
       ]
     },
     {
@@ -17262,9 +17357,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 15,
+      "rank": 14,
       "role": "power",
-      "row": 33,
+      "row": 31,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -17272,93 +17367,6 @@
       "tires": "drift",
       "tunerIds": [
         "osm-cinnabar",
-        "lphanhan"
-      ]
-    },
-    {
-      "carId": "2024-chevrolet-corvette-e-ray",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "54.6",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 54.6",
-      "notesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "rank": 16,
-      "role": "allround",
-      "row": 35,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t0.5",
-      "tires": "rally",
-      "tunerIds": [
-        "letzelu"
-      ]
-    },
-    {
-      "carId": "2024-chevrolet-camaro-zl1",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "54.6",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 54.6",
-      "notesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "rank": 17,
-      "role": "allround",
-      "row": 37,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t0.5",
-      "tires": "rally",
-      "tunerIds": [
-        "letzelu",
-        "msr-sam"
-      ]
-    },
-    {
-      "carId": "2016-dodge-viper-acr",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "54.6",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 54.6 加速优秀 弯速可以 悬挂也算稳定",
-      "notesI18n": {
-        "en": "Excellent acceleration, decent cornering and stable suspension.",
-        "pt-br": "Aceleração excelente, curvas razoáveis e suspensão estável."
-      },
-      "rank": 18,
-      "role": "allround",
-      "row": 39,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t0.5",
-      "tires": "rally",
-      "tunerIds": [
-        "caigou-yyy",
-        "nismowm",
         "lphanhan"
       ]
     },
@@ -17378,9 +17386,9 @@
         "en": "Strong acceleration, slightly weak aero and average cornering. Hard: needs slip angle. Not for the rain.",
         "pt-br": "Acelera muito, aerodinâmica um pouco fraca e curvas medianas. Difícil: precisa de ângulo de deslizamento. Não serve na chuva."
       },
-      "rank": 19,
+      "rank": 16,
       "role": "power",
-      "row": 41,
+      "row": 35,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -17391,42 +17399,13 @@
       ]
     },
     {
-      "carId": "2025-ford-mustang-gtd",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "54.6",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 54.6 中低速优势 缺后段",
-      "notesI18n": {
-        "en": "Advantage at low and medium speeds, no top end.",
-        "pt-br": "Vantagem em baixa e média velocidade, sem fôlego em alta."
-      },
-      "rank": 20,
-      "role": "allround",
-      "row": 43,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t0.5",
-      "tires": "rally",
-      "tunerIds": [
-        "noa-miyako",
-        "letzelu"
-      ]
-    },
-    {
       "carId": "1997-lotus-elise-gt1",
       "class": "S1",
       "difficulty": "very-easy",
       "drivetrain": "AWD",
-      "rank": 21,
+      "rank": 17,
       "role": "handling",
-      "row": 45,
+      "row": 37,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -17456,9 +17435,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 22,
+      "rank": 18,
       "role": "allround",
-      "row": 47,
+      "row": 39,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -17484,9 +17463,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 23,
+      "rank": 19,
       "role": "allround",
-      "row": 49,
+      "row": 41,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -17494,38 +17473,6 @@
       "tires": "rally",
       "tunerIds": [
         "letzelu"
-      ]
-    },
-    {
-      "carId": "2018-lamborghini-aventador-svj",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "54.6",
-          "track": "Shirakawa"
-        },
-        {
-          "time": "1:14.1",
-          "track": "Legend Island"
-        }
-      ],
-      "notes": "白川 54.6 传奇岛 1:14.1 弯速优秀 后段略慢",
-      "notesI18n": {
-        "en": "Excellent in corners, a little slow at the top end.",
-        "pt-br": "Excelente nas curvas, um pouco lento em alta."
-      },
-      "rank": 24,
-      "role": "allround",
-      "row": 51,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t0.5",
-      "tires": "rally",
-      "tunerIds": [
-        "k1z-howzer"
       ]
     },
     {
@@ -17544,9 +17491,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 25,
+      "rank": 20,
       "role": "handling",
-      "row": 53,
+      "row": 43,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -17573,9 +17520,9 @@
         "en": "Very balanced, good top end and a good feel.",
         "pt-br": "Muito equilibrado, bom em alta e com boa sensação."
       },
-      "rank": 26,
+      "rank": 21,
       "role": "allround",
-      "row": 55,
+      "row": 45,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -17602,9 +17549,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 27,
+      "rank": 22,
       "role": "allround",
-      "row": 57,
+      "row": 47,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -17624,9 +17571,9 @@
         "en": "26.5 at Shuangshan (霜山).",
         "pt-br": "26.5 em Shuangshan (霜山)."
       },
-      "rank": 28,
+      "rank": 23,
       "role": "handling",
-      "row": 59,
+      "row": 49,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -17634,6 +17581,34 @@
       "tires": "super-slick",
       "tunerIds": [
         "qurgo"
+      ]
+    },
+    {
+      "carId": "1990-mitsubishi-269-attacking-the-clock-racing-minicab-time-attack",
+      "class": "S1",
+      "difficulty": "death",
+      "drivetrain": "RWD",
+      "lapRefs": [
+        {
+          "time": "53.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川53.6",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 24,
+      "role": "handling",
+      "row": 51,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t0.5",
+      "tires": "rally",
+      "tunerIds": [
+        "vladxlr"
       ]
     },
     {
@@ -17652,9 +17627,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 29,
+      "rank": 25,
       "role": "allround",
-      "row": 61,
+      "row": 53,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -17662,62 +17637,6 @@
       "tires": "rally",
       "tunerIds": [
         "noa-miyako",
-        "letzelu"
-      ]
-    },
-    {
-      "carId": "2014-mclaren-650s-spider",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "54.6",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 54.6",
-      "notesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "rank": 30,
-      "role": "allround",
-      "row": 63,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t0.5",
-      "tires": "rally",
-      "tunerIds": [
-        "letzelu"
-      ]
-    },
-    {
-      "carId": "2024-nissan-gt-r-nismo",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "54.6",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 54.6",
-      "notesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "rank": 31,
-      "role": "allround",
-      "row": 65,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t0.5",
-      "tires": "rally",
-      "tunerIds": [
         "letzelu"
       ]
     },
@@ -17737,44 +17656,15 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 32,
+      "rank": 26,
       "role": "power",
-      "row": 67,
+      "row": 55,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
       "tier": "t0.5",
       "tires": "drift",
       "tunerIds": [
-        "letzelu"
-      ]
-    },
-    {
-      "carId": "2023-porsche-911-gt3-rs",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "54.6",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 54.6",
-      "notesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "rank": 33,
-      "role": "allround",
-      "row": 69,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t0.5",
-      "tires": "rally",
-      "tunerIds": [
-        "noa-miyako",
         "letzelu"
       ]
     },
@@ -17794,9 +17684,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 35,
+      "rank": 27,
       "role": "handling",
-      "row": 73,
+      "row": 57,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -17823,9 +17713,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 36,
+      "rank": 28,
       "role": "allround",
-      "row": 75,
+      "row": 59,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -17853,9 +17743,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 37,
+      "rank": 29,
       "role": "allround",
-      "row": 77,
+      "row": 61,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -17885,9 +17775,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 38,
+      "rank": 30,
       "role": "power",
-      "row": 80,
+      "row": 64,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -17914,9 +17804,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 39,
+      "rank": 31,
       "role": "allround",
-      "row": 82,
+      "row": 66,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -17925,6 +17815,35 @@
       "tunerIds": [
         "letzelu",
         "caigou-yyy"
+      ]
+    },
+    {
+      "carId": "2021-bmw-m4-competition-coupe-welcome-pack",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "54.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 54.6",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 32,
+      "role": "allround",
+      "row": 68,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t1",
+      "tires": "rally",
+      "tunerIds": [
+        "k1z-bard",
+        "letzelu"
       ]
     },
     {
@@ -17943,9 +17862,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 40,
+      "rank": 33,
       "role": "allround",
-      "row": 84,
+      "row": 70,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -17953,6 +17872,92 @@
       "tires": "slick",
       "tunerIds": [
         "noa-miyako"
+      ]
+    },
+    {
+      "carId": "2024-chevrolet-corvette-e-ray",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "54.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 54.6",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 34,
+      "role": "allround",
+      "row": 72,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t1",
+      "tires": "rally",
+      "tunerIds": [
+        "letzelu"
+      ]
+    },
+    {
+      "carId": "2020-chevrolet-corvette-stingray-coupe",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "54.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 54.6",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 35,
+      "role": "allround",
+      "row": 74,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t1",
+      "tires": "semi-slick",
+      "tunerIds": [
+        "noa-miyako",
+        "letzelu"
+      ]
+    },
+    {
+      "carId": "2024-chevrolet-camaro-zl1",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "54.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 54.6",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 36,
+      "role": "allround",
+      "row": 76,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t1",
+      "tires": "rally",
+      "tunerIds": [
+        "letzelu",
+        "msr-sam"
       ]
     },
     {
@@ -17971,9 +17976,9 @@
         "en": "Well balanced, but no top end.",
         "pt-br": "Bem equilibrado, mas sem fôlego em alta."
       },
-      "rank": 41,
+      "rank": 37,
       "role": "allround",
-      "row": 86,
+      "row": 78,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -17999,9 +18004,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 42,
+      "rank": 38,
       "role": "allround",
-      "row": 88,
+      "row": 80,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -18027,9 +18032,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 43,
+      "rank": 39,
       "role": "allround",
-      "row": 90,
+      "row": 82,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -18055,9 +18060,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 44,
+      "rank": 40,
       "role": "allround",
-      "row": 92,
+      "row": 84,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -18083,9 +18088,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 45,
+      "rank": 41,
       "role": "allround",
-      "row": 94,
+      "row": 86,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -18093,6 +18098,36 @@
       "tires": "rally",
       "tunerIds": [
         "letzelu"
+      ]
+    },
+    {
+      "carId": "2016-dodge-viper-acr",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "54.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 54.6 加速优秀 弯速可以 悬挂也算稳定",
+      "notesI18n": {
+        "en": "Excellent acceleration, decent cornering and stable suspension.",
+        "pt-br": "Aceleração excelente, curvas razoáveis e suspensão estável."
+      },
+      "rank": 42,
+      "role": "allround",
+      "row": 88,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t1",
+      "tires": "rally",
+      "tunerIds": [
+        "caigou-yyy",
+        "nismowm",
+        "lphanhan"
       ]
     },
     {
@@ -18111,9 +18146,9 @@
         "en": "Quick early acceleration.",
         "pt-br": "Acelera rápido na saída."
       },
-      "rank": 46,
+      "rank": 43,
       "role": "power",
-      "row": 96,
+      "row": 90,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -18139,9 +18174,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 47,
+      "rank": 44,
       "role": "allround",
-      "row": 98,
+      "row": 92,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -18167,9 +18202,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 48,
+      "rank": 45,
       "role": "allround",
-      "row": 100,
+      "row": 94,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -18177,90 +18212,6 @@
       "tires": "rally",
       "tunerIds": [
         "noa-miyako"
-      ]
-    },
-    {
-      "carId": "2025-ferrari-f80",
-      "class": "S1",
-      "difficulty": "medium",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "55.3",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 55.3 加，前中段较差，中后一般偏差 拐，低速一般，中高速不错！ *越野胎 驾驶需要一定技术",
-      "notesI18n": {
-        "en": "Weak low and mid-range acceleration, average top end; average in slow corners and good in medium and fast ones. Off-road tires: needs some technique.",
-        "pt-br": "Aceleração fraca em baixa e média, mediana em alta; mediano nas curvas lentas e bom nas médias e rápidas. Pneus off-road: pede alguma técnica."
-      },
-      "rank": 49,
-      "role": "handling",
-      "row": 102,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t1",
-      "tires": "offroad",
-      "tunerIds": [
-        "msr-mian"
-      ]
-    },
-    {
-      "carId": "2017-ferrari-j50-preorder-car",
-      "class": "S1",
-      "difficulty": "medium",
-      "drivetrain": "RWD",
-      "lapRefs": [
-        {
-          "time": "55.4",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 55.4 加，前中一般略差，中后还行 拐，全段一般还行 *漂移胎小后 驾驶需要一定技术",
-      "notesI18n": {
-        "en": "Average-to-weak low and mid-range acceleration, decent top end; decent cornering. Drift tires and a small rear wing: needs some technique.",
-        "pt-br": "Aceleração mediana para fraca em baixa e média, razoável em alta; curvas razoáveis. Pneus de drift e asa traseira pequena: pede alguma técnica."
-      },
-      "rank": 50,
-      "role": "allround",
-      "row": 104,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t1",
-      "tires": "drift",
-      "tunerIds": [
-        "msr-mian"
-      ]
-    },
-    {
-      "carId": "2022-ferrari-296-gtb",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "55.4",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 55.4",
-      "notesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "rank": 51,
-      "role": "allround",
-      "row": 106,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t1",
-      "tires": "rally",
-      "tunerIds": [
-        "letzelu"
       ]
     },
     {
@@ -18279,9 +18230,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 52,
+      "rank": 46,
       "role": "allround",
-      "row": 108,
+      "row": 96,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -18289,6 +18240,35 @@
       "tires": "rally",
       "tunerIds": [
         "noa-seako",
+        "letzelu"
+      ]
+    },
+    {
+      "carId": "2025-ford-mustang-gtd",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "54.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 54.6 中低速优势 缺后段",
+      "notesI18n": {
+        "en": "Advantage at low and medium speeds, no top end.",
+        "pt-br": "Vantagem em baixa e média velocidade, sem fôlego em alta."
+      },
+      "rank": 47,
+      "role": "allround",
+      "row": 98,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t1",
+      "tires": "rally",
+      "tunerIds": [
+        "noa-miyako",
         "letzelu"
       ]
     },
@@ -18308,9 +18288,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 54,
+      "rank": 49,
       "role": "power",
-      "row": 112,
+      "row": 102,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -18336,9 +18316,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 55,
+      "rank": 50,
       "role": "allround",
-      "row": 114,
+      "row": 104,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -18353,9 +18333,9 @@
       "class": "S1",
       "difficulty": "death",
       "drivetrain": "RWD",
-      "rank": 56,
+      "rank": 51,
       "role": "power",
-      "row": 116,
+      "row": 106,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -18382,9 +18362,9 @@
         "en": "At speed, touching the grass can make the rear step out: drive carefully.",
         "pt-br": "Em alta, se pegar na grama a traseira pode escapar: pilote com cuidado."
       },
-      "rank": 57,
+      "rank": 52,
       "role": "allround",
-      "row": 118,
+      "row": 108,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -18411,9 +18391,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 58,
+      "rank": 53,
       "role": "allround",
-      "row": 120,
+      "row": 110,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -18421,6 +18401,38 @@
       "tires": "rally",
       "tunerIds": [
         "k1z-bard"
+      ]
+    },
+    {
+      "carId": "2018-lamborghini-aventador-svj",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "54.6",
+          "track": "Shirakawa"
+        },
+        {
+          "time": "1:14.1",
+          "track": "Legend Island"
+        }
+      ],
+      "notes": "白川 54.6 传奇岛 1:14.1 弯速优秀 后段略慢",
+      "notesI18n": {
+        "en": "Excellent in corners, a little slow at the top end.",
+        "pt-br": "Excelente nas curvas, um pouco lento em alta."
+      },
+      "rank": 54,
+      "role": "allround",
+      "row": 112,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t1",
+      "tires": "rally",
+      "tunerIds": [
+        "k1z-howzer"
       ]
     },
     {
@@ -18439,9 +18451,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 59,
+      "rank": 55,
       "role": "allround",
-      "row": 122,
+      "row": 114,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -18450,64 +18462,6 @@
       "tunerIds": [
         "noa-miyako",
         "letzelu"
-      ]
-    },
-    {
-      "carId": "2020-lamborghini-huracan-evo",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "55.4",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 55.4 前中段加速快 弯速还行 缺点阻力较高 后段没有",
-      "notesI18n": {
-        "en": "Strong low and mid-range acceleration, decent cornering; high drag and no top end.",
-        "pt-br": "Acelera forte em baixa e média, curvas razoáveis; arrasto alto e sem fôlego em alta."
-      },
-      "rank": 60,
-      "role": "allround",
-      "row": 124,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t1",
-      "tires": "rally",
-      "tunerIds": [
-        "caigou-yyy",
-        "letzelu"
-      ]
-    },
-    {
-      "carId": "2022-lamborghini-huracan-evo-spyder",
-      "class": "S1",
-      "difficulty": "medium",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "55.4",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 55.4 前中段加速快 弯速还行 缺点阻力较高 后段没有 悬挂略不稳定 低速车尾稍滑",
-      "notesI18n": {
-        "en": "Strong low and mid-range acceleration, decent cornering; high drag and no top end. Slightly unstable suspension, a little loose at the rear in slow corners.",
-        "pt-br": "Acelera forte em baixa e média, curvas razoáveis; arrasto alto e sem fôlego em alta. Suspensão um pouco instável, traseira levemente solta nas lentas."
-      },
-      "rank": 61,
-      "role": "allround",
-      "row": 126,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t1",
-      "tires": "rally",
-      "tunerIds": [
-        "caigou-yyy",
-        "noa-seako"
       ]
     },
     {
@@ -18526,9 +18480,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 62,
+      "rank": 56,
       "role": "power",
-      "row": 128,
+      "row": 116,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -18554,9 +18508,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 63,
+      "rank": 57,
       "role": "allround",
-      "row": 130,
+      "row": 118,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -18582,9 +18536,9 @@
         "en": "Balanced AWD.",
         "pt-br": "Tração integral equilibrada."
       },
-      "rank": 65,
+      "rank": 59,
       "role": "allround",
-      "row": 134,
+      "row": 122,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -18613,9 +18567,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 66,
+      "rank": 60,
       "role": "allround",
-      "row": 136,
+      "row": 124,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -18627,87 +18581,31 @@
       ]
     },
     {
-      "carId": "2011-mclaren-12c-coupe",
-      "class": "S1",
-      "difficulty": "medium",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "55.3",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 55.3 加速很快 高速弯也不错 但是悬挂比较一般 车身姿态有点诡异 低速有些甩尾 有一点难度",
-      "notesI18n": {
-        "en": "Strong acceleration and good in fast corners, but average suspension and an odd attitude; the rear steps out a little in slow corners. A bit tricky.",
-        "pt-br": "Acelera muito e é bom nas curvas de alta, mas a suspensão é mediana e a postura estranha; a traseira escapa um pouco nas lentas. Um pouco difícil."
-      },
-      "rank": 67,
-      "role": "allround",
-      "row": 138,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t1",
-      "tires": "semi-slick",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "2015-mclaren-570s-coupe",
+      "carId": "2014-mclaren-650s-spider",
       "class": "S1",
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "lapRefs": [
         {
-          "time": "55.4",
+          "time": "54.6",
           "track": "Shirakawa"
         }
       ],
-      "notes": "白川 55.4 手感不错 悬挂一般 加速很快",
-      "notesI18n": {
-        "en": "Good feel, average suspension, very quick acceleration.",
-        "pt-br": "Boa sensação, suspensão mediana, acelera muito rápido."
-      },
-      "rank": 68,
-      "role": "allround",
-      "row": 140,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t1",
-      "tires": "semi-slick",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "1993-mclaren-f1",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "55.4",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 55.4",
+      "notes": "白川 54.6",
       "notesI18n": {
         "en": "",
         "pt-br": ""
       },
-      "rank": 69,
+      "rank": 61,
       "role": "allround",
-      "row": 142,
+      "row": 126,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
       "tier": "t1",
-      "tires": "semi-slick",
+      "tires": "rally",
       "tunerIds": [
-        "noa-miyako"
+        "letzelu"
       ]
     },
     {
@@ -18726,9 +18624,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 70,
+      "rank": 62,
       "role": "handling",
-      "row": 144,
+      "row": 128,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -18754,9 +18652,9 @@
         "en": "Decent low and mid-range acceleration, average top end; good cornering throughout.",
         "pt-br": "Aceleração razoável em baixa e média, mediana em alta; bom nas curvas em toda a faixa."
       },
-      "rank": 71,
+      "rank": 63,
       "role": "allround",
-      "row": 146,
+      "row": 130,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -18764,34 +18662,6 @@
       "tires": "rally",
       "tunerIds": [
         "msr-mian"
-      ]
-    },
-    {
-      "carId": "1990-mitsubishi-269-attacking-the-clock-racing-minicab-time-attack",
-      "class": "S1",
-      "difficulty": "death",
-      "drivetrain": "RWD",
-      "lapRefs": [
-        {
-          "time": "53.6",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川53.6",
-      "notesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "rank": 72,
-      "role": "handling",
-      "row": 148,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t1",
-      "tires": "rally",
-      "tunerIds": [
-        "vladxlr"
       ]
     },
     {
@@ -18810,9 +18680,9 @@
         "en": "Very strong acceleration, average cornering and a poor feel: a pure rocket, keep it under control.",
         "pt-br": "Acelera fortíssimo, curvas medianas e sensação ruim: um foguete puro, controle o carro."
       },
-      "rank": 73,
+      "rank": 64,
       "role": "power",
-      "row": 150,
+      "row": 132,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -18838,9 +18708,37 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 74,
+      "rank": 65,
       "role": "allround",
-      "row": 152,
+      "row": 134,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t1",
+      "tires": "rally",
+      "tunerIds": [
+        "letzelu"
+      ]
+    },
+    {
+      "carId": "2024-nissan-gt-r-nismo",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "54.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 54.6",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 66,
+      "role": "allround",
+      "row": 136,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -18866,9 +18764,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 75,
+      "rank": 67,
       "role": "power",
-      "row": 154,
+      "row": 138,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -18894,9 +18792,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 76,
+      "rank": 68,
       "role": "allround",
-      "row": 156,
+      "row": 140,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -18907,13 +18805,42 @@
       ]
     },
     {
+      "carId": "2023-porsche-911-gt3-rs",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "54.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 54.6",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 70,
+      "role": "allround",
+      "row": 144,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t1",
+      "tires": "rally",
+      "tunerIds": [
+        "noa-miyako",
+        "letzelu"
+      ]
+    },
+    {
       "carId": "2005-porsche-cayman-gt3-wtac",
       "class": "S1",
       "difficulty": "very-easy",
       "drivetrain": "AWD",
-      "rank": 77,
+      "rank": 71,
       "role": "handling",
-      "row": 158,
+      "row": 146,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -18939,9 +18866,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 78,
+      "rank": 72,
       "role": "power",
-      "row": 160,
+      "row": 148,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -18952,80 +18879,24 @@
       ]
     },
     {
-      "carId": "2022-acura-nsx-type-s",
+      "carId": "2019-ferrari-f8-tributo",
       "class": "S1",
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "lapRefs": [
         {
-          "time": "55.9",
+          "time": "55.4",
           "track": "Shirakawa"
         }
       ],
-      "notes": "白川55.9",
+      "notes": "白川 55.4",
       "notesI18n": {
         "en": "",
         "pt-br": ""
       },
-      "rank": 79,
+      "rank": 73,
       "role": "allround",
-      "row": 163,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t1.5",
-      "tires": "rally",
-      "tunerIds": [
-        "msr-sola"
-      ]
-    },
-    {
-      "carId": "2020-audi-r8-v10-performance",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "55.6",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川55.6 加速很快 弯速不错 车尾略滑",
-      "notesI18n": {
-        "en": "Strong acceleration, good in corners, a slightly loose rear.",
-        "pt-br": "Acelera muito, bom nas curvas, traseira levemente solta."
-      },
-      "rank": 80,
-      "role": "allround",
-      "row": 165,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t1.5",
-      "tires": "rally",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "2023-audi-r8-coupe-v10-gt-rwd",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "55.7",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川55.7",
-      "notesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "rank": 81,
-      "role": "allround",
-      "row": 167,
+      "row": 151,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -19036,200 +18907,122 @@
       ]
     },
     {
-      "carId": "2023-chevrolet-corvette-z06",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "55.7",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 55.7 拉力胎满动力8.4 V10 虽然四驱 但是马力极大低速弯仍需控油",
-      "notesI18n": {
-        "en": "Rally tires and full power on the 8.4 V10: even with all-wheel drive, the power is huge and needs throttle care in slow corners.",
-        "pt-br": "Pneus de rally e potência total no V10 8.4: mesmo com tração 4x4, a potência é enorme e pede cuidado com o acelerador nas curvas lentas."
-      },
-      "rank": 82,
-      "role": "power",
-      "row": 169,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t1.5",
-      "tires": "rally",
-      "tunerIds": [
-        "caigou-yyy",
-        "letzelu"
-      ]
-    },
-    {
-      "carId": "2019-ferrari-488-pista",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "55.7",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 55.7 后段稍微低了一点 车尾低速有点甩",
-      "notesI18n": {
-        "en": "A little weak at the top end; the rear steps out a little in slow corners.",
-        "pt-br": "Um pouco fraco em alta; a traseira escapa um pouco nas lentas."
-      },
-      "rank": 83,
-      "role": "allround",
-      "row": 171,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t1.5",
-      "tires": "rally",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "2015-ferrari-488-gtb",
+      "carId": "2025-ferrari-f80",
       "class": "S1",
       "difficulty": "medium",
       "drivetrain": "AWD",
       "lapRefs": [
         {
-          "time": "55.6",
+          "time": "55.3",
           "track": "Shirakawa"
         }
       ],
-      "notes": "白川 55.6 加速还行 后段快 操控勉强合格 车尾有点甩",
+      "notes": "白川 55.3 加，前中段较差，中后一般偏差 拐，低速一般，中高速不错！ *越野胎 驾驶需要一定技术",
       "notesI18n": {
-        "en": "Decent acceleration, quick at the top end; handling only acceptable, the rear steps out a little.",
-        "pt-br": "Aceleração razoável, rápido em alta; dirigibilidade apenas aceitável, a traseira escapa um pouco."
+        "en": "Weak low and mid-range acceleration, average top end; average in slow corners and good in medium and fast ones. Off-road tires: needs some technique.",
+        "pt-br": "Aceleração fraca em baixa e média, mediana em alta; mediano nas curvas lentas e bom nas médias e rápidas. Pneus off-road: pede alguma técnica."
       },
-      "rank": 84,
-      "role": "power",
-      "row": 173,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t1.5",
-      "tires": "rally",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "2020-ferrari-sf90-stradale",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "55.8",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 55.8 高速弯手感不错 低速足够灵活 可跑湿地",
-      "notesI18n": {
-        "en": "Good feel in fast corners, agile enough in slow ones; works in the wet.",
-        "pt-br": "Boa sensação nas curvas de alta, ágil o suficiente nas lentas; anda no molhado."
-      },
-      "rank": 85,
-      "role": "allround",
-      "row": 175,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t1.5",
-      "tires": "rally",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "2013-ferrari-laferrari",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "55.8",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 55.8 动力一般 但是阻力低 冲刺图不会很乏力 车尾有点甩",
-      "notesI18n": {
-        "en": "Average power, but low drag: it does not run out of breath on sprints. A slightly loose rear.",
-        "pt-br": "Potência mediana, mas arrasto baixo: não fica sem fôlego nos sprints. Traseira um pouco solta."
-      },
-      "rank": 86,
-      "role": "allround",
-      "row": 177,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t1.5",
-      "tires": "rally",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "2025-gr-gt-prototype",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "55.9",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川55.9 操控还行，加速极速一般，刹车非常好",
-      "notesI18n": {
-        "en": "Decent handling, average acceleration and top speed, excellent brakes.",
-        "pt-br": "Curvas razoáveis, aceleração e velocidade final medianas, freio excelente."
-      },
-      "rank": 87,
-      "role": "allround",
-      "row": 179,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t1.5",
-      "tires": "semi-slick",
-      "tunerIds": [
-        "msr-sola"
-      ]
-    },
-    {
-      "carId": "1984-honda-city-e-ii",
-      "class": "S1",
-      "difficulty": "hard",
-      "drivetrain": "FWD",
-      "lapRefs": [
-        {
-          "time": "55.9",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川55.9 圈图限定 需要极高的前驱驾驶手法",
-      "notesI18n": {
-        "en": "Circuits only; needs very high front-wheel-drive skill.",
-        "pt-br": "Só para circuitos; exige técnica altíssima de tração dianteira."
-      },
-      "rank": 88,
+      "rank": 74,
       "role": "handling",
-      "row": 181,
+      "row": 153,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
       "tier": "t1.5",
-      "tires": "slick",
+      "tires": "offroad",
       "tunerIds": [
-        "msr-sola"
+        "msr-mian"
+      ]
+    },
+    {
+      "carId": "2017-ferrari-j50-preorder-car",
+      "class": "S1",
+      "difficulty": "medium",
+      "drivetrain": "RWD",
+      "lapRefs": [
+        {
+          "time": "55.4",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 55.4 加，前中一般略差，中后还行 拐，全段一般还行 *漂移胎小后 驾驶需要一定技术",
+      "notesI18n": {
+        "en": "Average-to-weak low and mid-range acceleration, decent top end; decent cornering. Drift tires and a small rear wing: needs some technique.",
+        "pt-br": "Aceleração mediana para fraca em baixa e média, razoável em alta; curvas razoáveis. Pneus de drift e asa traseira pequena: pede alguma técnica."
+      },
+      "rank": 75,
+      "role": "allround",
+      "row": 155,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t1.5",
+      "tires": "drift",
+      "tunerIds": [
+        "msr-mian"
+      ]
+    },
+    {
+      "carId": "2022-ferrari-296-gtb",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "55.4",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 55.4",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 76,
+      "role": "allround",
+      "row": 157,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t1.5",
+      "tires": "rally",
+      "tunerIds": [
+        "letzelu"
+      ]
+    },
+    {
+      "carId": "2019-ginetta-g40-junior",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "rank": 77,
+      "role": "allround",
+      "row": 159,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t1.5",
+      "tires": "super-slick",
+      "tunerIds": [
+        "nismowm"
+      ]
+    },
+    {
+      "carId": "2019-ginetta-g40-junior",
+      "class": "S1",
+      "difficulty": "death",
+      "drivetrain": "RWD",
+      "rank": 78,
+      "role": "power",
+      "row": 161,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t1.5",
+      "tires": "drift",
+      "tunerIds": [
+        "msr-sam",
+        "osm-cinnabar"
       ]
     },
     {
@@ -19248,9 +19041,9 @@
         "en": "Poor suspension and odd behaviour: somewhat difficult.",
         "pt-br": "Suspensão ruim e comportamento estranho: tem certa dificuldade."
       },
-      "rank": 89,
+      "rank": 79,
       "role": "allround",
-      "row": 183,
+      "row": 163,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -19261,31 +19054,87 @@
       ]
     },
     {
-      "carId": "1998-nissan-r390-gt1",
+      "carId": "1993-mclaren-f1",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "55.4",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 55.4",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 80,
+      "role": "allround",
+      "row": 165,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t1.5",
+      "tires": "semi-slick",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
+      "carId": "2011-mclaren-12c-coupe",
       "class": "S1",
       "difficulty": "medium",
       "drivetrain": "AWD",
       "lapRefs": [
         {
-          "time": "55.8",
+          "time": "55.3",
           "track": "Shirakawa"
         }
       ],
-      "notes": "白川55.8 冲刺车，前中段加速快，空力差不怎么拐弯",
+      "notes": "白川 55.3 加速很快 高速弯也不错 但是悬挂比较一般 车身姿态有点诡异 低速有些甩尾 有一点难度",
       "notesI18n": {
-        "en": "A sprint car: strong low and mid-range acceleration, weak aero and barely turns.",
-        "pt-br": "Carro de sprint: acelera forte em baixa e média, aerodinâmica fraca e quase não faz curva."
+        "en": "Strong acceleration and good in fast corners, but average suspension and an odd attitude; the rear steps out a little in slow corners. A bit tricky.",
+        "pt-br": "Acelera muito e é bom nas curvas de alta, mas a suspensão é mediana e a postura estranha; a traseira escapa um pouco nas lentas. Um pouco difícil."
       },
-      "rank": 91,
+      "rank": 81,
       "role": "allround",
-      "row": 187,
+      "row": 167,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
       "tier": "t1.5",
-      "tires": "rally",
+      "tires": "semi-slick",
       "tunerIds": [
-        "msr-sola"
+        "caigou-yyy"
+      ]
+    },
+    {
+      "carId": "2015-mclaren-570s-coupe",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "55.4",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 55.4 手感不错 悬挂一般 加速很快",
+      "notesI18n": {
+        "en": "Good feel, average suspension, very quick acceleration.",
+        "pt-br": "Boa sensação, suspensão mediana, acelera muito rápido."
+      },
+      "rank": 82,
+      "role": "allround",
+      "row": 169,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t1.5",
+      "tires": "semi-slick",
+      "tunerIds": [
+        "caigou-yyy"
       ]
     },
     {
@@ -19304,9 +19153,9 @@
         "en": "Very fast in high-speed corners, a slightly loose rear, stable suspension; not easily caught out.",
         "pt-br": "Muito rápido nas curvas de alta, traseira um pouco solta, suspensão estável; não pisa em armadilhas com facilidade."
       },
-      "rank": 92,
+      "rank": 84,
       "role": "allround",
-      "row": 189,
+      "row": 173,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -19317,108 +19166,24 @@
       ]
     },
     {
-      "carId": "1991-jaguar-sport-xjr-15",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "RWD",
-      "lapRefs": [
-        {
-          "time": "55.8",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 55.8",
-      "notesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "rank": 93,
-      "role": "allround",
-      "row": 191,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t1.5",
-      "tires": "street",
-      "tunerIds": [
-        "noa-miyako"
-      ]
-    },
-    {
-      "carId": "2024-lamborghini-revuelto",
+      "carId": "2020-lamborghini-huracan-evo",
       "class": "S1",
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "lapRefs": [
         {
-          "time": "55.8",
+          "time": "55.4",
           "track": "Shirakawa"
         }
       ],
-      "notes": "白川 55.8 空力很强 弯速快 但是阻力很高没后段 不要跑冲刺图",
+      "notes": "白川 55.4 前中段加速快 弯速还行 缺点阻力较高 后段没有",
       "notesI18n": {
-        "en": "Lots of aero and fast in corners, but very high drag and no top end: do not use it on sprints.",
-        "pt-br": "Muita aerodinâmica e rápido nas curvas, mas arrasto altíssimo e sem fôlego em alta: não use em sprints."
+        "en": "Strong low and mid-range acceleration, decent cornering; high drag and no top end.",
+        "pt-br": "Acelera forte em baixa e média, curvas razoáveis; arrasto alto e sem fôlego em alta."
       },
-      "rank": 94,
-      "role": "handling",
-      "row": 193,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t1.5",
-      "tires": "rally",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "2013-lamborghini-veneno",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "55.8",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 55.8",
-      "notesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "rank": 95,
+      "rank": 85,
       "role": "allround",
-      "row": 195,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t1.5",
-      "tires": "semi-slick",
-      "tunerIds": [
-        "noa-miyako"
-      ]
-    },
-    {
-      "carId": "2014-lamborghini-huracan-lp-610-4",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "55.7",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川55.7 手感特别好，上手简单，老牌强车",
-      "notesI18n": {
-        "en": "An excellent feel and easy to pick up: a long-standing strong car.",
-        "pt-br": "Sensação excelente e fácil de pegar a mão: um carro forte de longa data."
-      },
-      "rank": 97,
-      "role": "allround",
-      "row": 199,
+      "row": 175,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -19426,64 +19191,36 @@
       "tires": "rally",
       "tunerIds": [
         "caigou-yyy",
-        "msr-sola"
+        "letzelu"
       ]
     },
     {
-      "carId": "2021-lamborghini-countach-lpi-800-4",
+      "carId": "2022-lamborghini-huracan-evo-spyder",
       "class": "S1",
-      "difficulty": "very-easy",
+      "difficulty": "medium",
       "drivetrain": "AWD",
       "lapRefs": [
         {
-          "time": "55.7",
+          "time": "55.4",
           "track": "Shirakawa"
         }
       ],
-      "notes": "白川 55.7 手感很好 操作简单 高空力弯速很快 后段略差",
+      "notes": "白川 55.4 前中段加速快 弯速还行 缺点阻力较高 后段没有 悬挂略不稳定 低速车尾稍滑",
       "notesI18n": {
-        "en": "Great feel and easy to drive; lots of aero and very fast in corners, a little weak at the top end.",
-        "pt-br": "Ótima sensação e fácil de pilotar; muita aerodinâmica e muito rápido nas curvas, um pouco fraco em alta."
+        "en": "Strong low and mid-range acceleration, decent cornering; high drag and no top end. Slightly unstable suspension, a little loose at the rear in slow corners.",
+        "pt-br": "Acelera forte em baixa e média, curvas razoáveis; arrasto alto e sem fôlego em alta. Suspensão um pouco instável, traseira levemente solta nas lentas."
       },
-      "rank": 98,
+      "rank": 86,
       "role": "allround",
-      "row": 201,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t1.5",
-      "tires": "semi-slick",
-      "tunerIds": [
-        "caigou-yyy",
-        "msr-sola"
-      ]
-    },
-    {
-      "carId": "2022-lamborghini-huracan-tecnica",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "55.9",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 55.9 底盘极低 每次压路肩都大概率卡底盘掉速甚至卡停 不要在有路肩的图开这车",
-      "notesI18n": {
-        "en": "Extremely low floor: every time it hits a kerb it will likely scrape, lose speed or even stop. Do not use it on tracks with kerbs.",
-        "pt-br": "Assoalho baixíssimo: toda vez que passa na zebra é provável que raspe, perca velocidade ou até pare. Não use em pistas com zebras."
-      },
-      "rank": 99,
-      "role": "allround",
-      "row": 203,
+      "row": 177,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
       "tier": "t1.5",
       "tires": "rally",
       "tunerIds": [
-        "caigou-yyy"
+        "caigou-yyy",
+        "noa-seako"
       ]
     },
     {
@@ -19502,95 +19239,9 @@
         "en": "Decent acceleration, average handling; fairly balanced.",
         "pt-br": "Aceleração boa, curvas medianas; bem equilibrado."
       },
-      "rank": 100,
+      "rank": 87,
       "role": "allround",
-      "row": 205,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t1.5",
-      "tires": "rally",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "2018-lotus-exige-cup-430",
-      "class": "S1",
-      "difficulty": "medium",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "55.6",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 55.6 车尾较重 车身动态有些难以预测 悬挂有点小毛病 高速弯很快",
-      "notesI18n": {
-        "en": "Heavy rear and hard-to-predict behaviour; the suspension has small flaws. Very fast in high-speed corners.",
-        "pt-br": "Traseira pesada e comportamento difícil de prever; a suspensão tem pequenos defeitos. Muito rápido nas curvas de alta."
-      },
-      "rank": 101,
-      "role": "allround",
-      "row": 207,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t1.5",
-      "tires": "rally",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "2010-pagani-zonda-cinque-roadster",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "55.7",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 55.7",
-      "notesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "rank": 102,
-      "role": "allround",
-      "row": 209,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t1.5",
-      "tires": "rally",
-      "tunerIds": [
-        "noa-miyako",
-        "k1z-howzer",
-        "letzelu"
-      ]
-    },
-    {
-      "carId": "1993-porsche-911-turbo-s-leichtbau",
-      "class": "S1",
-      "difficulty": "medium",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "55.9",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 55.9 神秘后置手感+神秘悬挂+刹不住 火箭车 典型的后置车思维 上限有一点 难度却不止一点",
-      "notesI18n": {
-        "en": "A mysterious rear-engine feel, a mysterious suspension and brakes that will not stop it: a rocket with typical rear-engine logic. A slightly higher ceiling, but much harder.",
-        "pt-br": "Motor traseiro misterioso, suspensão misteriosa e freio que não segura: um foguete com a lógica típica dos carros de motor traseiro. Teto um pouco mais alto, mas bem mais difícil."
-      },
-      "rank": 104,
-      "role": "power",
-      "row": 213,
+      "row": 179,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -19616,9 +19267,9 @@
         "en": "Decent acceleration, a little slow at the top end, very fast in corners with good aero.",
         "pt-br": "Aceleração razoável, um pouco lento em alta, muito rápido nas curvas e boa aerodinâmica."
       },
-      "rank": 105,
+      "rank": 88,
       "role": "allround",
-      "row": 215,
+      "row": 181,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -19629,7 +19280,7 @@
       ]
     },
     {
-      "carId": "2017-saleen-s7-lm",
+      "carId": "2022-acura-nsx-type-s",
       "class": "S1",
       "difficulty": "very-easy",
       "drivetrain": "AWD",
@@ -19639,196 +19290,38 @@
           "track": "Shirakawa"
         }
       ],
-      "notes": "白川 55.9 虽然没有拉力胎快 但是好开很多 后悬挂还是有小问题 不过好上手很多 更加均衡",
-      "notesI18n": {
-        "en": "Not as fast as the rally-tire version, but much easier; the rear suspension still has small issues. More balanced.",
-        "pt-br": "Não é tão rápido quanto a versão com pneus de rally, mas é muito mais fácil; a suspensão traseira ainda tem pequenos problemas. Mais equilibrado."
-      },
-      "rank": 106,
-      "role": "allround",
-      "row": 217,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t1.5",
-      "tires": "semi-slick",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "2017-saleen-s7-lm",
-      "class": "S1",
-      "difficulty": "medium",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "55.6",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 55.6 动力很强 空力较差 但是弯速尚可 适合冲刺 此车调校方法较为极端 虽然上限更高但是较难控制 车尾微滑 后悬挂有些不稳定 谨慎驾驶",
-      "notesI18n": {
-        "en": "Lots of power, weak aero, but acceptable cornering; good for sprints. An extreme tune: higher ceiling but hard to control, with a slightly loose rear and a somewhat unstable rear suspension. Drive carefully.",
-        "pt-br": "Muita potência, aerodinâmica fraca, mas curvas aceitáveis; bom para sprints. A tune é extrema: teto mais alto, porém difícil de controlar, com traseira levemente solta e suspensão traseira um pouco instável. Pilote com cuidado."
-      },
-      "rank": 107,
-      "role": "power",
-      "row": 219,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t1.5",
-      "tires": "rally",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "2013-srt-viper-gts",
-      "class": "S1",
-      "difficulty": "medium",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "55.6",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 55.6 空力差 操控一般 偏推头 加速不错 甲沟炎晚期 不能上路肩 尽量不跑带路肩的图 虽然上限有 但是弹飞的概率较大",
-      "notesI18n": {
-        "en": "Weak aero, average handling and understeers; accelerates well. It cannot take kerbs: avoid tracks with them, as the chance of being launched is high, despite the high ceiling.",
-        "pt-br": "Aerodinâmica fraca, curvas medianas e sai de frente; acelera bem. Não pode subir na zebra: evite pistas com zebras, porque a chance de ser arremessado é grande, apesar do teto alto."
-      },
-      "rank": 108,
-      "role": "allround",
-      "row": 221,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t1.5",
-      "tires": "semi-slick",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "2019-ginetta-g40-junior",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "rank": 109,
-      "role": "allround",
-      "row": 223,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t1.5",
-      "tires": "super-slick",
-      "tunerIds": [
-        "nismowm"
-      ]
-    },
-    {
-      "carId": "2019-ginetta-g40-junior",
-      "class": "S1",
-      "difficulty": "death",
-      "drivetrain": "RWD",
-      "rank": 110,
-      "role": "power",
-      "row": 225,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t1.5",
-      "tires": "drift",
-      "tunerIds": [
-        "msr-sam",
-        "osm-cinnabar"
-      ]
-    },
-    {
-      "carId": "1998-tvr-cerbera-speed-12",
-      "class": "S1",
-      "difficulty": "medium",
-      "drivetrain": "RWD",
-      "lapRefs": [
-        {
-          "time": "55.6",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川55.6 EZ Powerbuild 非常好控油 弯速快 但没什么后段",
-      "notesI18n": {
-        "en": "An easy powerbuild: very easy to modulate the throttle and fast in corners, but no top end.",
-        "pt-br": "Powerbuild fácil: muito fácil de dosar o acelerador e rápido nas curvas, mas sem fôlego em alta."
-      },
-      "rank": 111,
-      "role": "power",
-      "row": 227,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t1.5",
-      "tires": "drift",
-      "tunerIds": [
-        "lphanhan"
-      ]
-    },
-    {
-      "carId": "2013-audi-r8-coupe-v10-plus-5-2-fsi-quattro",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "56.2",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 56.2",
+      "notes": "白川55.9",
       "notesI18n": {
         "en": "",
         "pt-br": ""
       },
-      "rank": 112,
+      "rank": 89,
       "role": "allround",
-      "row": 230,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t2",
-      "tires": "semi-slick",
-      "tunerIds": [
-        "noa-miyako"
-      ]
-    },
-    {
-      "carId": "2023-audi-r8-coupe-v10-gt-rwd",
-      "class": "S1",
-      "difficulty": "medium",
-      "drivetrain": "RWD",
-      "lapRefs": [
-        {
-          "time": "56.2",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 56.2 比较全能 加速全段较好 阻力偏低 原厂外观与原厂驱动形式 注意出弯略微控油",
-      "notesI18n": {
-        "en": "Quite versatile, good acceleration throughout, low drag; stock looks and stock drivetrain. Ease the throttle slightly on corner exit.",
-        "pt-br": "Bem versátil, boa aceleração em toda a faixa, arrasto baixo; visual e tração de fábrica. Dose um pouco o acelerador na saída das curvas."
-      },
-      "rank": 113,
-      "role": "allround",
-      "row": 232,
+      "row": 184,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
       "tier": "t2",
       "tires": "rally",
       "tunerIds": [
-        "lphanhan"
+        "msr-sola"
+      ]
+    },
+    {
+      "carId": "2022-acura-nsx-type-s",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "rank": 90,
+      "role": "allround",
+      "row": 186,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t2",
+      "tires": "slick",
+      "tunerIds": [
+        "noa-miyako"
       ]
     },
     {
@@ -19838,46 +19331,74 @@
       "drivetrain": "AWD",
       "lapRefs": [
         {
-          "time": "56.2",
+          "time": "55.6",
           "track": "Shirakawa"
         }
       ],
-      "notes": "白川56.2 有那么一点推头，动力够用",
+      "notes": "白川55.6 加速很快 弯速不错 车尾略滑",
       "notesI18n": {
-        "en": "Understeers just a little; enough power.",
-        "pt-br": "Sai um pouquinho de frente; potência suficiente."
+        "en": "Strong acceleration, good in corners, a slightly loose rear.",
+        "pt-br": "Acelera muito, bom nas curvas, traseira levemente solta."
       },
-      "rank": 114,
+      "rank": 91,
       "role": "allround",
-      "row": 234,
+      "row": 188,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
       "tier": "t2",
-      "tires": "semi-slick",
+      "tires": "rally",
       "tunerIds": [
-        "msr-sola"
+        "caigou-yyy"
       ]
     },
     {
-      "carId": "2017-mercedes-amg-gt-r",
+      "carId": "2023-audi-r8-coupe-v10-gt-rwd",
       "class": "S1",
-      "difficulty": "medium",
+      "difficulty": "very-easy",
       "drivetrain": "AWD",
       "lapRefs": [
         {
-          "time": "56.2",
+          "time": "55.7",
           "track": "Shirakawa"
         }
       ],
-      "notes": "白川 56.2 拍照meta 原厂空力极低 操控不及格水平 加速还行 很推",
+      "notes": "白川55.7",
       "notesI18n": {
-        "en": "A photo meta: very low stock aero, failing handling, decent acceleration, heavy understeer.",
-        "pt-br": "Meta de foto: aerodinâmica de fábrica baixíssima, dirigibilidade reprovada, aceleração razoável, sai muito de frente."
+        "en": "",
+        "pt-br": ""
       },
-      "rank": 116,
+      "rank": 92,
       "role": "allround",
-      "row": 238,
+      "row": 190,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t2",
+      "tires": "rally",
+      "tunerIds": [
+        "letzelu"
+      ]
+    },
+    {
+      "carId": "2023-chevrolet-corvette-z06",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "55.7",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 55.7 拉力胎满动力8.4 V10 虽然四驱 但是马力极大低速弯仍需控油",
+      "notesI18n": {
+        "en": "Rally tires and full power on the 8.4 V10: even with all-wheel drive, the power is huge and needs throttle care in slow corners.",
+        "pt-br": "Pneus de rally e potência total no V10 8.4: mesmo com tração 4x4, a potência é enorme e pede cuidado com o acelerador nas curvas lentas."
+      },
+      "rank": 93,
+      "role": "power",
+      "row": 192,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -19885,184 +19406,7 @@
       "tires": "rally",
       "tunerIds": [
         "caigou-yyy",
-        "noa-miyako"
-      ]
-    },
-    {
-      "carId": "2022-maserati-mc20",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "56.1",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 56.1 MC20不是区!",
-      "notesI18n": {
-        "en": "Beats the MC20!",
-        "pt-br": "Supera o MC20!"
-      },
-      "rank": 117,
-      "role": "allround",
-      "row": 240,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t2",
-      "tires": "rally",
-      "tunerIds": [
-        "msr-sola",
-        "cirno1x",
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "2011-koenigsegg-agera",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "56.2",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 56.2 均衡车 面板碾压其他柯尼塞格 但是圈速却差不多",
-      "notesI18n": {
-        "en": "A balanced car: on paper it crushes the other Koenigseggs, but lap times are similar.",
-        "pt-br": "Carro equilibrado: nos números ele esmaga os outros Koenigsegg, mas o tempo de volta é parecido."
-      },
-      "rank": 118,
-      "role": "allround",
-      "row": 242,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t2",
-      "tires": "rally",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "2016-koenigsegg-regera",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "RWD",
-      "rank": 119,
-      "role": "allround",
-      "row": 244,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t2",
-      "tires": "drift",
-      "tunerIds": [
-        "noa-miyako"
-      ]
-    },
-    {
-      "carId": "2024-koenigsegg-gemera",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "56.3",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 56.3 加 前中一般 中后还行 拐全段还行 *拉力胎/跑车减重/全空思路",
-      "notesI18n": {
-        "en": "Average low and mid-range acceleration, decent top end; decent handling throughout. Rally tires, sport weight reduction and full aero.",
-        "pt-br": "Aceleração mediana em baixa e média e razoável em alta; curvas razoáveis em toda a faixa. Pneus de rally, redução de peso esportiva e aero completa."
-      },
-      "rank": 120,
-      "role": "allround",
-      "row": 246,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t2",
-      "tires": "rally",
-      "tunerIds": [
-        "msr-mian",
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "2015-koenigsegg-one-1",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "rank": 121,
-      "role": "allround",
-      "row": 248,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t2",
-      "tires": "rally",
-      "tunerIds": [
-        "noa-miyako"
-      ]
-    },
-    {
-      "carId": "2023-honda-civic-type-r",
-      "class": "S1",
-      "difficulty": "medium",
-      "drivetrain": "FWD",
-      "lapRefs": [
-        {
-          "time": "56.5",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川56.5 前驱街车独苗 比动力车有操控 比操控车有动力 但是意外地不慢",
-      "notesI18n": {
-        "en": "The only front-wheel-drive street car: better cornering than the power cars, more power than the handling cars, and surprisingly not slow.",
-        "pt-br": "O único carro de rua de tração dianteira: tem mais curva que os carros de potência e mais potência que os de curva, e surpreende por não ser lento."
-      },
-      "rank": 122,
-      "role": "allround",
-      "row": 250,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t2",
-      "tires": "semi-slick",
-      "tunerIds": [
-        "fuzzytexas81292"
-      ]
-    },
-    {
-      "carId": "1998-tvr-cerbera-speed-12",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "56.5",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 56.5 比较轮椅 略推头 看似标了操控 实则没有后段没招了",
-      "notesI18n": {
-        "en": "Very easy, understeers a little. It looks handling-focused, but with no top end it has nowhere to go.",
-        "pt-br": "Muito fácil, sai um pouco de frente. Parece voltado para curvas, mas sem fôlego em alta fica sem saída."
-      },
-      "rank": 123,
-      "role": "handling",
-      "row": 252,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t2",
-      "tires": "rally",
-      "tunerIds": [
-        "caigou-yyy"
+        "letzelu"
       ]
     },
     {
@@ -20081,9 +19425,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 124,
+      "rank": 94,
       "role": "allround",
-      "row": 254,
+      "row": 194,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -20091,112 +19435,6 @@
       "tires": "semi-slick",
       "tunerIds": [
         "noa-miyako"
-      ]
-    },
-    {
-      "carId": "2003-porsche-carrera-gt",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "56.1",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 56.1 手感还行 悬挂稳定性还可以",
-      "notesI18n": {
-        "en": "Decent feel, reasonably stable suspension.",
-        "pt-br": "Sensação razoável, suspensão razoavelmente estável."
-      },
-      "rank": 125,
-      "role": "allround",
-      "row": 256,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t2",
-      "tires": "rally",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "2023-porsche-911-gt3-rs",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "notes": "有两个调校，一个拉力胎一个半热熔（semi slicks），拉力胎快一点，半热熔是轨道车，都好开",
-      "notesI18n": {
-        "en": "Two tunes: one on rally tires, one on semi-slicks. The rally one is slightly faster; the semi-slick one is for tracks. Both are easy to drive.",
-        "pt-br": "Duas tunes: uma com pneus de rali e outra com semi-slick. A de rali é um pouco mais rápida; a semi-slick é para pista. As duas são fáceis de pilotar."
-      },
-      "rank": 127,
-      "role": "allround",
-      "row": 260,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t2",
-      "tires": "rally",
-      "tunerIds": [
-        "msr-sola"
-      ]
-    },
-    {
-      "carId": "2019-porsche-911-carrera-s",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "56.7",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川56.7，手感偏推，整体好控",
-      "notesI18n": {
-        "en": "Feels a bit understeery, but easy to control overall.",
-        "pt-br": "Sai um pouco de frente, mas no geral é fácil de controlar."
-      },
-      "rank": 128,
-      "role": "allround",
-      "row": 262,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t2",
-      "tires": "rally",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "2013-ferrari-458-speciale",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "56.3",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川56.3 加速极速不错 弯道一般 空力不平衡有点推头",
-      "notesI18n": {
-        "en": "Good acceleration and top speed, average in corners; unbalanced aero makes it understeer a bit.",
-        "pt-br": "Boa aceleração e velocidade máxima, curvas medianas; a aerodinâmica desequilibrada faz sair um pouco de frente."
-      },
-      "rank": 129,
-      "role": "allround",
-      "row": 264,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s1-road",
-      "tier": "t2",
-      "tires": "rally",
-      "tunerIds": [
-        "msr-sola"
       ]
     },
     {
@@ -20215,9 +19453,9 @@
         "en": "Weight reduction does not fit, average steering, no good engine swap; average power.",
         "pt-br": "Não cabe a redução de peso, direção mediana, sem bom motor para trocar; potência mediana."
       },
-      "rank": 130,
+      "rank": 95,
       "role": "allround",
-      "row": 266,
+      "row": 196,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -20243,9 +19481,9 @@
         "en": "Full aero on semi-slicks: can't go on grass, but handles wet track. Good feel.",
         "pt-br": "Aero completo e semi-slick: não pode ir para a grama, mas aguenta pista molhada. Boa sensação."
       },
-      "rank": 131,
+      "rank": 96,
       "role": "allround",
-      "row": 268,
+      "row": 198,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -20256,31 +19494,115 @@
       ]
     },
     {
-      "carId": "2009-ferrari-458-italia",
+      "carId": "2013-ferrari-laferrari",
       "class": "S1",
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "lapRefs": [
         {
-          "time": "56.1",
+          "time": "55.8",
           "track": "Shirakawa"
         }
       ],
-      "notes": "白川 56.1",
+      "notes": "白川 55.8 动力一般 但是阻力低 冲刺图不会很乏力 车尾有点甩",
       "notesI18n": {
-        "en": "",
-        "pt-br": ""
+        "en": "Average power, but low drag: it does not run out of breath on sprints. A slightly loose rear.",
+        "pt-br": "Potência mediana, mas arrasto baixo: não fica sem fôlego nos sprints. Traseira um pouco solta."
       },
-      "rank": 132,
+      "rank": 97,
       "role": "allround",
-      "row": 270,
+      "row": 200,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
       "tier": "t2",
-      "tires": "semi-slick",
+      "tires": "rally",
       "tunerIds": [
-        "noa-miyako"
+        "caigou-yyy"
+      ]
+    },
+    {
+      "carId": "2019-ferrari-488-pista",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "55.7",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 55.7 后段稍微低了一点 车尾低速有点甩",
+      "notesI18n": {
+        "en": "A little weak at the top end; the rear steps out a little in slow corners.",
+        "pt-br": "Um pouco fraco em alta; a traseira escapa um pouco nas lentas."
+      },
+      "rank": 98,
+      "role": "allround",
+      "row": 202,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t2",
+      "tires": "rally",
+      "tunerIds": [
+        "caigou-yyy"
+      ]
+    },
+    {
+      "carId": "2015-ferrari-488-gtb",
+      "class": "S1",
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "55.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 55.6 加速还行 后段快 操控勉强合格 车尾有点甩",
+      "notesI18n": {
+        "en": "Decent acceleration, quick at the top end; handling only acceptable, the rear steps out a little.",
+        "pt-br": "Aceleração razoável, rápido em alta; dirigibilidade apenas aceitável, a traseira escapa um pouco."
+      },
+      "rank": 99,
+      "role": "power",
+      "row": 204,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t2",
+      "tires": "rally",
+      "tunerIds": [
+        "caigou-yyy"
+      ]
+    },
+    {
+      "carId": "2020-ferrari-sf90-stradale",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "55.8",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 55.8 高速弯手感不错 低速足够灵活 可跑湿地",
+      "notesI18n": {
+        "en": "Good feel in fast corners, agile enough in slow ones; works in the wet.",
+        "pt-br": "Boa sensação nas curvas de alta, ágil o suficiente nas lentas; anda no molhado."
+      },
+      "rank": 100,
+      "role": "allround",
+      "row": 206,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t2",
+      "tires": "rally",
+      "tunerIds": [
+        "caigou-yyy"
       ]
     },
     {
@@ -20293,9 +19615,9 @@
         "en": "On par with the GR GT; playable, decent feel.",
         "pt-br": "No mesmo nível do GR GT; dá para jogar, sensação razoável."
       },
-      "rank": 133,
+      "rank": 101,
       "role": "allround",
-      "row": 272,
+      "row": 208,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -20303,6 +19625,137 @@
       "tires": "rally",
       "tunerIds": [
         "msr-sola"
+      ]
+    },
+    {
+      "carId": "2025-gr-gt-prototype",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "55.9",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川55.9 操控还行，加速极速一般，刹车非常好",
+      "notesI18n": {
+        "en": "Decent handling, average acceleration and top speed, excellent brakes.",
+        "pt-br": "Curvas razoáveis, aceleração e velocidade final medianas, freio excelente."
+      },
+      "rank": 102,
+      "role": "allround",
+      "row": 210,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t2",
+      "tires": "semi-slick",
+      "tunerIds": [
+        "msr-sola"
+      ]
+    },
+    {
+      "carId": "1984-honda-city-e-ii",
+      "class": "S1",
+      "difficulty": "hard",
+      "drivetrain": "FWD",
+      "lapRefs": [
+        {
+          "time": "55.9",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川55.9 圈图限定",
+      "rank": 103,
+      "role": "handling",
+      "row": 212,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t2",
+      "tires": "slick",
+      "tunerIds": [
+        "msr-sola"
+      ]
+    },
+    {
+      "carId": "1991-jaguar-sport-xjr-15",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "RWD",
+      "lapRefs": [
+        {
+          "time": "55.8",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 55.8",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 104,
+      "role": "allround",
+      "row": 214,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t2",
+      "tires": "street",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
+      "carId": "1991-jaguar-sport-xjr-15",
+      "class": "S1",
+      "difficulty": "medium",
+      "drivetrain": "RWD",
+      "rank": 105,
+      "role": "allround",
+      "row": 216,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t2",
+      "tires": "stock",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
+      "carId": "2016-koenigsegg-regera",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "RWD",
+      "rank": 106,
+      "role": "allround",
+      "row": 218,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t2",
+      "tires": "drift",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
+      "carId": "2015-koenigsegg-one-1",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "rank": 107,
+      "role": "allround",
+      "row": 220,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t2",
+      "tires": "rally",
+      "tunerIds": [
+        "noa-miyako"
       ]
     },
     {
@@ -20315,9 +19768,9 @@
         "en": "Also on par with the GR GT: good feel, turns well, average acceleration.",
         "pt-br": "Também no nível do GR GT: boa sensação, faz curva bem, aceleração na média."
       },
-      "rank": 134,
+      "rank": 108,
       "role": "allround",
-      "row": 274,
+      "row": 222,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -20343,9 +19796,9 @@
         "en": "On off-road tires it feels like a boat on dry land; very fast in corners, low drag and some top end.",
         "pt-br": "Com pneus off-road parece um barco em terra firme; muito rápido nas curvas, arrasto baixo e algum fôlego em alta."
       },
-      "rank": 135,
+      "rank": 109,
       "role": "handling",
-      "row": 276,
+      "row": 224,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -20356,20 +19809,337 @@
       ]
     },
     {
-      "carId": "2022-acura-nsx-type-s",
+      "carId": "2024-lamborghini-revuelto",
       "class": "S1",
       "difficulty": "very-easy",
       "drivetrain": "AWD",
-      "rank": 136,
-      "role": "allround",
-      "row": 278,
+      "lapRefs": [
+        {
+          "time": "55.8",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 55.8 空力很强 弯速快 但是阻力很高没后段 不要跑冲刺图",
+      "notesI18n": {
+        "en": "Lots of aero and fast in corners, but very high drag and no top end: do not use it on sprints.",
+        "pt-br": "Muita aerodinâmica e rápido nas curvas, mas arrasto altíssimo e sem fôlego em alta: não use em sprints."
+      },
+      "rank": 110,
+      "role": "handling",
+      "row": 226,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
       "tier": "t2",
-      "tires": "slick",
+      "tires": "rally",
+      "tunerIds": [
+        "caigou-yyy"
+      ]
+    },
+    {
+      "carId": "2013-lamborghini-veneno",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "55.8",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 55.8",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 111,
+      "role": "allround",
+      "row": 228,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t2",
+      "tires": "semi-slick",
       "tunerIds": [
         "noa-miyako"
+      ]
+    },
+    {
+      "carId": "2014-lamborghini-huracan-lp-610-4",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "55.7",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川55.7 手感特别好，上手简单，老牌强车",
+      "notesI18n": {
+        "en": "An excellent feel and easy to pick up: a long-standing strong car.",
+        "pt-br": "Sensação excelente e fácil de pegar a mão: um carro forte de longa data."
+      },
+      "rank": 113,
+      "role": "allround",
+      "row": 232,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t2",
+      "tires": "rally",
+      "tunerIds": [
+        "caigou-yyy",
+        "msr-sola"
+      ]
+    },
+    {
+      "carId": "2021-lamborghini-countach-lpi-800-4",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "55.7",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 55.7 手感很好 操作简单 高空力弯速很快 后段略差",
+      "notesI18n": {
+        "en": "Great feel and easy to drive; lots of aero and very fast in corners, a little weak at the top end.",
+        "pt-br": "Ótima sensação e fácil de pilotar; muita aerodinâmica e muito rápido nas curvas, um pouco fraco em alta."
+      },
+      "rank": 114,
+      "role": "allround",
+      "row": 234,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t2",
+      "tires": "semi-slick",
+      "tunerIds": [
+        "caigou-yyy",
+        "msr-sola"
+      ]
+    },
+    {
+      "carId": "2022-lamborghini-huracan-tecnica",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "55.9",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 55.9 底盘极低 每次压路肩都大概率卡底盘掉速甚至卡停 不要在有路肩的图开这车",
+      "notesI18n": {
+        "en": "Extremely low floor: every time it hits a kerb it will likely scrape, lose speed or even stop. Do not use it on tracks with kerbs.",
+        "pt-br": "Assoalho baixíssimo: toda vez que passa na zebra é provável que raspe, perca velocidade ou até pare. Não use em pistas com zebras."
+      },
+      "rank": 115,
+      "role": "allround",
+      "row": 236,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t2",
+      "tires": "rally",
+      "tunerIds": [
+        "caigou-yyy"
+      ]
+    },
+    {
+      "carId": "2018-lotus-exige-cup-430",
+      "class": "S1",
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "55.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 55.6 车尾较重 车身动态有些难以预测 悬挂有点小毛病 高速弯很快",
+      "notesI18n": {
+        "en": "Heavy rear and hard-to-predict behaviour; the suspension has small flaws. Very fast in high-speed corners.",
+        "pt-br": "Traseira pesada e comportamento difícil de prever; a suspensão tem pequenos defeitos. Muito rápido nas curvas de alta."
+      },
+      "rank": 116,
+      "role": "allround",
+      "row": 238,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t2",
+      "tires": "rally",
+      "tunerIds": [
+        "caigou-yyy"
+      ]
+    },
+    {
+      "carId": "1998-nissan-r390-gt1",
+      "class": "S1",
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "55.8",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川55.8 冲刺车，前中段加速快，空力差不怎么拐弯",
+      "notesI18n": {
+        "en": "A sprint car: strong low and mid-range acceleration, weak aero and barely turns.",
+        "pt-br": "Carro de sprint: acelera forte em baixa e média, aerodinâmica fraca e quase não faz curva."
+      },
+      "rank": 117,
+      "role": "allround",
+      "row": 240,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t2",
+      "tires": "rally",
+      "tunerIds": [
+        "msr-sola"
+      ]
+    },
+    {
+      "carId": "2010-pagani-zonda-cinque-roadster",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "55.7",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 55.7",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 118,
+      "role": "allround",
+      "row": 242,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t2",
+      "tires": "rally",
+      "tunerIds": [
+        "noa-miyako",
+        "k1z-howzer",
+        "letzelu"
+      ]
+    },
+    {
+      "carId": "1993-porsche-911-turbo-s-leichtbau",
+      "class": "S1",
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "55.9",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 55.9 神秘后置手感+神秘悬挂+刹不住 火箭车 典型的后置车思维 上限有一点 难度却不止一点",
+      "notesI18n": {
+        "en": "A mysterious rear-engine feel, a mysterious suspension and brakes that will not stop it: a rocket with typical rear-engine logic. A slightly higher ceiling, but much harder.",
+        "pt-br": "Motor traseiro misterioso, suspensão misteriosa e freio que não segura: um foguete com a lógica típica dos carros de motor traseiro. Teto um pouco mais alto, mas bem mais difícil."
+      },
+      "rank": 120,
+      "role": "power",
+      "row": 246,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t2",
+      "tires": "rally",
+      "tunerIds": [
+        "caigou-yyy"
+      ]
+    },
+    {
+      "carId": "2023-porsche-911-gt3-rs",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "notes": "有两个调校，一个拉力胎一个半热熔（semi slicks），拉力胎快一点，半热熔是轨道车，都好开",
+      "notesI18n": {
+        "en": "Two tunes: one on rally tires, one on semi-slicks. The rally one is slightly faster; the semi-slick one is for tracks. Both are easy to drive.",
+        "pt-br": "Duas tunes: uma com pneus de rali e outra com semi-slick. A de rali é um pouco mais rápida; a semi-slick é para pista. As duas são fáceis de pilotar."
+      },
+      "rank": 121,
+      "role": "allround",
+      "row": 248,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t2",
+      "tires": "rally",
+      "tunerIds": [
+        "msr-sola"
+      ]
+    },
+    {
+      "carId": "2017-saleen-s7-lm",
+      "class": "S1",
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "55.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 55.6 动力很强 空力较差 但是弯速尚可 适合冲刺 此车调校方法较为极端 虽然上限更高但是较难控制 车尾微滑 后悬挂有些不稳定 谨慎驾驶",
+      "notesI18n": {
+        "en": "Lots of power, weak aero, but acceptable cornering; good for sprints. An extreme tune: higher ceiling but hard to control, with a slightly loose rear and a somewhat unstable rear suspension. Drive carefully.",
+        "pt-br": "Muita potência, aerodinâmica fraca, mas curvas aceitáveis; bom para sprints. A tune é extrema: teto mais alto, porém difícil de controlar, com traseira levemente solta e suspensão traseira um pouco instável. Pilote com cuidado."
+      },
+      "rank": 122,
+      "role": "power",
+      "row": 250,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t2",
+      "tires": "rally",
+      "tunerIds": [
+        "caigou-yyy"
+      ]
+    },
+    {
+      "carId": "2017-saleen-s7-lm",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "55.9",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 55.9 虽然没有拉力胎快 但是好开很多 后悬挂还是有小问题 不过好上手很多 更加均衡",
+      "notesI18n": {
+        "en": "Not as fast as the rally-tire version, but much easier; the rear suspension still has small issues. More balanced.",
+        "pt-br": "Não é tão rápido quanto a versão com pneus de rally, mas é muito mais fácil; a suspensão traseira ainda tem pequenos problemas. Mais equilibrado."
+      },
+      "rank": 123,
+      "role": "allround",
+      "row": 252,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t2",
+      "tires": "semi-slick",
+      "tunerIds": [
+        "caigou-yyy"
       ]
     },
     {
@@ -20377,9 +20147,9 @@
       "class": "S1",
       "difficulty": "hard",
       "drivetrain": "RWD",
-      "rank": 137,
+      "rank": 124,
       "role": "power",
-      "row": 280,
+      "row": 254,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -20390,20 +20160,284 @@
       ]
     },
     {
-      "carId": "1991-jaguar-sport-xjr-15",
+      "carId": "2013-srt-viper-gts",
       "class": "S1",
       "difficulty": "medium",
-      "drivetrain": "RWD",
-      "rank": 138,
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "55.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 55.6 空力差 操控一般 偏推头 加速不错 甲沟炎晚期 不能上路肩 尽量不跑带路肩的图 虽然上限有 但是弹飞的概率较大",
+      "notesI18n": {
+        "en": "Weak aero, average handling and understeers; accelerates well. It cannot take kerbs: avoid tracks with them, as the chance of being launched is high, despite the high ceiling.",
+        "pt-br": "Aerodinâmica fraca, curvas medianas e sai de frente; acelera bem. Não pode subir na zebra: evite pistas com zebras, porque a chance de ser arremessado é grande, apesar do teto alto."
+      },
+      "rank": 125,
       "role": "allround",
-      "row": 282,
+      "row": 256,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
       "tier": "t2",
-      "tires": "stock",
+      "tires": "semi-slick",
+      "tunerIds": [
+        "caigou-yyy"
+      ]
+    },
+    {
+      "carId": "1998-tvr-cerbera-speed-12",
+      "class": "S1",
+      "difficulty": "medium",
+      "drivetrain": "RWD",
+      "lapRefs": [
+        {
+          "time": "55.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川55.6 EZ Powerbuild 非常好控油 弯速快 但没什么后段",
+      "notesI18n": {
+        "en": "An easy powerbuild: very easy to modulate the throttle and fast in corners, but no top end.",
+        "pt-br": "Powerbuild fácil: muito fácil de dosar o acelerador e rápido nas curvas, mas sem fôlego em alta."
+      },
+      "rank": 126,
+      "role": "power",
+      "row": 258,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t2",
+      "tires": "drift",
+      "tunerIds": [
+        "lphanhan"
+      ]
+    },
+    {
+      "carId": "2013-audi-r8-coupe-v10-plus-5-2-fsi-quattro",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "56.2",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 56.2",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 127,
+      "role": "allround",
+      "row": 261,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t3",
+      "tires": "semi-slick",
       "tunerIds": [
         "noa-miyako"
+      ]
+    },
+    {
+      "carId": "2023-audi-r8-coupe-v10-gt-rwd",
+      "class": "S1",
+      "difficulty": "medium",
+      "drivetrain": "RWD",
+      "lapRefs": [
+        {
+          "time": "56.2",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 56.2 比较全能 加速全段较好 阻力偏低 原厂外观与原厂驱动形式 注意出弯略微控油",
+      "notesI18n": {
+        "en": "Quite versatile, good acceleration throughout, low drag; stock looks and stock drivetrain. Ease the throttle slightly on corner exit.",
+        "pt-br": "Bem versátil, boa aceleração em toda a faixa, arrasto baixo; visual e tração de fábrica. Dose um pouco o acelerador na saída das curvas."
+      },
+      "rank": 128,
+      "role": "allround",
+      "row": 263,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t3",
+      "tires": "rally",
+      "tunerIds": [
+        "lphanhan"
+      ]
+    },
+    {
+      "carId": "2020-audi-r8-v10-performance",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "56.2",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川56.2 有那么一点推头，动力够用",
+      "notesI18n": {
+        "en": "Understeers just a little; enough power.",
+        "pt-br": "Sai um pouquinho de frente; potência suficiente."
+      },
+      "rank": 129,
+      "role": "allround",
+      "row": 265,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t3",
+      "tires": "semi-slick",
+      "tunerIds": [
+        "msr-sola"
+      ]
+    },
+    {
+      "carId": "2009-ferrari-458-italia",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "56.1",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 56.1",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 130,
+      "role": "allround",
+      "row": 267,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t3",
+      "tires": "semi-slick",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
+      "carId": "2013-ferrari-458-speciale",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "56.3",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川56.3 加速极速不错 弯道一般 空力不平衡有点推头",
+      "notesI18n": {
+        "en": "Good acceleration and top speed, average in corners; unbalanced aero makes it understeer a bit.",
+        "pt-br": "Boa aceleração e velocidade máxima, curvas medianas; a aerodinâmica desequilibrada faz sair um pouco de frente."
+      },
+      "rank": 131,
+      "role": "allround",
+      "row": 269,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t3",
+      "tires": "rally",
+      "tunerIds": [
+        "msr-sola"
+      ]
+    },
+    {
+      "carId": "2023-honda-civic-type-r",
+      "class": "S1",
+      "difficulty": "medium",
+      "drivetrain": "FWD",
+      "lapRefs": [
+        {
+          "time": "56.5",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川56.5 前驱街车独苗 比动力车有操控 比操控车有动力 但是意外地不慢",
+      "notesI18n": {
+        "en": "The only front-wheel-drive street car: better cornering than the power cars, more power than the handling cars, and surprisingly not slow.",
+        "pt-br": "O único carro de rua de tração dianteira: tem mais curva que os carros de potência e mais potência que os de curva, e surpreende por não ser lento."
+      },
+      "rank": 132,
+      "role": "allround",
+      "row": 271,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t3",
+      "tires": "semi-slick",
+      "tunerIds": [
+        "fuzzytexas81292"
+      ]
+    },
+    {
+      "carId": "2011-koenigsegg-agera",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "56.2",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 56.2 均衡车 面板碾压其他柯尼塞格 但是圈速却差不多",
+      "notesI18n": {
+        "en": "A balanced car: on paper it crushes the other Koenigseggs, but lap times are similar.",
+        "pt-br": "Carro equilibrado: nos números ele esmaga os outros Koenigsegg, mas o tempo de volta é parecido."
+      },
+      "rank": 133,
+      "role": "allround",
+      "row": 273,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t3",
+      "tires": "rally",
+      "tunerIds": [
+        "caigou-yyy"
+      ]
+    },
+    {
+      "carId": "2024-koenigsegg-gemera",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "56.3",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 56.3 加 前中一般 中后还行 拐全段还行 *拉力胎/跑车减重/全空思路",
+      "notesI18n": {
+        "en": "Average low and mid-range acceleration, decent top end; decent handling throughout. Rally tires, sport weight reduction and full aero.",
+        "pt-br": "Aceleração mediana em baixa e média e razoável em alta; curvas razoáveis em toda a faixa. Pneus de rally, redução de peso esportiva e aero completa."
+      },
+      "rank": 134,
+      "role": "allround",
+      "row": 275,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t3",
+      "tires": "rally",
+      "tunerIds": [
+        "msr-mian",
+        "caigou-yyy"
       ]
     },
     {
@@ -20416,9 +20450,9 @@
         "en": "Good at everything, just slow.",
         "pt-br": "Bom em tudo, só é lento."
       },
-      "rank": 139,
+      "rank": 135,
       "role": "allround",
-      "row": 285,
+      "row": 277,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s1-road",
@@ -20429,32 +20463,146 @@
       ]
     },
     {
-      "carId": "2008-mazda-furai",
-      "class": "S2",
+      "carId": "2017-mercedes-amg-gt-r",
+      "class": "S1",
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "56.2",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 56.2 拍照meta 原厂空力极低 操控不及格水平 加速还行 很推",
+      "notesI18n": {
+        "en": "A photo meta: very low stock aero, failing handling, decent acceleration, heavy understeer.",
+        "pt-br": "Meta de foto: aerodinâmica de fábrica baixíssima, dirigibilidade reprovada, aceleração razoável, sai muito de frente."
+      },
+      "rank": 137,
+      "role": "allround",
+      "row": 281,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t3",
+      "tires": "rally",
+      "tunerIds": [
+        "caigou-yyy",
+        "noa-miyako"
+      ]
+    },
+    {
+      "carId": "2022-maserati-mc20",
+      "class": "S1",
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "lapRefs": [
         {
-          "time": "47.2",
+          "time": "56.1",
           "track": "Shirakawa"
         }
       ],
-      "notes": "白川47.2 灵活四驱操控车",
+      "notes": "白川 56.1 MC20不是区!",
       "notesI18n": {
-        "en": "Nimble AWD handling car.",
-        "pt-br": "Tração integral ágil, voltada para curvas."
+        "en": "Beats the MC20!",
+        "pt-br": "Supera o MC20!"
       },
-      "rank": 1,
-      "role": "handling",
-      "row": 3,
+      "rank": 138,
+      "role": "allround",
+      "row": 283,
       "sourceId": "noa-miyako",
       "surface": "road",
-      "tab": "s2-road",
-      "tier": "meta-plus",
-      "tires": "super-slick",
+      "tab": "s1-road",
+      "tier": "t3",
+      "tires": "rally",
       "tunerIds": [
-        "caigou-yyy",
-        "letzelu"
+        "msr-sola",
+        "cirno1x",
+        "caigou-yyy"
+      ]
+    },
+    {
+      "carId": "2003-porsche-carrera-gt",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "56.1",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 56.1 手感还行 悬挂稳定性还可以",
+      "notesI18n": {
+        "en": "Decent feel, reasonably stable suspension.",
+        "pt-br": "Sensação razoável, suspensão razoavelmente estável."
+      },
+      "rank": 140,
+      "role": "allround",
+      "row": 287,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t3",
+      "tires": "rally",
+      "tunerIds": [
+        "caigou-yyy"
+      ]
+    },
+    {
+      "carId": "2019-porsche-911-carrera-s",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "56.7",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川56.7，手感偏推，整体好控",
+      "notesI18n": {
+        "en": "Feels a bit understeery, but easy to control overall.",
+        "pt-br": "Sai um pouco de frente, mas no geral é fácil de controlar."
+      },
+      "rank": 141,
+      "role": "allround",
+      "row": 289,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t3",
+      "tires": "rally",
+      "tunerIds": [
+        "caigou-yyy"
+      ]
+    },
+    {
+      "carId": "1998-tvr-cerbera-speed-12",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "56.5",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 56.5 比较轮椅 略推头 看似标了操控 实则没有后段没招了",
+      "notesI18n": {
+        "en": "Very easy, understeers a little. It looks handling-focused, but with no top end it has nowhere to go.",
+        "pt-br": "Muito fácil, sai um pouco de frente. Parece voltado para curvas, mas sem fôlego em alta fica sem saída."
+      },
+      "rank": 142,
+      "role": "handling",
+      "row": 291,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s1-road",
+      "tier": "t3",
+      "tires": "rally",
+      "tunerIds": [
+        "caigou-yyy"
       ]
     },
     {
@@ -20587,28 +20735,6 @@
       ]
     },
     {
-      "carId": "2013-wuling-sunshine-s-forza-edition",
-      "class": "S2",
-      "difficulty": "death",
-      "drivetrain": "RWD",
-      "notes": "萨埵世界纪录",
-      "notesI18n": {
-        "en": "World record at Satta.",
-        "pt-br": "Recorde mundial em Satta."
-      },
-      "rank": 8,
-      "role": "power",
-      "row": 18,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s2-road",
-      "tier": "meta",
-      "tires": "drift",
-      "tunerIds": [
-        "vsm-huon"
-      ]
-    },
-    {
       "carId": "1990-honda-19-101-motorsport-crx-wtac",
       "class": "S2",
       "difficulty": "very-easy",
@@ -20618,9 +20744,9 @@
         "en": "World record at Shimoyama and Edamame. Short tracks only.",
         "pt-br": "Recorde mundial em Shimoyama e em Edamame. Só para pistas curtas."
       },
-      "rank": 9,
+      "rank": 7,
       "role": "handling",
-      "row": 20,
+      "row": 16,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s2-road",
@@ -20629,6 +20755,57 @@
       "tunerIds": [
         "by-jeeqz",
         "trviis"
+      ]
+    },
+    {
+      "carId": "2008-mazda-furai",
+      "class": "S2",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "47.2",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川47.2 灵活四驱操控车",
+      "notesI18n": {
+        "en": "Nimble AWD handling car.",
+        "pt-br": "Tração integral ágil, voltada para curvas."
+      },
+      "rank": 8,
+      "role": "handling",
+      "row": 18,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s2-road",
+      "tier": "meta",
+      "tires": "super-slick",
+      "tunerIds": [
+        "caigou-yyy",
+        "letzelu"
+      ]
+    },
+    {
+      "carId": "2013-wuling-sunshine-s-forza-edition",
+      "class": "S2",
+      "difficulty": "death",
+      "drivetrain": "RWD",
+      "notes": "萨埵世界纪录",
+      "notesI18n": {
+        "en": "World record at Satta.",
+        "pt-br": "Recorde mundial em Satta."
+      },
+      "rank": 9,
+      "role": "power",
+      "row": 20,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s2-road",
+      "tier": "meta",
+      "tires": "drift",
+      "tunerIds": [
+        "vsm-huon"
       ]
     },
     {
@@ -21126,34 +21303,6 @@
       ]
     },
     {
-      "carId": "2013-mclaren-p1",
-      "class": "S2",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "50.9",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川 50.9 加，前中段一般，中后段一般 拐，还行",
-      "notesI18n": {
-        "en": "Average acceleration throughout, decent cornering.",
-        "pt-br": "Aceleração mediana em toda a faixa, curvas razoáveis."
-      },
-      "rank": 34,
-      "role": "allround",
-      "row": 74,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "s2-road",
-      "tier": "t3",
-      "tires": "super-slick",
-      "tunerIds": [
-        "msr-mian"
-      ]
-    },
-    {
       "carId": "2016-aston-martin-vulcan",
       "class": "S2",
       "difficulty": "very-easy",
@@ -21169,9 +21318,9 @@
         "en": "A relic of a bygone era.",
         "pt-br": "Uma relíquia de outra época."
       },
-      "rank": 35,
+      "rank": 33,
       "role": "handling",
-      "row": 76,
+      "row": 72,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "s2-road",
@@ -21179,6 +21328,34 @@
       "tires": "slick",
       "tunerIds": [
         "msr-sola"
+      ]
+    },
+    {
+      "carId": "2013-mclaren-p1",
+      "class": "S2",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "50.9",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 50.9 加，前中段一般，中后段一般 拐，还行",
+      "notesI18n": {
+        "en": "Average acceleration throughout, decent cornering.",
+        "pt-br": "Aceleração mediana em toda a faixa, curvas razoáveis."
+      },
+      "rank": 35,
+      "role": "allround",
+      "row": 76,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "s2-road",
+      "tier": "t3",
+      "tires": "super-slick",
+      "tunerIds": [
+        "msr-mian"
       ]
     },
     {

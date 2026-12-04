@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T18:13:09.672Z",
+  "generatedAt": "2026-12-04T09:42:53.620Z",
   "items": [
     {
       "carId": "1932-ford-de-luxe-five-window-coupe",
@@ -42,6 +42,26 @@
       "tuneId": "nc-e99b5a84b2"
     },
     {
+      "carId": "1992-ford-escort-rs-cosworth",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s07-autumn--championship--ford-runner",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.62,
+      "seasonId": "s07-autumn",
+      "tuneId": "nc-dc08d6b9ee"
+    },
+    {
       "carId": "2017-ford-focus-rs",
       "category": "off-meta",
       "confidence": 0.8,
@@ -62,24 +82,27 @@
       "tuneId": "nc-cb37e26af0"
     },
     {
-      "carId": "1968-ford-mustang-gt-2-2-fastback",
-      "category": "off-meta",
+      "carId": "1992-ford-escort-rs-cosworth",
+      "category": "purist",
       "confidence": 0.8,
       "eventId": "s07-autumn--championship--ford-runner",
       "needsGamertagSearch": true,
       "origin": "rules",
       "reasons": [
         {
-          "key": "reason.tierCredited",
+          "key": "reason.tier",
           "params": {
             "source": "noa-miyako",
             "tier": "t1"
           }
+        },
+        {
+          "key": "reason.purist"
         }
       ],
-      "score": 0.62,
+      "score": 0.571,
       "seasonId": "s07-autumn",
-      "tuneId": "nc-1b505e129d"
+      "tuneId": "nc-eedece614a"
     },
     {
       "carId": "1957-ford-thunderbird",
@@ -103,29 +126,6 @@
       "score": 0.477,
       "seasonId": "s07-autumn",
       "tuneId": "nc-dffa78cf19"
-    },
-    {
-      "carId": "2003-ford-focus-rs",
-      "category": "purist",
-      "confidence": 0.8,
-      "eventId": "s07-autumn--championship--ford-runner",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tier",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1.5"
-          }
-        },
-        {
-          "key": "reason.purist"
-        }
-      ],
-      "score": 0.475,
-      "seasonId": "s07-autumn",
-      "tuneId": "nc-314ae492d4"
     },
     {
       "carId": "2004-subaru-impreza-wrx-sti",

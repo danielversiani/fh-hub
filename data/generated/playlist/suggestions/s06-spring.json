@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T02:10:30.458Z",
+  "generatedAt": "2026-12-04T09:42:53.620Z",
   "items": [
     {
       "carId": "2004-maserati-mc12",
@@ -125,26 +125,6 @@
       "tuneId": "nc-cdee0a8e42"
     },
     {
-      "carId": "1993-mclaren-f1",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s06-spring--championship--dockside-drive",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.62,
-      "seasonId": "s06-spring",
-      "tuneId": "nc-2eaa89c2ce"
-    },
-    {
       "carId": "1998-mercedes-benz-amg-clk-gtr",
       "category": "off-meta",
       "confidence": 0.8,
@@ -163,6 +143,26 @@
       "score": 0.62,
       "seasonId": "s06-spring",
       "tuneId": "nc-1137f2e45f"
+    },
+    {
+      "carId": "1984-de-tomaso-pantera-gt5",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s06-spring--championship--dockside-drive",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.526,
+      "seasonId": "s06-spring",
+      "tuneId": "nc-a95c976025"
     },
     {
       "carId": "2004-maserati-mc12",

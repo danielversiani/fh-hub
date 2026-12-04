@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T19:21:38.881Z",
+  "generatedAt": "2026-12-04T09:42:53.620Z",
   "items": [
     {
       "carId": "1984-honda-city-e-ii",
@@ -81,7 +81,7 @@
       ],
       "score": 0.751,
       "seasonId": "s07-summer",
-      "tuneId": "nc-7027e46016"
+      "tuneId": "nc-40fc367eed"
     },
     {
       "carId": "1990-alfa-romeo-se-048sp",
@@ -345,9 +345,9 @@
       "tuneId": "nc-242b1eca36"
     },
     {
-      "carId": "2022-ferrari-296-gtb",
+      "carId": "2019-ferrari-f8-tributo",
       "category": "off-meta",
-      "confidence": 0.95,
+      "confidence": 0.8,
       "eventId": "s07-summer--championship--paint-the-town-red",
       "origin": "rules",
       "reasons": [
@@ -355,21 +355,13 @@
           "key": "reason.tierCredited",
           "params": {
             "source": "noa-miyako",
-            "tier": "t1"
-          }
-        },
-        {
-          "key": "reason.laptime",
-          "params": {
-            "class": "S1",
-            "rank": 28,
-            "track": "Shirakawa"
+            "tier": "t1.5"
           }
         }
       ],
-      "score": 0.585,
+      "score": 0.57,
       "seasonId": "s07-summer",
-      "tuneId": "sc-866658295"
+      "tuneId": "sc-370574019"
     },
     {
       "carId": "2009-ferrari-458-italia",
@@ -383,14 +375,14 @@
           "key": "reason.tier",
           "params": {
             "source": "noa-miyako",
-            "tier": "t2"
+            "tier": "t3"
           }
         },
         {
           "key": "reason.purist"
         }
       ],
-      "score": 0.511,
+      "score": 0.466,
       "seasonId": "s07-summer",
       "tuneId": "nc-acd3c1dffc"
     },
@@ -605,26 +597,6 @@
       "tuneId": "nc-35ff69d002"
     },
     {
-      "carId": "1994-subaru-vivio-rx-r",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s07-summer--horizon-life-the-trial--domestic-dash",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1.5"
-          }
-        }
-      ],
-      "score": 0.582,
-      "seasonId": "s07-summer",
-      "tuneId": "nc-5ab4890eaf"
-    },
-    {
       "carId": "1991-toyota-sera",
       "category": "off-meta",
       "confidence": 0.8,
@@ -643,6 +615,26 @@
       "score": 0.451,
       "seasonId": "s07-summer",
       "tuneId": "nc-379c3134a5"
+    },
+    {
+      "carId": "1994-subaru-vivio-rx-r",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s07-summer--horizon-life-the-trial--domestic-dash",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t2"
+          }
+        }
+      ],
+      "score": 0.545,
+      "seasonId": "s07-summer",
+      "tuneId": "nc-5ab4890eaf"
     },
     {
       "carId": "1991-honda-beat",
