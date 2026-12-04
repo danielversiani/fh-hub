@@ -12,7 +12,7 @@ const COLUMNS = [
 ] as const;
 
 /** Every string in the payload, used to find the "live season" sentence wherever it lives. */
-function collectStrings(node: unknown, out: string[] = []): string[] {
+export function collectStrings(node: unknown, out: string[] = []): string[] {
   if (typeof node === 'string') out.push(node);
   else if (Array.isArray(node)) node.forEach((n) => collectStrings(n, out));
   else if (node !== null && typeof node === 'object') {

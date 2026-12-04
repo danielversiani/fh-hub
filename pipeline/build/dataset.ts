@@ -24,6 +24,7 @@ import { parseRoute, RequirementParser } from '../normalize/requirement';
 import { TunerRegistry, type TunerIdentity } from '../normalize/tuners';
 import { magnitude } from './highlights';
 import { placeEventPicks, type ResolvedPick } from './event-picks';
+import { buildBackupWeeks } from './playlist-backups';
 import { CAR_CLASSES, Drivetrain, Rarity, Surface } from '../schema/enums';
 import type {
   BrainAfkRule,
@@ -685,6 +686,23 @@ export function buildDataset(results: readonly SourceResult[], manual: ManualDat
       }
     }
   }
+
+  // Weeks the official table does not have yet, from backup sources (ADR-0027).
+  const backups = buildBackupWeeks({
+    seasons,
+    events,
+    series: ordered.flatMap(({ source, output }) =>
+      output.playlistSeries.map((series) => ({ sourceId: source.id, series })),
+    ),
+    backupEvents: ordered.flatMap(({ source, output }) =>
+      output.backupEvents.map((event) => ({ sourceId: source.id, event })),
+    ),
+    requirements,
+  });
+  seasons.push(...backups.seasons);
+  events.push(...backups.events);
+  for (const d of backups.diffs) review.add('backup-diff', d.sourceId, d.raw);
+  for (const u of backups.unparsed) review.add('unparsed-requirement', u.sourceId, u.raw);
 
   // Challenges of the live series still missing a Portuguese text: listed for translation.
   const liveSeries = seasons.find((s) => s.current)?.seriesId;

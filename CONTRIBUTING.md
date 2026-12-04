@@ -19,7 +19,7 @@
 | `pnpm fixtures:update [--source=a,b]` | Baixa amostras novas das fontes para os testes |
 | `pnpm test` | Testes (Vitest): parsers, identificação de carros, adaptadores sobre fixtures, montagem do dataset, i18n |
 | `pnpm validate` | Valida `sources.yaml`, dados manuais, dados gerados e chaves de i18n |
-| `pnpm playlist:watch [--now=<data ISO>]` | Diz se o sync agendado está de vigia pela semana nova da playlist (`watch`) ou não (`idle`), e por quê ([RUNBOOK §1b](docs/RUNBOOK.md#1b-a-playlist-nova-não-apareceu-no-site)) |
+| `pnpm playlist:watch [--now=<data ISO>]` | Diz o que o sync agendado faz pela semana nova da playlist: `watch` (perto da virada), `late` (atrasada ou só provisória: lê também as reservas) ou `idle`, e por quê ([RUNBOOK §1b](docs/RUNBOOK.md#1b-a-playlist-nova-não-apareceu-no-site)) |
 | `pnpm lint` / `pnpm typecheck` / `pnpm format` | Qualidade, tipos e formatação |
 | `pnpm build` | Gera o site estático em `dist/` |
 

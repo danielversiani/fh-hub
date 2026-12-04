@@ -15,7 +15,7 @@ Eles explicam o *porquê* do projeto ser como é. Ver [ADR-0001](0001-registrar-
 | [0006](0006-identidade-canonica.md) | Identidade canônica de carros, tunadores e tunes | Aceita |
 | [0007](0007-i18n.md) | PT-BR + EN com rotas por idioma | Aceita |
 | [0008](0008-curadoria-regras-e-ia.md) | Curadoria por regras + camada de IA via Pull Request | Aceita |
-| [0009](0009-playlist-fonte-oficial.md) | Festival Playlist a partir da fonte oficial, com curadoria própria | Aceita |
+| [0009](0009-playlist-fonte-oficial.md) | Festival Playlist a partir da fonte oficial, com curadoria própria | Aceita (substituída em parte por 0027) |
 | [0010](0010-politica-de-fontes.md) | Política de fontes: crédito, autorização e remoção | Substituída em parte por 0016 |
 | [0011](0011-idioma-docs-e-codigo.md) | Documentação em PT-BR, código em inglês | Aceita |
 | [0012](0012-hospedagem-cloudflare-pages.md) | Hospedagem no Cloudflare Pages com deploy limitado | Aceita |
@@ -33,6 +33,7 @@ Eles explicam o *porquê* do projeto ser como é. Ver [ADR-0001](0001-registrar-
 | [0024](0024-secao-de-guias-para-iniciantes.md) | Seção de Guias: a trilha que o jogo não dá ao iniciante | Aceita |
 | [0025](0025-app-de-overlays-no-jogo.md) | Criar o app Forza Paddock para Windows, com overlays sobre o jogo | Aceita |
 | [0026](0026-gatilhos-e-vibracao-do-dualsense.md) | Controlar os gatilhos e a vibração do DualSense direto pelo app | Aceita |
+| [0027](0027-reservas-da-playlist.md) | Usar fontes de reserva para a playlist quando a oficial atrasa ou falha | Aceita |
 
 ## Como escrever um novo ADR
 

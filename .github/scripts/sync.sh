@@ -5,7 +5,9 @@
 # 2. While the next weekly playlist is due or late (`pnpm playlist:watch`), the run stays up:
 #    it reads forza.net's playlist every 30 min and repeats the full sync every 2 h. GitHub
 #    starts the hourly schedule only a few times a day (8 h apart on average, sometimes 20+ h),
-#    which kept a new week off the site for a day (RUNBOOK §1b).
+#    which kept a new week off the site for a day (RUNBOOK §1b). Once the week is late, the
+#    30-min passes also read the backups that fill it in provisionally (ADR-0027); the watch
+#    goes on until forza.net's own table has the week.
 # 3. Close to the job's time limit, if the week is still pending, it starts the next run itself.
 set -euo pipefail
 
@@ -61,19 +63,31 @@ pass "$SOURCES"
 # A manual run for chosen sources, or on another branch, does a single pass.
 if [ -n "$SOURCES" ] || [ "$BRANCH" != main ]; then exit "$failed"; fi
 
+# idle, watch or late (the reason goes to the log); a failure counts as idle.
+watch_state() { pnpm -s playlist:watch || echo idle; }
+# What a 30-min pass reads: the official table, plus the backups once the week is late.
+WATCH_SOURCES=forza-playlist
+LATE_SOURCES=forza-playlist,forza-series,logikj-playlist
+
 last_full=$(date +%s)
-while [ "$(pnpm -s playlist:watch)" = watch ]; do
+state=$(watch_state)
+while [ "$state" = watch ] || [ "$state" = late ]; do
   if (($(date +%s) - started + PLAYLIST_EVERY > BUDGET)); then
     echo "The next playlist week is still pending: starting the next run."
     gh workflow run sync.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
     break
   fi
   sleep "$PLAYLIST_EVERY"
+  # The week may have turned over while sleeping.
+  state=$(watch_state)
   if (($(date +%s) - last_full >= FULL_EVERY)); then
     pass ''
     last_full=$(date +%s)
-  else
-    pass forza-playlist
+  elif [ "$state" = late ]; then
+    pass "$LATE_SOURCES"
+  elif [ "$state" = watch ]; then
+    pass "$WATCH_SOURCES"
   fi
+  state=$(watch_state)
 done
 exit "$failed"

@@ -206,7 +206,12 @@ BrainAfkRule  { carId; class?; surface?; tuner?: string; brainAfk: boolean }   /
 ### PlaylistSeason e PlaylistEvent
 ```ts
 PlaylistSeason { id: string /* "s07-summer" */; series: number; seriesName: string /* "City Life" */;
-                 season: "spring"|"summer"|"autumn"|"winter"; startsAt: string; endsAt: string }
+                 season: "spring"|"summer"|"autumn"|"winter"; startsOn?: string; endsOn?: string;
+                 datesDerived: boolean; current: boolean;
+                 // Semana que a tabela oficial ainda não tem, montada com fontes de reserva
+                 // (ADR-0027): de onde vieram as datas (o artigo da série) e os eventos (a aba de
+                 // LogikJ). Some quando o forza.net publica a semana.
+                 backup?: { dates?: string /* "forza-series" */; events?: string /* "logikj-playlist" */ } }
 
 PlaylistEvent {
   id: string                 // "<season-id>--<slug tipo + nome>"
@@ -300,6 +305,7 @@ O mesmo conjunto de arquivos existe em dois lugares: `data/generated/` (público
 Filas de revisão (`data/review/` e `.cache/preview/review/`):
 - `unmatched-cars.json`: nomes de carro que não casaram com a lista mestre;
 - `unparsed-requirements.json`: restrições da playlist que o interpretador não entendeu;
+- `playlist-backup-diff.json`: onde uma fonte de reserva da playlist discorda da tabela oficial, nas semanas que as duas têm: nome, restrição, datas, evento a mais ou a menos ([ADR-0027](adr/0027-reservas-da-playlist.md));
 - `unknown-values.json`: pneus desconhecidos, tempos ilegíveis, share code ligado a dois carros diferentes.
 
 Snapshots ("último dado bom", um por fonte): `data/snapshots/<source-id>.json` (fontes públicas) e `.cache/preview/snapshots/` (demais).

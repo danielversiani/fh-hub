@@ -117,6 +117,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   - 2026-11-26: o dono conferiu no jogo as corridas de asfalto (todas iguais à fonte). Entram o Nissan GT-R 2012 no Narai-Juku e no Satta Sprint, o Corvette Stingray 2020 como primeira opção no Ito Sprint e o Viper com o tune do LetzeLU no Hokubu Circuit; "Track Life" passa a ser só os tipos "Track"; o guia diz que corrida sem classe aceita qualquer classe, que as corridas de rua não têm restrição de carro e que os touge só travam a classe.
 
 ### Adicionado
+- 2026-12-03: **Playlist provisória quando o forza.net atrasa** ([ADR-0027](docs/adr/0027-reservas-da-playlist.md), pedido do dono depois da estreia da Série 8). Se a tabela oficial ainda não tem a semana nova, o site a monta com reservas:
+  - nome da série e datas do artigo oficial da série no forza.net (fonte nova `forza-series`);
+  - os eventos com carro da aba da semana na planilha de LogikJ (`logikj-playlist`), com tipo, piso, nome e restrição, e as mesmas sugestões do Forza Paddock.
+
+  A playlist e o início mostram o aviso "Eventos provisórios". A vigia da virada continua até a tabela oficial ter a semana, e ela substitui a provisória inteira. As diferenças entre cada reserva e o oficial ficam em `data/review/playlist-backup-diff.json`. Campo novo `backup` na temporada (`DATA_MODEL.md`); `pnpm playlist:watch` responde `idle`, `watch` ou `late`.
 - 2026-12-03: **App 0.1.1-beta.2: aviso de versão nova e limpeza** (pedidos do dono; [ADR-0025](docs/adr/0025-app-de-overlays-no-jogo.md), [ADR-0026](docs/adr/0026-gatilhos-e-vibracao-do-dualsense.md)):
   - **aviso de versão nova:** o app pergunta ao site a versão mais nova, ao abrir e a cada 6 horas, no `/data/app.json` (novo, feito com o site a partir de `app/Directory.Build.props`). Quando há uma, o Início mostra um cartão com "Baixar a versão nova", e o rodapé mostra a versão. O app não se atualiza sozinho (sugestão minha). Vale da 0.1.1-beta.2 em diante;
   - **limpeza da página Controle:** saíram o laboratório de efeitos de gatilho, as amostras de vibração do corpo, a gravação do Race Element e a linha "Último envio dirigindo". O "Como usar sem o DSX" virou "Como ligar", e o texto do fim ficou curto, para o jogador;

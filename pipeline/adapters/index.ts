@@ -4,6 +4,7 @@ import { fhstats } from './fhstats';
 import { forzaCars } from './forza-cars';
 import { forzaPaddock } from './forza-paddock';
 import { forzaPlaylist } from './forza-playlist';
+import { forzaSeries } from './forza-series';
 import { gbrOzzy } from './gbr-ozzy';
 import { k1zGray } from './k1z-gray';
 import { kleis } from './kleis';
@@ -26,6 +27,7 @@ export const ADAPTERS: Readonly<Record<string, Adapter>> = Object.fromEntries(
     forzaCars,
     forzaPaddock,
     forzaPlaylist,
+    forzaSeries,
     gbrOzzy,
     k1zGray,
     kleis,

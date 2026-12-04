@@ -14,8 +14,9 @@ const HELP = `Usage: pnpm <command> [options]
     --public-only    skip sources without publication permission (scheduled workflow)
   fixtures:update  Download fresh samples into pipeline/__fixtures__ [--source=a,b]
   validate         Validate sources.yaml, manual data, generated data and i18n keys
-  playlist:watch   Print "watch" while the next playlist week is due and not published yet,
-                   else "idle"; the reason goes to stderr (used by the sync workflow)
+  playlist:watch   Print "watch" while the next playlist week is due, "late" while it is over
+                   due or only provisional (ADR-0027), else "idle"; the reason goes to stderr
+                   (used by the sync workflow)
     --now=<iso>      pretend it is this time, e.g. --now=2026-12-03T15:00:00Z
 `;
 
@@ -70,9 +71,9 @@ async function main(): Promise<number> {
       const nowFlag = flags.value('now');
       const now = nowFlag ? new Date(nowFlag) : new Date();
       if (Number.isNaN(now.getTime())) throw new Error(`--now: not a date: ${nowFlag}`);
-      const { watch, reason } = checkPlaylistWatch(now);
+      const { state, reason } = checkPlaylistWatch(now);
       console.error(`playlist: ${reason}`);
-      console.log(watch ? 'watch' : 'idle');
+      console.log(state);
       return 0;
     }
     default:

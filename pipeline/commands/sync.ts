@@ -41,9 +41,15 @@ const log = (message: string) => console.log(message);
 const warn = (sourceId: string, message: string) =>
   console.log(inCi ? `::warning title=${sourceId}::${message}` : `  ! ${message}`);
 
-async function loadRawTabs(source: SourceDef, mode: InputMode): Promise<RawTab[]> {
+async function loadRawTabs(
+  source: SourceDef,
+  mode: InputMode,
+  previous?: AdapterOutput,
+): Promise<RawTab[]> {
   if (mode === 'live') {
-    const tabs = await downloadSource(source);
+    // Numbered pages (the newest series article) are searched from the last one seen.
+    const seen = previous?.playlistSeries.map((s) => s.series) ?? [];
+    const tabs = await downloadSource(source, { number: seen.length ? Math.max(...seen) : 1 });
     saveSource(paths.rawCache, source.id, tabs);
     return tabs;
   }
@@ -129,7 +135,14 @@ export async function sync(options: SyncOptions): Promise<{ ok: boolean }> {
     }
 
     try {
-      const output = await runAdapter(source, await loadRawTabs(source, options.mode));
+      const output = await runAdapter(
+        source,
+        await loadRawTabs(
+          source,
+          options.mode,
+          previous ? withDefaults(previous.output) : undefined,
+        ),
+      );
       const records = countRecords(output);
       if (records === 0) throw new Error(`[${source.id}] adapter returned no records`);
       if (previous && !options.acceptDrop && records < previous.records * DROP_LIMIT) {

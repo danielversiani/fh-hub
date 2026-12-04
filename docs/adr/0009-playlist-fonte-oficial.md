@@ -1,6 +1,7 @@
 # 0009. Festival Playlist a partir da fonte oficial, com curadoria própria
 
 - **Status:** Aceita
+- **Substituída em parte por:** [ADR-0027](0027-reservas-da-playlist.md), que permite fontes de reserva (o artigo da série no forza.net e a planilha de LogikJ) para uma semana que a tabela oficial ainda não tem. A tabela oficial continua sendo a fonte e sempre vence.
 - **Data:** 2026-11-07
 
 ## Contexto

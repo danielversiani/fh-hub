@@ -1,11 +1,13 @@
 import ExcelJS from 'exceljs';
 import { cleanText } from '../lib/text';
 import { cell, findHeader, type Table } from '../lib/table';
+import { parseTarget } from '../normalize/requirement';
 import {
   emptyOutput,
   requireTab,
   type Adapter,
   type EventPickKind,
+  type RawBackupEvent,
   type RawEventPick,
 } from './types';
 
@@ -38,12 +40,103 @@ const KINDS: readonly [RegExp, EventPickKind][] = [
   [/^trailblazer/i, 'trailblazer'],
 ];
 
-/** "Seasonal Championship (Street) - Ford Runner\nReward: …" → kind and name. */
-export function parseEventCell(text: string): { kind?: EventPickKind; name: string } {
-  const first = text.split('\n')[0]!.trim();
+export interface EventCell {
+  kind?: EventPickKind;
+  name: string;
+  /** Written after the kind: "Road Sprint", "Street", "Dirt", "CC"… */
+  surfaceText?: string;
+  /** A target written after the name ("Speed Trap - Akihabara - 140mph"). */
+  target?: string;
+  /** A rule written after the name ("Urban Legend - Rarity: Legendary"). */
+  rule?: string;
+}
+
+/**
+ * The first line of an Event cell: "Seasonal Championship (Street) - Ford Runner\nReward: …" →
+ * kind, name and surface. Targets and rules after the name are split off.
+ */
+export function parseEventCell(text: string): EventCell {
+  const first = text
+    .split('\n')[0]!
+    .trim()
+    .replace(/\s[-–]\s*$/, '');
   const kind = KINDS.find(([re]) => re.test(first))?.[1];
-  const name = /\s[-–]\s(.+)$/.exec(first)?.[1] ?? /:\s*(.+)$/.exec(first)?.[1] ?? first;
-  return { kind, name: cleanText(name) };
+  const cut = /\s[-–]\s/.exec(first) ?? /:\s*/.exec(first);
+  const head = cut ? first.slice(0, cut.index) : first;
+  const [name = '', ...more] = (cut ? first.slice(cut.index + cut[0].length) : '')
+    .split(/\s[-–]\s/)
+    .map((p) => p.trim());
+  const out: EventCell = { kind, name };
+  const extra: string[] = [];
+  for (const part of more) {
+    if (parseTarget(part)) out.target = part;
+    else if (part.includes(':')) out.rule = part;
+    else extra.push(part);
+  }
+  // "Alpine Heights (offroad)", "Konbini Dash (125mph)": LogikJ's notes, not part of the name.
+  out.name = cleanText([name, ...extra].filter(Boolean).join(' - ')).replace(/\s*\([^()]*\)$/, '');
+  if (!out.name) out.name = cleanText(cut ? head : first);
+  const surface = /\(([^)]+)\)/.exec(head)?.[1]?.trim();
+  if (surface) out.surfaceText = surface;
+  return out;
+}
+
+/** "90's", "00's", "1970's", "80s" → "1990s", "2000s", "1970s", "1980s". */
+const decades = (text: string) =>
+  text
+    .replace(/\b(19|20)(\d)0'?s\b/g, '$1$20s')
+    .replace(
+      /(^|[\s(])(\d)0'?s\b/g,
+      (_, before: string, d: string) => `${before}${Number(d) >= 3 ? '19' : '20'}${d}0s`,
+    );
+
+/**
+ * LogikJ's way of writing a restriction → forza.net's: "Class B", "B class" and "(B Class)" →
+ * "B Class"; "90's" → "1990s"; "Country: UK" → "UK".
+ */
+export const officialClass = (text: string): string =>
+  decades(cleanText(text))
+    .replace(/^Country:\s*/i, '')
+    .replace(/\bClass\s+(S1|S2|[DCBARX])\b/gi, (_, c: string) => `${c.toUpperCase()} Class`)
+    .replace(/\b(S1|S2|[DCBARX])\s+class\b/gi, (_, c: string) => `${c.toUpperCase()} Class`)
+    .replace(/\s*-?\s*\(\s*((?:S1|S2|[DCBARX]) Class)\s*\)/, ' - $1');
+
+/** Kinds whose requirement ends with a target (speed, distance, time or score). */
+const WITH_TARGET = new Set<EventPickKind>([
+  'time-attack',
+  'speed-trap',
+  'speed-zone',
+  'drift-zone',
+  'danger-sign',
+  'drag',
+  'trailblazer',
+]);
+
+/**
+ * The "Restrictions / Car Type" cell in forza.net's style ("Ford - Class B\n\nRiver Descent…" →
+ * "Ford - B Class"), so the same requirement parser reads it (ADR-0027). The routes under it are
+ * left out: LogikJ shortens their names.
+ */
+export function toOfficialRequirement(
+  kind: EventPickKind,
+  restriction: string,
+  event: Pick<EventCell, 'target' | 'rule'> = {},
+): string {
+  const [first = '', ...lines] = restriction.split('\n').map((l) => l.trim());
+  const subject = officialClass(first);
+  if (!subject) return '';
+  const rest = lines.filter(Boolean);
+  if (kind === 'weekly-challenge') {
+    const activities = rest.flatMap((l) => l.split(/;\s*/).map(cleanText)).filter(Boolean);
+    return [subject, ...activities].join('; ');
+  }
+  let requirement =
+    event.rule && !subject.includes(event.rule) ? `${event.rule} - ${subject}` : subject;
+  const target = WITH_TARGET.has(kind)
+    ? (event.target ?? rest.find((l) => parseTarget(l)))
+    : undefined;
+  if (target && !parseTarget(requirement.split(' - ').at(-1) ?? '')) requirement += ` - ${target}`;
+  return requirement;
 }
 
 /** Cell text; links and rich text with empty parts make exceljs' `.text` throw. */
@@ -61,6 +154,10 @@ function cellText(c: ExcelJS.Cell): string {
     return typeof v?.text === 'string' ? v.text : '';
   }
 }
+
+/** A cell with its line breaks kept: the Event and Restrictions cells hold several lines. */
+const lines = (row: readonly string[] | undefined, index: number): string =>
+  (row?.[index] ?? '').replace(/\r/g, '').trim();
 
 async function readTabs(bytes: Buffer) {
   const workbook = new ExcelJS.Workbook();
@@ -85,10 +182,14 @@ export const logikjPlaylist: Adapter = {
   id: 'logikj-playlist',
   async parse(input) {
     const out = emptyOutput();
+    // The week's events, for a week the official table does not have yet (ADR-0027). One tab
+    // per week: a final tab wins over its "WIP" draft.
+    const weeks = new Map<string, { wip: boolean; events: RawBackupEvent[] }>();
     for (const tab of input.source.tabs) {
       const { bytes } = requireTab(input, tab.id, 'workbook');
       for (const { name: sheet, rows } of await readTabs(bytes)) {
-        const [, series, season] = TAB.exec(sheet)!;
+        const [, series, seasonText] = TAB.exec(sheet)!;
+        const season = SEASONS[seasonText!.toLowerCase()]!;
         // Old weeks used other layouts: skipped with a warning instead of failing the source.
         let header: { index: number; col: Record<(typeof COLUMNS)[number], number> };
         try {
@@ -98,10 +199,37 @@ export const logikjPlaylist: Adapter = {
           continue;
         }
         const { index, col } = header;
-        let event: ReturnType<typeof parseEventCell> | undefined;
+        const restrictionCol = (rows[index] ?? []).findIndex((h) =>
+          /^restrictions/i.test(h.trim()),
+        );
+        const wip = /\bWIP\b/i.test(sheet);
+        const week = `${series}-${season}`;
+        const known = weeks.get(week);
+        const keepEvents = !known || (known.wip && !wip);
+        const events: RawBackupEvent[] = [];
+        let event: EventCell | undefined;
+        let eventText = '';
         rows.slice(index + 1).forEach((row, offset) => {
-          const eventText = cell(row, col.Event);
-          if (eventText) event = parseEventCell(eventText);
+          const text = lines(row, col.Event);
+          if (text && text !== eventText) {
+            eventText = text;
+            event = parseEventCell(text);
+            if (event.kind) {
+              events.push({
+                tab: sheet,
+                row: index + offset + 2,
+                series: Number(series),
+                season,
+                kind: event.kind,
+                name: event.name,
+                surfaceText: event.surfaceText,
+                requirement:
+                  restrictionCol >= 0
+                    ? toOfficialRequirement(event.kind, lines(row, restrictionCol), event)
+                    : '',
+              });
+            }
+          }
           const make = cell(row, col.Make);
           // Chassis codes in brackets ("IMPREZA WRX STI (GR)") are not in the official names.
           const model = cell(row, col.Model)
@@ -113,7 +241,7 @@ export const logikjPlaylist: Adapter = {
             tab: sheet,
             row: index + offset + 2,
             series: Number(series),
-            season: SEASONS[season!.toLowerCase()]!,
+            season,
             kind: event.kind,
             eventName: event.name,
             car: {
@@ -127,8 +255,10 @@ export const logikjPlaylist: Adapter = {
             shareCode: cell(row, col['Share Code']).replace(/\D/g, '') || undefined,
           });
         });
+        if (keepEvents && events.length) weeks.set(week, { wip, events });
       }
     }
+    out.backupEvents = [...weeks.values()].flatMap((w) => w.events);
     return out;
   },
 };

@@ -132,44 +132,67 @@ export const WATCH_BEFORE_MS = 48 * 3_600_000;
 /** It stops after this long without a new week: by then forza.net has probably changed. */
 export const WATCH_AFTER_MS = 7 * DAY;
 
+/**
+ * - `idle`: nothing to wait for; the scheduled sync runs on GitHub's timetable only.
+ * - `watch`: the live week ends within 48 h: forza.net is checked every 30 min.
+ * - `late`: the live week is over, or only provisional (ADR-0027), and forza.net does not have
+ *   the new one: forza.net and the backup sources are checked every 30 min.
+ */
+export type WatchState = 'idle' | 'watch' | 'late';
+
 export interface PlaylistWatch {
-  watch: boolean;
+  state: WatchState;
   reason: string;
 }
 
 const utc = (ms: number) => `${new Date(ms).toISOString().slice(0, 16).replace('T', ' ')} UTC`;
 
 /**
- * Whether the scheduled sync should keep checking forza.net for the next playlist week
- * (.github/workflows/sync.yml): from 48 h before the live season ends until forza.net
- * publishes the next one, for at most 7 days after. GitHub starts the hourly schedule only a
- * few times a day, so without this the new week could reach the site a day late.
+ * What the scheduled sync should do about the next playlist week (.github/scripts/sync.sh): keep
+ * checking from 48 h before the live season ends until the official table has the new week (a
+ * provisional week from the backups does not count), for at most 7 days after. GitHub starts
+ * the hourly schedule only a few times a day, so without this the new week could reach the site
+ * a day late.
  */
 export function playlistWatch(seasons: readonly PlaylistSeason[], now: Date): PlaylistWatch {
   const live = liveSeason(seasons, now);
-  if (!live?.endsOn) return { watch: false, reason: 'the live season is unknown' };
-  const end = seasonBoundary(live.endsOn);
   const t = now.getTime();
+  if (live?.backup && live.startsOn) {
+    const start = seasonBoundary(live.startsOn);
+    const from = [live.backup.dates, live.backup.events].filter(Boolean).join(' + ');
+    if (t - start <= WATCH_AFTER_MS) {
+      return {
+        state: 'late',
+        reason: `${live.id} is provisional (${from}); checking forza.net and the backups`,
+      };
+    }
+    return {
+      state: 'idle',
+      reason: `${live.id} started ${utc(start)} and is still provisional; check the source (RUNBOOK §1b)`,
+    };
+  }
+  if (!live?.endsOn) return { state: 'idle', reason: 'the live season is unknown' };
+  const end = seasonBoundary(live.endsOn);
   if (t < end - WATCH_BEFORE_MS) {
     return {
-      watch: false,
+      state: 'idle',
       reason: `${live.id} ends ${utc(end)}; watching from ${utc(end - WATCH_BEFORE_MS)}`,
     };
   }
   if (t < end) {
     return {
-      watch: true,
+      state: 'watch',
       reason: `${live.id} ends ${utc(end)}; checking forza.net for the next week`,
     };
   }
   if (t - end <= WATCH_AFTER_MS) {
     return {
-      watch: true,
+      state: 'late',
       reason: `${live.id} ended ${utc(end)}; the next week is not on forza.net yet`,
     };
   }
   return {
-    watch: false,
+    state: 'idle',
     reason: `${live.id} ended ${utc(end)} and forza.net still has no next week; check the source (RUNBOOK §1b)`,
   };
 }

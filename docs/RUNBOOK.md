@@ -22,20 +22,28 @@
 
 ## 1b. A playlist nova não apareceu no site
 
-**Como a semana nova chega:** a playlist vem só da tabela oficial do forza.net ([ADR-0009](adr/0009-playlist-fonte-oficial.md)). O site muda de semana quando o forza.net muda a frase *search "&lt;série&gt; - &lt;estação&gt;" for the seasonal events available through &lt;dia&gt;* e, numa série nova, acrescenta as linhas dela. Perto da virada, o workflow `sync` fica de vigia ([ARCHITECTURE §5](ARCHITECTURE.md#5-agendamentos)): de 48 h antes do fim da semana até a semana nova aparecer, ele lê a playlist a cada 30 min e começa sozinho a execução seguinte. Depois do commit, o Cloudflare publica o site em poucos minutos.
+**Como a semana nova chega:** a playlist vem da tabela oficial do forza.net ([ADR-0009](adr/0009-playlist-fonte-oficial.md)). O site muda de semana quando o forza.net muda a frase *search "&lt;série&gt; - &lt;estação&gt;" for the seasonal events available through &lt;dia&gt;* e, numa série nova, acrescenta as linhas dela. Perto da virada, o workflow `sync` fica de vigia ([ARCHITECTURE §5](ARCHITECTURE.md#5-agendamentos)): de 48 h antes do fim da semana até a semana nova aparecer na tabela, ele lê a playlist a cada 30 min e começa sozinho a execução seguinte. Depois do commit, o Cloudflare publica o site em poucos minutos.
+
+**Se a tabela atrasa** ([ADR-0027](adr/0027-reservas-da-playlist.md)): depois da virada, as leituras de 30 min também leem o artigo da série no forza.net (`forza-series`, nome e datas) e a planilha de LogikJ (`logikj-playlist`, os eventos com carro). A semana entra como provisória, com o aviso "Eventos provisórios" na playlist e no início. A vigia continua até a tabela oficial ter a semana; aí ela substitui a provisória inteira, sem ninguém mexer.
 
 1. **Quem está atrasado, o site ou o forza.net?** Na raiz do projeto, rode `pnpm sync --public-only --source=forza-playlist --dry-run`. A linha `playlist: … live: <semana> (until <dia>)` mostra o que o forza.net diz agora.
    - Se for a semana antiga, o atraso é do forza.net, e o site pega a semana nova sozinho quando ela sair.
    - Foi o caso da Série 8 (Horizon Holidays), que começou em 2026-12-03: às 17:07 UTC a tabela ainda dizia "City Life - Spring … through December 3", e a página não era editada desde 2026-11-24.
-2. **A vigia está valendo?** `pnpm playlist:watch` responde `watch` ou `idle`, com o motivo. `--now=2026-12-03T15:00:00Z` simula outro momento.
+2. **A vigia está valendo?** `pnpm playlist:watch` responde, com o motivo:
+   - `watch`: a semana ao vivo acaba em menos de 48 h; só a tabela é lida a cada 30 min;
+   - `late`: a semana acabou, ou a nova é só provisória; a tabela e as reservas são lidas a cada 30 min;
+   - `idle`: nada a esperar.
+
+   `--now=2026-12-03T15:00:00Z` simula outro momento.
 3. **O sync está rodando?** GitHub → Actions → `sync`.
    - Na janela da virada, uma execução fica "em andamento" por até 5 h e depois começa a seguinte.
    - Execuções agendadas **canceladas** nesse período são normais: enquanto uma roda, o GitHub guarda só uma na fila.
 4. **Para forçar agora:** Actions → `sync` → *Run workflow*, sem preencher as fontes. Se a semana nova já estiver no forza.net, ela entra nessa execução.
-5. **Uma semana inteira sem a semana nova:** a vigia para, e `pnpm playlist:watch` diz "check the source". Abra forza.net/fh6playlists.
+5. **A semana está provisória e algo parece errado?** Os eventos vêm da aba "Series &lt;n&gt; &lt;estação&gt;" de LogikJ, sem desafios diários, foto, recompensas nem rotas. Nome diferente do jogo é esperado (ele escreve do jeito dele). Para ver o quanto cada reserva costuma errar, abra `data/review/playlist-backup-diff.json`. Se a aba tiver outro formato, o leitor a ignora com aviso e a semana fica só com nome e datas.
+6. **Uma semana inteira sem a semana nova:** a vigia para, e `pnpm playlist:watch` diz "check the source". Abra forza.net/fh6playlists.
    - Se a página mudou de lugar ou de formato, siga o §3 com a fonte `forza-playlist`.
    - Se ela parou de ser atualizada, o plano B do [ADR-0009](adr/0009-playlist-fonte-oficial.md) é preencher a semana à mão (⏳ `data/manual/playlist-override/`, ainda não implementado).
-6. **Testar o laço sem esperar** (para quem programa): `SYNC_PLAYLIST_EVERY`, `SYNC_FULL_EVERY` e `SYNC_BUDGET` (em segundos) encurtam os intervalos de `.github/scripts/sync.sh`. Rode num repositório de teste, com `pnpm` e `gh` falsos no `PATH`: o script faz commit e push de verdade.
+7. **Testar o laço sem esperar** (para quem programa): `SYNC_PLAYLIST_EVERY`, `SYNC_FULL_EVERY` e `SYNC_BUDGET` (em segundos) encurtam os intervalos de `.github/scripts/sync.sh`. Rode num repositório de teste, com `pnpm` e `gh` falsos no `PATH`: o script faz commit e push de verdade.
 
 ## 2. Alerta: "fonte X falhando"
 
