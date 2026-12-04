@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T18:13:09.672Z",
+  "generatedAt": "2026-12-04T11:44:19.667Z",
   "items": [
     {
       "buildTags": [],
@@ -16,32 +16,80 @@
       "id": "nc-072692b424",
       "lapRefs": [
         {
-          "time": "1:00.9",
+          "time": "1:00.5",
           "track": "Shirakawa"
         }
       ],
-      "metaNotes": "白川1:00.9",
+      "metaNotes": "白川1:00.5",
       "metaNotesI18n": {
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 113,
+      "metaRank": 43,
       "name": "A road AWD",
       "observations": [
         {
           "raw": {},
-          "row": 231,
+          "row": 90,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        },
+        {
+          "raw": {},
+          "row": 235,
           "sourceId": "noa-miyako",
           "tab": "a-road"
         }
       ],
       "role": "allround",
-      "score": 0.582,
+      "score": 0.62,
       "surface": "road",
-      "tier": "t1.5",
+      "tier": "t1",
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "k1z-bard"
+    },
+    {
+      "buildTags": [],
+      "carId": "2014-bmw-m4-coupe",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-ee41a66c96",
+      "lapRefs": [
+        {
+          "time": "1:00.5",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:00.5",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 43,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 90,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-hokaze"
     }
   ],
   "schemaVersion": 1

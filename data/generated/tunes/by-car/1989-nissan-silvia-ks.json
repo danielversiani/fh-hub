@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T18:13:09.672Z",
+  "generatedAt": "2026-12-04T11:44:19.667Z",
   "items": [
     {
       "buildTags": [
@@ -623,6 +623,44 @@
       "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "gamerlogicftw"
+    },
+    {
+      "buildTags": [],
+      "carId": "1989-nissan-silvia-ks",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-bd838a4e39",
+      "lapRefs": [
+        {
+          "time": "1:00.5",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 1:00.5 加速快，转向差",
+      "metaRank": 95,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 194,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-hokaze"
     },
     {
       "buildTags": [

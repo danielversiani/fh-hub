@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T09:42:53.620Z",
+  "generatedAt": "2026-12-04T11:44:19.667Z",
   "items": [
     {
       "buildTags": [],
@@ -11,7 +11,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-435f5ab368",
-      "metaRank": 145,
+      "metaRank": 147,
       "name": "1:01.709 Shirakawa | ABT Sportsline Kit RS5 Coupe Engine",
       "observations": [
         {
@@ -43,11 +43,53 @@
       "categories": [
         "off-meta"
       ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-7680dae08b",
+      "lapRefs": [
+        {
+          "time": "1:05.7",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:05.7",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 34,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 72,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-hokaze"
+    },
+    {
+      "buildTags": [],
+      "carId": "2010-audi-tt-rs-coupe",
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-8700878fed",
-      "metaRank": 145,
+      "metaRank": 147,
       "name": "A road",
       "observations": [
         {
@@ -97,12 +139,12 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 145,
+      "metaRank": 147,
       "name": "A road AWD",
       "observations": [
         {
           "raw": {},
-          "row": 296,
+          "row": 300,
           "sourceId": "noa-miyako",
           "tab": "a-road"
         }
@@ -127,7 +169,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-d03e463d3e",
-      "metaRank": 145,
+      "metaRank": 147,
       "name": "stock look rs5 engine",
       "observations": [
         {

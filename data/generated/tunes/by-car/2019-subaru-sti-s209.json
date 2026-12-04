@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T18:13:09.672Z",
+  "generatedAt": "2026-12-04T11:44:19.667Z",
   "items": [
     {
       "buildTags": [],
@@ -70,6 +70,44 @@
     {
       "buildTags": [],
       "carId": "2019-subaru-sti-s209",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-9d4ff30840",
+      "lapRefs": [
+        {
+          "time": "1:06.0",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:06.0 加速一般 弯速还可以",
+      "metaRank": 56,
+      "name": "A dirt AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 117,
+          "sourceId": "noa-miyako",
+          "tab": "a-dirt"
+        }
+      ],
+      "role": "allround",
+      "score": 0.582,
+      "surface": "dirt",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
+    },
+    {
+      "buildTags": [],
+      "carId": "2019-subaru-sti-s209",
       "categories": [],
       "class": "A",
       "confidence": 0.35,
@@ -103,11 +141,14 @@
     {
       "buildTags": [],
       "carId": "2019-subaru-sti-s209",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-bf7a8f4c44",
+      "metaRank": 56,
       "name": "Widebody Dirt",
       "observations": [
         {
@@ -127,20 +168,23 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "kapienpl"
     },
     {
       "buildTags": [],
       "carId": "2019-subaru-sti-s209",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-fb677c66f3",
+      "metaRank": 56,
       "name": "A Dirt",
       "observations": [
         {
@@ -160,10 +204,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "kapienpl"
     },
     {
@@ -192,10 +236,13 @@
     {
       "buildTags": [],
       "carId": "2019-subaru-sti-s209",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "id": "sc-987763253",
+      "metaRank": 56,
       "name": "A Dirt Allround",
       "observations": [
         {
@@ -205,11 +252,11 @@
           "tab": "horizon-6"
         }
       ],
-      "score": 0.446,
+      "score": 0.529,
       "shareCode": "987763253",
       "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "kapienpl"
     }
   ],
