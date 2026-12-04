@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T20:24:13.344Z",
+  "generatedAt": "2026-12-04T20:56:04.788Z",
   "items": [
     {
       "at": "2026-12-01T02:10:30.458Z",
@@ -3666,6 +3666,32 @@
       "class": "B",
       "entity": {
         "id": "nc-bd9dcbd41c",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "t1.5",
+      "at": "2026-12-04T20:56:04.788Z",
+      "carId": "1980-renault-5-turbo",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|1980-renault-5-turbo|B|road",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2026-12-04T20:56:04.788Z",
+      "carId": "1980-renault-5-turbo",
+      "class": "B",
+      "entity": {
+        "id": "nc-d046cf0c23",
         "type": "tune"
       },
       "kind": "added",
