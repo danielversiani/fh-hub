@@ -103,23 +103,34 @@ describe('live season and the turnover watch', () => {
   });
 
   it('watches from 48 h before the change until forza.net has the next week', () => {
-    const watch = (iso: string) => playlistWatch([winter, spring], at(iso)).watch;
-    expect(watch('2026-12-01T14:00:00Z')).toBe(false);
-    expect(watch('2026-12-01T14:30:00Z')).toBe(true);
-    expect(watch('2026-12-03T17:00:00Z')).toBe(true);
-    expect(watch('2026-12-10T14:30:00Z')).toBe(true);
+    const state = (iso: string) => playlistWatch([winter, spring], at(iso)).state;
+    expect(state('2026-12-01T14:00:00Z')).toBe('idle');
+    expect(state('2026-12-01T14:30:00Z')).toBe('watch');
+    // After the change: late, so the backups are read too (ADR-0027).
+    expect(state('2026-12-03T17:00:00Z')).toBe('late');
+    expect(state('2026-12-10T14:30:00Z')).toBe('late');
     // A week late: forza.net has probably changed; stop watching (RUNBOOK §1b).
-    expect(watch('2026-12-10T15:00:00Z')).toBe(false);
+    expect(state('2026-12-10T15:00:00Z')).toBe('idle');
   });
 
   it('stops once the next week is published', () => {
     const published = [winter, { ...spring, current: false }, { ...next, current: true }];
-    expect(playlistWatch(published, at('2026-12-03T17:00:00Z')).watch).toBe(false);
+    expect(playlistWatch(published, at('2026-12-03T17:00:00Z')).state).toBe('idle');
+  });
+
+  it('keeps watching while the new week is only provisional (ADR-0027)', () => {
+    const provisional = { ...next, backup: { dates: 'forza-series', events: 'logikj-playlist' } };
+    const watch = playlistWatch([winter, spring, provisional], at('2026-12-03T17:00:00Z'));
+    expect(watch).toMatchObject({ state: 'late' });
+    expect(watch.reason).toContain('forza-series + logikj-playlist');
+    expect(playlistWatch([winter, spring, provisional], at('2026-12-10T15:00:00Z')).state).toBe(
+      'idle',
+    );
   });
 
   it('does not watch when forza.net names no live season', () => {
     const unknown = [winter, { ...spring, current: false }];
-    expect(playlistWatch(unknown, at('2026-12-03T17:00:00Z')).watch).toBe(false);
+    expect(playlistWatch(unknown, at('2026-12-03T17:00:00Z')).state).toBe('idle');
   });
 });
 

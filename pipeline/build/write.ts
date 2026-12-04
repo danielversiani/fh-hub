@@ -154,6 +154,7 @@ export function writeDataset(
     now,
     report,
   );
+  writeEnvelope(path.join(review, 'playlist-backup-diff.json'), byKind('backup-diff'), now, report);
   writeEnvelope(
     path.join(review, 'unknown-values.json'),
     dataset.review.filter((r) => r.kind === 'unknown-value' || r.kind === 'unmatched-tuner'),

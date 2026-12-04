@@ -126,6 +126,7 @@ export function validate(): string[] {
     'unknown-values.json',
     'unparsed-requirements.json',
     'untranslated-texts.json',
+    'playlist-backup-diff.json',
   ]) {
     checkFile(path.join(reviewDir('public'), file), ReviewItem, errors);
   }

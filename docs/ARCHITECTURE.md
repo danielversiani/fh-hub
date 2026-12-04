@@ -77,7 +77,7 @@ fh-hub/
 │  ├─ fetchers/                  # index.ts (google-csv, google-xlsx, forza-net), qq-docs.ts e fhstats.ts
 │  ├─ adapters/                  # um arquivo por fonte + types.ts (contrato) + index.ts (registro)
 │  ├─ normalize/                 # fields.ts (classe, piso, pneus…), car-resolver.ts, tuners.ts
-│  ├─ build/                     # dataset.ts (junta tudo), write.ts (gravação determinística), changelog.ts
+│  ├─ build/                     # dataset.ts (junta tudo), write.ts (gravação determinística), changelog.ts, playlist-backups.ts (semanas provisórias)
 │  ├─ curate/                    # config.ts (schema do config.yaml), index.ts (notas, categorias, sugestões),
 │  │                             # roles.ts (ranking do Forza Paddock, ADR-0017) e brain-afk.ts (ADR-0018)
 │  ├─ telemetry/                 # pistas pela telemetria (ADR-0021): gravação UDP, leitura dos pacotes, medidas, reconhecimento da rota
@@ -121,12 +121,12 @@ Cada fonte declarada em `data/sources.yaml` informa um **fetcher** (como baixar)
 | `google-csv` | `GET https://docs.google.com/spreadsheets/d/{id}/export?format=csv&gid={gid}`; se o dono bloqueou a exportação (401/403), `.../gviz/tq?tqx=out:csv&headers=0&gid={gid}` | Funciona sem chave de API para planilhas públicas. O gviz é só plano B porque apaga células que não combinam com o tipo que ele adivinha para a coluna ([DATA_SOURCES](DATA_SOURCES.md#como-as-planilhas-do-google-são-lidas)) |
 | `google-xlsx` | `GET .../export?format=xlsx` | Usado quando a **formatação** carrega informação (ex.: a classe na planilha do kleis é a cor da célula). Lido com ExcelJS |
 | `qq-docs` | Página da planilha (cookies anônimos; `TOK` = xsrf) → `dop-api/opendoc` (abas e revisão) → `dop-api/get/sheet` por aba. Blobs em base64 → zlib → protobuf não documentado, decodificados em `lib/qq-sheet.ts` | **Fonte mais frágil.** Plano B: navegador headless (Playwright) |
-| `forza-net` | `GET https://forza.net/<página>/_payload.json` (payload do Nuxt, serializado com *devalue*) | Roster oficial de carros (`fh6cars`, Fase 0) e playlist (`fh6playlists`, Fase 1). Decodificado com `devalue.unflatten` e *revivers* para os tipos do Nuxt |
+| `forza-net` | `GET https://forza.net/<página>/_payload.json` (payload do Nuxt, serializado com *devalue*) | Roster oficial de carros (`fh6cars`, Fase 0), playlist (`fh6playlists`, Fase 1) e o artigo da série mais nova (`news/forza-horizon-6-series-{n}`: sobe a partir da última série vista até um 404, [ADR-0027](adr/0027-reservas-da-playlist.md)). Decodificado com `devalue.unflatten` e *revivers* para os tipos do Nuxt |
 | `manual` | Lê YAML de `data/manual/` | Dados curados à mão (eventos-base, aliases) |
 
 **Boas maneiras com as fontes:**
 - `User-Agent` identificável (`fh-hub-sync/<versão> (+<url do site>)`).
-- No máximo 1 requisição/s por host; no máximo uma sincronização completa por hora. Exceção: perto da virada da playlist, só a página da playlist do forza.net (um arquivo) é lida a cada 30 min (§5).
+- No máximo 1 requisição/s por host; no máximo uma sincronização completa por hora. Exceção: perto da virada da playlist, só a página da playlist do forza.net (um arquivo) é lida a cada 30 min; com a semana nova atrasada, também o artigo da série e a planilha de LogikJ (§5).
 - Nunca enviar dados para as fontes, só leitura.
 
 Saída do ingest: registros brutos tipados por fonte, convertidos para uma forma comum (`SourceObservation`) com **proveniência**: `sourceId`, aba, número da linha e `fetchedAt`.
@@ -155,6 +155,7 @@ Saída do ingest: registros brutos tipados por fonte, convertidos para uma forma
 - **Tunes sem código** (kleis, Letz) são identificados por `(carro, tunador, nome normalizado)` e ligados a um tune com código quando há correspondência.
 - O resultado é comparado com o `data/generated/` anterior para gerar o **changelog**: adicionado, removido, tier subiu/desceu, código alterado.
 - **Anti-oscilação:** uma remoção só é publicada depois de 2 sincronizações saudáveis seguidas da fonte.
+- **Playlist provisória** (`build/playlist-backups.ts`, [ADR-0027](adr/0027-reservas-da-playlist.md)): uma semana depois da última da tabela oficial entra com o nome e as datas do artigo da série e os eventos de uma fonte de reserva só (hoje, a aba de LogikJ), marcada com `backup`. A tabela oficial sempre vence: quando ela tem a semana, a provisória some. Nas semanas que as duas têm, as diferenças vão para `data/review/playlist-backup-diff.json`.
 
 ### 3.5 Curate
 
@@ -208,7 +209,7 @@ Se existir enriquecimento da IA válido para a semana (`data/curation/weekly/<se
 | Job | Quando | O que faz |
 |---|---|---|
 | `sync.yml` | Pedido de hora em hora, no minuto 17 (fora do pico do minuto 0). **Na prática o GitHub começa só umas 3 execuções por dia:** de 2026-11-08 a 2026-12-03, 8 h entre elas em média, às vezes mais de 20 h | Sync de todas as fontes públicas e commit em `data/` quando algo muda (`.github/scripts/sync.sh`) |
-| `sync.yml`: virada da playlist | De 48 h antes do fim da semana ao vivo até o forza.net publicar a semana nova (no máximo 7 dias depois do fim) | A execução não termina depois do sync: lê a playlist do forza.net a cada 30 min e repete o sync completo a cada 2 h. Perto do limite de 6 h de um job, ela mesma começa a próxima execução. A virada é às quintas, por volta de 14:30 UTC (`WEEKLY_RESET_UTC`, a confirmar). Regra em `playlistWatch` (`pipeline/normalize/playlist.ts`); `pnpm playlist:watch` diz se ela está valendo |
+| `sync.yml`: virada da playlist | De 48 h antes do fim da semana ao vivo até a **tabela oficial** do forza.net ter a semana nova (no máximo 7 dias depois do fim); uma semana provisória não encerra a vigia | A execução não termina depois do sync: lê a playlist do forza.net a cada 30 min (`watch`) e repete o sync completo a cada 2 h. Depois da virada, se a semana nova não saiu (`late`), cada leitura de 30 min também lê as reservas `forza-series` e `logikj-playlist` ([ADR-0027](adr/0027-reservas-da-playlist.md)). Perto do limite de 6 h de um job, ela mesma começa a próxima execução. A virada é às quintas, por volta de 14:30 UTC (`WEEKLY_RESET_UTC`, a confirmar). Regra em `playlistWatch` (`pipeline/normalize/playlist.ts`); `pnpm playlist:watch` responde `idle`, `watch` ou `late` |
 | `ci.yml` | A cada PR e push na `main` | Lint, tipos, testes, `validate`, sync sobre fixtures e build |
 | `app.yml` | A cada PR e push na `main` que muda `app/` ou `src/telemetry3d/`, e a cada marca `app-v*` | Testes do app e os dois `.exe` como artefato; com a marca, a release do GitHub ([ADR-0025](adr/0025-app-de-overlays-no-jogo.md)) |
 | Deploy no Cloudflare (Workers Builds, ligado ao repositório) | A cada push na `main`, inclusive os commits de dados do sync | Build do Astro e publicação; o resultado aparece como a verificação "Workers Builds: forzapaddock" do commit. O `deploy.yml` com o limite de 1 deploy de dados a cada 2 h ([ADR-0012](adr/0012-hospedagem-cloudflare-pages.md)) ainda não existe ⏳ |

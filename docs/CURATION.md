@@ -77,7 +77,7 @@ confiança = Σ peso_i (presentes) / Σ peso_i (todos)
 ## 5. Sugestões por evento da playlist
 
 1. **Interpretar a restrição** (`requirement`, ver [ADR-0009](adr/0009-playlist-fonte-oficial.md)): classe, tipos de carro, carro específico, meta numérica.
-2. **Interpretar as rotas:** prefixo `Road:` → road/circuit-sprint; `Street:` → road/street; `Dirt:` → dirt; `Cross Country:` → cross-country.
+2. **Interpretar as rotas:** prefixo `Road:` → road/circuit-sprint; `Street:` → road/street; `Dirt:` → dirt; `Cross Country:` → cross-country. Numa semana provisória ([ADR-0027](adr/0027-reservas-da-playlist.md)) não há rotas: o piso vem do texto da planilha ("Seasonal Championship (Dirt)") ou, sem ele, do tipo do evento.
 3. **Carros elegíveis:** os tipos do carro cruzam com os tipos exigidos (ou é o carro exigido).
 4. **Tunes elegíveis:** da classe exigida e do piso compatível. Para PR Stunts:
    - Speed Trap / Speed Zone: tunes de velocidade final;

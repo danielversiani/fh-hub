@@ -66,7 +66,42 @@ const EXT: Record<SourceDef['fetcher'], RawExt> = {
 };
 const extFor = (source: SourceDef): RawExt => EXT[source.fetcher];
 
-async function downloadTab(source: SourceDef, tab: SourceTab): Promise<Buffer> {
+/** Hints from the source's last good data, for pages whose address changes over time. */
+export interface DownloadHints {
+  /** Number to start from in a numbered path (`{n}`), e.g. the newest series already seen. */
+  number?: number;
+}
+
+/**
+ * The newest page of a numbered path ("news/forza-horizon-6-series-{n}"): walks up from `from`
+ * until forza.net answers 404, so a new series is found without anyone editing sources.yaml.
+ */
+export async function downloadNewestNumbered(
+  template: string,
+  from: number,
+  fetch: (url: string) => Promise<Buffer> = fetchBytes,
+): Promise<Buffer> {
+  let newest: Buffer | undefined;
+  for (let n = Math.max(1, from); n < from + 50; n++) {
+    try {
+      newest = await fetch(forzaPayloadUrl(template.replace('{n}', String(n))));
+    } catch (error) {
+      if (!(error instanceof HttpError) || error.status !== 404) throw error;
+      if (newest) return newest;
+      throw new Error(`forza.net has no page ${template.replace('{n}', String(n))}`, {
+        cause: error,
+      });
+    }
+  }
+  if (!newest) throw new Error(`no page found for ${template}`);
+  return newest;
+}
+
+async function downloadTab(
+  source: SourceDef,
+  tab: SourceTab,
+  hints: DownloadHints,
+): Promise<Buffer> {
   switch (source.fetcher) {
     case 'fhstats': {
       const url = `${source.url.replace(/\/$/, '')}/${tab.path!}`;
@@ -91,21 +126,26 @@ async function downloadTab(source: SourceDef, tab: SourceTab): Promise<Buffer> {
       return bytes;
     }
     case 'forza-net':
-      return fetchBytes(forzaPayloadUrl(tab.path!));
+      return tab.path!.includes('{n}')
+        ? downloadNewestNumbered(tab.path!, hints.number ?? 1)
+        : fetchBytes(forzaPayloadUrl(tab.path!));
   }
 }
 
 /** Downloads every tab of a source. Workbook-based sources are downloaded once. */
-export async function downloadSource(source: SourceDef): Promise<RawTab[]> {
+export async function downloadSource(
+  source: SourceDef,
+  hints: DownloadHints = {},
+): Promise<RawTab[]> {
   const ext = extFor(source);
   const result: RawTab[] = [];
   let workbook: Buffer | undefined;
   for (const tab of source.tabs) {
     if (source.fetcher === 'google-xlsx') {
-      workbook ??= await downloadTab(source, tab);
+      workbook ??= await downloadTab(source, tab, hints);
       result.push({ tabId: tab.id, ext, bytes: workbook });
     } else {
-      result.push({ tabId: tab.id, ext, bytes: await downloadTab(source, tab) });
+      result.push({ tabId: tab.id, ext, bytes: await downloadTab(source, tab, hints) });
     }
   }
   return result;

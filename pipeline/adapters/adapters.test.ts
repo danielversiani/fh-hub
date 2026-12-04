@@ -94,6 +94,47 @@ describe('forza-playlist (official)', () => {
     }));
 });
 
+const out_forza_series = await fixtureOutput('forza-series');
+describe('forza-series (official series article, ADR-0027)', () => {
+  it('reads the series name and the dates of its four seasons', () => {
+    const [series] = out_forza_series.playlistSeries;
+    expect(series).toMatchObject({ series: 8, seriesName: 'Horizon Holidays' });
+    expect(series!.seasons.map((s) => s.season)).toEqual(['summer', 'autumn', 'winter', 'spring']);
+    expect(series!.seasons[0]).toEqual({
+      season: 'summer',
+      startsOn: '2026-12-03',
+      endsOn: '2026-12-10',
+    });
+  });
+});
+
+const out_logikj_playlist = await fixtureOutput('logikj-playlist');
+describe('logikj-playlist (season tabs)', () => {
+  const week = (tab: string) => out_logikj_playlist.backupEvents.filter((e) => e.tab === tab);
+  it("reads each week's events in forza.net's style, for provisional weeks (ADR-0027)", () => {
+    expect(week('Series 7 AutumnFall').map((e) => [e.kind, e.name, e.requirement])).toEqual([
+      [
+        'weekly-challenge',
+        'Thriller of Autumn',
+        '2554 AMG Transport Dynamics M12S Warthog; Trailblazers; Cross Country Racing; Photo',
+      ],
+      ['trial', 'Red vs Blue', 'Evo vs Impreza - B Class'],
+      [
+        'championship',
+        'Blood Gulch and Tears',
+        '2554 AMG Transport Dynamics M12S Warthog CST - A Class',
+      ],
+      ['championship', 'Ford Runner', 'Ford - B Class'],
+      ['time-attack', 'Sekibe', '2019 Lamborghini Urus - A Class - 1:17.0'],
+      ['speed-zone', 'Underground Tunnel', '2019 Lamborghini Urus - A Class - 112mph'],
+      ['speed-trap', 'Rainbow Run', '2019 Lamborghini Urus - A Class - 128mph'],
+    ]);
+    expect(week('Series 7 AutumnFall')[3]).toMatchObject({ surfaceText: 'Street', series: 7 });
+  });
+  it('uses a "WIP" tab when the week has no final tab', () =>
+    expect(week('Series 7 Winter WIP').length).toBeGreaterThan(5));
+});
+
 const out_noa_miyako = await fixtureOutput('noa-miyako');
 describe('noa-miyako (QQ Docs)', () => {
   const meta = out_noa_miyako.meta;

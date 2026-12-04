@@ -372,6 +372,12 @@ export const PlaylistSeason = z.object({
   /** Only the live season's dates are stated by forza.net; the rest are computed (1 week each). */
   datesDerived: z.boolean(),
   current: z.boolean(),
+  /**
+   * A week the official table does not have yet, filled from backup sources (ADR-0027): the
+   * source of its dates (the series article) and of its events (LogikJ's tab). Provisional:
+   * replaced by the official rows as soon as forza.net publishes them.
+   */
+  backup: z.object({ dates: Slug.optional(), events: Slug.optional() }).optional(),
 });
 export type PlaylistSeason = z.infer<typeof PlaylistSeason>;
 
@@ -540,6 +546,8 @@ export const ReviewKind = z.enum([
   'unknown-value',
   'unparsed-requirement',
   'untranslated-text',
+  /** A backup source disagrees with the official playlist (ADR-0027). */
+  'backup-diff',
 ]);
 export const ReviewItem = z.object({
   kind: ReviewKind,

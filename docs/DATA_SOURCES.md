@@ -19,12 +19,13 @@
 | `gbr-ozzy` (desligada: o autor pediu para ficar de fora, 2026-11-08) | GBR Ozzy's FH6 Spreadsheet | Google Sheets | ~2.660 tunes com código | ✅ gviz (exportação bloqueada pelo dono) | denied | desligada |
 | `kleis` | Forza Tune & Design Sheet by kleis | `.xlsx` no Drive | ~3.000 tunes, 562 carros, 194 tunadores, **sem códigos** | ✅ xlsx | granted | ✅ Fase 0 |
 | `forza-paddock` | Forza Paddock Tune Recommendations (planilha do dono) | Google Sheets (.xlsx) | Tunes recomendadas pelo próprio site, por classe × piso, com dificuldade de 6 níveis | ✅ exportação .xlsx | granted | ✅ selo "Recomendada pelo Forza Paddock" |
-| `logikj-playlist` | LogikJ's FH6 Tune Sheet, abas "Series <n> <estação>" | Google Sheets (.xlsx) | Carros e tunes recomendados por evento da Playlist | ✅ exportação .xlsx | granted | ✅ Playlist |
+| `logikj-playlist` | LogikJ's FH6 Tune Sheet, abas "Series <n> <estação>" | Google Sheets (.xlsx) | Carros e tunes recomendados por evento da Playlist; os eventos da semana servem de reserva ([ADR-0027](adr/0027-reservas-da-playlist.md)) | ✅ exportação .xlsx | granted | ✅ Playlist |
 | `k1z-gray` | My Fh6 Tunes (K1Z Gray) | Google Sheets | 78 tunes S2/S1 com código | ✅ exportação CSV | public | ✅ Fase 0 |
 | `letzelu-shirakawa` | Letz' Shirakawa Tune & Hotlap Sheet | Google Sheets | Tempos de volta A/S1/S2 com tier | ✅ exportação CSV | public | ✅ Fase 0 |
 | `whd-url` | Underground Racing League (Wrong Hand Drive) | Google Sheets | Série da comunidade: ~60 carros com tune e pintura, mais rotas de evento | ✅ exportação CSV | public | ✅ Fase 0 |
 | `noa-miyako` | Noa Miyako, "地平线6线上车辆调校推荐" | QQ Docs | Tiers de meta por classe × piso (~800 carros) | ⚠️ API interna (protobuf) | public | ✅ Fase 1 |
 | `forza-playlist` | forza.net/fh6playlists | JSON oficial | Festival Playlist completa (604 linhas) | ✅ `_payload.json` | not-required | ✅ Fase 1 |
+| `forza-series` | forza.net/news, artigo da série mais nova | JSON oficial | Nome da série e datas de cada estação, reserva enquanto a tabela da playlist atrasa ([ADR-0027](adr/0027-reservas-da-playlist.md)) | ✅ `_payload.json` | not-required | ✅ Playlist (reserva) |
 | `base-events` | Levantamento próprio | YAML manual | Eventos-base do mapa | Manual | not-required | Fase 2 |
 
 O registro executável dessas fontes é `data/sources.yaml`.
@@ -108,6 +109,9 @@ fhstats não é planilha: a amostra guarda os dados já extraídos da página (`
 - Cada evento começa um bloco (coluna Event, célula mesclada); cada linha com carro é uma recomendação, quase sempre com a tune de LogikJ.
 - Os códigos de chassi entre parênteses ("IMPREZA WRX STI (GR)", "Focus RS (Mk 3.5)") são removidos antes de reconhecer o carro.
 - A aba "Series 3 Summer" tem outro formato e é ignorada (com aviso).
+- **Reserva da playlist ([ADR-0027](adr/0027-reservas-da-playlist.md)):** de cada bloco sai também o evento da semana: tipo e piso (da coluna Event, ex.: "The Trial (Road) - Sleighing"), nome e restrição (coluna "Restrictions / Car Type"). A restrição é reescrita no formato do forza.net ("Modern Rally - Class B" → "Modern Rally - B Class"; "90's" → "1990s"; "Country: UK (A Class)" → "UK - A Class"; meta numérica no fim). As linhas de rota abaixo dela ficam de fora. Esses eventos só aparecem numa semana que a tabela oficial ainda não tem.
+- **Quando sai:** uma aba por semana, por volta da virada de quinta (a "Series 8 Summer" já existia às 17:30 UTC de 2026-12-03). Às vezes a aba nasce como "WIP" ("Series 7 Winter WIP"); ela serve até a aba final aparecer.
+- **Diferenças para o oficial:** `data/review/playlist-backup-diff.json`. Na primeira leitura, 59 nas Séries 1 a 7: nomes do jeito dele ("Beamer Me Up"), grupos de carro com outro nome ("Total Buggies and Total Offroad"), eventos sem nome e alguns eventos a mais ou a menos.
 
 ### `logikj`: escolhas online de LogikJ
 - **URL:** planilha `1ZDLQ1Jg6E6VWfMZUZX-GWflVRl75xSYPj4NHUYwZnLo`, aba "Online Racing Tune Picks" (gid 1457186910). As outras abas (tunes, lista de carros, aba semanal) não são lidas.
@@ -224,8 +228,16 @@ fhstats não é planilha: a amostra guarda os dados já extraídos da página (`
 - **A investigar:** se o payload em `/pt-BR/` traz nomes de eventos traduzidos oficialmente; se `api.forza.net` oferece algo estruturado.
 - **Temporada ao vivo:** a página tem a frase *search "City Life - Summer" for the seasonal events available through November 12*. Ela define a temporada atual e o último dia; as outras datas são derivadas (1 semana por temporada, na ordem da tabela).
 - **Quando a página muda:** sem hora certa. As semanas da City Life entraram de 1 a 2 dias antes da virada de quinta-feira (a da Primavera, em 2026-11-24). A Série 8 (Horizon Holidays, de 3 a 31 de dezembro) atrasou: às 17:07 UTC de 2026-12-03, 2 h 37 min depois da virada, a tabela ainda não tinha as linhas dela e a frase ainda dizia "City Life - Spring … through December 3". Por isso, perto da virada, o sync lê esta fonte a cada 30 min até a semana nova aparecer ([ARCHITECTURE §5](ARCHITECTURE.md#5-agendamentos), [RUNBOOK §1b](RUNBOOK.md#1b-a-playlist-nova-não-apareceu-no-site)).
-- **Semana atrasada:** enquanto a frase aponta para uma semana que já acabou, o site usa a semana da tabela cujas datas derivadas cobrem o momento do build, se houver (`liveSeason`). Sem linhas da semana nova, ele mostra a semana antiga com o aviso "Encerrada".
+- **Semana atrasada:** enquanto a frase aponta para uma semana que já acabou, o site usa a semana da tabela cujas datas derivadas cobrem o momento do build, se houver (`liveSeason`). Sem linhas da semana nova, entram as reservas do [ADR-0027](adr/0027-reservas-da-playlist.md): nome e datas do artigo da série (`forza-series`) e os eventos da aba de LogikJ (`logikj-playlist`), com o aviso "Eventos provisórios". Sem nenhuma reserva, o site mostra a semana antiga com o aviso "Encerrada". Quando a tabela sai, ela substitui a semana provisória inteira.
 - **Restrições:** interpretadas por `pipeline/normalize/requirement.ts` (formatos no [ADR-0009](adr/0009-playlist-fonte-oficial.md#atualizações)). Em 2026-11-08, **597 de 604** linhas foram entendidas. As 7 restantes usam tipos secundários de carro que o roster não traz ("Track Life", "Heavy Hitters", "Electric", "Microcar", "High Performance Dailies") ou carros ausentes do roster.
+
+### `forza-series`: artigo oficial da série (reserva da playlist)
+- **URL:** `https://forza.net/news/forza-horizon-6-series-<n>` · dados em `…/_payload.json` (Nuxt/devalue, ~200 KB). Ver [ADR-0027](adr/0027-reservas-da-playlist.md).
+- **O que traz:** o nome da série e as datas de cada estação, numa linha por estação: *Earn 15 PTS during the Summer season on the 'Horizon Holidays' Festival Playlist Series. Available from December 3 – December 10.* As Séries 5 a 8 seguem esse padrão (com variações: aspas retas ou curvas, "Season" ou "season", hífen ou travessão, itálico). **Não traz a lista de eventos.**
+- **Qual artigo:** só o mais novo. O endereço tem o número da série (`{n}` em `data/sources.yaml`); a leitura parte da última série vista e sobe até o forza.net responder 404. Sem snapshot, começa da Série 1.
+- **Quando sai:** alguns dias antes da série (o da Série 8 saiu em 2026-11-30, três dias antes). O ano das datas vem da data de publicação do artigo.
+- **Uso:** só para semanas que a tabela oficial não tem. Para as outras, as datas do artigo são comparadas com as da tabela e as diferenças vão para `data/review/playlist-backup-diff.json`.
+- **Se mudar de formato:** o leitor não acha nenhuma linha, a fonte falha com o último dado bom (RUNBOOK §3), e a semana nova fica sem nome de série até alguém ajustar `pipeline/adapters/forza-series.ts`.
 
 ### `base-events`: eventos-base do mapa
 - Não foi encontrada fonte estruturada e reutilizável. Será um **levantamento próprio** em `data/manual/base-events.yaml` (nome, disciplina, formato, restrição de classe e tipo de carro, wristband exigido, região), validado no jogo.

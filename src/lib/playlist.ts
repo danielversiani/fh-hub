@@ -92,6 +92,15 @@ export function requirementText(locale: Locale, event: PlaylistEvent): string {
   return subjectLabel(locale, req.scopeLabel);
 }
 
+/**
+ * Who a community sheet belongs to, for "Recommended by …" (ADR-0020) and the notice on a
+ * provisional week (ADR-0027).
+ */
+export const SHEET_AUTHORS: Readonly<Record<string, string>> = {
+  'logikj-playlist': 'LogikJ',
+  'noa-miyako': 'Noa Miyako',
+};
+
 /** Approximate reset time of the weekly playlist (Thursday, ~14:30 UTC). */
 export const seasonEndsAt = (endsOn: string | undefined): string | undefined =>
   endsOn ? `${endsOn}T${WEEKLY_RESET_UTC}` : undefined;

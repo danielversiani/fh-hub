@@ -31,6 +31,7 @@ import {
   formatTarget,
   requirementText,
   seasonEndsAt,
+  SHEET_AUTHORS,
 } from '../lib/playlist';
 import { formatShareCode, TIER_LABELS } from '../lib/ui';
 import EventIcon from './EventIcon.astro';
@@ -60,10 +61,6 @@ const events: PlaylistEvent[] = season
   ? [...loadEvents(season.id), ...(season.current ? loadEvents(season.seriesId) : [])]
   : [];
 // Community picks per event, grouped by who recommends them (ADR-0020).
-const PICK_SOURCES: Readonly<Record<string, string>> = {
-  'logikj-playlist': 'LogikJ',
-  'noa-miyako': 'Noa Miyako',
-};
 const sheetPicks = new Map<string, Map<string, EventPick[]>>();
 for (const p of season
   ? [...loadEventPicks(season.id), ...(season.current ? loadEventPicks(season.seriesId) : [])]
@@ -97,6 +94,19 @@ const pastSeries = [...new Set(seasons.map((s) => s.seriesId))]
   .filter((id) => id !== season?.seriesId)
   .reverse();
 const path = season && !season.current ? `/playlist/${season.id}/` : '/playlist/';
+// A week the official table does not have yet, filled from backup sources (ADR-0027).
+const backup = season?.backup;
+const backupLinks = [
+  backup?.dates && {
+    label: t(locale, 'playlist.seriesArticle'),
+    href: `https://forza.net/news/forza-horizon-6-series-${season!.series}`,
+  },
+  backup?.events && {
+    label: sources.get(backup.events)?.name ?? backup.events,
+    href: sources.get(backup.events)?.url,
+  },
+].filter((l): l is { label: string; href: string | undefined } => Boolean(l));
+const backupWho = backup?.events ? (SHEET_AUTHORS[backup.events] ?? backup.events) : '';
 
 const reasonText = (pick: Suggestion) => {
   const reason = pick.reasons[0];
@@ -149,6 +159,30 @@ const reasonText = (pick: Suggestion) => {
           </p>
         </div>
       </div>
+
+      {backup && (
+        <aside class="card mt-6 border-l-4 border-l-season px-5 py-4" role="note">
+          <p class="eyebrow text-season">
+            {t(locale, backup.events ? 'playlist.provisionalTitle' : 'playlist.pendingTitle')}
+          </p>
+          <p class="mt-1 text-sm">
+            {backup.events
+              ? t(locale, 'playlist.provisionalNote', { who: backupWho })
+              : t(locale, 'playlist.pendingNote')}
+          </p>
+          <p class="mt-2 text-xs text-muted">
+            {t(locale, 'playlist.backupSources')}:{' '}
+            {backupLinks.map((l, i) => (
+              <>
+                {i > 0 && ' · '}
+                <a href={l.href} target="_blank" rel="noopener" class="underline hover:text-text">
+                  {l.label}
+                </a>
+              </>
+            ))}
+          </p>
+        </aside>
+      )}
 
       <nav class="mt-6 flex flex-wrap gap-1 border-b border-border">
         {seriesSeasons.map((s) => (
@@ -253,7 +287,7 @@ const reasonText = (pick: Suggestion) => {
                       <p class="mt-2 text-xs text-muted">
                         {t(locale, 'playlist.recommendedBy', {
                           who: [
-                            ...community.map(([id]) => PICK_SOURCES[id] ?? id),
+                            ...community.map(([id]) => SHEET_AUTHORS[id] ?? id),
                             ...(byCategory.length > 0 ? ['Forza Paddock'] : []),
                           ].join(' · '),
                         })}
@@ -266,7 +300,7 @@ const reasonText = (pick: Suggestion) => {
                         <h4 class="surface-divider">
                           <span>
                             {t(locale, 'playlist.recommendedBy', {
-                              who: PICK_SOURCES[sourceId] ?? sourceId,
+                              who: SHEET_AUTHORS[sourceId] ?? sourceId,
                             })}
                           </span>
                         </h4>

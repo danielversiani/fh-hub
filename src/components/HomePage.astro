@@ -4,7 +4,13 @@ import { ClassChip } from '../islands/CarCard';
 import Base from '../layouts/Base.astro';
 import { currentSeason, isPreview, loadEvents } from '../lib/data';
 import { buildNews } from '../lib/news';
-import { eventTypeLabel, formatReward, requirementText, seasonEndsAt } from '../lib/playlist';
+import {
+  eventTypeLabel,
+  formatReward,
+  requirementText,
+  seasonEndsAt,
+  SHEET_AUTHORS,
+} from '../lib/playlist';
 import EventIcon from './EventIcon.astro';
 import SourceNews from './SourceNews.astro';
 
@@ -81,6 +87,16 @@ const tiles = season
             {t(locale, `season.${season.season}`)}
           </p>
           <h2 class="display mt-1 text-4xl sm:text-5xl">{t(locale, 'home.playlistTitle')}</h2>
+          {/* Inside the header so it also shows in track mode, where only [data-cap] stays. */}
+          {season.backup && (
+            <p class="mt-2 max-w-xl text-sm text-muted" role="note">
+              {season.backup.events
+                ? t(locale, 'playlist.provisionalShort', {
+                    who: SHEET_AUTHORS[season.backup.events] ?? season.backup.events,
+                  })
+                : t(locale, 'playlist.pendingShort')}
+            </p>
+          )}
         </div>
         <div class="text-right">
           <p

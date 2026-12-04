@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { placeEventPicks } from '../build/event-picks';
 import type { PlaylistEvent } from '../schema/entities';
 import { parseSheetDate, splitYear } from './forza-paddock';
-import { parseEventCell } from './logikj-playlist';
+import { officialClass, parseEventCell, toOfficialRequirement } from './logikj-playlist';
 import { parseNoaSeasonTab, parseZhCar } from './noa-season';
 
 describe('Forza Paddock sheet (ADR-0020)', () => {
@@ -27,11 +27,55 @@ describe('LogikJ playlist tabs', () => {
   it('reads the kind and name of an event', () => {
     expect(
       parseEventCell('Seasonal Championship (Street) - Ford Runner\nReward: 1994 Ford'),
-    ).toEqual({ kind: 'championship', name: 'Ford Runner' });
+    ).toEqual({ kind: 'championship', name: 'Ford Runner', surfaceText: 'Street' });
     expect(parseEventCell('Weekly Challenge: Thriller of Autumn')).toEqual({
       kind: 'weekly-challenge',
       name: 'Thriller of Autumn',
     });
+  });
+  it('splits targets, rules and notes off the name', () => {
+    expect(parseEventCell('Speed Trap - Akihabara - 140mph\nTip: from the south')).toEqual({
+      kind: 'speed-trap',
+      name: 'Akihabara',
+      target: '140mph',
+    });
+    expect(
+      parseEventCell('Seasonal Championship (Road Sprint) - Urban Legend - Rarity: Legendary'),
+    ).toEqual({
+      kind: 'championship',
+      name: 'Urban Legend',
+      surfaceText: 'Road Sprint',
+      rule: 'Rarity: Legendary',
+    });
+    expect(parseEventCell('Danger Sign - Alpine Heights (offroad)').name).toBe('Alpine Heights');
+    // No name yet: the kind and surface stand in for it.
+    expect(parseEventCell('Seasonal Championship (Street) - \nReward:  ').name).toBe(
+      'Seasonal Championship (Street)',
+    );
+  });
+  it('writes restrictions the way forza.net does (ADR-0027)', () => {
+    expect(officialClass('Modern Rally - Class B')).toBe('Modern Rally - B Class');
+    expect(officialClass('Super GT - S1 class')).toBe('Super GT - S1 Class');
+    expect(officialClass("90's Retro Muscle - B Class")).toBe('1990s Retro Muscle - B Class');
+    expect(officialClass('Country: UK (A Class)')).toBe('UK - A Class');
+    expect(
+      toOfficialRequirement('championship', 'Ford - Class B\n\nRiver Descent, Festival Chase'),
+    ).toBe('Ford - B Class');
+    expect(
+      toOfficialRequirement('weekly-challenge', '1989 Nissan S-Cargo\n\nStreet Racing\nPhoto'),
+    ).toBe('1989 Nissan S-Cargo; Street Racing; Photo');
+    expect(
+      toOfficialRequirement('drift-zone', '2013 Cadillac XTS Limousine - S1 Class\n110,000 points'),
+    ).toBe('2013 Cadillac XTS Limousine - S1 Class - 110,000 points');
+    expect(
+      toOfficialRequirement('speed-trap', '1991 Toyota Sera - Class B', { target: '140mph' }),
+    ).toBe('1991 Toyota Sera - B Class - 140mph');
+    expect(
+      toOfficialRequirement('championship', 'Class S2\n\nTokyo Railway Sprint', {
+        rule: 'Rarity: Legendary',
+      }),
+    ).toBe('Rarity: Legendary - S2 Class');
+    expect(toOfficialRequirement('championship', '')).toBe('');
   });
 });
 

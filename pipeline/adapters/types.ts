@@ -206,7 +206,6 @@ export interface RawRivalsStat {
   wins: number;
 }
 
-/** Everything an adapter can extract. This object is also the per-source snapshot. */
 /** Kind of playlist event a community sheet recommends a car for (matched to forza.net's types). */
 export type EventPickKind =
   | 'championship'
@@ -240,6 +239,33 @@ export interface RawEventPick {
   notes?: string;
 }
 
+/** Season dates of one series, from its official article on forza.net (ADR-0027). */
+export interface RawPlaylistSeries {
+  series: number;
+  seriesName: string;
+  /** When forza.net published the article (ISO); used to place the dates in a year. */
+  publishedAt?: string;
+  seasons: { season: RawEventPick['season']; startsOn: string; endsOn: string }[];
+}
+
+/**
+ * An event of a playlist week as a backup source writes it (LogikJ's season tabs, ADR-0027).
+ * Used only for a week the official table does not have yet.
+ */
+export interface RawBackupEvent {
+  tab: string;
+  row: number;
+  series: number;
+  season: RawEventPick['season'];
+  kind: EventPickKind;
+  name: string;
+  /** Surface written next to the kind: "Road Sprint", "Street", "Dirt", "CC"… */
+  surfaceText?: string;
+  /** The restriction in forza.net's style: "Ford - B Class", "1984 Honda City E II; Photo". */
+  requirement: string;
+}
+
+/** Everything an adapter can extract. This object is also the per-source snapshot. */
 export interface AdapterOutput {
   catalog: CatalogCar[];
   tunes: RawTune[];
@@ -253,6 +279,8 @@ export interface AdapterOutput {
   lists: RawListEntry[];
   rivalsStats: RawRivalsStat[];
   eventPicks: RawEventPick[];
+  playlistSeries: RawPlaylistSeries[];
+  backupEvents: RawBackupEvent[];
   warnings: string[];
 }
 
@@ -284,6 +312,8 @@ export const emptyOutput = (): AdapterOutput => ({
   lists: [],
   rivalsStats: [],
   eventPicks: [],
+  playlistSeries: [],
+  backupEvents: [],
   warnings: [],
 });
 
@@ -305,7 +335,9 @@ export const countRecords = (o: AdapterOutput): number =>
   o.rivals.length +
   o.lists.length +
   o.rivalsStats.length +
-  o.eventPicks.length;
+  o.eventPicks.length +
+  o.playlistSeries.reduce((n, s) => n + s.seasons.length, 0) +
+  o.backupEvents.length;
 
 export function requireTab<K extends TabPayload['kind']>(
   input: AdapterInput,
