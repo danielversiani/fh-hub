@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T16:18:58.898Z",
+  "generatedAt": "2026-12-04T18:22:27.321Z",
   "items": [
     {
       "at": "2026-12-01T02:10:30.458Z",
@@ -3527,6 +3527,110 @@
       },
       "kind": "added",
       "sourceId": "letzelu-shirakawa",
+      "surface": "road"
+    },
+    {
+      "after": "t0.5",
+      "at": "2026-12-04T18:22:27.321Z",
+      "carId": "1965-alfa-romeo-giulia-tz2",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|1965-alfa-romeo-giulia-tz2|A|cross-country",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country"
+    },
+    {
+      "after": "t1.5",
+      "at": "2026-12-04T18:22:27.321Z",
+      "carId": "2014-porsche-918-spyder",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|2014-porsche-918-spyder|A|road",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "t1",
+      "at": "2026-12-04T18:22:27.321Z",
+      "carId": "2019-porsche-911-carrera-s",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|2019-porsche-911-carrera-s|A|road",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "t1",
+      "at": "2026-12-04T18:22:27.321Z",
+      "carId": "2021-mini-john-cooper-works-gp",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|2021-mini-john-cooper-works-gp|B|road",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "A cross-country AWD",
+      "at": "2026-12-04T18:22:27.321Z",
+      "carId": "1965-alfa-romeo-giulia-tz2",
+      "class": "A",
+      "entity": {
+        "id": "nc-11541de6cb",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2026-12-04T18:22:27.321Z",
+      "carId": "2021-mini-john-cooper-works-gp",
+      "class": "B",
+      "entity": {
+        "id": "nc-1e5b90dbee",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "A road AWD",
+      "at": "2026-12-04T18:22:27.321Z",
+      "carId": "2014-porsche-918-spyder",
+      "class": "A",
+      "entity": {
+        "id": "nc-536e910f9c",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "A road AWD",
+      "at": "2026-12-04T18:22:27.321Z",
+      "carId": "2019-porsche-911-carrera-s",
+      "class": "A",
+      "entity": {
+        "id": "nc-e340da1f9a",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
       "surface": "road"
     }
   ],

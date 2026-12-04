@@ -1,14 +1,17 @@
 {
-  "generatedAt": "2026-12-04T16:18:58.898Z",
+  "generatedAt": "2026-12-04T18:22:27.321Z",
   "items": [
     {
       "buildTags": [],
       "carId": "2019-porsche-911-carrera-s",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-361c65b07c",
+      "metaRank": 98,
       "name": "A700 AWD Road, No Aero, GT3RS Motor",
       "observations": [
         {
@@ -28,20 +31,23 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "drx-q3"
     },
     {
       "buildTags": [],
       "carId": "2019-porsche-911-carrera-s",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-8364a3f1b4",
+      "metaRank": 98,
       "name": "A road",
       "observations": [
         {
@@ -61,10 +67,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "inayamei"
     },
     {
@@ -114,12 +120,14 @@
       ],
       "carId": "2019-porsche-911-carrera-s",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-9babd785b0",
+      "metaRank": 98,
       "name": "Purist (but AWD swapped) | 47.6 Narai",
       "observations": [
         {
@@ -139,11 +147,49 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "darkz704"
+    },
+    {
+      "buildTags": [],
+      "carId": "2019-porsche-911-carrera-s",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-e340da1f9a",
+      "lapRefs": [
+        {
+          "time": "1:00.5",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 1:00.5 善用循迹刹车",
+      "metaRank": 98,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 200,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-hokaze"
     }
   ],
   "schemaVersion": 1
