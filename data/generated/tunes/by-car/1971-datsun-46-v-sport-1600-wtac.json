@@ -1,0 +1,88 @@
+{
+  "generatedAt": "2026-12-04T16:18:58.898Z",
+  "items": [
+    {
+      "buildTags": [
+        "powerbuild"
+      ],
+      "carId": "1971-datsun-46-v-sport-1600-wtac",
+      "categories": [],
+      "class": "S2",
+      "confidence": 0.65,
+      "drivetrain": "RWD",
+      "engine": "Stock",
+      "id": "nc-6a19e324ad",
+      "name": "Shirakawa World Record",
+      "notes": "WTF is this thing???",
+      "observations": [
+        {
+          "raw": {
+            "Aero": "FA",
+            "Build": "Powerbuild",
+            "Car": "Datsun #46 V-Sport 1600 WTAC",
+            "Difficulty": "Medium",
+            "Driver": "LetzeLU",
+            "Drivetrain": "RWD",
+            "Engine": "Stock",
+            "Laptime": "0:46.460",
+            "Notes": "WTF is this thing???",
+            "Tier": "Meta < 48.0",
+            "Tires": "Drift",
+            "Tune": "LetzeLU",
+            "Tune Name": "Shirakawa World Record"
+          },
+          "row": 4,
+          "sourceId": "letzelu-shirakawa",
+          "tab": "s2-900"
+        }
+      ],
+      "score": 0.598,
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tires": "drift",
+      "tunerId": "letzelu"
+    },
+    {
+      "buildTags": [],
+      "carId": "1971-datsun-46-v-sport-1600-wtac",
+      "categories": [],
+      "class": "S1",
+      "confidence": 0.65,
+      "drivetrain": "RWD",
+      "engine": "Stock",
+      "id": "nc-cbf61f0af9",
+      "name": "New Meta 53.4 Shira Clean",
+      "notes": "WTF is this thing???",
+      "observations": [
+        {
+          "raw": {
+            "Aero": "FA",
+            "Build": "Handling",
+            "Car": "Datsun #46 V-Sport 1600 WTAC",
+            "Difficulty": "Medium",
+            "Driver": "LetzeLU",
+            "Drivetrain": "RWD",
+            "Engine": "Stock",
+            "Laptime": "0:53.469",
+            "Notes": "WTF is this thing???",
+            "Tier": "Meta < 54.500",
+            "Tires": "Drift",
+            "Tune": "LetzeLU",
+            "Tune Name": "New Meta 53.4 Shira Clean"
+          },
+          "row": 4,
+          "sourceId": "letzelu-shirakawa",
+          "tab": "s1-800"
+        }
+      ],
+      "score": 0.598,
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tires": "drift",
+      "tunerId": "letzelu"
+    }
+  ],
+  "schemaVersion": 1
+}

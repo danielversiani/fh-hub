@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T09:42:53.620Z",
+  "generatedAt": "2026-12-04T16:18:58.898Z",
   "items": [
     {
       "carId": "1984-honda-city-e-ii",
@@ -66,7 +66,7 @@
     {
       "carId": "2008-mazda-furai",
       "category": "meta",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "eventId": "s07-summer--championship--urban-legend",
       "needsGamertagSearch": true,
       "origin": "rules",
@@ -77,9 +77,17 @@
             "source": "noa-miyako",
             "tier": "meta-plus"
           }
+        },
+        {
+          "key": "reason.laptime",
+          "params": {
+            "class": "S2",
+            "rank": 2,
+            "track": "Shirakawa"
+          }
         }
       ],
-      "score": 0.751,
+      "score": 0.715,
       "seasonId": "s07-summer",
       "tuneId": "nc-40fc367eed"
     },

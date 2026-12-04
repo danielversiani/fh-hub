@@ -1,16 +1,19 @@
 {
-  "generatedAt": "2026-12-03T18:13:09.672Z",
+  "generatedAt": "2026-12-04T16:18:58.898Z",
   "items": [
     {
       "buildTags": [
         "stock-look"
       ],
       "carId": "2014-porsche-918-spyder",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "S1",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-526d4dcde0",
+      "metaRank": 71,
       "name": "S1 Road | Stock Look",
       "observations": [
         {
@@ -30,11 +33,53 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "drx-q3"
+    },
+    {
+      "buildTags": [],
+      "carId": "2014-porsche-918-spyder",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "S1",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-5d52bc3689",
+      "lapRefs": [
+        {
+          "time": "54.8",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 54.8",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 71,
+      "name": "S1 road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 146,
+          "sourceId": "noa-miyako",
+          "tab": "s1-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "letzelu"
     },
     {
       "buildTags": [],

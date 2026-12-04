@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T09:42:53.620Z",
+  "generatedAt": "2026-12-04T16:18:58.898Z",
   "items": [
     {
       "buildTags": [],
@@ -8,7 +8,7 @@
         "meta"
       ],
       "class": "S2",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "id": "nc-06110b826d",
       "metaRank": 2,
       "name": "S2 Handling-Allround",
@@ -20,7 +20,7 @@
           "tab": "horizon-6"
         }
       ],
-      "score": 0.664,
+      "score": 0.641,
       "surface": "road",
       "tier": "meta-plus",
       "tierSource": "meta-table",
@@ -33,7 +33,7 @@
         "meta"
       ],
       "class": "S2",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-0add285787",
       "metaRank": 2,
@@ -56,7 +56,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.676,
+      "score": 0.652,
       "surface": "road",
       "tier": "meta-plus",
       "tierSource": "meta-table",
@@ -69,7 +69,7 @@
         "meta"
       ],
       "class": "S2",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-25c6243487",
       "metaRank": 2,
@@ -92,7 +92,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.676,
+      "score": 0.652,
       "surface": "road",
       "tier": "meta-plus",
       "tierSource": "meta-table",
@@ -105,7 +105,7 @@
         "meta"
       ],
       "class": "S2",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "credited": true,
       "difficulty": "very-easy",
       "drivetrain": "AWD",
@@ -136,7 +136,7 @@
         }
       ],
       "role": "allround",
-      "score": 0.751,
+      "score": 0.715,
       "surface": "road",
       "tier": "meta-plus",
       "tierSource": "meta-table",
@@ -150,12 +150,12 @@
         "meta"
       ],
       "class": "S2",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "credited": true,
       "difficulty": "very-easy",
       "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-7027e46016",
+      "engine": "3.0L V6 + Centri",
+      "id": "nc-b24a3bcc18",
       "lapRefs": [
         {
           "time": "47.2",
@@ -168,21 +168,35 @@
         "pt-br": "Tração integral ágil, voltada para curvas."
       },
       "metaRank": 8,
-      "name": "S2 road AWD",
+      "name": "Shirakawa V1 | New engine OP",
       "observations": [
         {
-          "raw": {},
-          "row": 18,
-          "sourceId": "noa-miyako",
-          "tab": "s2-road"
+          "raw": {
+            "Aero": "FA",
+            "Build": "Handling",
+            "Car": "Mazda Furai",
+            "Difficulty": "BrainAFK",
+            "Driver": "LetzeLU",
+            "Drivetrain": "AWD",
+            "Engine": "3.0L V6 + Centri",
+            "Laptime": "0:47.268",
+            "Notes": "",
+            "Tier": "Meta < 48.0",
+            "Tires": "SuperSlicks",
+            "Tune": "LetzeLU",
+            "Tune Name": "Shirakawa V1 | New engine OP"
+          },
+          "row": 5,
+          "sourceId": "letzelu-shirakawa",
+          "tab": "s2-900"
         }
       ],
       "role": "handling",
-      "score": 0.713,
+      "score": 0.693,
       "surface": "road",
       "tier": "meta",
       "tierSource": "meta-table",
-      "tires": "super-slick",
+      "tires": "other",
       "tunerId": "letzelu"
     },
     {
@@ -192,7 +206,7 @@
         "meta"
       ],
       "class": "S2",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "credited": true,
       "difficulty": "very-easy",
       "drivetrain": "AWD",
@@ -220,7 +234,7 @@
         }
       ],
       "role": "handling",
-      "score": 0.713,
+      "score": 0.683,
       "surface": "road",
       "tier": "meta",
       "tierSource": "meta-table",
@@ -234,7 +248,7 @@
         "meta"
       ],
       "class": "S2",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-db3bec215c",
       "metaRank": 2,
@@ -257,7 +271,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.676,
+      "score": 0.652,
       "surface": "road",
       "tier": "meta-plus",
       "tierSource": "meta-table",
@@ -270,7 +284,7 @@
         "meta"
       ],
       "class": "S2",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-e9d1c94542",
       "metaRank": 2,
@@ -293,7 +307,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.676,
+      "score": 0.652,
       "surface": "road",
       "tier": "meta-plus",
       "tierSource": "meta-table",
@@ -306,7 +320,7 @@
         "meta"
       ],
       "class": "S2",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-f928ba8dec",
       "metaRank": 2,
@@ -329,7 +343,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.676,
+      "score": 0.652,
       "surface": "road",
       "tier": "meta-plus",
       "tierSource": "meta-table",
@@ -365,7 +379,7 @@
         "meta"
       ],
       "class": "S2",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "AWD",
       "engine": "Stock",
       "id": "sc-118867198",
@@ -391,7 +405,7 @@
           "tab": "fh6-tunes"
         }
       ],
-      "score": 0.651,
+      "score": 0.631,
       "shareCode": "118867198",
       "surface": "road",
       "tier": "meta-plus",
@@ -435,7 +449,7 @@
         "meta"
       ],
       "class": "S2",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "id": "sc-135787217",
       "metaRank": 2,
       "name": "S2 Road Grip Meta 3.2G Furai V1.1",
@@ -448,7 +462,7 @@
           "tab": "online"
         }
       ],
-      "score": 0.676,
+      "score": 0.652,
       "shareCode": "135787217",
       "surface": "road",
       "tier": "meta-plus",
