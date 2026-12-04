@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T20:56:04.788Z",
+  "generatedAt": "2026-12-04T22:57:48.296Z",
   "items": [
     {
       "buildTags": [
@@ -13,7 +13,7 @@
       "class": "B",
       "drivetrain": "RWD",
       "id": "nc-000ec614dc",
-      "metaRank": 88,
+      "metaRank": 89,
       "name": "Road Purist",
       "score": 0.541,
       "sourceIds": [
@@ -226,7 +226,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-00cb24948f",
-      "metaRank": 101,
+      "metaRank": 103,
       "name": "B road V2",
       "score": 0.541,
       "sourceIds": [
@@ -490,7 +490,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-01195121de",
-      "metaRank": 131,
+      "metaRank": 134,
       "name": "Normal Prius",
       "score": 0.38,
       "sourceIds": [
@@ -1019,7 +1019,7 @@
       "class": "B",
       "drivetrain": "RWD",
       "id": "nc-02bf5da033",
-      "metaRank": 102,
+      "metaRank": 104,
       "name": "B AE86",
       "score": 0.541,
       "sourceIds": [
@@ -1551,7 +1551,7 @@
       "class": "B",
       "drivetrain": "RWD",
       "id": "nc-044389ab39",
-      "metaRank": 129,
+      "metaRank": 132,
       "name": "Road",
       "score": 0.511,
       "sourceIds": [
@@ -2750,6 +2750,23 @@
     },
     {
       "buildTags": [],
+      "carId": "1990-nissan-pulsar-gti-r",
+      "categories": [],
+      "class": "A",
+      "drivetrain": "AWD",
+      "id": "nc-085aa46ea4",
+      "name": "A Dirt (53s Sekibe)",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "sr1-rain"
+    },
+    {
+      "buildTags": [],
       "carId": "2011-lamborghini-sesto-elemento",
       "categories": [
         "meta"
@@ -3180,7 +3197,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 98,
+      "metaRank": 99,
       "name": "B road AWD",
       "role": "allround",
       "score": 0.582,
@@ -3215,18 +3232,21 @@
     {
       "buildTags": [],
       "carId": "2011-audi-rs-3-sportback",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-097bfcd9ac",
+      "metaRank": 83,
       "name": "B road",
-      "score": 0.474,
+      "score": 0.541,
       "sourceIds": [
         "kleis"
       ],
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "icefrice8724"
     },
     {
@@ -3899,7 +3919,7 @@
       "class": "B",
       "drivetrain": "RWD",
       "id": "nc-0bad374cd7",
-      "metaRank": 135,
+      "metaRank": 138,
       "name": "Purist Race Cage",
       "score": 0.466,
       "sourceIds": [
@@ -4057,7 +4077,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-0c0f517f28",
-      "metaRank": 85,
+      "metaRank": 86,
       "name": "Ramming Meta",
       "score": 0.475,
       "sourceIds": [
@@ -4597,7 +4617,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-0e459ac00b",
-      "metaRank": 107,
+      "metaRank": 109,
       "name": "B Road AWD Grip",
       "score": 0.511,
       "sourceIds": [
@@ -5107,6 +5127,26 @@
     },
     {
       "buildTags": [],
+      "carId": "1993-mclaren-f1",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "S1",
+      "drivetrain": "RWD",
+      "id": "nc-10260ee294",
+      "metaRank": 81,
+      "name": "RWD F1 LM - LIC 16.4",
+      "score": 0.541,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tunerId": "nomv1"
+    },
+    {
+      "buildTags": [],
       "carId": "2017-alfa-romeo-giulia-quadrifoglio",
       "categories": [
         "off-meta"
@@ -5186,7 +5226,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 125,
+      "metaRank": 128,
       "name": "B road AWD",
       "role": "allround",
       "score": 0.545,
@@ -5222,7 +5262,7 @@
         "en": "Great handling, weak acceleration; feels like the Beat: understeers and rotates at the same time.",
         "pt-br": "Ótimo nas curvas, aceleração fraca; lembra o Beat: sai de frente e ao mesmo tempo gira."
       },
-      "metaRank": 132,
+      "metaRank": 135,
       "name": "B road AWD",
       "role": "handling",
       "score": 0.545,
@@ -5788,7 +5828,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-1182f0a941",
-      "metaRank": 104,
+      "metaRank": 106,
       "name": "Road Allround Strong",
       "score": 0.41,
       "sourceIds": [
@@ -6196,7 +6236,7 @@
       "class": "B",
       "drivetrain": "RWD",
       "id": "nc-127d24941e",
-      "metaRank": 135,
+      "metaRank": 138,
       "name": "purist",
       "score": 0.466,
       "sourceIds": [
@@ -7294,7 +7334,7 @@
         "en": "Balanced and easy to drive.",
         "pt-br": "Equilibrado e fácil de pilotar."
       },
-      "metaRank": 123,
+      "metaRank": 126,
       "name": "B road AWD",
       "role": "allround",
       "score": 0.545,
@@ -8124,7 +8164,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-18406edb4b",
-      "metaRank": 123,
+      "metaRank": 126,
       "name": "X63 AMG V2 | Road Widebody 6.2L V8 | ~1:06 Shirakawa",
       "score": 0.511,
       "sourceIds": [
@@ -8321,7 +8361,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 115,
+      "metaRank": 117,
       "name": "B road FWD",
       "role": "allround",
       "score": 0.479,
@@ -8345,7 +8385,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-18fd5da4a9",
-      "metaRank": 107,
+      "metaRank": 109,
       "name": "Stock Look Road Allround T2+ Shirakawa 07.2 A/M",
       "score": 0.511,
       "sourceIds": [
@@ -8799,6 +8839,42 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "drx-q3"
+    },
+    {
+      "buildTags": [],
+      "carId": "1991-peugeot-205-rallye",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "FWD",
+      "fromMeta": true,
+      "id": "nc-1a874feaaa",
+      "lapRefs": [
+        {
+          "time": "1:05.9",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:05.9",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 100,
+      "name": "B road FWD",
+      "role": "allround",
+      "score": 0.517,
+      "sourceIds": [
+        "noa-miyako"
+      ],
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "noa-miyako"
     },
     {
       "buildTags": [],
@@ -11750,7 +11826,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 95,
+      "metaRank": 96,
       "name": "B road FWD",
       "role": "allround",
       "score": 0.582,
@@ -11903,7 +11979,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-23c24bd523",
-      "metaRank": 107,
+      "metaRank": 109,
       "name": "B Road - Stock Look",
       "score": 0.511,
       "sourceIds": [
@@ -12355,6 +12431,23 @@
       "tunerId": "k1z-howzer"
     },
     {
+      "buildTags": [],
+      "carId": "1969-datsun-2000-roadster",
+      "categories": [],
+      "class": "A",
+      "drivetrain": "AWD",
+      "id": "nc-2524f4a4c9",
+      "name": "A dirt V2",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "icefrice8724"
+    },
+    {
       "buildTags": [
         "stock-look"
       ],
@@ -12780,7 +12873,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-269359fc0a",
-      "metaRank": 127,
+      "metaRank": 130,
       "name": "B Road",
       "score": 0.511,
       "sourceIds": [
@@ -14343,7 +14436,7 @@
         "en": "Very quick low and mid-range acceleration.",
         "pt-br": "Acelera muito rápido em baixa e média."
       },
-      "metaRank": 112,
+      "metaRank": 114,
       "name": "B road AWD",
       "role": "allround",
       "score": 0.479,
@@ -14774,7 +14867,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-2ced080a80",
-      "metaRank": 90,
+      "metaRank": 91,
       "name": "Purist B Road - Mugen Kit",
       "score": 0.541,
       "sourceIds": [
@@ -16614,7 +16707,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-314ae492d4",
-      "metaRank": 115,
+      "metaRank": 117,
       "name": "Purist",
       "score": 0.445,
       "sourceIds": [
@@ -17073,7 +17166,7 @@
       "class": "B",
       "drivetrain": "RWD",
       "id": "nc-3241b0b786",
-      "metaRank": 129,
+      "metaRank": 132,
       "name": "B Road Purist Grip",
       "score": 0.511,
       "sourceIds": [
@@ -17523,6 +17616,23 @@
     },
     {
       "buildTags": [],
+      "carId": "1980-renault-5-turbo",
+      "categories": [],
+      "class": "A",
+      "drivetrain": "AWD",
+      "id": "nc-33d0e8b155",
+      "name": "Strong A Class Rally (52 Sekibe)",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "sr1-rain"
+    },
+    {
+      "buildTags": [],
       "carId": "1997-lamborghini-diablo-sv",
       "categories": [],
       "class": "A",
@@ -17553,6 +17663,23 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "logikj"
+    },
+    {
+      "buildTags": [],
+      "carId": "1985-porsche-185-959-prodrive-rally-raid",
+      "categories": [],
+      "class": "A",
+      "drivetrain": "AWD",
+      "id": "nc-340250f319",
+      "name": "A Dirt (Super Smooth, 53s Sekibe)",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "sr1-rain"
     },
     {
       "buildTags": [
@@ -19136,7 +19263,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 104,
+      "metaRank": 106,
       "name": "B Road RWD Powerbuild",
       "role": "power",
       "score": 0.451,
@@ -21374,7 +21501,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 108,
+      "metaRank": 110,
       "name": "B road FWD",
       "role": "allround",
       "score": 0.545,
@@ -22524,6 +22651,26 @@
       "tunerId": "thedannny"
     },
     {
+      "buildTags": [],
+      "carId": "2023-ford-fiesta-st",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "drivetrain": "AWD",
+      "id": "nc-41986e7618",
+      "metaRank": 46,
+      "name": "B road",
+      "score": 0.571,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tunerId": "icefrice8724"
+    },
+    {
       "buildTags": [
         "powerbuild"
       ],
@@ -23023,18 +23170,21 @@
         "stock-look"
       ],
       "carId": "2011-audi-rs-3-sportback",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-432f683851",
+      "metaRank": 83,
       "name": "B Road Stock look",
-      "score": 0.474,
+      "score": 0.541,
       "sourceIds": [
         "kleis"
       ],
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "nomv1"
     },
     {
@@ -24429,7 +24579,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-491c653cf3",
-      "metaRank": 131,
+      "metaRank": 134,
       "name": "your Purist daily",
       "score": 0.38,
       "sourceIds": [
@@ -24751,7 +24901,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-4a1ef0174c",
-      "metaRank": 135,
+      "metaRank": 138,
       "name": "Road 1.0",
       "score": 0.466,
       "sourceIds": [
@@ -26000,7 +26150,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-4d2dbd6a35",
-      "metaRank": 101,
+      "metaRank": 103,
       "name": "FWD Road No Aero Stock Look 2.0L I4 VTEC | ~1:06 Shirakawa",
       "score": 0.541,
       "sourceIds": [
@@ -26615,7 +26765,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 120,
+      "metaRank": 123,
       "name": "B road FWD",
       "role": "allround",
       "score": 0.545,
@@ -27052,7 +27202,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 101,
+      "metaRank": 103,
       "name": "B road AWD",
       "role": "allround",
       "score": 0.582,
@@ -27477,7 +27627,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-511a335d2e",
-      "metaRank": 119,
+      "metaRank": 122,
       "name": "B road purist w/kit V2",
       "score": 0.511,
       "sourceIds": [
@@ -27561,6 +27711,42 @@
       "tunerId": "grandma-driving"
     },
     {
+      "buildTags": [],
+      "carId": "1999-ford-racing-puma",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-51330f3856",
+      "lapRefs": [
+        {
+          "time": "1:06.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:06.6",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 118,
+      "name": "B road AWD",
+      "role": "allround",
+      "score": 0.545,
+      "sourceIds": [
+        "noa-miyako"
+      ],
+      "surface": "road",
+      "tier": "t2",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "noa-miyako"
+    },
+    {
       "buildTags": [
         "stock-look"
       ],
@@ -27571,7 +27757,7 @@
       "class": "B",
       "drivetrain": "RWD",
       "id": "nc-5136682548",
-      "metaRank": 102,
+      "metaRank": 104,
       "name": "ep3 engine stock look street cage",
       "score": 0.541,
       "sourceIds": [
@@ -27996,7 +28182,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-5249cf80aa",
-      "metaRank": 133,
+      "metaRank": 136,
       "name": "B Road - INGS Kit",
       "score": 0.466,
       "sourceIds": [
@@ -28166,7 +28352,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-5313886aa6",
-      "metaRank": 83,
+      "metaRank": 84,
       "name": "B Road Purist",
       "score": 0.541,
       "sourceIds": [
@@ -30072,7 +30258,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 115,
+      "metaRank": 117,
       "name": "B road FWD",
       "role": "allround",
       "score": 0.479,
@@ -30604,7 +30790,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 128,
+      "metaRank": 131,
       "name": "B Road Grip Shirakawa 1:06.4",
       "role": "allround",
       "score": 0.545,
@@ -31494,7 +31680,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-5da1838d32",
-      "metaRank": 129,
+      "metaRank": 132,
       "name": "B class touge",
       "score": 0.511,
       "sourceIds": [
@@ -32649,23 +32835,6 @@
     },
     {
       "buildTags": [],
-      "carId": "1988-bmw-m3",
-      "categories": [],
-      "class": "A",
-      "drivetrain": "AWD",
-      "id": "nc-627dac8ea3",
-      "name": "A dirt",
-      "score": 0.474,
-      "sourceIds": [
-        "kleis"
-      ],
-      "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
-      "tunerId": "icefrice8724"
-    },
-    {
-      "buildTags": [],
       "carId": "2009-audi-r8-lms",
       "categories": [
         "off-meta"
@@ -32760,7 +32929,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 124,
+      "metaRank": 127,
       "name": "B road AWD",
       "role": "allround",
       "score": 0.545,
@@ -34185,7 +34354,7 @@
       "class": "B",
       "drivetrain": "RWD",
       "id": "nc-66a95e9c47",
-      "metaRank": 102,
+      "metaRank": 104,
       "name": "b purist keiichi look",
       "score": 0.541,
       "sourceIds": [
@@ -35230,7 +35399,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 93,
+      "metaRank": 94,
       "name": "B road AWD",
       "role": "allround",
       "score": 0.582,
@@ -36713,7 +36882,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-6d1ffbaaea",
-      "metaRank": 107,
+      "metaRank": 109,
       "name": "Road Allround 07.4 Shirakawa",
       "score": 0.511,
       "sourceIds": [
@@ -37530,7 +37699,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 105,
+      "metaRank": 107,
       "name": "B road AWD",
       "role": "allround",
       "score": 0.582,
@@ -38684,7 +38853,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-7376cc3bf8",
-      "metaRank": 115,
+      "metaRank": 117,
       "name": "FWD Stock Look | i4 Centri Update | 06.7 Shirakawa",
       "score": 0.445,
       "sourceIds": [
@@ -38802,7 +38971,7 @@
       "class": "B",
       "drivetrain": "RWD",
       "id": "nc-73d1b6cdc4",
-      "metaRank": 122,
+      "metaRank": 125,
       "name": "Purist Widefella",
       "score": 0.511,
       "sourceIds": [
@@ -38988,6 +39157,26 @@
       "tierSource": "meta-table",
       "tires": "vintage",
       "tunerId": "msr-sam"
+    },
+    {
+      "buildTags": [],
+      "carId": "1984-opel-manta-400",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "drivetrain": "AWD",
+      "id": "nc-746cc4494f",
+      "metaRank": 46,
+      "name": "Strong A Dirt (52s Sekibe)",
+      "score": 0.571,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "dirt",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tunerId": "sr1-rain"
     },
     {
       "buildTags": [],
@@ -39649,7 +39838,7 @@
       "class": "B",
       "drivetrain": "RWD",
       "id": "nc-7619085f97",
-      "metaRank": 102,
+      "metaRank": 104,
       "name": "B Road Purist",
       "score": 0.541,
       "sourceIds": [
@@ -39768,7 +39957,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-766f81427c",
-      "metaRank": 83,
+      "metaRank": 84,
       "name": "Purist B Road",
       "score": 0.541,
       "sourceIds": [
@@ -39879,7 +40068,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-76a3704509",
-      "metaRank": 90,
+      "metaRank": 91,
       "name": "Mugen Purist",
       "score": 0.541,
       "sourceIds": [
@@ -40141,7 +40330,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-7798b48450",
-      "metaRank": 98,
+      "metaRank": 99,
       "name": "v2 bild",
       "score": 0.541,
       "sourceIds": [
@@ -40242,6 +40431,23 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "k1z-bard"
+    },
+    {
+      "buildTags": [],
+      "carId": "1992-lancia-delta-hf-integrale-evo",
+      "categories": [],
+      "class": "B",
+      "drivetrain": "AWD",
+      "id": "nc-7853bb1a83",
+      "name": "B Dirt (56s Sekibe)",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "sr1-rain"
     },
     {
       "buildTags": [],
@@ -40770,7 +40976,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-7a8a511f11",
-      "metaRank": 128,
+      "metaRank": 131,
       "name": "B Road Strong",
       "score": 0.511,
       "sourceIds": [
@@ -41937,7 +42143,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-7dc58767d2",
-      "metaRank": 129,
+      "metaRank": 132,
       "name": "Rocket Bunny Slicks",
       "score": 0.511,
       "sourceIds": [
@@ -41988,7 +42194,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 90,
+      "metaRank": 91,
       "name": "B road FWD",
       "role": "allround",
       "score": 0.582,
@@ -42614,7 +42820,7 @@
         "en": "Endless top-end acceleration.",
         "pt-br": "Aceleração em alta que não acaba nunca."
       },
-      "metaRank": 113,
+      "metaRank": 115,
       "name": "B Road Powerbuild",
       "role": "power",
       "score": 0.413,
@@ -43821,7 +44027,7 @@
       "class": "B",
       "drivetrain": "RWD",
       "id": "nc-833f6f90a2",
-      "metaRank": 122,
+      "metaRank": 125,
       "name": "Road Purist Strong",
       "score": 0.511,
       "sourceIds": [
@@ -43958,6 +44164,23 @@
       "tier": "t3",
       "tierSource": "meta-table",
       "tunerId": "thedannny"
+    },
+    {
+      "buildTags": [],
+      "carId": "1988-bmw-m3",
+      "categories": [],
+      "class": "A",
+      "drivetrain": "AWD",
+      "id": "nc-8386131902",
+      "name": "A dirt V2",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "icefrice8724"
     },
     {
       "buildTags": [
@@ -44293,7 +44516,7 @@
         "en": "Handling is okay.",
         "pt-br": "Comportamento nas curvas razoável."
       },
-      "metaRank": 86,
+      "metaRank": 87,
       "name": "B road RWD",
       "role": "power",
       "score": 0.451,
@@ -44950,7 +45173,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 97,
+      "metaRank": 98,
       "name": "B road AWD",
       "role": "allround",
       "score": 0.582,
@@ -45354,7 +45577,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 92,
+      "metaRank": 93,
       "name": "B road AWD",
       "role": "allround",
       "score": 0.582,
@@ -45889,7 +46112,7 @@
         "en": "Weak low-end acceleration, decent mid-range and good top end (411 top speed); poor in slow corners, average elsewhere. An out-of-this-world CVT: 400 km/h in 1st gear!",
         "pt-br": "Aceleração fraca em baixa, razoável na média e boa em alta (máxima de 411); fraco nas curvas lentas e mediano nas outras. Um câmbio CVT de outro planeta: 400 km/h em 1ª marcha!"
       },
-      "metaRank": 131,
+      "metaRank": 134,
       "name": "B road FWD",
       "role": "power",
       "score": 0.413,
@@ -47115,7 +47338,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-8caad7c2ed",
-      "metaRank": 133,
+      "metaRank": 136,
       "name": "B Road Purist",
       "score": 0.466,
       "sourceIds": [
@@ -47248,7 +47471,7 @@
       "class": "B",
       "drivetrain": "RWD",
       "id": "nc-8d000fc642",
-      "metaRank": 135,
+      "metaRank": 138,
       "name": "Purist w Watanabe",
       "score": 0.466,
       "sourceIds": [
@@ -47357,7 +47580,7 @@
       "class": "B",
       "drivetrain": "RWD",
       "id": "nc-8d60317ef7",
-      "metaRank": 131,
+      "metaRank": 134,
       "name": "TOYOTA bZ3 DM-P",
       "score": 0.38,
       "sourceIds": [
@@ -49172,7 +49395,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 127,
+      "metaRank": 130,
       "name": "T1.5 AWD Road (Shirakawa 06.7 Seasonal Usable)",
       "role": "allround",
       "score": 0.545,
@@ -49873,7 +50096,7 @@
       "class": "B",
       "drivetrain": "RWD",
       "id": "nc-9491443f37",
-      "metaRank": 102,
+      "metaRank": 104,
       "name": "Purist ▯",
       "score": 0.541,
       "sourceIds": [
@@ -50551,7 +50774,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-96a801e504",
-      "metaRank": 90,
+      "metaRank": 91,
       "name": "B16B Road Mugen Kit V1.1",
       "score": 0.541,
       "sourceIds": [
@@ -50613,7 +50836,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-96c933a79f",
-      "metaRank": 106,
+      "metaRank": 108,
       "name": "B Road/Street (M/C) Rallies",
       "score": 0.541,
       "sourceIds": [
@@ -50623,6 +50846,23 @@
       "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "thedannny"
+    },
+    {
+      "buildTags": [],
+      "carId": "2001-ford-4-ford-focus-rs",
+      "categories": [],
+      "class": "A",
+      "drivetrain": "AWD",
+      "id": "nc-96ef6d6216",
+      "name": "A Dirt (High 53s Sekibe)",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "sr1-rain"
     },
     {
       "buildTags": [],
@@ -51098,7 +51338,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-97e0763aca",
-      "metaRank": 90,
+      "metaRank": 91,
       "name": "Purist Kaminari Kit | 50.9 Narai Juku Circuit",
       "score": 0.541,
       "sourceIds": [
@@ -51521,7 +51761,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 129,
+      "metaRank": 132,
       "name": "B road AWD",
       "role": "handling",
       "score": 0.545,
@@ -52161,7 +52401,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 114,
+      "metaRank": 116,
       "name": "B road AWD",
       "role": "allround",
       "score": 0.545,
@@ -52399,7 +52639,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-9bd905f15d",
-      "metaRank": 106,
+      "metaRank": 108,
       "name": "1:06.353 Shirakawa | 62 PSI / 4.28 Bar Stock Engine Centri",
       "score": 0.541,
       "sourceIds": [
@@ -52617,7 +52857,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-9cbc81ec3d",
-      "metaRank": 94,
+      "metaRank": 95,
       "name": "Hey Mercedes",
       "score": 0.541,
       "sourceIds": [
@@ -52827,7 +53067,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 85,
+      "metaRank": 86,
       "name": "B road FWD",
       "role": "allround",
       "score": 0.517,
@@ -53481,7 +53721,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-9f62c1ce91",
-      "metaRank": 98,
+      "metaRank": 99,
       "name": "Purist B Road",
       "score": 0.541,
       "sourceIds": [
@@ -54583,7 +54823,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-a2738f517c",
-      "metaRank": 128,
+      "metaRank": 131,
       "name": "Road Allround T1+ Shirakawa 06.1 A/M",
       "score": 0.511,
       "sourceIds": [
@@ -54894,7 +55134,7 @@
       "class": "B",
       "drivetrain": "RWD",
       "id": "nc-a35aaa5ffc",
-      "metaRank": 135,
+      "metaRank": 138,
       "name": "Purist Road",
       "score": 0.466,
       "sourceIds": [
@@ -55283,7 +55523,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-a4da15c3b7",
-      "metaRank": 104,
+      "metaRank": 106,
       "name": "Road Allround OFFMETA Shirakawa 05.9 A/M",
       "score": 0.41,
       "sourceIds": [
@@ -56047,7 +56287,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-a7603c4161",
-      "metaRank": 83,
+      "metaRank": 84,
       "name": "B road",
       "score": 0.541,
       "sourceIds": [
@@ -56144,7 +56384,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-a822ef049c",
-      "metaRank": 104,
+      "metaRank": 106,
       "name": "Road Purist Grip",
       "score": 0.41,
       "sourceIds": [
@@ -56167,7 +56407,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-a82bfa0d52",
-      "metaRank": 112,
+      "metaRank": 114,
       "name": "On-road Purist Sprints / Street",
       "score": 0.445,
       "sourceIds": [
@@ -56653,7 +56893,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-a97095ebcc",
-      "metaRank": 128,
+      "metaRank": 131,
       "name": "B critter",
       "score": 0.511,
       "sourceIds": [
@@ -56837,7 +57077,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 116,
+      "metaRank": 119,
       "name": "B road AWD",
       "role": "allround",
       "score": 0.545,
@@ -56957,7 +57197,7 @@
       "difficulty": "death",
       "drivetrain": "FWD",
       "id": "nc-aacc2b00b1",
-      "metaRank": 130,
+      "metaRank": 133,
       "name": "B Road Grip",
       "role": "power",
       "score": 0.413,
@@ -58268,7 +58508,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 102,
+      "metaRank": 104,
       "name": "B road AWD",
       "role": "allround",
       "score": 0.582,
@@ -58540,7 +58780,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-aedc83ee27",
-      "metaRank": 90,
+      "metaRank": 91,
       "name": "B Road Mugen Kit",
       "score": 0.541,
       "sourceIds": [
@@ -59603,7 +59843,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-b14a29914c",
-      "metaRank": 123,
+      "metaRank": 126,
       "name": "B Road Strong",
       "score": 0.511,
       "sourceIds": [
@@ -59765,7 +60005,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-b1f465deb9",
-      "metaRank": 127,
+      "metaRank": 130,
       "name": "Road Grip Strong",
       "score": 0.511,
       "sourceIds": [
@@ -60334,7 +60574,7 @@
         "en": "Balanced, stable and easy to drive.",
         "pt-br": "Equilibrado, estável e fácil de pilotar."
       },
-      "metaRank": 111,
+      "metaRank": 113,
       "name": "B road AWD",
       "role": "allround",
       "score": 0.545,
@@ -60477,7 +60717,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-b36f966419",
-      "metaRank": 98,
+      "metaRank": 99,
       "name": "Purist",
       "score": 0.541,
       "sourceIds": [
@@ -60628,7 +60868,7 @@
       "class": "B",
       "drivetrain": "RWD",
       "id": "nc-b413762746",
-      "metaRank": 84,
+      "metaRank": 85,
       "name": "Purist",
       "score": 0.541,
       "sourceIds": [
@@ -60846,7 +61086,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 107,
+      "metaRank": 109,
       "name": "B Road Purist",
       "role": "allround",
       "score": 0.545,
@@ -62427,7 +62667,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 83,
+      "metaRank": 84,
       "name": "B road AWD",
       "role": "allround",
       "score": 0.582,
@@ -63705,7 +63945,7 @@
         "en": "1.7 version: decent low-end acceleration, average mid-range, weak top end; good handling throughout (nearly A-class level). A funny look, with two rear wings!",
         "pt-br": "Versão 1.7: aceleração razoável em baixa, mediana na média e fraca em alta; bom nas curvas em toda a faixa (quase no nível da classe A). Visual engraçado, com duas asas traseiras!"
       },
-      "metaRank": 84,
+      "metaRank": 85,
       "name": "B road AWD",
       "role": "allround",
       "score": 0.582,
@@ -64053,7 +64293,7 @@
       "class": "B",
       "drivetrain": "RWD",
       "id": "nc-bd512f945d",
-      "metaRank": 107,
+      "metaRank": 109,
       "name": "carver said this does 1 05 shira",
       "score": 0.511,
       "sourceIds": [
@@ -64868,7 +65108,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-bf9a10c498",
-      "metaRank": 106,
+      "metaRank": 108,
       "name": "Purist 51.1 Narai Juku (Can 50)",
       "score": 0.541,
       "sourceIds": [
@@ -65137,7 +65377,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-c0a8065f06",
-      "metaRank": 131,
+      "metaRank": 134,
       "name": "TRD Purist + Stock Rims",
       "score": 0.38,
       "sourceIds": [
@@ -66573,7 +66813,7 @@
         "en": "Weak low-end acceleration, decent mid-range and good top end (411 top speed); poor in slow corners, average elsewhere. An out-of-this-world CVT: 400 km/h in 1st gear!",
         "pt-br": "Aceleração fraca em baixa, razoável na média e boa em alta (máxima de 411); fraco nas curvas lentas e mediano nas outras. Um câmbio CVT de outro planeta: 400 km/h em 1ª marcha!"
       },
-      "metaRank": 131,
+      "metaRank": 134,
       "name": "B road FWD",
       "role": "power",
       "score": 0.413,
@@ -66967,6 +67207,42 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "drx-q3"
+    },
+    {
+      "buildTags": [],
+      "carId": "2011-audi-rs-3-sportback",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-c5134056ae",
+      "lapRefs": [
+        {
+          "time": "1:06.3",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:06.3",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 83,
+      "name": "B road AWD",
+      "role": "allround",
+      "score": 0.582,
+      "sourceIds": [
+        "noa-miyako"
+      ],
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "noa-miyako"
     },
     {
       "buildTags": [
@@ -68303,6 +68579,23 @@
     },
     {
       "buildTags": [],
+      "carId": "1990-subaru-legacy-rs",
+      "categories": [],
+      "class": "B",
+      "drivetrain": "AWD",
+      "id": "nc-c93f499c51",
+      "name": "B Dirt (High 57s Sekibe)",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "sr1-rain"
+    },
+    {
+      "buildTags": [],
       "carId": "1994-mazda-mx-5-miata-forza-edition",
       "categories": [],
       "class": "S1",
@@ -68468,7 +68761,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 122,
+      "metaRank": 125,
       "name": "B road AWD",
       "role": "allround",
       "score": 0.545,
@@ -69649,7 +69942,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 119,
+      "metaRank": 122,
       "name": "B road FWD",
       "role": "allround",
       "score": 0.545,
@@ -69710,7 +70003,7 @@
       "class": "B",
       "drivetrain": "RWD",
       "id": "nc-ccb3261905",
-      "metaRank": 88,
+      "metaRank": 89,
       "name": "Purist | 35.0 Legend Island",
       "score": 0.541,
       "sourceIds": [
@@ -70093,7 +70386,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 110,
+      "metaRank": 112,
       "name": "B road AWD",
       "role": "allround",
       "score": 0.545,
@@ -70163,7 +70456,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 133,
+      "metaRank": 136,
       "name": "B road FWD",
       "role": "allround",
       "score": 0.488,
@@ -70852,7 +71145,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 100,
+      "metaRank": 102,
       "name": "B road AWD",
       "role": "allround",
       "score": 0.582,
@@ -70905,7 +71198,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 96,
+      "metaRank": 97,
       "name": "B road AWD",
       "role": "allround",
       "score": 0.582,
@@ -71345,6 +71638,25 @@
     },
     {
       "buildTags": [
+        "stock-look"
+      ],
+      "carId": "1995-volkswagen-corrado-vr6",
+      "categories": [],
+      "class": "B",
+      "drivetrain": "FWD",
+      "id": "nc-d19ceea9ac",
+      "name": "Corrado 1.8 G60 | 1:07.2 Shira Road | Stock Look",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "glitcher053260"
+    },
+    {
+      "buildTags": [
         "purist"
       ],
       "carId": "2010-lexus-lfa",
@@ -71585,19 +71897,21 @@
       ],
       "carId": "1999-ford-racing-puma",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-d2837fd805",
+      "metaRank": 118,
       "name": "Purist Road | 51.7 Narai (Low 51 Potential)",
-      "score": 0.474,
+      "score": 0.511,
       "sourceIds": [
         "kleis"
       ],
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t2",
+      "tierSource": "meta-table",
       "tunerId": "drx-q3"
     },
     {
@@ -72192,7 +72506,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-d4e68446dc",
-      "metaRank": 133,
+      "metaRank": 136,
       "name": "Purist | Ings kit",
       "score": 0.466,
       "sourceIds": [
@@ -72578,7 +72892,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-d60cedbb82",
-      "metaRank": 101,
+      "metaRank": 103,
       "name": "This Is A Civic",
       "score": 0.541,
       "sourceIds": [
@@ -72635,7 +72949,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 90,
+      "metaRank": 91,
       "name": "B road FWD",
       "role": "allround",
       "score": 0.582,
@@ -72720,6 +73034,23 @@
       "tierSource": "meta-table",
       "tires": "street",
       "tunerId": "msr-sam"
+    },
+    {
+      "buildTags": [],
+      "carId": "1971-datsun-46-v-sport-1600-wtac",
+      "categories": [],
+      "class": "S1",
+      "drivetrain": "RWD",
+      "id": "nc-d67e75430c",
+      "name": "idk",
+      "score": 0.567,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "ams-carver"
     },
     {
       "buildTags": [
@@ -73173,7 +73504,7 @@
       "class": "B",
       "drivetrain": "RWD",
       "id": "nc-d7e0034b00",
-      "metaRank": 129,
+      "metaRank": 132,
       "name": "Supercharger",
       "score": 0.511,
       "sourceIds": [
@@ -74552,7 +74883,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 126,
+      "metaRank": 129,
       "name": "B road AWD",
       "role": "allround",
       "score": 0.545,
@@ -75121,7 +75452,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 127,
+      "metaRank": 130,
       "name": "B Road Grip Shirakawa 01:06.6",
       "role": "allround",
       "score": 0.545,
@@ -76224,7 +76555,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-e1c9b773a4",
-      "metaRank": 131,
+      "metaRank": 134,
       "name": "Purist Road w/ Stock rims",
       "score": 0.38,
       "sourceIds": [
@@ -76353,7 +76684,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-e24f17c551",
-      "metaRank": 98,
+      "metaRank": 99,
       "name": "Wingless V6",
       "score": 0.541,
       "sourceIds": [
@@ -77218,23 +77549,6 @@
     },
     {
       "buildTags": [],
-      "carId": "1969-datsun-2000-roadster",
-      "categories": [],
-      "class": "A",
-      "drivetrain": "AWD",
-      "id": "nc-e559054d59",
-      "name": "A dirt",
-      "score": 0.474,
-      "sourceIds": [
-        "kleis"
-      ],
-      "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
-      "tunerId": "icefrice8724"
-    },
-    {
-      "buildTags": [],
       "carId": "2000-nissan-skyline-gt-r-v-spec-ii",
       "categories": [],
       "class": "S1",
@@ -77600,7 +77914,7 @@
       "class": "B",
       "drivetrain": "RWD",
       "id": "nc-e66eb4df2a",
-      "metaRank": 110,
+      "metaRank": 112,
       "name": "e92 m3 engine",
       "score": 0.511,
       "sourceIds": [
@@ -78392,6 +78706,23 @@
       "tunerId": "r3-frolix"
     },
     {
+      "buildTags": [],
+      "carId": "2019-toyota-tacoma-trd-pro",
+      "categories": [],
+      "class": "B",
+      "drivetrain": "AWD",
+      "id": "nc-e8c5f1127c",
+      "name": "Offmeta++",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": null,
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "koarsse"
+    },
+    {
       "buildTags": [
         "purist"
       ],
@@ -78947,7 +79278,7 @@
       "difficulty": "death",
       "drivetrain": "FWD",
       "id": "nc-ea41600e4a",
-      "metaRank": 130,
+      "metaRank": 133,
       "name": "B Road Powerbuild",
       "role": "power",
       "score": 0.413,
@@ -79202,7 +79533,7 @@
       "class": "B",
       "drivetrain": "RWD",
       "id": "nc-eacf5f21fd",
-      "metaRank": 110,
+      "metaRank": 112,
       "name": "purist",
       "score": 0.511,
       "sourceIds": [
@@ -79460,7 +79791,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-eb848f82de",
-      "metaRank": 133,
+      "metaRank": 136,
       "name": "Purist Mugen Wing",
       "score": 0.466,
       "sourceIds": [
@@ -80243,7 +80574,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 88,
+      "metaRank": 89,
       "name": "B road AWD",
       "role": "allround",
       "score": 0.582,
@@ -80316,7 +80647,7 @@
         "en": "Very fast in corners, accelerates like a tortoise and has no top end. Very easy to drive.",
         "pt-br": "Muito rápido nas curvas, acelera como tartaruga e sem fôlego em alta. Muito fácil de pilotar."
       },
-      "metaRank": 117,
+      "metaRank": 120,
       "name": "B road AWD",
       "role": "allround",
       "score": 0.545,
@@ -81225,7 +81556,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 89,
+      "metaRank": 90,
       "name": "B road AWD",
       "role": "allround",
       "score": 0.582,
@@ -81402,26 +81733,6 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "zvtcjau"
-    },
-    {
-      "buildTags": [],
-      "carId": "1984-opel-manta-400",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "A",
-      "drivetrain": "AWD",
-      "id": "nc-f0ebf0a63e",
-      "metaRank": 46,
-      "name": "A Dirt",
-      "score": 0.571,
-      "sourceIds": [
-        "kleis"
-      ],
-      "surface": "dirt",
-      "tier": "t1",
-      "tierSource": "meta-table",
-      "tunerId": "sr1-rain"
     },
     {
       "buildTags": [
@@ -82208,7 +82519,7 @@
         "en": "Very comfortable handling, but poor acceleration.",
         "pt-br": "Muito confortável nas curvas, mas acelera mal."
       },
-      "metaRank": 135,
+      "metaRank": 138,
       "name": "B road RWD",
       "role": "allround",
       "score": 0.488,
@@ -82384,7 +82695,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-f3eb1b52d2",
-      "metaRank": 106,
+      "metaRank": 108,
       "name": "Let's go golfing",
       "score": 0.541,
       "sourceIds": [
@@ -83833,7 +84144,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 94,
+      "metaRank": 95,
       "name": "B road AWD",
       "role": "allround",
       "score": 0.582,
@@ -83922,7 +84233,7 @@
         "en": "Very well-rounded and easy to drive.",
         "pt-br": "Muito completo e fácil de pilotar."
       },
-      "metaRank": 106,
+      "metaRank": 108,
       "name": "B Road Grip OffroadTire V1.1 Shirakawa 1:06.2",
       "role": "allround",
       "score": 0.582,
@@ -84260,7 +84571,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-f9778989f8",
-      "metaRank": 83,
+      "metaRank": 84,
       "name": "Purist Update | 51.7 Narai",
       "score": 0.541,
       "sourceIds": [
@@ -84529,7 +84840,7 @@
         "en": "Endless top-end acceleration.",
         "pt-br": "Aceleração em alta que não acaba nunca."
       },
-      "metaRank": 113,
+      "metaRank": 115,
       "name": "B road RWD",
       "role": "power",
       "score": 0.413,
@@ -85680,7 +85991,7 @@
       "class": "B",
       "drivetrain": "RWD",
       "id": "nc-ff00acef0d",
-      "metaRank": 117,
+      "metaRank": 120,
       "name": "Allaround Meta | 04.9 Shirakawa",
       "score": 0.511,
       "sourceIds": [
@@ -88190,7 +88501,7 @@
       ],
       "class": "B",
       "id": "sc-125416592",
-      "metaRank": 120,
+      "metaRank": 123,
       "name": "B Allround",
       "score": 0.499,
       "shareCode": "125416592",
@@ -94420,7 +94731,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "sc-299964368",
-      "metaRank": 114,
+      "metaRank": 116,
       "name": "B Road Very Strong (Stock Look)",
       "score": 0.59,
       "shareCode": "299964368",
@@ -94623,7 +94934,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "sc-329130481",
-      "metaRank": 106,
+      "metaRank": 108,
       "name": "Road Purist Strong",
       "score": 0.62,
       "shareCode": "329130481",
@@ -95985,7 +96296,7 @@
       ],
       "class": "B",
       "id": "sc-465667330",
-      "metaRank": 108,
+      "metaRank": 110,
       "name": "B Allround",
       "score": 0.499,
       "shareCode": "465667330",
@@ -96124,7 +96435,7 @@
       ],
       "class": "B",
       "id": "sc-479951949",
-      "metaRank": 117,
+      "metaRank": 120,
       "name": "New B Road Meta God",
       "score": 0.511,
       "shareCode": "479951949",
@@ -96144,7 +96455,7 @@
       ],
       "class": "B",
       "id": "sc-481340077",
-      "metaRank": 98,
+      "metaRank": 99,
       "name": "Road Widebody Very Strong",
       "score": 0.529,
       "shareCode": "481340077",
@@ -98176,7 +98487,7 @@
       "createdAt": "2026-05-07",
       "drivetrain": "RWD",
       "id": "sc-680790287",
-      "metaRank": 129,
+      "metaRank": 132,
       "name": "Purist/Touge",
       "recommended": true,
       "score": 0.607,

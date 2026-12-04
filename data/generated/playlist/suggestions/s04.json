@@ -1,0 +1,42 @@
+{
+  "generatedAt": "2026-12-04T22:57:48.296Z",
+  "items": [
+    {
+      "carId": "1970-honda-n600",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s04--monthly-rivals--edamame-circuit",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t2"
+          }
+        }
+      ],
+      "score": 0.413,
+      "seasonId": "s04",
+      "tuneId": "nc-689f2f4f45"
+    },
+    {
+      "carId": "1970-honda-n600",
+      "category": "purist",
+      "confidence": 0.35,
+      "eventId": "s04--monthly-rivals--edamame-circuit",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.purist"
+        }
+      ],
+      "score": 0.474,
+      "seasonId": "s04",
+      "tuneId": "nc-ec0ce00801"
+    }
+  ],
+  "schemaVersion": 1
+}

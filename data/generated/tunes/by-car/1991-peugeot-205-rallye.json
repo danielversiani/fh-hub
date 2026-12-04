@@ -1,6 +1,48 @@
 {
-  "generatedAt": "2026-12-03T18:13:09.672Z",
+  "generatedAt": "2026-12-04T22:57:48.296Z",
   "items": [
+    {
+      "buildTags": [],
+      "carId": "1991-peugeot-205-rallye",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "FWD",
+      "fromMeta": true,
+      "id": "nc-1a874feaaa",
+      "lapRefs": [
+        {
+          "time": "1:05.9",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:05.9",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 100,
+      "name": "B road FWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 205,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.517,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "noa-miyako"
+    },
     {
       "buildTags": [],
       "carId": "1991-peugeot-205-rallye",
@@ -64,7 +106,7 @@
             "Tuner": "SR1 Rain",
             "fill": "FFFF0000"
           },
-          "row": 2712,
+          "row": 2721,
           "sourceId": "kleis",
           "tab": "fh6"
         }

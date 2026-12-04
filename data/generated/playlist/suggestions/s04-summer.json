@@ -1,0 +1,765 @@
+{
+  "generatedAt": "2026-12-04T22:57:48.296Z",
+  "items": [
+    {
+      "carId": "2017-toyota-jpn-taxi",
+      "category": "purist",
+      "confidence": 0.35,
+      "eventId": "s04-summer--weekly-challenge--delightful-drop-off",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.purist"
+        }
+      ],
+      "score": 0.474,
+      "seasonId": "s04-summer",
+      "tuneId": "nc-b304c54572"
+    },
+    {
+      "carId": "2004-maserati-mc12",
+      "category": "meta",
+      "confidence": 0.95,
+      "eventId": "s04-summer--championship--dango-dashes",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "meta"
+          }
+        },
+        {
+          "key": "reason.laptime",
+          "params": {
+            "class": "S1",
+            "rank": 3,
+            "track": "Shirakawa"
+          }
+        }
+      ],
+      "score": 0.716,
+      "seasonId": "s04-summer",
+      "tuneId": "nc-71b2de0576"
+    },
+    {
+      "carId": "1997-lotus-elise-gt1",
+      "category": "meta",
+      "confidence": 0.8,
+      "eventId": "s04-summer--championship--dango-dashes",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t0.5"
+          }
+        }
+      ],
+      "score": 0.676,
+      "seasonId": "s04-summer",
+      "tuneId": "nc-fadc28c76b"
+    },
+    {
+      "carId": "2005-ford-gt",
+      "category": "meta",
+      "confidence": 0.95,
+      "eventId": "s04-summer--championship--dango-dashes",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t0.5"
+          }
+        },
+        {
+          "key": "reason.laptime",
+          "params": {
+            "class": "S1",
+            "rank": 10,
+            "track": "Shirakawa"
+          }
+        }
+      ],
+      "score": 0.599,
+      "seasonId": "s04-summer",
+      "tuneId": "sc-157872553"
+    },
+    {
+      "carId": "1993-schuppan-962cr",
+      "category": "meta",
+      "confidence": 0.95,
+      "eventId": "s04-summer--championship--dango-dashes",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t0.5"
+          }
+        },
+        {
+          "key": "reason.laptime",
+          "params": {
+            "class": "S1",
+            "rank": 6,
+            "track": "Shirakawa"
+          }
+        }
+      ],
+      "score": 0.666,
+      "seasonId": "s04-summer",
+      "tuneId": "nc-3e2b5ed1a1"
+    },
+    {
+      "carId": "2016-audi-r8-v10-plus",
+      "category": "off-meta",
+      "confidence": 1,
+      "eventId": "s04-summer--championship--dango-dashes",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        },
+        {
+          "key": "reason.laptime",
+          "params": {
+            "class": "S1",
+            "rank": 19,
+            "track": "Shirakawa"
+          }
+        }
+      ],
+      "score": 0.603,
+      "seasonId": "s04-summer",
+      "tuneId": "sc-583841781"
+    },
+    {
+      "carId": "2024-chevrolet-corvette-e-ray",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s04-summer--championship--dango-dashes",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        },
+        {
+          "key": "reason.sources",
+          "params": {
+            "count": 2
+          }
+        }
+      ],
+      "score": 0.707,
+      "seasonId": "s04-summer",
+      "tuneId": "sc-181376034"
+    },
+    {
+      "carId": "2014-mclaren-650s-spider",
+      "category": "off-meta",
+      "confidence": 0.95,
+      "eventId": "s04-summer--championship--dango-dashes",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        },
+        {
+          "key": "reason.laptime",
+          "params": {
+            "class": "S1",
+            "rank": 18,
+            "track": "Shirakawa"
+          }
+        },
+        {
+          "key": "reason.sources",
+          "params": {
+            "count": 3
+          }
+        }
+      ],
+      "score": 0.729,
+      "seasonId": "s04-summer",
+      "tuneId": "sc-169726361"
+    },
+    {
+      "carId": "2004-maserati-mc12",
+      "category": "purist",
+      "confidence": 0.95,
+      "eventId": "s04-summer--championship--dango-dashes",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tier",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "meta"
+          }
+        },
+        {
+          "key": "reason.laptime",
+          "params": {
+            "class": "S1",
+            "rank": 3,
+            "track": "Shirakawa"
+          }
+        },
+        {
+          "key": "reason.purist"
+        }
+      ],
+      "score": 0.636,
+      "seasonId": "s04-summer",
+      "tuneId": "nc-6fc71a23a9"
+    },
+    {
+      "carId": "1997-lotus-elise-gt1",
+      "category": "purist",
+      "confidence": 0.8,
+      "eventId": "s04-summer--championship--dango-dashes",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tier",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t0.5"
+          }
+        },
+        {
+          "key": "reason.purist"
+        }
+      ],
+      "score": 0.616,
+      "seasonId": "s04-summer",
+      "tuneId": "nc-e944f267dd"
+    },
+    {
+      "carId": "1989-nissan-silvia-ks",
+      "category": "meta",
+      "confidence": 0.8,
+      "eventId": "s04-summer--pr-stunt-danger-sign--tanbo-launch",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "meta-plus"
+          }
+        }
+      ],
+      "score": 0.62,
+      "seasonId": "s04-summer",
+      "tuneId": "sc-113670138"
+    },
+    {
+      "carId": "1993-nissan-240sx",
+      "category": "meta",
+      "confidence": 0.8,
+      "eventId": "s04-summer--pr-stunt-danger-sign--tanbo-launch",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t0.5"
+          }
+        }
+      ],
+      "score": 0.664,
+      "seasonId": "s04-summer",
+      "tuneId": "sc-921519403"
+    },
+    {
+      "carId": "1984-honda-civic-crx-mugen",
+      "category": "meta",
+      "confidence": 0.8,
+      "eventId": "s04-summer--pr-stunt-danger-sign--tanbo-launch",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t0.5"
+          }
+        }
+      ],
+      "score": 0.664,
+      "seasonId": "s04-summer",
+      "tuneId": "sc-976776210"
+    },
+    {
+      "carId": "1998-nissan-silvia-ks-aero",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s04-summer--pr-stunt-danger-sign--tanbo-launch",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.62,
+      "seasonId": "s04-summer",
+      "tuneId": "nc-32a74eb030"
+    },
+    {
+      "carId": "2003-nissan-fairlady-z",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s04-summer--pr-stunt-danger-sign--tanbo-launch",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.62,
+      "seasonId": "s04-summer",
+      "tuneId": "nc-65f0f05533"
+    },
+    {
+      "carId": "1987-nissan-skyline-gts-r",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s04-summer--pr-stunt-danger-sign--tanbo-launch",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.526,
+      "seasonId": "s04-summer",
+      "tuneId": "nc-59cba286b8"
+    },
+    {
+      "carId": "1989-nissan-silvia-ks",
+      "category": "purist",
+      "confidence": 0.85,
+      "eventId": "s04-summer--pr-stunt-danger-sign--tanbo-launch",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tier",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "meta-plus"
+          }
+        },
+        {
+          "key": "reason.purist"
+        }
+      ],
+      "score": 0.562,
+      "seasonId": "s04-summer",
+      "tuneId": "sc-175563878"
+    },
+    {
+      "carId": "2003-toyota-celica-sport-specialty-ii",
+      "category": "purist",
+      "confidence": 0.8,
+      "eventId": "s04-summer--pr-stunt-danger-sign--tanbo-launch",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tier",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        },
+        {
+          "key": "reason.sources",
+          "params": {
+            "count": 2
+          }
+        },
+        {
+          "key": "reason.purist"
+        }
+      ],
+      "score": 0.65,
+      "seasonId": "s04-summer",
+      "tuneId": "sc-182893646"
+    },
+    {
+      "carId": "1989-nissan-silvia-ks",
+      "category": "meta",
+      "confidence": 0.8,
+      "eventId": "s04-summer--pr-stunt-speed-zone--hakone-turns",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "meta-plus"
+          }
+        }
+      ],
+      "score": 0.62,
+      "seasonId": "s04-summer",
+      "tuneId": "sc-113670138"
+    },
+    {
+      "carId": "1993-nissan-240sx",
+      "category": "meta",
+      "confidence": 0.8,
+      "eventId": "s04-summer--pr-stunt-speed-zone--hakone-turns",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t0.5"
+          }
+        }
+      ],
+      "score": 0.664,
+      "seasonId": "s04-summer",
+      "tuneId": "sc-921519403"
+    },
+    {
+      "carId": "1984-honda-civic-crx-mugen",
+      "category": "meta",
+      "confidence": 0.8,
+      "eventId": "s04-summer--pr-stunt-speed-zone--hakone-turns",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t0.5"
+          }
+        }
+      ],
+      "score": 0.664,
+      "seasonId": "s04-summer",
+      "tuneId": "sc-976776210"
+    },
+    {
+      "carId": "1998-nissan-silvia-ks-aero",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s04-summer--pr-stunt-speed-zone--hakone-turns",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.62,
+      "seasonId": "s04-summer",
+      "tuneId": "nc-32a74eb030"
+    },
+    {
+      "carId": "2003-nissan-fairlady-z",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s04-summer--pr-stunt-speed-zone--hakone-turns",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.62,
+      "seasonId": "s04-summer",
+      "tuneId": "nc-65f0f05533"
+    },
+    {
+      "carId": "1987-nissan-skyline-gts-r",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s04-summer--pr-stunt-speed-zone--hakone-turns",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.526,
+      "seasonId": "s04-summer",
+      "tuneId": "nc-59cba286b8"
+    },
+    {
+      "carId": "1989-nissan-silvia-ks",
+      "category": "purist",
+      "confidence": 0.85,
+      "eventId": "s04-summer--pr-stunt-speed-zone--hakone-turns",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tier",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "meta-plus"
+          }
+        },
+        {
+          "key": "reason.purist"
+        }
+      ],
+      "score": 0.562,
+      "seasonId": "s04-summer",
+      "tuneId": "sc-175563878"
+    },
+    {
+      "carId": "2003-toyota-celica-sport-specialty-ii",
+      "category": "purist",
+      "confidence": 0.8,
+      "eventId": "s04-summer--pr-stunt-speed-zone--hakone-turns",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tier",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        },
+        {
+          "key": "reason.sources",
+          "params": {
+            "count": 2
+          }
+        },
+        {
+          "key": "reason.purist"
+        }
+      ],
+      "score": 0.65,
+      "seasonId": "s04-summer",
+      "tuneId": "sc-182893646"
+    },
+    {
+      "carId": "1989-nissan-silvia-ks",
+      "category": "meta",
+      "confidence": 0.8,
+      "eventId": "s04-summer--pr-stunt-drift-zone--kawazu-nanadaru-loop-bridge",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "meta-plus"
+          }
+        }
+      ],
+      "score": 0.62,
+      "seasonId": "s04-summer",
+      "tuneId": "sc-113670138"
+    },
+    {
+      "carId": "1993-nissan-240sx",
+      "category": "meta",
+      "confidence": 0.8,
+      "eventId": "s04-summer--pr-stunt-drift-zone--kawazu-nanadaru-loop-bridge",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t0.5"
+          }
+        }
+      ],
+      "score": 0.664,
+      "seasonId": "s04-summer",
+      "tuneId": "sc-921519403"
+    },
+    {
+      "carId": "1984-honda-civic-crx-mugen",
+      "category": "meta",
+      "confidence": 0.8,
+      "eventId": "s04-summer--pr-stunt-drift-zone--kawazu-nanadaru-loop-bridge",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t0.5"
+          }
+        }
+      ],
+      "score": 0.664,
+      "seasonId": "s04-summer",
+      "tuneId": "sc-976776210"
+    },
+    {
+      "carId": "1998-nissan-silvia-ks-aero",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s04-summer--pr-stunt-drift-zone--kawazu-nanadaru-loop-bridge",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.62,
+      "seasonId": "s04-summer",
+      "tuneId": "nc-32a74eb030"
+    },
+    {
+      "carId": "2003-nissan-fairlady-z",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s04-summer--pr-stunt-drift-zone--kawazu-nanadaru-loop-bridge",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.62,
+      "seasonId": "s04-summer",
+      "tuneId": "nc-65f0f05533"
+    },
+    {
+      "carId": "1987-nissan-skyline-gts-r",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s04-summer--pr-stunt-drift-zone--kawazu-nanadaru-loop-bridge",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.526,
+      "seasonId": "s04-summer",
+      "tuneId": "nc-59cba286b8"
+    },
+    {
+      "carId": "1989-nissan-silvia-ks",
+      "category": "purist",
+      "confidence": 0.85,
+      "eventId": "s04-summer--pr-stunt-drift-zone--kawazu-nanadaru-loop-bridge",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tier",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "meta-plus"
+          }
+        },
+        {
+          "key": "reason.purist"
+        }
+      ],
+      "score": 0.562,
+      "seasonId": "s04-summer",
+      "tuneId": "sc-175563878"
+    },
+    {
+      "carId": "2003-toyota-celica-sport-specialty-ii",
+      "category": "purist",
+      "confidence": 0.8,
+      "eventId": "s04-summer--pr-stunt-drift-zone--kawazu-nanadaru-loop-bridge",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tier",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        },
+        {
+          "key": "reason.sources",
+          "params": {
+            "count": 2
+          }
+        },
+        {
+          "key": "reason.purist"
+        }
+      ],
+      "score": 0.65,
+      "seasonId": "s04-summer",
+      "tuneId": "sc-182893646"
+    }
+  ],
+  "schemaVersion": 1
+}

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T18:13:09.672Z",
+  "generatedAt": "2026-12-04T22:57:48.296Z",
   "items": [
     {
       "buildTags": [],
@@ -23,7 +23,7 @@
             "Tuner": "AMS Carver",
             "fill": "FFFF0000"
           },
-          "row": 1601,
+          "row": 1607,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -56,7 +56,7 @@
             "Tuner": "GreetedDust8",
             "fill": "FFFF0000"
           },
-          "row": 1602,
+          "row": 1608,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -89,7 +89,7 @@
             "Tuner": "LogikJ",
             "fill": "FFFF0000"
           },
-          "row": 1604,
+          "row": 1610,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -99,6 +99,39 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "logikj"
+    },
+    {
+      "buildTags": [],
+      "carId": "2001-ford-4-ford-focus-rs",
+      "categories": [],
+      "class": "A",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-96ef6d6216",
+      "name": "A Dirt (High 53s Sekibe)",
+      "observations": [
+        {
+          "raw": {
+            "Car": "2001 Ford #4 Ford Focus RS",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "A Dirt (High 53s Sekibe)",
+            "Tuner": "SR1 Rain",
+            "fill": "FFFF0000"
+          },
+          "row": 1611,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "sr1-rain"
     },
     {
       "buildTags": [],
@@ -122,7 +155,7 @@
             "Tuner": "KapienPL",
             "fill": "FFFF0000"
           },
-          "row": 1603,
+          "row": 1609,
           "sourceId": "kleis",
           "tab": "fh6"
         }

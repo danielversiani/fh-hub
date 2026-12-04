@@ -1,18 +1,62 @@
 {
-  "generatedAt": "2026-12-03T18:13:09.672Z",
+  "generatedAt": "2026-12-04T22:57:48.296Z",
   "items": [
+    {
+      "buildTags": [],
+      "carId": "1999-ford-racing-puma",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-51330f3856",
+      "lapRefs": [
+        {
+          "time": "1:06.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:06.6",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 118,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 242,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.545,
+      "surface": "road",
+      "tier": "t2",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "noa-miyako"
+    },
     {
       "buildTags": [
         "purist"
       ],
       "carId": "1999-ford-racing-puma",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "FWD",
       "id": "nc-d2837fd805",
+      "metaRank": 118,
       "name": "Purist Road | 51.7 Narai (Low 51 Potential)",
       "observations": [
         {
@@ -32,10 +76,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.511,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t2",
+      "tierSource": "meta-table",
       "tunerId": "drx-q3"
     }
   ],

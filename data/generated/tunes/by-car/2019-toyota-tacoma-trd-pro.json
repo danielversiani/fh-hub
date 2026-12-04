@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T18:13:09.672Z",
+  "generatedAt": "2026-12-04T22:57:48.296Z",
   "items": [
     {
       "buildTags": [],
@@ -98,7 +98,7 @@
             "Tuner": "Alafatar",
             "fill": "FFFF0000"
           },
-          "row": 3008,
+          "row": 3020,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -134,7 +134,7 @@
             "Tuner": "ZVTCJAU",
             "fill": "FFFF0000"
           },
-          "row": 3009,
+          "row": 3021,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -144,6 +144,39 @@
       "tier": "meta",
       "tierSource": "meta-table",
       "tunerId": "zvtcjau"
+    },
+    {
+      "buildTags": [],
+      "carId": "2019-toyota-tacoma-trd-pro",
+      "categories": [],
+      "class": "B",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-e8c5f1127c",
+      "name": "Offmeta++",
+      "observations": [
+        {
+          "raw": {
+            "Car": "2019 Toyota Tacoma TRD Pro",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "Offmeta++",
+            "Tuner": "Koarsse",
+            "fill": "FFED7D31"
+          },
+          "row": 683,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": null,
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "koarsse"
     },
     {
       "buildTags": [],

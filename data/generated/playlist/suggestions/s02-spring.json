@@ -1,0 +1,949 @@
+{
+  "generatedAt": "2026-12-04T22:57:48.296Z",
+  "items": [
+    {
+      "carId": "2022-subaru-brz-forza-edition",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s02-spring--championship--mud-sweat-and-gears",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.62,
+      "seasonId": "s02-spring",
+      "tuneId": "nc-1aac92e8dc"
+    },
+    {
+      "carId": "2016-audi-r8-v10-plus",
+      "category": "off-meta",
+      "confidence": 1,
+      "eventId": "s02-spring--championship--are-ya-winning-s1",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        },
+        {
+          "key": "reason.laptime",
+          "params": {
+            "class": "S1",
+            "rank": 19,
+            "track": "Shirakawa"
+          }
+        }
+      ],
+      "score": 0.603,
+      "seasonId": "s02-spring",
+      "tuneId": "sc-583841781"
+    },
+    {
+      "carId": "2024-chevrolet-corvette-e-ray",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s02-spring--championship--are-ya-winning-s1",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        },
+        {
+          "key": "reason.sources",
+          "params": {
+            "count": 2
+          }
+        }
+      ],
+      "score": 0.707,
+      "seasonId": "s02-spring",
+      "tuneId": "sc-181376034"
+    },
+    {
+      "carId": "2014-mclaren-650s-spider",
+      "category": "off-meta",
+      "confidence": 0.95,
+      "eventId": "s02-spring--championship--are-ya-winning-s1",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        },
+        {
+          "key": "reason.laptime",
+          "params": {
+            "class": "S1",
+            "rank": 18,
+            "track": "Shirakawa"
+          }
+        },
+        {
+          "key": "reason.sources",
+          "params": {
+            "count": 3
+          }
+        }
+      ],
+      "score": 0.729,
+      "seasonId": "s02-spring",
+      "tuneId": "sc-169726361"
+    },
+    {
+      "carId": "2014-lamborghini-huracan-lp-610-4",
+      "category": "purist",
+      "confidence": 0.8,
+      "eventId": "s02-spring--championship--are-ya-winning-s1",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tier",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t2"
+          }
+        },
+        {
+          "key": "reason.purist"
+        }
+      ],
+      "score": 0.511,
+      "seasonId": "s02-spring",
+      "tuneId": "nc-932dd34b6c"
+    },
+    {
+      "carId": "2022-acura-nsx-type-s",
+      "category": "purist",
+      "confidence": 0.8,
+      "eventId": "s02-spring--championship--are-ya-winning-s1",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tier",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t2"
+          }
+        },
+        {
+          "key": "reason.purist"
+        }
+      ],
+      "score": 0.511,
+      "seasonId": "s02-spring",
+      "tuneId": "nc-498b1bf9b8"
+    },
+    {
+      "carId": "2013-wuling-sunshine-s-forza-edition",
+      "category": "meta",
+      "confidence": 0.8,
+      "eventId": "s02-spring--horizon-life-drag-meet--festival-kilometer",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "meta"
+          }
+        }
+      ],
+      "score": 0.582,
+      "seasonId": "s02-spring",
+      "tuneId": "sc-176042477"
+    },
+    {
+      "carId": "2018-ferrari-fxx-k-evo",
+      "category": "meta",
+      "confidence": 0.85,
+      "eventId": "s02-spring--horizon-life-drag-meet--festival-kilometer",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t0.5"
+          }
+        },
+        {
+          "key": "reason.sources",
+          "params": {
+            "count": 2
+          }
+        }
+      ],
+      "score": 0.772,
+      "seasonId": "s02-spring",
+      "tuneId": "sc-522233852"
+    },
+    {
+      "carId": "2011-lamborghini-sesto-elemento",
+      "category": "meta",
+      "confidence": 0.8,
+      "eventId": "s02-spring--horizon-life-drag-meet--festival-kilometer",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t0.5"
+          }
+        },
+        {
+          "key": "reason.sources",
+          "params": {
+            "count": 2
+          }
+        }
+      ],
+      "score": 0.747,
+      "seasonId": "s02-spring",
+      "tuneId": "sc-972419705"
+    },
+    {
+      "carId": "2015-ultima-evolution-coupe-1020",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s02-spring--horizon-life-drag-meet--festival-kilometer",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.526,
+      "seasonId": "s02-spring",
+      "tuneId": "nc-da0d31ad24"
+    },
+    {
+      "carId": "2019-apollo-intensa-emozione",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s02-spring--horizon-life-drag-meet--festival-kilometer",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t2"
+          }
+        }
+      ],
+      "score": 0.533,
+      "seasonId": "s02-spring",
+      "tuneId": "sc-115986848"
+    },
+    {
+      "carId": "2014-ferrari-fxx-k",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s02-spring--horizon-life-drag-meet--festival-kilometer",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t2"
+          }
+        }
+      ],
+      "score": 0.545,
+      "seasonId": "s02-spring",
+      "tuneId": "nc-80437a2e71"
+    },
+    {
+      "carId": "2017-aston-martin-vulcan-amr-pro",
+      "category": "purist",
+      "confidence": 0.35,
+      "eventId": "s02-spring--horizon-life-drag-meet--festival-kilometer",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.purist"
+        }
+      ],
+      "score": 0.474,
+      "seasonId": "s02-spring",
+      "tuneId": "nc-ecda3b4b98"
+    },
+    {
+      "carId": "2013-wuling-sunshine-s-forza-edition",
+      "category": "meta",
+      "confidence": 0.8,
+      "eventId": "s02-spring--pr-stunt-danger-sign--rollercoaster-leap",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "meta"
+          }
+        }
+      ],
+      "score": 0.582,
+      "seasonId": "s02-spring",
+      "tuneId": "sc-176042477"
+    },
+    {
+      "carId": "2018-ferrari-fxx-k-evo",
+      "category": "meta",
+      "confidence": 0.85,
+      "eventId": "s02-spring--pr-stunt-danger-sign--rollercoaster-leap",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t0.5"
+          }
+        },
+        {
+          "key": "reason.sources",
+          "params": {
+            "count": 2
+          }
+        }
+      ],
+      "score": 0.772,
+      "seasonId": "s02-spring",
+      "tuneId": "sc-522233852"
+    },
+    {
+      "carId": "2011-lamborghini-sesto-elemento",
+      "category": "meta",
+      "confidence": 0.8,
+      "eventId": "s02-spring--pr-stunt-danger-sign--rollercoaster-leap",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t0.5"
+          }
+        },
+        {
+          "key": "reason.sources",
+          "params": {
+            "count": 2
+          }
+        }
+      ],
+      "score": 0.747,
+      "seasonId": "s02-spring",
+      "tuneId": "sc-972419705"
+    },
+    {
+      "carId": "2015-ultima-evolution-coupe-1020",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s02-spring--pr-stunt-danger-sign--rollercoaster-leap",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.526,
+      "seasonId": "s02-spring",
+      "tuneId": "nc-da0d31ad24"
+    },
+    {
+      "carId": "2019-apollo-intensa-emozione",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s02-spring--pr-stunt-danger-sign--rollercoaster-leap",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t2"
+          }
+        }
+      ],
+      "score": 0.533,
+      "seasonId": "s02-spring",
+      "tuneId": "sc-115986848"
+    },
+    {
+      "carId": "2014-ferrari-fxx-k",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s02-spring--pr-stunt-danger-sign--rollercoaster-leap",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t2"
+          }
+        }
+      ],
+      "score": 0.545,
+      "seasonId": "s02-spring",
+      "tuneId": "nc-80437a2e71"
+    },
+    {
+      "carId": "2017-aston-martin-vulcan-amr-pro",
+      "category": "purist",
+      "confidence": 0.35,
+      "eventId": "s02-spring--pr-stunt-danger-sign--rollercoaster-leap",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.purist"
+        }
+      ],
+      "score": 0.474,
+      "seasonId": "s02-spring",
+      "tuneId": "nc-ecda3b4b98"
+    },
+    {
+      "carId": "2013-wuling-sunshine-s-forza-edition",
+      "category": "meta",
+      "confidence": 0.8,
+      "eventId": "s02-spring--pr-stunt-speed-trap--ito-straight",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "meta"
+          }
+        }
+      ],
+      "score": 0.582,
+      "seasonId": "s02-spring",
+      "tuneId": "sc-176042477"
+    },
+    {
+      "carId": "2018-ferrari-fxx-k-evo",
+      "category": "meta",
+      "confidence": 0.85,
+      "eventId": "s02-spring--pr-stunt-speed-trap--ito-straight",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t0.5"
+          }
+        },
+        {
+          "key": "reason.sources",
+          "params": {
+            "count": 2
+          }
+        }
+      ],
+      "score": 0.772,
+      "seasonId": "s02-spring",
+      "tuneId": "sc-522233852"
+    },
+    {
+      "carId": "2011-lamborghini-sesto-elemento",
+      "category": "meta",
+      "confidence": 0.8,
+      "eventId": "s02-spring--pr-stunt-speed-trap--ito-straight",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t0.5"
+          }
+        },
+        {
+          "key": "reason.sources",
+          "params": {
+            "count": 2
+          }
+        }
+      ],
+      "score": 0.747,
+      "seasonId": "s02-spring",
+      "tuneId": "sc-972419705"
+    },
+    {
+      "carId": "2015-ultima-evolution-coupe-1020",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s02-spring--pr-stunt-speed-trap--ito-straight",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.526,
+      "seasonId": "s02-spring",
+      "tuneId": "nc-da0d31ad24"
+    },
+    {
+      "carId": "2019-apollo-intensa-emozione",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s02-spring--pr-stunt-speed-trap--ito-straight",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t2"
+          }
+        }
+      ],
+      "score": 0.533,
+      "seasonId": "s02-spring",
+      "tuneId": "sc-115986848"
+    },
+    {
+      "carId": "2014-ferrari-fxx-k",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s02-spring--pr-stunt-speed-trap--ito-straight",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t2"
+          }
+        }
+      ],
+      "score": 0.545,
+      "seasonId": "s02-spring",
+      "tuneId": "nc-80437a2e71"
+    },
+    {
+      "carId": "2017-aston-martin-vulcan-amr-pro",
+      "category": "purist",
+      "confidence": 0.35,
+      "eventId": "s02-spring--pr-stunt-speed-trap--ito-straight",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.purist"
+        }
+      ],
+      "score": 0.474,
+      "seasonId": "s02-spring",
+      "tuneId": "nc-ecda3b4b98"
+    },
+    {
+      "carId": "2018-exomotive-exocet-sport-v8-xp-5",
+      "category": "meta",
+      "confidence": 0.8,
+      "eventId": "s02-spring--pr-stunt-drift-zone--river-run",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "meta"
+          }
+        },
+        {
+          "key": "reason.sources",
+          "params": {
+            "count": 2
+          }
+        }
+      ],
+      "score": 0.727,
+      "seasonId": "s02-spring",
+      "tuneId": "sc-170594234"
+    },
+    {
+      "carId": "2016-lamborghini-centenario-lp-770-4",
+      "category": "meta",
+      "confidence": 0.95,
+      "eventId": "s02-spring--pr-stunt-drift-zone--river-run",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t0.5"
+          }
+        },
+        {
+          "key": "reason.laptime",
+          "params": {
+            "class": "S1",
+            "rank": 23,
+            "track": "Shirakawa"
+          }
+        }
+      ],
+      "score": 0.618,
+      "seasonId": "s02-spring",
+      "tuneId": "sc-827734874"
+    },
+    {
+      "carId": "2013-mclaren-p1",
+      "category": "meta",
+      "confidence": 0.8,
+      "eventId": "s02-spring--pr-stunt-drift-zone--river-run",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t0.5"
+          }
+        }
+      ],
+      "score": 0.664,
+      "seasonId": "s02-spring",
+      "tuneId": "sc-330496592"
+    },
+    {
+      "carId": "2010-lexus-lfa-forza-edition",
+      "category": "meta",
+      "confidence": 0.8,
+      "eventId": "s02-spring--pr-stunt-drift-zone--river-run",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t0.5"
+          }
+        }
+      ],
+      "score": 0.664,
+      "seasonId": "s02-spring",
+      "tuneId": "sc-936989055"
+    },
+    {
+      "carId": "2016-audi-r8-v10-plus",
+      "category": "off-meta",
+      "confidence": 1,
+      "eventId": "s02-spring--pr-stunt-drift-zone--river-run",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        },
+        {
+          "key": "reason.laptime",
+          "params": {
+            "class": "S1",
+            "rank": 19,
+            "track": "Shirakawa"
+          }
+        }
+      ],
+      "score": 0.603,
+      "seasonId": "s02-spring",
+      "tuneId": "sc-583841781"
+    },
+    {
+      "carId": "2018-chevrolet-camaro-zl1-1le",
+      "category": "off-meta",
+      "confidence": 0.95,
+      "eventId": "s02-spring--pr-stunt-drift-zone--river-run",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        },
+        {
+          "key": "reason.laptime",
+          "params": {
+            "class": "S1",
+            "rank": 20,
+            "track": "Shirakawa"
+          }
+        }
+      ],
+      "score": 0.594,
+      "seasonId": "s02-spring",
+      "tuneId": "sc-107710092"
+    },
+    {
+      "carId": "2019-chevrolet-corvette-zr1",
+      "category": "off-meta",
+      "confidence": 0.85,
+      "eventId": "s02-spring--pr-stunt-drift-zone--river-run",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.642,
+      "seasonId": "s02-spring",
+      "tuneId": "sc-491677501"
+    },
+    {
+      "carId": "2013-mclaren-p1",
+      "category": "purist",
+      "confidence": 0.8,
+      "eventId": "s02-spring--pr-stunt-drift-zone--river-run",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tier",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t0.5"
+          }
+        },
+        {
+          "key": "reason.purist"
+        }
+      ],
+      "score": 0.616,
+      "seasonId": "s02-spring",
+      "tuneId": "nc-a5254eadfd"
+    },
+    {
+      "carId": "2016-dodge-viper-acr",
+      "category": "purist",
+      "confidence": 0.95,
+      "eventId": "s02-spring--pr-stunt-drift-zone--river-run",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tier",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        },
+        {
+          "key": "reason.laptime",
+          "params": {
+            "class": "S1",
+            "rank": 16,
+            "track": "Shirakawa"
+          }
+        },
+        {
+          "key": "reason.sources",
+          "params": {
+            "count": 2
+          }
+        },
+        {
+          "key": "reason.purist"
+        }
+      ],
+      "score": 0.634,
+      "seasonId": "s02-spring",
+      "tuneId": "nc-83b159c040"
+    },
+    {
+      "carId": "2024-chevrolet-camaro-zl1",
+      "category": "meta",
+      "confidence": 0.95,
+      "eventId": "s02-spring--horizon-life-the-trial--cut-to-the-chase",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "meta-plus"
+          }
+        },
+        {
+          "key": "reason.laptime",
+          "params": {
+            "class": "A",
+            "rank": 3,
+            "track": "Shirakawa"
+          }
+        }
+      ],
+      "score": 0.747,
+      "seasonId": "s02-spring",
+      "tuneId": "sc-171034876"
+    },
+    {
+      "carId": "2017-chevrolet-camaro-zl1",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s02-spring--horizon-life-the-trial--cut-to-the-chase",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.607,
+      "seasonId": "s02-spring",
+      "tuneId": "sc-631757165"
+    },
+    {
+      "carId": "2014-hsv-gen-f-gts",
+      "category": "off-meta",
+      "confidence": 0.85,
+      "eventId": "s02-spring--horizon-life-the-trial--cut-to-the-chase",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        },
+        {
+          "key": "reason.sources",
+          "params": {
+            "count": 3
+          }
+        }
+      ],
+      "score": 0.704,
+      "seasonId": "s02-spring",
+      "tuneId": "sc-638567489"
+    },
+    {
+      "carId": "2016-cadillac-cts-v-sedan",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s02-spring--horizon-life-the-trial--cut-to-the-chase",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.62,
+      "seasonId": "s02-spring",
+      "tuneId": "nc-bec9568041"
+    },
+    {
+      "carId": "2016-cadillac-ats-v",
+      "category": "purist",
+      "confidence": 0.8,
+      "eventId": "s02-spring--horizon-life-the-trial--cut-to-the-chase",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tier",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        },
+        {
+          "key": "reason.purist"
+        }
+      ],
+      "score": 0.505,
+      "seasonId": "s02-spring",
+      "tuneId": "nc-360f810ab2"
+    },
+    {
+      "carId": "2017-chevrolet-camaro-zl1",
+      "category": "purist",
+      "confidence": 0.8,
+      "eventId": "s02-spring--horizon-life-the-trial--cut-to-the-chase",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tier",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        },
+        {
+          "key": "reason.purist"
+        }
+      ],
+      "score": 0.571,
+      "seasonId": "s02-spring",
+      "tuneId": "nc-d920845655"
+    }
+  ],
+  "schemaVersion": 1
+}

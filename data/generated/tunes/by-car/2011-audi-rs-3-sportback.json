@@ -1,14 +1,17 @@
 {
-  "generatedAt": "2026-12-03T18:13:09.672Z",
+  "generatedAt": "2026-12-04T22:57:48.296Z",
   "items": [
     {
       "buildTags": [],
       "carId": "2011-audi-rs-3-sportback",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-097bfcd9ac",
+      "metaRank": 83,
       "name": "B road",
       "observations": [
         {
@@ -28,10 +31,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "icefrice8724"
     },
     {
@@ -56,7 +59,7 @@
             "Tuner": "VNX Ardent",
             "fill": "FFFF0000"
           },
-          "row": 866,
+          "row": 871,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -105,11 +108,14 @@
         "stock-look"
       ],
       "carId": "2011-audi-rs-3-sportback",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-432f683851",
+      "metaRank": 83,
       "name": "B Road Stock look",
       "observations": [
         {
@@ -129,11 +135,53 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "nomv1"
+    },
+    {
+      "buildTags": [],
+      "carId": "2011-audi-rs-3-sportback",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-c5134056ae",
+      "lapRefs": [
+        {
+          "time": "1:06.3",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:06.3",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 83,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 171,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.582,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "noa-miyako"
     }
   ],
   "schemaVersion": 1

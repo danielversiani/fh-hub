@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-12-04T22:57:48.296Z",
+  "items": [
+    {
+      "carId": "2024-lamborghini-temerario",
+      "category": "off-meta",
+      "confidence": 0.95,
+      "eventId": "s03--monthly-rivals--electric-town-circuit",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        },
+        {
+          "key": "reason.laptime",
+          "params": {
+            "class": "A",
+            "rank": 9,
+            "track": "Shirakawa"
+          }
+        }
+      ],
+      "score": 0.602,
+      "seasonId": "s03",
+      "tuneId": "sc-117850079"
+    }
+  ],
+  "schemaVersion": 1
+}

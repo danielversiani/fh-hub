@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T18:13:09.672Z",
+  "generatedAt": "2026-12-04T22:57:48.296Z",
   "items": [
     {
       "buildTags": [],
@@ -23,7 +23,7 @@
             "Tuner": "o NOMEL o",
             "fill": "FFED7D31"
           },
-          "row": 728,
+          "row": 733,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -69,6 +69,41 @@
     },
     {
       "buildTags": [
+        "stock-look"
+      ],
+      "carId": "1995-volkswagen-corrado-vr6",
+      "categories": [],
+      "class": "B",
+      "confidence": 0.35,
+      "drivetrain": "FWD",
+      "id": "nc-d19ceea9ac",
+      "name": "Corrado 1.8 G60 | 1:07.2 Shira Road | Stock Look",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1995 Volkswagen Corrado VR6",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "FWD",
+            "Terrain": "Road",
+            "Tune": "Corrado 1.8 G60 | 1:07.2 Shira Road | Stock Look",
+            "Tuner": "GLiTcHeR053260",
+            "fill": "FFED7D31"
+          },
+          "row": 731,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "glitcher053260"
+    },
+    {
+      "buildTags": [
         "powerbuild"
       ],
       "carId": "1995-volkswagen-corrado-vr6",
@@ -91,7 +126,7 @@
             "Tuner": "KOROBCHONYSH",
             "fill": "FFFF0000"
           },
-          "row": 3107,
+          "row": 3119,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -128,7 +163,7 @@
             "Tuner": "K1Z Suimin",
             "fill": "FFFF0000"
           },
-          "row": 3108,
+          "row": 3120,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -165,7 +200,7 @@
             "Tuner": "major esus",
             "fill": "FFED7D31"
           },
-          "row": 727,
+          "row": 732,
           "sourceId": "kleis",
           "tab": "fh6"
         }

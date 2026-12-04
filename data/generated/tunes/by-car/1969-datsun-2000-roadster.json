@@ -1,6 +1,39 @@
 {
-  "generatedAt": "2026-12-04T16:18:58.898Z",
+  "generatedAt": "2026-12-04T22:57:48.296Z",
   "items": [
+    {
+      "buildTags": [],
+      "carId": "1969-datsun-2000-roadster",
+      "categories": [],
+      "class": "A",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-2524f4a4c9",
+      "name": "A dirt V2",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1969 Datsun 2000 Roadster",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "A dirt V2",
+            "Tuner": "IceFrice8724",
+            "fill": "FFFF0000"
+          },
+          "row": 1070,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "icefrice8724"
+    },
     {
       "buildTags": [],
       "carId": "1969-datsun-2000-roadster",
@@ -104,39 +137,6 @@
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "caigou-yyy"
-    },
-    {
-      "buildTags": [],
-      "carId": "1969-datsun-2000-roadster",
-      "categories": [],
-      "class": "A",
-      "confidence": 0.35,
-      "drivetrain": "AWD",
-      "id": "nc-e559054d59",
-      "name": "A dirt",
-      "observations": [
-        {
-          "raw": {
-            "Car": "1969 Datsun 2000 Roadster",
-            "Comment": "",
-            "Design": "",
-            "Designer": "",
-            "Drivetrain": "AWD",
-            "Terrain": "Dirt/CC",
-            "Tune": "A dirt",
-            "Tuner": "IceFrice8724",
-            "fill": "FFFF0000"
-          },
-          "row": 1065,
-          "sourceId": "kleis",
-          "tab": "fh6"
-        }
-      ],
-      "score": 0.474,
-      "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
-      "tunerId": "icefrice8724"
     },
     {
       "buildTags": [],

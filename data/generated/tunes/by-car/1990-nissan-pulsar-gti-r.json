@@ -1,6 +1,39 @@
 {
-  "generatedAt": "2026-12-04T18:22:27.321Z",
+  "generatedAt": "2026-12-04T22:57:48.296Z",
   "items": [
+    {
+      "buildTags": [],
+      "carId": "1990-nissan-pulsar-gti-r",
+      "categories": [],
+      "class": "A",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-085aa46ea4",
+      "name": "A Dirt (53s Sekibe)",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1990 Nissan Pulsar GTI-R",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "A Dirt (53s Sekibe)",
+            "Tuner": "SR1 Rain",
+            "fill": "FFFF0000"
+          },
+          "row": 2537,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "sr1-rain"
+    },
     {
       "buildTags": [],
       "carId": "1990-nissan-pulsar-gti-r",
@@ -23,7 +56,7 @@
             "Tuner": "IceFrice8724",
             "fill": "FFED7D31"
           },
-          "row": 495,
+          "row": 497,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -58,12 +91,12 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 96,
+      "metaRank": 97,
       "name": "B road AWD",
       "observations": [
         {
           "raw": {},
-          "row": 197,
+          "row": 199,
           "sourceId": "noa-miyako",
           "tab": "b-road"
         }
