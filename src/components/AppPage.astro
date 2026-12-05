@@ -27,14 +27,14 @@ const chapters = [
 ] as const;
 const extras = ['custom', 'pad', 'obs', 'home'] as const;
 const toc = [...chapters.map(({ id, n }) => ({ id, n })), { id: 'more', n: '04' }] as const;
-const stats = ['free', 'local', 'official', 'light'] as const;
+const stats = ['free', 'telemetry', 'speedos', 'ghosts'] as const;
 const steps = [
   'app.setup.dataOut',
   'app.setup.open',
   'app.setup.preset',
   'app.setup.simhub',
 ] as const;
-const faq = ['official', 'safe', 'console', 'warning', 'simhub', 'data'] as const;
+const faq = ['safe', 'console', 'simhub', 'data'] as const;
 const hero = shot('hero');
 ---
 
@@ -226,10 +226,9 @@ const hero = shot('hero');
       </div>
       <div>
         <h3 class="surface-divider">
-          <span>{t(locale, 'app.privacy.title')}</span>
+          <span>{t(locale, 'app.how.title')}</span>
         </h3>
-        <p class="mt-3 text-sm leading-relaxed">{t(locale, 'app.privacy.reads')}</p>
-        <p class="mt-2 text-sm leading-relaxed">{t(locale, 'app.privacy.never')}</p>
+        <p class="mt-3 text-sm leading-relaxed">{t(locale, 'app.how.text')}</p>
       </div>
     </div>
   </section>
