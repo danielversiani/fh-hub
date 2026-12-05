@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.Drawing;
+using System.Globalization;
 using System.IO;
 using System.Runtime.Serialization;
 using System.Threading.Tasks;
@@ -14,37 +15,47 @@ namespace ForzaPaddock.App
 {
     /// <summary>
     /// The 3D lap analysis (ADR-0025): the page from src/telemetry3d in WebView2. The page asks for the
-    /// list of laps and for lap files by message; nothing is loaded from the internet.
+    /// list of laps and for lap files by message; nothing is loaded from the internet. Since 2026-12-03
+    /// it lives inside the main window, in LABS (the owner: "Seria mais interessante tudo estar contido
+    /// dentro da mesma janela"); <see cref="AnalysisForm"/> hosts it alone only for --preview-3d.
     /// </summary>
-    internal sealed class AnalysisForm : Form
+    internal sealed class AnalysisView : UserControl
     {
         private static bool _loaderSet;
         private readonly WebView2 _web = new WebView2 { Dock = DockStyle.Fill };
         private readonly LapStore _laps;
         private readonly MainForm? _app;
+        private bool _started;
         private bool _ready;
         private string? _select;
 
-        /// <param name="app">Sends and deletes laps, and knows the cars' names; none in --preview-3d.</param>
-        public AnalysisForm(LapStore laps, MainForm? app = null)
+        /// <param name="app">Sends, deletes and renames, knows the cars' names and the look; none in --preview-3d.</param>
+        public AnalysisView(LapStore laps, MainForm? app = null)
         {
             _laps = laps;
             _app = app;
-            Text = T.Get("analysis.title");
             BackColor = Ui.Theme.Bg;
-            HandleCreated += (s, e) => Ui.Theme.DarkTitleBar(this);
-            StartPosition = FormStartPosition.CenterScreen;
-            var screen = Screen.PrimaryScreen.WorkingArea;
-            Size = new Size(screen.Width * 3 / 4, screen.Height * 3 / 4);
             Controls.Add(_web);
-            Load += async (s, e) => await StartAsync();
             _laps.Changed += OnChanged;
+            if (_app != null)
+            {
+                _app.LookChanged += PostLook;
+                _app.Imported.Store.Changed += OnChanged;
+            }
         }
 
         /// <summary>Raised once the page shows its first laps (used by --preview-3d).</summary>
         public event EventHandler? Shown3D;
 
         public CoreWebView2? Core => _web.CoreWebView2;
+
+        /// <summary>Starts WebView2 the first time the view is shown (it costs memory, so not before).</summary>
+        public async void Start()
+        {
+            if (_started) return;
+            _started = true;
+            await StartAsync();
+        }
 
         private async Task StartAsync()
         {
@@ -60,9 +71,8 @@ namespace ForzaPaddock.App
             }
             catch (WebView2RuntimeNotFoundException)
             {
-                if (MessageBox.Show(this, T.Get("analysis.noRuntime"), "Forza Paddock", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                if (MessageBox.Show(FindForm(), T.Get("analysis.noRuntime"), "Forza Paddock", MessageBoxButtons.YesNo) == DialogResult.Yes)
                     Process.Start("https://developer.microsoft.com/microsoft-edge/webview2/");
-                Close();
                 return;
             }
             var core = _web.CoreWebView2;
@@ -91,13 +101,25 @@ namespace ForzaPaddock.App
             {
                 case "ready":
                     _ready = true;
+                    PostLook();
+                    PostPrefs();
                     PostList();
                     if (_select != null) PostSelect(_select);
                     break;
                 case "load":
-                    var text = _laps.Read(message.file ?? "");
+                    // Another player's lap (imported), or one of the player's own.
+                    var text = ImportedLaps.IsId(message.file ?? "", out var imported)
+                        ? _app?.Imported.Store.Read(imported)
+                        : _laps.Read(message.file ?? "");
                     if (text != null)
                         _web.CoreWebView2.PostWebMessageAsJson("{\"type\":\"lap\",\"file\":" + JsonString(message.file!) + ",\"data\":" + text + "}");
+                    break;
+                case "prefs":
+                    if (_app != null && message.text != null && message.text.Length <= 8192)
+                    {
+                        _app.Settings.AnalysisPrefs = message.text;
+                        _app.SaveSettings();
+                    }
                     break;
                 case "shown":
                     Shown3D?.Invoke(this, EventArgs.Empty);
@@ -105,25 +127,55 @@ namespace ForzaPaddock.App
                 case "favorite":
                 case "send":
                 case "delete":
+                case "rename":
+                case "export":
                     // After this event: a question inside it would hold the page up.
                     BeginInvoke(new Action(() => Act(message.type, message.file ?? "")));
+                    break;
+                case "import":
+                    BeginInvoke(new Action(Import));
                     break;
             }
         }
 
-        /// <summary>The buttons beside each lap, the same as in the app's list.</summary>
+        /// <summary>
+        /// The buttons beside each lap, the same as in the app's list, and naming a track. Another player's
+        /// lap has no star, "send" or "export": only deleting and naming its track.
+        /// </summary>
         private void Act(string action, string file)
         {
+            if (IsDisposed) return;
+            var owner = (IWin32Window?)FindForm() ?? this;
+            if (ImportedLaps.IsId(file, out _))
+            {
+                var other = _app?.ImportedList().Find(l => l.file == file);
+                if (other == null) return;
+                if (action == "delete") _app!.DeleteImported(owner, other);
+                else if (action == "rename") _app!.RenameTrack(owner, other);
+                return;
+            }
             var lap = _laps.List().Find(l => l.file == file);
-            if (lap == null || IsDisposed) return;
+            if (lap == null) return;
             if (_app == null)
             {
                 if (action == "favorite") _laps.SetFavorite(file, !lap.favorite);
                 return;
             }
-            if (action == "favorite") _app.ToggleFavorite(this, lap);
-            else if (action == "send") _app.SendLap(this, lap);
-            else _app.DeleteLap(this, lap);
+            if (action == "favorite") _app.ToggleFavorite(owner, lap);
+            else if (action == "send") _app.SendLap(owner, lap);
+            else if (action == "rename") _app.RenameTrack(owner, lap);
+            else if (action == "export") _app.ExportLap(owner, lap);
+            else _app.DeleteLap(owner, lap);
+        }
+
+        /// <summary>Asks for another player's lap file; once in, it is shown as B (beside A when on A's track).</summary>
+        private void Import()
+        {
+            if (_app == null || IsDisposed) return;
+            var id = _app.ImportLap((IWin32Window?)FindForm() ?? this);
+            if (id == null) return;
+            PostList();
+            _web.CoreWebView2?.PostWebMessageAsJson("{\"type\":\"select\",\"file\":" + JsonString(id) + ",\"slot\":\"b\"}");
         }
 
         private void PostList()
@@ -135,8 +187,33 @@ namespace ForzaPaddock.App
                 lap.carName = _app?.CarName(lap.carOrdinal) ?? "";
                 lap.sent = _app?.SentAs(lap.file) ?? "";
             }
+            _app?.NameLaps(laps);
+            if (_app != null) laps.AddRange(_app.ImportedList());
             _web.CoreWebView2?.PostWebMessageAsJson("{\"type\":\"list\",\"lang\":\"" + lang + "\",\"canSend\":" + (Edition.Collaborator ? "true" : "false") +
+                                                    ",\"canRename\":" + (_app != null ? "true" : "false") +
                                                     ",\"laps\":" + Json.Write(laps, indent: false).Trim() + "}");
+        }
+
+        /// <summary>The app's look (Settings › Appearance): the accent, its text, the corners, the glass and the glow.</summary>
+        private void PostLook()
+        {
+            if (!_ready || _web.CoreWebView2 == null) return;
+            var look = _app?.Look ?? new Core.Look.AppLook();
+            string Hex(Color c) => "#" + (c.ToArgb() & 0xffffff).ToString("x6", CultureInfo.InvariantCulture);
+            string Bool(bool b) => b ? "true" : "false";
+            var accent = Ui.Theme.Accent;
+            var json = "{\"type\":\"look\",\"accent\":\"" + Hex(accent) + "\",\"accent2\":\"" + (Ui.Theme.TwoTone ? Hex(Ui.Theme.Accent2) : "") +
+                       "\",\"onAccent\":\"" + Hex(Ui.Theme.OnAccent) + "\",\"bg\":\"" + Hex(Ui.Theme.Bg) + "\",\"glass\":" + Bool(look.glass) +
+                       ",\"glow\":" + Bool(look.glow) + ",\"soft\":" + Bool(look.softCorners) + ",\"shadows\":" + Bool(look.shadows) + "}";
+            _web.CoreWebView2.PostWebMessageAsJson(json);
+        }
+
+        /// <summary>The page's choices of last time (it has no storage of its own in WebView2's blank page).</summary>
+        private void PostPrefs()
+        {
+            var text = _app?.Settings.AnalysisPrefs;
+            if (string.IsNullOrEmpty(text)) return;
+            _web.CoreWebView2?.PostWebMessageAsJson("{\"type\":\"prefs\",\"text\":" + JsonString(text!) + "}");
         }
 
         /// <summary>Shows this lap as A (the "Open" button of the app's lap list).</summary>
@@ -149,7 +226,7 @@ namespace ForzaPaddock.App
         private void PostSelect(string file) =>
             _web.CoreWebView2?.PostWebMessageAsJson("{\"type\":\"select\",\"file\":" + JsonString(file) + "}");
 
-        /// <summary>A lap recorded, deleted, marked or sent while the window is open: the list follows.</summary>
+        /// <summary>A lap recorded, deleted, marked, sent or named: the list follows.</summary>
         private void OnChanged()
         {
             if (IsHandleCreated && !IsDisposed)
@@ -159,10 +236,18 @@ namespace ForzaPaddock.App
                 }));
         }
 
-        protected override void OnFormClosed(FormClosedEventArgs e)
+        protected override void Dispose(bool disposing)
         {
-            _laps.Changed -= OnChanged;
-            base.OnFormClosed(e);
+            if (disposing)
+            {
+                _laps.Changed -= OnChanged;
+                if (_app != null)
+                {
+                    _app.LookChanged -= PostLook;
+                    _app.Imported.Store.Changed -= OnChanged;
+                }
+            }
+            base.Dispose(disposing);
         }
 
         private static string JsonString(string value) => Json.Write(value, indent: false).Trim();
@@ -173,6 +258,7 @@ namespace ForzaPaddock.App
 #pragma warning disable IDE1006 // JSON names, as the page sends them
             [DataMember] public string type = "";
             [DataMember] public string? file = null;
+            [DataMember] public string? text = null;
 #pragma warning restore IDE1006
         }
 
@@ -183,9 +269,35 @@ namespace ForzaPaddock.App
                 await _web.CoreWebView2.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png, stream);
         }
 
-        /// <summary>Presses a key in the page (for --preview-3d: 1–7 switch the graph).</summary>
+        /// <summary>Presses a key in the page (for --preview-3d: 1–8 switch the graph).</summary>
         public Task PressAsync(string key) =>
             _web.CoreWebView2.ExecuteScriptAsync("window.dispatchEvent(new KeyboardEvent('keydown', { key: " +
                                                  JsonString(key) + " }));");
+    }
+
+    /// <summary>The 3D analysis alone in a window: only for the pictures of --preview-3d.</summary>
+    internal sealed class AnalysisForm : Form
+    {
+        private readonly AnalysisView _view;
+
+        /// <param name="app">A main window kept hidden, for the view as in the app (other players' laps, export, import).</param>
+        public AnalysisForm(LapStore laps, MainForm? app = null)
+        {
+            Text = T.Get("analysis.title");
+            BackColor = Ui.Theme.Bg;
+            HandleCreated += (s, e) => Ui.Theme.DarkTitleBar(this);
+            _view = new AnalysisView(laps, app) { Dock = DockStyle.Fill };
+            Controls.Add(_view);
+            Load += (s, e) => _view.Start();
+            _view.Shown3D += (s, e) => Shown3D?.Invoke(this, e);
+        }
+
+        public event EventHandler? Shown3D;
+
+        public CoreWebView2? Core => _view.Core;
+
+        public Task CaptureAsync(string path) => _view.CaptureAsync(path);
+
+        public Task PressAsync(string key) => _view.PressAsync(key);
     }
 }

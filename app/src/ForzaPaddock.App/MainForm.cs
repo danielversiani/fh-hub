@@ -16,22 +16,30 @@ using ForzaPaddock.Core.Telemetry;
 namespace ForzaPaddock.App
 {
     /// <summary>
-    /// The app's window: a header with the page's name, what the app is receiving and the logo; the
-    /// pages; a floating dock to switch them (Wisp's layout, in the site's colours); and a footer.
+    /// The app's window (the owner's layout of 2026-12-03): the main menu on the left, a header with the
+    /// part and page shown, what the app is receiving and the "turn overlays on" button; the page; the
+    /// part's tabs floating at the bottom, like a phone app's; and a footer.
     /// It also holds what the pages share: the telemetry, the overlays, the presets and the stores.
     /// </summary>
     internal sealed class MainForm : Form
     {
         private readonly bool _startHidden;
+        /// <summary>Closing for good (the tray's Exit, a restart): the X's trip to the tray does not apply.</summary>
+        private bool _exiting;
         private readonly Timer _timer = new Timer { Interval = 100 };
         private readonly NotifyIcon _tray;
-        private readonly Header _header = new Header();
-        private readonly Panel _body = new Panel { Dock = DockStyle.Fill, BackColor = Theme.Bg };
-        private readonly DockNav _dock = new DockNav();
+        private readonly Header _header;
+        private readonly Panel _main = new Panel { Dock = DockStyle.Fill };
+        private readonly Panel _body = new Panel { Dock = DockStyle.Fill };
+        private readonly SideNav _side = new SideNav();
+        private readonly TabBar _tabs = new TabBar();
         private readonly Footer _footer = new Footer();
+        /// <summary>Every page, by its tab's key.</summary>
         private readonly Dictionary<string, Page> _pages = new Dictionary<string, Page>();
+        private readonly List<Section> _sections = new List<Section>();
+        private readonly Dictionary<string, Section> _sectionOf = new Dictionary<string, Section>();
         private readonly Dictionary<int, string> _carNames = new Dictionary<int, string>();
-        private AnalysisForm? _analysis;
+        private AnalysisPage? _analysis;
         private Page? _page;
         private Frame? _sample;
 
@@ -41,6 +49,15 @@ namespace ForzaPaddock.App
         public MainForm(bool startHidden, bool preview = false, bool loadPreset = false, string? lapsFolder = null)
         {
             Laps = new LapStore(lapsFolder ?? Paths.Laps);
+            _lapsCopy = lapsFolder != null;
+            // The routes' shapes (pnpm app:routes) name each lap by its shape; the answers are kept apart
+            // from the laps (and in the pictures' folder for --preview, so a copy's laps stay untouched).
+            Routes = new LapRoutes(Laps, RouteMatcher.Load(WebView2Host.Text("ForzaPaddock.routes.json")),
+                                   Path.Combine(preview && lapsFolder != null ? Laps.Folder + "-routes" : Paths.Local, "lap-routes.json"));
+            // Other players' laps (2026-12-04), in a folder of their own; named by shape the same way.
+            Imported = new ImportedLaps(lapsFolder != null ? Laps.Folder + "-imported" : Paths.Imported);
+            ImportedRoutes = new LapRoutes(Imported.Store, Routes.Matcher,
+                                           Path.Combine(preview && lapsFolder != null ? Laps.Folder + "-routes" : Paths.Local, "imported-routes.json"));
 #if COLLABORATOR
             _sent = Collab.SentLaps.Load(Laps.Folder);
 #endif
@@ -48,10 +65,26 @@ namespace ForzaPaddock.App
             IsPreview = preview;
             Theme.Init();
             Settings = AppSettings.Load();
+            if (Settings.Look == null) Settings.Look = new Core.Look.AppLook();
+            Settings.Look.Clean();
+            // The pictures of --preview keep the site's look, whatever the player chose.
+            Look = preview ? new Core.Look.AppLook() : Settings.Look;
+            _header = new Header(() => SetLoaded(!(Overlay?.Loaded ?? false)));
+            _body.BackColor = Theme.Bg;
+            _main.BackColor = Theme.Bg;
             Speedo = new SpeedoStore(Settings, saves: !preview);
             DeltaBar = new DeltaBarStore(Settings, saves: !preview);
             Hub = new TelemetryHub(new FileReferenceStore(), Laps);
             Hub.SetSpeedoThresholds(Speedo.ThresholdsFor);
+            if (Settings.Ghosts == null) Settings.Ghosts = new List<Core.Delta.GhostPick>();
+            if (!preview)
+            {
+                Imported.Store.Changed += GiveImportedToHub;
+                GiveImportedToHub();
+                Laps.Changed += GiveGhostsToHub;
+                Imported.Store.Changed += GiveGhostsToHub;
+                GiveGhostsToHub();
+            }
             if (!preview)
             {
                 Catalog.Start();
@@ -72,6 +105,9 @@ namespace ForzaPaddock.App
             if (Settings.Pad == null) Settings.Pad = new Core.Pad.PadFeel();
             Settings.Pad.Clean();
             Controller.Feel = Settings.Pad;
+            if (Settings.Xbox == null) Settings.Xbox = new Core.Pad.XboxFeel();
+            Settings.Xbox.Clean();
+            Xbox = new XboxLab(preview) { Feel = Settings.Xbox };
             Overlay = new OverlayManager(Hub, Game, Screens, Catalog, Speedo, DeltaBar)
             {
                 OnlyWithGameInFront = Settings.OnlyWithGameInFront,
@@ -79,6 +115,12 @@ namespace ForzaPaddock.App
                 BoxStyle = Settings.Boxes,
             };
             Overlay.Garage = Garage;
+            // The upcoming races box (ADR-0030): the screens, the packets and the player's own laps.
+            Races = new RacesWatch(Laps, Routes, Garage, Catalog, CarName);
+            if (Screens != null) Screens.Races = Races;
+            Overlay.Races = Races;
+            // The box's own button changed an option: kept like any other.
+            Overlay.OptionsChanged += (s, e) => SaveSettings();
             ApplyBoxOptions();
             // Every move, resize or box added or removed is saved at once: no "Save" step to forget.
             Overlay.Moved += (s, e) => SavePreset();
@@ -100,31 +142,66 @@ namespace ForzaPaddock.App
             _tray = new NotifyIcon { Icon = Icon, Text = Edition.Title, Visible = !preview };
             var menu = new ContextMenuStrip();
             menu.Items.Add(T.Get("tray.open"), null, (s, e) => ShowFromTray());
-            menu.Items.Add(T.Get("button.load"), null, (s, e) => SetLoaded(!Overlay.Loaded));
-            menu.Items.Add(T.Get("tray.exit"), null, (s, e) => Close());
+            menu.Items.Add(T.Get("button.overlaysOn"), null, (s, e) => SetLoaded(!Overlay.Loaded));
+            menu.Items.Add(T.Get("tray.exit"), null, (s, e) => Exit());
             _tray.ContextMenuStrip = menu;
             _tray.DoubleClick += (s, e) => ShowFromTray();
 
-            Controls.Add(_body);
-            Controls.Add(_footer);
-            Controls.Add(_header);
-            Controls.Add(_dock);
-            _dock.BringToFront();
+            _main.Controls.Add(_body);
+            _main.Controls.Add(_footer);
+            _main.Controls.Add(_header);
+            _main.Controls.Add(_tabs);
+            _tabs.BringToFront();
+            _main.Layout += (s, e) => LayoutTabs();
+            Controls.Add(_main);
+            Controls.Add(_side);
 
-            AddPage("home", Theme.Glyph.Home, T.Get("nav.home"), new HomePage(this));
-            AddPage("overlays", Theme.Glyph.Layers, T.Get("nav.overlays"), new OverlaysPage(this));
-            AddPage("speedo", Theme.Glyph.Speed, T.Get("nav.speedo"), new SpeedoPage(this));
-            AddPage("delta", Theme.Glyph.Timer, T.Get("nav.delta"), new DeltaPage(this));
-            AddPage("laps", Theme.Glyph.Chart, T.Get("nav.laps"), new LapsPage(this));
-            AddPage("notes", Theme.Glyph.Note, T.Get("nav.notes"), new NotesPage(this));
-            AddPage("connection", Theme.Glyph.Plug, T.Get("nav.connection"), new ConnectionPage(this));
-            AddPage("pad", Theme.Glyph.Game, T.Get("nav.pad"), new PadPage(Controller, SaveSettings));
-            AddPage("settings", Theme.Glyph.Settings, T.Get("nav.settings"), new SettingsPage(this));
-            _dock.Chosen += Go;
+            // The main menu and each part's tabs (the owner's list of 2026-12-03; "Laps" became LABS).
+            var home = AddSection("home", Theme.Glyph.Home, T.Get("nav.home"));
+            AddTab(home, "home", Theme.Glyph.Home, T.Get("nav.home"), new HomePage(this));
+            var overlays = AddSection("overlays", Theme.Glyph.Layers, T.Get("nav.overlays"));
+            AddTab(overlays, "layout", Theme.Glyph.Grid, T.Get("tab.layout"), new OverlaysPage(this));
+            // One tab per overlay (the owner, 2026-12-03), in the order of the boxes.
+            AddTab(overlays, "delta", Theme.Glyph.Timer, T.Get("tab.delta"), new DeltaPage(this));
+            AddTab(overlays, "radar", Theme.Glyph.Radar, T.Get("tab.radar"), new RadarPage(this));
+            AddTab(overlays, "inputs", Theme.Glyph.Pedals, T.Get("tab.inputs"), new BoxPage(this, BoxKind.Inputs));
+            AddTab(overlays, "tyres", Theme.Glyph.Tyre, T.Get("tab.tyres"), new BoxPage(this, BoxKind.Tyres));
+            AddTab(overlays, "slip", Theme.Glyph.Slip, T.Get("tab.slip"), new BoxPage(this, BoxKind.Slip));
+            AddTab(overlays, "car", Theme.Glyph.Car, T.Get("tab.car"), new BoxPage(this, BoxKind.Car));
+            AddTab(overlays, "tunes", Theme.Glyph.Tunes, T.Get("tab.tunes"), new BoxPage(this, BoxKind.Tunes));
+            AddTab(overlays, "carnotes", Theme.Glyph.Note, T.Get("tab.carnotes"), new BoxPage(this, BoxKind.CarNotes));
+            AddTab(overlays, "races", Theme.Glyph.Flag, T.Get("tab.races"), new BoxPage(this, BoxKind.Races));
+            AddTab(overlays, "speedo", Theme.Glyph.Speed, T.Get("tab.speedo"), new SpeedoPage(this));
+            // LABS: the 3D analysis inside the window (the owner, 2026-12-03) and every lap recorded.
+            var labs = AddSection("labs", Theme.Glyph.Chart, T.Get("nav.labs"));
+            _analysis = new AnalysisPage(this);
+            AddTab(labs, "analysis", Theme.Glyph.Chart, T.Get("tab.analysis"), _analysis);
+            AddTab(labs, "laps", Theme.Glyph.List, T.Get("nav.laps"), new LapsPage(this));
+            var notes = AddSection("notes", Theme.Glyph.Note, T.Get("nav.notes"));
+            AddTab(notes, "notes", Theme.Glyph.Note, T.Get("nav.notes"), new NotesPage(this));
+            var connection = AddSection("connection", Theme.Glyph.Plug, T.Get("nav.connection"));
+            AddTab(connection, "connection", Theme.Glyph.Plug, T.Get("nav.connection"), new ConnectionPage(this));
+            var pad = AddSection("pad", Theme.Glyph.Game, T.Get("nav.pad"));
+            AddTab(pad, "pad", Theme.Glyph.Game, T.Get("tab.dualsense"), new PadPage(Controller, SaveSettings));
+            AddTab(pad, "xbox", Theme.Glyph.Game, T.Get("tab.xbox"), new XboxPage(Xbox, SaveSettings));
+            var settings = AddSection("settings", Theme.Glyph.Settings, T.Get("nav.settings"), bottom: true);
+            AddTab(settings, "general", Theme.Glyph.Settings, T.Get("tab.general"), new GeneralSettingsPage(this));
+            AddTab(settings, "appearance", Theme.Glyph.Palette, T.Get("tab.appearance"), new AppearancePage(this));
+            AddTab(settings, "language", Theme.Glyph.Globe, T.Get("tab.language"), new LanguagePage(this));
+            AddTab(settings, "support", Theme.Glyph.Repair, T.Get("tab.support"), new SupportPage(this));
+            AddTab(settings, "about", Theme.Glyph.Info, T.Get("tab.about"), new AboutPage());
+            _side.Chosen += Go;
+            _tabs.Chosen += Go;
+            _side.Names = Look.menuNames;
             Go("home");
 
             if (preview) return;
-            Hub.PacketSink = Controller.OnPacket;
+            Hub.PacketSink = (p, shiftNow) =>
+            {
+                Controller.OnPacket(p, shiftNow);
+                Xbox.OnPacket(p, shiftNow);
+            };
+            Xbox.Start();
             Hub.Start(Settings.ListenPort, Settings.RelayPort);
             ApplyObs();
             if (Settings.LoadPresetOnStart || loadPreset) SetLoaded(true);
@@ -134,6 +211,9 @@ namespace ForzaPaddock.App
 
         // What the pages share.
         public bool IsPreview { get; }
+
+        /// <summary>How the window looks (Settings › Appearance); the site's look in --preview.</summary>
+        public Core.Look.AppLook Look { get; }
         public AppSettings Settings { get; }
         public TelemetryHub Hub { get; }
         public OverlayManager Overlay { get; }
@@ -141,6 +221,8 @@ namespace ForzaPaddock.App
         public GameWindow Game { get; } = new GameWindow();
         /// <summary>The DualSense (ADR-0026): it writes to the controller only when the player tests an effect or turns the live effects on.</summary>
         public PadLab Controller { get; } = new PadLab();
+        /// <summary>The Xbox controller (ADR-0028): its four motors, only when the player tests one or turns the live effects on.</summary>
+        public XboxLab Xbox { get; }
 
         /// <summary>
         /// A page's moving preview is worth drawing now: shown, the window not minimized, and the game not
@@ -163,28 +245,79 @@ namespace ForzaPaddock.App
         /// <summary>Raised after a preset is added, renamed, deleted or chosen.</summary>
         public event Action? PresetsChanged;
 
-        private void AddPage(string key, string glyph, string label, Page page)
+        /// <summary>A part of the app: an icon in the main menu and its tabs at the bottom.</summary>
+        private sealed class Section
+        {
+            public Section(string key, string label)
+            {
+                Key = key;
+                Label = label;
+            }
+
+            public string Key { get; }
+            public string Label { get; }
+            public List<(string key, string glyph, string label)> Tabs { get; } = new List<(string, string, string)>();
+            /// <summary>The tab shown last, shown again when the part is chosen.</summary>
+            public string Last { get; set; } = "";
+        }
+
+        private Section AddSection(string key, string glyph, string label, bool bottom = false)
+        {
+            var section = new Section(key, label);
+            _sections.Add(section);
+            _side.Add(key, glyph, label, bottom);
+            return section;
+        }
+
+        private void AddTab(Section section, string key, string glyph, string label, Page page)
         {
             page.Dock = DockStyle.Fill;
             page.Visible = false;
             _pages[key] = page;
+            _sectionOf[key] = section;
+            section.Tabs.Add((key, glyph, label));
             _body.Controls.Add(page);
-            _dock.Add(key, glyph, label);
         }
 
-        /// <summary>Shows a page.</summary>
+        /// <summary>Shows a part of the app (its last tab) or a tab.</summary>
         public void Go(string key)
         {
-            if (!_pages.TryGetValue(key, out var page)) return;
-            if (_page != null) _page.Visible = false;
+            var section = _sections.Find(s => s.Key == key);
+            string tab;
+            if (section != null) tab = section.Last.Length > 0 ? section.Last : section.Tabs[0].key;
+            else if (_sectionOf.TryGetValue(key, out section)) tab = key;
+            else return;
+            if (!_pages.TryGetValue(tab, out var page)) return;
+            if (_page != null && _page != page) _page.Visible = false;
             _page = page;
+            section.Last = tab;
             page.Visible = true;
-            _dock.Select(key);
-            _header.Title = page.Title;
+            _side.Select(section.Key);
+            _tabs.SetItems(section.Tabs, tab);
+            _tabs.Visible = section.Tabs.Count > 1;
+            // One page alone has no tabs: its name is enough.
+            _header.Set(section.Tabs.Count > 1 ? section.Label : "", page.Title);
             page.Entered();
             page.PerformLayout();
+            LayoutTabs();
             Tick();
         }
+
+        /// <summary>Puts the player's look on the window at once (colours, corners, shadows, glow, menu).</summary>
+        public void ApplyLook()
+        {
+            Look.Clean();
+            Theme.Apply(Look, starting: false);
+            _side.Names = Look.menuNames;
+            _tabs.Reshape();
+            LookChanged?.Invoke();
+            PerformLayout();
+            Invalidate(true);
+            LayoutTabs();
+        }
+
+        /// <summary>Raised after the player changes the look (the 3D analysis takes the colours too).</summary>
+        public event Action? LookChanged;
 
         /// <summary>The telemetry now (a moment of a made-up lap in --preview).</summary>
         public Frame Live()
@@ -206,6 +339,7 @@ namespace ForzaPaddock.App
         private void Tick()
         {
             var f = Live();
+            _header.Loaded = Overlay.Loaded;
             if (Hub.Error != null) _header.Status.Set(T.Get("status.busyShort"), Theme.Bad);
             else if (Hub.DemoOn) _header.Status.Set(T.Get("status.demoShort"), Theme.Accent);
             else if (f.Fresh) _header.Status.Set(f.Driving ? T.Format("status.receivingShort", f.PacketsPerSecond) : T.Get("status.menuShort"), Theme.Ok);
@@ -215,6 +349,7 @@ namespace ForzaPaddock.App
             var newer = Updates.Newer;
             _footer.NewVersion = newer == null ? "" : T.Format("footer.update", newer);
             Controller.Tick();
+            Xbox.Tick(Game.InFront);
             _page?.Tick();
         }
 
@@ -286,13 +421,14 @@ namespace ForzaPaddock.App
             if (ObsServer.Running) Overlay.Obs = ObsServer;
         }
 
-        protected override void OnLayout(LayoutEventArgs levent)
+        /// <summary>The tabs float at the bottom of the page, over it, centred.</summary>
+        private void LayoutTabs()
         {
-            base.OnLayout(levent);
-            var height = Theme.S(76);
-            _dock.FitTo(ClientSize.Width - Theme.S(24));
-            var width = _dock.PreferredWidth;
-            _dock.SetBounds((ClientSize.Width - width) / 2, ClientSize.Height - _footer.Height - height - Theme.S(8), width, height);
+            var room = _main.ClientSize.Width;
+            _tabs.FitTo(room - Theme.S(24));
+            var width = _tabs.PreferredWidth;
+            var height = _tabs.PreferredHeight;
+            _tabs.SetBounds((room - width) / 2, _main.ClientSize.Height - _footer.Height - height - Theme.S(8), width, height);
         }
 
         protected override void SetVisibleCore(bool value)
@@ -306,10 +442,27 @@ namespace ForzaPaddock.App
             base.SetVisibleCore(value);
         }
 
-        protected override void OnResize(EventArgs e)
+        /// <summary>
+        /// The X closes the app, unless the player chose to send it to the tray (Settings › General). The
+        /// tray's Exit, a restart and Windows shutting down always close. Minimising is a normal minimise
+        /// (the owner's request, 2026-12-04: it used to hide the window in the tray).
+        /// </summary>
+        protected override void OnFormClosing(FormClosingEventArgs e)
         {
-            base.OnResize(e);
-            if (WindowState == FormWindowState.Minimized && !IsPreview) Hide();
+            if (!_exiting && !IsPreview && Settings.CloseToTray && e.CloseReason == CloseReason.UserClosing)
+            {
+                e.Cancel = true;
+                Hide();
+                return;
+            }
+            base.OnFormClosing(e);
+        }
+
+        /// <summary>Closes the app for good, even with "close to the tray" on.</summary>
+        public void Exit()
+        {
+            _exiting = true;
+            Close();
         }
 
         protected override void OnFormClosed(FormClosedEventArgs e)
@@ -321,6 +474,7 @@ namespace ForzaPaddock.App
             Screens?.Dispose();
             Hub.Dispose();
             Controller.Dispose();
+            Xbox.Dispose();
             _tray.Visible = false;
             _tray.Dispose();
             base.OnFormClosed(e);
@@ -347,10 +501,12 @@ namespace ForzaPaddock.App
             options.Clean();
             Settings.Radar!.Clean();
             var slope = Settings.SlopeAware;
+            var basis = Settings.Radar.Basis;
             Hub.Configure(s =>
             {
                 options.ApplyTo(s.Slip);
                 s.Speedo.SlopeAware = slope;
+                s.Laps.SectorBasis = basis;
             });
             Overlay.Options = options;
             Overlay.Radar = Settings.Radar;
@@ -392,14 +548,14 @@ namespace ForzaPaddock.App
             SaveSettings();
             var args = "--restarted" + (Overlay.Loaded ? " --load-preset" : "");
             var exe = Application.ExecutablePath;
-            Close();
+            Exit();
             System.Diagnostics.Process.Start(exe, args);
         }
 
         public void SetLoaded(bool loaded)
         {
             Overlay.Loaded = loaded;
-            if (_tray.ContextMenuStrip != null) _tray.ContextMenuStrip.Items[1].Text = loaded ? T.Get("button.unload") : T.Get("button.load");
+            if (_tray.ContextMenuStrip != null) _tray.ContextMenuStrip.Items[1].Text = loaded ? T.Get("button.overlaysOff") : T.Get("button.overlaysOn");
             Tick();
         }
 
@@ -500,21 +656,267 @@ namespace ForzaPaddock.App
             if (Dialogs.Confirm(owner, T.Get("laps.delete"), question, T.Get("button.delete"), danger: true)) Laps.Delete(new[] { lap.file });
         }
 
-        /// <summary>The 3D analysis, on a given lap when one is named.</summary>
+        /// <summary>The 3D analysis (LABS), on a given lap when one is named.</summary>
         public void OpenAnalysis(string? file)
         {
-            if (_analysis == null || _analysis.IsDisposed)
+            if (file != null) _analysis?.ShowLap(file);
+            Go("analysis");
+        }
+
+        /// <summary>Which route each lap is (by shape), worked out once per lap file.</summary>
+        public LapRoutes Routes { get; }
+
+        /// <summary>The upcoming races box's data (ADR-0030).</summary>
+        public RacesWatch Races { get; }
+
+        /// <summary>Laps other players exported (LABS › Voltas, the 3D analysis and the delta bar).</summary>
+        public ImportedLaps Imported { get; }
+
+        private LapRoutes ImportedRoutes { get; }
+
+        /// <summary>The route's name, the "custom" mark and the player's name for the track, on each lap.</summary>
+        public void NameLaps(List<LapInfo> laps)
+        {
+            Routes.Name(laps, Settings.TrackNames ?? new List<TrackName>());
+            // Laps not worked out yet: in the background, then the lists show their names. The pictures of
+            // --preview only on a copy of the laps.
+            if (!IsPreview || _lapsCopy) FindRoutes(Routes, Laps, laps);
+        }
+
+        /// <summary>
+        /// The imported laps, named like the player's own, with their driver and with
+        /// <see cref="ImportedLaps.Prefix"/> before each file name (so the lists and the 3D view tell them apart).
+        /// </summary>
+        public List<LapInfo> ImportedList()
+        {
+            var laps = Imported.List();
+            foreach (var lap in laps) lap.carName = CarName(lap.carOrdinal);
+            ImportedRoutes.Name(laps, Settings.TrackNames ?? new List<TrackName>());
+            if (!IsPreview || _lapsCopy) FindRoutes(ImportedRoutes, Imported.Store, laps);
+            foreach (var lap in laps) lap.file = ImportedLaps.Id(lap.file);
+            return laps;
+        }
+
+        /// <summary>For --preview on a copy of the laps: every lap's route worked out before the pictures.</summary>
+        internal void FillRoutesNow()
+        {
+            Routes.Fill(Laps.List());
+            ImportedRoutes.Fill(Imported.Store.List());
+        }
+
+        private readonly HashSet<LapRoutes> _findingRoutes = new HashSet<LapRoutes>();
+        private readonly bool _lapsCopy;
+
+        private void FindRoutes(LapRoutes routes, LapStore store, List<LapInfo> laps)
+        {
+            if (_findingRoutes.Contains(routes) || laps.All(l => routes.TryGet(l.file, out _))) return;
+            _findingRoutes.Add(routes);
+            var all = store.List();
+            System.Threading.Tasks.Task.Run(() =>
             {
-                _analysis = new AnalysisForm(Laps, this) { Icon = Icon };
-                if (file != null) _analysis.ShowLap(file);
-                _analysis.Show();
-            }
-            else
+                bool added;
+                try
+                {
+                    added = routes.Fill(all);
+                }
+                catch (IOException)
+                {
+                    added = false;
+                }
+                if (IsDisposed || !IsHandleCreated)
+                {
+                    _findingRoutes.Remove(routes);
+                    return;
+                }
+                BeginInvoke(new Action(() =>
+                {
+                    _findingRoutes.Remove(routes);
+                    if (added) store.NotifyChanged();
+                }));
+            });
+        }
+
+        /// <summary>The delta bar's "imported lap" reference: every imported lap, read in the background.</summary>
+        private void GiveImportedToHub()
+        {
+            System.Threading.Tasks.Task.Run(() =>
             {
-                if (file != null) _analysis.ShowLap(file);
-                _analysis.WindowState = FormWindowState.Normal;
-                _analysis.Activate();
+                try
+                {
+                    Hub.SetImportedLaps(Imported.References());
+                }
+                catch (IOException)
+                {
+                    // Read again at the next import or delete.
+                }
+            });
+        }
+
+        private readonly object _ghostsLock = new object();
+        private int _ghostsStamp;
+
+        /// <summary>
+        /// The ghosts the player chose (LABS › Voltas; ADR-0029, stage 3), read in the background and given
+        /// to the tracker in their order; a lap that is gone (deleted) comes off the list. Called from any
+        /// thread: the laps' store changes when a lap is recorded while driving.
+        /// </summary>
+        private void GiveGhostsToHub()
+        {
+            List<Core.Delta.GhostPick> picks;
+            lock (_ghostsLock) picks = Settings.Ghosts!.ToList();
+            var stamp = System.Threading.Interlocked.Increment(ref _ghostsStamp);
+            System.Threading.Tasks.Task.Run(() =>
+            {
+                var refs = new List<LapReference>();
+                var gone = new List<string>();
+                foreach (var pick in picks)
+                {
+                    var imported = ImportedLaps.IsId(pick.file, out var name);
+                    var store = imported ? Imported.Store : Laps;
+                    var file = imported ? name : pick.file;
+                    try
+                    {
+                        if (!File.Exists(Path.Combine(store.Folder, file)))
+                        {
+                            gone.Add(pick.file);
+                            continue;
+                        }
+                        var text = store.Read(file);
+                        var lap = text == null ? null : Json.Read<RecordedLap>(text);
+                        if (lap == null) continue;
+                        var r = SharedLap.Reference(lap, imported ? Imported.Driver(name) : "");
+                        if (r.Samples.Count >= 2) refs.Add(r);
+                    }
+                    catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is ArgumentException)
+                    {
+                        // Read again at the next change.
+                    }
+                }
+                // A later call (another change meanwhile) has the newer list.
+                if (stamp != System.Threading.Volatile.Read(ref _ghostsStamp)) return;
+                Hub.SetChosenGhosts(refs);
+                if (gone.Count == 0 || IsDisposed || !IsHandleCreated) return;
+                BeginInvoke(new Action(() =>
+                {
+                    bool changed;
+                    lock (_ghostsLock) changed = Core.Delta.GhostPicks.Prune(Settings.Ghosts!, gone);
+                    if (!changed) return;
+                    SaveSettings();
+                    GhostsChanged?.Invoke();
+                }));
+            });
+        }
+
+        /// <summary>The chosen ghosts changed (the lap list redraws their marks).</summary>
+        public event Action? GhostsChanged;
+
+        /// <summary>The lap's number among the ghosts chosen for its track (1 to 3), or 0.</summary>
+        public int GhostNumber(LapInfo lap)
+        {
+            lock (_ghostsLock) return Core.Delta.GhostPicks.Number(Settings.Ghosts!, lap);
+        }
+
+        /// <summary>The player's own laps chosen as ghosts (a clean-up keeps them).</summary>
+        public HashSet<string> GhostFiles()
+        {
+            lock (_ghostsLock) return new HashSet<string>(Settings.Ghosts!.Select(p => p.file), StringComparer.Ordinal);
+        }
+
+        /// <summary>"Usar como fantasma nesta pista": makes the lap a ghost of its track, or stops it being one.</summary>
+        public void ToggleGhost(IWin32Window owner, LapInfo lap)
+        {
+            Core.Delta.GhostToggle done;
+            lock (_ghostsLock) done = Core.Delta.GhostPicks.Toggle(Settings.Ghosts!, lap);
+            if (done == Core.Delta.GhostToggle.Full)
+            {
+                Dialogs.Tell(owner, T.Get("laps.ghost.add"), T.Format("laps.ghost.full", Core.Delta.GhostPicks.Max));
+                return;
             }
+            SaveSettings();
+            if (!IsPreview) GiveGhostsToHub();
+            GhostsChanged?.Invoke();
+        }
+
+        /// <summary>Asks for a lap file another player exported and keeps it; shows it in the 3D analysis as B when asked.</summary>
+        public string? ImportLap(IWin32Window owner)
+        {
+            using (var dialog = new OpenFileDialog
+            {
+                Title = T.Get("laps.import"),
+                Filter = T.Get("laps.import.filter") + " (*" + SharedLap.Extension + ")|*" + SharedLap.Extension + "|" + T.Get("laps.import.any") + " (*.*)|*.*",
+                CheckFileExists = true,
+            })
+            {
+                if (dialog.ShowDialog(owner) != DialogResult.OK) return null;
+                var file = Imported.Import(dialog.FileName, out var problem);
+                if (file == null)
+                {
+                    Dialogs.Tell(owner, T.Get("laps.import"), T.Get("laps.import.problem." + problem));
+                    return null;
+                }
+                return ImportedLaps.Id(file);
+            }
+        }
+
+        /// <summary>Saves one of the player's laps as a file for another player (with the name chosen in LABS › Voltas).</summary>
+        public void ExportLap(IWin32Window owner, LapInfo lap)
+        {
+            var text = Laps.Read(lap.file);
+            var recorded = text == null ? null : Json.Read<RecordedLap>(text);
+            if (recorded == null)
+            {
+                Dialogs.Tell(owner, T.Get("laps.export"), T.Get("laps.export.unreadable"));
+                return;
+            }
+            var named = new List<LapInfo> { lap };
+            NameLaps(named);
+            var track = lap.trackName.Length > 0 ? lap.trackName : lap.route.Length > 0 ? lap.route : T.Get(lap.isLap ? "laps.circuit" : "laps.sprint");
+            var suggested = track + " " + HomePage.LapTime((float)lap.time).Replace(':', '.') + " " + LapsPage.CarOf(this, lap);
+            foreach (var bad in Path.GetInvalidFileNameChars()) suggested = suggested.Replace(bad, ' ');
+            using (var dialog = new SaveFileDialog
+            {
+                Title = T.Get("laps.export"),
+                Filter = T.Get("laps.import.filter") + " (*" + SharedLap.Extension + ")|*" + SharedLap.Extension,
+                DefaultExt = SharedLap.Extension.TrimStart('.'),
+                AddExtension = true,
+                FileName = suggested.Trim() + SharedLap.Extension,
+                OverwritePrompt = true,
+            })
+            {
+                if (dialog.ShowDialog(owner) != DialogResult.OK) return;
+                try
+                {
+                    File.WriteAllText(dialog.FileName, SharedLap.Write(recorded, Settings.ExportName ?? "", Application.ProductVersion), new System.Text.UTF8Encoding(false));
+                }
+                catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+                {
+                    Dialogs.Tell(owner, T.Get("laps.export"), T.Format("laps.export.failed", e.Message));
+                    return;
+                }
+                Dialogs.Tell(owner, T.Get("laps.export"), T.Get("laps.export.done"));
+            }
+        }
+
+        /// <summary>Deletes another player's lap after asking.</summary>
+        public void DeleteImported(IWin32Window owner, LapInfo lap)
+        {
+            if (!ImportedLaps.IsId(lap.file, out var file)) return;
+            var by = lap.by.Length > 0 ? lap.by + "  ·  " : "";
+            var question = T.Format("laps.imported.delete.question", by + HomePage.LapTime((float)lap.time) + "  ·  " + LapsPage.Describe(this, lap));
+            if (Dialogs.Confirm(owner, T.Get("laps.delete"), question, T.Get("button.delete"), danger: true)) Imported.Delete(new[] { file });
+        }
+
+        /// <summary>The player's own name for a track (an EventLab route, or any other); empty takes it away.</summary>
+        public void RenameTrack(IWin32Window owner, LapInfo lap)
+        {
+            var names = Settings.TrackNames ??= new List<TrackName>();
+            var current = TrackName.For(lap, names);
+            var name = Dialogs.Ask(owner, T.Get("laps.renameTrack"), T.Get("laps.renameTrack.question"), current?.name ?? "")?.Trim();
+            if (name == null) return;
+            if (current != null) names.Remove(current);
+            if (name.Length > 0) names.Add(TrackName.From(lap, name.Length > 60 ? name.Substring(0, 60) : name));
+            SaveSettings();
+            Laps.NotifyChanged();
         }
 
         public void OpenDataFolder(string? sub)
@@ -568,14 +970,37 @@ namespace ForzaPaddock.App
             }
         }
 
+        /// <summary>
+        /// For --preview: the home page with every long list of updates opened by "show all", as a click
+        /// does (no layout of the whole window in between), its heights in news-open.txt and its bottom.
+        /// </summary>
+        internal void RenderNewsOpen(string folder)
+        {
+            Go("home");
+            Application.DoEvents();
+            var home = (Ui.HomePage)_pages["home"];
+            var report = "before: " + home.NewsHeights() + Environment.NewLine;
+            home.OpenAllNews();
+            Application.DoEvents();
+            report += "after:  " + home.NewsHeights() + Environment.NewLine;
+            File.WriteAllText(Path.Combine(folder, "news-open.txt"), report);
+            home.AutoScrollPosition = new Point(0, home.Content.Height);
+            Application.DoEvents();
+            Shoot(Path.Combine(folder, "main-home-open-end.png"));
+            home.OpenAllNews();
+            home.AutoScrollPosition = Point.Empty;
+        }
+
         private void Shoot(string path)
         {
             using (var shot = new Bitmap(ClientSize.Width, ClientSize.Height))
             {
-                for (var i = Controls.Count - 1; i >= 0; i--)
+                _side.DrawToBitmap(shot, _side.Bounds);
+                // The right side part by part, back to front: drawn whole, the tabs would end up under the page.
+                for (var i = _main.Controls.Count - 1; i >= 0; i--)
                 {
-                    var c = Controls[i];
-                    if (c.Visible) c.DrawToBitmap(shot, c.Bounds);
+                    var c = _main.Controls[i];
+                    if (c.Visible) c.DrawToBitmap(shot, new Rectangle(_main.Left + c.Left, _main.Top + c.Top, c.Width, c.Height));
                 }
                 shot.Save(path, System.Drawing.Imaging.ImageFormat.Png);
             }
@@ -587,35 +1012,56 @@ namespace ForzaPaddock.App
                 return s != null ? new Icon(s) : SystemIcons.Application;
         }
 
-        /// <summary>The page's name on the left, the status pill in the middle, the logo on the right.</summary>
+        /// <summary>
+        /// The part and the page on the left; on the right what the app is receiving and the button that
+        /// turns the overlays on and off (the owner: "Ligar overlays").
+        /// </summary>
         private sealed class Header : Surface
         {
+            private string _eyebrow = "";
             private string _title = "";
+            private bool _loaded;
 
-            public Header()
+            public Header(Action toggle)
             {
                 Dock = DockStyle.Top;
-                Height = Theme.S(76);
+                Load = new PillButton(T.Get("button.overlaysOn"), PillKind.Primary, Theme.Glyph.Play, (s, e) => toggle());
                 Controls.Add(Status);
+                Controls.Add(Load);
+                Height = Theme.S(76);
             }
 
-            // Made before the constructor runs: setting Height lays the header out.
             public StatusPill Status { get; } = new StatusPill();
 
-            public string Title
+            public PillButton Load { get; }
+
+            public bool Loaded
             {
-                get => _title;
+                get => _loaded;
                 set
                 {
-                    _title = value;
-                    Invalidate();
+                    if (_loaded == value && Load.Text.Length > 0) return;
+                    _loaded = value;
+                    Load.Set(value ? T.Get("button.overlaysOff") : T.Get("button.overlaysOn"), value ? PillKind.Secondary : PillKind.Primary, value ? Theme.Glyph.Stop : Theme.Glyph.Play);
+                    PerformLayout();
                 }
+            }
+
+            public void Set(string eyebrow, string title)
+            {
+                _eyebrow = eyebrow;
+                _title = title;
+                Invalidate();
             }
 
             protected override void OnLayout(LayoutEventArgs levent)
             {
-                var w = Math.Min(Theme.S(420), Width - Theme.S(400));
-                Status.SetBounds((Width - w) / 2, (Height - Theme.S(30)) / 2, Math.Max(Theme.S(160), w), Theme.S(30));
+                var right = Width - Theme.S(24);
+                var bw = Load.PreferredWidth;
+                var bh = Load.HeightFor(bw);
+                Load.SetBounds(right - bw, (Height - bh) / 2 + Theme.ButtonShadow / 2, bw, bh);
+                var sw = Math.Max(Theme.S(150), Math.Min(Theme.S(320), Status.PreferredWidth));
+                Status.SetBounds(right - bw - Theme.S(12) - sw, (Height - Theme.S(30)) / 2, sw, Theme.S(30));
             }
 
             protected override void OnPaint(PaintEventArgs e)
@@ -623,19 +1069,26 @@ namespace ForzaPaddock.App
                 var g = e.Graphics;
                 Theme.Smooth(g);
                 using (var b = new SolidBrush(Theme.Bg)) g.FillRectangle(b, ClientRectangle);
-                TextRenderer.DrawText(g, _title.ToUpper(System.Globalization.CultureInfo.CurrentCulture), Theme.Display(22f), new Rectangle(Theme.S(24), 0, Theme.S(320), Height), Theme.Text, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
-                var logo = new RectangleF(Width - Theme.S(24) - Theme.S(176), (Height - Theme.S(30)) / 2f, Theme.S(30), Theme.S(30));
-                Theme.Logo(g, logo);
-                if (Edition.Collaborator)
+                var room = new Rectangle(Theme.S(24), 0, Math.Max(0, Status.Left - Theme.S(36)), Height);
+                var flags = TextFormatFlags.NoPadding | TextFormatFlags.EndEllipsis | TextFormatFlags.SingleLine;
+                var titleFont = Theme.Display(21f);
+                if (_eyebrow.Length > 0)
                 {
-                    // The collaborators' app says so under the name, in the site's lime.
                     var middle = Height / 2;
-                    TextRenderer.DrawText(g, "FORZA PADDOCK", Theme.Display(14f), new Rectangle((int)logo.Right + Theme.S(10), middle - Theme.S(19), Theme.S(150), Theme.S(22)), Theme.Text, TextFormatFlags.Bottom | TextFormatFlags.NoPadding);
-                    TextRenderer.DrawText(g, T.Get("edition.collab").ToUpper(System.Globalization.CultureInfo.CurrentCulture), Theme.Eyebrow, new Rectangle((int)logo.Right + Theme.S(11), middle + Theme.S(3), Theme.S(150), Theme.S(16)), Theme.Accent, TextFormatFlags.Top | TextFormatFlags.NoPadding);
+                    TextRenderer.DrawText(g, _eyebrow.ToUpper(System.Globalization.CultureInfo.CurrentCulture), Theme.Eyebrow, new Rectangle(room.Left, middle - Theme.S(22), room.Width, Theme.S(16)), Theme.Muted, flags);
+                    TextRenderer.DrawText(g, _title, titleFont, new Rectangle(room.Left, middle - Theme.S(6), room.Width, Theme.S(30)), Theme.Text, flags);
                 }
                 else
                 {
-                    TextRenderer.DrawText(g, "FORZA PADDOCK", Theme.Display(14f), new Rectangle((int)logo.Right + Theme.S(10), 0, Theme.S(150), Height), Theme.Text, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+                    TextRenderer.DrawText(g, _title, titleFont, room, Theme.Text, flags | TextFormatFlags.VerticalCenter);
+                }
+                if (Edition.Collaborator)
+                {
+                    // The collaborators' app says so beside the title, in the accent.
+                    var w = TextRenderer.MeasureText(g, _title, titleFont, Size.Empty, TextFormatFlags.NoPadding).Width;
+                    var x = room.Left + Math.Min(room.Width - Theme.S(120), w + Theme.S(14));
+                    TextRenderer.DrawText(g, T.Get("edition.collab").ToUpper(System.Globalization.CultureInfo.CurrentCulture), Theme.Eyebrow,
+                                          new Rectangle(x, _eyebrow.Length > 0 ? Height / 2 + Theme.S(2) : 0, Theme.S(140), _eyebrow.Length > 0 ? Theme.S(20) : Height), Theme.Accent, flags | TextFormatFlags.VerticalCenter);
                 }
                 using (var p = new Pen(Theme.Border)) g.DrawLine(p, Theme.S(24), Height - 1, Width - Theme.S(24), Height - 1);
             }

@@ -24,6 +24,10 @@ namespace ForzaPaddock.App.Ui
         private readonly TextBlock _statusMessage = new TextBlock("", Theme.Body(9f), Theme.Muted);
         private readonly Action _save;
         private readonly Toggle _live = new Toggle(T.Get("pad.live.on"), T.Get("pad.live.on.description"));
+        private readonly Toggle _try = new Toggle(T.Get("pad.try"), T.Get("pad.try.description"));
+        /// <summary>Waits for the player to stop moving a setting before "test on change" plays it.</summary>
+        private readonly System.Windows.Forms.Timer _tryTimer = new System.Windows.Forms.Timer { Interval = 450 };
+        private FeelEffect? _tryEffect;
         private readonly SliderRow _body;
         private readonly List<EffectRows> _effects = new List<EffectRows>();
         private readonly TextBlock _liveMessage = new TextBlock("", Theme.Body(9f), Theme.Muted);
@@ -58,7 +62,19 @@ namespace ForzaPaddock.App.Ui
                 _save();
                 ShowStatus();
             };
-            _body = live.Add(new SliderRow(T.Get("pad.live.body"), 0, 100, 5, Percent));
+            live.Add(_try);
+            _try.SetQuietly(_lab.Feel.tryOnChange);
+            _try.CheckedChanged += (s, e) =>
+            {
+                _lab.Feel.tryOnChange = _try.Checked;
+                _save();
+            };
+            _tryTimer.Tick += (s, e) =>
+            {
+                _tryTimer.Stop();
+                if (_tryEffect is FeelEffect effect && _lab.Feel.tryOnChange && _lab.Feel[effect].on) Test(effect, 0);
+            };
+            _body = live.Add(new SliderRow(T.Get("pad.live.body"), 0, 100, 5, Percent) { Help = T.Get("pad.help.body") });
             _body.SetQuietly(_lab.HapticVolume * 100f);
             _body.ValueChanged += (s, e) =>
             {
@@ -100,6 +116,21 @@ namespace ForzaPaddock.App.Ui
         }
 
         private static string Percent(float v) => v.ToString("0", CultureInfo.CurrentCulture) + "%";
+
+        /// <summary>"Test on change": plays this effect once the player stops moving its settings.</summary>
+        private void TryLater(FeelEffect effect)
+        {
+            if (!_lab.Feel.tryOnChange) return;
+            _tryEffect = effect;
+            _tryTimer.Stop();
+            _tryTimer.Start();
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing) _tryTimer.Dispose();
+            base.Dispose(disposing);
+        }
 
         /// <summary>A row of buttons that try effects with the settings above, away from the road.</summary>
         private void AddTests(Card card, IEnumerable<(FeelEffect effect, int side)> tests)
@@ -214,19 +245,19 @@ namespace ForzaPaddock.App.Ui
                 // The brake's strength is its weight at the bottom; the curve keeps the top light.
                 var slip = PadFeel.FollowsSlip(effect);
                 var strengthLabel = effect == FeelEffect.BrakeWeight ? "pad.strength.end" : slip ? "pad.strength.shake" : "pad.strength";
-                _strength = card.Add(new SliderRow(T.Get(strengthLabel), 0, 100, 5, Percent));
+                _strength = card.Add(new SliderRow(T.Get(strengthLabel), 0, 100, 5, Percent) { Help = T.Get(strengthLabel + ".help") });
                 if (slip)
                 {
-                    _slipStart = card.Add(new SliderRow(T.Get("pad.slip.start"), PadFeel.SlipMin * 100f, PadFeel.SlipMax * 100f, 5, Percent));
+                    _slipStart = card.Add(new SliderRow(T.Get("pad.slip.start"), PadFeel.SlipMin * 100f, PadFeel.SlipMax * 100f, 5, Percent) { Help = T.Get("pad.slip.start.help") });
                     _slipStart.ValueChanged += (s, e) => Changed(() => feel[effect].slipStart = _slipStart.Value / 100f);
-                    _slipStartRear = card.Add(new SliderRow(T.Get("pad.slip.startRear"), PadFeel.SlipMin * 100f, PadFeel.SlipMax * 100f, 5, Percent));
+                    _slipStartRear = card.Add(new SliderRow(T.Get("pad.slip.startRear"), PadFeel.SlipMin * 100f, PadFeel.SlipMax * 100f, 5, Percent) { Help = T.Get("pad.slip.start.help") });
                     _slipStartRear.ValueChanged += (s, e) => Changed(() => feel[effect].slipStartRear = _slipStartRear.Value / 100f);
-                    _slipFull = card.Add(new SliderRow(T.Get("pad.slip.full"), 25, PadFeel.SlipFullMax * 100f, 5, Percent));
+                    _slipFull = card.Add(new SliderRow(T.Get("pad.slip.full"), 25, PadFeel.SlipFullMax * 100f, 5, Percent) { Help = T.Get("pad.slip.full.help") });
                     _slipFull.ValueChanged += (s, e) => Changed(() => feel[effect].slipFull = _slipFull.Value / 100f);
                 }
                 if (effect == FeelEffect.BrakeWeight)
                 {
-                    _curve = card.Add(new SliderRow(T.Get("pad.curve"), 0, 100, 5, Percent));
+                    _curve = card.Add(new SliderRow(T.Get("pad.curve"), 0, 100, 5, Percent) { Help = T.Get("pad.curve.help") });
                     _curve.ValueChanged += (s, e) => Changed(() => feel.brakeCurve = _curve.Value / 100f);
                 }
                 if (effect == FeelEffect.ShiftCue)
@@ -239,17 +270,17 @@ namespace ForzaPaddock.App.Ui
                 if (range != null)
                 {
                     var step = range.Value.max > 150f ? 5f : 1f;
-                    _hz = card.Add(new SliderRow(T.Get(slip ? "pad.frequency.start" : "pad.frequency"), range.Value.min, range.Value.max, step, Hz));
+                    _hz = card.Add(new SliderRow(T.Get(slip ? "pad.frequency.start" : "pad.frequency"), range.Value.min, range.Value.max, step, Hz) { Help = T.Get("pad.frequency.help") });
                     _hz.ValueChanged += (s, e) => Changed(() => feel[effect].hz = _hz.Value);
                     if (slip)
                     {
-                        _hzTop = card.Add(new SliderRow(T.Get("pad.frequency.top"), range.Value.min, range.Value.max, step, Hz));
+                        _hzTop = card.Add(new SliderRow(T.Get("pad.frequency.top"), range.Value.min, range.Value.max, step, Hz) { Help = T.Get("pad.frequency.help") });
                         _hzTop.ValueChanged += (s, e) => Changed(() => feel[effect].hzTop = _hzTop.Value);
                     }
                 }
                 if (slip)
                 {
-                    _pedal = card.Add(new SliderRow(T.Get("pad.pedal"), 0, 50, 1, Percent));
+                    _pedal = card.Add(new SliderRow(T.Get("pad.pedal"), 0, 50, 1, Percent) { Help = T.Get("pad.pedal.help") });
                     _pedal.ValueChanged += (s, e) => Changed(() => feel[effect].pedal = _pedal.Value / 100f);
                 }
                 _check.CheckedChanged += (s, e) => Changed(() => feel[effect].on = _check.Checked);
@@ -270,6 +301,7 @@ namespace ForzaPaddock.App.Ui
                 }
                 else Fit();
                 _page._save();
+                _page.TryLater(_effect);
             }
 
             /// <summary>The rows from the settings, without raising their events.</summary>

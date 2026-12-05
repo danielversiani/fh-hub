@@ -57,10 +57,21 @@ namespace ForzaPaddock.Core.Speedo
         public float LeadRpm;
         /// <summary>A climb is costing speed at full throttle, so the down arrow comes sooner.</summary>
         public bool Climbing;
+        /// <summary>
+        /// What the ghost did at the same place on the track (ADR-0029, stage 2), or null without a ghost
+        /// (no reference yet, out of an event, or a reference recorded before 2026-12-04).
+        /// </summary>
+        public GhostValues? Ghost;
 
         public float RpmShare => MaxRpm > 0f ? Math.Max(0f, Math.Min(1.05f, Rpm / MaxRpm)) : 0f;
 
         public bool AtLimiter => MaxRpm > 0f && Rpm >= MaxRpm * 0.985f;
+
+        /// <summary>
+        /// Where the needle was a moment ago (rpm), for the Legacy needle's trail; NaN when not known (the
+        /// gallery's still pictures).
+        /// </summary>
+        public float TrailRpm = float.NaN;
 
         public SpeedoReading Clone() => (SpeedoReading)MemberwiseClone();
     }
@@ -408,7 +419,16 @@ namespace ForzaPaddock.Core.Speedo
     /// </summary>
     public static class SpeedoDemo
     {
+        /// <summary>The made-up reading at a time, with a ghost a little faster at the same place.</summary>
         public static SpeedoReading At(double t)
+        {
+            var r = Plain(t);
+            var g = Plain(t + 0.35);
+            r.Ghost = new GhostValues { Speed = g.Speed, Rpm = g.Rpm, Gear = g.Gear, Throttle = g.Throttle, Brake = g.Brake, Power = g.Power, Boost = g.Boost };
+            return r;
+        }
+
+        private static SpeedoReading Plain(double t)
         {
             const float max = 8500f;
             var cycle = (float)(t % 9.0);

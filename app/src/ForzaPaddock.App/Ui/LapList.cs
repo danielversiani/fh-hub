@@ -11,7 +11,10 @@ namespace ForzaPaddock.App.Ui
     /// <summary>
     /// Every recorded lap, by track as in the 3D analysis: a star, the time, the car, when, and what can
     /// be done with it. It scrolls by itself and draws only the rows in view: a control per button, as
-    /// the list had while it showed 15 laps, would not cope with hundreds (owner, 2026-11-30).
+    /// the list had while it showed 15 laps, would not cope with hundreds (owner, 2026-11-30). The same
+    /// list shows the laps of other players (2026-12-04), with their driver's name and without the star,
+    /// "send" or "export": those are for the player's own laps. Any lap can be a ghost of its track (a
+    /// circle, purple with its number when chosen; ADR-0029, stage 3).
     /// </summary>
     internal sealed class LapList : Panel, IMeasure
     {
@@ -20,7 +23,9 @@ namespace ForzaPaddock.App.Ui
             None,
             Star,
             Open,
+            Ghost,
             Send,
+            Export,
             Delete,
         }
 
@@ -39,22 +44,26 @@ namespace ForzaPaddock.App.Ui
         private struct Places
         {
             public bool Compact;
-            public Rectangle Star, Time, Car, Best, Date, Open, Send, Delete;
+            public Rectangle Star, Time, Car, Best, Date, Ghost, Open, Send, Export, Delete;
         }
 
         private readonly MainForm _app;
+        /// <summary>Other players' laps (<see cref="ImportedLaps"/>).</summary>
+        private readonly bool _imported;
         private readonly List<Line> _lines = new List<Line>();
         private readonly ToolTip _tip = new ToolTip();
         private int _total;
         private int _hoverLine = -1;
         private Cell _hoverCell = Cell.None;
 
-        public LapList(MainForm app)
+        public LapList(MainForm app, bool imported = false)
         {
             _app = app;
+            _imported = imported;
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
             AutoScroll = true;
             Theme.DarkScroll(this);
+            _app.GhostsChanged += Invalidate;
         }
 
         private static int RowHeight => Theme.S(44);
@@ -79,7 +88,7 @@ namespace ForzaPaddock.App.Ui
             _total = y;
             AutoScrollMinSize = new Size(0, _total);
             Hover(-1, Cell.None);
-            Parent?.PerformLayout();
+            Sizing.Relayout(this);
             Invalidate();
         }
 
@@ -132,15 +141,17 @@ namespace ForzaPaddock.App.Ui
                 return r;
             }
             p.Delete = Take(Icon);
-            if (_app.CanSend)
+            if (!_imported) p.Export = Take(Icon);
+            if (_app.CanSend && !_imported)
             {
                 var wide = Math.Max(ButtonWidth(T.Get("collab.send")), new[] { "sending", "benchmark", "lap" }.Max(s => TextWidth(SentText(s), ButtonFont)));
                 p.Send = Take(p.Compact ? Icon : wide);
             }
             p.Open = Take(p.Compact ? Icon : ButtonWidth(T.Get("laps.open")));
+            p.Ghost = Take(Icon);
             p.Date = Take(Theme.S(92));
             p.Best = Take(TextWidth(T.Get("laps.best"), Theme.BodySemibold(8f)) + Theme.S(16));
-            p.Star = new Rectangle(row.Left + Theme.S(2), top, Icon, height);
+            p.Star = _imported ? new Rectangle(row.Left, top, Theme.S(6), height) : new Rectangle(row.Left + Theme.S(2), top, Icon, height);
             p.Time = new Rectangle(p.Star.Right + Theme.S(4), row.Top, Theme.S(92), row.Height);
             p.Car = new Rectangle(p.Time.Right + gap, row.Top, Math.Max(0, right - p.Time.Right - gap), row.Height);
             return p;
@@ -170,7 +181,11 @@ namespace ForzaPaddock.App.Ui
             {
                 case Cell.Star: return T.Get(lap.favorite ? "laps.favorite.remove" : "laps.favorite.add");
                 case Cell.Delete: return T.Get("button.delete");
+                case Cell.Export: return T.Get("laps.export.tip");
                 case Cell.Open: return compact ? T.Get("laps.open") : "";
+                case Cell.Ghost:
+                    var n = _app.GhostNumber(lap);
+                    return n > 0 ? T.Format("laps.ghost.remove", n) : T.Get("laps.ghost.add");
                 case Cell.Send: return compact ? T.Get("collab.send") : "";
                 default: return "";
             }
@@ -181,9 +196,11 @@ namespace ForzaPaddock.App.Ui
             var i = LineAt(at.Y - AutoScrollPosition.Y);
             if (i < 0 || _lines[i].Lap == null) return (-1, Cell.None);
             var p = Place(RowAt(i));
-            var cell = p.Star.Contains(at) ? Cell.Star
+            var cell = p.Star.Contains(at) && !_imported ? Cell.Star
                 : p.Open.Contains(at) ? Cell.Open
+                : p.Ghost.Contains(at) ? Cell.Ghost
                 : p.Send.Contains(at) && _app.SentAs(_lines[i].Lap!.file).Length == 0 ? Cell.Send
+                : p.Export.Contains(at) ? Cell.Export
                 : p.Delete.Contains(at) ? Cell.Delete : Cell.None;
             return (i, cell);
         }
@@ -213,8 +230,16 @@ namespace ForzaPaddock.App.Ui
             {
                 case Cell.Star: _app.ToggleFavorite(owner, lap); break;
                 case Cell.Open: _app.OpenAnalysis(lap.file); break;
+                case Cell.Ghost:
+                    _app.ToggleGhost(owner, lap);
+                    _tip.SetToolTip(this, TipOf(line, cell));
+                    break;
                 case Cell.Send: _app.SendLap(owner, lap); break;
-                case Cell.Delete: _app.DeleteLap(owner, lap); break;
+                case Cell.Export: _app.ExportLap(owner, lap); break;
+                case Cell.Delete:
+                    if (_imported) _app.DeleteImported(owner, lap);
+                    else _app.DeleteLap(owner, lap);
+                    break;
             }
         }
 
@@ -277,11 +302,14 @@ namespace ForzaPaddock.App.Ui
 
             var p = Place(r);
             var over = hover ? _hoverCell : Cell.None;
-            TextRenderer.DrawText(g, lap.favorite ? Theme.Glyph.StarFilled : Theme.Glyph.Star, Theme.Icon(11f), p.Star,
-                                  lap.favorite ? Theme.Accent : over == Cell.Star ? Theme.Text : Theme.Faint,
-                                  TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+            if (!_imported)
+                TextRenderer.DrawText(g, lap.favorite ? Theme.Glyph.StarFilled : Theme.Glyph.Star, Theme.Icon(11f), p.Star,
+                                      lap.favorite ? Theme.Accent : over == Cell.Star ? Theme.Text : Theme.Faint,
+                                      TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
             TextRenderer.DrawText(g, HomePage.LapTime((float)lap.time), Theme.Display(14f), p.Time, Theme.Text, OneLine);
-            TextRenderer.DrawText(g, LapsPage.CarOf(_app, lap), Theme.Body(9.25f), p.Car, Theme.Text, OneLine);
+            var car = LapsPage.CarOf(_app, lap);
+            if (_imported) car = (lap.by.Length > 0 ? lap.by : T.Get("laps.imported.noName")) + "  ·  " + car;
+            TextRenderer.DrawText(g, car, Theme.Body(9.25f), p.Car, Theme.Text, OneLine);
             if (line.Best)
             {
                 var chip = new Rectangle(p.Best.Left, r.Top + (r.Height - Theme.S(20)) / 2, p.Best.Width, Theme.S(20));
@@ -291,8 +319,9 @@ namespace ForzaPaddock.App.Ui
             }
             TextRenderer.DrawText(g, LapsPage.When(lap), Theme.Body(9f), p.Date, Theme.Muted, OneLine | TextFormatFlags.Right);
 
+            GhostMark(g, p.Ghost, _app.GhostNumber(lap), over == Cell.Ghost, back);
             Button(g, p.Open, p.Compact ? "" : T.Get("laps.open"), Theme.Glyph.Open, over == Cell.Open, back, Theme.Text, framed: false);
-            if (_app.CanSend)
+            if (_app.CanSend && !_imported)
             {
                 var sent = _app.SentAs(lap.file);
                 if (sent.Length == 0)
@@ -304,7 +333,32 @@ namespace ForzaPaddock.App.Ui
                     TextRenderer.DrawText(g, SentText(sent), ButtonFont, p.Send, sent == "sending" ? Theme.Muted : Theme.Accent,
                                           TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
             }
+            if (!_imported) Button(g, p.Export, "", Theme.Glyph.Export, over == Cell.Export, back, over == Cell.Export ? Theme.Text : Theme.Muted, framed: false);
             Button(g, p.Delete, "", Theme.Glyph.Delete, over == Cell.Delete, back, over == Cell.Delete ? Theme.Bad : Theme.Muted, framed: false);
+        }
+
+        /// <summary>
+        /// The ghost's mark: an empty circle, or one filled with the ghost's colour (lighter for the 2nd and
+        /// 3rd, as on the minimap) and its number on the track.
+        /// </summary>
+        private void GhostMark(Graphics g, Rectangle r, int number, bool hover, Color back)
+        {
+            if (hover)
+            {
+                var box = new RectangleF(r.Left + 0.5f, r.Top + 0.5f, r.Width - 1f, r.Height - 1f);
+                Theme.Fill(g, box, Theme.Corner, Theme.Raised, Theme.Muted);
+            }
+            var radius = Theme.S(8);
+            var circle = new RectangleF(r.Left + r.Width / 2f - radius, r.Top + r.Height / 2f - radius, radius * 2f, radius * 2f);
+            var colour = Speedo.SpeedoPainter.ColourOf(Core.Delta.Ghosts.Shade(_app.Settings.Radar?.ghostColour ?? Core.Delta.GhostRadarDesign.DefaultGhost, number - 1));
+            if (number == 0)
+            {
+                using (var pen = new Pen(hover ? colour : Theme.Faint, Math.Max(1.5f, Theme.S(2) * 0.8f))) g.DrawEllipse(pen, circle);
+                return;
+            }
+            using (var fill = new SolidBrush(colour)) g.FillEllipse(fill, circle);
+            TextRenderer.DrawText(g, number.ToString(CultureInfo.InvariantCulture), Theme.BodySemibold(8.5f), Rectangle.Round(circle), Color.FromArgb(0x0f, 0x12, 0x15),
+                                  TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
         }
 
         private static void Button(Graphics g, Rectangle r, string text, string glyph, bool hover, Color back, Color ink, bool framed)
@@ -325,7 +379,11 @@ namespace ForzaPaddock.App.Ui
 
         protected override void Dispose(bool disposing)
         {
-            if (disposing) _tip.Dispose();
+            if (disposing)
+            {
+                _tip.Dispose();
+                _app.GhostsChanged -= Invalidate;
+            }
             base.Dispose(disposing);
         }
     }

@@ -19,7 +19,9 @@ namespace ForzaPaddock.App
             // Before anything can touch WebView2: its DLLs live inside this .exe.
             WebView2Host.InstallResolver();
             // The player's language, before any text is made (the pictures of --preview too).
-            T.Use(AppSettings.Load().Language);
+            var settings = AppSettings.Load();
+            T.Use(settings.Language);
+            Ui.Theme.Init();
             // Another language for the pictures of --preview, without touching the settings.
             var language = Array.IndexOf(args, "--lang");
             if (language >= 0 && language + 1 < args.Length)
@@ -31,6 +33,11 @@ namespace ForzaPaddock.App
             {
                 Application.EnableVisualStyles();
                 Preview.Render3D(args[1], args.Length >= 3 ? args[2] : null);
+                return;
+            }
+            if (args.Length >= 3 && args[0] == "--routes-check")
+            {
+                Preview.RoutesCheck(args[1], args[2]);
                 return;
             }
             if (args.Length >= 3 && args[0] == "--ocr")
@@ -88,6 +95,8 @@ namespace ForzaPaddock.App
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
                 Power.KeepFullSpeed();
+                // The player's look, before any window is made (the background and text size stay until a restart).
+                Ui.Theme.Apply(settings.Look ?? new Core.Look.AppLook(), starting: true);
                 Application.Run(new MainForm(startHidden: args.Contains("--autostart"), loadPreset: args.Contains("--load-preset")));
                 GC.KeepAlive(single);
             }

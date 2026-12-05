@@ -23,6 +23,7 @@ import {
   SourceStatus,
   Suggestion,
   EventPick,
+  RouteLine,
   Track,
   TrackLines,
   TrackScene,
@@ -143,6 +144,35 @@ export function validate(): string[] {
         errors.push(`data/tracks/${file}: ${first?.path.join('.')} ${first?.message}`);
       } else if (`${result.data.id}.json` !== file)
         errors.push(`data/tracks/${file}: id ${result.data.id} does not match the file name`);
+    }
+  }
+
+  // The lines of routes the race list has no picture of (ADR-0021): each one a route of
+  // data/manual/routes.yaml.
+  const linesDir = path.join(paths.manual, 'route-lines');
+  if (fs.existsSync(linesDir)) {
+    const manualRoutesFile = path.join(paths.manual, 'routes.yaml');
+    const manualRoutes = fs.existsSync(manualRoutesFile)
+      ? ((parseDocument(fs.readFileSync(manualRoutesFile, 'utf8')).toJS() ?? {}) as Record<
+          string,
+          unknown
+        >)
+      : {};
+    for (const file of fs.readdirSync(linesDir).filter((f) => f.endsWith('.json'))) {
+      const result = RouteLine.safeParse(
+        JSON.parse(fs.readFileSync(path.join(linesDir, file), 'utf8')),
+      );
+      if (!result.success) {
+        const first = result.error.issues[0];
+        errors.push(`data/manual/route-lines/${file}: ${first?.path.join('.')} ${first?.message}`);
+      } else if (`${result.data.id}.json` !== file)
+        errors.push(
+          `data/manual/route-lines/${file}: id ${result.data.id} does not match the file name`,
+        );
+      else if (!(result.data.id in manualRoutes))
+        errors.push(
+          `data/manual/route-lines/${file}: ${result.data.id} is not in data/manual/routes.yaml`,
+        );
     }
   }
 

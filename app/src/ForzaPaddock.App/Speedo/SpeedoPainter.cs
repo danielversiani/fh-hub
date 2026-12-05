@@ -5,6 +5,7 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Text;
 using System.Globalization;
 using ForzaPaddock.Core.Speedo;
+using ForzaPaddock.Core.Telemetry;
 
 namespace ForzaPaddock.App.Speedo
 {
@@ -33,6 +34,9 @@ namespace ForzaPaddock.App.Speedo
         private static readonly Color Yellow = Color.FromArgb(0xFA, 0xCC, 0x15);
         private static readonly Color Blue = Color.FromArgb(0x60, 0xA5, 0xFA);
         private static readonly Dictionary<string, Font> Fonts = new Dictionary<string, Font>();
+
+        /// <summary>The ghost's colour: the radar's, one setting for every box (ADR-0029).</summary>
+        public static Color GhostColour { get; set; } = ColourOf(ForzaPaddock.Core.Delta.GhostRadarDesign.DefaultGhost);
 
         /// <param name="time">Seconds, for the pulses and flashes.</param>
         public static void Paint(Graphics g, RectangleF area, SpeedoDesign d, SpeedoReading r, double time, SpeedoUnits units)
@@ -135,6 +139,10 @@ namespace ForzaPaddock.App.Speedo
             private readonly Color _bg, _frame, _track, _low, _high, _red, _needle, _text, _dim, _accent;
             private readonly float _share;
             private readonly float _redShare;
+            /// <summary>What the ghost did at this place of the track, when the design shows it (ADR-0029).</summary>
+            private readonly GhostValues? _ghost;
+            private readonly Color _ghostColour;
+            private readonly float _ghostShare;
             private readonly bool _flashOn;
             private readonly float _glow;
 
@@ -158,6 +166,10 @@ namespace ForzaPaddock.App.Speedo
                 _accent = ColourOf(d.accentColour);
                 _share = Math.Min(1.02f, r.RpmShare);
                 _redShare = d.redline;
+                _ghost = d.showGhost ? r.Ghost : null;
+                _ghostColour = GhostColour;
+                // Another car's ghost can turn past this engine's limit: it stops at the end of the scale.
+                _ghostShare = _ghost.HasValue && r.MaxRpm > 0f ? Math.Max(0f, Math.Min(1.02f, _ghost.Value.Rpm / r.MaxRpm)) : 0f;
                 _flashOn = d.limiterFlash && r.AtLimiter && (t * 10.0) % 1.0 < 0.5;
                 _glow = d.glow * (d.glowFollowsRpm ? 0.35f + 0.65f * Math.Min(1f, _share) : 1f);
             }
@@ -201,6 +213,9 @@ namespace ForzaPaddock.App.Speedo
                         break;
                     case SpeedoLayout.Twin:
                         DrawTwin();
+                        break;
+                    case SpeedoLayout.Legacy:
+                        DrawLegacy();
                         break;
                     default:
                         DrawRound(arc: false);
@@ -410,6 +425,138 @@ namespace ForzaPaddock.App.Speedo
                 }
             }
 
+            // ---- The ghost (ADR-0029): purple, never named ----
+
+            /// <summary>The ghost on a round scale: a purple tip on the band's outer edge, pointing in.</summary>
+            private void GhostTip(PointF centre, float edge, float angleDegrees, float size)
+            {
+                var a = angleDegrees * Math.PI / 180.0;
+                var side = a + Math.PI / 2.0;
+                var tip = Point(centre, edge - size * 0.15f, a);
+                var back = Point(centre, edge + size, a);
+                var half = size * 0.6f;
+                var shape = new[]
+                {
+                    tip,
+                    new PointF(back.X + half * (float)Math.Cos(side), back.Y + half * (float)Math.Sin(side)),
+                    new PointF(back.X - half * (float)Math.Cos(side), back.Y - half * (float)Math.Sin(side)),
+                };
+                using (var b = new SolidBrush(_ghostColour)) _g.FillPolygon(b, shape);
+                // A dark edge, so the tip reads over a light plate or the game.
+                using (var p = new Pen(Color.FromArgb(140, 0, 0, 0), 1f)) _g.DrawPolygon(p, shape);
+            }
+
+            /// <summary>The ghost on a straight band: a thin purple line across it, a little longer than the band is thick.</summary>
+            private void GhostLine(RectangleF r, bool upright)
+            {
+                if (!_ghost.HasValue) return;
+                var share = Math.Min(1f, _ghostShare);
+                using (var p = new Pen(_ghostColour, 2f))
+                {
+                    if (upright)
+                    {
+                        var y = r.Bottom - r.Height * share;
+                        _g.DrawLine(p, r.Left - 3f, y, r.Right + 3f, y);
+                    }
+                    else
+                    {
+                        var x = r.Left + r.Width * share;
+                        _g.DrawLine(p, x, r.Top - 3f, x, r.Bottom + 3f);
+                    }
+                }
+            }
+
+            /// <summary>The ghost's gear, small and purple, on the gear box's top corner.</summary>
+            private void GhostGear(RectangleF r, bool arrowRight)
+            {
+                if (!_ghost.HasValue) return;
+                var text = SpeedoMath.GearText(_ghost.Value.Gear);
+                var size = Math.Max(9f, Math.Min(16f, r.Height * 0.3f));
+                var font = FontFor(_d.Font, size, _d.italic);
+                var w = Math.Max(size * 1.3f, Measure(text, font) + 6f);
+                var h = size * 1.35f;
+                // On the side away from the shift arrow.
+                var x = arrowRight ? r.Left - w * 0.4f : r.Right - w * 0.6f;
+                var box = new RectangleF(x, r.Top - h * 0.4f, w, h);
+                using (var path = RoundRect(box, Math.Min(3f, h / 3f)))
+                {
+                    using (var b = new SolidBrush(Color.FromArgb(230, Lerp(_bg, Color.Black, 0.45f)))) _g.FillPath(b, path);
+                    using (var p = new Pen(_ghostColour, 1.2f)) _g.DrawPath(p, path);
+                }
+                Text(text, font, _ghostColour, box, StringAlignment.Center);
+            }
+
+            private string? GhostSpeedText => _ghost.HasValue
+                ? ((int)Math.Round(SpeedoMath.SpeedIn(_ghost.Value.Speed, _u.Mph))).ToString(CultureInfo.InvariantCulture)
+                : null;
+
+            /// <summary>A piece of a line of small texts: its colour, and the space before it (in font sizes).</summary>
+            private struct Piece
+            {
+                public string Text;
+                public Color Colour;
+                public float Gap;
+
+                public Piece(string text, Color colour, float gap)
+                {
+                    Text = text;
+                    Colour = colour;
+                    Gap = gap;
+                }
+            }
+
+            /// <summary>A value of the small lines, and the ghost's (purple, after it) when there is one.</summary>
+            private struct Extra
+            {
+                public string Text;
+                public string? Ghost;
+
+                public Extra(string text, string? ghost = null)
+                {
+                    Text = text;
+                    Ghost = ghost;
+                }
+            }
+
+            /// <summary>The small values in a row, each followed by the ghost's.</summary>
+            private List<Piece> Line(List<Extra> extras, Color colour)
+            {
+                var pieces = new List<Piece>();
+                foreach (var e in extras)
+                {
+                    pieces.Add(new Piece(e.Text, colour, pieces.Count == 0 ? 0f : 1.1f));
+                    if (e.Ghost != null) pieces.Add(new Piece(e.Ghost, _ghostColour, 0.35f));
+                }
+                return pieces;
+            }
+
+            /// <summary>Texts of different colours in one row, made smaller when they do not fit.</summary>
+            private void Pieces(List<Piece> pieces, Font font, RectangleF r, StringAlignment align)
+            {
+                if (pieces.Count == 0) return;
+                var total = Width(pieces, font);
+                if (total > r.Width && total > 0f)
+                {
+                    font = FontFor(_d.Font, font.Size * Math.Max(0.6f, r.Width / total), _d.italic);
+                    total = Width(pieces, font);
+                }
+                var x = align == StringAlignment.Near ? r.X : align == StringAlignment.Far ? r.Right - total : r.X + (r.Width - total) / 2f;
+                foreach (var p in pieces)
+                {
+                    x += p.Gap * font.Size;
+                    var w = Measure(p.Text, font);
+                    Text(p.Text, font, p.Colour, new RectangleF(x, r.Y, w + 2f, r.Height), StringAlignment.Near);
+                    x += w;
+                }
+            }
+
+            private float Width(List<Piece> pieces, Font font)
+            {
+                var total = 0f;
+                foreach (var p in pieces) total += p.Gap * font.Size + Measure(p.Text, font);
+                return total;
+            }
+
             private static PointF Point(PointF c, float radius, double radians) =>
                 new PointF(c.X + radius * (float)Math.Cos(radians), c.Y + radius * (float)Math.Sin(radians));
 
@@ -523,17 +670,21 @@ namespace ForzaPaddock.App.Speedo
                 return m.ToString(CultureInfo.InvariantCulture) + ":" + (seconds - m * 60f).ToString("00.0", CultureInfo.InvariantCulture);
             }
 
-            /// <summary>The speed in big numbers, and the unit under it.</summary>
+            /// <summary>The speed in big numbers, and the unit under it (with the ghost's speed after it, in purple).</summary>
             private void Speed(RectangleF r, float size, bool unitBelow = true)
             {
                 if (!_d.showSpeed) return;
                 var font = FontFor(_d.Font, size * _d.speedSize, _d.italic);
                 var unitFont = FontFor(_d.Font, Math.Max(9f, size * 0.24f), _d.italic);
-                if (_d.showUnit && unitBelow)
+                var ghost = GhostSpeedText;
+                if ((_d.showUnit || ghost != null) && unitBelow)
                 {
                     var unitHeight = unitFont.Size * 1.2f;
                     Text(SpeedText, font, _text, new RectangleF(r.X, r.Y, r.Width, r.Height - unitHeight), StringAlignment.Center);
-                    Text(_u.SpeedLabel, unitFont, _dim, new RectangleF(r.X, r.Bottom - unitHeight, r.Width, unitHeight), StringAlignment.Center);
+                    var row = new List<Piece>();
+                    if (_d.showUnit) row.Add(new Piece(_u.SpeedLabel, _dim, 0f));
+                    if (ghost != null) row.Add(new Piece(ghost, _ghostColour, row.Count == 0 ? 0f : 0.5f));
+                    Pieces(row, unitFont, new RectangleF(r.X, r.Bottom - unitHeight, r.Width, unitHeight), StringAlignment.Center);
                 }
                 else
                 {
@@ -557,6 +708,7 @@ namespace ForzaPaddock.App.Speedo
                 }
                 var font = FontFor(_d.Font, r.Height * 0.72f * _d.gearSize * pop, _d.italic);
                 Text(SpeedoMath.GearText(_r.Gear), font, shift ? Green : down ? Blue : _text, r, StringAlignment.Center);
+                GhostGear(r, arrowRight);
                 if (!shift && !down) return;
                 // The shift arrow, outside the box: up in green, down in blue.
                 var s = Math.Min(14f, r.Height * 0.32f);
@@ -649,38 +801,63 @@ namespace ForzaPaddock.App.Speedo
             private void Pedals(RectangleF r, bool upright)
             {
                 if (!_d.showPedals) return;
+                var ghostThrottle = _ghost.HasValue ? _ghost.Value.Throttle : float.NaN;
+                var ghostBrake = _ghost.HasValue ? _ghost.Value.Brake : float.NaN;
                 if (upright)
                 {
                     var w = (r.Width - 3f) / 2f;
-                    Bar(new RectangleF(r.Left, r.Top, w, r.Height), _r.Throttle, Green, true);
-                    Bar(new RectangleF(r.Left + w + 3f, r.Top, w, r.Height), _r.Brake, _red, true);
+                    Bar(new RectangleF(r.Left, r.Top, w, r.Height), _r.Throttle, Green, true, ghostThrottle);
+                    Bar(new RectangleF(r.Left + w + 3f, r.Top, w, r.Height), _r.Brake, _red, true, ghostBrake);
                 }
                 else
                 {
                     var h = (r.Height - 3f) / 2f;
-                    Bar(new RectangleF(r.Left, r.Top, r.Width, h), _r.Throttle, Green, false);
-                    Bar(new RectangleF(r.Left, r.Top + h + 3f, r.Width, h), _r.Brake, _red, false);
+                    Bar(new RectangleF(r.Left, r.Top, r.Width, h), _r.Throttle, Green, false, ghostThrottle);
+                    Bar(new RectangleF(r.Left, r.Top + h + 3f, r.Width, h), _r.Brake, _red, false, ghostBrake);
                 }
             }
 
-            private void Bar(RectangleF r, float share, Color colour, bool upright)
+            /// <param name="ghost">The ghost's pedal (0–1): a thin purple tick across the bar; NaN for none.</param>
+            private void Bar(RectangleF r, float share, Color colour, bool upright, float ghost = float.NaN)
             {
                 using (var b = new SolidBrush(_track.A > 0 ? _track : Color.FromArgb(50, 255, 255, 255))) _g.FillRectangle(b, r);
                 share = Math.Max(0f, Math.Min(1f, share));
                 var lit = upright ? new RectangleF(r.Left, r.Bottom - r.Height * share, r.Width, r.Height * share) : new RectangleF(r.Left, r.Top, r.Width * share, r.Height);
                 using (var b = new SolidBrush(colour)) _g.FillRectangle(b, lit);
+                if (float.IsNaN(ghost)) return;
+                ghost = Math.Max(0f, Math.Min(1f, ghost));
+                using (var p = new Pen(_ghostColour, 1.6f))
+                {
+                    if (upright)
+                    {
+                        var y = r.Bottom - r.Height * ghost;
+                        _g.DrawLine(p, r.Left - 1.5f, y, r.Right + 1.5f, y);
+                    }
+                    else
+                    {
+                        var x = r.Left + r.Width * ghost;
+                        _g.DrawLine(p, x, r.Top - 1.5f, x, r.Bottom + 1.5f);
+                    }
+                }
             }
 
-            /// <summary>The small lines: RPM in numbers, power, boost and the clock, as asked.</summary>
-            private List<string> Extras(bool withClock)
+            /// <summary>The small lines: RPM in numbers, power, boost and the clock, as asked; each with the ghost's.</summary>
+            private List<Extra> Extras(bool withClock)
             {
-                var lines = new List<string>();
-                if (_d.showRpm) lines.Add(RpmText);
-                if (_d.showPower) lines.Add(PowerText);
-                if (_d.showBoost) lines.Add(BoostText);
-                if (withClock && ClockText is string clock) lines.Add(clock);
+                var lines = new List<Extra>();
+                var g = _ghost;
+                if (_d.showRpm) lines.Add(new Extra(RpmText, g.HasValue ? GhostRpm(g.Value) : null));
+                if (_d.showPower) lines.Add(new Extra(PowerText, g.HasValue ? GhostPower(g.Value) : null));
+                if (_d.showBoost) lines.Add(new Extra(BoostText, g.HasValue ? GhostBoost(g.Value) : null));
+                if (withClock && ClockText is string clock) lines.Add(new Extra(clock));
                 return lines;
             }
+
+            private static string GhostRpm(GhostValues g) => ((int)Math.Round(g.Rpm / 10f) * 10).ToString("N0", CultureInfo.CurrentCulture);
+
+            private string GhostPower(GhostValues g) => ((int)Math.Round(SpeedoMath.PowerIn(g.Power, _u.Power))).ToString(CultureInfo.InvariantCulture);
+
+            private static string GhostBoost(GhostValues g) => g.Boost.ToString("0.0", CultureInfo.InvariantCulture);
 
             // ---- The layouts ----
 
@@ -695,6 +872,7 @@ namespace ForzaPaddock.App.Speedo
                 var radius = (arc ? 118f : 120f) - (_d.Frame == SpeedoFrame.Bezel ? 6f : 0f);
                 var bandRadius = radius - _d.thickness / 2f;
                 ArcBand(centre, bandRadius, _d.thickness, _d.startAngle, _d.sweepAngle, _share);
+                if (_ghost.HasValue) GhostTip(centre, bandRadius + _d.thickness / 2f + 1f, _d.startAngle + _d.sweepAngle * _ghostShare, 9f);
                 var maxRpm = _r.MaxRpm > 0f ? _r.MaxRpm : 8000f;
                 var scaleRadius = bandRadius - _d.thickness / 2f - 3f;
                 if (_d.ticks || _d.tickNumbers)
@@ -710,7 +888,7 @@ namespace ForzaPaddock.App.Speedo
                 {
                     var small = FontFor(_d.Font, 12f, _d.italic);
                     for (var i = 0; i < Math.Min(2, extras.Count); i++)
-                        Text(extras[i], small, _dim, new RectangleF(90f, centre.Y - 50f + i * 15f, 120f, 15f), StringAlignment.Center);
+                        Pieces(Line(extras.GetRange(i, 1), _dim), small, new RectangleF(90f, centre.Y - 50f + i * 15f, 120f, 15f), StringAlignment.Center);
                     extras.RemoveRange(0, Math.Min(2, extras.Count));
                 }
                 var speedSize = hasNeedle ? (arc ? 34f : 40f) : (arc ? 60f : 64f);
@@ -718,8 +896,8 @@ namespace ForzaPaddock.App.Speedo
                 var speedTop = hasNeedle ? centre.Y + 14f : centre.Y - speedHeight * 0.62f;
                 Speed(new RectangleF(50f, speedTop, 200f, speedHeight), speedSize);
                 var clock = ClockText;
-                if (clock != null) extras.Add(clock);
-                var line = string.Join("   ", extras);
+                if (clock != null) extras.Add(new Extra(clock));
+                var line = Line(extras, _dim);
                 var lineFont = FontFor(_d.Font, 11.5f, _d.italic);
                 if (arc)
                 {
@@ -728,7 +906,7 @@ namespace ForzaPaddock.App.Speedo
                     Gear(new RectangleF(244f - ring, _h - 18f - ring, ring, ring), ring: true, arrowRight: false);
                     Pedals(new RectangleF(56f, _h - 60f, 14f, 40f), upright: true);
                     Lights(new RectangleF(90f, _h - 26f, 110f, 14f));
-                    if (line.Length > 0) Text(line, lineFont, _dim, new RectangleF(70f, _h - 44f, 160f, 15f), StringAlignment.Center);
+                    Pieces(line, lineFont, new RectangleF(70f, _h - 44f, 160f, 15f), StringAlignment.Center);
                 }
                 else
                 {
@@ -739,9 +917,181 @@ namespace ForzaPaddock.App.Speedo
                     Pedals(new RectangleF(150f - gearSize * 0.8f - 22f, gearTop + 2f, 12f, gearHeight - 4f), upright: true);
                     var lightsTop = gearTop + gearHeight + 6f;
                     Lights(new RectangleF(95f, lightsTop, 110f, 14f));
-                    if (line.Length > 0) Text(line, lineFont, _dim, new RectangleF(90f, lightsTop + 16f, 120f, 15f), StringAlignment.Center);
+                    Pieces(line, lineFont, new RectangleF(90f, lightsTop + 16f, 120f, 15f), StringAlignment.Center);
                 }
                 if (hasNeedle) Needle(centre, scaleRadius - 4f, _d.startAngle + _d.sweepAngle * _share);
+            }
+
+            /// <summary>
+            /// Legacy: the game's own speedometer, from the owner's prints of 2026-12-04 (16:9, km/h), drawn
+            /// by the app with Windows' fonts. Measured on the prints, as parts of the arc's radius R: the
+            /// thousands at 0.87 R, the needle from 0.58 R to the arc, LC and ABS between 0.34 and 0.53 R
+            /// over the gear's ring (0.235 R), the unit under the arc's right end and the speed's three
+            /// digits down to the bottom, the leading zeros dim. The dial ends at the next thousand over the
+            /// max RPM, and the red zone runs from the design's share of the max to that end.
+            /// </summary>
+            private void DrawLegacy()
+            {
+                Plate(new RectangleF(3f, 3f, 294f, _h - 6f), circle: false);
+                var c = new PointF(150f, 150f);
+                const float R = 138f;
+                var rect = new RectangleF(c.X - R, c.Y - R, R * 2f, R * 2f);
+                var maxRpm = _r.MaxRpm > 0f ? _r.MaxRpm : 8000f;
+                var thousands = Math.Max(1, (int)Math.Ceiling(maxRpm / 1000f - 0.001f));
+                var dialMax = thousands * 1000f;
+                var redFrom = maxRpm * _redShare;
+                float Degrees(float rpm) => _d.startAngle + _d.sweepAngle * Math.Max(0f, Math.Min(1.02f, rpm / dialMax));
+                var start = _d.startAngle;
+                var end = _d.startAngle + _d.sweepAngle;
+                var redAngle = Math.Min(end, Degrees(redFrom));
+
+                // The arc: grey up to the red zone, bright at its start; the red zone thicker, cut at each thousand.
+                using (var p = new Pen(_track, 2.8f)) _g.DrawArc(p, rect, start, Math.Max(0.1f, redAngle - start));
+                var bright = Math.Min(redAngle - start, _d.sweepAngle * 0.16f);
+                const int steps = 16;
+                for (var i = 0; i < steps; i++)
+                    using (var p = new Pen(Lerp(Alpha(_text, 0.95f), _track, i / (steps - 1f)), 3.2f))
+                        _g.DrawArc(p, rect, start + bright * i / steps, bright / steps + 0.4f);
+                using (var p = new Pen(Red, 3.8f))
+                {
+                    var from = redAngle;
+                    for (var k = 1; k <= thousands; k++)
+                    {
+                        var at = Degrees(k * 1000f);
+                        if (at <= from + 0.5f) continue;
+                        var to = k == thousands ? end : at - 0.9f;
+                        if (to > from) _g.DrawArc(p, rect, from, to - from);
+                        from = at + 0.9f;
+                    }
+                }
+
+                // The thousands: a mark outside the arc (in the red zone, a stub inward) and the number inside, in
+                // the wide face like the game's (the condensed one is for the speed and the gear).
+                var wide = _d.Font == SpeedoFont.Condensed ? SpeedoFont.Wide : _d.Font;
+                var numberFont = FontFor(wide, 16.5f, false);
+                for (var k = 0; k <= thousands; k++)
+                {
+                    var rpm = k * 1000f;
+                    var a = Degrees(rpm) * Math.PI / 180.0;
+                    var red = rpm > redFrom;
+                    if (_d.ticks)
+                    {
+                        if (red)
+                            using (var p = new Pen(Red, 3.8f)) _g.DrawLine(p, Point(c, R + 1.9f, a), Point(c, R - 8f, a));
+                        else
+                            using (var p = new Pen(Lerp(_track, _text, 0.15f), 2.8f)) _g.DrawLine(p, Point(c, R - 1.5f, a), Point(c, R + 6.5f, a));
+                        if (k < thousands)
+                            for (var m = 1; m <= _d.minorTicks; m++)
+                            {
+                                var am = Degrees(rpm + 1000f * m / (_d.minorTicks + 1)) * Math.PI / 180.0;
+                                using (var p = new Pen(_track, 1.2f)) _g.DrawLine(p, Point(c, R - 3f, am), Point(c, R + 2f, am));
+                            }
+                    }
+                    if (_d.tickNumbers)
+                    {
+                        var at = Point(c, R * 0.87f, a);
+                        Text(k.ToString(CultureInfo.InvariantCulture), numberFont, red ? Red : _dim, new RectangleF(at.X - 20f, at.Y - 9f, 40f, 18f), StringAlignment.Center);
+                    }
+                }
+                if (_ghost.HasValue) GhostTip(c, R + 3f, Degrees(_ghost.Value.Rpm), 8f);
+
+                // LC and ABS: two pieces of a ring over the gear. ABS lights with the app's ABS light. LC always
+                // stays dark: what lights it in the game is not known (the owner's choice, 2026-12-04).
+                if (_d.showAssists)
+                {
+                    LegacyChip(c, R, "LC", -39f, -2.5f, false);
+                    LegacyChip(c, R, "ABS", 2.5f, 39f, _r.Abs);
+                }
+                if (_d.showShiftLights) ShiftLights(new RectangleF(100f, c.Y - R * 0.72f, 100f, 8f));
+
+                // The gear in a ring, all in the shift colour when it is time to shift up.
+                var ring = R * 0.235f;
+                var gearBox = new RectangleF(c.X - ring, c.Y - ring, ring * 2f, ring * 2f);
+                if (_d.showGear)
+                {
+                    var shift = _d.showShiftArrow && SpeedoMath.ShiftUp(_r, _redShare);
+                    var pop = _d.gearPop ? 1f + 0.28f * Math.Max(0f, 1f - _r.SinceGearChange / 0.25f) : 1f;
+                    using (var p = new Pen(shift ? _accent : Alpha(_dim, 0.85f), 2f)) _g.DrawEllipse(p, gearBox);
+                    var gearFont = FontFor(_d.Font, R * 0.3f * _d.gearSize * pop, _d.italic);
+                    Text(SpeedoMath.GearText(_r.Gear), gearFont, shift ? _accent : _text, gearBox, StringAlignment.Center);
+                    GhostGear(gearBox, arrowRight: true);
+                }
+
+                // The unit under the arc's right end (the ghost's speed before it, in purple), then the speed.
+                // The game's unit is wider than its digits: the condensed face, too tight for "KM/H", gives way to the wide one.
+                var unitFont = FontFor(wide, R * 0.18f, _d.italic);
+                var unitRight = c.X + R * 0.97f;
+                var unit = _u.SpeedLabel.ToUpperInvariant();
+                if (_d.showUnit) OnBaseline(unit, unitFont, _dim, unitRight, c.Y + R * 0.27f);
+                if (GhostSpeedText is string ghostSpeed)
+                    OnBaseline(ghostSpeed, unitFont, _ghostColour, _d.showUnit ? unitRight - Measure(unit, unitFont) * 1.15f - unitFont.Size * 0.4f : unitRight, c.Y + R * 0.27f);
+                var extras = Line(Extras(withClock: true), _dim);
+                Pieces(extras, FontFor(_d.Font, 12f, _d.italic), new RectangleF(c.X - R * 0.6f, c.Y - R * 0.74f, R * 1.2f, 15f), StringAlignment.Center);
+                if (_d.showSpeed)
+                {
+                    // Cut, not rounded, like the game; three digits always, the zeros before the number dim. The
+                    // digits have the same width, so the number drawn over the three lands on its own digits.
+                    var value = Math.Min(999, (int)Math.Floor(Math.Max(0f, SpeedoMath.SpeedIn(_r.Speed, _u.Mph)) + 1e-3f));
+                    var speedFont = FontFor(_d.Font, R * 0.84f * _d.speedSize, _d.italic);
+                    var right = c.X + R * 0.86f;
+                    var baseline = c.Y + R * 0.98f;
+                    OnBaseline(value.ToString("000", CultureInfo.InvariantCulture), speedFont, Alpha(_text, 0.3f), right, baseline);
+                    if (value > 0) OnBaseline(value.ToString(CultureInfo.InvariantCulture), speedFont, _text, right, baseline);
+                }
+
+                // The needle near the arc, light at the edge and fading inward, with a trail where it just was.
+                if (_d.Needle != SpeedoNeedle.None)
+                {
+                    var now = Degrees(_r.Rpm);
+                    if (!float.IsNaN(_r.TrailRpm))
+                    {
+                        var before = Degrees(_r.TrailRpm);
+                        if (Math.Abs(before - now) > 0.4f)
+                            for (var i = 8; i >= 1; i--)
+                            {
+                                var a = (now + (before - now) * i / 8f) * Math.PI / 180.0;
+                                using (var p = new Pen(Alpha(_needle, 0.3f * (1f - i / 9f)), 4.5f))
+                                    _g.DrawLine(p, Point(c, R * 0.6f, a), Point(c, R * 0.97f, a));
+                            }
+                    }
+                    var na = now * Math.PI / 180.0;
+                    var inner = Point(c, R * 0.58f, na);
+                    var outer = Point(c, R - 1f, na);
+                    using (var b = new LinearGradientBrush(inner, outer, Alpha(_needle, 0.35f), _needle))
+                    using (var p = new Pen(b, 3.6f) { EndCap = LineCap.Round })
+                        _g.DrawLine(p, inner, outer);
+                }
+            }
+
+            /// <summary>A text ending at <paramref name="right"/>, sitting on <paramref name="baseline"/>.</summary>
+            private void OnBaseline(string s, Font font, Color colour, float right, float baseline)
+            {
+                var family = font.FontFamily;
+                var ascent = font.Size * family.GetCellAscent(font.Style) / family.GetEmHeight(font.Style);
+                Text(s, font, colour, new RectangleF(right - 1000f, baseline - ascent, 1000f, font.Size * 1.6f), StringAlignment.Far, StringAlignment.Near);
+            }
+
+            /// <summary>One of Legacy's two lights: a piece of a ring, from and to these angles (from 12 o'clock, clockwise).</summary>
+            private void LegacyChip(PointF c, float radius, string text, float from, float to, bool on)
+            {
+                var outer = radius * 0.53f;
+                var inner = radius * 0.34f;
+                using (var path = new GraphicsPath())
+                {
+                    path.AddArc(c.X - outer, c.Y - outer, outer * 2f, outer * 2f, from - 90f, to - from);
+                    path.AddArc(c.X - inner, c.Y - inner, inner * 2f, inner * 2f, to - 90f, from - to);
+                    path.CloseFigure();
+                    // Off: a light grey veil, as in the prints over the dark sky and over the road.
+                    using (var b = new SolidBrush(on ? Alpha(_text, 0.9f) : Color.FromArgb(52, 230, 230, 230))) _g.FillPath(b, path);
+                }
+                var mid = (from + to) / 2f;
+                var at = Point(c, (outer + inner) / 2f, (mid - 90f) * Math.PI / 180.0);
+                var state = _g.Save();
+                _g.TranslateTransform(at.X, at.Y);
+                _g.RotateTransform(mid * 0.55f);
+                Text(text, FontFor(SpeedoFont.Wide, radius * 0.1f, false), on ? Color.FromArgb(0x10, 0x10, 0x10) : Alpha(_dim, 0.85f),
+                     new RectangleF(-30f, -10f, 60f, 20f), StringAlignment.Center);
+                _g.Restore(state);
             }
 
             private void DrawTwin()
@@ -768,16 +1118,25 @@ namespace ForzaPaddock.App.Speedo
                             using (var p = new Pen(_low, _d.thickness)) _g.DrawArc(p, rect, _d.startAngle, _d.sweepAngle * Math.Min(1f, speedShare));
                         Scale(centre, scaleRadius, _d.startAngle, _d.sweepAngle, maxSpeed, _u.Mph ? 20f : 40f, _d.tickNumbers, scaleRadius - 13f,
                               v => ((int)v).ToString(CultureInfo.InvariantCulture), redZone: false, numberEvery: 2, numberSize: 9f);
+                        if (_ghost.HasValue)
+                        {
+                            var ghostShare = Math.Max(0f, Math.Min(1.02f, SpeedoMath.SpeedIn(_ghost.Value.Speed, _u.Mph) / maxSpeed));
+                            GhostTip(centre, band + _d.thickness / 2f + 1f, _d.startAngle + _d.sweepAngle * ghostShare, 7f);
+                        }
                         if (_d.showSpeed)
                         {
                             Text(SpeedText, FontFor(_d.Font, 18f * Math.Min(1.4f, _d.speedSize), _d.italic), _text, new RectangleF(centre.X - 30f, centre.Y + 18f, 60f, 22f), StringAlignment.Center);
-                            if (_d.showUnit) Text(_u.SpeedLabel, FontFor(_d.Font, 9f, _d.italic), _dim, new RectangleF(centre.X - 30f, centre.Y + 39f, 60f, 12f), StringAlignment.Center);
+                            var row = new List<Piece>();
+                            if (_d.showUnit) row.Add(new Piece(_u.SpeedLabel, _dim, 0f));
+                            if (GhostSpeedText is string ghost) row.Add(new Piece(ghost, _ghostColour, row.Count == 0 ? 0f : 0.5f));
+                            Pieces(row, FontFor(_d.Font, 9f, _d.italic), new RectangleF(centre.X - 30f, centre.Y + 39f, 60f, 12f), StringAlignment.Center);
                         }
                         Needle(centre, scaleRadius - 6f, _d.startAngle + _d.sweepAngle * speedShare);
                     }
                     else
                     {
                         ArcBand(centre, band, _d.thickness, _d.startAngle, _d.sweepAngle, _share);
+                        if (_ghost.HasValue) GhostTip(centre, band + _d.thickness / 2f + 1f, _d.startAngle + _d.sweepAngle * _ghostShare, 7f);
                         Scale(centre, scaleRadius, _d.startAngle, _d.sweepAngle, _r.MaxRpm > 0f ? _r.MaxRpm : 8000f, 1000f, _d.tickNumbers, scaleRadius - 13f,
                               v => ((int)(v / 1000f)).ToString(CultureInfo.InvariantCulture), numberSize: 9f);
                         Gear(new RectangleF(centre.X - 15f, centre.Y + 16f, 30f, 26f), ring: false);
@@ -787,9 +1146,7 @@ namespace ForzaPaddock.App.Speedo
                 ShiftLights(new RectangleF(112f, _h - 42f, 76f, 7f));
                 Lights(new RectangleF(100f, _h - 28f, 100f, 14f));
                 Pedals(new RectangleF(16f, _h - 27f, 60f, 12f), upright: false);
-                var lines = Extras(withClock: true);
-                if (lines.Count > 0)
-                    Text(string.Join("   ", lines), FontFor(_d.Font, 11f, _d.italic), _dim, new RectangleF(196f, _h - 29f, 90f, 16f), StringAlignment.Far);
+                Pieces(Line(Extras(withClock: true), _dim), FontFor(_d.Font, 11f, _d.italic), new RectangleF(196f, _h - 29f, 90f, 16f), StringAlignment.Far);
             }
 
             private void DrawBar()
@@ -804,6 +1161,7 @@ namespace ForzaPaddock.App.Speedo
                 }
                 var thick = Math.Max(5f, Math.Min(22f, _d.thickness * 1.1f));
                 LineBand(new RectangleF(14f, top + 2f, 272f, thick), false, _share);
+                GhostLine(new RectangleF(14f, top + 2f, 272f, thick), false);
                 top += thick + 2f;
                 if (_d.showPedals)
                 {
@@ -822,11 +1180,13 @@ namespace ForzaPaddock.App.Speedo
                     Text(SpeedText, font, _text, new RectangleF(x, rowTop - rowHeight * 0.1f, width + 4f, rowHeight * 1.2f), StringAlignment.Near);
                     if (_d.showUnit)
                         Text(_u.SpeedLabel, FontFor(_d.Font, 11f, _d.italic), _dim, new RectangleF(x + width + 4f, rowTop + rowHeight - 14f, 40f, 14f), StringAlignment.Near);
+                    // The ghost's speed above the unit (in the unit's place without it).
+                    if (GhostSpeedText is string ghost)
+                        Text(ghost, FontFor(_d.Font, 11f, _d.italic), _ghostColour, new RectangleF(x + width + 4f, rowTop + rowHeight - (_d.showUnit ? 28f : 14f), 40f, 14f), StringAlignment.Near);
                 }
                 var lines = Extras(withClock: true);
-                if (lines.Count > 0)
-                    Text(string.Join("\n", lines.GetRange(0, Math.Min(2, lines.Count))), FontFor(_d.Font, 11f, _d.italic), _dim,
-                         new RectangleF(186f, rowTop, 100f, 30f), StringAlignment.Far, StringAlignment.Near);
+                for (var i = 0; i < Math.Min(2, lines.Count); i++)
+                    Pieces(Line(lines.GetRange(i, 1), _dim), FontFor(_d.Font, 11f, _d.italic), new RectangleF(186f, rowTop + i * 14f, 100f, 14f), StringAlignment.Far);
                 Lights(new RectangleF(204f, rowTop + rowHeight - 14f, 84f, 14f), alignRight: true);
             }
 
@@ -840,7 +1200,7 @@ namespace ForzaPaddock.App.Speedo
                 var bandTop = 262f;
                 if (lines.Count > 0)
                 {
-                    Text(string.Join("   ", lines), FontFor(_d.Font, 17f, _d.italic), _dim, new RectangleF(10f, 252f, 280f, 22f), StringAlignment.Center);
+                    Pieces(Line(lines, _dim), FontFor(_d.Font, 17f, _d.italic), new RectangleF(10f, 252f, 280f, 22f), StringAlignment.Center);
                     bandTop += 24f;
                 }
                 if (_d.showShiftLights)
@@ -851,27 +1211,46 @@ namespace ForzaPaddock.App.Speedo
                 var bandBottom = _h - 70f;
                 var w = Math.Max(30f, Math.Min(110f, _d.thickness * 6f));
                 LineBand(new RectangleF(150f - w / 2f, bandTop, w, bandBottom - bandTop), true, _share);
+                GhostLine(new RectangleF(150f - w / 2f, bandTop, w, bandBottom - bandTop), true);
                 Pedals(new RectangleF(150f + w / 2f + 16f, bandTop, 30f, bandBottom - bandTop), upright: true);
                 Lights(new RectangleF(30f, _h - 52f, 240f, 28f));
             }
 
             private void DrawDigital()
             {
-                // 300 x 150: shift lights, speed | gear | rpm, a thin RPM line, lights and clock.
+                // 300 x 150: shift lights, speed | gear | rpm, a thin RPM line, lights and clock. The number on
+                // the right follows "RPM as a number" (the owner, 2026-12-04: it changed nothing here): off, the
+                // power or boost takes its place, or the speed and gear move to the middle when there is none.
                 Plate(new RectangleF(3f, 3f, 294f, _h - 6f), circle: false);
                 ShiftLights(new RectangleF(14f, 10f, 272f, 13f));
-                Gear(new RectangleF(112f, 30f, 76f, 78f), ring: false);
-                Speed(new RectangleF(10f, 30f, 96f, 78f), 48f);
-                var right = new RectangleF(200f, 30f, 90f, 78f);
-                var rpm = ((int)Math.Round(_r.Rpm / 10f) * 10).ToString(CultureInfo.InvariantCulture);
-                Text(rpm, FontFor(_d.Font, 30f, _d.italic), InRed ? Red : _text, new RectangleF(right.X, right.Y + 6f, right.Width, 40f), StringAlignment.Center);
-                Text("rpm", FontFor(_d.Font, 11f, _d.italic), _dim, new RectangleF(right.X, right.Y + 46f, right.Width, 14f), StringAlignment.Center);
-                var extras = new List<string>();
-                if (_d.showPower) extras.Add(PowerText);
-                if (_d.showBoost) extras.Add(BoostText);
-                if (extras.Count > 0)
-                    Text(string.Join("  ", extras), FontFor(_d.Font, 10.5f, _d.italic), _dim, new RectangleF(right.X - 6f, right.Y + 62f, right.Width + 12f, 14f), StringAlignment.Center);
+                var numbers = new List<(string Value, string Label, Color Colour, string? Ghost)>();
+                var g = _ghost;
+                if (_d.showRpm)
+                    numbers.Add((((int)Math.Round(_r.Rpm / 10f) * 10).ToString(CultureInfo.InvariantCulture), "rpm", InRed ? Red : _text,
+                                 g.HasValue ? ((int)Math.Round(g.Value.Rpm / 10f) * 10).ToString(CultureInfo.InvariantCulture) : null));
+                if (_d.showPower)
+                    numbers.Add((((int)Math.Round(SpeedoMath.PowerIn(_r.Power, _u.Power))).ToString(CultureInfo.InvariantCulture), _u.PowerLabel, _text,
+                                 g.HasValue ? GhostPower(g.Value) : null));
+                if (_d.showBoost) numbers.Add((_r.Boost.ToString("0.0", CultureInfo.InvariantCulture), "psi", _text, g.HasValue ? GhostBoost(g.Value) : null));
+                if (numbers.Count == 0)
+                {
+                    Gear(new RectangleF(175f, 30f, 76f, 78f), ring: false);
+                    Speed(new RectangleF(49f, 30f, 120f, 78f), 48f);
+                }
+                else
+                {
+                    Gear(new RectangleF(112f, 30f, 76f, 78f), ring: false);
+                    Speed(new RectangleF(10f, 30f, 96f, 78f), 48f);
+                    var right = new RectangleF(200f, 30f, 90f, 78f);
+                    var (value, label, colour, ghost) = numbers[0];
+                    Text(value, FontFor(_d.Font, 30f, _d.italic), colour, new RectangleF(right.X, right.Y + 6f, right.Width, 40f), StringAlignment.Center);
+                    Pieces(Line(new List<Extra> { new Extra(label, ghost) }, _dim), FontFor(_d.Font, 11f, _d.italic), new RectangleF(right.X, right.Y + 46f, right.Width, 14f), StringAlignment.Center);
+                    var more = new List<Extra>();
+                    for (var i = 1; i < numbers.Count; i++) more.Add(new Extra(numbers[i].Value + " " + numbers[i].Label, numbers[i].Ghost));
+                    Pieces(Line(more, _dim), FontFor(_d.Font, 10.5f, _d.italic), new RectangleF(right.X - 6f, right.Y + 62f, right.Width + 12f, 14f), StringAlignment.Center);
+                }
                 LineBand(new RectangleF(14f, 114f, 272f, Math.Max(4f, Math.Min(10f, _d.thickness * 0.6f))), false, _share);
+                GhostLine(new RectangleF(14f, 114f, 272f, Math.Max(4f, Math.Min(10f, _d.thickness * 0.6f))), false);
                 Lights(new RectangleF(14f, 128f, 120f, 14f), alignLeft: true);
                 Pedals(new RectangleF(144f, 129f, 40f, 12f), upright: false);
                 if (ClockText is string clock)
@@ -892,6 +1271,10 @@ namespace ForzaPaddock.App.Speedo
         private float _rpm;
         private float _speed;
         private int _car = -1;
+        private bool _hadGhost;
+        private float _ghostRpm;
+        private float _ghostSpeed;
+        private float _trail = float.NaN;
 
         public double Time => _clock.Elapsed.TotalSeconds;
 
@@ -905,6 +1288,7 @@ namespace ForzaPaddock.App.Speedo
                 _car = target.CarOrdinal;
                 _rpm = target.Rpm;
                 _speed = target.Speed;
+                _trail = float.NaN;
             }
             var k = 1f - (float)Math.Pow(Math.Max(0.0, Math.Min(0.95, smoothing)), dt * 60.0);
             _rpm += (target.Rpm - _rpm) * k;
@@ -912,6 +1296,25 @@ namespace ForzaPaddock.App.Speedo
             var shown = target.Clone();
             shown.Rpm = _rpm;
             shown.Speed = _speed;
+            // Where the needle was about 0.1 s ago: the Legacy needle's trail.
+            if (float.IsNaN(_trail) || dt >= 0.5) _trail = _rpm;
+            _trail += (_rpm - _trail) * (1f - (float)Math.Exp(-dt / 0.09));
+            shown.TrailRpm = _trail;
+            // The ghost's tip eases like the needle, so the two keep their distance; it starts where it appears.
+            if (target.Ghost is GhostValues ghost)
+            {
+                if (!_hadGhost)
+                {
+                    _ghostRpm = ghost.Rpm;
+                    _ghostSpeed = ghost.Speed;
+                }
+                _ghostRpm += (ghost.Rpm - _ghostRpm) * k;
+                _ghostSpeed += (ghost.Speed - _ghostSpeed) * Math.Min(1f, k * 1.4f);
+                ghost.Rpm = _ghostRpm;
+                ghost.Speed = _ghostSpeed;
+                shown.Ghost = ghost;
+            }
+            _hadGhost = target.Ghost.HasValue;
             return shown;
         }
     }

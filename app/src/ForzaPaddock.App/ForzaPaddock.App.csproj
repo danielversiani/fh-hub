@@ -59,6 +59,8 @@
   <Target Name="EmbedExtras" AfterTargets="BuildViewer">
     <ItemGroup>
       <EmbeddedResource Include="$(ViewerScript)" LogicalName="ForzaPaddock.viewer.js" />
+      <!-- The routes' shapes that name a lap by its shape (`pnpm app:routes`). -->
+      <EmbeddedResource Include="Data/routes.json" LogicalName="ForzaPaddock.routes.json" />
       <EmbeddedResource Include="$(PkgMicrosoft_Web_WebView2)\lib\net462\Microsoft.Web.WebView2.Core.dll" LogicalName="ForzaPaddock.lib.Microsoft.Web.WebView2.Core.dll" />
       <EmbeddedResource Include="$(PkgMicrosoft_Web_WebView2)\lib\net462\Microsoft.Web.WebView2.WinForms.dll" LogicalName="ForzaPaddock.lib.Microsoft.Web.WebView2.WinForms.dll" />
       <EmbeddedResource Include="$(PkgMicrosoft_Web_WebView2)\build\native\x64\WebView2Loader.dll" LogicalName="ForzaPaddock.loader.x64.WebView2Loader.dll" />

@@ -10,7 +10,7 @@ using ForzaPaddock.Core.Telemetry;
 namespace ForzaPaddock.Core.Delta
 {
     /// <summary>What the upper half of the bar compares with. The lower half is always the session best.</summary>
-    public enum DeltaTop { CarBest, AnyCar, Previous, None }
+    public enum DeltaTop { CarBest, AnyCar, Previous, Imported, None }
 
     /// <summary>How the ticks light up between zero and the delta.</summary>
     public enum DeltaLight { Progressive, Even, Tip }
@@ -264,6 +264,7 @@ namespace ForzaPaddock.Core.Delta
                 case DeltaTop.CarBest: return s.CarBest;
                 case DeltaTop.AnyCar: return s.AnyCar;
                 case DeltaTop.Previous: return s.Previous;
+                case DeltaTop.Imported: return s.Imported;
                 default: return null;
             }
         }
@@ -341,7 +342,7 @@ namespace ForzaPaddock.Core.Delta
     {
         /// <summary>Seconds of the made-up lap.</summary>
         public const double Lap = 24.0;
-        public const float SessionTime = 103.120f, CarBestTime = 102.214f, AnyCarTime = 101.503f, PreviousTime = 103.655f;
+        public const float SessionTime = 103.120f, CarBestTime = 102.214f, AnyCarTime = 101.503f, PreviousTime = 103.655f, ImportedTime = 100.874f;
 
         public static DeltaBarReading At(double t, DeltaTop top, bool firstLap = false)
         {
@@ -354,7 +355,8 @@ namespace ForzaPaddock.Core.Delta
         /// <summary>A still moment, for pictures that must be the same every time.</summary>
         public static DeltaBarReading Still(DeltaTop top) => At(Lap * 0.62, top);
 
-        private static float TimeOf(DeltaTop top) => top == DeltaTop.AnyCar ? AnyCarTime : top == DeltaTop.Previous ? PreviousTime : CarBestTime;
+        private static float TimeOf(DeltaTop top) =>
+            top == DeltaTop.AnyCar ? AnyCarTime : top == DeltaTop.Previous ? PreviousTime : top == DeltaTop.Imported ? ImportedTime : CarBestTime;
 
         private static float SessionGap(float p)
         {

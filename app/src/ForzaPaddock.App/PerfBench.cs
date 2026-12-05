@@ -53,6 +53,12 @@ namespace ForzaPaddock.App
             foreach (var b in preset.Boxes.Where(b => b.KindValue.HasValue))
             {
                 var kind = b.KindValue!.Value;
+                // The races box draws a made-up championship (it shows only in the menus).
+                if (kind == BoxKind.Races)
+                {
+                    var sample = Screens.RacesWatch.Sample(null, BoxPainter.Options);
+                    foreach (var f in frames) f.Races = sample;
+                }
                 var width = Math.Max(60, (int)Math.Round(b.Width * screen.Width));
                 var height = Math.Max(30, (int)Math.Round(b.Height * screen.Height));
                 if (kind == BoxKind.Speedometer) height = Math.Max(30, (int)Math.Round(width * speedo.Current.Aspect));
@@ -119,7 +125,7 @@ namespace ForzaPaddock.App
                     var rate = kind == BoxKind.Speedometer || kind == BoxKind.Delta ? 60.0 : 32.0 / OverlayManager.EveryTicks(kind);
                     var screenCost = total / Pictures * rate;
                     var obsCost = (copy + png) / Pictures * rate;
-                    if (kind != BoxKind.Tunes && kind != BoxKind.CarNotes)
+                    if (kind != BoxKind.Tunes && kind != BoxKind.CarNotes && kind != BoxKind.Races)
                     {
                         screenTotal += screenCost;
                         obsTotal += obsCost;

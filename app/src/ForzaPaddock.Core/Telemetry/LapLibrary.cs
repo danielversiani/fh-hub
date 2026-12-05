@@ -80,11 +80,14 @@ namespace ForzaPaddock.Core.Telemetry
             return new HashSet<string>(best, StringComparer.Ordinal);
         }
 
-        /// <summary>The laps a clean-up takes away: every lap but the ones the player keeps.</summary>
-        public static List<LapInfo> ToDelete(IReadOnlyCollection<LapInfo> laps, bool keepFavorites, bool keepBest)
+        /// <summary>
+        /// The laps a clean-up takes away: every lap but the ones the player keeps, and never one chosen as
+        /// a ghost (<paramref name="ghosts"/>: the files of the chosen ghosts).
+        /// </summary>
+        public static List<LapInfo> ToDelete(IReadOnlyCollection<LapInfo> laps, bool keepFavorites, bool keepBest, ICollection<string>? ghosts = null)
         {
             var best = keepBest ? Best(laps) : new HashSet<string>();
-            return laps.Where(l => !(keepFavorites && l.favorite) && !best.Contains(l.file)).ToList();
+            return laps.Where(l => !(keepFavorites && l.favorite) && !best.Contains(l.file) && (ghosts == null || !ghosts.Contains(l.file))).ToList();
         }
     }
 }

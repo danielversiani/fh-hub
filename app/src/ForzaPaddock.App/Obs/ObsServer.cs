@@ -71,6 +71,8 @@ namespace ForzaPaddock.App.Obs
         {
             public string Id;
             public double X, Y, W, H;
+            /// <summary>The whole box's opacity, 0.5–1; the page applies it.</summary>
+            public double Opacity;
         }
 
         private readonly Dictionary<string, Feed> _feeds = new Dictionary<string, Feed>();
@@ -435,7 +437,8 @@ namespace ForzaPaddock.App.Obs
 
         private string LayoutJson()
         {
-            var parts = Layout().Select(p => string.Format(CultureInfo.InvariantCulture, "{{\"id\":\"{0}\",\"x\":{1:0.#####},\"y\":{2:0.#####},\"w\":{3:0.#####},\"h\":{4:0.#####}}}", p.Id, p.X, p.Y, p.W, p.H));
+            var parts = Layout().Select(p => string.Format(CultureInfo.InvariantCulture, "{{\"id\":\"{0}\",\"x\":{1:0.#####},\"y\":{2:0.#####},\"w\":{3:0.#####},\"h\":{4:0.#####},\"o\":{5:0.###}}}", p.Id, p.X, p.Y, p.W, p.H,
+                                                                     p.Opacity > 0 ? p.Opacity : 1.0));
             return "{\"boxes\":[" + string.Join(",", parts) + "]}";
         }
 

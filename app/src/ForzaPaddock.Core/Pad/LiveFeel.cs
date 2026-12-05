@@ -104,6 +104,11 @@ namespace ForzaPaddock.Core.Pad
         [DataMember(Order = 13)] public float brakeCurve = TriggerSamples.DefaultCurve;
         /// <summary>Where the shift cue is felt: a <see cref="CuePlace"/> name.</summary>
         [DataMember(Order = 14)] public string cuePlace = nameof(CuePlace.Trigger);
+        /// <summary>
+        /// "Test on change" (the owner, 2026-12-03): letting go of a setting plays that effect for a few
+        /// seconds with the new value, away from the game. Off until the player turns it on.
+        /// </summary>
+        [DataMember(Order = 15)] public bool tryOnChange;
 
         public PadFeel()
         {

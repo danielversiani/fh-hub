@@ -22,6 +22,11 @@ namespace ForzaPaddock.Core.Speedo
         Digital,
         /// <summary>Two round gauges: speed on the left, RPM on the right.</summary>
         Twin,
+        /// <summary>
+        /// The game's own speedometer, drawn by the app from the owner's prints (2026-12-04): a thin open
+        /// arc, a needle near its edge, the gear in a ring, and three big digits at the bottom right.
+        /// </summary>
+        Legacy,
     }
 
     /// <summary>The shape of the RPM fill.</summary>
@@ -156,6 +161,11 @@ namespace ForzaPaddock.Core.Speedo
         /// <summary>The STAB light: warns before the car slides in a corner.</summary>
         [DataMember(Order = 92)] public bool showStability = true;
         [DataMember(Order = 93)] public string clock = nameof(SpeedoClock.Off);
+        /// <summary>
+        /// The ghost in purple (ADR-0029): a tip on the round dials and a thin line on the others at its
+        /// rpm, and its gear, speed and numbers, small, beside the player's.
+        /// </summary>
+        [DataMember(Order = 94)] public bool showGhost = true;
 
         /// <summary>A built-in style: never saved over, only copied.</summary>
         [IgnoreDataMember] public bool BuiltIn;
@@ -197,7 +207,7 @@ namespace ForzaPaddock.Core.Speedo
         }
 
         /// <summary>Whether the layout is round, so the needle and the arc angles apply.</summary>
-        public bool IsRound => Layout == SpeedoLayout.Dial || Layout == SpeedoLayout.Arc || Layout == SpeedoLayout.Twin;
+        public bool IsRound => Layout == SpeedoLayout.Dial || Layout == SpeedoLayout.Arc || Layout == SpeedoLayout.Twin || Layout == SpeedoLayout.Legacy;
 
         private static T Parse<T>(string? text, T fallback) where T : struct =>
             Enum.TryParse(text, true, out T value) && Enum.IsDefined(typeof(T), value) ? value : fallback;
@@ -359,14 +369,28 @@ namespace ForzaPaddock.Core.Speedo
         {
             var list = new List<SpeedoDesign>
             {
-                // The site's look: a square plate, lime segments, condensed type.
+                // The site's look: lime segments, condensed type. Arcs stand free over the game by default
+                // (the owner, 2026-12-03); the plate and the frame stay one click away in the editor.
                 new SpeedoDesign
                 {
-                    name = "Forza Paddock", layout = "Arc", frame = "Plate", needle = "None", fill = "Segments", segments = 36,
+                    name = "Forza Paddock", layout = "Arc", frame = "None", plate = false, needle = "None", fill = "Segments", segments = 36,
                     thickness = 14f, startAngle = 150f, sweepAngle = 240f, gradient = false, background = "#E00D0F10",
                     frameColour = "#FF3A4045", trackColour = "#2EFFFFFF", lowColour = "#FFCAFF02", highColour = "#FFCAFF02",
                     redlineColour = "#FFF87171", accentColour = "#FFCAFF02", textColour = "#FFF2F4F5", dimColour = "#FF9AA1A9",
                     cornerRadius = 2f, font = "Condensed", glow = 0.15f, showAssists = true, showStability = true,
+                },
+                // Legacy: the game's own speedometer (the owner's request of 2026-12-03, from their prints of
+                // 2026-12-04). Drawn by the app, with Windows' fonts: no file of the game. The red zone starts
+                // at 90% of the max RPM and runs to the end of the dial, as in the prints; the speed is cut,
+                // not rounded, like the game's (219 where the app's other boxes said 220).
+                new SpeedoDesign
+                {
+                    name = "Legacy", layout = "Legacy", frame = "None", plate = false, needle = "Line", startAngle = 120f, sweepAngle = 240f,
+                    background = "#00000000", frameColour = "#FF8C8C8C", trackColour = "#B4C4C4C4", lowColour = "#FFFFFFFF",
+                    highColour = "#FFFFFFFF", redlineColour = "#FFFF1A8C", needleColour = "#FFFFFFFF", textColour = "#FFFFFFFF",
+                    dimColour = "#FFB4B4B4", accentColour = "#FFFF1A8C", font = "Condensed", italic = true, minorTicks = 0,
+                    gradient = false, redlinePulse = false, limiterFlash = false, gearPop = false, smoothing = 0.35f,
+                    showStability = false, cornerRadius = 2f,
                 },
                 // Classic: white dial feel, red needle, chrome ring.
                 new SpeedoDesign
@@ -447,7 +471,7 @@ namespace ForzaPaddock.Core.Speedo
                 // Sunset and violet, a soft half circle.
                 new SpeedoDesign
                 {
-                    name = "Synthwave", layout = "Arc", frame = "Outline", needle = "None", fill = "Smooth", thickness = 14f,
+                    name = "Synthwave", layout = "Arc", frame = "None", plate = false, needle = "None", fill = "Smooth", thickness = 14f,
                     startAngle = 180f, sweepAngle = 180f, background = "#B0140A26", frameColour = "#FFB15CFF", trackColour = "#30B15CFF",
                     lowColour = "#FFFF7A18", highColour = "#FFFF2E97", redlineColour = "#FFFFFFFF", needleColour = "#FFFF2E97",
                     textColour = "#FFFFE3F3", dimColour = "#FFC9A3E8", accentColour = "#FFFF2E97", glow = 0.75f, font = "Condensed",
@@ -465,7 +489,7 @@ namespace ForzaPaddock.Core.Speedo
                 // Angled frame, fine lines, wide type.
                 new SpeedoDesign
                 {
-                    name = "Futurista", layout = "Arc", frame = "Angled", needle = "Line", fill = "Ticks", segments = 72,
+                    name = "Futurista", layout = "Arc", frame = "None", plate = false, needle = "Line", fill = "Ticks", segments = 72,
                     thickness = 12f, startAngle = 160f, sweepAngle = 220f, background = "#A0081018", frameColour = "#FF5EEAD4",
                     trackColour = "#2A5EEAD4", lowColour = "#FF5EEAD4", highColour = "#FFA7F3D0", redlineColour = "#FFFB7185",
                     needleColour = "#FFFFFFFF", textColour = "#FFE6FFFB", dimColour = "#FF6FB7AE", accentColour = "#FF5EEAD4",

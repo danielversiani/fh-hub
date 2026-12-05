@@ -24,6 +24,25 @@ public class SpeedoDesignTests
     }
 
     [Fact]
+    public void TheLegacyStyleIsTheGamesOpenArcWithoutAPlate()
+    {
+        var d = SpeedoStyles.Find("Legacy")!;
+        Assert.Equal(SpeedoLayout.Legacy, d.Layout);
+        Assert.True(d.IsRound);
+        Assert.Equal(1f, d.Aspect);
+        Assert.False(d.plate);
+        Assert.Equal(240f, d.sweepAngle);
+        Assert.True(d.italic);
+        // Saved and read again, a copy keeps the layout.
+        Assert.Equal(SpeedoLayout.Legacy, SpeedoDesign.FromJson(d.Copy().ToJson())!.Layout);
+        // The needle's trail is unknown until the animator sets it, and a copy of the reading keeps it.
+        var r = new SpeedoReading();
+        Assert.True(float.IsNaN(r.TrailRpm));
+        r.TrailRpm = 4200f;
+        Assert.Equal(4200f, r.Clone().TrailRpm);
+    }
+
+    [Fact]
     public void AFileWrittenByHandComesBackInRange()
     {
         var text = "{\"name\":\"  \",\"layout\":\"Spaceship\",\"sweepAngle\":999,\"segments\":-4,\"glow\":7," +

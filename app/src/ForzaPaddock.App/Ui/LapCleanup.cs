@@ -12,14 +12,15 @@ namespace ForzaPaddock.App.Ui
     /// </summary>
     internal static class LapCleanup
     {
-        public static void Ask(IWin32Window owner, LapStore store)
+        /// <param name="ghosts">The files of the laps chosen as ghosts: they always stay.</param>
+        public static void Ask(IWin32Window owner, LapStore store, ICollection<string> ghosts)
         {
             if (!store.FavoritesKnown)
             {
                 Dialogs.Tell(owner, T.Get("laps.clean"), T.Get("laps.favorite.unreadable"));
                 return;
             }
-            using (var form = Make(store.List(), out var going))
+            using (var form = Make(store.List(), ghosts, out var going))
             {
                 if (form.ShowDialog(owner) != DialogResult.OK) return;
                 store.Delete(going().Select(l => l.file).ToList());
@@ -27,7 +28,7 @@ namespace ForzaPaddock.App.Ui
         }
 
         /// <param name="going">The laps to delete with the choices made.</param>
-        internal static Form Make(List<LapInfo> laps, out Func<List<LapInfo>> going)
+        internal static Form Make(List<LapInfo> laps, ICollection<string> ghosts, out Func<List<LapInfo>> going)
         {
             var form = Dialogs.Frame(T.Get("laps.clean"), out var stack);
             form.ClientSize = new System.Drawing.Size(Theme.S(480), form.ClientSize.Height);
@@ -36,10 +37,13 @@ namespace ForzaPaddock.App.Ui
             var favorites = choices.Add(new CheckRow(T.Format("laps.clean.favorites", laps.Count(l => l.favorite))) { Checked = true });
             var best = choices.Add(new CheckRow(T.Format("laps.clean.best", LapLibrary.Best(laps).Count)) { Checked = true });
             var result = stack.Add(new TextBlock("", Theme.BodySemibold(9.75f), Theme.Text));
-            stack.Add(new TextBlock(T.Get("laps.clean.note"), Theme.Body(8.75f), Theme.Muted));
+            var note = T.Get("laps.clean.note");
+            var chosen = laps.Count(l => ghosts.Contains(l.file));
+            if (chosen > 0) note += " " + T.Get(chosen == 1 ? "laps.clean.ghost" : "laps.clean.ghosts");
+            stack.Add(new TextBlock(note, Theme.Body(8.75f), Theme.Muted));
             var yes = Dialogs.Buttons(stack, form, "", PillKind.Danger);
 
-            List<LapInfo> Going() => LapLibrary.ToDelete(laps, favorites.Checked, best.Checked);
+            List<LapInfo> Going() => LapLibrary.ToDelete(laps, favorites.Checked, best.Checked, ghosts);
             void Refresh()
             {
                 var gone = Going();

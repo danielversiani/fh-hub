@@ -106,6 +106,9 @@ namespace ForzaPaddock.App.Overlay
                 case BoxKind.CarNotes:
                     CarNotes(g, r, f.Screen);
                     break;
+                case BoxKind.Races:
+                    Races(g, r, f);
+                    break;
             }
         }
 
@@ -217,7 +220,10 @@ namespace ForzaPaddock.App.Overlay
                 var (letter, value, colour) = bars[i];
                 var x = barsLeft + i * (barWidth + barGap);
                 DrawCentered(g, letter, FontOf(letterSize, true), Color.FromArgb(200, 255, 255, 255), new RectangleF(x - barGap, r.Top + pad * 0.6f, barWidth + barGap * 2f, letterSize * 1.4f));
-                Bar(g, new RectangleF(x, barTop, barWidth, r.Bottom - pad - barTop), value, colour);
+                var bar = new RectangleF(x, barTop, barWidth, r.Bottom - pad - barTop);
+                Bar(g, bar, value, colour);
+                if (i == 1) GhostTick(g, bar, last.GhostBrake, upright: true);
+                if (i == 2 && !Options.ghostBrakeOnly) GhostTick(g, bar, last.GhostThrottle, upright: true);
             }
 
             // The graph: the last seconds of throttle and brake.
@@ -241,10 +247,70 @@ namespace ForzaPaddock.App.Overlay
                 var width = Math.Max(2f, h * 0.024f);
                 Trace(g, brake, Bad, width);
                 Trace(g, throttle, Good, width);
+                GhostTraces(g, trace, (s, v) => new PointF(graph.Right - inset - (end - s.T) / window * (graph.Width - inset * 2f), graph.Bottom - inset - v * (graph.Height - inset * 2f)),
+                            Math.Max(1.5f, width * 0.65f));
             }
 
             Dial(g, centre, radius, f, last.Steer);
         }
+
+        /// <summary>The ghost's colour: the radar's, one setting for every box (ADR-0029).</summary>
+        private static Color GhostColour => ForzaPaddock.App.Speedo.SpeedoPainter.ColourOf(Radar.ghostColour);
+
+        /// <summary>The ghost's pedal on a bar: a thin purple tick across it at its level (NaN: no ghost).</summary>
+        private static void GhostTick(Graphics g, RectangleF bar, float value, bool upright)
+        {
+            if (!Options.ghostBars || float.IsNaN(value)) return;
+            value = Math.Max(0f, Math.Min(1f, value));
+            using (var p = new Pen(GhostColour, Math.Max(1.5f, (upright ? bar.Width : bar.Height) * 0.22f)))
+            {
+                if (upright)
+                {
+                    var y = bar.Bottom - bar.Height * value;
+                    g.DrawLine(p, bar.Left - 2f, y, bar.Right + 2f, y);
+                }
+                else
+                {
+                    var x = bar.Left + bar.Width * value;
+                    g.DrawLine(p, x, bar.Top - 2f, x, bar.Bottom + 2f);
+                }
+            }
+        }
+
+        /// <summary>
+        /// The ghost's pedals on a graph, where the trace has a ghost: its throttle in solid purple, its
+        /// brake dashed (only where it brakes, so no dashes run along the floor).
+        /// </summary>
+        private static void GhostTraces(Graphics g, InputSample[] trace, Func<InputSample, float, PointF> at, float width)
+        {
+            if (!Options.ghostGraph) return;
+            using (var solid = new Pen(GhostColour, width) { LineJoin = LineJoin.Round })
+            using (var dashed = new Pen(GhostColour, width) { DashStyle = DashStyle.Dash, LineJoin = LineJoin.Round })
+            {
+                if (!Options.ghostBrakeOnly) GhostRuns(g, trace, s => s.GhostThrottle, at, solid, skipFloor: false);
+                GhostRuns(g, trace, s => s.GhostBrake, at, dashed, skipFloor: true);
+            }
+        }
+
+        private static void GhostRuns(Graphics g, InputSample[] trace, Func<InputSample, float> value, Func<InputSample, float, PointF> at, Pen pen, bool skipFloor)
+        {
+            var run = new List<PointF>();
+            for (var i = 0; i < trace.Length; i++)
+            {
+                var v = value(trace[i]);
+                var show = !float.IsNaN(v) && (!skipFloor || Pressed(v) || (i > 0 && Pressed(value(trace[i - 1]))) || (i + 1 < trace.Length && Pressed(value(trace[i + 1]))));
+                if (show)
+                {
+                    run.Add(at(trace[i], v));
+                    continue;
+                }
+                if (run.Count >= 2) g.DrawLines(pen, run.ToArray());
+                run.Clear();
+            }
+            if (run.Count >= 2) g.DrawLines(pen, run.ToArray());
+        }
+
+        private static bool Pressed(float v) => !float.IsNaN(v) && v > 0.01f;
 
         /// <summary>A trace line with a soft glow, round joints.</summary>
         private static void Trace(Graphics g, PointF[] points, Color colour, float width)

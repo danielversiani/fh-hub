@@ -246,6 +246,8 @@ namespace ForzaPaddock.App.Ui
     {
         private readonly MainForm _app;
         private readonly ScrollStack _gallery = new ScrollStack();
+        /// <summary>The styles as pictures, in a box floating over the preview's left side (the owner's mockup, 2026-12-03).</summary>
+        private readonly FloatBox _galleryBox;
         private readonly ScrollStack _props = new ScrollStack();
         private readonly TextBlock _title = new TextBlock("", Theme.Display(17f), Theme.Text) { SingleLine = true };
         private readonly TextBlock _status = new TextBlock("", Theme.Body(8.75f), Theme.Muted) { SingleLine = true };
@@ -271,12 +273,14 @@ namespace ForzaPaddock.App.Ui
             _shown = app.Speedo.Current;
             // In --preview the made-up drive stops at one moment, so the picture is the same every time.
             _preview = new SpeedoPreview(app) { Design = _shown, FixedTime = app.IsPreview ? 6.8 : (double?)null };
-            Controls.Add(_gallery);
+            _galleryBox = new FloatBox(_gallery);
             Controls.Add(_title);
             Controls.Add(_status);
             Controls.Add(_actions);
             Controls.Add(_preview);
             Controls.Add(_props);
+            // Inside the preview, over its left side (a child, so it is always drawn on top of it).
+            _preview.Controls.Add(_galleryBox);
             _use = _actions.Add(new PillButton(T.Get("speedo.use"), PillKind.Primary, Theme.Glyph.Check, (s, e) => Use()));
             _copy = _actions.Add(new PillButton(T.Get("speedo.copy"), PillKind.Secondary, Theme.Glyph.Add, (s, e) => Select(_app.Speedo.CopyAsMine(_shown), rebuild: true)));
             _delete = _actions.Add(new PillButton(T.Get("button.delete"), PillKind.Danger, Theme.Glyph.Delete, (s, e) => Delete()));
@@ -331,27 +335,28 @@ namespace ForzaPaddock.App.Ui
         protected override void OnLayout(LayoutEventArgs levent)
         {
             var gap = Theme.S(14);
-            var galleryWidth = Theme.S(184);
+            var galleryWidth = Theme.S(196);
             var propsWidth = Theme.S(320);
             var h = Height;
-            _gallery.SetBounds(0, 0, galleryWidth, h);
             _props.SetBounds(Width - propsWidth, 0, propsWidth, h);
-            var x = galleryWidth + gap;
-            var w = Math.Max(Theme.S(120), Width - galleryWidth - propsWidth - gap * 2);
-            _title.SetBounds(x, 0, w, Theme.S(28));
-            _status.SetBounds(x, Theme.S(28), w, Theme.S(18));
+            var w = Math.Max(Theme.S(120), Width - propsWidth - gap);
+            _title.SetBounds(0, 0, w, Theme.S(28));
+            _status.SetBounds(0, Theme.S(28), w, Theme.S(18));
             var actionsHeight = _actions.HeightFor(w);
-            _actions.SetBounds(x, Theme.S(52), w, actionsHeight);
+            _actions.SetBounds(0, Theme.S(52), w, actionsHeight);
             var top = Theme.S(52) + actionsHeight + Theme.S(10);
-            _preview.SetBounds(x, top, w, h - top);
+            _preview.SetBounds(0, top, w, h - top);
+            // The styles float inside the preview, on its left; the speedometer is drawn beside them.
+            var inset = Theme.S(12);
+            _galleryBox.SetBounds(inset, inset, galleryWidth, Math.Max(Theme.S(120), h - top - inset * 2));
+            _preview.LeftInset = galleryWidth + inset;
         }
 
         protected override void OnBackColorChanged(EventArgs e)
         {
             base.OnBackColorChanged(e);
             foreach (Control c in Controls)
-                if (!(c is SpeedoPreview)) c.BackColor = BackColor;
-            _gallery.BackColor = BackColor;
+                if (!(c is SpeedoPreview) && !(c is FloatBox)) c.BackColor = BackColor;
             _props.BackColor = BackColor;
         }
 
@@ -597,6 +602,7 @@ namespace ForzaPaddock.App.Ui
             Check(shows, "speedo.showPedals", d => d.showPedals, (d, v) => d.showPedals = v);
             Check(shows, "speedo.showAssists", d => d.showAssists, (d, v) => d.showAssists = v);
             Check(shows, "speedo.showStability", d => d.showStability, (d, v) => d.showStability = v);
+            Check(shows, "speedo.showGhost", d => d.showGhost, (d, v) => d.showGhost = v);
             Choice(shows, "speedo.clock", Options<SpeedoClock>("clock"), d => d.clock, (d, v) => d.clock = v);
         }
 
@@ -634,7 +640,7 @@ namespace ForzaPaddock.App.Ui
         private void Slider(SectionHeader section, string key, float min, float max, float step, Func<SpeedoDesign, float> get, Action<SpeedoDesign, float> set,
                             Func<float, string> format, Func<SpeedoDesign, bool>? applies = null)
         {
-            var row = section.Add(new SliderRow(T.Get(key), min, max, step, format));
+            var row = section.Add(new SliderRow(T.Get(key), min, max, step, format) { Help = T.Help(key) });
             row.ValueChanged += (s, e) => Edit(d => set(d, row.Value));
             _loaders.Add(d => row.SetQuietly(get(d)));
             if (applies != null) _conditional.Add((row, applies));
@@ -642,7 +648,7 @@ namespace ForzaPaddock.App.Ui
 
         private void Check(SectionHeader section, string key, Func<SpeedoDesign, bool> get, Action<SpeedoDesign, bool> set, Func<SpeedoDesign, bool>? applies = null)
         {
-            var row = section.Add(new CheckRow(T.Get(key)));
+            var row = section.Add(new CheckRow(T.Get(key)) { Help = T.Help(key) });
             row.CheckedChanged += (s, e) => Edit(d => set(d, row.Checked));
             _loaders.Add(d => row.SetQuietly(get(d)));
             if (applies != null) _conditional.Add((row, applies));
@@ -651,7 +657,7 @@ namespace ForzaPaddock.App.Ui
         private void Choice(SectionHeader section, string key, IEnumerable<(string, string)> options, Func<SpeedoDesign, string> get, Action<SpeedoDesign, string> set,
                             Func<SpeedoDesign, bool>? applies = null)
         {
-            var row = section.Add(new ChoiceRow(T.Get(key), options));
+            var row = section.Add(new ChoiceRow(T.Get(key), options) { Help = T.Help(key) });
             row.ValueChanged += (s, e) =>
             {
                 Edit(d => set(d, row.Value));
@@ -664,7 +670,7 @@ namespace ForzaPaddock.App.Ui
 
         private void Colour(SectionHeader section, string key, Func<SpeedoDesign, string> get, Action<SpeedoDesign, string> set)
         {
-            var row = section.Add(new ColourRow(T.Get(key)));
+            var row = section.Add(new ColourRow(T.Get(key)) { Help = T.Help(key) });
             row.ColourChanged += (s, e) => Edit(d => set(d, SpeedoColour.Text(unchecked((uint)row.Colour.ToArgb()))));
             _loaders.Add(d => row.SetQuietly(SpeedoPainter.ColourOf(get(d))));
         }
@@ -813,6 +819,9 @@ namespace ForzaPaddock.App.Ui
 
         public SpeedoDesign? Design { get; set; }
 
+        /// <summary>Pixels on the left covered by the floating styles box: the speedometer is drawn right of them.</summary>
+        public int LeftInset { get; set; }
+
         /// <summary>The time in the made-up drive (fixed in --preview, so its picture is the same every time).</summary>
         public double? FixedTime { get; set; }
 
@@ -826,7 +835,8 @@ namespace ForzaPaddock.App.Ui
             var time = FixedTime ?? _animator.Time;
             var target = frame.Driving && !_app.IsPreview ? frame.Speedo : SpeedoDemo.At(time);
             var shown = FixedTime.HasValue ? target : _animator.Step(target, Design.smoothing);
-            SpeedoPainter.Paint(g, RectangleF.Inflate(area, -Theme.Sf(24), -Theme.Sf(24)), Design, shown, time, _app.Speedo.Units);
+            var room = new RectangleF(LeftInset, 0, Math.Max(Theme.Sf(120), Width - LeftInset), Height);
+            SpeedoPainter.Paint(g, RectangleF.Inflate(room, -Theme.Sf(24), -Theme.Sf(24)), Design, shown, time, _app.Speedo.Units);
             var hint = frame.Driving && !_app.IsPreview ? T.Get("speedo.preview.live") : T.Get("speedo.preview.demo");
             TextRenderer.DrawText(g, hint, Theme.Body(8.5f), new Rectangle(Theme.S(12), Height - Theme.S(26), Width - Theme.S(24), Theme.S(20)), Color.FromArgb(200, 255, 255, 255),
                                   TextFormatFlags.Right | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
@@ -836,6 +846,51 @@ namespace ForzaPaddock.App.Ui
         {
             if (disposing) _timer.Dispose();
             base.Dispose(disposing);
+        }
+    }
+    /// <summary>
+    /// A box with rounded corners floating over another control (the speedometer's styles over its
+    /// preview): it holds a scrolling list with a margin, on the app's raised surface with a thin border.
+    /// </summary>
+    internal sealed class FloatBox : Control
+    {
+        private readonly ScrollStack _inner;
+
+        public FloatBox(ScrollStack inner)
+        {
+            SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
+            _inner = inner;
+            BackColor = Theme.Surface;
+            _inner.BackColor = Theme.Surface;
+            Controls.Add(_inner);
+        }
+
+        private int Radius => Theme.S(10);
+
+        protected override void OnLayout(LayoutEventArgs levent)
+        {
+            var pad = Theme.S(10);
+            _inner.SetBounds(pad, pad, Math.Max(1, Width - pad - Theme.S(4)), Math.Max(1, Height - pad * 2));
+            base.OnLayout(levent);
+        }
+
+        protected override void OnSizeChanged(EventArgs e)
+        {
+            base.OnSizeChanged(e);
+            // The corners are cut off, so the preview shows around them.
+            var old = Region;
+            using (var path = Theme.Round(new RectangleF(0, 0, Width, Height), Radius)) Region = new Region(path);
+            old?.Dispose();
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            var g = e.Graphics;
+            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            using (var b = new SolidBrush(BackColor)) g.FillRectangle(b, ClientRectangle);
+            using (var path = Theme.Round(new RectangleF(0.5f, 0.5f, Width - 1.5f, Height - 1.5f), Radius - 0.5f))
+            using (var pen = new Pen(Theme.BorderStrong, 1f))
+                g.DrawPath(pen, path);
         }
     }
 }

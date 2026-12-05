@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ForzaPaddock.Core.Delta;
 using ForzaPaddock.Core.Screens;
 using ForzaPaddock.Core.Speedo;
 
@@ -20,6 +21,8 @@ namespace ForzaPaddock.Core.Telemetry
         CarNotes,
         /// <summary>The configurable speedometer (its look is a <see cref="SpeedoDesign"/>).</summary>
         Speedometer,
+        /// <summary>A context box: the routes of the championship the player is in, and a car to pick (ADR-0030).</summary>
+        Races,
     }
 
     /// <summary>Everything the boxes draw, taken at one moment.</summary>
@@ -47,8 +50,20 @@ namespace ForzaPaddock.Core.Telemetry
         public Garage.CarInfo? Car;
         /// <summary>The speedometer's reading from the last packet.</summary>
         public SpeedoReading Speedo = new SpeedoReading();
+        /// <summary>The championship the player is in, and the car to pick for it (null when none).</summary>
+        public Races.RacesBoard? Races;
 
         public bool Driving => Fresh && Packet != null && Packet.HasCar;
+
+        /// <summary>Below this (km/h) the car stands.</summary>
+        public const float StandingKmh = 5f;
+
+        /// <summary>
+        /// No car moving and no race clock running. The game's sign-up shows over the world with the car
+        /// standing and the Data Out still sending (the owner's print of 2026-12-04, with the app's
+        /// speedometer at 0 km/h on it): not driving, for the upcoming races box.
+        /// </summary>
+        public bool Standing => !Driving || (Packet!.SpeedKmh < StandingKmh && !Packet.InTimedEvent);
     }
 
     /// <summary>
@@ -62,6 +77,8 @@ namespace ForzaPaddock.Core.Telemetry
             // Context boxes follow the screen, not the driving.
             if (kind == BoxKind.Tunes) return f.Screen != null && f.Screen.HasSomethingToShow;
             if (kind == BoxKind.CarNotes) return f.Screen != null && f.Screen.Info.Kind != ScreenKind.None && f.Screen.Car != null;
+            // In the menus between the races of a championship; it hides when the car moves (ADR-0030, item 4).
+            if (kind == BoxKind.Races) return f.Races != null && f.Races.Visible && f.Standing;
             if (!f.Driving) return false;
             switch (kind)
             {
@@ -115,6 +132,12 @@ namespace ForzaPaddock.Core.Telemetry
         /// <summary>When the slip box warns (its sensitivity and kinds can be set).</summary>
         public SlipJudge Slip => _judge;
 
+        /// <summary>
+        /// Which reference the ghost marks on the speedometers and pedals follow (the radar's choice; set
+        /// from any thread).
+        /// </summary>
+        public GhostRef GhostKind { get; set; } = GhostRef.CarBest;
+
         /// <summary>The last car driven (a packet with a car), or null: its number, class and PI.</summary>
         public Packet? LastCar { get; private set; }
 
@@ -126,8 +149,10 @@ namespace ForzaPaddock.Core.Telemetry
             while (_arrivals.Count > 0 && nowMs - _arrivals.Peek() > 1000) _arrivals.Dequeue();
 
             _laps.Update(p);
-            _trace.Add(p);
+            var ghost = GhostMarks.At(_laps.State, GhostKind);
+            _trace.Add(p, ghost);
             _speedo.Update(p, nowMs);
+            _speedo.Reading.Ghost = ghost;
             _slip = SlipAnalyzer.Analyze(p);
             _alert = _judge.Update(p, nowMs, _slip);
             if (_alert.Any)

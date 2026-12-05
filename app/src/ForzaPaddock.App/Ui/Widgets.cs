@@ -20,6 +20,30 @@ namespace ForzaPaddock.App.Ui
 
         public static int WidthOf(Control c) =>
             c is IMeasureWidth m ? m.PreferredWidth : c.Width;
+
+        /// <summary>
+        /// After <paramref name="control"/> changed what it needs (a list opened, a text got another line):
+        /// placed again in its parent and, when its height changed, the whole page laid out again, so the
+        /// cards below move and the scroll bar knows the new height. A parent's layout only places its
+        /// children; it never grows itself (the owner, 2026-12-04: a list of 120 updates opened past its
+        /// card, and the scroll bar stopped where the closed list ended).
+        /// </summary>
+        public static void Relayout(Control control)
+        {
+            var parent = control.Parent;
+            if (parent == null) return;
+            if (HeightFor(control, control.Width) != control.Height)
+            {
+                for (var c = parent; c != null; c = c.Parent)
+                {
+                    if (!(c is Page page)) continue;
+                    page.PerformLayout();
+                    page.Content.PerformLayout();
+                    break;
+                }
+            }
+            parent.PerformLayout();
+        }
     }
 
     /// <summary>A control with a natural width (pills, labels on one line).</summary>
@@ -226,7 +250,7 @@ namespace ForzaPaddock.App.Ui
         {
             if (title != null) Title = title;
             if (description != null) Description = description;
-            Parent?.PerformLayout();
+            Sizing.Relayout(this);
             PerformLayout();
             Invalidate();
         }
@@ -240,8 +264,7 @@ namespace ForzaPaddock.App.Ui
             Theme.Shadow(g, r, Theme.CardShadow);
             Theme.Fill(g, r, Theme.Corner, Theme.Surface, Theme.Border);
             // The lime bar on the left, like the site's list rows.
-            if (Highlight)
-                using (var b = new SolidBrush(Theme.Accent)) g.FillRectangle(b, 0, 0, Theme.S(3), r.Bottom + 0.5f);
+            if (Highlight) Theme.FillAccent(g, new RectangleF(0, 0, Theme.S(3), r.Bottom + 0.5f), 0f, vertical: true);
             var x = Padding.Left;
             var y = Padding.Top;
             var width = Width - Padding.Horizontal;
@@ -412,7 +435,7 @@ namespace ForzaPaddock.App.Ui
         protected override void OnTextChanged(EventArgs e)
         {
             base.OnTextChanged(e);
-            Parent?.PerformLayout();
+            Sizing.Relayout(this);
             Invalidate();
         }
 
@@ -550,7 +573,9 @@ namespace ForzaPaddock.App.Ui
             var pressed = lit && _down;
             var r = new RectangleF(0.5f + (pressed ? s : 0), 0.5f + (pressed ? s : 0), Width - 1.5f - s, Height - 1.5f - s);
             if (lit && !pressed) Theme.Shadow(g, r, s);
-            Theme.Fill(g, r, Theme.Corner, fill, border);
+            // The main button takes the two tones of a two-tone theme.
+            if (lit && !_hover) Theme.FillAccent(g, r, Theme.Corner);
+            else Theme.Fill(g, r, Theme.Corner, fill, border);
             var box = Rectangle.Round(r);
             var textSize = TextRenderer.MeasureText(Text, Font, Size.Empty, TextFormatFlags.NoPadding);
             var total = textSize.Width + (Glyph != null ? Theme.S(22) : 0);
@@ -564,9 +589,13 @@ namespace ForzaPaddock.App.Ui
         }
     }
 
-    /// <summary>A setting that is on or off: its name and what it does, and a switch on the right.</summary>
+    /// <summary>
+    /// A setting that is on or off: its name, an "i" with what it does (on hover, since 2026-12-03; it
+    /// was a line under the name), and a switch on the right.
+    /// </summary>
     internal sealed class Toggle : Control, IMeasure, IRuled
     {
+        private readonly HelpSpot _help;
         private bool _checked;
         private bool _hover;
 
@@ -575,13 +604,23 @@ namespace ForzaPaddock.App.Ui
         public Toggle(string text, string description = "", bool value = false)
         {
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
+            _help = new HelpSpot(this);
             Text = text;
             Description = description;
             _checked = value;
             Cursor = Cursors.Hand;
         }
 
-        public string Description { get; set; } = "";
+        /// <summary>What the setting does: the note of the "i".</summary>
+        public string Description
+        {
+            get => _help.Text;
+            set
+            {
+                _help.Text = value ?? "";
+                Invalidate();
+            }
+        }
 
         public event EventHandler? CheckedChanged;
 
@@ -606,19 +645,17 @@ namespace ForzaPaddock.App.Ui
 
         private int SwitchWidth => Theme.S(42);
 
-        private int TextWidth(int width) => Math.Max(1, width - SwitchWidth - Theme.S(16));
+        private int TextWidth(int width) => Math.Max(1, width - SwitchWidth - Theme.S(16) - (Description.Length > 0 ? HelpTip.Size + Theme.S(8) : 0));
 
         public int HeightFor(int width)
         {
             var h = TextRenderer.MeasureText(Text, Theme.BodySemibold(), new Size(TextWidth(width), int.MaxValue), TextFormatFlags.WordBreak | TextFormatFlags.NoPadding).Height;
-            if (Description.Length > 0)
-                h += Theme.S(2) + TextRenderer.MeasureText(Description, Theme.Body(8.75f), new Size(TextWidth(width), int.MaxValue), TextFormatFlags.WordBreak | TextFormatFlags.NoPadding).Height;
             return Math.Max(Theme.S(28), h) + Theme.S(8);
         }
 
         protected override void OnClick(EventArgs e)
         {
-            Checked = !Checked;
+            if (!_help.Over(PointToClient(MousePosition))) Checked = !Checked;
             base.OnClick(e);
         }
 
@@ -643,12 +680,14 @@ namespace ForzaPaddock.App.Ui
             using (var b = new SolidBrush(BackColor)) g.FillRectangle(b, ClientRectangle);
             var tw = TextWidth(Width);
             var titleHeight = TextRenderer.MeasureText(Text, Theme.BodySemibold(), new Size(tw, int.MaxValue), TextFormatFlags.WordBreak | TextFormatFlags.NoPadding).Height;
-            var y = Theme.S(4);
+            var y = (Height - titleHeight) / 2;
             TextRenderer.DrawText(g, Text, Theme.BodySemibold(), new Rectangle(0, y, tw, titleHeight), Theme.Text, TextFormatFlags.WordBreak | TextFormatFlags.NoPadding);
-            if (Description.Length > 0)
-                TextRenderer.DrawText(g, Description, Theme.Body(8.75f), new Rectangle(0, y + titleHeight + Theme.S(2), tw, Height), Theme.Muted, TextFormatFlags.WordBreak | TextFormatFlags.NoPadding);
+            // The "i" after the last line of the name.
+            var lastLine = titleHeight > TextRenderer.MeasureText("Ag", Theme.BodySemibold(), Size.Empty, TextFormatFlags.NoPadding).Height * 1.5 ? tw : Math.Min(tw, TextRenderer.MeasureText(g, Text, Theme.BodySemibold(), Size.Empty, TextFormatFlags.NoPadding).Width);
+            _help.Paint(g, lastLine + Theme.S(8), y, titleHeight);
             var track = new RectangleF(Width - SwitchWidth, (Height - Theme.S(22)) / 2f, SwitchWidth, Theme.S(22));
-            Theme.Fill(g, track, Theme.Corner, _checked ? Theme.Accent : (_hover ? Theme.Raised : Theme.Surface2), _checked ? Theme.Accent : Theme.BorderStrong);
+            if (_checked) Theme.FillAccent(g, track, Theme.Corner);
+            else Theme.Fill(g, track, Theme.Corner, _hover ? Theme.Raised : Theme.Surface2, Theme.BorderStrong);
             var knob = Theme.S(16);
             var kx = _checked ? track.Right - knob - Theme.S(3) : track.Left + Theme.S(3);
             Theme.Fill(g, new RectangleF(kx, track.Top + (track.Height - knob) / 2f, knob, knob), Theme.Sf(1), _checked ? Theme.OnAccent : Theme.Muted);
@@ -687,6 +726,8 @@ namespace ForzaPaddock.App.Ui
             var r = new RectangleF((Width - w) / 2f + 0.5f, 0.5f, w - 1f, Height - 1f);
             Theme.Fill(g, r, Theme.Corner, Theme.Surface, Theme.Border);
             var d = Theme.S(8);
+            // Live (receiving, or the demo): the dot glows, if the player keeps the glow on.
+            if (_dot == Theme.Ok || _dot == Theme.Accent) Theme.GlowDot(g, new PointF(r.Left + Theme.S(14) + d / 2f, Height / 2f), d / 2f, _dot);
             using (var b = new SolidBrush(_dot)) g.FillEllipse(b, r.Left + Theme.S(14), (Height - d) / 2f, d, d);
             TextRenderer.DrawText(g, Text, Font, new Rectangle((int)r.Left + Theme.S(28), 0, (int)r.Width - Theme.S(30), Height), Theme.Text, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
         }
@@ -810,117 +851,6 @@ namespace ForzaPaddock.App.Ui
             using (var b = new SolidBrush(BackColor)) g.FillRectangle(b, ClientRectangle);
             TextRenderer.DrawText(g, Text, Theme.Body(8.5f), new Point(0, 0), Theme.Muted, TextFormatFlags.NoPadding);
             TextRenderer.DrawText(g, _value, Theme.Display(18f), new Rectangle(0, Theme.S(18), Width, Height - Theme.S(18)), ValueColor, TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
-        }
-    }
-
-    /// <summary>The floating bar at the bottom that switches pages.</summary>
-    internal sealed class DockNav : Control
-    {
-        private readonly List<(string key, string glyph, string label)> _items = new List<(string, string, string)>();
-        private int _hover = -1;
-
-        public DockNav()
-        {
-            SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw | ControlStyles.SupportsTransparentBackColor, true);
-            Cursor = Cursors.Hand;
-        }
-
-        public string Selected { get; private set; } = "";
-
-        public event Action<string>? Chosen;
-
-        public void Add(string key, string glyph, string label)
-        {
-            _items.Add((key, glyph, label));
-            Width = PreferredWidth;
-        }
-
-        private int _room = int.MaxValue;
-
-        /// <summary>
-        /// Each page's slot: 88 px, narrower when the window cannot hold them all (nine pages since the
-        /// controller lab of 2026-12-02 did not fit the narrowest window, 760 px). Labels end with "…".
-        /// </summary>
-        private int ItemWidth => Math.Max(Theme.S(60), Math.Min(Theme.S(88), (_room - Theme.S(16) - Theme.CardShadow) / Math.Max(1, _items.Count)));
-
-        public int PreferredWidth => _items.Count * ItemWidth + Theme.S(16) + Theme.CardShadow;
-
-        /// <summary>The widest the bar may be (the window's width less a margin).</summary>
-        public void FitTo(int room)
-        {
-            if (room == _room) return;
-            _room = room;
-            Invalidate();
-        }
-
-        public void Select(string key)
-        {
-            Selected = key;
-            Invalidate();
-        }
-
-        private Rectangle ItemRect(int i) => new Rectangle(Theme.S(8) + i * ItemWidth, Theme.S(8), ItemWidth, Height - Theme.CardShadow - Theme.S(16));
-
-        protected override void OnSizeChanged(EventArgs e)
-        {
-            base.OnSizeChanged(e);
-            // The bar and its shadow only, so the page shows in the two corners the shadow leaves.
-            var s = Theme.CardShadow;
-            var region = new Region(new Rectangle(0, 0, Width - s, Height - s));
-            region.Union(new Rectangle(s, s, Width - s, Height - s));
-            Region?.Dispose();
-            Region = region;
-        }
-
-        protected override void OnMouseMove(MouseEventArgs e)
-        {
-            var hover = -1;
-            for (var i = 0; i < _items.Count; i++) if (ItemRect(i).Contains(e.Location)) hover = i;
-            if (hover != _hover)
-            {
-                _hover = hover;
-                Invalidate();
-            }
-            base.OnMouseMove(e);
-        }
-
-        protected override void OnMouseLeave(EventArgs e)
-        {
-            _hover = -1;
-            Invalidate();
-            base.OnMouseLeave(e);
-        }
-
-        protected override void OnMouseClick(MouseEventArgs e)
-        {
-            for (var i = 0; i < _items.Count; i++)
-            {
-                if (!ItemRect(i).Contains(e.Location)) continue;
-                Select(_items[i].key);
-                Chosen?.Invoke(_items[i].key);
-            }
-            base.OnMouseClick(e);
-        }
-
-        protected override void OnPaint(PaintEventArgs e)
-        {
-            var g = e.Graphics;
-            Theme.Smooth(g);
-            using (var b = new SolidBrush(Parent?.BackColor ?? Theme.Bg)) g.FillRectangle(b, ClientRectangle);
-            var bar = new RectangleF(0.5f, 0.5f, Width - 1.5f - Theme.CardShadow, Height - 1.5f - Theme.CardShadow);
-            Theme.Shadow(g, bar, Theme.CardShadow);
-            Theme.Fill(g, bar, Theme.Corner, Theme.Surface, Theme.BorderStrong);
-            for (var i = 0; i < _items.Count; i++)
-            {
-                var (key, glyph, label) = _items[i];
-                var r = ItemRect(i);
-                var on = key == Selected;
-                if (on) Theme.Fill(g, r, Theme.Corner, Theme.AccentSoft, Color.FromArgb(0x4a, 0x5c, 0x12));
-                else if (i == _hover) Theme.Fill(g, r, Theme.Corner, Theme.Surface2);
-                var color = on ? Theme.Accent : (i == _hover ? Theme.Text : Theme.Muted);
-                TextRenderer.DrawText(g, glyph, Theme.Icon(14f), new Rectangle(r.Left, r.Top + Theme.S(8), r.Width, Theme.S(24)), color, TextFormatFlags.HorizontalCenter | TextFormatFlags.NoPadding);
-                TextRenderer.DrawText(g, label, Theme.BodySemibold(8.5f), new Rectangle(r.Left, r.Top + Theme.S(36), r.Width, Theme.S(18)), on ? Theme.Text : Theme.Muted, TextFormatFlags.HorizontalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
-            }
         }
     }
 

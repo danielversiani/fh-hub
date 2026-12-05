@@ -4,3 +4,13 @@ tokyo-railway-sprint:
   name: Tokyo Railway Sprint
   surface: road
   kind: sprint
+soni-circuit:
+  name: Soni Circuit
+  surface: road
+  kind: circuit
+# A route added after the race list was read; its line comes from one of the owner's laps
+# (data/manual/route-lines/edo-circuit.json, `pnpm telemetry:lap-line`).
+edo-circuit:
+  name: Edo Circuit
+  surface: road
+  kind: circuit

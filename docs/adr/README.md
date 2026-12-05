@@ -34,6 +34,10 @@ Eles explicam o *porquê* do projeto ser como é. Ver [ADR-0001](0001-registrar-
 | [0025](0025-app-de-overlays-no-jogo.md) | Criar o app Forza Paddock para Windows, com overlays sobre o jogo | Aceita |
 | [0026](0026-gatilhos-e-vibracao-do-dualsense.md) | Controlar os gatilhos e a vibração do DualSense direto pelo app | Aceita |
 | [0027](0027-reservas-da-playlist.md) | Usar fontes de reserva para a playlist quando a oficial atrasa ou falha | Aceita |
+| [0028](0028-vibracao-do-controle-xbox.md) | Controlar os quatro motores do controle Xbox pelo app | Aceita |
+| [0029](0029-fantasma-minimapa-e-setores.md) | O fantasma em todos os overlays, o minimapa e os setores | Aceita |
+| [0030](0030-overlay-de-proximas-corridas.md) | O overlay de próximas corridas | Aceita |
+| [0031](0031-secao-de-setores-e-fantasmas.md) | Uma seção do LABS para setores, consistência e fantasmas | Proposta |
 
 ## Como escrever um novo ADR
 

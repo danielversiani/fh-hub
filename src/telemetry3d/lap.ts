@@ -44,6 +44,16 @@ export const lapMetaSchema = z.object({
   carName: z.string().default(''),
   /** Collaborators' app: how the lap was sent, "sending" meanwhile, empty otherwise. */
   sent: z.enum(['', 'sending', 'lap', 'benchmark']).default(''),
+  /** The game's route with this lap's shape (the app's RouteMatcher); empty when not known. */
+  route: z.string().default(''),
+  /** No route of the game has this shape: an EventLab route. */
+  custom: z.boolean().default(false),
+  /** The player's own name for the track. */
+  trackName: z.string().default(''),
+  /** Another player's lap, imported (2026-12-04): no star, "send" or "export". */
+  imported: z.boolean().default(false),
+  /** The name its driver put on an imported lap. */
+  by: z.string().default(''),
 });
 
 export type LapMeta = z.infer<typeof lapMetaSchema>;

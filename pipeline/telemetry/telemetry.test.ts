@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { measureRoute } from './geometry';
 import { oneLap, parsePacket, splitRuns, type Sample } from './packet';
-import { parseRaceList, recognise, type Route } from './routes';
+import { lapLine, parseRaceList, recognise, type Route } from './routes';
 
 const sample = (t: number, x: number, z: number, extra: Partial<Sample> = {}): Sample => ({
   t,
@@ -111,5 +111,40 @@ describe('route list and recognition', () => {
     expect(recognise(driven, routes).route?.id).toBe('ring');
     const zigzag = Array.from({ length: 400 }, (_, i) => ({ x: i, z: (i % 80) * 3 }));
     expect(recognise(zigzag, [routes[0]!]).route).toBeUndefined();
+  });
+});
+
+describe('route lines from app laps', () => {
+  const channels = ['d', 't', 'x', 'y', 'z', 'speed'];
+  // A lap of a 100 m-radius circle, one row per metre, with a rewind in the middle: at 300 m the
+  // car is put back 100 m and drives on from there.
+  const rows = Array.from({ length: 728 }, (_, i) => {
+    const a = (i < 300 ? i : i - 100) / 100;
+    return [i, i / 30, 100 * Math.cos(a), 50, 100 * Math.sin(a), 30];
+  });
+
+  it('keeps a point about every 10 m and skips jumps', () => {
+    const { line, lengthM } = lapLine(channels, rows);
+    // 726 m driven; the ~95 m jump back is not counted.
+    expect(lengthM).toBe(726);
+    expect(line.length).toBeGreaterThan(60);
+    expect(line.length).toBeLessThan(76);
+  });
+
+  it('gives nothing for a file without positions', () => {
+    expect(lapLine(['d', 't'], [[0, 0]])).toEqual({ line: [], lengthM: 0 });
+  });
+
+  it('is recognised as its own route once it has the line', () => {
+    const { line } = lapLine(channels, rows);
+    const route: Route = {
+      id: 'ring',
+      name: 'Ring',
+      surface: 'road',
+      kind: 'circuit',
+      shape: line.map(([x, z]): [number, number] => [x, -z]),
+    };
+    const driven = rows.map((r) => ({ x: r[2]!, z: r[4]! }));
+    expect(recognise(driven, [route]).route?.id).toBe('ring');
   });
 });
