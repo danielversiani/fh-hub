@@ -50,3 +50,18 @@ Os dados públicos (commitados) têm o roster e a playlist oficiais. Os dados do
 
 Astro + TypeScript (estático) · Preact (islands) · Tailwind · zod · Vitest · GitHub Actions (sync de hora em hora) · Cloudflare Pages (deploy entra na Fase 1).
 Detalhes e motivos em [ADR-0003](docs/adr/0003-astro-typescript.md).
+
+## Licença
+
+Decidida pelo dono em 2026-12-05 ([ADR-0032](docs/adr/0032-licenca-polyform-noncommercial.md)). Resumo, sem valor de parecer jurídico:
+
+- **Código** (site, coleta de dados, Worker, app para Windows, scripts, testes e documentação técnica): [PolyForm Noncommercial 1.0.0](LICENSE.md).
+  - Uso pessoal, estudo, pesquisa, hobby e organizações sem fins lucrativos podem rodar, mudar e redistribuir o código. Quem redistribuir tem que levar junto a licença e a linha `Required Notice: Copyright danielversiani (https://forzapaddock.racing)`.
+  - Uso comercial só com autorização do titular.
+  - Não é uma licença "open source" pela definição da OSI: o código está à vista para ler e reaproveitar sem fins comerciais.
+- **Textos, guias e imagens próprios** (guias em `src/content/`, textos das páginas, imagens feitas no projeto em `public/`, prints do app, relatórios em `reports/` e `research_notes/`, textos da curadoria): todos os direitos reservados. Citar um trecho com crédito e link é bem-vindo. Para reaproveitar mais do que isso, peça.
+- **O que é de terceiros** fica fora da licença e continua com os seus donos:
+  - os dados das fontes (tunes, planilhas, notas, nomes de tunadores), que são dos autores (ver a página [Uso de dados](https://forzapaddock.racing/legal/));
+  - as informações da Forza Wiki (Fandom), sob CC BY-SA;
+  - o conteúdo do jogo (nomes, capturas de tela e vídeos do jogo) e as marcas Forza, Xbox, Microsoft e dos fabricantes, usados sob as regras de uso de conteúdo da Microsoft;
+  - as bibliotecas e fontes tipográficas, cada uma com a sua licença (`package.json` e [`app/THIRD_PARTY_NOTICES.md`](app/THIRD_PARTY_NOTICES.md)).

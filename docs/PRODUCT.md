@@ -184,6 +184,7 @@ O que faz o jogador voltar toda semana são os dados vivos: tunes, meta e playli
 | Custo | R$ 0 de infraestrutura na v1 (exceto domínio) |
 | Privacidade | Sem login na v1; analytics sem cookies (ex.: Cloudflare Web Analytics) |
 | Direitos | Nada de artes, logos ou textos de terceiros; fatos (nomes de eventos, restrições) apresentados em diagramação própria, com link para a fonte ([ADR-0010](adr/0010-politica-de-fontes.md)) |
+| Licença | Código sob a PolyForm Noncommercial 1.0.0 (uso não comercial), em nome de danielversiani; textos, guias e imagens próprios com todos os direitos reservados; o que é de terceiros fica com os donos ([ADR-0032](adr/0032-licenca-polyform-noncommercial.md)) |
 
 ## 8. Nome e identidade
 

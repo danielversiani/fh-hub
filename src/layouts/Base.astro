@@ -219,6 +219,16 @@ const diagonal = {
           {t(locale, 'footer.rules')}
         </a>
       </p>
+      {/* The code's licence and the reserved texts are explained on the data-use page (ADR-0032). */}
+      <p class="mt-1">
+        © 2026 danielversiani ·{' '}
+        <a
+          href={`${localePath(locale, '/legal/')}#${locale === 'en' ? 'licence' : 'licenca'}`}
+          class="underline hover:text-text"
+        >
+          {t(locale, 'footer.licence')}
+        </a>
+      </p>
       <p class="mt-2 flex flex-wrap gap-x-4">
         <span>
           {t(locale, 'home.footerStats', {
