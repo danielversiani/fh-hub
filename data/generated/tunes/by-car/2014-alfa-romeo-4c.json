@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:57:48.296Z",
+  "generatedAt": "2026-12-05T19:16:39.900Z",
   "items": [
     {
       "buildTags": [],
@@ -40,12 +40,14 @@
       ],
       "carId": "2014-alfa-romeo-4c",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-06045293fb",
+      "metaRank": 39,
       "name": "1.8G No Aero Semi-Purist",
       "observations": [
         {
@@ -65,10 +67,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "slowbakedpanda"
     },
     {
@@ -77,12 +79,14 @@
       ],
       "carId": "2014-alfa-romeo-4c",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-0e6351ec2e",
+      "metaRank": 39,
       "name": "Road Purist Grip Slow",
       "observations": [
         {
@@ -102,10 +106,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "logikj"
     },
     {
@@ -144,11 +148,14 @@
     {
       "buildTags": [],
       "carId": "2014-alfa-romeo-4c",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-65d2e4fb8d",
+      "metaRank": 39,
       "name": "Road Grip 1.0",
       "observations": [
         {
@@ -168,20 +175,23 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "ndl-rb38"
     },
     {
       "buildTags": [],
       "carId": "2014-alfa-romeo-4c",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-8693a537e2",
+      "metaRank": 39,
       "name": "Grippy",
       "observations": [
         {
@@ -201,10 +211,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "exr-hornet"
     },
     {
@@ -241,15 +251,56 @@
       "tunerId": "cast-haste"
     },
     {
+      "buildTags": [],
+      "carId": "2014-alfa-romeo-4c",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-bd38f513d7",
+      "lapRefs": [
+        {
+          "time": "1:00.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 1:00.6 加速一般 弯速很快 空力不均可能推头 注意控制刹车 后轮比较容易锁死",
+      "metaRank": 39,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 82,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "caigou-yyy"
+    },
+    {
       "buildTags": [
         "stock-look"
       ],
       "carId": "2014-alfa-romeo-4c",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-c2d693b092",
+      "metaRank": 39,
       "name": "stock look",
       "observations": [
         {
@@ -269,10 +320,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "zaz490"
     },
     {
@@ -280,11 +331,14 @@
         "stock-look"
       ],
       "carId": "2014-alfa-romeo-4c",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-c58fc1e3f9",
+      "metaRank": 39,
       "name": "AWD Stock look Road",
       "observations": [
         {
@@ -304,10 +358,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "drx-q3"
     },
     {
@@ -348,11 +402,14 @@
         "stock-look"
       ],
       "carId": "2014-alfa-romeo-4c",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-e375798a82",
+      "metaRank": 39,
       "name": "Road AWD Stock Look",
       "observations": [
         {
@@ -372,10 +429,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "logikj"
     },
     {
@@ -383,11 +440,23 @@
         "stock-look"
       ],
       "carId": "2014-alfa-romeo-4c",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "nc-e8e302e0a2",
+      "lapRefs": [
+        {
+          "time": "1:00.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 1:00.6 加速一般 弯速很快 空力不均可能推头 注意控制刹车 后轮比较容易锁死",
+      "metaRank": 39,
       "name": "A Road - Stock Look",
       "observations": [
         {
@@ -407,10 +476,12 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "role": "allround",
+      "score": 0.62,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
       "tunerId": "k1z-bard"
     }
   ],

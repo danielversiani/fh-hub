@@ -1,13 +1,54 @@
 {
-  "generatedAt": "2026-12-04T22:57:48.296Z",
+  "generatedAt": "2026-12-05T19:16:39.900Z",
   "items": [
     {
       "buildTags": [],
       "carId": "1995-porsche-911-gt2",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-5447df2f08",
+      "lapRefs": [
+        {
+          "time": "1:00.9",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:00.9 善用循迹刹车",
+      "metaRank": 133,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 271,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.582,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-ane3tr"
+    },
+    {
+      "buildTags": [],
+      "carId": "1995-porsche-911-gt2",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
       "id": "nc-89c521dcef",
+      "metaRank": 133,
       "name": "A Handling-Allround",
       "observations": [
         {
@@ -17,11 +58,49 @@
           "tab": "horizon-6"
         }
       ],
-      "score": 0.446,
+      "score": 0.529,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "letzelu-letzelu"
+    },
+    {
+      "buildTags": [],
+      "carId": "1995-porsche-911-gt2",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-ae5ffcffde",
+      "lapRefs": [
+        {
+          "time": "1:00.9",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:00.9 善用循迹刹车",
+      "metaRank": 133,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 271,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.582,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-hokaze"
     },
     {
       "buildTags": [
@@ -29,12 +108,14 @@
       ],
       "carId": "1995-porsche-911-gt2",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-af448ea7ad",
+      "metaRank": 133,
       "name": "Purist Road",
       "observations": [
         {
@@ -54,20 +135,23 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "zombiejesus52"
     },
     {
       "buildTags": [],
       "carId": "1995-porsche-911-gt2",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-d7fcab2f1d",
+      "metaRank": 133,
       "name": "A road smooth",
       "observations": [
         {
@@ -87,10 +171,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "inayamei"
     }
   ],

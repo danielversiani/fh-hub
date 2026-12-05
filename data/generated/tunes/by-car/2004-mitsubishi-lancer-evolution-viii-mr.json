@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T10:45:29.176Z",
+  "generatedAt": "2026-12-05T19:16:39.900Z",
   "items": [
     {
       "buildTags": [
@@ -7,12 +7,14 @@
       ],
       "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-1b4bab6b74",
+      "metaRank": 86,
       "name": "A Road | 1:03.3 Shira | Purist lag",
       "observations": [
         {
@@ -32,11 +34,49 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.505,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "darkz704"
+    },
+    {
+      "buildTags": [],
+      "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-2bc13c3ce8",
+      "lapRefs": [
+        {
+          "time": "1:00.4",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 1:00.4 要用重心转移翘后轮才能开快 Hokaze的更翘，Ane3tr的容错更高",
+      "metaRank": 86,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 176,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.554,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-hokaze"
     },
     {
       "buildTags": [],
@@ -83,7 +123,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-5fde02bb75",
-      "metaRank": 44,
+      "metaRank": 48,
       "name": "Dirt Full Aero V1",
       "observations": [
         {
@@ -110,17 +150,57 @@
       "tunerId": "aions580pio"
     },
     {
+      "buildTags": [],
+      "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-69039ea19e",
+      "lapRefs": [
+        {
+          "time": "1:00.4",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 1:00.4 要用重心转移翘后轮才能开快 Hokaze的更翘，Ane3tr的容错更高",
+      "metaRank": 86,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 176,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.554,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-ane3tr"
+    },
+    {
       "buildTags": [
         "purist"
       ],
       "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-6a629a922b",
+      "metaRank": 86,
       "name": "purist",
       "observations": [
         {
@@ -140,10 +220,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.505,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "korbendallas709"
     },
     {
@@ -152,12 +232,14 @@
       ],
       "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-855cf972ca",
+      "metaRank": 86,
       "name": "Varis Purist Road / Street - 3:10.2 Mt Haruna",
       "observations": [
         {
@@ -177,10 +259,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.505,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "saeenu"
     },
     {
@@ -196,7 +278,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-c37c468857",
-      "metaRank": 44,
+      "metaRank": 48,
       "name": "A Dirt Purist",
       "observations": [
         {
@@ -235,7 +317,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-ebff4e03b7",
-      "metaRank": 44,
+      "metaRank": 48,
       "name": "Purist Dirt",
       "observations": [
         {
@@ -281,12 +363,12 @@
         }
       ],
       "metaNotes": "伊根 1:05.6 前中段加速快 弯速快 365后胎出弯很快",
-      "metaRank": 44,
+      "metaRank": 48,
       "name": "A dirt AWD",
       "observations": [
         {
           "raw": {},
-          "row": 92,
+          "row": 100,
           "sourceId": "noa-miyako",
           "tab": "a-dirt"
         }
@@ -308,7 +390,7 @@
       "class": "A",
       "confidence": 0.8,
       "id": "sc-136103240",
-      "metaRank": 44,
+      "metaRank": 48,
       "name": "A Dirt Allround",
       "observations": [
         {

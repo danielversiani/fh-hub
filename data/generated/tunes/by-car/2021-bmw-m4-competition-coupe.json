@@ -1,6 +1,44 @@
 {
-  "generatedAt": "2026-12-04T22:57:48.296Z",
+  "generatedAt": "2026-12-05T19:16:39.900Z",
   "items": [
+    {
+      "buildTags": [],
+      "carId": "2021-bmw-m4-competition-coupe",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-1ff909a9c1",
+      "lapRefs": [
+        {
+          "time": "1:05.7",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:05.7 全段加速还行 弯速很快 手感有点推 整体很好控",
+      "metaRank": 30,
+      "name": "A dirt AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 64,
+          "sourceId": "noa-miyako",
+          "tab": "a-dirt"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "dirt",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
+    },
     {
       "buildTags": [],
       "carId": "2021-bmw-m4-competition-coupe",
@@ -24,7 +62,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 42,
+      "metaRank": 43,
       "name": "A Road",
       "observations": [
         {
@@ -50,48 +88,6 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tires": "rally",
-      "tunerId": "k1z-bard"
-    },
-    {
-      "buildTags": [],
-      "carId": "2021-bmw-m4-competition-coupe",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "A",
-      "confidence": 0.8,
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-581810789c",
-      "lapRefs": [
-        {
-          "time": "59.4",
-          "track": "Sunflower"
-        }
-      ],
-      "metaNotes": "向日葵59.4",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 25,
-      "name": "A dirt AWD",
-      "observations": [
-        {
-          "raw": {},
-          "row": 54,
-          "sourceId": "noa-miyako",
-          "tab": "a-dirt"
-        }
-      ],
-      "role": "allround",
-      "score": 0.62,
-      "surface": "dirt",
-      "tier": "t1",
-      "tierSource": "meta-table",
-      "tires": "offroad",
       "tunerId": "k1z-bard"
     },
     {
@@ -284,7 +280,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 42,
+      "metaRank": 43,
       "name": "A Allround",
       "observations": [
         {

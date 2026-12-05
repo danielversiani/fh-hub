@@ -1,14 +1,93 @@
 {
-  "generatedAt": "2026-12-04T22:57:48.296Z",
+  "generatedAt": "2026-12-05T19:16:39.900Z",
   "items": [
     {
       "buildTags": [],
       "carId": "1982-porsche-911-turbo-3-3",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-5e10d30c72",
+      "lapRefs": [
+        {
+          "time": "1:01.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:01.6 善用循迹刹车",
+      "metaRank": 164,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 334,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.545,
+      "surface": "road",
+      "tier": "t2",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-ane3tr"
+    },
+    {
+      "buildTags": [],
+      "carId": "1982-porsche-911-turbo-3-3",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-6a6af00bdf",
+      "lapRefs": [
+        {
+          "time": "1:01.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:01.6 善用循迹刹车",
+      "metaRank": 164,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 334,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.545,
+      "surface": "road",
+      "tier": "t2",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-hokaze"
+    },
+    {
+      "buildTags": [],
+      "carId": "1982-porsche-911-turbo-3-3",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-9aacb563b1",
+      "metaRank": 164,
       "name": "lore accurate johnny silverhand",
       "observations": [
         {
@@ -28,10 +107,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.511,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t2",
+      "tierSource": "meta-table",
       "tunerId": "inayamei"
     }
   ],

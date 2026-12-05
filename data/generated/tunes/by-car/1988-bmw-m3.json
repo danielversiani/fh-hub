@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:57:48.296Z",
+  "generatedAt": "2026-12-05T19:16:39.900Z",
   "items": [
     {
       "buildTags": [],
@@ -111,11 +111,14 @@
     {
       "buildTags": [],
       "carId": "1988-bmw-m3",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-4e8a4c7c7a",
+      "metaRank": 27,
       "name": "Dirt Allround T1+ Sunflower 59.6 A/M",
       "observations": [
         {
@@ -135,20 +138,23 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "zvtcjau"
     },
     {
       "buildTags": [],
       "carId": "1988-bmw-m3",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-69cdb92edd",
+      "metaRank": 27,
       "name": "race/rally",
       "observations": [
         {
@@ -168,10 +174,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "hlundh"
     },
     {
@@ -210,11 +216,14 @@
     {
       "buildTags": [],
       "carId": "1988-bmw-m3",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-8386131902",
+      "metaRank": 27,
       "name": "A dirt V2",
       "observations": [
         {
@@ -234,10 +243,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "icefrice8724"
     },
     {
@@ -276,11 +285,52 @@
     {
       "buildTags": [],
       "carId": "1988-bmw-m3",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-a74ddb95bf",
+      "lapRefs": [
+        {
+          "time": "1:05.7",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:05.7 全段加速快 弯速比较一般 阻力低 后段依旧有力 转向手感一般但是不难控",
+      "metaRank": 27,
+      "name": "A dirt AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 58,
+          "sourceId": "noa-miyako",
+          "tab": "a-dirt"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "dirt",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
+    },
+    {
+      "buildTags": [],
+      "carId": "1988-bmw-m3",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-b25371da0d",
+      "metaRank": 27,
       "name": "A Dirt",
       "observations": [
         {
@@ -300,10 +350,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "kapienpl"
     },
     {
@@ -342,11 +392,14 @@
     {
       "buildTags": [],
       "carId": "1988-bmw-m3",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-d8cf047023",
+      "metaRank": 27,
       "name": "Strong A Dirt",
       "observations": [
         {
@@ -366,10 +419,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "thedannny"
     },
     {

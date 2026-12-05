@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:57:48.296Z",
+  "generatedAt": "2026-12-05T19:16:39.900Z",
   "items": [
     {
       "buildTags": [],
@@ -9,7 +9,7 @@
       "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-75dc0c7f3f",
-      "metaRank": 166,
+      "metaRank": 170,
       "name": "shoot (firecracker)",
       "observations": [
         {
@@ -57,12 +57,12 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 166,
+      "metaRank": 170,
       "name": "A road AWD",
       "observations": [
         {
           "raw": {},
-          "row": 339,
+          "row": 347,
           "sourceId": "noa-miyako",
           "tab": "a-road"
         }
@@ -109,6 +109,44 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "esv-lawrence"
+    },
+    {
+      "buildTags": [],
+      "carId": "1981-bmw-m1",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-fe92abbc10",
+      "lapRefs": [
+        {
+          "time": "1:05.5",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:05.5 全段加速还行 弯速很快 空力不均高速弯有点推 整体很均衡好开",
+      "metaRank": 29,
+      "name": "A dirt AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 62,
+          "sourceId": "noa-miyako",
+          "tab": "a-dirt"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "dirt",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
     }
   ],
   "schemaVersion": 1

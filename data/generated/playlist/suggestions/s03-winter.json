@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:57:48.296Z",
+  "generatedAt": "2026-12-05T19:16:39.900Z",
   "items": [
     {
       "carId": "2014-lamborghini-huracan-lp-610-4",
@@ -677,6 +677,26 @@
       "tuneId": "nc-5557b7e7f7"
     },
     {
+      "carId": "2014-alfa-romeo-4c",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s03-winter--pr-stunt-danger-sign--festival-leap",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.62,
+      "seasonId": "s03-winter",
+      "tuneId": "nc-bd38f513d7"
+    },
+    {
       "carId": "2003-honda-s2000",
       "category": "off-meta",
       "confidence": 0.8,
@@ -717,26 +737,6 @@
       "tuneId": "nc-1d5b7c511c"
     },
     {
-      "carId": "2019-nissan-370z-nismo",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s03-winter--pr-stunt-danger-sign--festival-leap",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.62,
-      "seasonId": "s03-winter",
-      "tuneId": "nc-3312d69d1b"
-    },
-    {
       "carId": "2022-toyota-gr86",
       "category": "purist",
       "confidence": 0.85,
@@ -759,7 +759,7 @@
       "tuneId": "sc-164016935"
     },
     {
-      "carId": "2003-honda-s2000",
+      "carId": "2014-alfa-romeo-4c",
       "category": "purist",
       "confidence": 0.8,
       "eventId": "s03-winter--pr-stunt-danger-sign--festival-leap",
@@ -777,9 +777,9 @@
           "key": "reason.purist"
         }
       ],
-      "score": 0.477,
+      "score": 0.571,
       "seasonId": "s03-winter",
-      "tuneId": "nc-cc0bd42099"
+      "tuneId": "nc-06045293fb"
     },
     {
       "carId": "2022-subaru-brz-forza-edition",

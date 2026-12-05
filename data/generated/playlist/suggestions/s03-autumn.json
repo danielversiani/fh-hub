@@ -1,19 +1,46 @@
 {
-  "generatedAt": "2026-12-04T22:57:48.296Z",
+  "generatedAt": "2026-12-05T19:16:39.900Z",
   "items": [
     {
       "carId": "2014-alfa-romeo-4c",
-      "category": "purist",
-      "confidence": 0.35,
+      "category": "off-meta",
+      "confidence": 0.8,
       "eventId": "s03-autumn--weekly-challenge--do-it-all-dino",
       "needsGamertagSearch": true,
       "origin": "rules",
       "reasons": [
         {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.62,
+      "seasonId": "s03-autumn",
+      "tuneId": "nc-bd38f513d7"
+    },
+    {
+      "carId": "2014-alfa-romeo-4c",
+      "category": "purist",
+      "confidence": 0.8,
+      "eventId": "s03-autumn--weekly-challenge--do-it-all-dino",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tier",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        },
+        {
           "key": "reason.purist"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "seasonId": "s03-autumn",
       "tuneId": "nc-06045293fb"
     },
@@ -35,7 +62,7 @@
       ],
       "score": 0.62,
       "seasonId": "s03-autumn",
-      "tuneId": "nc-581810789c"
+      "tuneId": "nc-1ff909a9c1"
     },
     {
       "carId": "2004-maserati-mc12",

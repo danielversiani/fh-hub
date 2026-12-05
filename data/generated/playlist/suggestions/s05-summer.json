@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:57:48.296Z",
+  "generatedAt": "2026-12-05T19:16:39.900Z",
   "items": [
     {
       "carId": "2005-ford-gt",
@@ -66,6 +66,46 @@
       "score": 0.61,
       "seasonId": "s05-summer",
       "tuneId": "nc-b4d4bd593a"
+    },
+    {
+      "carId": "1995-porsche-911-gt2",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s05-summer--championship--rural-summer",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1.5"
+          }
+        }
+      ],
+      "score": 0.582,
+      "seasonId": "s05-summer",
+      "tuneId": "nc-5447df2f08"
+    },
+    {
+      "carId": "1982-porsche-911-turbo-3-3",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s05-summer--championship--rural-summer",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t2"
+          }
+        }
+      ],
+      "score": 0.545,
+      "seasonId": "s05-summer",
+      "tuneId": "nc-5e10d30c72"
     },
     {
       "carId": "2005-ford-gt",
