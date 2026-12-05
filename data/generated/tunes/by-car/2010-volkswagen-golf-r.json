@@ -1,14 +1,17 @@
 {
-  "generatedAt": "2026-12-04T22:57:48.296Z",
+  "generatedAt": "2026-12-05T10:45:29.176Z",
   "items": [
     {
       "buildTags": [],
       "carId": "2010-volkswagen-golf-r",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-6ad77bdb2f",
+      "metaRank": 113,
       "name": "B road",
       "observations": [
         {
@@ -28,11 +31,95 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "seeyeahboss"
+    },
+    {
+      "buildTags": [],
+      "carId": "2010-volkswagen-golf-r",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-7cb3eb998a",
+      "lapRefs": [
+        {
+          "time": "1:06.1",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:06.1",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 113,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 231,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.582,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "noa-miyako"
+    },
+    {
+      "buildTags": [],
+      "carId": "2010-volkswagen-golf-r",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-ad8afc3473",
+      "lapRefs": [
+        {
+          "time": "1:06.1",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:06.1",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 113,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 231,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.582,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "k1z-bard"
     },
     {
       "buildTags": [],

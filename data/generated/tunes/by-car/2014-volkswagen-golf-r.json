@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:57:48.296Z",
+  "generatedAt": "2026-12-05T10:45:29.176Z",
   "items": [
     {
       "buildTags": [
@@ -83,6 +83,48 @@
     {
       "buildTags": [],
       "carId": "2014-volkswagen-golf-r",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-4e78e2d670",
+      "lapRefs": [
+        {
+          "time": "1:05.8",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:05.8",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 86,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 176,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "k1z-bard"
+    },
+    {
+      "buildTags": [],
+      "carId": "2014-volkswagen-golf-r",
       "categories": [],
       "class": "B",
       "confidence": 0.35,
@@ -148,6 +190,48 @@
       "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "icefrice8724"
+    },
+    {
+      "buildTags": [],
+      "carId": "2014-volkswagen-golf-r",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-ed92d35c3a",
+      "lapRefs": [
+        {
+          "time": "1:05.8",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:05.8",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 86,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 176,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "noa-miyako"
     }
   ],
   "schemaVersion": 1

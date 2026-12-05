@@ -1,6 +1,48 @@
 {
-  "generatedAt": "2026-12-04T22:57:48.296Z",
+  "generatedAt": "2026-12-05T10:45:29.176Z",
   "items": [
+    {
+      "buildTags": [],
+      "carId": "2022-volkswagen-golf-r",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-727cb4f972",
+      "lapRefs": [
+        {
+          "time": "1:06.2",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:06.2",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 112,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 229,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.582,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "noa-miyako"
+    },
     {
       "buildTags": [],
       "carId": "2022-volkswagen-golf-r",
@@ -72,11 +114,27 @@
         "stock-look"
       ],
       "carId": "2022-volkswagen-golf-r",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "nc-f7ec2a385f",
+      "lapRefs": [
+        {
+          "time": "1:06.2",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:06.2",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 112,
       "name": "B Road - Stock Look",
       "observations": [
         {
@@ -96,10 +154,12 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "role": "allround",
+      "score": 0.582,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
       "tunerId": "k1z-bard"
     }
   ],

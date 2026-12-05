@@ -1,14 +1,17 @@
 {
-  "generatedAt": "2026-12-04T22:57:48.296Z",
+  "generatedAt": "2026-12-05T10:45:29.176Z",
   "items": [
     {
       "buildTags": [],
       "carId": "1983-volkswagen-golf-gti",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "FWD",
       "id": "nc-02b34c36e2",
+      "metaRank": 114,
       "name": "B Road/Street V6 (M/C)",
       "observations": [
         {
@@ -28,11 +31,53 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "thedannny"
+    },
+    {
+      "buildTags": [],
+      "carId": "1983-volkswagen-golf-gti",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "FWD",
+      "fromMeta": true,
+      "id": "nc-98656f7b4e",
+      "lapRefs": [
+        {
+          "time": "1:06.3",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:06.3",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 114,
+      "name": "B road FWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 233,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.582,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "noa-miyako"
     },
     {
       "buildTags": [],

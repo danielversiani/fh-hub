@@ -1,6 +1,18 @@
 {
-  "generatedAt": "2026-12-05T01:50:05.339Z",
+  "generatedAt": "2026-12-05T10:45:29.176Z",
   "items": [
+    {
+      "carId": "1980-renault-5-turbo",
+      "class": "A",
+      "date": "2026-12-05",
+      "id": "changelog--noa-miyako|1980-renault-5-turbo|A|dirt--2026-12-05T10:45:29.176Z",
+      "kind": "new-entry",
+      "magnitude": 4,
+      "sourceId": "noa-miyako",
+      "surface": "dirt",
+      "tier": "t1",
+      "tunerIds": []
+    },
     {
       "carId": "1993-porsche-928-gts",
       "class": "B",
@@ -18,6 +30,18 @@
       "class": "B",
       "date": "2026-12-05",
       "id": "changelog--noa-miyako|1993-porsche-968-turbo-s|B|road--2026-12-05T01:50:05.339Z",
+      "kind": "new-entry",
+      "magnitude": 4,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "t1",
+      "tunerIds": []
+    },
+    {
+      "carId": "2014-volkswagen-golf-r",
+      "class": "B",
+      "date": "2026-12-05",
+      "id": "changelog--noa-miyako|2014-volkswagen-golf-r|B|road--2026-12-05T10:45:29.176Z",
       "kind": "new-entry",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -52,10 +76,38 @@
       ]
     },
     {
-      "carId": "2020-audi-rs-3-sedan",
+      "carId": "1993-porsche-968-turbo-s",
       "class": "B",
       "date": "2026-12-05",
       "id": "noa-miyako--updates--13",
+      "kind": "tune-update",
+      "magnitude": 4,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "t1",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
+      "carId": "1993-porsche-928-gts",
+      "class": "B",
+      "date": "2026-12-05",
+      "id": "noa-miyako--updates--15",
+      "kind": "tune-update",
+      "magnitude": 4,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "t1",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
+      "carId": "2020-audi-rs-3-sedan",
+      "class": "B",
+      "date": "2026-12-05",
+      "id": "noa-miyako--updates--23",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -70,7 +122,7 @@
       "carId": "2019-porsche-911-carrera-s",
       "class": "A",
       "date": "2026-12-05",
-      "id": "noa-miyako--updates--19",
+      "id": "noa-miyako--updates--29",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -81,10 +133,25 @@
       ]
     },
     {
+      "carId": "1980-renault-5-turbo",
+      "class": "A",
+      "date": "2026-12-05",
+      "id": "noa-miyako--updates--3",
+      "kind": "tune-update",
+      "magnitude": 4,
+      "sourceId": "noa-miyako",
+      "surface": "dirt",
+      "tier": "t1",
+      "tunerIds": [
+        "caigou-yyy",
+        "sr1-rain"
+      ]
+    },
+    {
       "carId": "2014-porsche-918-spyder",
       "class": "S1",
       "date": "2026-12-05",
-      "id": "noa-miyako--updates--23",
+      "id": "noa-miyako--updates--33",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -98,7 +165,7 @@
       "carId": "2021-mini-john-cooper-works-gp",
       "class": "B",
       "date": "2026-12-05",
-      "id": "noa-miyako--updates--25",
+      "id": "noa-miyako--updates--35",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -114,7 +181,7 @@
       "carId": "2021-mini-john-cooper-works-gp",
       "class": "B",
       "date": "2026-12-05",
-      "id": "noa-miyako--updates--27",
+      "id": "noa-miyako--updates--37",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -125,32 +192,43 @@
       ]
     },
     {
-      "carId": "1993-porsche-968-turbo-s",
+      "carId": "2014-volkswagen-golf-r",
       "class": "B",
       "date": "2026-12-05",
-      "id": "noa-miyako--updates--3",
+      "id": "noa-miyako--updates--7",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tier": "t1",
       "tunerIds": [
-        "noa-miyako"
+        "noa-miyako",
+        "k1z-bard"
       ]
     },
     {
-      "carId": "1993-porsche-928-gts",
+      "carId": "1983-volkswagen-golf-gti",
       "class": "B",
       "date": "2026-12-05",
-      "id": "noa-miyako--updates--5",
-      "kind": "tune-update",
-      "magnitude": 4,
+      "id": "changelog--noa-miyako|1983-volkswagen-golf-gti|B|road--2026-12-05T10:45:29.176Z",
+      "kind": "new-entry",
+      "magnitude": 3,
       "sourceId": "noa-miyako",
       "surface": "road",
-      "tier": "t1",
-      "tunerIds": [
-        "noa-miyako"
-      ]
+      "tier": "t1.5",
+      "tunerIds": []
+    },
+    {
+      "carId": "2010-volkswagen-golf-r",
+      "class": "B",
+      "date": "2026-12-05",
+      "id": "changelog--noa-miyako|2010-volkswagen-golf-r|B|road--2026-12-05T10:45:29.176Z",
+      "kind": "new-entry",
+      "magnitude": 3,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "t1.5",
+      "tunerIds": []
     },
     {
       "carId": "2015-audi-s1",
@@ -165,7 +243,19 @@
       "tunerIds": []
     },
     {
-      "carId": "2011-audi-rs-3-sportback",
+      "carId": "2022-volkswagen-golf-r",
+      "class": "B",
+      "date": "2026-12-05",
+      "id": "changelog--noa-miyako|2022-volkswagen-golf-r|B|road--2026-12-05T10:45:29.176Z",
+      "kind": "new-entry",
+      "magnitude": 3,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "t1.5",
+      "tunerIds": []
+    },
+    {
+      "carId": "1983-volkswagen-golf-gti",
       "class": "B",
       "date": "2026-12-05",
       "id": "noa-miyako--updates--11",
@@ -179,7 +269,7 @@
       ]
     },
     {
-      "carId": "1980-renault-5-turbo",
+      "carId": "1991-peugeot-205-rallye",
       "class": "B",
       "date": "2026-12-05",
       "id": "noa-miyako--updates--17",
@@ -193,10 +283,52 @@
       ]
     },
     {
+      "carId": "2015-audi-s1",
+      "class": "B",
+      "date": "2026-12-05",
+      "id": "noa-miyako--updates--19",
+      "kind": "tune-update",
+      "magnitude": 3,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "t1.5",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
+      "carId": "2011-audi-rs-3-sportback",
+      "class": "B",
+      "date": "2026-12-05",
+      "id": "noa-miyako--updates--21",
+      "kind": "tune-update",
+      "magnitude": 3,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "t1.5",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
+      "carId": "1980-renault-5-turbo",
+      "class": "B",
+      "date": "2026-12-05",
+      "id": "noa-miyako--updates--27",
+      "kind": "tune-update",
+      "magnitude": 3,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "t1.5",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
       "carId": "2014-porsche-918-spyder",
       "class": "A",
       "date": "2026-12-05",
-      "id": "noa-miyako--updates--21",
+      "id": "noa-miyako--updates--31",
       "kind": "tune-update",
       "magnitude": 3,
       "sourceId": "noa-miyako",
@@ -207,21 +339,22 @@
       ]
     },
     {
-      "carId": "1991-peugeot-205-rallye",
+      "carId": "2022-volkswagen-golf-r",
       "class": "B",
       "date": "2026-12-05",
-      "id": "noa-miyako--updates--7",
+      "id": "noa-miyako--updates--5",
       "kind": "tune-update",
       "magnitude": 3,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tier": "t1.5",
       "tunerIds": [
-        "noa-miyako"
+        "noa-miyako",
+        "k1z-bard"
       ]
     },
     {
-      "carId": "2015-audi-s1",
+      "carId": "2010-volkswagen-golf-r",
       "class": "B",
       "date": "2026-12-05",
       "id": "noa-miyako--updates--9",
@@ -231,14 +364,15 @@
       "surface": "road",
       "tier": "t1.5",
       "tunerIds": [
-        "noa-miyako"
+        "noa-miyako",
+        "k1z-bard"
       ]
     },
     {
       "carId": "1999-ford-racing-puma",
       "class": "B",
       "date": "2026-12-05",
-      "id": "noa-miyako--updates--15",
+      "id": "noa-miyako--updates--25",
       "kind": "tune-update",
       "magnitude": 2,
       "sourceId": "noa-miyako",
@@ -1306,7 +1440,7 @@
       "carId": "1973-nissan-skyline-h-t-2000gt-r",
       "class": "B",
       "date": "2026-12-04",
-      "id": "noa-miyako--updates--29",
+      "id": "noa-miyako--updates--39",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -1320,7 +1454,7 @@
       "carId": "1971-nissan-skyline-2000gt-r",
       "class": "B",
       "date": "2026-12-04",
-      "id": "noa-miyako--updates--31",
+      "id": "noa-miyako--updates--41",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -1334,7 +1468,7 @@
       "carId": "1983-nissan-skyline-2000-turbo-rs",
       "class": "B",
       "date": "2026-12-04",
-      "id": "noa-miyako--updates--33",
+      "id": "noa-miyako--updates--43",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -1348,7 +1482,7 @@
       "carId": "1989-nissan-silvia-ks",
       "class": "A",
       "date": "2026-12-04",
-      "id": "noa-miyako--updates--35",
+      "id": "noa-miyako--updates--45",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -1362,7 +1496,7 @@
       "carId": "2014-bmw-m4-coupe",
       "class": "A",
       "date": "2026-12-04",
-      "id": "noa-miyako--updates--39",
+      "id": "noa-miyako--updates--49",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -1377,7 +1511,7 @@
       "carId": "2010-audi-tt-rs-coupe",
       "class": "B",
       "date": "2026-12-04",
-      "id": "noa-miyako--updates--41",
+      "id": "noa-miyako--updates--51",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -1392,7 +1526,7 @@
       "carId": "2020-hyundai-i30-n",
       "class": "B",
       "date": "2026-12-04",
-      "id": "noa-miyako--updates--47",
+      "id": "noa-miyako--updates--57",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -1407,7 +1541,7 @@
       "carId": "1983-volvo-242-turbo-evolution",
       "class": "B",
       "date": "2026-12-04",
-      "id": "noa-miyako--updates--49",
+      "id": "noa-miyako--updates--59",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -1421,7 +1555,7 @@
       "carId": "2023-ford-fiesta-st",
       "class": "B",
       "date": "2026-12-04",
-      "id": "noa-miyako--updates--51",
+      "id": "noa-miyako--updates--61",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -1435,138 +1569,12 @@
       "carId": "1992-ford-escort-rs-cosworth",
       "class": "B",
       "date": "2026-12-04",
-      "id": "noa-miyako--updates--53",
+      "id": "noa-miyako--updates--63",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tier": "t1",
-      "tunerIds": [
-        "noa-miyako"
-      ]
-    },
-    {
-      "carId": "1980-renault-5-turbo",
-      "class": "B",
-      "date": "2026-12-04",
-      "id": "changelog--noa-miyako|1980-renault-5-turbo|B|road--2026-12-04T20:56:04.788Z",
-      "kind": "new-entry",
-      "magnitude": 3,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t1.5",
-      "tunerIds": []
-    },
-    {
-      "carId": "1986-mazda-trmnl-racing-rx-7",
-      "class": "A",
-      "date": "2026-12-04",
-      "id": "changelog--noa-miyako|1986-mazda-trmnl-racing-rx-7|A|road--2026-12-04T09:42:53.620Z",
-      "kind": "new-entry",
-      "magnitude": 3,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t1.5",
-      "tunerIds": []
-    },
-    {
-      "carId": "1991-peugeot-205-rallye",
-      "class": "B",
-      "date": "2026-12-04",
-      "id": "changelog--noa-miyako|1991-peugeot-205-rallye|B|road--2026-12-04T22:57:48.296Z",
-      "kind": "new-entry",
-      "magnitude": 3,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t1.5",
-      "tunerIds": []
-    },
-    {
-      "carId": "2011-audi-rs-3-sportback",
-      "class": "B",
-      "date": "2026-12-04",
-      "id": "changelog--noa-miyako|2011-audi-rs-3-sportback|B|road--2026-12-04T22:57:48.296Z",
-      "kind": "new-entry",
-      "magnitude": 3,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t1.5",
-      "tunerIds": []
-    },
-    {
-      "carId": "2012-mini-john-cooper-works-gp",
-      "class": "B",
-      "date": "2026-12-04",
-      "id": "changelog--noa-miyako|2012-mini-john-cooper-works-gp|B|road--2026-12-04T09:42:53.620Z",
-      "kind": "new-entry",
-      "magnitude": 3,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t1.5",
-      "tunerIds": []
-    },
-    {
-      "carId": "2014-porsche-918-spyder",
-      "class": "A",
-      "date": "2026-12-04",
-      "id": "changelog--noa-miyako|2014-porsche-918-spyder|A|road--2026-12-04T18:22:27.321Z",
-      "kind": "new-entry",
-      "magnitude": 3,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t1.5",
-      "tunerIds": []
-    },
-    {
-      "carId": "2019-subaru-sti-s209",
-      "class": "A",
-      "date": "2026-12-04",
-      "id": "changelog--noa-miyako|2019-subaru-sti-s209|A|dirt--2026-12-04T11:44:19.667Z",
-      "kind": "new-entry",
-      "magnitude": 3,
-      "sourceId": "noa-miyako",
-      "surface": "dirt",
-      "tier": "t1.5",
-      "tunerIds": []
-    },
-    {
-      "carId": "2009-bmw-m5",
-      "class": "A",
-      "date": "2026-12-04",
-      "id": "noa-miyako--updates--37",
-      "kind": "tune-update",
-      "magnitude": 3,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t1.5",
-      "tunerIds": [
-        "msr-hokaze"
-      ]
-    },
-    {
-      "carId": "2019-subaru-sti-s209",
-      "class": "A",
-      "date": "2026-12-04",
-      "id": "noa-miyako--updates--43",
-      "kind": "tune-update",
-      "magnitude": 3,
-      "sourceId": "noa-miyako",
-      "surface": "dirt",
-      "tier": "t1.5",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "2012-mini-john-cooper-works-gp",
-      "class": "B",
-      "date": "2026-12-04",
-      "id": "noa-miyako--updates--45",
-      "kind": "tune-update",
-      "magnitude": 3,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t1.5",
       "tunerIds": [
         "noa-miyako"
       ]
