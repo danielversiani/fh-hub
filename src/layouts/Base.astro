@@ -47,7 +47,8 @@ const structured =
       }
     : undefined;
 const other = otherLocale(locale);
-// Section, its page, and other paths that belong to it (the 3D tracks are a Lab prototype).
+// Section, its page, and other paths that belong to it (the 3D tracks are a Lab prototype; the
+// Windows app has its own section, though the Lab still links to it).
 const nav: [MessageKey, string, string[]?][] = [
   ['nav.playlist', '/playlist/'],
   ['nav.tunes', '/tunes/'],
@@ -55,7 +56,8 @@ const nav: [MessageKey, string, string[]?][] = [
   ['nav.tuners', '/tuners/'],
   // Guides show in the menu once one is live (drafts only in development).
   ...(loadGuides(locale).length ? [['nav.guides', '/guides/'] as [MessageKey, string]] : []),
-  ['nav.lab', '/lab/', ['/tracks/', '/app/']],
+  ['nav.app', '/app/'],
+  ['nav.lab', '/lab/', ['/tracks/']],
 ];
 const current = Astro.url.pathname;
 // The live Festival Playlist season tints the whole site (see styles/global.css).

@@ -561,6 +561,23 @@ O jogador não precisa instalar nada: o app roda no .NET Framework 4.8, que vem 
 
 A CI (`.github/workflows/app.yml`) roda os testes e gera os dois `.exe` (público e Colaborador) como artefato a cada mudança em `app/`. Uma marca `app-v<versão>` publica também a release do GitHub com os dois. A versão fica em `Directory.Build.props` (`VersionPrefix` e `VersionSuffix`), e a página do site a mostra.
 
+### Imagens da página do app
+
+As imagens da página `/app/` do site (`public/app/shots/<idioma>/<nome>.webp`) são recortes das imagens do `--preview` e do `--preview-3d`, uma vez com `--lang pt` e outra com `--lang en`. Em 2026-12-05, a pasta de voltas foi uma cópia só com voltas de carros que o app sabe nomear, com uma pasta `-imported` vazia ao lado, para a lista e a análise mostrarem a pista e o carro. Ao trocar uma imagem, atualize o tamanho dela em `src/lib/app-shots.ts`.
+
+| Imagem | De onde vem |
+|---|---|
+| `hero` | `overlay-1080p.png` inteira |
+| `delta` | `deltabar-looks.png`, só o primeiro visual (de dia), sem a legenda |
+| `ghost` | `minimap-ghosts.png`, sem as legendas |
+| `speedo` | `speedo-accelerating.png` inteira |
+| `inputs` | cinco caixas de `box-models.png` (pedais em gráfico, volante, pneus, saindo de traseira, saindo de frente) sobre o fundo de `overlay-1080p.png` |
+| `tunes` | as caixas de notas e de tunes de `overlay-1080p.png`, lado a lado |
+| `races` | o formato "A" de `races-models.png` |
+| `analysis` | `analysis-cars.png` do `--preview-3d` |
+| `share`, `pad`, `home`, `custom` | `main-laps.png`, `main-pad.png`, `main-home.png` e `main-layout.png` |
+| `obs` | `obs-frame.png` |
+
 ### Estrutura
 
 ```text

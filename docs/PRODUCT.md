@@ -127,7 +127,7 @@ Ver [ADR-0019](adr/0019-mundo-animado-e-modo-pista.md).
 Seção de protótipos (`/lab/`, "Lab" no menu), pedida pelo dono para mostrar ideias em construção e colher opiniões antes de elas ficarem prontas.
 - **Aviso de WIP:** a página do Lab e cada página de protótipo dizem que é trabalho em andamento, com medidas aproximadas e possíveis erros.
 - **Opinião:** o botão "Dar opinião" abre uma issue no GitHub com o título já começado (`[Lab] …`); o canal é o mesmo dos pedidos de remoção (`FEEDBACK_URL` em `src/lib/site.ts`) e exige uma conta gratuita.
-- **App para Windows (beta, 2026-11-30):** a página `/app/` com o download também conta como parte do Lab no menu ([§5.7](#57-app-forza-paddock-para-windows-2026-11-26)).
+- **App para Windows (beta, 2026-11-30):** a página `/app/` com o download contava como parte do Lab no menu. Desde 2026-12-05 ela tem aba própria, "App", e o Lab continua com um cartão que leva a ela ([§5.7](#57-app-forza-paddock-para-windows-2026-11-26)).
 - **Primeiro projeto: pistas em 3D** ([ADR-0021](adr/0021-pistas-pela-telemetria.md)). Cada pista entra no Lab quando o dono a libera (`published: true`); a primeira foi a Irokawa Circuit. As páginas das pistas ficam em `/tracks/<rota>/` e contam como parte do Lab no menu.
 - **Saída do Lab:** quando um protótipo amadurece, ele ganha lugar próprio no site e perde o aviso.
 
@@ -155,6 +155,8 @@ Ver [ADR-0025](adr/0025-app-de-overlays-no-jogo.md). É uma funcionalidade nova:
   - **Também desde 2026-12-04:** o jogador exporta uma volta num arquivo e outro jogador importa, para comparar na análise 3D e usar como referência da barra de delta. O app não envia nada: o arquivo vai como o jogador quiser.
 - **Minimapa do fantasma (2026-12-04, [ADR-0029](adr/0029-fantasma-minimapa-e-setores.md)):** a pista inteira vista de cima, com o fantasma em roxo, os três setores pintados conforme o jogador anda (verde, vermelho e magenta para o melhor da sessão), os tempos e o possível melhor. O radar de antes continua como o modelo "De perto".
 - **Controles (2026-12-03 e 2026-12-04):** o app sente a pista no controle pela telemetria: nos gatilhos adaptativos e na vibração do DualSense ([ADR-0026](adr/0026-gatilhos-e-vibracao-do-dualsense.md)) e nos quatro motores do controle Xbox e do Elite Série 2 ([ADR-0028](adr/0028-vibracao-do-controle-xbox.md)): travada e ABS, patinagem, aviso de troca no ponto ideal, zebras do lado certo e batidas.
+- **Página do app no site (2026-12-05):** `/app/` (e `/en/app/`), com aba própria no menu. Pedido do dono: uma apresentação "no estilo" da página do FH Companion, com a identidade do site e uma pegada mais editorial, explicando cada funcionalidade com exemplos. A página abre com um layout de exemplo e quatro destaques (grátis, no PC, só dados oficiais, sem instalar). Depois vêm quatro capítulos: na pista, nos menus, depois da corrida e além da tela. Cada funcionalidade diz o problema que resolve e o que o app faz, com uma imagem e uma legenda. A página termina com como ligar, o que o app lê, as perguntas mais comuns e o download.
+  - **As imagens** são do próprio app, tiradas com o `--preview`. As voltas da análise e da lista são voltas reais do dono, só de carros que o app sabe nomear. As caixas de tunes, corridas e pedais usam os dados de demonstração do app, e a legenda diz isso. Nenhuma imagem é do jogo.
 - **Só PC por enquanto,** com o jogo em janela sem bordas. Uma segunda tela para o console fica para depois.
 
 ## 6. Fases
