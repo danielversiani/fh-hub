@@ -59,6 +59,13 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - 2026-11-22: **Traçado otimizado da Shirakawa na T4 e na T7**, a partir do desenho do dono ([ADR-0023](docs/adr/0023-esbocos-de-pista-pelo-mapa.md)): nas duas curvas, a linha vem encostada no lado de fora e vira só no começo da curva, em vez de cruzar cedo e colar no lado de dentro. A saída da T4 é a mesma do "curva a curva". Na T7, ela atravessa a T6 para a direita, segue o muro e faz o ápice na borda do asfalto. A dica da curva 4 no guia ganhou essa orientação.
 
 ### Alterado
+- 2026-12-05: **Página do app com um texto mais direto** (o dono achou que a página tinha *"uma pegada meio 'apologetic'"*): a página passa a dizer o que o app faz, e não o que ele deixa de fazer.
+  - A faixa de destaques mostra: grátis, a telemetria oficial (60 vezes por segundo), 14 velocímetros e 3 fantasmas por pista.
+  - "O que o app lê e o que ele nunca faz" vira "Como ele funciona", com um parágrafo só.
+  - O passo 2 da instalação, o fim da página e "O problema" de cada função ficam com uma frase cada.
+  - As perguntas vão de 6 para 4. Sai "É um app oficial?", que o rodapé já responde, e sai a do aviso do Windows, que está no passo 2. "O app mexe no jogo?" vira "É seguro usar?".
+  - O tamanho do download passa a "cerca de 3 MB", como na beta 3.
+  - As imagens e as legendas delas, com o selo "Exemplo", ficam até os vídeos do jogo chegarem.
 - 2026-12-05: **Página do app e aba "App" no menu** (pedido do dono: *"uma página de apresentação do app [...] explicando direitinho cada funcionalidade e o problema que ela visa solucionar"*; [ADR-0025](docs/adr/0025-app-de-overlays-no-jogo.md)): a `/app/` vira uma apresentação em capítulos (na pista, nos menus, depois da corrida, além da tela). Cada funcionalidade diz o problema que resolve e o que o app faz, com uma imagem tirada do próprio app (`public/app/shots/<idioma>/`, tamanhos em `src/lib/app-shots.ts`). As voltas mostradas são voltas reais; as caixas de tunes, corridas e pedais usam os dados de demonstração do app, e a legenda avisa. O app sai de dentro do Lab no menu e ganha a aba "App"; o Lab mantém o cartão que leva a ela.
 - 2026-12-04: **App: minimapa maior, com zoom e seguindo o carro** (pedidos do dono, que achou o mapa pequeno, os tempos difíceis de ler e a bolinha do fantasma grande demais):
   - **o mapa maior** na caixa. Com "Girar a pista para caber maior" (ligada), a pista inteira gira uma vez para o ângulo em que fica maior;
