@@ -1,16 +1,61 @@
 {
-  "generatedAt": "2026-12-04T22:57:48.296Z",
+  "generatedAt": "2026-12-05T01:50:05.339Z",
   "items": [
+    {
+      "buildTags": [],
+      "carId": "2020-audi-rs-3-sedan",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-42d425dc11",
+      "lapRefs": [
+        {
+          "time": "1:05.7",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:05.7",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 34,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 72,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "noa-miyako"
+    },
     {
       "buildTags": [
         "stock-look"
       ],
       "carId": "2020-audi-rs-3-sedan",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-6a55c7bb84",
+      "metaRank": 34,
       "name": "A3 1.8 TFSI V1.1 | B 600 Road Stock Look | 1:06.3 Shirakawa",
       "observations": [
         {
@@ -30,10 +75,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "saeenu"
     },
     {
@@ -70,6 +115,48 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "ver-korben"
+    },
+    {
+      "buildTags": [],
+      "carId": "2020-audi-rs-3-sedan",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-a5ca634c0a",
+      "lapRefs": [
+        {
+          "time": "1:05.7",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:05.7",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 34,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 72,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "k1z-bard"
     }
   ],
   "schemaVersion": 1

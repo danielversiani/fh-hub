@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:57:48.296Z",
+  "generatedAt": "2026-12-05T01:50:05.339Z",
   "items": [
     {
       "buildTags": [],
@@ -82,11 +82,14 @@
     {
       "buildTags": [],
       "carId": "2015-audi-s1",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-4fc5e5d862",
+      "metaRank": 86,
       "name": "pure",
       "observations": [
         {
@@ -106,11 +109,53 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "ams-carver"
+    },
+    {
+      "buildTags": [],
+      "carId": "2015-audi-s1",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-be5742b7cb",
+      "lapRefs": [
+        {
+          "time": "1:06.3",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:06.3",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 86,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 177,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.582,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "noa-miyako"
     }
   ],
   "schemaVersion": 1

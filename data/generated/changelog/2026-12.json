@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:57:48.296Z",
+  "generatedAt": "2026-12-05T01:50:05.339Z",
   "items": [
     {
       "at": "2026-12-01T02:10:30.458Z",
@@ -3996,6 +3996,123 @@
       "kind": "removed",
       "sourceId": "kleis",
       "surface": "dirt"
+    },
+    {
+      "after": "t1",
+      "at": "2026-12-05T01:50:05.339Z",
+      "carId": "1993-porsche-928-gts",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|1993-porsche-928-gts|B|road",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "t1",
+      "at": "2026-12-05T01:50:05.339Z",
+      "carId": "1993-porsche-968-turbo-s",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|1993-porsche-968-turbo-s|B|road",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "t1.5",
+      "at": "2026-12-05T01:50:05.339Z",
+      "carId": "2015-audi-s1",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|2015-audi-s1|B|road",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "t1",
+      "at": "2026-12-05T01:50:05.339Z",
+      "carId": "2020-audi-rs-3-sedan",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|2020-audi-rs-3-sedan|B|road",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2026-12-05T01:50:05.339Z",
+      "carId": "2020-audi-rs-3-sedan",
+      "class": "B",
+      "entity": {
+        "id": "nc-42d425dc11",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2026-12-05T01:50:05.339Z",
+      "carId": "1993-porsche-928-gts",
+      "class": "B",
+      "entity": {
+        "id": "nc-7873ff0755",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2026-12-05T01:50:05.339Z",
+      "carId": "1993-porsche-968-turbo-s",
+      "class": "B",
+      "entity": {
+        "id": "nc-a21a6af011",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2026-12-05T01:50:05.339Z",
+      "carId": "2020-audi-rs-3-sedan",
+      "class": "B",
+      "entity": {
+        "id": "nc-a5ca634c0a",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2026-12-05T01:50:05.339Z",
+      "carId": "2015-audi-s1",
+      "class": "B",
+      "entity": {
+        "id": "nc-be5742b7cb",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
     }
   ],
   "schemaVersion": 1

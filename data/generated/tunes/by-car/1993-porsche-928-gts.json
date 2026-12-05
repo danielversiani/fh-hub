@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:57:48.296Z",
+  "generatedAt": "2026-12-05T01:50:05.339Z",
   "items": [
     {
       "buildTags": [],
@@ -33,6 +33,48 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "icefrice8724"
+    },
+    {
+      "buildTags": [],
+      "carId": "1993-porsche-928-gts",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-7873ff0755",
+      "lapRefs": [
+        {
+          "time": "1:05.4",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:05.4",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 75,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 154,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "noa-miyako"
     },
     {
       "buildTags": [],
