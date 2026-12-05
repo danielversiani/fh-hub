@@ -32,6 +32,9 @@ export const MICROSOFT_RULES_URL = 'https://www.xbox.com/en-US/developers/rules'
 export const APP_REPO_URL = 'https://github.com/danielversiani/fh-hub';
 export const APP_DOWNLOAD_URL = `${APP_REPO_URL}/releases/latest/download/ForzaPaddock.exe`;
 export const APP_SOURCE_URL = `${APP_REPO_URL}/tree/main/app`;
+/** The code's licence (ADR-0032): PolyForm Noncommercial 1.0.0; own texts and images are reserved. */
+export const LICENSE_URL = `${APP_REPO_URL}/blob/main/LICENSE.md`;
+export const POLYFORM_NC_URL = 'https://polyformproject.org/licenses/noncommercial/1.0.0';
 /**
  * The collaborators' edition and its page, which only invited people get (ADR-0021 step 5). The
  * page is left out of the menu, the sitemap, llms.txt and search results; sending laps still

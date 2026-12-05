@@ -36,13 +36,27 @@ const tone = { granted: 'text-ok', public: 'text-text', 'not-required': 'text-mu
 
   <div class="mt-8 grid max-w-3xl gap-8">
     {text.sections.map((section) => (
-      <section id={section.id}>
+      <section id={section.id} class="scroll-mt-48 sm:scroll-mt-24">
         <h2 class="surface-divider">
           <span>{section.title}</span>
         </h2>
         {section.paragraphs.map((p) => (
           <p class="mt-3 leading-relaxed">{p}</p>
         ))}
+        {section.links && (
+          <p class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+            {section.links.map((link) => (
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener"
+                class="text-accent hover:text-text"
+              >
+                {link.label} ▸
+              </a>
+            ))}
+          </p>
+        )}
       </section>
     ))}
 

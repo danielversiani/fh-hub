@@ -37,6 +37,8 @@
   - `chore(data): sync gbr-ozzy, k1z-gray` (bot)
   - `feat(curation): weekly suggestions s07-summer` (rotina da IA)
 
+- **Licença das contribuições:** ao abrir um PR, você licencia o que mandou nos mesmos termos do código, a [PolyForm Noncommercial 1.0.0](LICENSE.md) ([ADR-0032](docs/adr/0032-licenca-polyform-noncommercial.md)). Textos e imagens para o site, como guias, só entram com o acordo do dono, porque ficam com todos os direitos reservados.
+
 ## Checklist do Pull Request
 
 - [ ] Testes adicionados ou atualizados (adaptador novo ⇒ fixture + teste).

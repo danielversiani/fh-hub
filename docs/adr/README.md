@@ -38,6 +38,7 @@ Eles explicam o *porquê* do projeto ser como é. Ver [ADR-0001](0001-registrar-
 | [0029](0029-fantasma-minimapa-e-setores.md) | O fantasma em todos os overlays, o minimapa e os setores | Aceita |
 | [0030](0030-overlay-de-proximas-corridas.md) | O overlay de próximas corridas | Aceita |
 | [0031](0031-secao-de-setores-e-fantasmas.md) | Uma seção do LABS para setores, consistência e fantasmas | Proposta |
+| [0032](0032-licenca-polyform-noncommercial.md) | A licença do projeto: código não comercial, textos e imagens reservados | Aceita |
 
 ## Como escrever um novo ADR
 
