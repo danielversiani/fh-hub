@@ -2,6 +2,7 @@
 import { t, type Locale } from '../i18n';
 import Base from '../layouts/Base.astro';
 import { appVersion } from '../lib/app';
+import { APP_SHOTS, type AppShotId } from '../lib/app-shots';
 import { APP_DOWNLOAD_URL, APP_SOURCE_URL, labFeedbackUrl } from '../lib/site';
 
 interface Props {
@@ -9,29 +10,32 @@ interface Props {
 }
 
 /**
- * The Windows app's page (ADR-0025): what it does, the download (the latest GitHub release) and
- * how to set it up. A Paddock Lab project while it is in beta.
+ * The Windows app's page (ADR-0025), with its own place in the menu: each feature with the problem
+ * it solves and a picture made from the app itself, then the download, the setup and the questions.
  */
 const { locale } = Astro.props;
 const version = appVersion().replace('-beta.', ' beta ');
+const shot = (id: AppShotId) => ({
+  src: `/app/shots/${locale}/${id}.webp`,
+  ...APP_SHOTS[locale][id],
+});
+
+const chapters = [
+  { id: 'track', n: '01', features: ['delta', 'ghost', 'speedo', 'inputs'] },
+  { id: 'menus', n: '02', features: ['tunes', 'races'] },
+  { id: 'after', n: '03', features: ['analysis', 'share'] },
+] as const;
+const extras = ['custom', 'pad', 'obs', 'home'] as const;
+const toc = [...chapters.map(({ id, n }) => ({ id, n })), { id: 'more', n: '04' }] as const;
+const stats = ['free', 'local', 'official', 'light'] as const;
 const steps = [
   'app.setup.dataOut',
   'app.setup.open',
   'app.setup.preset',
   'app.setup.simhub',
 ] as const;
-const features = [
-  'app.features.speedo',
-  'app.features.delta',
-  'app.features.inputs',
-  'app.features.tunes',
-  'app.features.races',
-  'app.features.analysis',
-  'app.features.obs',
-  'app.features.pad',
-  'app.features.home',
-  'app.features.language',
-] as const;
+const faq = ['official', 'safe', 'console', 'warning', 'simhub', 'data'] as const;
+const hero = shot('hero');
 ---
 
 <Base
@@ -40,17 +44,225 @@ const features = [
   title={t(locale, 'app.title')}
   description={t(locale, 'app.description')}
 >
-  <p class="eyebrow text-season">{t(locale, 'app.kicker')}</p>
-  <h1 class="display mt-2 text-4xl sm:text-5xl">{t(locale, 'app.title')}</h1>
-  <p class="mt-4 max-w-3xl text-muted">{t(locale, 'app.lead')}</p>
+  <section class="grid items-center gap-10 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <p class="eyebrow text-season">{t(locale, 'app.hero.kicker')}</p>
+      <h1 class="display mt-3 text-5xl xl:text-6xl">
+        {t(locale, 'app.hero.title')}
+        <span class="block text-accent">{t(locale, 'app.hero.titleAccent')}</span>
+      </h1>
+      <p class="mt-5 text-lg leading-relaxed text-muted">{t(locale, 'app.hero.lead')}</p>
+      <p class="mt-7 flex flex-wrap items-center gap-3">
+        <a href={APP_DOWNLOAD_URL} class="btn-accent" data-download="app">
+          {t(locale, 'app.download')}
+        </a>
+        <a href="#track" class="btn-accent btn-secondary">
+          {t(locale, 'app.hero.how')} ▾
+        </a>
+      </p>
+      <p class="mt-3 text-xs text-muted">{t(locale, 'app.downloadNote', { version })}</p>
+    </div>
+    <figure class="lg:col-span-7">
+      <a href={hero.src} target="_blank" rel="noopener" title={t(locale, 'app.shot.zoom')}>
+        <img
+          src={hero.src}
+          width={hero.w}
+          height={hero.h}
+          alt={t(locale, 'app.hero.shotAlt')}
+          fetchpriority="high"
+          class="shot"
+        />
+      </a>
+      <figcaption class="mt-3 text-xs leading-relaxed text-muted">
+        <span class="label mr-2 text-accent">{t(locale, 'app.shot.example')}</span>
+        {t(locale, 'app.shot.hero')}
+      </figcaption>
+    </figure>
+  </section>
 
-  <div
-    class="card mt-6 flex max-w-3xl flex-col gap-3 p-5"
-    style="border-left: 4px solid var(--color-accent)"
-  >
-    <p class="flex flex-wrap items-center gap-x-4 gap-y-3">
+  <ul class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    {stats.map((id) => (
+      <li class="stat pt-4">
+        <p class="display text-2xl">{t(locale, `app.stats.${id}`)}</p>
+        <p class="mt-1 text-sm leading-relaxed text-muted">{t(locale, `app.stats.${id}Text`)}</p>
+      </li>
+    ))}
+  </ul>
+
+  <section class="mt-20 grid gap-10 lg:grid-cols-12">
+    <div class="lg:col-span-4">
+      <h2 class="surface-divider">
+        <span>{t(locale, 'app.why.title')}</span>
+      </h2>
+      <p class="label mt-6">{t(locale, 'app.toc')}</p>
+      <ol class="mt-2 flex flex-col">
+        {toc.map(({ id, n }) => (
+          <li>
+            <a href={`#${id}`} class="toc-link flex items-baseline gap-3 py-2">
+              <span class="display text-accent">{n}</span>
+              <span class="display text-lg">{t(locale, `app.chapter.${id}`)}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <p class="lead-rule text-xl leading-relaxed sm:text-2xl lg:col-span-8">
+      {t(locale, 'app.why.text')}
+    </p>
+  </section>
+
+  {chapters.map((chapter) => (
+    <section id={chapter.id} class="chapter mt-24">
+      <header class="flex flex-wrap items-end gap-x-6 gap-y-2">
+        <span class="chapter-number" aria-hidden="true">
+          {chapter.n}
+        </span>
+        <div class="pb-2">
+          <h2 class="display text-4xl sm:text-5xl">{t(locale, `app.chapter.${chapter.id}`)}</h2>
+          <p class="mt-2 text-muted">{t(locale, `app.chapter.${chapter.id}Text`)}</p>
+        </div>
+      </header>
+      {chapter.features.map((id, i) => {
+        const s = shot(id);
+        return (
+          <article class="mt-14 grid items-start gap-8 lg:grid-cols-12">
+            <div class:list={['lg:col-span-5', i % 2 === 1 && 'lg:order-last']}>
+              <h3 class="display text-3xl">{t(locale, `app.f.${id}.title`)}</h3>
+              <p class="label mt-5">{t(locale, 'app.problem')}</p>
+              <p class="mt-1 leading-relaxed text-muted">{t(locale, `app.f.${id}.problem`)}</p>
+              <p class="eyebrow mt-5 text-accent">{t(locale, 'app.solution')}</p>
+              <p class="mt-1 leading-relaxed">{t(locale, `app.f.${id}.solution`)}</p>
+            </div>
+            <figure class="lg:col-span-7">
+              <a href={s.src} target="_blank" rel="noopener" title={t(locale, 'app.shot.zoom')}>
+                <img
+                  src={s.src}
+                  width={s.w}
+                  height={s.h}
+                  alt={t(locale, `app.f.${id}.title`)}
+                  loading="lazy"
+                  decoding="async"
+                  class="shot"
+                />
+              </a>
+              <figcaption class="mt-3 text-xs leading-relaxed text-muted">
+                <span class="label mr-2 text-accent">{t(locale, 'app.shot.example')}</span>
+                {t(locale, `app.shot.${id}`)}
+              </figcaption>
+            </figure>
+          </article>
+        );
+      })}
+    </section>
+  ))}
+
+  <section id="more" class="chapter mt-24">
+    <header class="flex flex-wrap items-end gap-x-6 gap-y-2">
+      <span class="chapter-number" aria-hidden="true">
+        04
+      </span>
+      <div class="pb-2">
+        <h2 class="display text-4xl sm:text-5xl">{t(locale, 'app.chapter.more')}</h2>
+        <p class="mt-2 text-muted">{t(locale, 'app.chapter.moreText')}</p>
+      </div>
+    </header>
+    <ul class="mt-10 grid gap-6 md:grid-cols-2">
+      {extras.map((id) => {
+        const s = shot(id);
+        return (
+          <li class="card flex flex-col overflow-hidden">
+            <a
+              href={s.src}
+              target="_blank"
+              rel="noopener"
+              title={t(locale, 'app.shot.zoom')}
+              class="extra-shot flex aspect-[16/9] items-center justify-center border-b border-border p-4"
+            >
+              <img
+                src={s.src}
+                width={s.w}
+                height={s.h}
+                alt={t(locale, `app.f.${id}.title`)}
+                loading="lazy"
+                decoding="async"
+                class="max-h-full w-auto max-w-full"
+              />
+            </a>
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="display text-2xl">{t(locale, `app.f.${id}.title`)}</h3>
+              <p class="mt-2 text-sm leading-relaxed">{t(locale, `app.f.${id}.text`)}</p>
+              <p class="mt-auto pt-3 text-xs leading-relaxed text-muted">
+                <span class="label mr-2 text-accent">{t(locale, 'app.shot.example')}</span>
+                {t(locale, `app.shot.${id}`)}
+              </p>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <section id="setup" class="mt-24">
+    <p class="eyebrow text-season">{t(locale, 'app.setup.kicker')}</p>
+    <h2 class="display mt-2 text-4xl sm:text-5xl">{t(locale, 'app.setup.title')}</h2>
+    <ol class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {steps.map((key, i) => (
+        <li class="card p-5">
+          <span class="display text-3xl text-accent">{i + 1}</span>
+          <p class="mt-2 text-sm leading-relaxed">{t(locale, key)}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="mt-10 grid gap-6 lg:grid-cols-2">
+      <div>
+        <h3 class="surface-divider">
+          <span>{t(locale, 'app.needs.title')}</span>
+        </h3>
+        <ul class="mt-3 flex list-disc flex-col gap-1.5 pl-5 text-sm leading-relaxed">
+          <li>{t(locale, 'app.needs.game')}</li>
+          <li>{t(locale, 'app.needs.windows')}</li>
+          <li>{t(locale, 'app.needs.window')}</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="surface-divider">
+          <span>{t(locale, 'app.privacy.title')}</span>
+        </h3>
+        <p class="mt-3 text-sm leading-relaxed">{t(locale, 'app.privacy.reads')}</p>
+        <p class="mt-2 text-sm leading-relaxed">{t(locale, 'app.privacy.never')}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-20 max-w-4xl">
+    <h2 class="surface-divider">
+      <span>{t(locale, 'app.faq.title')}</span>
+    </h2>
+    <div class="mt-4 flex flex-col gap-3">
+      {faq.map((id) => (
+        <details class="card faq p-4">
+          <summary class="display cursor-pointer text-xl">{t(locale, `app.faq.${id}.q`)}</summary>
+          <p class="mt-3 text-sm leading-relaxed">{t(locale, `app.faq.${id}.a`)}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  {/* `.card` sets every border, so the lime stripe goes inline. */}
+  <section class="card mt-20 p-6 sm:p-8" style="border-left: 4px solid var(--color-accent)">
+    <h2 class="display text-3xl sm:text-4xl">{t(locale, 'app.cta.title')}</h2>
+    <p class="mt-3 max-w-2xl leading-relaxed text-muted">{t(locale, 'app.cta.text')}</p>
+    <p class="mt-6 flex flex-wrap items-center gap-3">
       <a href={APP_DOWNLOAD_URL} class="btn-accent" data-download="app">
         {t(locale, 'app.download')}
+      </a>
+      <a
+        href={labFeedbackUrl('App')}
+        target="_blank"
+        rel="noopener"
+        class="btn-accent btn-secondary"
+      >
+        {t(locale, 'lab.feedback')}
       </a>
       <a
         href={APP_SOURCE_URL}
@@ -61,59 +273,58 @@ const features = [
         {t(locale, 'app.source')} ▸
       </a>
     </p>
-    <p class="text-xs text-muted">{t(locale, 'app.downloadNote', { version })}</p>
-  </div>
-
-  {/* `.card` sets every border, so the warning stripe goes inline. */}
-  <aside class="card mt-4 max-w-3xl p-4" style="border-left: 4px solid var(--color-warn)">
-    <p class="eyebrow text-warn">Beta · {t(locale, 'lab.wipTitle')}</p>
-    <p class="mt-2 text-sm leading-relaxed">{t(locale, 'app.wipText')}</p>
-    <p class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-      <a href={labFeedbackUrl('App')} target="_blank" rel="noopener" class="btn-accent">
-        {t(locale, 'lab.feedback')}
-      </a>
-      <span class="text-xs text-muted">{t(locale, 'lab.feedbackHint')}</span>
+    <p class="mt-3 text-xs text-muted">{t(locale, 'app.downloadNote', { version })}</p>
+    <p class="mt-1 text-xs text-muted">
+      {t(locale, 'lab.feedback')}: {t(locale, 'lab.feedbackHint')}
     </p>
-  </aside>
-
-  <section class="mt-10">
-    <h2 class="surface-divider">
-      <span>{t(locale, 'app.needs.title')}</span>
-    </h2>
-    <ul class="mt-3 flex max-w-3xl list-disc flex-col gap-1.5 pl-5 text-sm leading-relaxed">
-      <li>{t(locale, 'app.needs.game')}</li>
-      <li>{t(locale, 'app.needs.windows')}</li>
-      <li>{t(locale, 'app.needs.window')}</li>
-    </ul>
-  </section>
-
-  <section class="mt-10">
-    <h2 class="surface-divider">
-      <span>{t(locale, 'app.setup.title')}</span>
-    </h2>
-    <ol class="mt-3 flex max-w-3xl list-decimal flex-col gap-1.5 pl-5 text-sm leading-relaxed">
-      {steps.map((key) => (
-        <li>{t(locale, key)}</li>
-      ))}
-    </ol>
-  </section>
-
-  <section class="mt-10">
-    <h2 class="surface-divider">
-      <span>{t(locale, 'app.features.title')}</span>
-    </h2>
-    <ul class="mt-3 flex max-w-3xl list-disc flex-col gap-1.5 pl-5 text-sm leading-relaxed">
-      {features.map((key) => (
-        <li>{t(locale, key)}</li>
-      ))}
-    </ul>
-  </section>
-
-  <section class="mt-10">
-    <h2 class="surface-divider">
-      <span>{t(locale, 'app.privacy.title')}</span>
-    </h2>
-    <p class="mt-3 max-w-3xl text-sm leading-relaxed">{t(locale, 'app.privacy.reads')}</p>
-    <p class="mt-2 max-w-3xl text-sm leading-relaxed">{t(locale, 'app.privacy.never')}</p>
   </section>
 </Base>
+
+<style>
+  .shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 2px;
+    box-shadow: 8px 8px 0 rgb(0 0 0 / 0.55);
+  }
+  .stat {
+    border-top: 2px solid var(--color-accent);
+  }
+  .lead-rule {
+    border-left: 4px solid var(--color-accent);
+    padding-left: 1.25rem;
+  }
+  .toc-link {
+    border-bottom: 1px solid var(--color-border);
+  }
+  .toc-link:hover {
+    color: var(--color-accent);
+  }
+  /* Clear of the sticky menu, which takes two rows on phones. */
+  .chapter {
+    scroll-margin-top: 12rem;
+  }
+  @media (min-width: 640px) {
+    .chapter {
+      scroll-margin-top: 6rem;
+    }
+  }
+  /* The chapter's number, outlined in lime like a race number. */
+  .chapter-number {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(4.5rem, 11vw, 8.5rem);
+    line-height: 0.8;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--color-accent);
+  }
+  .extra-shot {
+    background: var(--color-bg);
+  }
+  .faq summary::marker {
+    color: var(--color-accent);
+  }
+</style>
