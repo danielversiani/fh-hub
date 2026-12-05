@@ -144,6 +144,17 @@ Ver [ADR-0025](adr/0025-app-de-overlays-no-jogo.md). É uma funcionalidade nova:
   Um coach por voz é uma ideia a polir.
 - **Duas versões, as duas com gravador:** na pública, voltas e notas ficam só no PC do jogador; a dos colaboradores manda uma volta ou uma nota escolhida para o dono.
 - **Análise 3D das voltas** (2026-11-26): a pista em 3D com uma "cortina" de telemetria ao longo dela, nos canais pedais, equilíbrio, giro, guinada, pneus dianteiros, pneus traseiros e velocidade (teclas 1 a 7). Compara duas voltas, A em azul e B em laranja, com um cursor que mostra os valores e a diferença de tempo em cada ponto. Primeiro no app; o site pode usar a mesma página depois.
+  - **Desde 2026-12-03:**
+    - fica dentro da janela do app, em LABS;
+    - escolhe as voltas numa caixa que aparece por cima;
+    - dá nome ao circuito pelo formato, com "custom" para as rotas do EventLab;
+    - tem um canal de deslize com limite ajustável;
+    - mostra a telemetria 2D tocando junto, só os últimos segundos, com 30 leituras do Data Out à escolha;
+    - a linha entre o 3D e o 2D se arrasta.
+  - **Desde 2026-12-04:** equilíbrio e pneus ganham um limite como o do deslize, e as batidas aparecem como um ícone laranja no mapa e marcas na linha do tempo.
+  - **Também desde 2026-12-04:** o jogador exporta uma volta num arquivo e outro jogador importa, para comparar na análise 3D e usar como referência da barra de delta. O app não envia nada: o arquivo vai como o jogador quiser.
+- **Minimapa do fantasma (2026-12-04, [ADR-0029](adr/0029-fantasma-minimapa-e-setores.md)):** a pista inteira vista de cima, com o fantasma em roxo, os três setores pintados conforme o jogador anda (verde, vermelho e magenta para o melhor da sessão), os tempos e o possível melhor. O radar de antes continua como o modelo "De perto".
+- **Controles (2026-12-03 e 2026-12-04):** o app sente a pista no controle pela telemetria: nos gatilhos adaptativos e na vibração do DualSense ([ADR-0026](adr/0026-gatilhos-e-vibracao-do-dualsense.md)) e nos quatro motores do controle Xbox e do Elite Série 2 ([ADR-0028](adr/0028-vibracao-do-controle-xbox.md)): travada e ABS, patinagem, aviso de troca no ponto ideal, zebras do lado certo e batidas.
 - **Só PC por enquanto,** com o jogo em janela sem bordas. Uma segunda tela para o console fica para depois.
 
 ## 6. Fases

@@ -21,6 +21,8 @@ namespace ForzaPaddock.App
         public static string Presets => Path.Combine(Root, "presets");
         public static string References => Path.Combine(Root, "references");
         public static string Laps => Path.Combine(Root, "laps");
+        /// <summary>Laps other players exported (kept apart from the player's own).</summary>
+        public static string Imported => Path.Combine(Root, "imported");
         public static string Diagnostics => Path.Combine(Root, "diagnostics");
         public static string Speedometers => Path.Combine(Root, "speedometers");
         public static string Engines => Path.Combine(Root, "engines.json");
@@ -92,6 +94,31 @@ namespace ForzaPaddock.App
 
         /// <summary>The DualSense's live effects (ADR-0026, stage 2): off until the player turns them on.</summary>
         [DataMember(Order = 33)] public ForzaPaddock.Core.Pad.PadFeel? Pad = new ForzaPaddock.Core.Pad.PadFeel();
+
+        /// <summary>How the app's window looks (Settings › Appearance, 2026-12-03): all the player's, the site's look by default.</summary>
+        [DataMember(Order = 34)] public ForzaPaddock.Core.Look.AppLook? Look = new ForzaPaddock.Core.Look.AppLook();
+        /// <summary>The player's names for tracks (custom routes mostly), found again by start and length.</summary>
+        [DataMember(Order = 35)] public List<ForzaPaddock.Core.Telemetry.TrackName>? TrackNames = new List<ForzaPaddock.Core.Telemetry.TrackName>();
+        /// <summary>
+        /// The 3D analysis page's choices (channels, side by side, the 2D readings and slice, the split,
+        /// the slip limit), as the page writes them: it checks them itself when it reads them back.
+        /// </summary>
+        [DataMember(Order = 36)] public string AnalysisPrefs = "";
+
+        /// <summary>The name put on the laps the player exports (optional; empty = none).</summary>
+        [DataMember(Order = 37)] public string ExportName = "";
+
+        /// <summary>The Xbox controller's live effects (ADR-0028): off until the player turns them on.</summary>
+        [DataMember(Order = 38)] public ForzaPaddock.Core.Pad.XboxFeel? Xbox = new ForzaPaddock.Core.Pad.XboxFeel();
+
+        /// <summary>
+        /// The window's X hides the app in the tray instead of closing it (the owner's choice, 2026-12-04:
+        /// off by default; minimising is a normal minimise, and the tray's Exit always closes).
+        /// </summary>
+        [DataMember(Order = 39)] public bool CloseToTray;
+
+        /// <summary>The laps chosen as ghosts, each for its own track, in the order chosen (LABS › Voltas; ADR-0029, stage 3).</summary>
+        [DataMember(Order = 40)] public List<ForzaPaddock.Core.Delta.GhostPick>? Ghosts = new List<ForzaPaddock.Core.Delta.GhostPick>();
 
         /// <summary>
         /// The reader does not run the initialisers above: without this, an older file (without the

@@ -256,20 +256,35 @@ public class GhostRadarTests
     }
 
     [Fact]
-    public void TheRadarFollowsTheBarsUpperReferenceByDefault()
+    public void TheGhostIsTheSessionBestInPurpleByDefault()
     {
+        // ADR-0029: the session's best lap, in purple, on the minimap.
         var d = new GhostRadarDesign();
+        Assert.Equal(GhostRef.Session, d.Resolve(DeltaTop.CarBest));
+        Assert.Equal(RadarModel.Map, d.Model);
+        Assert.Equal(SectorBasis.Previous, d.Basis);
+        Assert.Equal(GhostRadarDesign.DefaultGhost, d.ghostColour);
+        d.reference = "DeltaTop";
         Assert.Equal(GhostRef.CarBest, d.Resolve(DeltaTop.CarBest));
         Assert.Equal(GhostRef.Previous, d.Resolve(DeltaTop.Previous));
         Assert.Equal(GhostRef.Session, d.Resolve(DeltaTop.None));
         d.reference = "AnyCar";
         Assert.Equal(GhostRef.AnyCar, d.Resolve(DeltaTop.CarBest));
 
-        var bad = Json.Read<GhostRadarDesign>("{\"reference\":\"Rival\",\"range\":33,\"ghostColour\":\"blue\"}")!;
+        // The settings saved before: the bar's reference and the cyan ghost are left behind.
+        var old = Json.Read<GhostRadarDesign>("{\"reference\":\"DeltaTop\",\"range\":80,\"ghostColour\":\"#FF5AD1FF\"}")!;
+        old.Clean();
+        Assert.Equal(GhostRef.Session, old.Reference);
+        Assert.Equal(80f, old.range);
+        Assert.Equal(GhostRadarDesign.DefaultGhost, old.ghostColour);
+
+        var bad = Json.Read<GhostRadarDesign>("{\"ghost\":\"Rival\",\"range\":33,\"ghostTint\":\"blue\",\"model\":\"Globe\",\"sectorBasis\":\"Moon\"}")!;
         bad.Clean();
-        Assert.Equal(GhostRef.DeltaTop, bad.Reference);
+        Assert.Equal(GhostRef.Session, bad.Reference);
         Assert.Equal(40f, bad.range);
-        Assert.Equal("#FF5AD1FF", bad.ghostColour);
+        Assert.Equal(GhostRadarDesign.DefaultGhost, bad.ghostColour);
+        Assert.Equal(RadarModel.Map, bad.Model);
+        Assert.Equal(SectorBasis.Previous, bad.Basis);
     }
 
     [Fact]

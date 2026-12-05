@@ -61,11 +61,16 @@ namespace ForzaPaddock.App.Overlay
                 using (var pen = new Pen(Color.FromArgb(150, 255, 255, 255), width * 0.7f) { LineJoin = LineJoin.Round }) g.DrawLines(pen, steer);
                 using (var pen = new Pen(Good, width) { LineJoin = LineJoin.Round }) g.DrawLines(pen, throttle);
                 using (var pen = new Pen(Bad, width) { LineJoin = LineJoin.Round }) g.DrawLines(pen, brake);
+                GhostTraces(g, trace, (s, v) => new PointF(graph.Right - (end - s.T) / window * graph.Width, graph.Bottom - v * graph.Height), Math.Max(1.3f, width * 0.75f));
             }
 
             var last = trace.Length > 0 ? trace[trace.Length - 1] : new InputSample();
-            Bar(g, new RectangleF(graph.Right + pad * 0.7f, graph.Top, barWidth, graph.Height), last.Throttle, Good);
-            Bar(g, new RectangleF(graph.Right + pad * 0.7f + barWidth + pad * 0.5f, graph.Top, barWidth, graph.Height), last.Brake, Bad);
+            var throttleBar = new RectangleF(graph.Right + pad * 0.7f, graph.Top, barWidth, graph.Height);
+            var brakeBar = new RectangleF(graph.Right + pad * 0.7f + barWidth + pad * 0.5f, graph.Top, barWidth, graph.Height);
+            Bar(g, throttleBar, last.Throttle, Good);
+            Bar(g, brakeBar, last.Brake, Bad);
+            if (!Options.ghostBrakeOnly) GhostTick(g, throttleBar, last.GhostThrottle, upright: true);
+            GhostTick(g, brakeBar, last.GhostBrake, upright: true);
         }
 
         /// <summary>
@@ -113,6 +118,8 @@ namespace ForzaPaddock.App.Overlay
                 var bar = new RectangleF(area.Left + letterWidth, y + rowHeight * 0.28f, Math.Max(4f, area.Width - letterWidth - percentWidth - 4f), rowHeight * 0.44f);
                 using (var bg = new SolidBrush(Color.FromArgb(50, 255, 255, 255))) g.FillRectangle(bg, bar);
                 using (var fill = new SolidBrush(colour)) g.FillRectangle(fill, bar.Left, bar.Top, bar.Width * Math.Max(0f, Math.Min(1f, value)), bar.Height);
+                if (i == 1) GhostTick(g, bar, last.GhostBrake, upright: false);
+                if (i == 2 && !Options.ghostBrakeOnly) GhostTick(g, bar, last.GhostThrottle, upright: false);
                 DrawTextRight(g, ((int)Math.Round(value * 100f)).ToString(CultureInfo.InvariantCulture) + "%", percent, Muted, area.Right, y + (rowHeight - percent.Height) / 2f);
             }
         }

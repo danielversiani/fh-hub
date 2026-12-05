@@ -105,6 +105,47 @@ namespace ForzaPaddock.App.Overlay
             }
         }
 
+        /// <summary>
+        /// Paints a box into a picture of its own and draws it at the whole box's opacity
+        /// (<see cref="BoxStyle.boxOpacity"/>). For the previews in the app's pages; over the game the
+        /// overlay window applies the opacity itself, at no cost.
+        /// </summary>
+        public static void PaintFaded(Graphics g, RectangleF area, float opacity, Action<Graphics, RectangleF> paint)
+        {
+            if (opacity >= 0.999f || area.Width < 1f || area.Height < 1f)
+            {
+                paint(g, area);
+                return;
+            }
+            var bounds = Rectangle.Ceiling(RectangleF.Inflate(area, 2f, 2f));
+            using (var picture = new Bitmap(bounds.Width, bounds.Height, System.Drawing.Imaging.PixelFormat.Format32bppPArgb))
+            {
+                using (var pg = Graphics.FromImage(picture))
+                {
+                    pg.SmoothingMode = SmoothingMode.AntiAlias;
+                    pg.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+                    pg.TranslateTransform(-bounds.X, -bounds.Y);
+                    paint(pg, area);
+                }
+                DrawFaded(g, picture, bounds, opacity);
+            }
+        }
+
+        /// <summary>Draws a box's picture at the whole box's opacity (previews).</summary>
+        public static void DrawFaded(Graphics g, Image picture, Rectangle to, float opacity)
+        {
+            if (opacity >= 0.999f)
+            {
+                g.DrawImage(picture, to);
+                return;
+            }
+            using (var faded = new System.Drawing.Imaging.ImageAttributes())
+            {
+                faded.SetColorMatrix(new System.Drawing.Imaging.ColorMatrix { Matrix33 = opacity });
+                g.DrawImage(picture, to, 0, 0, picture.Width, picture.Height, GraphicsUnit.Pixel, faded);
+            }
+        }
+
         private static GraphicsPath RoundRect(RectangleF r, float radius)
         {
             var path = new GraphicsPath();

@@ -21,6 +21,11 @@ namespace ForzaPaddock.App.Overlay
             var design = Radar;
             var look = DeltaLook;
             var kind = design.Resolve(look.Top);
+            if (design.Model == RadarModel.Map)
+            {
+                MinimapBox(g, r, f, design, look, kind);
+                return;
+            }
             var reading = GhostRadarReading.From(f.Delta, kind, design.range);
             if (!reading.HasGhost && Editing) reading = GhostRadarDemo.At(Environment.TickCount / 1000.0, kind);
             PaintRadar(g, r, design, look, reading);
@@ -59,12 +64,12 @@ namespace ForzaPaddock.App.Overlay
         }
 
         /// <summary>What does not move on the radar: the title, the reference's name, the rings and the line over the numbers.</summary>
-        private static void RadarStill(Graphics g, Rectangle r, GhostRadarDesign design, GhostRef kind)
+        private static void RadarStill(Graphics g, Rectangle r, GhostRadarDesign design, GhostRef kind, bool chosen)
         {
             var l = RadarLayout.Of(r, design);
             DrawText(g, T.Get("radar.title"), l.TitleFont, Muted, r.Left + l.Pad, r.Top + l.Pad * 0.6f);
             var small = FontOf(Math.Max(7f, l.TitleSize * 0.92f), false);
-            DrawTextRight(g, T.Get("radar.ref." + kind), small, Muted, r.Right - l.Pad, r.Top + l.Pad * 0.6f + (l.TitleFont.Height - small.Height) / 2f);
+            DrawTextRight(g, T.Get(chosen ? "radar.ref.Chosen" : "radar.ref." + kind), small, Muted, r.Right - l.Pad, r.Top + l.Pad * 0.6f + (l.TitleFont.Height - small.Height) / 2f);
             if (!l.Fits) return;
             // The rings: a line every 10 m (20 m when the radar sees far), named on the right.
             if (design.showRings)
@@ -98,8 +103,9 @@ namespace ForzaPaddock.App.Overlay
         private static void PaintRadar(Graphics g, Rectangle r, GhostRadarDesign design, DeltaBarDesign look, GhostRadarReading reading)
         {
             var kind = reading.Kind;
-            var still = string.Join("|", design.range, design.showRings, design.showNumbers, kind, _shadow, T.Get("radar.title"));
-            DrawKept(g, "radar", r, still, kg => RadarStill(kg, r, design, kind));
+            var chosen = reading.Chosen;
+            var still = string.Join("|", design.range, design.showRings, design.showNumbers, kind, chosen, _shadow, T.Get("radar.title"));
+            DrawKept(g, "radar", r, still, kg => RadarStill(kg, r, design, kind, chosen));
             var l = RadarLayout.Of(r, design);
             if (!l.Fits) return;
             var pad = l.Pad;

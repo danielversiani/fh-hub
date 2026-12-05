@@ -177,3 +177,8 @@ O [ADR-0025](0025-app-de-overlays-no-jogo.md) cobre o que o app lê e mostra, ma
   - **O que saiu da página Controle:** o laboratório de efeitos de gatilho (com o reenvio a cada segundo, para o teste com o Steam), as amostras de vibração do corpo, a gravação do Race Element e a linha "Último envio dirigindo". Também saiu o `--pad-probe`. O código continua no histórico do Git (`git log --all -S DsxRelay`).
   - **O que ficou:** o status do controle, os efeitos ao vivo com um botão de teste por efeito, o "Soltar gatilhos" e o passo a passo, agora "Como ligar".
   - **Continua em aberto:** por que o peso do L2 parado não aparece no jogo (o jogo ou o Steam pode estar escrevendo por cima). Para investigar, o "Gravar diagnóstico" está agora em Ajustes → Suporte.
+- **2026-12-03, "Testar ao mudar"** (pedido do dono, na nova arrumação da janela, [ADR-0025](0025-app-de-overlays-no-jogo.md)):
+  - **Como funciona:** com a chave ligada, ao soltar um controle de um efeito ligado, o controle toca esse efeito com o valor novo. Nos gatilhos, por 3 segundos; no corpo, pelo tempo da amostra de teste. É o mesmo teste dos botões.
+  - **Desligada por padrão:** nada chega ao controle sem o jogador ligar a chave.
+  - **Na tela:** as frequências já apareciam em hertz. Cada controle ganhou um "i" que explica o que ele faz.
+  - **Ainda não testado com o controle.**

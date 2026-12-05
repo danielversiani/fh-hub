@@ -100,7 +100,7 @@ O modo normal mostra fotos do mundo animado (`public/world/<lugar>.webp`, [ADR-0
    - Cada corrida é reconhecida pelo formato da rota, comparado com as imagens públicas do labsgg.com (baixadas uma vez para `.cache/tracks/`).
    - O nome da rota dá o piso.
    - O resultado vai para `data/tracks/<rota>.json`, e a gravação bruta é apagada.
-4. **Corrida "not recognised":** a rota não está na lista do labsgg ou o formato ficou ambíguo. Se faltar, acrescente a rota em `data/manual/routes.yaml` (nome, piso, tipo) e rode de novo com `--route=<id>`. A gravação só é apagada quando todas as corridas foram identificadas; `--keep` guarda a gravação de qualquer jeito.
+4. **Corrida "not recognised":** a rota não está na lista do labsgg ou o formato ficou ambíguo. Se faltar, acrescente a rota em `data/manual/routes.yaml` (nome, piso, tipo) e rode de novo com `--route=<id>`. Para que ela passe a ser reconhecida sozinha (no pipeline e no app), dê a ela uma linha a partir de uma volta gravada pelo app: `pnpm telemetry:lap-line -- <arquivo da volta> <id>`, depois `pnpm app:routes` e um build do app. A gravação só é apagada quando todas as corridas foram identificadas; `--keep` guarda a gravação de qualquer jeito.
 5. Rode `pnpm validate` e abra o PR com os arquivos de `data/tracks/`.
 6. **Modelo 3D:** crie `data/tracks/<rota>.scene.yaml` a partir de um vídeo de corrida.
    - Extraia uma volta, um quadro por segundo, com o ffmpeg do projeto (`node_modules/ffmpeg-static`).

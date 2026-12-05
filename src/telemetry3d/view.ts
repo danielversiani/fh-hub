@@ -4,6 +4,7 @@ import { Line2 } from 'three/examples/jsm/lines/Line2.js';
 import { LineGeometry } from 'three/examples/jsm/lines/LineGeometry.js';
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
 import { channel, layersAt, type ChannelId, type Rgb } from './channels';
+import { findHits } from './hits';
 import { lapEnd, type Lap, type Spot } from './lap';
 
 /**
@@ -38,6 +39,10 @@ export interface Cursor {
 export interface Telemetry3D {
   setLaps(a: Lap, b?: Lap): void;
   setChannels(ids: readonly ChannelId[]): void;
+  /** Per channel, the value below which its curtain shows nothing (see LIMITS in channels.ts). */
+  setLimits(limits: Partial<Record<ChannelId, number>>): void;
+  /** The orange marks where a lap hit a wall (see hits.ts). */
+  setHits(on: boolean): void;
   /** Lap A on the left, lap B on the right (only with two laps). */
   setSplit(on: boolean): void;
   setCursor(cursor: Cursor | null): void;
@@ -57,6 +62,8 @@ interface Stage {
   track: THREE.Group;
   curtain: THREE.Group;
   cursor: THREE.Group;
+  /** The wall hits of the laps shown here. */
+  hits: THREE.Group;
   cars: { a: CarMark; b: CarMark };
   /** The lap that fills the curtains and lays the road. */
   main?: Lap;
@@ -85,6 +92,7 @@ export function mountTelemetry3D(canvas: HTMLCanvasElement): Telemetry3D {
 
   const arrowTexture = { a: arrowPicture(LAP_A_COLOR), b: arrowPicture(LAP_B_COLOR) };
   const letterTexture = { a: letterPicture('A', LAP_A_COLOR), b: letterPicture('B', LAP_B_COLOR) };
+  const hitTexture = { main: hitPicture(true), other: hitPicture(false) };
   const stages = [makeStage(), makeStage()];
 
   let lapA: Lap | undefined;
@@ -95,6 +103,8 @@ export function mountTelemetry3D(canvas: HTMLCanvasElement): Telemetry3D {
   const lineMaterials = new Set<LineMaterial>();
   let split = false;
   let channels: readonly ChannelId[] = ['pedals'];
+  let limits: Partial<Record<ChannelId, number>> = {};
+  let showHits = true;
   let cursor: Cursor | null = null;
   /** The track the camera was last pointed at. */
   let framed: { x: number; z: number; span: number } | undefined;
@@ -113,17 +123,19 @@ export function mountTelemetry3D(canvas: HTMLCanvasElement): Telemetry3D {
     const curtain = new THREE.Group();
     const cursorGroup = new THREE.Group();
     cursorGroup.visible = false;
+    const hits = new THREE.Group();
     const cars = { a: makeCar('a'), b: makeCar('b') };
     scene.add(
       track,
       curtain,
       cursorGroup,
+      hits,
       cars.a.arrow,
       cars.a.letter,
       cars.b.arrow,
       cars.b.letter,
     );
-    return { scene, track, curtain, cursor: cursorGroup, cars, frames: [] };
+    return { scene, track, curtain, cursor: cursorGroup, hits, cars, frames: [] };
   }
 
   function makeCar(which: 'a' | 'b'): CarMark {
@@ -133,6 +145,7 @@ export function mountTelemetry3D(canvas: HTMLCanvasElement): Telemetry3D {
         sizeAttenuation: false,
         depthTest: false,
         transparent: true,
+        fog: false,
       }),
     );
     arrow.scale.set(0.06, 0.06, 1);
@@ -143,6 +156,7 @@ export function mountTelemetry3D(canvas: HTMLCanvasElement): Telemetry3D {
         sizeAttenuation: false,
         depthTest: false,
         transparent: true,
+        fog: false,
       }),
     );
     letter.scale.set(0.032, 0.032, 1);
@@ -275,7 +289,7 @@ export function mountTelemetry3D(canvas: HTMLCanvasElement): Telemetry3D {
     const frames = stage.frames;
     const maxSpeed = Math.max(maxOf(main.col('speed')), lapB ? maxOf(lapB.col('speed')) : 0, 1);
     const all = lapA ? Math.max(maxSpeed, maxOf(lapA.col('speed'))) : maxSpeed;
-    const scale = { maxSpeed: all };
+    const scale = { maxSpeed: all, limits };
     // Every layer of every channel on: fainter fills when several stand together.
     const layers = channels.flatMap((id) => {
       const def = channel(id);
@@ -362,6 +376,40 @@ export function mountTelemetry3D(canvas: HTMLCanvasElement): Telemetry3D {
     });
   }
 
+  /**
+   * An orange burst where a lap hit a wall (owner, 2026-12-04: "um ícone laranja de um choque"): solid
+   * for the lap that fills the curtains, an outline for the dashed lap. Always the same size on the
+   * screen and never hidden behind a curtain.
+   */
+  function buildHits(stage: Stage) {
+    clear(stage.hits);
+    if (!showHits) return;
+    const lift = Math.max(0.8, height * 0.06);
+    const add = (lap: Lap, solid: boolean) => {
+      const xs = lap.col('x');
+      const ys = lap.col('y');
+      const zs = lap.col('z');
+      for (const hit of findHits(lap)) {
+        const mark = new THREE.Sprite(
+          new THREE.SpriteMaterial({
+            map: solid ? hitTexture.main : hitTexture.other,
+            sizeAttenuation: false,
+            depthTest: false,
+            transparent: true,
+            // Bright at any distance: the scene's fog would fade it into the ground on a long route.
+            fog: false,
+          }),
+        );
+        mark.scale.set(0.042, 0.042, 1);
+        mark.renderOrder = 19;
+        mark.position.set(xs[hit.i]!, ys[hit.i]! + lift, -zs[hit.i]!);
+        stage.hits.add(mark);
+      }
+    };
+    if (stage.main) add(stage.main, true);
+    if (stage.other) add(stage.other, false);
+  }
+
   function buildCursor(stage: Stage) {
     clear(stage.cursor);
     const mat = new THREE.LineBasicMaterial({ color: '#ffffff', depthTest: false });
@@ -401,6 +449,7 @@ export function mountTelemetry3D(canvas: HTMLCanvasElement): Telemetry3D {
     for (const stage of stages) {
       buildTrack(stage);
       buildCurtains(stage);
+      buildHits(stage);
       buildCursor(stage);
     }
     placeCursor();
@@ -511,6 +560,16 @@ export function mountTelemetry3D(canvas: HTMLCanvasElement): Telemetry3D {
       channels = [...ids];
       for (const stage of stages) buildCurtains(stage);
     },
+    setLimits(next) {
+      const changed = channels.filter((id) => limits[id] !== next[id]);
+      limits = { ...next };
+      if (changed.length > 0) for (const stage of stages) buildCurtains(stage);
+    },
+    setHits(on) {
+      if (on === showHits) return;
+      showHits = on;
+      for (const stage of stages) buildHits(stage);
+    },
     setSplit(on) {
       if (on === split) return;
       split = on;
@@ -528,7 +587,9 @@ export function mountTelemetry3D(canvas: HTMLCanvasElement): Telemetry3D {
         clear(stage.track);
         clear(stage.curtain);
         clear(stage.cursor);
+        clear(stage.hits);
       }
+      for (const t of [hitTexture.main, hitTexture.other]) t.dispose();
       renderer.dispose();
     },
   };
@@ -645,6 +706,49 @@ function letterPicture(text: string, color: string): THREE.CanvasTexture {
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   g.fillText(text, 48, 52);
+  const texture = new THREE.CanvasTexture(c);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+/** The orange of a wall hit, on the map and the timeline. */
+export const HIT_COLOR = '#ff7a1a';
+
+/** A burst, as in a comic's crash: solid, or an outline for the other lap. */
+function hitPicture(solid: boolean): THREE.CanvasTexture {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d')!;
+  const points = 11;
+  g.beginPath();
+  for (let k = 0; k < points * 2; k++) {
+    const r = k % 2 === 0 ? 58 : 30 + (k % 4 === 1 ? 4 : 0);
+    const a = (k / (points * 2)) * Math.PI * 2 - Math.PI / 2;
+    const x = 64 + Math.cos(a) * r;
+    const y = 64 + Math.sin(a) * r;
+    if (k === 0) g.moveTo(x, y);
+    else g.lineTo(x, y);
+  }
+  g.closePath();
+  g.lineJoin = 'round';
+  g.lineWidth = 9;
+  g.strokeStyle = 'rgba(8,10,12,0.9)';
+  g.stroke();
+  if (solid) {
+    g.fillStyle = HIT_COLOR;
+    g.fill();
+    // A pale core, so it reads as a flash and not as a flower.
+    g.beginPath();
+    g.arc(64, 64, 15, 0, Math.PI * 2);
+    g.fillStyle = '#ffe2a8';
+    g.fill();
+  } else {
+    g.fillStyle = 'rgba(14,16,18,0.75)';
+    g.fill();
+    g.lineWidth = 5;
+    g.strokeStyle = HIT_COLOR;
+    g.stroke();
+  }
   const texture = new THREE.CanvasTexture(c);
   texture.colorSpace = THREE.SRGBColorSpace;
   return texture;

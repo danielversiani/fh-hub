@@ -22,9 +22,7 @@ namespace ForzaPaddock.App.Ui
     {
         private readonly MainForm _app;
         private readonly Toggle _show = new Toggle(T.Get("deltabar.show"), T.Get("deltabar.show.description"));
-        private readonly Toggle _showRadar = new Toggle(T.Get("radar.show"), T.Get("radar.show.description"));
         private readonly DeltaBench _bench;
-        private readonly RadarBench _radar;
         private bool _loading;
 
         public DeltaPage(MainForm app) : base(T.Get("page.delta"))
@@ -39,15 +37,6 @@ namespace ForzaPaddock.App.Ui
             };
             var look = Content.Add(new Card(T.Get("deltabar.look.eyebrow"), T.Get("deltabar.look.title"), T.Get("deltabar.look.description")));
             _bench = look.Add(new DeltaBench(app));
-
-            // The ghost radar: a variation of the bar, alone or with it (the owner, 2026-11-29).
-            var radar = Content.Add(new Card(T.Get("radar.eyebrow"), T.Get("radar.cardTitle"), T.Get("radar.description")));
-            radar.Add(_showRadar);
-            _showRadar.CheckedChanged += (s, e) =>
-            {
-                if (!_loading) _app.SetBox(BoxKind.Radar, _showRadar.Checked);
-            };
-            _radar = radar.Add(new RadarBench(app));
             _app.PresetsChanged += LoadShown;
         }
 
@@ -55,14 +44,51 @@ namespace ForzaPaddock.App.Ui
         {
             LoadShown();
             _bench.Load();
-            _radar.Load();
         }
 
         private void LoadShown()
         {
             _loading = true;
             _show.SetQuietly(_app.Current.Find(BoxKind.Delta) != null);
-            _showRadar.SetQuietly(_app.Current.Find(BoxKind.Radar) != null);
+            _loading = false;
+        }
+    }
+
+    /// <summary>
+    /// The ghost radar (the owner, 2026-11-29): a variation of the delta bar, alone or with it. Its own tab
+    /// since the layout of 2026-12-03.
+    /// </summary>
+    internal sealed class RadarPage : Page
+    {
+        private readonly MainForm _app;
+        private readonly Toggle _show = new Toggle(T.Get("radar.show"), T.Get("radar.show.description"));
+        private readonly RadarBench _radar;
+        private bool _loading;
+
+        public RadarPage(MainForm app) : base(T.Get("box.Radar"))
+        {
+            _app = app;
+            var game = Content.Add(new Card(T.Get("deltabar.game.eyebrow"), T.Get("radar.cardTitle"), T.Get("radar.description")) { Highlight = true });
+            game.Add(_show);
+            _show.CheckedChanged += (s, e) =>
+            {
+                if (!_loading) _app.SetBox(BoxKind.Radar, _show.Checked);
+            };
+            var look = Content.Add(new Card(T.Get("deltabar.look.eyebrow"), T.Get("deltabar.look.title"), T.Get("radar.look.description")));
+            _radar = look.Add(new RadarBench(app));
+            _app.PresetsChanged += LoadShown;
+        }
+
+        public override void Entered()
+        {
+            LoadShown();
+            _radar.Load();
+        }
+
+        private void LoadShown()
+        {
+            _loading = true;
+            _show.SetQuietly(_app.Current.Find(BoxKind.Radar) != null);
             _loading = false;
         }
     }
@@ -238,7 +264,7 @@ namespace ForzaPaddock.App.Ui
         private void Slider(SectionHeader section, string key, float min, float max, float step, Func<DeltaBarDesign, float> get, Action<DeltaBarDesign, float> set,
                             Func<float, string> format, Func<DeltaBarDesign, bool>? applies = null)
         {
-            var row = section.Add(new SliderRow(T.Get(key), min, max, step, format));
+            var row = section.Add(new SliderRow(T.Get(key), min, max, step, format) { Help = T.Help(key) });
             row.ValueChanged += (s, e) => Edit(d => set(d, row.Value));
             _loaders.Add(d => row.SetQuietly(get(d)));
             if (applies != null) _conditional.Add((row, applies));
@@ -246,21 +272,21 @@ namespace ForzaPaddock.App.Ui
 
         private void Check(SectionHeader section, string key, Func<DeltaBarDesign, bool> get, Action<DeltaBarDesign, bool> set)
         {
-            var row = section.Add(new CheckRow(T.Get(key)));
+            var row = section.Add(new CheckRow(T.Get(key)) { Help = T.Help(key) });
             row.CheckedChanged += (s, e) => Edit(d => set(d, row.Checked));
             _loaders.Add(d => row.SetQuietly(get(d)));
         }
 
         private void Choice(SectionHeader section, string key, IEnumerable<(string, string)> options, Func<DeltaBarDesign, string> get, Action<DeltaBarDesign, string> set)
         {
-            var row = section.Add(new ChoiceRow(T.Get(key), options));
+            var row = section.Add(new ChoiceRow(T.Get(key), options) { Help = T.Help(key) });
             row.ValueChanged += (s, e) => Edit(d => set(d, row.Value));
             _loaders.Add(d => row.SetQuietly(get(d)));
         }
 
         private void Colour(SectionHeader section, string key, Func<DeltaBarDesign, string> get, Action<DeltaBarDesign, string> set)
         {
-            var row = section.Add(new ColourRow(T.Get(key)));
+            var row = section.Add(new ColourRow(T.Get(key)) { Help = T.Help(key) });
             row.ColourChanged += (s, e) => Edit(d => set(d, SpeedoColour.Text(unchecked((uint)row.Colour.ToArgb()))));
             _loaders.Add(d => row.SetQuietly(SpeedoPainter.ColourOf(get(d))));
         }
@@ -307,7 +333,7 @@ namespace ForzaPaddock.App.Ui
             var reading = live ? DeltaBarReading.From(frame.Delta, design.Top) : DeltaBarDemo.At(time, design.Top);
             var width = Math.Min(Width - Theme.Sf(32), DeltaBarDesign.Width * 1.25f * Theme.Sf(1));
             var bar = new RectangleF((Width - width) / 2f, Theme.Sf(22), width, width * design.Aspect);
-            DeltaBarPainter.Paint(g, bar, design, reading, time);
+            BoxBackground.PaintFaded(g, bar, design.Box.boxOpacity, (pg, r) => DeltaBarPainter.Paint(pg, r, design, reading, time));
             var hint = live ? T.Get("deltabar.preview.live") : T.Get("deltabar.preview.demo");
             TextRenderer.DrawText(g, hint, Theme.Body(8.5f), new Rectangle(Theme.S(12), Height - Theme.S(26), Width - Theme.S(24), Theme.S(20)), Color.FromArgb(220, 255, 255, 255),
                                   TextFormatFlags.Right | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
@@ -330,6 +356,12 @@ namespace ForzaPaddock.App.Ui
         private readonly RadarPreview _preview;
         private readonly Stack _props = new Stack { Gap = Theme.S(2) };
         private readonly List<Action<GhostRadarDesign>> _loaders = new List<Action<GhostRadarDesign>>();
+        /// <summary>The rows only one model uses: hidden while the other is chosen.</summary>
+        private readonly List<Control> _mapRows = new List<Control>();
+        private readonly List<Control> _closeRows = new List<Control>();
+        /// <summary>The minimap's rows for one view: the whole route, or following the car.</summary>
+        private readonly List<Control> _wholeRows = new List<Control>();
+        private readonly List<Control> _followRows = new List<Control>();
         private readonly Timer _saveTimer = new Timer { Interval = 400 };
         private bool _loading;
 
@@ -340,12 +372,27 @@ namespace ForzaPaddock.App.Ui
             _preview = new RadarPreview(app) { FixedTime = app.IsPreview ? DeltaBarDemo.Lap * 0.62 : (double?)null };
             Controls.Add(_preview);
             Controls.Add(_props);
+            Choice("radar.model", Enum.GetNames(typeof(RadarModel)).Select(n => (n, T.Get("radar.model." + n))), d => d.Model.ToString(), (d, v) => d.model = v);
             Choice("radar.reference", Enum.GetNames(typeof(GhostRef)).Select(n => (n, T.Get("radar.reference." + n))), d => d.reference, (d, v) => d.reference = v);
-            Choice("radar.range", GhostRadarDesign.Ranges.Select(r => (r.ToString(CultureInfo.InvariantCulture), r.ToString("0", CultureInfo.CurrentCulture) + " m")),
-                   d => d.range.ToString(CultureInfo.InvariantCulture), (d, v) => d.range = float.Parse(v, CultureInfo.InvariantCulture));
-            Check("radar.showPath", d => d.showPath, (d, v) => d.showPath = v);
-            Check("radar.showRings", d => d.showRings, (d, v) => d.showRings = v);
-            Check("radar.showNumbers", d => d.showNumbers, (d, v) => d.showNumbers = v);
+            // The minimap's own options (ADR-0029), then the close-up radar's.
+            _mapRows.Add(Choice("radar.mapView", Enum.GetNames(typeof(MapView)).Select(n => (n, T.Get("radar.mapView." + n))), d => d.View.ToString(), (d, v) => d.mapView = v));
+            _followRows.Add(Slider("radar.mapRange", GhostRadarDesign.MinMapRange, GhostRadarDesign.MaxMapRange, 10f, d => d.mapRange, (d, v) => d.mapRange = v,
+                                   v => v.ToString("0", CultureInfo.CurrentCulture) + " m"));
+            _wholeRows.Add(Check("radar.fitTurn", d => d.fitTurn, (d, v) => d.fitTurn = v));
+            _mapRows.Add(Slider("radar.dotSize", GhostRadarDesign.MinDot, GhostRadarDesign.MaxDot, 0.05f, d => d.dotSize, (d, v) => d.dotSize = v,
+                                v => (v * 100f).ToString("0", CultureInfo.CurrentCulture) + "%"));
+            _mapRows.Add(Choice("radar.sectorBasis", Enum.GetNames(typeof(SectorBasis)).Select(n => (n, T.Get("radar.sectorBasis." + n))), d => d.Basis.ToString(), (d, v) => d.sectorBasis = v));
+            _mapRows.Add(Check("radar.showSectors", d => d.showSectors, (d, v) => d.showSectors = v));
+            _mapRows.Add(Check("radar.showTimes", d => d.showTimes, (d, v) => d.showTimes = v));
+            _mapRows.Add(Check("radar.showPossibleBest", d => d.showPossibleBest, (d, v) => d.showPossibleBest = v));
+            // The ghosts chosen per track (ADR-0029, stage 3) are picked in LABS › Voltas; here only whether the reference joins them.
+            _mapRows.Add(Check("radar.alsoReference", d => d.alsoReference, (d, v) => d.alsoReference = v));
+            _mapRows.Add(_props.Add(new TextBlock(T.Get("radar.chosen.help"), Theme.Body(8.5f), Theme.Muted)));
+            _closeRows.Add(Choice("radar.range", GhostRadarDesign.Ranges.Select(r => (r.ToString(CultureInfo.InvariantCulture), r.ToString("0", CultureInfo.CurrentCulture) + " m")),
+                   d => d.range.ToString(CultureInfo.InvariantCulture), (d, v) => d.range = float.Parse(v, CultureInfo.InvariantCulture)));
+            _closeRows.Add(Check("radar.showPath", d => d.showPath, (d, v) => d.showPath = v));
+            _closeRows.Add(Check("radar.showRings", d => d.showRings, (d, v) => d.showRings = v));
+            _closeRows.Add(Check("radar.showNumbers", d => d.showNumbers, (d, v) => d.showNumbers = v));
             var colour = _props.Add(new ColourRow(T.Get("radar.colour")));
             colour.ColourChanged += (s, e) => Edit(d => d.ghostColour = SpeedoColour.Text(unchecked((uint)colour.Colour.ToArgb())));
             _loaders.Add(d => colour.SetQuietly(SpeedoPainter.ColourOf(d.ghostColour)));
@@ -360,14 +407,25 @@ namespace ForzaPaddock.App.Ui
 
         private GhostRadarDesign Design => _app.Settings.Radar!;
 
-        public int HeightFor(int width) => Theme.S(380);
+        public int HeightFor(int width) => Math.Max(Theme.S(380), _props.HeightFor(Theme.S(320)));
 
         public void Load()
         {
             _loading = true;
             foreach (var load in _loaders) load(Design);
             _loading = false;
+            ShowModelRows();
             _preview.Invalidate();
+        }
+
+        private void ShowModelRows()
+        {
+            var map = Design.Model == RadarModel.Map;
+            var follow = Design.View == MapView.Follow;
+            foreach (var row in _mapRows) _props.Show(row, map);
+            foreach (var row in _wholeRows) _props.Show(row, map && !follow);
+            foreach (var row in _followRows) _props.Show(row, map && follow);
+            foreach (var row in _closeRows) _props.Show(row, !map);
         }
 
         private void Edit(Action<GhostRadarDesign> change)
@@ -375,24 +433,35 @@ namespace ForzaPaddock.App.Ui
             if (_loading) return;
             change(Design);
             Design.Clean();
+            ShowModelRows();
             _app.ApplyBoxOptions();
             _saveTimer.Stop();
             _saveTimer.Start();
             _preview.Invalidate();
         }
 
-        private void Choice(string key, IEnumerable<(string, string)> options, Func<GhostRadarDesign, string> get, Action<GhostRadarDesign, string> set)
+        private Control Choice(string key, IEnumerable<(string, string)> options, Func<GhostRadarDesign, string> get, Action<GhostRadarDesign, string> set)
         {
-            var row = _props.Add(new ChoiceRow(T.Get(key), options));
+            var row = _props.Add(new ChoiceRow(T.Get(key), options) { Help = T.Help(key) });
             row.ValueChanged += (s, e) => Edit(d => set(d, row.Value));
             _loaders.Add(d => row.SetQuietly(get(d)));
+            return row;
         }
 
-        private void Check(string key, Func<GhostRadarDesign, bool> get, Action<GhostRadarDesign, bool> set)
+        private Control Slider(string key, float min, float max, float step, Func<GhostRadarDesign, float> get, Action<GhostRadarDesign, float> set, Func<float, string> format)
         {
-            var row = _props.Add(new CheckRow(T.Get(key)));
+            var row = _props.Add(new SliderRow(T.Get(key), min, max, step, format) { Help = T.Help(key) });
+            row.ValueChanged += (s, e) => Edit(d => set(d, row.Value));
+            _loaders.Add(d => row.SetQuietly(get(d)));
+            return row;
+        }
+
+        private Control Check(string key, Func<GhostRadarDesign, bool> get, Action<GhostRadarDesign, bool> set)
+        {
+            var row = _props.Add(new CheckRow(T.Get(key)) { Help = T.Help(key) });
             row.CheckedChanged += (s, e) => Edit(d => set(d, row.Checked));
             _loaders.Add(d => row.SetQuietly(get(d)));
+            return row;
         }
 
         protected override void OnLayout(LayoutEventArgs levent)
@@ -460,12 +529,22 @@ namespace ForzaPaddock.App.Ui
             var frame = _app.Live();
             var live = frame.Delta.InEvent && !_app.IsPreview;
             var time = FixedTime ?? _clock.Elapsed.TotalSeconds;
-            var reading = live ? GhostRadarReading.From(frame.Delta, kind, design.range) : GhostRadarDemo.At(time, kind);
             // The size it has in the game at 1080p (its default place: 15% by 30% of the screen).
             var height = Math.Min(Height - Theme.S(44), Theme.S(330));
             var width = (int)(height * 0.89f);
             var box = new Rectangle((Width - width) / 2, Theme.S(14), width, height);
-            BoxPainter.PaintRadarBox(g, box, _app.Settings.Boxes ?? BoxStyle.Standard(), design, look, reading);
+            var style = _app.Settings.Boxes ?? BoxStyle.Standard();
+            if (design.Model == RadarModel.Map)
+            {
+                var map = live ? MinimapReading.From(frame.Delta, kind, design.alsoReference) : MinimapDemo.At(time, kind);
+                if (live && map.Path.Count < 2) map = MinimapDemo.At(time, kind);
+                BoxBackground.PaintFaded(g, box, style.boxOpacity, (pg, r) => BoxPainter.PaintMinimapBox(pg, Rectangle.Round(r), style, design, look, map));
+            }
+            else
+            {
+                var reading = live ? GhostRadarReading.From(frame.Delta, kind, design.range) : GhostRadarDemo.At(time, kind);
+                BoxBackground.PaintFaded(g, box, style.boxOpacity, (pg, r) => BoxPainter.PaintRadarBox(pg, Rectangle.Round(r), style, design, look, reading));
+            }
             var hint = live ? T.Get("radar.preview.live") : T.Get("radar.preview.demo");
             TextRenderer.DrawText(g, hint, Theme.Body(8.5f), new Rectangle(Theme.S(12), Height - Theme.S(26), Width - Theme.S(24), Theme.S(20)), Color.FromArgb(220, 255, 255, 255),
                                   TextFormatFlags.Right | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);

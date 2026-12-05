@@ -84,7 +84,7 @@ namespace ForzaPaddock.App.Ui
             if (_updateShown == (newer != null)) return;
             _updateShown = newer != null;
             Content.Show(_update, _updateShown);
-            Content.PerformLayout();
+            Sizing.Relayout(Content);
         }
 
         public override void Entered()
@@ -130,8 +130,19 @@ namespace ForzaPaddock.App.Ui
             }
             if (_newsState.Text != state) _newsState.Text = state;
             _news.Show(feed);
-            Content.PerformLayout();
+            Sizing.Relayout(Content);
         }
+
+        /// <summary>Every long list of the updates opened, as clicks on "show all" do (used by --preview).</summary>
+        internal void OpenAllNews()
+        {
+            foreach (var id in _news.LongLists) _news.Toggle(id);
+        }
+
+        /// <summary>The heights that must agree once a list opened: page, its scroll range, the card and the list.</summary>
+        internal string NewsHeights() =>
+            "content " + Content.Height + ", scroll range " + AutoScrollMinSize.Height + ", card " + _newsCard.Height + " (needs " + _newsCard.HeightFor(_newsCard.Width) +
+            "), list " + _news.Height + " (needs " + _news.HeightFor(_news.Width) + ")";
 
         private void RefreshLap()
         {
@@ -167,8 +178,6 @@ namespace ForzaPaddock.App.Ui
         private readonly Dictionary<BoxKind, Toggle> _toggles = new Dictionary<BoxKind, Toggle>();
         private readonly Card _presets = new Card(T.Get("overlays.presets.eyebrow"), T.Get("overlays.presets.title"), T.Get("overlays.presets.description"));
         private readonly Card _style = new Card(T.Get("boxstyle.eyebrow"), T.Get("boxstyle.title"), T.Get("boxstyle.description"));
-        private readonly Card _content = new Card(T.Get("boxopts.eyebrow"), T.Get("boxopts.title"), T.Get("boxopts.description"));
-        private readonly List<Action<BoxOptions>> _optionLoaders = new List<Action<BoxOptions>>();
         private readonly BoxStyleRows _styleRows;
         private readonly Card _obs = new Card(T.Get("obs.eyebrow"), T.Get("obs.title"), T.Get("obs.description"));
         private readonly Toggle _obsOn = new Toggle(T.Get("obs.on"), T.Get("obs.on.description"));
@@ -187,7 +196,7 @@ namespace ForzaPaddock.App.Ui
         private readonly Timer _saveTimer = new Timer { Interval = 400 };
         private bool _loading;
 
-        public OverlaysPage(MainForm app) : base(T.Get("page.overlays"))
+        public OverlaysPage(MainForm app) : base(T.Get("tab.layout"))
         {
             _app = app;
             Content.Add(_current);
@@ -206,19 +215,6 @@ namespace ForzaPaddock.App.Ui
                 toggle.CheckedChanged += (s, e) => _app.SetBox(k, toggle.Checked);
                 _toggles[kind] = toggle;
             }
-            // What the boxes show: the models, and when the slip box warns.
-            Content.Add(_content);
-            OptionChoice("boxopts.inputs", Enum.GetNames(typeof(InputsModel)), "boxopts.inputs.", o => o.inputs, (o, v) => o.inputs = v);
-            OptionChoice("boxopts.tyres", Enum.GetNames(typeof(TyresModel)), "boxopts.tyres.", o => o.tyres, (o, v) => o.tyres = v);
-            _content.Add(new TextBlock(T.Get("boxopts.slip"), Theme.BodySemibold(9.5f)));
-            _content.Add(new TextBlock(T.Get("boxopts.slip.help"), Theme.Body(9f), Theme.Muted));
-            OptionChoice("boxopts.slip.sensitivity", Enum.GetNames(typeof(SlipSensitivity)), "boxopts.slip.sensitivity.", o => o.slipSensitivity, (o, v) => o.slipSensitivity = v);
-            OptionCheck("boxopts.warnSpin", o => o.warnSpin, (o, v) => o.warnSpin = v);
-            OptionCheck("boxopts.warnLock", o => o.warnLock, (o, v) => o.warnLock = v);
-            OptionCheck("boxopts.warnUnder", o => o.warnUnder, (o, v) => o.warnUnder = v);
-            OptionCheck("boxopts.warnOver", o => o.warnOver, (o, v) => o.warnOver = v);
-            OptionCheck("boxopts.slipCost", o => o.slipCost, (o, v) => o.slipCost = v);
-
             // The background of the boxes.
             Content.Add(_style);
             _styleRows = new BoxStyleRows(() => _app.Settings.Boxes!, () =>
@@ -261,7 +257,6 @@ namespace ForzaPaddock.App.Ui
         {
             _loading = true;
             _styleRows.Load();
-            foreach (var load in _optionLoaders) load(_app.Settings.BoxOptions!);
             _obsOn.SetQuietly(_app.Settings.ObsOn);
             _network.SetQuietly(_app.Settings.ObsNetwork);
             _onScreen.SetQuietly(_app.Settings.BoxesOnScreen);
@@ -269,30 +264,6 @@ namespace ForzaPaddock.App.Ui
             _loading = false;
             Links();
             Tick();
-        }
-
-        private void OptionChoice(string key, string[] names, string prefix, Func<BoxOptions, string> get, Action<BoxOptions, string> set)
-        {
-            var row = _content.Add(new ChoiceRow(T.Get(key), names.Select(n => (n, T.Get(prefix + n)))));
-            row.ValueChanged += (s, e) => ChangeOptions(o => set(o, row.Value));
-            _optionLoaders.Add(o => row.SetQuietly(get(o)));
-        }
-
-        private void OptionCheck(string key, Func<BoxOptions, bool> get, Action<BoxOptions, bool> set)
-        {
-            var row = _content.Add(new CheckRow(T.Get(key)));
-            row.CheckedChanged += (s, e) => ChangeOptions(o => set(o, row.Checked));
-            _optionLoaders.Add(o => row.SetQuietly(get(o)));
-        }
-
-        /// <summary>A model or a slip choice changed: the boxes follow at once, the file is written in a moment.</summary>
-        private void ChangeOptions(Action<BoxOptions> change)
-        {
-            if (_loading) return;
-            change(_app.Settings.BoxOptions!);
-            _app.ApplyBoxOptions();
-            _saveTimer.Stop();
-            _saveTimer.Start();
         }
 
         private void ChangeObs(Action change)
@@ -419,6 +390,11 @@ namespace ForzaPaddock.App.Ui
         private readonly CheckRow _onlyFavorites = new CheckRow(T.Get("laps.filter.favorites"));
         private readonly TextBlock _empty = new TextBlock("", Theme.Body(9.5f), Theme.Muted);
         private readonly LapList _laps;
+        /// <summary>Other players' laps (2026-12-04): imported, with the driver's name.</summary>
+        private readonly Card _shared = new Card(T.Get("laps.imported.eyebrow"), T.Get("laps.imported.title"), T.Get("laps.imported.description"));
+        private readonly Field _exportName;
+        private readonly TextBlock _importedEmpty = new TextBlock(T.Get("laps.imported.none"), Theme.Body(9.5f), Theme.Muted);
+        private readonly LapList _importedLaps;
         /// <summary>A lap of the track chosen in the filter (its number can change when laps are deleted).</summary>
         private LapInfo? _trackLap;
         private List<LapInfo> _all = new List<LapInfo>();
@@ -451,13 +427,42 @@ namespace ForzaPaddock.App.Ui
             Content.Add(_list);
             _head = _list.Add(new Row());
             _head.Add(_count, fill: true);
-            _head.Add(new PillButton(T.Get("laps.clean"), PillKind.Secondary, Theme.Glyph.Delete, (s, e) => LapCleanup.Ask(FindForm(), _app.Laps)));
+            _head.Add(new PillButton(T.Get("laps.clean"), PillKind.Secondary, Theme.Glyph.Delete, (s, e) => LapCleanup.Ask(FindForm(), _app.Laps, _app.GhostFiles())));
             _list.Add(_filters);
             _filters.Add(_track);
             _filters.Add(_car);
             _filters.Add(_onlyFavorites);
             _list.Add(_empty);
             _laps = _list.Add(new LapList(app));
+
+            Content.Add(_shared);
+            var share = _shared.Add(new Row());
+            share.Add(new PillButton(T.Get("laps.import"), PillKind.Secondary, Theme.Glyph.Import, (s, e) =>
+            {
+                var id = _app.ImportLap(FindForm());
+                if (id != null) _app.OpenAnalysis(id);
+            }));
+            share.Add(new PillButton(T.Get("laps.imported.folder"), PillKind.Ghost, Theme.Glyph.Folder, (s, e) => _app.OpenDataFolder("imported")));
+            var name = _shared.Add(new Row { Gap = Theme.S(10) });
+            name.Add(new TextBlock(T.Get("laps.exportName"), Theme.Body(9f), Theme.Muted) { SingleLine = true });
+            _exportName = name.Add(new Field(app.Settings.ExportName ?? "", width: 240));
+            _exportName.Box.HandleCreated += (s, e) => _exportName.Cue = T.Get("laps.exportName.cue");
+            _exportName.Box.MaxLength = Core.Telemetry.SharedLap.MaxDriver;
+            _exportName.Box.Leave += (s, e) => SaveExportName();
+            _exportName.Box.KeyDown += (s, e) =>
+            {
+                if (e.KeyCode == Keys.Enter) SaveExportName();
+            };
+            _shared.Add(_importedEmpty);
+            _importedLaps = _shared.Add(new LapList(app, imported: true));
+            _app.Imported.Store.Changed += () =>
+            {
+                if (IsHandleCreated)
+                    BeginInvoke(new Action(() =>
+                    {
+                        if (Visible) RebuildImported();
+                    }));
+            };
             _track.ValueChanged += (s, e) =>
             {
                 _trackLap = _tracks.Find(t => t.Oldest.file == _track.Value)?.Oldest;
@@ -500,10 +505,29 @@ namespace ForzaPaddock.App.Ui
             if (_hotkeyStatus.Text != keys) _hotkeyStatus.Text = keys;
         }
 
+        private void SaveExportName()
+        {
+            var clean = Core.Telemetry.SharedLap.CleanName(_exportName.Box.Text);
+            if (clean == (_app.Settings.ExportName ?? "")) return;
+            _app.Settings.ExportName = clean;
+            _app.SaveSettings();
+        }
+
+        /// <summary>Other players' laps, by track like the player's own.</summary>
+        private void RebuildImported()
+        {
+            var laps = _app.ImportedList();
+            _shared.Show(_importedEmpty, laps.Count == 0);
+            _shared.Show(_importedLaps, laps.Count > 0);
+            _importedLaps.Show(LapLibrary.Tracks(laps).Select(t => (t, t.Laps.ToList())), new HashSet<string>());
+            PerformLayout();
+        }
+
         /// <summary>Reads the laps again, with the filters as they were when they still make sense.</summary>
         private void Rebuild()
         {
             _all = _app.Laps.List();
+            _app.NameLaps(_all);
             _tracks = LapLibrary.Tracks(_all);
             var track = _trackLap == null ? null : _tracks.Find(t => LapLibrary.SameTrack(t.Oldest, _trackLap));
             _trackLap = track?.Oldest;
@@ -538,7 +562,7 @@ namespace ForzaPaddock.App.Ui
             _list.Show(_laps, count > 0);
             // The best are of all the laps, whatever the filters hide.
             _laps.Show(shown, LapLibrary.Best(_all));
-            PerformLayout();
+            RebuildImported();
         }
 
         private bool Matches(LapInfo lap) =>
@@ -546,10 +570,18 @@ namespace ForzaPaddock.App.Ui
             (_car.Value.Length == 0 || lap.carOrdinal.ToString(CultureInfo.InvariantCulture) == _car.Value);
 
         /// <summary>"Circuito 3 · 4,7 km", as the 3D analysis names it.</summary>
+        /// <summary>
+        /// The player's name for the track, else the game's route found by its shape, else "Circuit 3";
+        /// then the length, and "custom" when no route of the game has its shape (an EventLab route).
+        /// </summary>
         internal static string TrackName(LapTrack track)
         {
-            var name = T.Get(track.IsLap ? "laps.circuit" : "laps.sprint") + " " + track.Number.ToString(CultureInfo.InvariantCulture);
-            return track.Metres > 0 ? name + " · " + (track.Metres / 1000).ToString("0.#", T.Culture) + " km" : name;
+            var named = track.Laps.Select(l => l.trackName).FirstOrDefault(n => n.Length > 0);
+            var route = track.Laps.Select(l => l.route).FirstOrDefault(n => n.Length > 0);
+            var name = named ?? route ?? T.Get(track.IsLap ? "laps.circuit" : "laps.sprint") + " " + track.Number.ToString(CultureInfo.InvariantCulture);
+            if (track.Metres > 0) name += " · " + (track.Metres / 1000).ToString("0.#", T.Culture) + " km";
+            if (route == null && track.Laps.Any(l => l.custom)) name += " · " + T.Get("laps.custom");
+            return name;
         }
 
         private static string CarName(MainForm app, int ordinal)
@@ -674,15 +706,11 @@ namespace ForzaPaddock.App.Ui
             seconds < 1 ? T.Get("connection.now") : seconds < 120 ? ((int)seconds).ToString(CultureInfo.InvariantCulture) + " s" : ((int)(seconds / 60)).ToString(CultureInfo.InvariantCulture) + " min";
     }
 
-    /// <summary>Settings: start with Windows, the boxes' behaviour, the data folder, the language, support and about.</summary>
-    internal sealed class SettingsPage : Page
+    /// <summary>Settings › General: start with Windows, the boxes' behaviour and the data folder.</summary>
+    internal sealed class GeneralSettingsPage : Page
     {
-        private readonly MainForm _app;
-        private readonly Toggle _record;
-
-        public SettingsPage(MainForm app) : base(T.Get("page.settings"))
+        public GeneralSettingsPage(MainForm app) : base(T.Get("tab.general"))
         {
-            _app = app;
             var start = Content.Add(new Card(T.Get("settings.start.eyebrow"), T.Get("settings.start.title")));
             var autostart = start.Add(new Toggle(T.Get("check.autostart"), T.Get("settings.autostart.description"), Autostart.Enabled));
             autostart.CheckedChanged += (s, e) => Autostart.Enabled = autostart.Checked;
@@ -690,6 +718,12 @@ namespace ForzaPaddock.App.Ui
             autoload.CheckedChanged += (s, e) =>
             {
                 app.Settings.LoadPresetOnStart = autoload.Checked;
+                app.SaveSettings();
+            };
+            var toTray = start.Add(new Toggle(T.Get("check.closeToTray"), T.Get("settings.closeToTray.description"), app.Settings.CloseToTray));
+            toTray.CheckedChanged += (s, e) =>
+            {
+                app.Settings.CloseToTray = toTray.Checked;
                 app.SaveSettings();
             };
 
@@ -705,7 +739,14 @@ namespace ForzaPaddock.App.Ui
             var data = Content.Add(new Card(T.Get("settings.data.eyebrow"), T.Get(Edition.Collaborator ? "settings.data.title.collab" : "settings.data.title"), T.Get(Edition.Collaborator ? "settings.data.description.collab" : "settings.data.description")));
             var row = data.Add(new Row());
             row.Add(new PillButton(T.Get("link.folder"), PillKind.Secondary, Theme.Glyph.Folder, (s, e) => app.OpenDataFolder(null)));
+        }
+    }
 
+    /// <summary>Settings › Language: automatic (Windows'), Portuguese or English; the app restarts to change.</summary>
+    internal sealed class LanguagePage : Page
+    {
+        public LanguagePage(MainForm app) : base(T.Get("tab.language"))
+        {
             var language = Content.Add(new Card(T.Get("settings.language.eyebrow"), T.Get("settings.language.title"), T.Get("settings.language.description")));
             var languages = new Segmented(new[] { ("auto", T.Get("language.auto")), ("pt", T.Get("language.pt")), ("en", T.Get("language.en")) })
             {
@@ -719,8 +760,18 @@ namespace ForzaPaddock.App.Ui
                     app.Restart();
             };
             language.Add(new Row()).Add(languages);
+        }
+    }
 
-            // The game's packets as they arrive, to look into a problem a player reports.
+    /// <summary>Settings › Support: the game's packets as they arrive, to look into a problem a player reports.</summary>
+    internal sealed class SupportPage : Page
+    {
+        private readonly MainForm _app;
+        private readonly Toggle _record;
+
+        public SupportPage(MainForm app) : base(T.Get("tab.support"))
+        {
+            _app = app;
             var support = Content.Add(new Card(T.Get("settings.support.eyebrow"), T.Get("settings.support.title"), T.Get("settings.support.description")));
             _record = support.Add(new Toggle(T.Get("settings.support.toggle"), T.Get("settings.support.toggle.description")));
             _record.CheckedChanged += (s, e) =>
@@ -729,14 +780,21 @@ namespace ForzaPaddock.App.Ui
                 else app.Hub.StopRecording();
             };
             support.Add(new Row()).Add(new PillButton(T.Get("settings.support.folder"), PillKind.Secondary, Theme.Glyph.Folder, (s, e) => app.OpenDataFolder("diagnostics")));
-
-            var about = Content.Add(new Card(T.Get("settings.about.eyebrow"), Edition.Title + " " + Application.ProductVersion, T.Get("settings.about.description")));
-            var links = about.Add(new Row());
-            links.Add(new PillButton("forzapaddock.racing", PillKind.Secondary, Theme.Glyph.Open, (s, e) => System.Diagnostics.Process.Start("https://forzapaddock.racing")));
         }
 
         public override void Entered() => Tick();
 
         public override void Tick() => _record.SetQuietly(_app.Hub.RecordingTo != null);
+    }
+
+    /// <summary>Settings › About: the version and the site.</summary>
+    internal sealed class AboutPage : Page
+    {
+        public AboutPage() : base(T.Get("tab.about"))
+        {
+            var about = Content.Add(new Card(T.Get("settings.about.eyebrow"), Edition.Title + " " + Application.ProductVersion, T.Get("settings.about.description")));
+            var links = about.Add(new Row());
+            links.Add(new PillButton("forzapaddock.racing", PillKind.Secondary, Theme.Glyph.Open, (s, e) => System.Diagnostics.Process.Start("https://forzapaddock.racing")));
+        }
     }
 }

@@ -1,7 +1,19 @@
 import type { Lap } from './lap';
 
-/** The tabs of the 3D telemetry view, in key order (1–7). */
-export type ChannelId = 'pedals' | 'balance' | 'rpm' | 'yaw' | 'tyresF' | 'tyresR' | 'speed';
+/** The tabs of the 3D telemetry view, in key order (1–8). */
+export type ChannelId =
+  'pedals' | 'balance' | 'rpm' | 'yaw' | 'tyresF' | 'tyresR' | 'speed' | 'slip';
+
+export const CHANNEL_IDS = [
+  'pedals',
+  'balance',
+  'rpm',
+  'yaw',
+  'tyresF',
+  'tyresR',
+  'speed',
+  'slip',
+] as const;
 
 export type Rgb = readonly [number, number, number];
 
@@ -14,6 +26,42 @@ export interface Reading {
 export interface Scale {
   /** Highest speed of the laps shown (km/h), so both laps share the speed scale. */
   maxSpeed: number;
+  /**
+   * Per channel, the value below which its curtain shows nothing (see {@link LIMITS}); the channel's
+   * default when not given.
+   */
+  limits?: Partial<Record<ChannelId, number>>;
+}
+
+/** A channel's limit: the range of its slider, and where it starts. */
+export interface LimitDef {
+  min: number;
+  max: number;
+  step: number;
+  start: number;
+}
+
+/**
+ * The channels with a limit the player sets, to see only from some amount on. Slip first (the owner,
+ * 2026-12-03: Forza's tyres slip a little all the time); balance and tyres since 2026-12-04 ("tudo que
+ * tem ali um limiar que eu quero ver só a partir de um tanto"). Slip starts at the tyre's grip limit,
+ * the others at 0, so they show everything until the player moves them.
+ */
+export const LIMITS: Partial<Record<ChannelId, LimitDef>> = {
+  balance: { min: 0, max: 1, step: 0.05, start: 0 },
+  tyresF: { min: 0, max: 1.5, step: 0.05, start: 0 },
+  tyresR: { min: 0, max: 1.5, step: 0.05, start: 0 },
+  slip: { min: 0.5, max: 2, step: 0.05, start: 1 },
+};
+
+/** The limit in use for a channel: the player's, within its range, or where it starts. */
+export function limitOf(scale: Scale | undefined, id: ChannelId): number {
+  const def = LIMITS[id];
+  if (!def) return 0;
+  const v = scale?.limits?.[id];
+  return typeof v === 'number' && Number.isFinite(v)
+    ? Math.max(def.min, Math.min(def.max, v))
+    : def.start;
 }
 
 export interface ChannelDef {
@@ -61,10 +109,10 @@ function mix(a: Rgb, b: Rgb, t: number): Rgb {
   return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
 }
 
-/** Grip use: green with grip to spare, orange near the limit, red past it (1 = the limit). */
-function grip(slip: number): Reading {
+/** Grip use: green with grip to spare, orange near the limit, red past it (1 = the limit); nothing under `from`. */
+function grip(slip: number, from: number): Reading {
   const color = slip >= 1 ? RED : slip >= 0.8 ? ORANGE : GREEN;
-  return { h: clamp01(slip / 1.5), color };
+  return { h: slip >= from ? clamp01(slip / 1.5) : 0, color };
 }
 
 export const CHANNELS: readonly ChannelDef[] = [
@@ -94,9 +142,10 @@ export const CHANNELS: readonly ChannelDef[] = [
       'pt-br': 'roxo: saindo de frente · laranja: saindo de traseira',
       en: 'purple: understeer · orange: oversteer',
     },
-    read(lap, i) {
+    read(lap, i, scale) {
       const v = lap.col('balance')[i] ?? 0;
-      return { h: clamp01(Math.abs(v) / 1.2), color: v >= 0 ? ORANGE : PURPLE };
+      const h = Math.abs(v) >= limitOf(scale, 'balance') ? clamp01(Math.abs(v) / 1.2) : 0;
+      return { h, color: v >= 0 ? ORANGE : PURPLE };
     },
     text: (lap, i) => (lap.col('balance')[i] ?? 0).toFixed(2),
     swatch: [PURPLE, ORANGE],
@@ -146,7 +195,7 @@ export const CHANNELS: readonly ChannelDef[] = [
       'pt-br': 'altura: uso da aderência dos pneus dianteiros · vermelho: passou do limite',
       en: 'height: front tyre grip used · red: past the limit',
     },
-    read: (lap, i) => grip(lap.col('slipF')[i] ?? 0),
+    read: (lap, i, scale) => grip(lap.col('slipF')[i] ?? 0, limitOf(scale, 'tyresF')),
     text: (lap, i) => (lap.col('slipF')[i] ?? 0).toFixed(2),
     swatch: [GREEN, ORANGE, RED],
   },
@@ -157,7 +206,7 @@ export const CHANNELS: readonly ChannelDef[] = [
       'pt-br': 'altura: uso da aderência dos pneus traseiros · vermelho: passou do limite',
       en: 'height: rear tyre grip used · red: past the limit',
     },
-    read: (lap, i) => grip(lap.col('slipR')[i] ?? 0),
+    read: (lap, i, scale) => grip(lap.col('slipR')[i] ?? 0, limitOf(scale, 'tyresR')),
     text: (lap, i) => (lap.col('slipR')[i] ?? 0).toFixed(2),
     swatch: [GREEN, ORANGE, RED],
   },
@@ -171,6 +220,27 @@ export const CHANNELS: readonly ChannelDef[] = [
     },
     text: (lap, i) => `${Math.round(lap.col('speed')[i] ?? 0)} km/h`,
     swatch: [TEAL, YELLOW],
+  },
+  {
+    id: 'slip',
+    label: { 'pt-br': 'Deslize', en: 'Slip' },
+    legend: {
+      'pt-br': 'só onde os pneus passam do limite escolhido · roxo: frente · laranja: traseira',
+      en: 'only where the tyres pass the chosen limit · purple: front · orange: rear',
+    },
+    read(lap, i, scale) {
+      const front = lap.col('slipF')[i] ?? 0;
+      const rear = lap.col('slipR')[i] ?? 0;
+      const over = Math.max(front, rear) - limitOf(scale, 'slip');
+      // A slide just past the limit still shows (a quarter of the wall); a big one fills it.
+      return {
+        h: over > 0 ? clamp01(0.25 + over / 1.2) : 0,
+        color: rear >= front ? ORANGE : PURPLE,
+      };
+    },
+    text: (lap, i) =>
+      `${(lap.col('slipF')[i] ?? 0).toFixed(2)} / ${(lap.col('slipR')[i] ?? 0).toFixed(2)}`,
+    swatch: [PURPLE, ORANGE],
   },
 ];
 

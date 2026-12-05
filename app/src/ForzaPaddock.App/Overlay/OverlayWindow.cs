@@ -8,8 +8,9 @@ namespace ForzaPaddock.App.Overlay
 {
     /// <summary>
     /// One box on top of the game: a borderless, always-on-top window with per-pixel transparency.
-    /// Clicks go through it to the game, except while editing, when it can be dragged and resized.
-    /// It is the app's own window: nothing is injected into the game.
+    /// Clicks go through it to the game, except while editing, when it can be dragged and resized, and
+    /// over a box's own button (<see cref="HotArea"/>, ADR-0030 item 9). It never takes the focus from
+    /// the game. It is the app's own window: nothing is injected into the game.
     /// </summary>
     /// <remarks>
     /// Cost (owner, 2026-11-29: the game lost 15 to 20 frames a second with the app on): the box is drawn
@@ -27,11 +28,17 @@ namespace ForzaPaddock.App.Overlay
         private const int GWL_EXSTYLE = -20;
         private const int WM_NCHITTEST = 0x84;
         private const int WM_EXITSIZEMOVE = 0x232;
+        private const int WM_MOUSEACTIVATE = 0x21;
+        private const int MA_NOACTIVATE = 3;
+        private const int WM_LBUTTONDOWN = 0x201;
         private const int HTCAPTION = 2;
         private const int HTBOTTOMRIGHT = 17;
         private const int ResizeGrip = 18;
 
         private bool _editing;
+        // A part of the box that takes the mouse (a button), and whether the mouse is let in now.
+        private RectangleF? _hot;
+        private bool _clickable;
         // The window's picture: a section of memory GDI and GDI+ both draw in, kept between pictures.
         private Bitmap? _buffer;
         private IntPtr _dc, _section, _previous, _bits;
@@ -73,10 +80,43 @@ namespace ForzaPaddock.App.Overlay
                 if (_editing == value) return;
                 _editing = value;
                 if (!IsHandleCreated) return;
+                _clickable = false;
+                Cursor = Cursors.Default;
                 var ex = GetWindowLong(Handle, GWL_EXSTYLE);
                 ex = value ? ex & ~WS_EX_TRANSPARENT : ex | WS_EX_TRANSPARENT;
                 SetWindowLong(Handle, GWL_EXSTYLE, ex);
             }
+        }
+
+        /// <summary>
+        /// A button in the box (box pixels), or null: only there does the mouse click the box instead of
+        /// the game. Windows cannot let a click through one part of a window and not another, so the
+        /// overlay asks <see cref="FollowCursor"/> at every tick whether the cursor is over it.
+        /// </summary>
+        public RectangleF? HotArea
+        {
+            get => _hot;
+            set
+            {
+                _hot = value;
+                if (value == null) FollowCursor();
+            }
+        }
+
+        /// <summary>Raised when the player clicks <see cref="HotArea"/>.</summary>
+        public event EventHandler? HotClicked;
+
+        /// <summary>Lets the mouse in while the cursor is over <see cref="HotArea"/>, and out again after.</summary>
+        public void FollowCursor()
+        {
+            if (!IsHandleCreated || _editing) return;
+            var over = _hot.HasValue && Visible && _hot.Value.Contains(PointToClient(Cursor.Position));
+            if (over == _clickable) return;
+            _clickable = over;
+            Cursor = over ? Cursors.Hand : Cursors.Default;
+            var ex = GetWindowLong(Handle, GWL_EXSTYLE);
+            ex = over ? ex & ~WS_EX_TRANSPARENT : ex | WS_EX_TRANSPARENT;
+            SetWindowLong(Handle, GWL_EXSTYLE, ex);
         }
 
         /// <summary>The last picture drawn (premultiplied; reused for OBS when the sizes match), or null.</summary>
@@ -85,6 +125,23 @@ namespace ForzaPaddock.App.Overlay
         /// <summary>Pictures sent to the screen and pictures skipped as the same as the last (for the bench).</summary>
         public int Sent { get; private set; }
         public int Skipped { get; private set; }
+
+        private byte _alpha = 255;
+
+        /// <summary>
+        /// The whole box's opacity (<see cref="Core.Presets.BoxStyle.boxOpacity"/>), 0–255. Windows applies
+        /// it when it puts the picture on the screen, so it costs nothing and needs no new picture.
+        /// </summary>
+        public byte Alpha
+        {
+            get => _alpha;
+            set
+            {
+                if (_alpha == value) return;
+                _alpha = value;
+                if (_shownValid && _dc != IntPtr.Zero) Present();
+            }
+        }
 
         /// <summary>Draws the box with <paramref name="paint"/> and puts it on screen when it changed.</summary>
         public void Render(Action<Graphics, Rectangle> paint)
@@ -128,6 +185,18 @@ namespace ForzaPaddock.App.Overlay
 
         protected override void WndProc(ref Message m)
         {
+            // A click on the box never takes the focus from the game.
+            if (m.Msg == WM_MOUSEACTIVATE)
+            {
+                m.Result = new IntPtr(MA_NOACTIVATE);
+                return;
+            }
+            if (m.Msg == WM_LBUTTONDOWN && !_editing && _hot.HasValue)
+            {
+                var at = new Point(unchecked((short)(long)m.LParam), unchecked((short)((long)m.LParam >> 16)));
+                if (_hot.Value.Contains(at)) HotClicked?.Invoke(this, EventArgs.Empty);
+                return;
+            }
             if (m.Msg == WM_NCHITTEST && _editing)
             {
                 var screen = new Point(unchecked((short)(long)m.LParam), unchecked((short)((long)m.LParam >> 16)));
@@ -190,7 +259,7 @@ namespace ForzaPaddock.App.Overlay
             var size = new SIZE { cx = _size.Width, cy = _size.Height };
             var source = new POINT();
             var top = new POINT { x = Left, y = Top };
-            var blend = new BLENDFUNCTION { BlendOp = 0, BlendFlags = 0, SourceConstantAlpha = 255, AlphaFormat = 1 };
+            var blend = new BLENDFUNCTION { BlendOp = 0, BlendFlags = 0, SourceConstantAlpha = _alpha, AlphaFormat = 1 };
             UpdateLayeredWindow(Handle, IntPtr.Zero, ref top, ref size, _dc, ref source, 0, ref blend, 2);
         }
 

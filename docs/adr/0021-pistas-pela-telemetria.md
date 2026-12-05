@@ -105,6 +105,19 @@ O jogo tem um recurso oficial, o **Data Out**, que envia a telemetria do carro (
   - **Nomes só internos** (dono): o nome de quem enviou serve para medir o quanto as linhas concordam entre si. Não aparece no site.
   - **Referência: a volta "benchmark"** (dono): para cada pista, o dono grava uma volta exatamente em cima da linha de traçado que o jogo sugere, de preferência com o jogo dirigindo sozinho, e a envia marcada como benchmark. O app não consegue ler essa linha do jogo, porque isso exigiria ler a memória dele. As linhas dos colaboradores são comparadas com essa referência e entre si, para separar o que é consenso do que depende do carro ou da situação. Daí sai a linha que o Forza Paddock recomenda, com variações quando for o caso. A comparação e a compilação são o próximo passo, quando houver voltas.
   - **Armazenamento:** Workers KV no plano gratuito, com até 60 voltas por código por dia e até 4 MB por volta (uma volta tem cerca de 220 KB).
+- **2026-12-03, o app dá nome às voltas** (pedido do dono: *"o app consiga identificar qual o nome do circuito pelo formato e o que for de eventlab ele colocar uma tag 'custom'"*):
+  - **Como:** o mesmo reconhecimento pelo formato roda no app, sem internet.
+  - **Os formatos:** `pnpm app:routes` gera `app/src/ForzaPaddock.App/Data/routes.json` (90 rotas, 160 pontos cada), que vai dentro do `.exe`. Saem das imagens do labsgg e, nos circuitos medidos, do traçado de `data/tracks/`.
+  - **A marca "custom":** uma volta que não chega perto de nenhuma rota do mesmo tipo (circuito ou ponto a ponto) leva essa marca. O jogador pode dar nome a qualquer pista, e o nome fica nos ajustes do app.
+  - **Conferido em 444 voltas do dono** (cópia, só leitura; `--routes-check`):
+    - 9 dos 11 circuitos foram reconhecidos em todas as voltas, ou em todas menos uma (uma volta curta de Irokawa, de 945 m);
+    - as voltas ponto a ponto, na maioria, também;
+    - **Taiyaki Scramble:** uma volta de 1,6 km ficou como custom;
+    - **Soni Circuit:** as voltas de 1,9 km são reconhecidas, mas 18 voltas de outro circuito, de 3,9 km, ficavam como "custom". O formato mais perto era o do Soni, longe demais.
+  - **2026-12-04, o Edo Circuit:** o dono disse que o circuito de 3,9 km é o **Edo Circuit**, uma pista nova que a lista do labsgg ainda não tinha quando foi lida.
+    - **Rotas sem imagem:** uma rota de `data/manual/routes.yaml` pode ter a sua linha em `data/manual/route-lines/<rota>.json`, tirada de uma volta do dono gravada pelo app (`pnpm telemetry:lap-line -- <arquivo da volta> <rota>`). O arquivo guarda só o x e o z do mapa, a cada 10 m, e a data da volta; nada do carro, do tempo ou de quem jogou. O reconhecimento do pipeline e o do app usam essa linha no lugar da imagem.
+    - **O Edo** veio de uma volta de 3,87 km de 2026-12-03 (357 pontos). Na mesma cópia das voltas, as 18 voltas passaram a ser "Edo Circuit", e as 16 do Soni continuam "Soni Circuit".
+    - **A linha não é uma pista medida:** não tem elevação nem cambagem e não vira página no site. Para isso, o Edo precisa de uma gravação completa (§3e do RUNBOOK), como as outras.
 
 ## Alternativas consideradas
 

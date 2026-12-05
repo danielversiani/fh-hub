@@ -8,14 +8,24 @@ namespace ForzaPaddock.App.Screens
     /// <summary>One of the app's own boxes on the screen.</summary>
     internal readonly struct OwnBox
     {
-        public OwnBox(Rectangle bounds, IntPtr handle)
+        public OwnBox(Rectangle bounds, IntPtr handle, bool seeThrough = true)
         {
             Bounds = bounds;
             Handle = handle;
+            SeeThrough = seeThrough;
         }
 
         public Rectangle Bounds { get; }
         public IntPtr Handle { get; }
+
+        /// <summary>
+        /// The game is read behind it (<see cref="Screens.SeeThrough"/>); false = it is only blanked out.
+        /// Every time a box is left out of the captures, it also vanishes from what captures the screen
+        /// (Moonlight, OBS): read once a second, it blinks there (owner, 2026-12-04, with the upcoming
+        /// races box). So only the boxes that may cover what a reading needs are left out, and only
+        /// when that reading is on.
+        /// </summary>
+        public bool SeeThrough { get; }
     }
 
     /// <summary>

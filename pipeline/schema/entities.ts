@@ -567,6 +567,22 @@ export const generatedFile = <T extends z.ZodType>(item: T) =>
   });
 
 /**
+ * The line of a route the public race list has no picture of (one added to the game after it),
+ * taken from a lap the owner recorded with the Windows app (ADR-0021): only the map plane, the
+ * game's x and z, about every 10 m. data/manual/route-lines/<id>.json, written by
+ * `pnpm telemetry:lap-line`; the route itself is in data/manual/routes.yaml.
+ */
+export const RouteLine = z.object({
+  id: Slug,
+  /** When the app recorded the lap the line came from. */
+  recordedAt: z.string(),
+  /** The lap's length. */
+  lengthM: z.number().positive(),
+  line: z.array(z.tuple([z.number(), z.number()])).min(20),
+});
+export type RouteLine = z.infer<typeof RouteLine>;
+
+/**
  * A route measured from the game's Data Out telemetry (ADR-0021): only what holds for any car
  * (no speeds). Distances in metres along the driven line; angles in degrees.
  */

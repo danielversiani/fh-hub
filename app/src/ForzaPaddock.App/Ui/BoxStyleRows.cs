@@ -31,6 +31,8 @@ namespace ForzaPaddock.App.Ui
             _changed = changed;
             _add = add;
             Choice("boxstyle.fill", Enum.GetNames(typeof(BoxFill)).Select(n => (n, T.Get("boxstyle.fill." + n))), s => s.fill, (s, v) => s.fill = v);
+            Slider("boxstyle.boxOpacity", BoxStyle.MinBoxOpacity * 100f, 100, 1, s => s.boxOpacity * 100f, (s, v) => s.boxOpacity = v / 100f,
+                   v => v.ToString("0", CultureInfo.CurrentCulture) + "%", null);
             Slider("boxstyle.opacity", 0, 100, 1, s => s.opacity * 100f, (s, v) => s.opacity = v / 100f, v => v.ToString("0", CultureInfo.CurrentCulture) + "%", s => s.Fill != BoxFill.None);
             Colour("boxstyle.colour", s => s.colour, (s, v) => s.colour = v, s => s.Fill == BoxFill.Box);
             Check("boxstyle.border", s => s.border, (s, v) => s.border = v, s => s.Fill == BoxFill.Box);
@@ -68,14 +70,14 @@ namespace ForzaPaddock.App.Ui
 
         private void Choice(string key, IEnumerable<(string, string)> options, Func<BoxStyle, string> get, Action<BoxStyle, string> set)
         {
-            var row = (ChoiceRow)_add(new ChoiceRow(T.Get(key), options));
+            var row = (ChoiceRow)_add(new ChoiceRow(T.Get(key), options) { Help = T.Help(key) });
             row.ValueChanged += (s, e) => Edit(style => set(style, row.Value));
             _loaders.Add(style => row.SetQuietly(get(style)));
         }
 
         private void Slider(string key, float min, float max, float step, Func<BoxStyle, float> get, Action<BoxStyle, float> set, Func<float, string> format, Func<BoxStyle, bool>? applies)
         {
-            var row = (SliderRow)_add(new SliderRow(T.Get(key), min, max, step, format));
+            var row = (SliderRow)_add(new SliderRow(T.Get(key), min, max, step, format) { Help = T.Help(key) });
             row.ValueChanged += (s, e) => Edit(style => set(style, row.Value));
             _loaders.Add(style => row.SetQuietly(get(style)));
             When(row, applies);
@@ -83,7 +85,7 @@ namespace ForzaPaddock.App.Ui
 
         private void Check(string key, Func<BoxStyle, bool> get, Action<BoxStyle, bool> set, Func<BoxStyle, bool>? applies)
         {
-            var row = (CheckRow)_add(new CheckRow(T.Get(key)));
+            var row = (CheckRow)_add(new CheckRow(T.Get(key)) { Help = T.Help(key) });
             row.CheckedChanged += (s, e) => Edit(style => set(style, row.Checked));
             _loaders.Add(style => row.SetQuietly(get(style)));
             When(row, applies);
@@ -91,7 +93,7 @@ namespace ForzaPaddock.App.Ui
 
         private void Colour(string key, Func<BoxStyle, string> get, Action<BoxStyle, string> set, Func<BoxStyle, bool>? applies)
         {
-            var row = (ColourRow)_add(new ColourRow(T.Get(key)));
+            var row = (ColourRow)_add(new ColourRow(T.Get(key)) { Help = T.Help(key) });
             row.ColourChanged += (s, e) => Edit(style => set(style, SpeedoColour.Text(unchecked((uint)row.Colour.ToArgb()))));
             _loaders.Add(style => row.SetQuietly(SpeedoPainter.ColourOf(get(style))));
             When(row, applies);

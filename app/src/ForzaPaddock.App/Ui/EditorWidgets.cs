@@ -80,6 +80,8 @@ namespace ForzaPaddock.App.Ui
     /// <summary>Base of the editor's rows: a label on the left, painted on the colour behind.</summary>
     internal abstract class EditorRow : Control, IMeasure, IRuled
     {
+        private readonly HelpSpot _help;
+
         public bool Ruled => true;
 
         protected EditorRow(string label)
@@ -87,7 +89,35 @@ namespace ForzaPaddock.App.Ui
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
             Text = label;
             Font = Theme.Body(9f);
+            _help = new HelpSpot(this);
         }
+
+        /// <summary>What the setting does, in the note of the "i" after the label ("" = no "i").</summary>
+        public string Help
+        {
+            get => _help.Text;
+            set
+            {
+                _help.Text = value ?? "";
+                Invalidate();
+            }
+        }
+
+        /// <summary>The mouse is on the "i": a click there only reads the note.</summary>
+        protected bool OverHelp(Point p) => _help.Over(p);
+
+        protected bool MouseOnHelp => _help.Over(PointToClient(MousePosition));
+
+        /// <summary>Draws the "i" right after a label drawn from x over the given width.</summary>
+        protected void PaintHelpAfter(Graphics g, string label, int x, int room)
+        {
+            if (Help.Length == 0) return;
+            var w = Math.Min(Math.Max(0, room - HelpTip.Size - Theme.S(6)), TextRenderer.MeasureText(g, label, Font, Size.Empty, TextFormatFlags.NoPadding).Width);
+            _help.Paint(g, x + w + Theme.S(6), 0, Height);
+        }
+
+        /// <summary>The room the label has, less the "i".</summary>
+        protected int LabelRoom(int room) => Help.Length == 0 ? room : Math.Max(0, room - HelpTip.Size - Theme.S(6));
 
         /// <summary>Where the editing part starts, as a share of the width.</summary>
         public float LabelShare { get; set; } = 0.46f;
@@ -105,8 +135,10 @@ namespace ForzaPaddock.App.Ui
         protected void PaintLabel(Graphics g, int width)
         {
             using (var b = new SolidBrush(BackColor)) g.FillRectangle(b, ClientRectangle);
-            TextRenderer.DrawText(g, Text, Font, new Rectangle(0, 0, width - Theme.S(6), Height), Enabled ? Theme.Text : Theme.Faint,
+            var room = width - Theme.S(6);
+            TextRenderer.DrawText(g, Text, Font, new Rectangle(0, 0, LabelRoom(room), Height), Enabled ? Theme.Text : Theme.Faint,
                                   TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
+            PaintHelpAfter(g, Text, 0, room);
         }
     }
 
@@ -166,7 +198,7 @@ namespace ForzaPaddock.App.Ui
         protected override void OnMouseDown(MouseEventArgs e)
         {
             base.OnMouseDown(e);
-            if (!Enabled || e.Button != MouseButtons.Left) return;
+            if (!Enabled || e.Button != MouseButtons.Left || OverHelp(e.Location)) return;
             _dragging = true;
             Capture = true;
             SetFrom(e.X);
@@ -201,7 +233,8 @@ namespace ForzaPaddock.App.Ui
             var y = Height / 2f;
             var share = (_value - _min) / Math.Max(0.0001f, _max - _min);
             Theme.Fill(g, new RectangleF(t.Left, y - Theme.Sf(2), t.Width, Theme.Sf(4)), Theme.Sf(1), Theme.Raised);
-            Theme.Fill(g, new RectangleF(t.Left, y - Theme.Sf(2), t.Width * share, Theme.Sf(4)), Theme.Sf(1), Enabled ? Theme.Accent : Theme.Faint);
+            if (Enabled) Theme.FillAccent(g, new RectangleF(t.Left, y - Theme.Sf(2), t.Width * share, Theme.Sf(4)), Theme.Sf(1));
+            else Theme.Fill(g, new RectangleF(t.Left, y - Theme.Sf(2), t.Width * share, Theme.Sf(4)), Theme.Sf(1), Theme.Faint);
             var knob = new RectangleF(t.Left + t.Width * share - Theme.Sf(6), y - Theme.Sf(8), Theme.Sf(12), Theme.Sf(16));
             Theme.Fill(g, knob, Theme.Corner, Enabled ? Theme.Accent : Theme.Faint, Theme.OnAccent);
             // The note (a reading now) goes at the end of the label's space, the value after the track.
@@ -248,7 +281,7 @@ namespace ForzaPaddock.App.Ui
 
         protected override void OnClick(EventArgs e)
         {
-            if (Enabled) Checked = !Checked;
+            if (Enabled && !MouseOnHelp) Checked = !Checked;
             base.OnClick(e);
         }
 
@@ -262,8 +295,10 @@ namespace ForzaPaddock.App.Ui
             if (_checked)
                 TextRenderer.DrawText(g, Theme.Glyph.Check, Theme.Icon(8f), Rectangle.Round(box), Enabled ? Theme.OnAccent : Theme.Faint,
                                       TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
-            TextRenderer.DrawText(g, Text, Font, new Rectangle(Theme.S(26), 0, Width - Theme.S(26), Height), Enabled ? Theme.Text : Theme.Faint,
+            var room = Width - Theme.S(26);
+            TextRenderer.DrawText(g, Text, Font, new Rectangle(Theme.S(26), 0, LabelRoom(room), Height), Enabled ? Theme.Text : Theme.Faint,
                                   TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
+            PaintHelpAfter(g, Text, Theme.S(26), room);
         }
     }
 
@@ -333,7 +368,7 @@ namespace ForzaPaddock.App.Ui
         protected override void OnClick(EventArgs e)
         {
             base.OnClick(e);
-            if (!Enabled) return;
+            if (!Enabled || MouseOnHelp) return;
             var menu = new ContextMenuStrip { Renderer = new DarkMenuRenderer(), ShowImageMargin = true, Font = Theme.Body(9.5f) };
             foreach (var (value, label) in _options)
             {
@@ -390,7 +425,7 @@ namespace ForzaPaddock.App.Ui
         protected override void OnClick(EventArgs e)
         {
             base.OnClick(e);
-            if (!Enabled) return;
+            if (!Enabled || MouseOnHelp) return;
             using (var dialog = new ColorDialog { Color = Color.FromArgb(255, _colour), FullOpen = true, AnyColor = true })
             {
                 if (dialog.ShowDialog(FindForm()) != DialogResult.OK) return;
@@ -568,7 +603,7 @@ namespace ForzaPaddock.App.Ui
             {
                 var r = new Rectangle(i * Cell, 0, Cell, Height);
                 var on = _options[i].value == _value;
-                if (on) Theme.Fill(g, new RectangleF(r.Left + 2.5f, r.Top + 2.5f, r.Width - 5f, r.Height - 5f), Theme.Corner, Theme.Accent);
+                if (on) Theme.FillAccent(g, new RectangleF(r.Left + 2.5f, r.Top + 2.5f, r.Width - 5f, r.Height - 5f), Theme.Corner);
                 else if (i == _hover) Theme.Fill(g, new RectangleF(r.Left + 2.5f, r.Top + 2.5f, r.Width - 5f, r.Height - 5f), Theme.Corner, Theme.Raised);
                 TextRenderer.DrawText(g, _options[i].label, Font, r, on ? Theme.OnAccent : Theme.Text, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
             }

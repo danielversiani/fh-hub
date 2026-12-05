@@ -3,12 +3,14 @@ import path from 'node:path';
 import { parse } from 'yaml';
 import { slugify } from '../lib/text';
 import { ROOT } from '../paths';
+import { RouteLine } from '../schema/entities';
 import type { Surface } from '../schema/enums';
 
 /**
  * The game's routes with their name, race type (which gives the surface) and the shape of the
  * route line, from the public race list and route images of labsgg.com (ADR-0021: game content,
- * no credit needed, owner's decision). Routes missing there come from data/manual/routes.yaml.
+ * no credit needed, owner's decision). Routes missing there come from data/manual/routes.yaml, with
+ * their line in data/manual/route-lines when the owner has driven them.
  */
 export interface Route {
   id: string;
@@ -20,7 +22,10 @@ export interface Route {
   key?: string;
   /** Whole race distance (all laps), in miles, as the list states it. */
   miles?: number;
-  /** Route line in image pixels (y down = south), when there is a picture. */
+  /**
+   * Route line in image pixels (y down = south), when there is a picture; for a route of
+   * data/manual/routes.yaml, the map plane's x and −z of its line in data/manual/route-lines.
+   */
   shape?: [number, number][];
 }
 
@@ -141,10 +146,58 @@ export async function loadRoutes(): Promise<Route[]> {
         { name: string; surface: Surface; kind: 'sprint' | 'circuit'; laps?: number }
       >)
     : {};
+  const linesDir = path.join(ROOT, 'data', 'manual', 'route-lines');
   for (const [id, r] of Object.entries(manual)) {
-    if (!routes.some((x) => x.id === id)) routes.push({ id, ...r });
+    if (routes.some((x) => x.id === id)) continue;
+    const lineFile = path.join(linesDir, `${id}.json`);
+    const shape = fs.existsSync(lineFile)
+      ? RouteLine.parse(JSON.parse(fs.readFileSync(lineFile, 'utf8'))).line.map(
+          ([x, z]): [number, number] => [x, -z],
+        )
+      : undefined;
+    routes.push({ id, ...r, ...(shape ? { shape } : {}) });
   }
   return routes;
+}
+
+/**
+ * The line of a lap the Windows app recorded (its x and z columns), one point about every `step`
+ * metres, skipping jumps (a rewind or a restart), with the distance driven. For a route the race
+ * list has no picture of (`pnpm telemetry:lap-line`).
+ */
+export function lapLine(
+  channels: readonly string[],
+  samples: readonly (readonly number[])[],
+  step = 10,
+): { line: [number, number][]; lengthM: number } {
+  const ix = channels.indexOf('x');
+  const iz = channels.indexOf('z');
+  if (ix < 0 || iz < 0) return { line: [], lengthM: 0 };
+  const line: [number, number][] = [];
+  let driven = 0;
+  let since = Infinity;
+  let last: [number, number] | undefined;
+  for (const row of samples) {
+    const x = row[ix];
+    const z = row[iz];
+    if (x === undefined || z === undefined) continue;
+    const p: [number, number] = [x, z];
+    if (last) {
+      const d = Math.hypot(p[0] - last[0], p[1] - last[1]);
+      if (d > 60) {
+        last = p;
+        continue;
+      }
+      driven += d;
+      since += d;
+    }
+    last = p;
+    if (since >= step) {
+      line.push([Math.round(x * 10) / 10, Math.round(z * 10) / 10]);
+      since = 0;
+    }
+  }
+  return { line, lengthM: Math.round(driven) };
 }
 
 // --- recognition -------------------------------------------------------------------------------
@@ -222,4 +275,35 @@ export function recognise(
       ? { route: second.route, score: Math.round(second.score * 1000) / 1000 }
       : undefined,
   };
+}
+
+/**
+ * Every route's shape for the Windows app (`pnpm app:routes`): the project's measured path when
+ * `tracksDir` has the route (x, -z, as the pictures are drawn), else the picture's line; centred,
+ * scaled to a unit spread and thinned to about `max` points. Routes with neither are left out.
+ */
+export function routeShapes(
+  routes: readonly Route[],
+  tracksDir: string,
+  max: number,
+): { id: string; name: string; kind: 'sprint' | 'circuit'; shape: P[] }[] {
+  const out: { id: string; name: string; kind: 'sprint' | 'circuit'; shape: P[] }[] = [];
+  for (const route of routes) {
+    const file = path.join(tracksDir, `${route.id}.json`);
+    let line: P[] | undefined;
+    if (fs.existsSync(file)) {
+      const measured = JSON.parse(fs.readFileSync(file, 'utf8')) as { path?: number[][] };
+      if (measured.path && measured.path.length > 1)
+        line = measured.path.map((p): P => [p[0] ?? 0, -(p[1] ?? 0)]);
+    }
+    line ??= route.shape;
+    if (!line || line.length < 2) continue;
+    out.push({
+      id: route.id,
+      name: route.name,
+      kind: route.kind,
+      shape: normalise(thin(line, max)),
+    });
+  }
+  return out.sort((a, b) => a.id.localeCompare(b.id));
 }

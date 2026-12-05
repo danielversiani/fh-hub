@@ -1,6 +1,6 @@
 # App Forza Paddock para Windows
 
-Caixas por cima da tela do jogo ([ADR-0025](../docs/adr/0025-app-de-overlays-no-jogo.md)). **Versão beta (0.1.1-beta.2, 2026-12-03; a primeira foi a 0.1.0-beta.1, em 2026-11-30):** o download fica na página [`/app/`](https://forzapaddock.racing/app/) do site, e cada versão é uma release do GitHub feita pelo workflow `app` a partir de uma marca `app-v<versão>` (passo a passo no [RUNBOOK §3e3](../docs/RUNBOOK.md)).
+Caixas por cima da tela do jogo ([ADR-0025](../docs/adr/0025-app-de-overlays-no-jogo.md)). **Versão beta (0.1.1-beta.3, 2026-12-05; antes vieram a 0.1.1-beta.2, em 2026-12-03, e a 0.1.0-beta.1, em 2026-11-30):** o download fica na página [`/app/`](https://forzapaddock.racing/app/) do site, e cada versão é uma release do GitHub feita pelo workflow `app` a partir de uma marca `app-v<versão>` (passo a passo no [RUNBOOK §3e3](../docs/RUNBOOK.md)).
 
 ## Para quem joga
 
@@ -24,21 +24,21 @@ As posições são guardadas como fração da tela, então o mesmo preset serve 
 
 ### A janela do app
 
-A organização segue a do Wisp, outro app de telemetria do FH6 que o dono usou como inspiração; o visual é o do site. A organização ficou como sugestão, a confirmar com o dono; os cantos retos foram escolha dele (2026-11-27).
-- **Em cima:** o nome da página, uma pílula com o que o app está recebendo (aguardando o jogo, recebendo, menu ou pausa, porta ocupada) e o logo.
-- **Embaixo:** uma barra flutuante com as nove páginas, e uma linha que lembra que os dados ficam no PC, mostra a versão (e a versão nova, quando sai uma) e diz se as caixas estão ligadas.
+A organização é a do mockup v2 que o dono aprovou em 2026-12-03 (antes era a do Wisp, outro app de telemetria do FH6); o visual é o do site.
+- **À esquerda:** uma coluna de ícones com as seções: Início, Overlays, LABS, Notas, Conexão, Controle e Ajustes.
+- **Em cima:** o nome da página (com a seção em letras pequenas), uma pílula com o que o app está recebendo (aguardando o jogo, recebendo, menu ou pausa, porta ocupada) e o botão **Ligar overlays**.
+- **Embaixo:** nas seções com mais de uma parte, uma barra flutuante com uma aba para cada uma; e uma linha que lembra que os dados ficam no PC, mostra a versão (e a versão nova, quando sai uma) e diz se os overlays estão ligados.
+- **"i" ao lado das opções:** passar o mouse mostra o que a opção faz.
 
-| Página | O que tem |
+| Seção | Abas e o que têm |
 |---|---|
-| Início | O aviso de versão nova, quando sai uma (abaixo); cartões com o preset, a última volta e a conexão, e as **novidades nas listas de referência**: o mesmo resumo da página inicial do site, como uma lista (data, o que mudou, carro, classe e piso, antes → depois, tunadores e código). Clicar numa linha abre o carro no site. Pedido do dono em 2026-11-28, no lugar da leitura ao vivo, que saiu |
-| Overlays | O preset em uso (carregar, editar as caixas, testar sem o jogo), cada caixa com o que ela mostra, e a lista de presets |
-| Velocímetro | O velocímetro configurável (abaixo): se aparece, as unidades, a sensibilidade das luzes, a curva do motor que o app aprendeu e os designs |
-| Delta | A barra de delta (abaixo): se aparece nos eventos e todo o visual dela, com uma prévia ao vivo sobre céu claro ou noite |
-| Voltas | Gravar voltas (botão e atalho), a análise 3D e as últimas voltas gravadas; "Abrir" abre a análise já nessa volta, "Apagar" tira uma, "Apagar todas" limpa a lista |
+| Início | O aviso de versão nova, quando sai uma (abaixo); cartões com o preset, a última volta e a conexão, e as **novidades nas listas de referência**: o mesmo resumo da página inicial do site |
+| Overlays | **Layout:** o preset em uso (carregar, editar as caixas, testar sem o jogo), cada caixa ligada ou desligada e a lista de presets. **Uma aba por overlay** (Delta, Radar, Pedais, Pneus, Derrapagem, Carro, Tunes, Notas, Corridas, Velocímetro): se aparece no jogo, o exemplo no meio, mexendo, e as opções ao lado |
+| LABS | **Análise 3D** das voltas, dentro da janela, e **Voltas**: gravar (botão e atalho), a lista de todas as voltas e as voltas de outros jogadores (abaixo) |
 | Notas | As notas sobre os carros e os tunes (abaixo) |
 | Conexão | Se o Data Out está chegando, as portas, como ligar no jogo e como usar junto com o SimHub |
-| Controle | O DualSense: o status do controle, os efeitos ao vivo com um botão de teste para cada um e como ligar (abaixo) |
-| Ajustes | Abrir com o Windows, carregar o preset ao abrir, só mostrar com o jogo na frente, a pasta dos dados, o idioma, o suporte (gravar diagnóstico) e o "sobre" |
+| Controle | Duas abas. **DualSense:** o status do controle, os efeitos ao vivo com um botão de teste para cada um, "Testar ao mudar" e como ligar. **Xbox:** o controle que o Windows vê, um teste para cada um dos quatro motores e os efeitos ao vivo (abaixo, em "Controle Xbox") |
+| Ajustes | **Geral** (abrir com o Windows, carregar o preset ao abrir, o X manda para a bandeja, só mostrar com o jogo na frente, a pasta dos dados), **Aparência** (a cor de destaque, com sugestões, e o resto do visual), **Idioma**, **Suporte** (gravar diagnóstico) e **Sobre** |
 
 **Visual:**
 - fundo `#0d0f10`, cartões `#16191b` e destaque `#caff02`, os mesmos do site;
@@ -46,7 +46,8 @@ A organização segue a do Wisp, outro app de telemetria do FH6 que o dono usou 
 - **cantos retos, como no site** (2 px), escolhidos pelo dono em vez dos cantos redondos do Wisp. Valem para a janela, a análise 3D e as caixas sobre o jogo;
 - **sombra dura do site:** os cartões e a barra de páginas têm uma sombra preta reta, deslocada para baixo e para a direita (5 px), e o botão verde-limão também (3 px); ao clicar, ele "afunda" na sombra;
 - **barra verde-limão à esquerda,** como nas linhas do site, no cartão principal de cada página e nas caixas sobre o jogo;
-- **títulos das páginas e rótulos pequenos em maiúsculas,** na letra condensada, como no site;
+- **rótulos pequenos em maiúsculas,** na letra condensada, como no site. Na análise 3D, os nomes ficam como são escritos (pedido do dono, 2026-12-03);
+- **cor de destaque:** a verde-limão do site por padrão; em Ajustes › Aparência, outra cor (ou duas), com sugestões. Ela vale para a janela e a análise 3D, não para as caixas sobre o jogo;
 - barra de título e barras de rolagem escuras.
 
 ### As caixas e quando aparecem
@@ -56,14 +57,15 @@ São as primeiras regras do protótipo (`BoxRules` em `src/ForzaPaddock.Core/Tel
 | Caixa | Mostra | Aparece |
 |---|---|---|
 | Barra de delta | A diferença, ponto a ponto da pista, para a melhor volta da sessão (embaixo da régua) e para a referência que você escolher (em cima), e a volta estimada. Sem caixa, no modelo e no visual escolhidos na página Delta (abaixo) | Com o relógio da volta correndo, isto é, num evento. Some na pausa e no rewind e volta de onde o carro está; no mundo aberto, some |
-| Radar do fantasma | A referência da barra vista de cima: o carro dela onde estava neste tempo de volta, o traçado dela à frente, e quantos metros e segundos ela está à frente ou atrás (abaixo, em "Radar do fantasma"). Não vem no preset padrão | Como a barra, num evento |
-| Pedais e volante | Três modelos, à escolha em Overlays › Modelos e avisos das caixas: **Telemetria** (o padrão, no estilo de uma referência do dono de 2026-11-28: o rótulo "TELEMETRIA" em pé, o gráfico dos últimos 8 s de acelerador e freio, barras de embreagem, freio e acelerador, e um mostrador redondo com a marcha, a velocidade e o volante como uma marca branca na borda); **Clássico** (a primeira caixa: o gráfico com o volante, duas barras e a marcha e a velocidade no canto); **Volante e pedais** (um volante que gira, a marcha e a velocidade, e os três pedais em barras com a porcentagem; acende "FREIO DE MÃO" quando puxado). A velocidade segue a unidade do velocímetro | Dirigindo |
+| Radar do fantasma | O fantasma visto de cima, em dois modelos: o **minimapa** (a pista inteira, o fantasma em roxo, os três setores coloridos, os tempos e o possível melhor) e o **de perto** (o radar de antes). Abaixo, em "Radar do fantasma". Não vem no preset padrão | Como a barra, num evento |
+| Pedais e volante | Três modelos, à escolha em Overlays › Modelos e avisos das caixas: **Telemetria** (o padrão, no estilo de uma referência do dono de 2026-11-28: o rótulo "TELEMETRIA" em pé, o gráfico dos últimos 8 s de acelerador e freio, barras de embreagem, freio e acelerador, e um mostrador redondo com a marcha, a velocidade e o volante como uma marca branca na borda); **Clássico** (a primeira caixa: o gráfico com o volante, duas barras e a marcha e a velocidade no canto); **Volante e pedais** (um volante que gira, a marcha e a velocidade, e os três pedais em barras com a porcentagem; acende "FREIO DE MÃO" quando puxado). A velocidade segue a unidade do velocímetro. **O fantasma em roxo** (desde 2026-12-04): um traço fino em cada barra e, no gráfico, o acelerador dele em linha cheia e o freio tracejado (veja "Radar do fantasma") | Dirigindo |
 | Pneus | Dois modelos: **em volta do carro** (o padrão: o carro visto de cima, cada pneu na cor da temperatura, os graus ao lado, e um contorno laranja perto do limite de aderência e vermelho passando dele) ou a **grade 2 × 2** de antes | Dirigindo |
 | Escorregamento | Patinando, roda travando, saindo de frente ou de traseira, com um carrinho mostrando as rodas que escorregam e quanto o escorregão custou (−4 km/h). Só para escorregões que valem o aviso (abaixo) | Quando acontece, e por 2 s depois |
 | Carro atual | O nome do carro com o ano, a classe, o PI, a tração e os cilindros; embaixo, o tune provável no carro (nome, tunador e, se o site o lista, o código). Enquanto o app não aprendeu o número do carro, mostra "Carro nº …" (veja "Save do jogo e notas") | Por 8 s ao trocar de carro, e com o carro parado |
 | Tunes do Forza Paddock | Os tunes do site para o carro, com a escolha do Forza Paddock (★) primeiro, a planilha de onde cada um vem (Noa, Kleis, Attax Johnson, Letz…) e o código de compartilhamento. No topo, o tune que está no carro. Na tela de tunes, diz também se o tune mostrado está no site | Nos menus: na lista de carros (o carro marcado, se o site o conhece) e na tela de tunes |
 | Carro, tune e notas | O carro marcado, o tune que está nele (se está no site) e as suas notas sobre o carro e sobre esse tune | Nos menus, com um carro que o site conhece |
 | Velocímetro | Velocidade, rotação e marcha no visual escolhido na página Velocímetro (abaixo). Não vem no preset padrão, porque o jogo já tem o dele | Dirigindo |
+| Próximas corridas | As rotas do campeonato do Horizon Play: feita, agora, próxima ou não corrida, com o desenho, as voltas, os km e o seu melhor em cada uma; na inscrição, o carro mais rápido nas suas voltas, com o botão "Só fora do meta". Abaixo, em "Próximas corridas". Não vem no preset padrão | Entre as corridas de um campeonato, nos menus e com o carro parado |
 
 Com "Só mostrar com o jogo na frente" marcado, as caixas somem quando você troca de janela.
 
@@ -85,18 +87,29 @@ Pedido do dono em 2026-11-28: velocímetros configuráveis "no estilo do FH Comp
 **Na página Velocímetro:**
 - **No jogo:** liga a caixa do velocímetro no preset em uso e escolhe as unidades (km/h ou mph; cv, hp ou kW) e os quadros por segundo (60 ou 30). Posição e tamanho se ajustam em Overlays › Editar caixas; a altura segue o formato do design.
 - **Luzes:** três controles de sensibilidade (TC, ABS e STAB). Ao lado de cada um, o quanto falta agora para a luz acender. Os valores podem ser guardados para o carro que você está dirigindo.
-- **Designs:** à esquerda, a galeria com 13 estilos prontos e os seus designs, com "Importar…" e "Exportar…" no fim. No meio, o design grande, em movimento: a telemetria ao vivo quando você dirige, uma demonstração quando não. À direita, o editor, em seis seções (Geral, Mostrador, Cores, Luz e movimento, Moldura e letra, O que mostra).
+- **Designs:** os 14 estilos prontos e os seus designs, em miniaturas, numa caixa de cantos arredondados por cima do exemplo, à esquerda (pedido do dono, 2026-12-03), com "Importar…" e "Exportar…" no fim. Os arcos prontos ficam sem caixa atrás, soltos sobre o jogo; a placa e a moldura continuam no editor. As barras se chamam "Barra horizontal" e "Barra vertical". No meio, o design grande, em movimento: a telemetria ao vivo quando você dirige, uma demonstração quando não. À direita, o editor, em seis seções (Geral, Mostrador, Cores, Luz e movimento, Moldura e letra, O que mostra).
 
 **Estilos prontos nunca mudam.** Ao mexer em um, o app faz uma cópia sua ("Brilho neon (meu)") e edita a cópia; se o estilo estava em uso, a cópia passa a ser usada. Cada mudança aparece na hora no velocímetro sobre o jogo e é salva quando você para de mexer.
 
-**Formatos:** mostrador redondo, arco, barra, coluna vertical, painel digital e dois mostradores.
+**Formatos:** mostrador redondo, arco, barra, coluna vertical, painel digital, dois mostradores e Legacy.
+
+**Legacy** (pedido do dono em 2026-12-03: igual ao velocímetro do jogo; feito em 2026-12-04 a partir dos prints dele, em km/h). O app desenha com as fontes do Windows, sem nenhum arquivo do jogo. Medido nos prints, como parte do raio R do arco:
+- **o arco:** fino, aberto embaixo, com a zona vermelha (rosa) mais grossa. Vai do 0 ao próximo milhar acima da rotação máxima, como no jogo (9 para um motor que corta perto de 8.300). O começo do arco é mais claro, como nos prints;
+- **a zona vermelha:** começa na parte da rotação máxima escolhida no design (90%, como nos prints) e vai até o fim do mostrador;
+- **os números:** os milhares por dentro do arco, a 0,87 R, com uma marca do lado de fora a cada milhar; na zona vermelha, uma marca para dentro;
+- **o ponteiro:** de 0,58 R até o arco, claro na ponta, com um rastro de onde estava há um instante;
+- **LC e ABS** em dois pedaços de anel sobre a marcha. ABS acende com a luz de ABS do app. O LC fica sempre apagado, porque não se sabe o que o acende no jogo (decisão do dono, 2026-12-04);
+- **a marcha** num anel (0,235 R), que fica rosa na hora de subir a marcha, pela curva do motor (veja "Troca de marcha");
+- **a velocidade** em três algarismos grandes embaixo à direita, com os zeros da frente apagados ("022"), e a unidade em cima deles (KM/H ou MPH). A velocidade é cortada, não arredondada, como no jogo: nos prints, o jogo mostrava 219 onde as outras caixas do app mostravam 220.
+
+Em mph, só a unidade e o número mudam; o mostrador de rotação é o mesmo. O `--preview` desenha o Legacy nos momentos dos prints (`speedo-legacy.png`).
 
 **O que dá para mudar:**
 - **Mostrador:** o preenchimento da rotação (contínuo, segmentos, blocos ou traços), os segmentos, a espessura, o início e a abertura do arco, o ponteiro (clássico, linha, cunha, luminoso ou nenhum), as marcas e os números, o degradê e onde começa a zona vermelha.
 - **Cores:** dez cores, a opacidade do fundo e dez temas de cores prontos.
 - **Luz e movimento:** o brilho (que pode acompanhar a rotação), a zona vermelha pulsando, o piscar no limitador, a marcha que "salta" ao trocar e a suavização do ponteiro.
 - **Moldura e letra:** moldura (placa, aro de metal, contorno, cantos cortados ou nenhuma), placa de fundo, raio dos cantos, quatro letras que vêm no Windows, itálico e o tamanho da velocidade e da marcha.
-- **O que mostra:** velocidade e unidade, marcha, setas de troca, rotação em número, luzes de troca (quantas e em que ponto da faixa ideal começam), potência, pressão do turbo, acelerador e freio, as luzes TC, ABS e STAB e um relógio (hora do PC, tempo de corrida ou da volta; a hora do jogo não vem na telemetria).
+- **O que mostra:** velocidade e unidade, marcha, setas de troca, rotação em número (no painel digital, o número grande da direita; desligada, a potência ou o turbo ficam no lugar, ou a velocidade e a marcha vão para o meio), luzes de troca (quantas e em que ponto da faixa ideal começam), potência, pressão do turbo, acelerador e freio, as luzes TC, ABS e STAB, um relógio (hora do PC, tempo de corrida ou da volta; a hora do jogo não vem na telemetria) e o **fantasma em roxo** (ligado por padrão; veja "Radar do fantasma").
 
 **As luzes**, porque o jogo não diz quando as ajudas agem:
 - **TC:** uma roda de tração patina com o acelerador apertado;
@@ -148,6 +161,7 @@ Pedido do dono em 2026-11-28. Ele viu mockups de três desenhos e escolheu o "A"
 - **Seu melhor com este carro:** a melhor de sempre, a mesma referência guardada no PC que o delta já usava.
 - **Seu melhor com qualquer carro:** a mais rápida de todas as suas referências guardadas nesta rota, com qualquer carro.
 - **Volta anterior:** a última volta (ou tentativa) que você terminou nesta rota com este carro, mesmo que mais lenta.
+- **Volta importada:** a volta de outro jogador que você importou nesta rota (abaixo, em "Voltas de outros jogadores"). Vale primeiro uma da mesma classe do seu carro; se não houver, a mais rápida de qualquer classe. Em cima da régua aparece "VOLTA DE" e o nome que a pessoa pôs, ou "VOLTA IMPORTADA".
 - **Nenhuma:** só a melhor da sessão, e a barra fica mais baixa.
 
 **Na página Delta,** tudo é escolha do jogador e vale na hora para a barra sobre o jogo:
@@ -174,31 +188,65 @@ O vermelho do padrão é um coral claro (`#FF6A5C`), mais legível sobre o céu.
 
 ### Radar do fantasma
 
-Pedido do dono em 2026-11-29, depois de ver mockups do fantasma: o 3D dentro do jogo ficou de fora, porque a maioria joga, ele inclusive, com a câmera de perseguição, onde o fantasma não para no lugar. A visão de cima entrou como uma variação da barra de delta, numa caixa própria, para dar para usar só o radar, só a barra ou os dois.
+Pedido do dono em 2026-11-29, depois de ver mockups do fantasma: o 3D dentro do jogo ficou de fora, porque a maioria joga, ele inclusive, com a câmera de perseguição, onde o fantasma não para no lugar. A visão de cima entrou como uma variação da barra de delta, numa caixa própria, para dar para usar só o radar, só a barra ou os dois. Em 2026-12-04 ganhou o minimapa ([ADR-0029](../docs/adr/0029-fantasma-minimapa-e-setores.md), etapa 1), que virou o modelo padrão; o radar de antes continua como o modelo "De perto".
+
+**Minimapa** (o padrão):
+- **A pista inteira vista de cima,** com o norte para cima (ou girada para caber maior, abaixo). O desenho sai de uma volta (ou corrida) desta rota que o app já tem: a da sessão, a anterior, a sua melhor com este carro, com qualquer carro ou a importada. Numa rota que você nunca correu, o mapa se desenha enquanto você anda. Não lê a tela.
+- **O fantasma é roxo** (`#9B6BFF`), com a etiqueta "fantasma" ao lado; o seu carro é branco, sem etiqueta. O ponto do fantasma é um pouco maior que o seu, então lado a lado aparece um anel roxo em volta do branco. O fantasma não pinta o mapa: só aparece. Por padrão ele é a **melhor volta da sessão**. Com fantasmas escolhidos para a pista (abaixo), aparecem até três, com as etiquetas "fantasma 1", "fantasma 2" e "fantasma 3".
+- **Três setores iguais** do contador de distância do jogo (DistanceTraveled), que é o mesmo no mesmo lugar a cada volta: funciona em qualquer rota, EventLab inclusive. Um setor ganha a cor quando você sai dele: **verde** mais rápido, **vermelho** mais lento, **magenta** (`#FF3DAA`) o melhor da sessão. O setor em que você está fica cinza; os de frente mostram a cor da volta anterior. Na primeira volta de uma rota não há com o que comparar, então tudo fica cinza. Voltar no tempo (rewind) para antes do fim de um setor apaga a cor dele. Verde e vermelho são as cores de mais rápido e mais lento da barra.
+- **Comparar setores com** (escolha do dono): a volta anterior (o padrão), a melhor volta da sessão ou o melhor setor da sessão. Nesta última, só aparecem vermelho e magenta.
+- **Como o mapa enquadra** (pedido do dono, 2026-12-04, que achou o mapa pequeno na caixa): a opção "Zoom do mapa" da aba Radar escolhe **A pista inteira** (o padrão) ou **Seguindo o carro**.
+  - **A pista inteira:** o mapa ocupa quase toda a largura da caixa. Com "Girar a pista para caber maior" (ligada; sugestão), o app procura uma vez por pista, de 5 em 5 graus, o ângulo em que o desenho fica maior, e só gira se ganhar mais de 8%. Aí o norte deixa de ficar para cima. Uma pista que ainda está sendo desenhada não gira.
+  - **Seguindo o carro:** o seu carro fica no meio e o mapa anda com ele, sem girar (o norte continua para cima; sugestão). "Do carro até a borda" escolhe a distância exata, de 50 a 1000 m, de 10 em 10 (padrão 250 m). Um fantasma fora do mapa vira uma seta na borda, na cor dele.
+- **Tamanho das bolinhas** (pedido do dono: a do fantasma ocupava espaço demais e escondia a distância quando ele estava perto): as bolinhas ficaram menores e acompanham o tamanho do mapa. A opção vai de 50% a 200%. O fantasma 1 continua um pouco maior que o seu carro, para o anel roxo aparecer lado a lado.
+- **Os tempos embaixo,** em duas colunas, com o nome em cima e o número maior embaixo: volta atual, estimada (o tempo do fantasma mais a diferença agora, com a diferença colorida), última, melhor da sessão e melhor deste carro nesta pista.
+- **Possível melhor:** a soma dos melhores setores da sessão, com cada setor em magenta e a volta de onde veio (v3 = a terceira volta). Só aparece quando os três setores têm tempo.
+- **Só na memória:** os tempos dos setores valem desde que o app abriu, por carro e rota; nada é gravado.
+- **Uma corrida de ponto a ponto** que você abandona antes do fim não conta para os setores (ela precisa cobrir 97% da rota).
+
+**De perto** (o radar de antes):
 - **O que mostra:** o seu carro no meio, um pouco abaixo, andando para cima. O carro da referência fica onde ela estava quando o relógio dela marcava o tempo da sua volta agora, virado como ela estava, e o traçado dela aparece pontilhado à frente. Embaixo, quantos metros ela está à frente ou atrás pelo traçado, e o delta em segundos nas cores de mais rápido e mais lento da barra. Fora do alcance do radar, uma seta na borda aponta para ela.
 - **De onde vem:** das mesmas voltas que o delta já usa (as posições a cada 5 unidades da volta). A direção do seu carro sai do movimento dele nos últimos 1,5 m. Como os eixos do jogo são de mão esquerda (a análise 3D já os vira), visto de cima, andando para +Z, o +X fica à direita.
-- **Na página Delta,** no cartão "Radar do fantasma": ligar o radar no preset, de quem é o fantasma (por padrão, a mesma referência de cima da barra; ou a melhor da sessão, seu melhor com este carro, com qualquer carro, a volta anterior), quanto ele vê à frente (25, 40 ou 80 m), o traçado, as linhas de distância, os números e a cor do fantasma. Uma prévia mostra o radar ao vivo num evento, ou numa volta inventada.
+- **Na aba Radar:** ligar o radar no preset, o modelo (Minimapa ou De perto), de quem é o fantasma (por padrão, a melhor da sessão; ou a mesma referência de cima da barra, seu melhor com este carro, com qualquer carro, a volta anterior, a volta importada) e a cor do fantasma. Só no minimapa: zoom do mapa (a pista inteira ou seguindo o carro), do carro até a borda, girar a pista para caber maior, tamanho das bolinhas, comparar setores com, setores coloridos, tempos, possível melhor e "Somar a referência aos fantasmas escolhidos". Só no de perto: quanto ele vê à frente (25, 40 ou 80 m), o traçado, as linhas de distância e os números. As opções do outro modelo somem enquanto ele não está escolhido. Uma prévia mostra o radar ao vivo num evento, ou numa volta inventada.
+- **Configurações antigas:** a referência e a cor guardadas antes de 2026-12-04 (a referência da barra e o ciano) ficam para trás; o radar volta ao padrão novo (melhor da sessão, roxo).
 - **Lugar:** à esquerda, com 15% por 30% da tela, no fundo das caixas comuns. Atualiza com elas, cerca de 32 vezes por segundo.
+
+**Nos velocímetros e nos pedais** ([ADR-0029](../docs/adr/0029-fantasma-minimapa-e-setores.md), etapa 2, 2026-12-04; o dono notou que o fantasma ainda não aparecia no velocímetro):
+- **De que momento:** o que o fantasma fez **no mesmo lugar da pista** em que você está agora (decisão do dono): o giro, a marcha, a velocidade e os pedais dele ali. Funciona mesmo com o fantasma longe. O mapa continua mostrando onde o fantasma está no mesmo tempo de volta.
+- **Qual fantasma:** o do radar (aba Radar: por padrão, a melhor volta da sessão; as marcas aparecem a partir da segunda volta). Mesmo com a caixa do radar desligada, a escolha dela vale. A cor também é a do radar.
+- **No velocímetro** (pedido do dono): uma **ponta roxa** na borda dos mostradores redondos, no giro do fantasma (e outra na velocidade, no mostrador de velocidade do formato Dois mostradores). Nos outros formatos, uma **linha roxa fina** no giro. A marcha do fantasma num quadradinho roxo no canto da marcha, a velocidade dele em roxo depois da unidade, e a rotação, a potência e o turbo dele em roxo depois dos seus, quando esses números estão ligados. Nas barrinhas de acelerador e freio, um traço roxo. Sem a palavra "fantasma": o roxo já diz de quem é. Desliga em Velocímetro › O que mostra › "Fantasma (em roxo)".
+- **Nos pedais** (sugestão aprovada pelo dono): um traço roxo fino em cada barra, no nível do fantasma, e no gráfico o acelerador dele em roxo cheio e o freio em roxo tracejado (só onde ele freia, para não correr um tracejado pelo chão). Cada forma liga sozinha, e há a opção de mostrar só o freio do fantasma (Pedais › Como aparece).
+- **Os dados:** desde esta versão, cada ponto das voltas guardadas (a cada 5 unidades) leva também a velocidade, o giro, a marcha, o acelerador, o freio, a potência e o turbo (`LapSample`). Entre dois pontos, os valores são a média ponderada dos dois; a marcha é a do ponto mais perto. Uma volta importada (`.fplap`) já traz tudo.
+- **Melhores voltas de antes:** uma melhor volta guardada antes de 2026-12-04 não tem esses valores. Se a mesma volta estiver gravada em LABS › Voltas (botão de gravar ligado na época), o app completa a melhor volta com a gravação ao abrir e guarda de novo, uma vez só (`Telemetry/ReferenceFill.cs`). Sem a gravação, ela continua valendo para a barra, o mapa e os tempos, mas sem as marcas, até você bater esse tempo.
+
+**Fantasmas escolhidos por pista** ([ADR-0029](../docs/adr/0029-fantasma-minimapa-e-setores.md), etapa 3, 2026-12-04):
+- **Como escolher** (pedido do dono; o lugar é sugestão aprovada): em LABS › Voltas, cada volta tem um **círculo**, entre a data e "Abrir". Um clique faz dela um fantasma da pista dela ("Usar como fantasma nesta pista"); outro clique tira. Vale para as suas voltas e para as importadas de outros jogadores. A pista é a mesma da lista (mesmo tipo, largada a até 50 m e comprimento parecido).
+- **Até três por pista** (sugestão aprovada): o círculo fica cheio, na cor do fantasma, com o número na ordem em que você escolheu. O 2º e o 3º ficam em roxos mais claros, feitos a partir da cor do fantasma (`Ghosts.Shade`). Numa pista com três, o quarto pede para tirar um antes. Tirar o primeiro sobe os outros.
+- **No jogo:** numa pista com fantasmas escolhidos, eles **substituem** a referência do radar ("Fantasma de") nessa pista, desde a primeira volta, e o minimapa já vem inteiro. Com um só, a etiqueta é "fantasma"; com mais, "fantasma 1", "fantasma 2" e "fantasma 3". No alto do mapa, "fantasma escolhido" ou "3 fantasmas". A opção "Somar a referência aos fantasmas escolhidos" (aba Radar, desligada por padrão; sugestão) põe a referência do radar depois deles, se couber nos três.
+- **O primeiro fantasma** vale também para os velocímetros, os pedais e o radar "De perto", com a estimada e a diferença embaixo do mapa. Os outros só aparecem no minimapa, para não encher as outras caixas (sugestão).
+- **Guardado** nas configurações (`Ghosts`, com o arquivo da volta e a pista). Uma volta apagada sai da lista sozinha. "Limpar voltas" nunca apaga uma volta escolhida como fantasma.
 
 ### Caixa de fundo
 
 Pedido do dono em 2026-11-28: poder ter ou não uma caixa atrás de cada overlay, com a opacidade, a borda e a espessura dela. Em Overlays › Caixa de fundo, para as caixas comuns:
+- **Opacidade da caixa inteira:** de 50% a 100%, com os textos e os desenhos juntos (pedido do dono, 2026-12-04: *"de 50 a 100% está bom"*). Abaixo da metade, a caixa ficaria difícil de ler. O Windows aplica essa opacidade ao pôr a caixa na tela, sem custo; no OBS, a página aplica. As prévias das páginas mostram igual;
 - **Fundo:** caixa (o padrão, a do site), sombra suave ou sem caixa;
-- **Opacidade** e **cor da caixa;**
+- **Opacidade do fundo** (0% a 100%; só o fundo, os textos não mudam) e **cor da caixa;**
 - **Borda:** com ou sem, a espessura (0,5 a 6 px) e a cor;
-- **Faixa lima à esquerda,** como no site;
+- **Faixa lima à esquerda,** como no site. Desligada desde 2026-12-04: o dono achou que ela polui o visual. Quem quiser liga de novo;
 - **Cantos:** 2 px por padrão, como no site (o dono escolheu cantos retos), até 12 px.
 
-Sem caixa, ou com uma caixa clara (menos de 55%), os textos ganham uma sombra para ler sobre o jogo. A barra de delta tem a própria caixa, com as mesmas opções, na página Delta. O velocímetro já tem fundo e moldura no design dele.
+Sem caixa, ou com uma caixa clara (menos de 55%), os textos ganham uma sombra para ler sobre o jogo. A barra de delta tem a própria caixa, com as mesmas opções (a opacidade da caixa inteira também), na página Delta. O velocímetro já tem fundo e moldura no design dele.
 
 ### Leitura da tela (caixas de contexto)
 
-Nos menus, com o jogo na frente e um preset com a caixa "Tunes do Forza Paddock" carregado, o app olha a tela cerca de uma vez por segundo. Quando algo muda, ou a cada 3 segundos com ela parada, lê a tela com o OCR que vem no Windows. A imagem fica só na memória: não é salva nem enviada.
+Nos menus, com o jogo na frente e um preset com a caixa "Tunes do Forza Paddock" carregado, o app olha a tela cerca de uma vez por segundo. Com a caixa "Próximas corridas", olha também com o carro parado (abaixo, em "Próximas corridas"). Quando algo muda, ou a cada 3 segundos com ela parada, lê a tela com o OCR que vem no Windows. A imagem fica só na memória: não é salva nem enviada.
 
 **O app lê o jogo por trás das próprias caixas:**
 - **Por que elas não podem ser lidas:** a faixa verde-limão da caixa parecia a moldura de um cartão, e a caixa lia o próprio texto. Ela ficava presa no carro anterior (visto pelo dono em 2026-11-27).
 - **Por que não basta pintá-las de preto:** uma caixa em cima do nome do carro ou do tune escondia o que o app precisa ler. Ela sumia, o app voltava a ler e ela reaparecia, sem parar (visto pelo dono em 2026-12-01).
 - **Como funciona:** só no instante da cópia, o Windows deixa as caixas fora da captura (Windows 10 2004 ou mais novo). Elas continuam aparecendo nos prints. Num Windows mais antigo, o app as pinta de preto, e elas ainda podem piscar ao trocar de carro se estiverem em cima do cartão.
+- **Só quando precisa:** cada vez que uma caixa sai da captura, ela some também do que transmite ou grava a tela (Moonlight, OBS). Com o carro parado no mundo, a tela muda o tempo todo e o app lê uma vez por segundo: a caixa de próximas corridas piscava ali (visto pelo dono em 2026-12-04). Por isso só saem da captura as caixas que podem cobrir o que a caixa de tunes e a de notas leem, e só enquanto essa leitura está ligada. A caixa de próximas corridas fica ao lado das listas do jogo e só é pintada de preto na cópia.
 - **Comparar sem ler:** para saber se algo mudou, o app compara cerca de 77 mil pontos da tela (em 3440 × 1440) e ignora as áreas das caixas.
 - **Tolerância:** uma leitura ruim não esconde a caixa. O app lê de novo logo em seguida e só esconde na segunda falha seguida.
 
@@ -212,6 +260,51 @@ O nome lido é comparado com os carros do site: mesmo ano, e as palavras de marc
 **Dados do site:** o app baixa ao abrir o mesmo arquivo que o buscador de tunes do site usa (`/data/browse.json`), já sem as fontes pendentes e sem os tunadores que pediram para sair. A última cópia fica em `%LOCALAPPDATA%\ForzaPaddock\browse.json` e serve sem internet. As novidades do Início vêm do `/data/news.json`, o resumo da página inicial do site (`src/lib/news.ts`), baixado ao abrir e de novo ao voltar ao Início depois de uma hora.
 
 **Falta:** as telas com o jogo em português, porque os rótulos mudam.
+
+### Próximas corridas
+
+[ADR-0030](../docs/adr/0030-overlay-de-proximas-corridas.md), feito em 2026-12-04 e **ainda não testado no jogo**. A caixa mostra as rotas de um campeonato do Horizon Play, uma por quadro. Não vem no preset padrão: ligue em Overlays › Layout ou na aba Overlays › Corridas.
+
+**De onde vêm as rotas.** O app lê duas telas do jogo sem depender das palavras dele, então vale para qualquer idioma (pedido do dono: *"não dá pra generalizar pelo contexto?"*):
+- **a inscrição:** duas ou mais rotas uma embaixo da outra, cada uma com os km logo abaixo, e uma fração em cima ("2/3") que diz em qual corrida você entra. O total da fração precisa ser o número de rotas. A classe vem da cor do quadradinho ao lado da fração; só a cor da classe A foi conferida em print;
+- **a tela antes da largada:** uma linha curta com a fração ("Event 2/3"), o nome da rota no alto e as voltas e os km de uma volta. A classe vem das linhas "A 700" da lista de pilotos, pela maioria. Só a classe e o PI são lidos: os nomes dos pilotos nunca são lidos nem guardados;
+- **o nome lido** é comparado com as 91 rotas de `routes.json` em três passos: o nome inteiro; o nome com pequenos erros do OCR; só as palavras próprias ("Daikoku"), com o tipo da própria linha (com voltas, é circuito). Um nome que não bate com nenhuma rota fica de fora.
+
+**O estado de cada rota:**
+- **os estados:** feita (✓), agora (borda lima), próxima e não corrida. Quem entra no meio do campeonato vê as rotas de antes como não corridas;
+- **a chegada:** a rota de agora vira feita quando a distância percorrida chega às voltas × uma volta (cerca de 5.920 unidades), e a seguinte vira agora. A tela antes da largada acerta os estados de novo;
+- **o fim:** o campeonato acaba 3 minutos depois da última corrida, depois de 90 s andando no mundo aberto, ou sem uma tela nova por 10 minutos.
+
+**Cada quadro:**
+- o desenho da rota, com a largada e o sentido. Vem da sua volta mais rápida ali; sem volta, do traçado de `routes.json` nas 14 rotas com os pontos em ordem; nas outras, o quadro mostra só o nome;
+- o nome, circuito ou sprint, as voltas e os km;
+- o seu melhor ali com o último carro que você dirigiu: a volta, num circuito, ou a corrida inteira, num sprint.
+
+**Carro sugerido** (na inscrição; sugestão do agente, a partir do pedido do dono):
+- **quais carros:** os cinco mais rápidos nas suas voltas guardadas, na classe do campeonato. Quando a classe não foi lida, vale a do último carro, e o título diz isso;
+- **a conta:** para cada carro, o melhor tempo em cada rota, somado. Num circuito, conta a melhor volta × as voltas da corrida;
+- **a ordem:** primeiro os carros com tempo em todas as rotas, com a diferença para o primeiro; depois os que têm só algumas ("2 de 3 rotas");
+- **a etiqueta META** marca os carros que estão nas listas meta+ ou meta do site naquela classe.
+
+**Só fora do meta.** O botão fica na própria caixa e aceita clique sobre o jogo. Só a área do botão pega o clique, e o jogo não perde o foco; no resto da caixa, o clique passa para o jogo. A mesma escolha fica nas opções.
+
+**Quando aparece:**
+- **onde:** depois de uma tela de campeonato lida, nos menus e com o carro parado (abaixo de 5 km/h e sem o relógio de corrida). Some quando o carro anda;
+- **por que com o carro parado:** a inscrição aparece por cima do mundo, com o Data Out ainda mandando pacotes. Por isso, com esta caixa no preset, o app também lê a tela com o carro parado;
+- **por quanto tempo:** "Esconder depois de" decide se a caixa some 15, 30 ou 60 s depois da última tela do campeonato, ou se fica nos menus.
+
+**Opções** (aba Corridas):
+- **o formato:** B, em lista (o padrão, encostado à direita, que cabe ao lado dos menus em 16:9); A, lado a lado; ou C, foco na de agora;
+- **sugerir um carro;**
+- **só fora do meta;**
+- **esconder depois de.**
+
+**Falta conferir no jogo:**
+- o clique no botão: se o cursor aparece e se o jogo perde o foco;
+- as cores das outras classes;
+- a chegada pela distância, com pacotes de verdade;
+- a sugestão de carro com as suas voltas;
+- o jogo em português.
 
 ### Save do jogo e notas
 
@@ -231,13 +324,22 @@ Enquanto o app não sabe o número de um carro, a caixa de contexto pede para di
 
 ### Análise 3D das voltas
 
-Na página **Voltas**, **Análise 3D** abre a pista em 3D com "cortinas" de telemetria ao longo da borda. O "Abrir" de cada volta da lista abre a análise com ela como volta A. Pedidos do dono em 2026-11-28: os carros na pista, a linha do tempo comprida com "tocar", vários gráficos ao mesmo tempo, os gráficos 2D embaixo e as duas voltas lado a lado.
+Em **LABS › Análise 3D**, a pista em 3D com "cortinas" de telemetria ao longo da borda. Desde 2026-12-03 fica dentro da janela do app (antes abria outra; o dono: *"Seria mais interessante tudo estar contido dentro da mesma janela"*). O "Abrir" de cada volta da página Voltas leva para cá, com ela como volta A. Pedidos do dono em 2026-11-28: os carros na pista, a linha do tempo comprida com "tocar", vários gráficos ao mesmo tempo e as duas voltas lado a lado.
 
-**A janela, de cima para baixo:**
-- **Faixa de cima:** a volta A e a volta B, e os gráficos (teclas 1 a 7): pedais, equilíbrio, giro, guinada, pneus dianteiros, pneus traseiros e velocidade. **Cada um liga e desliga sozinho:** dá para ver pedais e velocidade juntos.
+**A página, de cima para baixo:**
+- **As voltas:** "Volta A" e "Volta B" são botões. Cada um abre por cima uma caixa com as pistas e as voltas, que some depois de escolher. Ao lado de cada volta, os botões dela (abaixo). À direita: **Lado a lado** (S), **Telemetria 2D** (G) e **Canais 2D**.
+- **Os canais do 3D** (teclas 1 a 8): pedais, equilíbrio, giro, guinada, pneus dianteiros, pneus traseiros, velocidade e **deslize**. **Cada um liga e desliga sozinho:** dá para ver pedais e velocidade juntos.
+  - **Deslize:** só aparece onde os pneus passam do **limite** escolhido ao lado (0,50 a 2,00 do limite de aderência; 1,00 por padrão). No Forza, as rodas escorregam um pouco o tempo todo, e um limite mais alto mostra só os escorregões grandes. Roxo quando a frente escorrega mais (sai de frente), laranja quando é a traseira.
+  - **Um limite para cada canal que tem limiar** (pedido do dono, 2026-12-04: *"Tudo que tem ali um limiar que eu quero ver só a partir de um tanto"*): com o canal ligado, ao lado dos botões aparece "<canal> ≥", um controle e um "i". Abaixo dele, a cortina some; acima, fica com a altura de sempre. **Equilíbrio** de 0 a 1,00 e **pneus dianteiros** e **traseiros** de 0 a 1,50 do limite de aderência começam em 0 (mostram tudo); **deslize**, como acima. Os canais sem limiar (pedais, giro, guinada, velocidade) não têm controle. As faixas estão em `LIMITS` (`src/telemetry3d/channels.ts`).
+- **Batidas** (tecla H, ligadas por padrão; pedido do dono, 2026-12-04: *"Quero que o mapa mostre também onde/quando houve colisão com muro"*): um ícone laranja de choque no mapa onde o carro bateu, cheio para a volta das cortinas e só o contorno para a volta tracejada. Na linha do tempo, uma marca em cada batida (passe o mouse para ver a volta, o tempo e quanto custou; um clique leva ao momento). A legenda conta as batidas de cada volta e mostra qual ícone é de qual volta (o "i" do botão Batidas explica também), e o quadro de valores diz "Batida A · −N km/h" quando o carro está nela.
 - **A pista em 3D:** arraste para mover, botão direito para girar, roda para aproximar.
-- **Linha do tempo:** ocupa a largura da janela. **Tocar** (ou espaço) faz a volta andar e repete até você pausar; a velocidade vai de 0,25× a 4×. Arrastar a linha, clicar nos gráficos 2D ou as setas do teclado (meio segundo) param e levam ao ponto. Ao lado ficam **Lado a lado** (S) e **Gráficos 2D** (G).
-- **Gráficos 2D:** os mesmos gráficos ao longo da volta, com a diferença de tempo em cima (vermelho: a A perde; verde: a A ganha). À direita, os valores das duas voltas no ponto.
+- **Linha do tempo:** ocupa a largura da janela. **Tocar** (ou espaço) faz a volta andar e repete até você pausar; a velocidade vai de 0,25× a 4×. Arrastar a linha, clicar na telemetria 2D ou as setas do teclado (meio segundo) param e levam ao ponto.
+- **A linha entre o 3D e o 2D:** arraste para mudar o tamanho de cada um. O 3D fica sempre com pelo menos 160 px.
+- **Telemetria 2D** (pedido do dono, 2026-12-03: *"no mesmo estilo visual que o overlay faz, ou seja, só um recorte"*): uma faixa por leitura, com só os últimos 5, 10 ou 20 segundos até o ponto mostrado, a mais nova à direita. Ela anda junto com o 3D. A volta A tem linha cheia; a B é tracejada, no mesmo ponto da pista. À direita, os valores das duas voltas agora.
+  - **Canais 2D:** 30 leituras do Data Out, em quatro grupos: piloto, motor, chassi, e pneus e suspensão.
+  - **Voltas antigas:** as gravadas antes de 2026-12-03 não têm a maioria delas. Nessas voltas, a faixa diz "não gravado".
+- **Ao lado da telemetria 2D:** os valores dos canais do 3D no ponto do carro A, a diferença de tempo e a distância entre os carros. Com a telemetria 2D desligada, esse quadro fica sobre o 3D.
+- **As escolhas ficam:** os canais, o lado a lado, as leituras 2D, o recorte, a divisão, os limites e as batidas voltam como estavam na próxima vez. O limite do deslize guardado antes de 2026-12-04 continua valendo.
 
 **As cortinas:**
 - **Volta A:** cortinas preenchidas. Cada uma tem em cima uma **linha fina e firme na própria cor**, um pouco mais clara que a cortina, para ler quando várias se sobrepõem. Ela tem 1,6 px na tela em qualquer zoom (o dono achou grossa demais a primeira, uma faixa em metros).
@@ -248,6 +350,13 @@ Na página **Voltas**, **Análise 3D** abre a pista em 3D com "cortinas" de tele
 
 **Lado a lado:** a volta A à esquerda e a B à direita, cada uma com as cortinas dela, vistas pela mesma câmera: girar ou aproximar mexe nas duas juntas.
 
+**Como o app acha uma batida** (`src/telemetry3d/hits.ts`, com testes): o Data Out não diz quando o carro bate, então a batida sai da velocidade. Nas 444 voltas do dono de 2026-11-27 a 2026-12-03, as freadas chegaram a 2,5 a 3 g, e as batidas perderam 14 a 58 km/h a 6 a 26 g. A regra:
+- **é batida** a velocidade caindo 6 g ou mais de um pacote para o outro, ou 5 g ou mais em um décimo de segundo, **e** custando pelo menos 8 km/h;
+- **nas voltas gravadas desde 2026-12-03,** que têm as acelerações, também um tranco de 5 g ou mais (de lado ou de frente) que custa pelo menos 3 km/h, como uma raspada no muro. Ainda não foi visto numa volta de verdade;
+- **uma batida só:** o que acontece a menos de 1 s do anterior conta como a mesma batida, no ponto do maior tranco.
+
+Pela regra, 94 das 444 voltas têm pelo menos uma batida. Freio forte, zebra e lombada não contam. Um toque leve que quase não custa velocidade também não.
+
 **Como as voltas entram:** só enquanto você grava (pedido do dono em 2026-11-28, para não juntar lixo).
 - **Gravar voltas:** o botão na página Voltas, ou o atalho, que funciona com o jogo na frente (Ctrl+Alt+R por padrão; clique no campo "Atalho" e aperte outras teclas, ou Backspace para nenhum). Ao usar o atalho, um aviso aparece por 2,5 s sobre o jogo: "Gravando voltas" ou "Gravação parada".
 - **Toda volta ou corrida que você terminar gravando** fica guardada até você apagar. Parado, nada novo é guardado, mas o delta continua: as melhores voltas, que ele usa, são guardadas sempre.
@@ -256,17 +365,28 @@ Na página **Voltas**, **Análise 3D** abre a pista em 3D com "cortinas" de tele
 **A página Voltas** (2026-11-30, pedido do dono, que só via as 15 últimas):
 - **Todas as voltas:** agrupadas por pista, com os mesmos nomes da análise 3D. A lista tem rolagem própria e só desenha as linhas que aparecem, então aguenta centenas de voltas. No alto, quantas são e quanto espaço ocupam (cerca de 180 KB por volta).
 - **Filtros:** pista, carro e só as favoritas.
-- **Em cada volta:** a estrela marca como favorita, "Abrir" mostra na análise 3D, "Enviar" (só na versão Colaborador) e a lixeira apaga, depois de perguntar. "Melhor" marca a volta mais rápida de cada carro e classe naquela pista.
-- **Limpar voltas:** você escolhe o que fica (as favoritas e a melhor volta de cada carro em cada pista; um carro usado em mais de uma classe guarda a melhor de cada uma). A janela diz quantas voltas ficam, quantas serão apagadas e quanto espaço cada grupo ocupa. Não dá para desfazer. Com nada marcado, ela avisa em vermelho que tudo será apagado.
+- **Em cada volta:** a estrela marca como favorita, o círculo escolhe a volta como fantasma da pista (veja "Fantasmas escolhidos por pista"), "Abrir" mostra na análise 3D, a seta exporta a volta num arquivo para outro jogador (abaixo), "Enviar" (só na versão Colaborador) e a lixeira apaga, depois de perguntar. "Melhor" marca a volta mais rápida de cada carro e classe naquela pista.
+- **Limpar voltas:** você escolhe o que fica (as favoritas e a melhor volta de cada carro em cada pista; um carro usado em mais de uma classe guarda a melhor de cada uma). A janela diz quantas voltas ficam, quantas serão apagadas e quanto espaço cada grupo ocupa. Não dá para desfazer. Com nada marcado, ela avisa em vermelho que tudo será apagado. As voltas escolhidas como fantasma ficam sempre.
 - **O app nunca apaga voltas sozinho.** Até a 0.1.0-beta.1, ele guardava só as 200 mais recentes e apagava as outras sem avisar. Uma versão antiga, se gravar uma volta, ainda faz isso, até com as favoritas.
 - **Favoritas:** ficam em `laps/favorites.json`, junto das voltas. Se o arquivo não puder ser lido, o app não grava por cima dele, e "Limpar voltas" não apaga nada.
 
-**Na análise 3D:** cada volta (A e B) tem ao lado os mesmos botões: estrela, "Enviar" (só na Colaborador) e apagar. As perguntas são as da página Voltas, e as duas janelas se atualizam juntas. Ao apagar a volta A, a análise passa para a mais recente da mesma pista. Na lista, "★" é favorita, "melhor" vem escrito, e uma volta já enviada diz isso.
+**Na análise 3D:** cada volta (A e B) tem ao lado os mesmos botões: estrela, exportar, "Enviar" (só na Colaborador) e apagar. As perguntas são as da página Voltas, e as duas janelas se atualizam juntas. Ao apagar a volta A, a análise passa para a mais recente da mesma pista. Na lista, "★" é favorita, "melhor" vem escrito, e uma volta já enviada diz isso.
 
-**Lista de voltas da análise 3D:**
-- **Volta A:** agrupada por pista e carro ("Circuito 2 · 1,1 km · 2004 Maserati MC12 S1", ou o número do carro, se o app ainda não souber o nome), com a pista corrida por último no topo.
-- **Pistas:** numeradas na ordem em que você correu nelas, e reconhecidas pelo ponto de largada. Apagar voltas pode mudar os números, porque eles seguem as voltas que restam. O número muda igual na página Voltas e na análise 3D. O nome do evento depende da leitura da tela, que fica para a etapa 3.
-- **Volta B:** só oferece voltas da mesma pista da A. Ao trocar a A de pista, a B passa para a melhor volta do mesmo carro nessa pista, ou de outro carro, se não houver.
+**Voltas de outros jogadores** (2026-12-04, pedido do dono: *"exportar um 'fantasma' que essencialmente é a telemetria da sua volta pra outro jogador poder carregar lá no app dele e depois usar como referência de delta"*):
+- **Exportar:** a seta ao lado de uma volta sua, na página Voltas ou na análise 3D, salva um arquivo `.fplap` onde você escolher. Ele leva a volta como o app grava e, se você quiser, o nome que você escreveu em "Seu nome nas voltas que você exportar" (até 40 letras). Nada mais sobre você vai no arquivo.
+- **Importar:** "Importar volta…" no cartão "Voltas de outros jogadores" da página Voltas, ou no alto da escolha da volta A na análise 3D. A volta abre na análise como volta B, se for da mesma pista da A; se não, como volta A.
+- **Conferida como dado de fora:** o app só aceita arquivos de até 40 MB, com os campos que ele conhece, números de verdade, linhas do tamanho das colunas, e distância e tempo que nunca voltam. Se algo falha, ele diz o motivo e não guarda nada. A mesma volta duas vezes não entra.
+- **Separadas das suas:** ficam na pasta `imported/`, numa lista própria no fim da página Voltas, com "de" e o nome de quem dirigiu (ou "Sem nome"). Nunca contam como o seu melhor, não têm "Enviar", e "Limpar voltas" não mexe nelas. Dá para abrir, apagar e usar como fantasma da pista (o círculo).
+- **Onde servem:** na análise 3D, ao lado das suas voltas da mesma pista; na barra de delta e no radar, como a referência "Volta importada" (acima).
+- **O app não envia nada:** você manda o arquivo como quiser (Discord, e-mail, pendrive).
+
+**Escolher as voltas:**
+- **Volta A:** a caixa mostra as pistas, a corrida por último no topo, e as voltas de cada uma (data, tempo, carro e classe; "melhor" na mais rápida). Cada pista tem o nome do circuito, ou "Circuito 2 · 1,1 km" quando o app não sabe qual é.
+- **Nome do circuito:** o app reconhece a pista pelo formato do traçado ([ADR-0021](../docs/adr/0021-pistas-pela-telemetria.md)), comparando com as 90 rotas do jogo que leva dentro dele, sem internet.
+  - **"custom":** uma pista que não bate com nenhuma rota leva essa marca (uma rota do EventLab, por exemplo).
+  - **Dar nome:** o lápis ao lado do nome de uma pista deixa você escrever o nome que quiser. Ele vale para todas as voltas dessa pista, aqui e na página Voltas, e fica nos ajustes. Em branco, volta ao nome automático.
+- **Pistas sem nome:** são numeradas na ordem em que você correu nelas, e reconhecidas pelo ponto de largada. Apagar voltas pode mudar os números, porque eles seguem as voltas que restam.
+- **Volta B:** a caixa oferece só voltas da mesma pista da A, ou "nenhuma". Ao trocar a A de pista, a B passa para a melhor volta do mesmo carro nessa pista, ou de outro carro, se não houver.
 
 **O que se vê:**
 - **Traçado:** a pista desenhada é o traçado da própria volta A, que fica salvo no arquivo dela. Por isso qualquer volta antiga abre a pista em que foi feita.
@@ -281,6 +401,7 @@ A página **Controle** faz o app sentir a pista nos gatilhos adaptativos e nas m
 
 #### Efeitos ao vivo
 
+- **Testar ao mudar** (pedido do dono, 2026-12-03): com essa chave ligada, ao soltar um controle de um efeito ligado, o controle toca esse efeito com o valor novo: nos gatilhos, por 3 segundos; no corpo, pela amostra de teste. Começa desligada. As frequências aparecem em hertz, e cada controle tem um "i" que explica o que ele faz.
 - **Como ligar:** feche o DSX, deixe o controle no cabo USB, ligue **Efeitos ao vivo** e dirija. O jogo continua recebendo o controle pelo Steam Input. O interruptor começa desligado, e ao abrir o app não escreve nada no controle.
 - **L2:**
   - **Peso do freio:** o gatilho endurece do começo ao fim do curso, numa curva. O controle faz a curva sozinho, zona por zona, sem esperar a telemetria.
@@ -339,6 +460,26 @@ O app não grava nada do controle no PC; os efeitos ao vivo guardam só as escol
 
 **Saíram na limpeza da 0.1.1-beta.2** (pedido do dono, 2026-12-03): o laboratório de efeitos de gatilho (com o reenvio a cada segundo, para o teste com o Steam), as amostras de vibração do corpo e a gravação do Race Element. Serviram para medir e comparar, e o que mostraram está no [ADR-0026](../docs/adr/0026-gatilhos-e-vibracao-do-dualsense.md) e abaixo, nas decisões. O código continua no histórico do Git (`git log --all -S DsxRelay`).
 
+### Controle Xbox
+
+A aba **Controle › Xbox** faz o mesmo para os controles do Xbox One e do Xbox Series e o Elite Série 2, pelos quatro motores: o pesado no cabo esquerdo, o leve no cabo direito e um em cada gatilho ([ADR-0028](../docs/adr/0028-vibracao-do-controle-xbox.md), aprovado pelo dono em 2026-12-04).
+
+- **Como chega ao controle:** pelo Windows.Gaming.Input, que já vem no Windows. No teste do dono (Elite 2 no cabo USB, 2026-12-04), os quatro motores vibraram com o FH6 na frente e o app atrás. Pelo adaptador sem fio, pelo Bluetooth e com o Steam Input ainda não foi testado.
+- **Desligue a vibração do FH6** (Vibration: Off). Um comando acerta os quatro motores de uma vez, e vale o último que escreveu: com a vibração do jogo ligada, o jogo e o app brigam e um apaga o outro.
+- **Ainda em teste (0.1.1-beta.3):** nas duas primeiras voltas do dono, os efeitos ao vivo não chegaram ao controle com o jogo na frente, embora o Windows aceitasse cada envio. A aba avisa o jogador e diz para ligar de novo a vibração do jogo se nada vibrar. O próximo passo é comparar o Windows.Gaming.Input e o XInput dirigindo.
+- **Nada toca sozinho:** ao abrir, o app só lê a lista de controles. Ele escreve quando você aperta um botão de teste ou "Parar a vibração", ou liga os efeitos ao vivo (que começam desligados).
+- **Teste dos motores:** um botão para cada motor (gatilho esquerdo, gatilho direito, cabo esquerdo, cabo direito) e um para os quatro, a 80% por pouco mais de um segundo.
+- **Efeitos ao vivo,** com as mesmas regras do DualSense (`LiveXbox`, no Core):
+  - **gatilho esquerdo:** pulso quando os pneus escorregam na freada (travada, ABS), com o mesmo começo do DualSense (25% do limite, freio a partir de 3%). Opção desligada: uma vibração leve que cresce com o freio, no lugar do peso, que o gatilho do Xbox não faz;
+  - **gatilho direito:** pulso quando os pneus escorregam no acelerador (o começo do DualSense: traseira a 25%, dianteira a 330%, acelerador a partir de 15%) e o **aviso de troca no ponto ideal**, que vem antes e fica 0,2 s, para o motor ter tempo de girar;
+  - **cabos:** zebras e bordas do lado delas, batendo no ritmo da velocidade (de 4 pulsos por segundo até ficar ligado direto); batidas e aterrissagens nos dois cabos, mais fortes do lado da batida, sumindo em 0,22 s; o ronco do motor no cabo direito, como opção desligada.
+- **Ritmo no lugar da frequência:** o motor do Xbox só vibra, numa força. Onde o DualSense tem frequência, aqui há pulsos por segundo; a 15 (o máximo) o motor fica ligado direto, porque os pacotes chegam 60 vezes por segundo. Nos escorregamentos, o ritmo sobe com o escorregamento, de 5 ou 6 pulsos por segundo até direto.
+- **Ajustes:** força geral, e em cada efeito liga/desliga, força e, onde há, ritmo, onde começa, onde chega ao máximo e o pedal mínimo. **Voltar ao padrão** refaz os efeitos sem mexer no interruptor. Tudo fica nas configurações do app.
+- **Quando escreve:** enquanto algum motor deve vibrar, a cada pacote da telemetria (cerca de 60 vezes por segundo) e a cada passo de um teste, mesmo sem mudança. Parado, escreve uma vez só, o zero. Na primeira volta do dono (2026-12-04), os testes mexeram os motores e os efeitos ao vivo não. Naquela versão, o app escrevia só quando a força mudava e de novo a cada 1 s; a suspeita era que outra escrita (a do jogo) apagava a do app. **Na segunda volta**, já com o reenvio, o registro mostrou o app pedindo e mandando vibração centenas de vezes, sem nenhum erro, com o FH6 na frente, e o controle continuou parado. O Windows aceita a escrita, mas ela não chega aos motores enquanto o jogo está na frente e você dirige. O próximo teste está no ADR-0028. Os quatro motores param nos menus e nas pausas, depois de 2 s sem telemetria, ao desligar a função e ao fechar o app.
+- **Registro (Abrir registro):** com os efeitos ao vivo ligados, o app grava uma linha por segundo em `%AppData%\ForzaPaddock\diagnostics\xbox-<data>.txt`. Cada linha traz os pacotes (com carro), se o jogo estava na frente, o máximo de freio, acelerador, zebra e escorregamento, os avisos de troca, quantas vezes o app pediu vibração, quantas escritas deram certo ou falharam, e a força máxima pedida a cada motor. Também anota os controles achados, o liga e desliga, os testes e os erros. Um arquivo por vez que o app abre, só depois de ligar os efeitos ou tocar um teste; ficam os 10 mais novos, só neste PC (`Pad/XboxLog.cs`).
+- **Com mais de um controle Xbox ligado,** todos recebem.
+- **O DualSense e o Xbox** funcionam ao mesmo tempo, cada um na sua aba.
+
 ### Linhas entre as opções
 
 Em todas as páginas, uma linha fina separa uma opção da outra, e também as voltas, as listas e os links do OBS (2026-11-30, pedido do dono, que em tela cheia não conseguia seguir uma opção do nome, à esquerda, até o valor, à direita). Na lista de voltas, a linha sob o mouse também fica mais clara. No código, o `Stack` desenha a linha entre duas peças com `IRuled` (chave, controle deslizante, lista, cor e caixa de marcar). Uma `Row` ou um `Stack` entra quando tem `Ruled = true`.
@@ -349,7 +490,7 @@ Em **Ajustes → Idioma do app**: Automático (o idioma do Windows), Português 
 
 ### Aviso de versão nova
 
-- **Como sabe:** ao abrir, e a cada 6 horas com o app aberto, ele baixa do site o `/data/app.json`, que traz a versão da release mais nova. Sai só o pedido, como nas novidades das listas; a última resposta fica em `%LOCALAPPDATA%\ForzaPaddockpp.json`.
+- **Como sabe:** ao abrir, e a cada 6 horas com o app aberto, ele baixa do site o `/data/app.json`, que traz a versão da release mais nova. Sai só o pedido, como nas novidades das listas; a última resposta fica em `%LOCALAPPDATA%\ForzaPaddock\app.json`.
 - **Como avisa:** quando a versão do site é mais nova que a do app, aparece um cartão no alto do Início, com o botão "Baixar a versão nova", e a versão nova aparece no rodapé. Na versão pública, o botão abre a página de download; na Colaborador, baixa direto o `ForzaPaddockColaborador.exe` da release mais nova.
 - **Não atualiza sozinho** (sugestão minha, 2026-12-03; o aviso foi pedido pelo dono): o jogador baixa o arquivo, fecha o app e abre o novo. Presets, voltas, ajustes e o código de convite ficam na pasta de dados, então continuam. Um app que troca o próprio `.exe` costuma ser barrado pelo antivírus e pelo Windows.
 - **Desde a 0.1.1-beta.2:** quem ainda está na 0.1.0-beta.1 não recebe o aviso e precisa ser avisado por fora.
@@ -380,22 +521,27 @@ Tudo fica em `%APPDATA%\ForzaPaddock`. A versão pública não envia nada; a ver
 | `presets/` | Um arquivo por preset |
 | `references/` | Suas melhores voltas, que o delta usa |
 | `laps/` | Todas as voltas e corridas gravadas, com todos os canais, para a análise 3D (cerca de 180 KB cada), até você apagar. As favoritas ficam em `laps/favorites.json` |
+| `imported/` | As voltas de outros jogadores que você importou, e em `imported/drivers.json` o nome que cada um pôs na sua volta |
 | `car-ordinals.json` | Os números dos carros no jogo que o app já aprendeu |
 | `notes.json` | Suas notas sobre os carros e os tunes |
 | `speedometers/` | Seus designs de velocímetro, um arquivo por design. Os estilos prontos vêm dentro do app |
 | `engines.json` | A curva de potência e torque e as relações das marchas de cada carro e tune, aprendidas pelo velocímetro |
 | `collab-sent.json` | Só na versão Colaborador: quais voltas você já enviou |
-| `diagnostics/` | Só quando você marca "Gravar diagnóstico" (Ajustes → Suporte): os pacotes do jogo como chegam, para estudar o que o jogo manda numa pausa, num rewind ou no mundo aberto |
+| `diagnostics/` | Só quando você marca "Gravar diagnóstico" (Ajustes → Suporte): os pacotes do jogo como chegam, para estudar o que o jogo manda numa pausa, num rewind ou no mundo aberto. E os registros do controle Xbox (`xbox-<data>.txt`), com os efeitos ao vivo ligados (veja "Controle Xbox") |
 
-Em `%LOCALAPPDATA%\ForzaPaddock` ficam os dados do WebView2, a DLL que o carrega e a última cópia dos dados do site (`browse.json`, `news.json` e `app.json`, a versão mais nova do app).
+Em `%LOCALAPPDATA%\ForzaPaddock` ficam os dados do WebView2, a DLL que o carrega, a última cópia dos dados do site (`browse.json`, `news.json` e `app.json`, a versão mais nova do app) e os nomes de pista que o app já achou para cada volta (`lap-routes.json` e `imported-routes.json`; refeitos sozinhos quando uma versão nova do app conhece outras rotas).
 
-"Abrir com o Windows" grava só na chave `Run` do seu usuário no Registro.
+"Abrir com o Windows" grava só na chave `Run` do seu usuário no Registro. Aberto assim, o app começa escondido no ícone perto do relógio.
+
+**Minimizar e fechar** (pedido do dono, 2026-12-04): minimizar deixa o app na barra de tarefas, como qualquer janela, e o X fecha o app. Quem quiser o app rodando escondido liga "O X manda para a bandeja" (Ajustes › Geral). Com essa opção, o X esconde a janela no ícone perto do relógio. Para fechar de verdade, clique com o botão direito no ícone e escolha **Sair**. Trocar de idioma e desligar o Windows sempre fecham o app.
 
 ## Para quem programa
 
 O que precisa:
 - o [.NET SDK](https://dotnet.microsoft.com/download) 10;
 - o Node.js e o pnpm do site, porque o build roda `pnpm app:viewer`, que gera o script da análise 3D a partir de `src/telemetry3d/`.
+- **Formatos das rotas:** `Data/routes.json` vem de `pnpm app:routes` e fica no Git. Rode de novo quando `data/manual/routes.yaml`, as linhas de `data/manual/route-lines/` ou os traçados de `data/tracks/` mudarem.
+- **Pista nova que o app chama de "custom"** (como o Edo Circuit em 2026-12-04): acrescente a rota em `data/manual/routes.yaml`, gere a linha com uma volta do dono (`pnpm telemetry:lap-line -- <arquivo da volta> <rota>`), rode `pnpm app:routes` e confira com `--routes-check` numa cópia das voltas.
 
 O jogador não precisa instalar nada: o app roda no .NET Framework 4.8, que vem no Windows 10 e 11.
 
@@ -406,11 +552,12 @@ O jogador não precisa instalar nada: o app roda no .NET Framework 4.8, que vem 
 | `dotnet build src/ForzaPaddock.App -c Release -p:Edition=Collaborator` | Gera a versão Colaborador, `ForzaPaddockColaborador.exe`, com a pasta `Collab/` (código de convite e envio). Sem essa opção, `Collab/` fica de fora |
 | `ForzaPaddockColaborador.exe --collab-api <url>` | Abre a versão Colaborador apontada para outro recebimento, como o de teste do site (`pnpm collab:local`, `http://127.0.0.1:8787`) |
 | `ForzaPaddockColaborador.exe --collab-api <url> --collab-selftest <código> <arquivo>` | Sem janela: confere o código, confere que um código errado é recusado e envia a volta gravada mais recente como benchmark. Escreve o resultado no arquivo. Recusa-se a enviar para o site de verdade |
-| `ForzaPaddock.exe --preview <pasta> [pasta de voltas]` | Desenha no idioma escolhido em Ajustes (ou em outro, com `--lang pt` ou `--lang en` no fim), com as suas voltas ou as de outra pasta (use uma cópia; só lê). Desenha a janela "Limpar voltas" (`laps-clean.png`) e, na versão Colaborador, a de envio (`collab-send.png`). Desenha em PNG as caixas e cada página da janela, no tamanho normal (`main-<página>.png`), no menor (`narrow-…`) e em tela larga (`wide-…`), com o meio e o fim das páginas longas (e uma imagem por tela nas muito longas, `main-<página>-p1.png`…), com uma corrida inventada, todos os estilos de velocímetro (`speedo-accelerating.png`, `speedo-braking.png`) a barra de delta em oito visuais e momentos (`deltabar-looks.png`), a curva de um motor inventado (`engine-curve.png`) e o servidor do OBS de ponta a ponta (`obs-check.txt`, `obs-frame.png`), para revisar o visual sem o jogo |
-| `ForzaPaddock.exe --ocr <pasta> <imagem>…` | Lê prints do jogo como o app lê a tela (moldura, OCR, regras das telas e dados do site) e grava em `<pasta>` o que entendeu e a caixa de tunes que mostraria |
+| `ForzaPaddock.exe --preview <pasta> [pasta de voltas]` | Desenha no idioma escolhido em Ajustes (ou em outro, com `--lang pt` ou `--lang en` no fim), com as suas voltas ou as de outra pasta (use uma cópia; só lê). Desenha a janela "Limpar voltas" (`laps-clean.png`) e, na versão Colaborador, a de envio (`collab-send.png`). Com uma cópia das voltas, a lista e a análise mostram os nomes das pistas, e uma pasta `<pasta de voltas>-imported` ao lado entra como as voltas de outros jogadores. Com um `news.json` (o `/data/news.json` do site) na pasta, o Início mostra as novidades, e as listas longas são abertas como num clique em "Mostrar mais" (`main-home-open-end.png`, com as alturas em `news-open.txt`). Desenha em PNG as caixas e cada página da janela, no tamanho normal (`main-<página>.png`), no menor (`narrow-…`) e em tela larga (`wide-…`), com o meio e o fim das páginas longas (e uma imagem por tela nas muito longas, `main-<página>-p1.png`…), com uma corrida inventada, todos os estilos de velocímetro (`speedo-accelerating.png`, `speedo-braking.png`, e com a rotação em número desligada e ligada em `speedo-rpm-number.png`, junto com o painel digital em cada mistura de rotação, potência e turbo), a barra de delta em oito visuais e momentos (`deltabar-looks.png`), o minimapa com um e com três fantasmas, e seguindo o carro a 150 m (`minimap-ghosts.png`; nas páginas, duas voltas da pista mais recente aparecem escolhidas como fantasma, só na foto), a curva de um motor inventado (`engine-curve.png`), a caixa de próximas corridas nos três formatos e em quatro momentos (`races-models.png`) e o servidor do OBS de ponta a ponta (`obs-check.txt`, `obs-frame.png`), para revisar o visual sem o jogo |
+| `ForzaPaddock.exe --ocr <pasta> <imagem>…` | Lê prints do jogo como o app lê a tela (moldura, OCR, regras das telas e dados do site) e grava em `<pasta>` o que entendeu e a caixa de tunes que mostraria. Nas telas de campeonato, a linha `races:` do relatório diz o que foi lido (inscrição ou antes da largada, a fração, a classe e as rotas), e `<imagem>-races.png` mostra a caixa de próximas corridas sobre o print. Com `FP_OCR_LINES=1`, o relatório traz também todas as linhas do OCR |
 | `ForzaPaddock.exe --perf-bench <pasta>` | Mede quanto cada caixa do seu preset custa por quadro no tamanho da sua tela, com a corrida inventada: desenhar, pôr na janela (fora de todas as telas, nada aparece) e fazer o PNG do OBS, e quantos milissegundos por segundo isso dá dirigindo. Confere também, pixel por pixel, que as partes guardadas da barra de delta e do radar não mudam a imagem. Lê suas configurações, o preset e os velocímetros; não grava nada seu. Escreve `perf-bench.txt` |
 | `ForzaPaddock.exe --send-demo <porta>` | Manda três voltas inventadas para a porta, como o Data Out do jogo, para testar a recepção e o repasse |
-| `ForzaPaddock.exe --preview-3d <pasta> [pasta de voltas]` | Abre a análise 3D e salva imagens em `<pasta>`, inclusive trocando a volta A de pista. Sem a pasta de voltas, grava três voltas inventadas em `<pasta>\laps`; com ela, só lê as voltas que estão lá (use uma cópia) |
+| `ForzaPaddock.exe --routes-check <pasta de voltas> <relatório>` | Dá nome a cada volta da pasta pelo formato, como a lista e a análise 3D, e escreve no relatório a rota mais perto de cada uma, a nota e se ela passou do limite ("custom"). Só lê as voltas; use uma cópia mesmo assim |
+| `ForzaPaddock.exe --preview-3d <pasta> [pasta de voltas]` | Abre a análise 3D e salva imagens em `<pasta>`: os canais, o lado a lado, o deslize, o equilíbrio e os pneus dianteiros com os limites (`analysis-limits.png`), a primeira batida da volta A, se houver, aberta pela marca da linha do tempo (`analysis-hit.png`), a caixa de canais 2D, a telemetria 2D, a caixa de escolher voltas e, se houver outra pista, a troca da volta A de pista. Com uma pasta `<pasta de voltas>-imported` ao lado, a vista fica como no app, com as voltas de outros jogadores: a escolha da volta B com elas (`analysis-picker-imported.png`) e uma delas como volta B (`analysis-imported-b.png`). Sem a pasta de voltas, grava três voltas inventadas em `<pasta>\laps`; com ela, só lê as voltas que estão lá (use uma cópia) |
 
 A CI (`.github/workflows/app.yml`) roda os testes e gera os dois `.exe` (público e Colaborador) como artefato a cada mudança em `app/`. Uma marca `app-v<versão>` publica também a release do GitHub com os dois. A versão fica em `Directory.Build.props` (`VersionPrefix` e `VersionSuffix`), e a página do site a mostra.
 
@@ -421,13 +568,18 @@ app/
 ├─ Directory.Build.props          # opções comuns (C# atual, nullable, avisos como erro)
 ├─ src/ForzaPaddock.Core/         # lógica pura, sem Windows (net48 + net10.0)
 │  ├─ Telemetry/Packet.cs         # leitura do pacote de 324 bytes do Data Out
-│  ├─ Telemetry/LapTracker.cs     # delta por distância, referências por carro e rota, melhor da sessão, volta anterior e qualquer carro
+│  ├─ Telemetry/LapTracker.cs     # delta por distância, referências por carro e rota, melhor da sessão, volta anterior e qualquer carro, os setores da volta, e o que a referência fez em cada ponto (as marcas do fantasma)
+│  ├─ Telemetry/ReferenceFill.cs  # completa as melhores voltas de antes de 2026-12-04 com a gravação da mesma volta em LABS › Voltas
+│  ├─ Telemetry/Sectors.cs        # os três setores (ADR-0029): as cores, com o que comparar, os melhores da sessão e o possível melhor
 │  ├─ Telemetry/Slip.cs           # patinar, travar, sair de frente ou de traseira, e quando isso vale o aviso
 │  ├─ Telemetry/InputTrace.cs     # últimos segundos de pedais e volante
 │  ├─ Telemetry/TelemetrySession.cs # junta tudo num Frame; BoxRules diz quando cada caixa aparece
 │  ├─ Telemetry/RecordedLap.cs    # volta gravada com todos os canais (formato lido por src/telemetry3d/lap.ts)
 │  ├─ Telemetry/LapStore.cs       # os arquivos das voltas e as favoritas; nunca apaga sozinho
+│  ├─ Telemetry/SharedLap.cs      # o arquivo .fplap de uma volta exportada, a conferência ao importar e a pasta das importadas
 │  ├─ Telemetry/LapLibrary.cs     # voltas por pista, a melhor de cada carro e o que uma limpeza apaga (regras iguais às de lap.ts)
+│  ├─ Telemetry/RouteMatcher.cs   # o nome da pista pelo formato (ADR-0021), "custom" e os nomes dados pelo jogador
+│  ├─ Look/AppLook.cs             # a aparência da janela que o jogador escolhe (cor de destaque, cantos, sombra, brilho, vidro, letra)
 │  ├─ TextFile.cs                 # grava por um arquivo temporário, para nunca deixar meio arquivo
 │  ├─ AppVersion.cs               # compara versões do app (0.1.1-beta.2 < 0.1.1-beta.10 < 0.1.1) para o aviso de versão nova
 │  ├─ Telemetry/SyntheticDrive.cs # corrida inventada (teste sem o jogo e testes)
@@ -441,26 +593,39 @@ app/
 │  ├─ Speedo/SpeedoReading.cs     # do pacote ao velocímetro: luzes TC, ABS e STAB, setas e luzes de troca, unidades, demonstração
 │  ├─ Speedo/EngineCurve.cs       # a curva do motor e as relações das marchas aprendidas, o ponto de troca, a faixa ideal e a redução
 │  ├─ Delta/DeltaBar.cs           # a barra de delta: os modelos, todas as opções, as cores prontas, o que ela mostra, a volta estimada e a demonstração
-│  ├─ Delta/GhostRadar.cs         # o radar do fantasma: as opções, onde a referência estava neste tempo de volta, e a demonstração
+│  ├─ Delta/GhostRadar.cs         # o radar do fantasma: as opções dos dois modelos, onde a referência estava neste tempo de volta, e a demonstração
+│  ├─ Delta/Minimap.cs            # o minimapa: o desenho da pista, o seu carro e os fantasmas, os setores e os tempos, e a volta inventada
+│  ├─ Delta/GhostChoice.cs        # os fantasmas escolhidos por pista (até três), quais aparecem agora e os roxos mais claros
 │  ├─ Pad/TriggerEffect.cs        # os 11 bytes de cada efeito de gatilho do DualSense (formatos de Nielk1, MIT)
 │  ├─ Pad/DualSenseReport.cs      # o relatório que muda só os gatilhos, por USB e Bluetooth (com o CRC-32)
 │  ├─ Pad/TriggerSamples.cs       # efeitos de gatilho prontos (freio, parede, ABS, patinagem, peso) a partir da força de 0 a 1, e a curva do freio
 │  ├─ Pad/Haptics.cs              # a vibração do corpo: os sons, feitos aqui, e a mistura nos canais 3 e 4
 │  ├─ Pad/LiveFeel.cs             # os efeitos ao vivo: as escolhas do jogador, os gatilhos e a vibração a partir de cada pacote
+│  ├─ Pad/XboxFeel.cs             # o controle Xbox: as escolhas do jogador e os quatro motores a partir de cada pacote, com as regras do DualSense
+│  ├─ Races/RouteNames.cs         # o nome lido comparado com as 91 rotas (inteiro, com erros do OCR, só as palavras próprias) e quais rotas dá para desenhar
+│  ├─ Races/RaceScreen.cs         # a inscrição e a tela antes da largada pelas linhas do OCR, sem as palavras do jogo: frações, km, voltas, nomes e posições
+│  ├─ Races/ClassBadge.cs         # a classe da inscrição pela cor do quadradinho
+│  ├─ Races/Championship.cs       # o campeonato: o estado de cada corrida, a chegada pela distância e quando ele acaba
+│  ├─ Races/CarPick.cs            # o carro sugerido: o melhor de cada carro em cada rota, somado, com e sem os meta
+│  ├─ Races/RacesBoard.cs         # o que a caixa de próximas corridas desenha num momento
 │  ├─ Presets/PictureFit.cs       # quando a imagem de uma caixa na tela serve também para o OBS (tamanho e proporção)
 │  ├─ Presets/BoxOptions.cs       # o que as caixas mostram: os modelos de pedais e pneus e os avisos de escorregamento
 │  └─ Presets/Preset.cs           # presets e JSON
 ├─ src/ForzaPaddock.App/          # o app Windows (WinForms, net48), com o Core compilado dentro
 │  ├─ TelemetryHub.cs             # recebe o UDP só em 127.0.0.1, repassa, alimenta a sessão
-│  ├─ Overlay/OverlayWindow.cs    # janela transparente por cima do jogo; cliques passam para o jogo
+│  ├─ Overlay/OverlayWindow.cs    # janela transparente por cima do jogo; cliques passam para o jogo, menos numa área clicável (o botão da caixa de corridas)
 │  ├─ Overlay/OverlayManager.cs   # mostra e esconde as caixas pela situação; modo de edição
 │  ├─ Overlay/BoxPainter.cs       # desenho de cada caixa, no visual do site
 │  ├─ Overlay/BoxPainter.Models.cs # os modelos de pedais e pneus e a caixa de escorregamento
-│  ├─ Overlay/BoxPainter.Radar.cs # o radar do fantasma
+│  ├─ Overlay/BoxPainter.Radar.cs # o radar do fantasma (modelo De perto)
+│  ├─ Overlay/BoxPainter.Minimap.cs # o minimapa: a pista inteira ou seguindo o carro, os setores, os pontos, os tempos e o possível melhor
+│  ├─ Overlay/BoxPainter.Races.cs # a caixa de próximas corridas nos três formatos, o desenho de cada rota e o carro sugerido com o botão
 │  ├─ Overlay/BoxBackground.cs    # a caixa de fundo: caixa, sombra suave ou nada, com opacidade, borda e cantos
 │  ├─ Pad/DualSenseHid.cs         # acha o DualSense (HID, SetupAPI) e escreve os relatórios dos gatilhos; avisa se o HidHide o esconde
 │  ├─ Pad/PadSpeaker.cs           # toca a vibração do corpo na placa de som do controle (WASAPI, modo compartilhado), só enquanto algo toca
 │  ├─ Pad/PadLab.cs               # o controle: procurar, testar um efeito, soltar; e os efeitos ao vivo, em que cada pacote vira gatilho e vibração
+│  ├─ Pad/XboxLab.cs              # o controle Xbox pelo Windows.Gaming.Input: a lista, o teste de cada motor e de cada efeito, e os efeitos ao vivo
+│  ├─ Pad/XboxLog.cs              # o registro dos efeitos ao vivo do Xbox: uma linha por segundo com o que o app leu e mandou
 │  ├─ PerfBench.cs                # --perf-bench: quanto cada caixa custa por quadro na sua tela
 │  ├─ Obs/ObsServer.cs            # as caixas para o OBS: um servidor local que manda cada caixa em PNG quando ela muda
 │  ├─ Obs/FastPng.cs              # PNG rápido (sem filtro, deflate no nível mais rápido) para as imagens do OBS
@@ -473,26 +638,34 @@ app/
 │  ├─ Ui/Theme.cs                 # cores, letras, ícones, cantos e sombra do site, barra de título escura
 │  ├─ Ui/Widgets.cs               # peças da janela: cartão, pílula, chave, campo, lista, barra de páginas (que estreita as vagas numa janela estreita)
 │  ├─ Ui/NewsList.cs              # a lista de novidades das listas de referência, no Início
-│  ├─ Ui/LapList.cs               # a lista de todas as voltas, que desenha só as linhas à vista
+│  ├─ Ui/LapList.cs               # a lista de todas as voltas, que desenha só as linhas à vista, com o círculo do fantasma
 │  ├─ Ui/LapCleanup.cs            # a janela "Limpar voltas"
-│  ├─ Ui/Pages.cs                 # páginas Início, Overlays, Voltas, Conexão e Ajustes
+│  ├─ Ui/Pages.cs                 # páginas Início, Overlays › Layout, Voltas, Conexão e Ajustes
+│  ├─ Ui/Navigation.cs            # a coluna de ícones à esquerda e as abas embaixo
+│  ├─ Ui/BoxPage.cs               # as abas de cada overlay (Pedais, Pneus, Derrapagem, Carro, Tunes, Notas, Corridas): mostrar ou não, o exemplo mexendo e as opções
+│  ├─ Ui/AppearancePage.cs        # Ajustes › Aparência: a cor de destaque e o visual da janela
+│  ├─ Ui/AnalysisPage.cs          # LABS › Análise 3D, dentro da janela
+│  ├─ Ui/HelpTip.cs               # o "i" ao lado das opções
 │  ├─ Ui/NotesPage.cs             # página Notas
 │  ├─ Ui/Dialogs.cs               # perguntas no visual do app (nome do preset, confirmar)
-│  ├─ Ui/SpeedoPage.cs            # página Velocímetro: galeria, prévia ao vivo e editor
+│  ├─ Ui/SpeedoPage.cs            # página Velocímetro: galeria flutuante sobre a prévia ao vivo, e o editor
 │  ├─ Ui/EngineChart.cs           # o gráfico da curva do motor: potência, torque, pontos de troca e faixa ideal
 │  ├─ Ui/DeltaPage.cs             # página Delta: mostrar ou não, prévia ao vivo e todas as opções da barra
 │  ├─ Ui/EditorWidgets.cs         # peças do editor: controle deslizante, caixa de marcar, lista, cor, seção
 │  ├─ Ui/BoxStyleRows.cs          # as opções da caixa de fundo (página Overlays e página Delta)
-│  ├─ Ui/PadPage.cs               # página Controle: o status do DualSense, os efeitos ao vivo e os botões de teste
+│  ├─ Ui/PadPage.cs               # página Controle › DualSense: o status do controle, os efeitos ao vivo e os botões de teste
+│  ├─ Ui/XboxPage.cs              # página Controle › Xbox: o controle, o teste dos quatro motores e os efeitos ao vivo
 │  ├─ Ui/HotkeyField.cs           # o campo onde se aperta o atalho
-│  ├─ Speedo/SpeedoPainter.cs     # o desenho de todo velocímetro (no jogo, na prévia e na galeria) e a suavização do ponteiro
+│  ├─ Speedo/SpeedoPainter.cs     # o desenho de todo velocímetro (no jogo, na prévia e na galeria), as marcas roxas do fantasma e a suavização do ponteiro
 │  ├─ Speedo/SpeedoStore.cs       # designs (estilos e os seus), o design em uso, unidades e sensibilidade das luzes
 │  ├─ Overlay/DeltaBarPainter.cs  # o desenho da barra de delta (no jogo, na prévia e nas imagens) e as cenas da prévia
 │  ├─ Overlay/DeltaBarStore.cs    # o visual da barra, guardado nas configurações do app
-│  ├─ AnalysisForm.cs             # janela da análise 3D (WebView2 com a página de src/telemetry3d)
+│  ├─ AnalysisForm.cs             # a análise 3D (WebView2 com a página de src/telemetry3d), na aba LABS; sozinha numa janela só no --preview-3d
+│  ├─ Data/routes.json            # os formatos das rotas, gerados por `pnpm app:routes` (vai dentro do .exe)
 │  ├─ WebView2Host.cs             # DLLs do WebView2 e script da página carregados de dentro do .exe
 │  ├─ Screens/OcrReader.cs        # o OCR do Windows (WinRT, pelo pacote Microsoft.Windows.SDK.Contracts, só referência)
 │  ├─ Screens/ScreenWatcher.cs    # olha a tela do jogo nos menus, uma vez por segundo, e lê quando algo muda
+│  ├─ Screens/RacesWatch.cs       # as telas de campeonato lidas, os pacotes, e o quadro da caixa de corridas (desenhos, melhores e carro sugerido, em segundo plano)
 │  ├─ Screens/SeeThrough.cs       # copia a tela por trás das caixas do app
 │  ├─ Screens/CatalogStore.cs     # baixa e guarda os dados do site
 │  ├─ Screens/NewsStore.cs        # baixa e guarda as novidades do site (/data/news.json)

@@ -86,6 +86,9 @@ namespace ForzaPaddock.Core.Presets
             if (kind == BoxKind.Speedometer) return new BoxPlacement(BoxKind.Speedometer, 0.70, 0.62, 0.16, 0.28);
             // The radar is not in the default preset either: on the left, a little taller than wide.
             if (kind == BoxKind.Radar) return new BoxPlacement(BoxKind.Radar, 0.03, 0.44, 0.15, 0.30);
+            // Nor the upcoming races (ADR-0030): a column on the right, where the sign-up and the screen
+            // before the start leave the screen free at 16:9 (the owner's prints of 2026-12-04).
+            if (kind == BoxKind.Races) return new BoxPlacement(BoxKind.Races, 0.836, 0.17, 0.158, 0.52);
             return Default("").Find(kind) ?? new BoxPlacement(kind, 0.4, 0.4, 0.2, 0.1);
         }
     }

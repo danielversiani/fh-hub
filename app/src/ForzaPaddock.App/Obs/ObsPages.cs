@@ -85,6 +85,7 @@ function listen(ids) {
 function place(b, p) {
   const s = b.canvas.style;
   s.objectFit = 'contain';
+  s.opacity = String(typeof p.o === 'number' ? p.o : 1);
   if (single) { s.left = '0'; s.top = '0'; s.width = '100%'; s.height = '100%'; return; }
   s.left = (p.x * 100) + '%'; s.top = (p.y * 100) + '%'; s.width = (p.w * 100) + '%'; s.height = (p.h * 100) + '%';
   const side = (at, size) => (size < 1 ? Math.min(1, Math.max(0, at / (1 - size))) : 0.5) * 100 + '%';

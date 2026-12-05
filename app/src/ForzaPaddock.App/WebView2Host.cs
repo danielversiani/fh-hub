@@ -49,6 +49,13 @@ namespace ForzaPaddock.App
             return bytes == null ? "" : System.Text.Encoding.UTF8.GetString(bytes);
         }
 
+        /// <summary>A text file the .exe carries (Data/routes.json, built by `pnpm app:routes`); null when missing.</summary>
+        public static string? Text(string name)
+        {
+            var bytes = Resource(name);
+            return bytes == null ? null : System.Text.Encoding.UTF8.GetString(bytes);
+        }
+
         private static byte[]? Resource(string name)
         {
             using (var s = typeof(WebView2Host).Assembly.GetManifestResourceStream(name))

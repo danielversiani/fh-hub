@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -33,13 +34,20 @@ namespace ForzaPaddock.App
         /// <param name="engines">Where learned engine curves are kept (this PC's file when null).</param>
         public TelemetryHub(IReferenceStore store, LapStore laps, Core.Speedo.IEngineStore? engines = null)
         {
-            _session = new TelemetrySession(store, engines ?? new FileEngineStore());
+            // Best laps from before the ghost marks get their car values from the same lap's recording, when there is one.
+            _session = new TelemetrySession(new FillingReferenceStore(store, laps), engines ?? new FileEngineStore());
             // Laps are kept for the 3D analysis only while recording (the owner's choice: no pile of laps nobody asked for).
             _session.Laps.LapFinished += lap =>
             {
                 if (_recordingLaps) laps.Save(lap);
             };
         }
+
+        /// <summary>The laps of other players the delta bar and the radar can compare with.</summary>
+        public void SetImportedLaps(IEnumerable<LapReference> laps) => _session.Laps.SetImported(laps);
+
+        /// <summary>The ghosts the player chose in LABS › Voltas (ADR-0029, stage 3), in their order.</summary>
+        public void SetChosenGhosts(IEnumerable<LapReference> laps) => _session.Laps.SetChosen(laps);
 
         public int ListenPort { get; private set; }
         public int RelayPort { get; private set; }
@@ -155,6 +163,13 @@ namespace ForzaPaddock.App
         /// the curve decides. The speedometer's red zone starts here by default.
         /// </summary>
         public float ShiftRedline { get; set; } = 0.9f;
+
+        /// <summary>Which reference the ghost marks on the speedometers and pedals follow (ADR-0029; a plain value, no lock).</summary>
+        public Core.Delta.GhostRef GhostKind
+        {
+            get => _session.GhostKind;
+            set => _session.GhostKind = value;
+        }
 
         /// <summary>Changes the session's settings (the slip warnings, the slope in the shift cues) under its lock.</summary>
         public void Configure(Action<TelemetrySession> change)

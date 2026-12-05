@@ -61,7 +61,7 @@ namespace ForzaPaddock.App.Ui
         {
             _feed = feed;
             _hover = null;
-            Parent?.PerformLayout();
+            Sizing.Relayout(this);
             Invalidate();
         }
 
@@ -105,19 +105,25 @@ namespace ForzaPaddock.App.Ui
             base.OnMouseClick(e);
             var hit = _hits.FirstOrDefault(x => x.Bounds.Contains(e.Location));
             if (hit == null) return;
-            if (hit.Toggle != null)
-            {
-                if (!_open.Remove(hit.Toggle)) _open.Add(hit.Toggle);
-                _hover = null;
-                Parent?.PerformLayout();
-                Invalidate();
-            }
+            if (hit.Toggle != null) Toggle(hit.Toggle);
             else if (hit.Url != null)
             {
                 try { Process.Start(hit.Url); }
                 catch (System.ComponentModel.Win32Exception) { /* No browser: nothing to do. */ }
             }
         }
+
+        /// <summary>"Show all" or "show less" on a list, as a click does.</summary>
+        public void Toggle(string id)
+        {
+            if (!_open.Remove(id)) _open.Add(id);
+            _hover = null;
+            Sizing.Relayout(this);
+            Invalidate();
+        }
+
+        /// <summary>The lists longer than <see cref="Cap"/>, which have "show all" (used by --preview).</summary>
+        public IEnumerable<string> LongLists => Sources.Where(s => s.items.Count > Cap).Select(s => s.id).ToList();
 
         /// <summary>The car's page on the site, in the app's language.</summary>
         public static string CarUrl(string carId) =>

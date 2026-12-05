@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Imaging;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading;
 using ForzaPaddock.Core.Catalog;
@@ -58,6 +59,9 @@ namespace ForzaPaddock.App.Screens
         }
 
         public bool Available => _ocr.Available;
+
+        /// <summary>The upcoming races box's data: every screen read is also looked at for a championship (ADR-0030).</summary>
+        public RacesWatch? Races { get; set; }
 
         /// <summary>
         /// Set by the overlay each tick: the game's screen to read (or null to stop reading), and the
@@ -137,7 +141,7 @@ namespace ForzaPaddock.App.Screens
             if (!isNew) return _hold.Refresh(ScreenContext.Build(_hold.Shown!.Info, catalog, _garage.View()));
             _look = look;
             _readAt = DateTime.UtcNow;
-            var context = Read(_ocr, _pixels, screen.Width, screen.Height, stride, catalog, _garage.View());
+            var context = Read(_ocr, _pixels, screen.Width, screen.Height, stride, catalog, _garage.View(), Races);
             if (catalog != null && LearnCurrentCar(context.Info, catalog))
                 context = ScreenContext.Build(context.Info, catalog, _garage.View());
             return _hold.Take(context);
@@ -153,27 +157,35 @@ namespace ForzaPaddock.App.Screens
             using (var g = Graphics.FromImage(shot))
             {
                 void Copy() => g.CopyFromScreen(screen.Location, Point.Empty, screen.Size, CopyPixelOperation.SourceCopy);
-                Copy();
-                var covered = new List<Core.Screens.Box>();
-                using (var black = new SolidBrush(Color.Black))
+                List<Core.Screens.Box> Blank(IEnumerable<OwnBox> which)
                 {
-                    foreach (var box in boxes)
+                    var areas = new List<Core.Screens.Box>();
+                    using (var black = new SolidBrush(Color.Black))
                     {
-                        var r = new Rectangle(box.Bounds.X - screen.X, box.Bounds.Y - screen.Y, box.Bounds.Width, box.Bounds.Height);
-                        g.FillRectangle(black, r);
-                        covered.Add(new Core.Screens.Box(r.X, r.Y, r.Width, r.Height));
+                        foreach (var box in which)
+                        {
+                            var r = new Rectangle(box.Bounds.X - screen.X, box.Bounds.Y - screen.Y, box.Bounds.Width, box.Bounds.Height);
+                            g.FillRectangle(black, r);
+                            areas.Add(new Core.Screens.Box(r.X, r.Y, r.Width, r.Height));
+                        }
                     }
+                    return areas;
                 }
+                Copy();
+                var covered = Blank(boxes);
                 var stride = Pixels(shot, ref _pixels);
                 look = ScreenLook.Of(_pixels, screen.Width, screen.Height, stride, covered);
                 var still = _hold.Shown != null && !_hold.Unsure && look.AddsNothingTo(_look);
                 isNew = !still || (DateTime.UtcNow - _readAt).TotalMilliseconds >= RereadMs;
-                if (!isNew || boxes.Count == 0) return stride;
+                var through = boxes.Where(b => b.SeeThrough).ToList();
+                if (!isNew || through.Count == 0) return stride;
 
-                if (SeeThrough.Copy(boxes, Copy))
+                if (SeeThrough.Copy(through, Copy))
                 {
+                    // The boxes that are not read through stay blanked out.
+                    covered = Blank(boxes.Where(b => !b.SeeThrough));
                     stride = Pixels(shot, ref _pixels);
-                    look = ScreenLook.Of(_pixels, screen.Width, screen.Height, stride, new Core.Screens.Box[0]);
+                    look = ScreenLook.Of(_pixels, screen.Width, screen.Height, stride, covered);
                 }
                 else if (still)
                 {
@@ -201,11 +213,15 @@ namespace ForzaPaddock.App.Screens
             return true;
         }
 
-        /// <summary>One reading of a picture: the lime frame, the OCR, the screen's rules, the catalog and the garage.</summary>
-        public static ScreenContext Read(OcrReader ocr, byte[] bgra, int width, int height, int stride, TuneCatalog? catalog, GarageView? garage = null)
+        /// <summary>
+        /// One reading of a picture: the lime frame, the OCR, the screen's rules, the catalog and the
+        /// garage; and the championship screens, for the upcoming races box.
+        /// </summary>
+        public static ScreenContext Read(OcrReader ocr, byte[] bgra, int width, int height, int stride, TuneCatalog? catalog, GarageView? garage = null, RacesWatch? races = null)
         {
             var highlight = Highlight.Find(bgra, width, height, stride);
             var lines = ocr.Read(stride == width * 4 ? bgra : Repack(bgra, width, height, stride), width, height);
+            races?.Screen(lines, bgra, width, height, stride);
             var info = ScreenParser.Read(lines, width, height, highlight);
             return ScreenContext.Build(info, catalog, garage);
         }

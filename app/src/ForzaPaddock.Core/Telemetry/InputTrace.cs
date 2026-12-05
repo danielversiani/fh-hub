@@ -8,6 +8,10 @@ namespace ForzaPaddock.Core.Telemetry
         /// <summary>Game clock in ms.</summary>
         public uint T;
         public float Throttle, Brake, Steer, Clutch, HandBrake;
+        /// <summary>The ghost's pedals at the same place on the track (ADR-0029), NaN without a ghost.</summary>
+        public float GhostThrottle, GhostBrake;
+
+        public bool HasGhost => !float.IsNaN(GhostThrottle);
     }
 
     /// <summary>The last seconds of pedals and steering, like the input trace of a racing sim.</summary>
@@ -22,7 +26,7 @@ namespace ForzaPaddock.Core.Telemetry
             _ring = new InputSample[capacity];
         }
 
-        public void Add(Packet p)
+        public void Add(Packet p, GhostValues? ghost = null)
         {
             if (!p.HasCar) return;
             // The game clock going back means a new session: start a fresh trace.
@@ -35,6 +39,8 @@ namespace ForzaPaddock.Core.Telemetry
                 Steer = p.Steer01,
                 Clutch = p.Clutch01,
                 HandBrake = p.HandBrake01,
+                GhostThrottle = ghost.HasValue ? ghost.Value.Throttle : float.NaN,
+                GhostBrake = ghost.HasValue ? ghost.Value.Brake : float.NaN,
             };
             _next = (_next + 1) % _ring.Length;
             if (_count < _ring.Length) _count++;

@@ -23,15 +23,22 @@ namespace ForzaPaddock.Core.Telemetry
 
         /// <summary>
         /// Column names, in order. Units: d in the game's DistanceTraveled units, t in s, x/y/z in m,
-        /// km/h, 0–1, -1–1, rpm, rad/s, normalised slip.
+        /// km/h, 0–1, -1–1, rpm, rad/s, normalised slip. Version 2 (2026-12-03, the 2D telemetry of the
+        /// 3D analysis) added, after them: clutch and handbrake 0–1; power in kW and torque in N·m;
+        /// boost in psi and fuel 0–1; lateral and longitudinal acceleration in g; pitch and roll in
+        /// rad; the four tyres' temperatures in °C (FL, FR, RL, RR); the four suspensions' travel 0–1
+        /// (0 = stretched); the front and rear slip angles in rad.
         /// </summary>
         public static readonly string[] ChannelNames =
         {
             "d", "t", "x", "y", "z", "speed", "throttle", "brake", "steer", "rpm", "rpmMax", "gear",
             "yawRate", "slipF", "slipR", "balance",
+            "clutch", "handbrake", "power", "torque", "boost", "fuel", "accLat", "accLong", "pitch", "roll",
+            "tempFL", "tempFR", "tempRL", "tempRR", "suspFL", "suspFR", "suspRL", "suspRR", "angleF", "angleR",
         };
 
-        [DataMember(Order = 1)] public int Version = 1;
+        /// <summary>2 since the channels of 2026-12-03; files of version 1 have only the first 16.</summary>
+        [DataMember(Order = 1)] public int Version = 2;
         [DataMember(Order = 2)] public string RecordedAt = "";
         [DataMember(Order = 3)] public int CarOrdinal;
         [DataMember(Order = 4)] public int CarClass;
@@ -76,6 +83,13 @@ namespace ForzaPaddock.Core.Telemetry
                 R(Math.Abs(p.TireCombinedSlip.Front), 2), R(Math.Abs(p.TireCombinedSlip.Rear), 2),
                 // Positive when the rear slides more than the front (oversteer), negative for understeer.
                 R(rear - front, 2),
+                R(p.Clutch01, 2), R(p.HandBrake01, 2), R(p.Power / 1000f, 1), R(p.Torque, 1), R(p.Boost, 1), R(p.Fuel, 3),
+                R(p.AccelerationX / G, 2), R(p.AccelerationZ / G, 2), R(p.Pitch, 3), R(p.Roll, 3),
+                R(Celsius(p.TireTempF.FrontLeft), 1), R(Celsius(p.TireTempF.FrontRight), 1),
+                R(Celsius(p.TireTempF.RearLeft), 1), R(Celsius(p.TireTempF.RearRight), 1),
+                R(p.SuspensionTravel.FrontLeft, 2), R(p.SuspensionTravel.FrontRight, 2),
+                R(p.SuspensionTravel.RearLeft, 2), R(p.SuspensionTravel.RearRight, 2),
+                R((angles.FrontLeft + angles.FrontRight) / 2f, 3), R((angles.RearLeft + angles.RearRight) / 2f, 3),
             };
         }
 
@@ -123,6 +137,10 @@ namespace ForzaPaddock.Core.Telemetry
         }
 
         private static float R(float v, int digits) => (float)Math.Round(v, digits);
+
+        private const float G = 9.81f;
+
+        private static float Celsius(float f) => (f - 32f) * 5f / 9f;
     }
 
     /// <summary>One entry of the list of laps the 3D view gets (field names as the viewer reads them).</summary>
@@ -150,6 +168,16 @@ namespace ForzaPaddock.Core.Telemetry
         /// filled for the 3D view.
         /// </summary>
         [DataMember(Order = 13)] public string sent = "";
+        /// <summary>The game's route this lap is, by its shape (<see cref="RouteMatcher"/>); "" when not known.</summary>
+        [DataMember(Order = 14)] public string route = "";
+        /// <summary>No route of the game has this shape: an EventLab route ("custom").</summary>
+        [DataMember(Order = 15)] public bool custom;
+        /// <summary>The player's own name for the track, when given.</summary>
+        [DataMember(Order = 16)] public string trackName = "";
+        /// <summary>Another player's lap (imported, since 2026-12-04): its file is <see cref="ImportedLaps.Prefix"/> + name.</summary>
+        [DataMember(Order = 17)] public bool imported;
+        /// <summary>The name its driver put on an imported lap ("" = none).</summary>
+        [DataMember(Order = 18)] public string by = "";
 #pragma warning restore IDE1006
 
         /// <summary>The file's size (not sent to the 3D view).</summary>

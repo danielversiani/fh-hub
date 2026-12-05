@@ -173,4 +173,35 @@ O projeto já tem um programa para Windows, o Forza Paddock Recorder (`tools/rec
   - **Não atualiza sozinho** (sugestão minha): trocar o próprio `.exe` costuma ser barrado pelo antivírus e pelo Windows, e o jogador perde o controle de quando atualizar.
   - **Limite:** vale da 0.1.1-beta.2 em diante. Quem está na 0.1.0-beta.1 precisa ser avisado por fora.
   - **Limpeza na mesma versão:** saíram os restos de teste da página Controle ([ADR-0026](0026-gatilhos-e-vibracao-do-dualsense.md)) e quatro modos de teste por linha de comando; o "Gravar diagnóstico" foi para Ajustes → Suporte.
+- **2026-12-03, a janela do app arrumada de novo** (pedido do dono, sobre o mockup v2: *"pode mandar ver e codar"*):
+  - **Menu:** ícones à esquerda (Início, Overlays, LABS, Notas, Conexão, Controle, Ajustes) e, embaixo, uma aba para cada parte da seção. O botão do alto virou "Ligar overlays".
+  - **Uma aba por overlay** (Layout, Delta, Radar, Pedais, Pneus, Derrapagem, Carro, Tunes, Notas, Velocímetro): o exemplo no meio, mexendo, e as opções ao lado. O Layout continua sendo o lugar de arrastar as caixas.
+  - **Cor de destaque e "i":** em Ajustes › Aparência, a cor do app, com sugestões. Um "i" ao lado das opções abre uma explicação ao passar o mouse. As caixas sobre o jogo não seguem a cor de destaque (têm as cores delas).
+  - **Análise 3D dentro da janela** (LABS › Análise 3D; antes abria outra janela). Ela ganhou:
+    - a escolha das voltas numa caixa que aparece por cima e some depois de escolher;
+    - nomes sem letras maiúsculas forçadas;
+    - a linha entre o 3D e a telemetria 2D, que se arrasta para mudar o tamanho de cada um;
+    - a telemetria 2D, que toca junto com o 3D, como o overlay: só os últimos 5, 10 ou 20 segundos, com 30 leituras do Data Out em quatro grupos (piloto, motor, chassi, pneus e suspensão), A em linha cheia e B tracejada;
+    - o canal **Deslize** no 3D, com um limite que o jogador escolhe (0,5 a 2,0 do limite de aderência), para não mostrar os escorregões pequenos que o Forza tem o tempo todo. Desde 2026-12-04, equilíbrio e pneus também têm limite, e as batidas aparecem no mapa e na linha do tempo. A batida sai da velocidade (e das acelerações, nas voltas novas), porque o Data Out não tem um campo de colisão.
+
+    As escolhas ficam nos ajustes do app.
+  - **Arquivo de volta, versão 2:** passa de 18 para 36 colunas (embreagem, freio de mão, potência, torque, turbo, combustível, acelerações, arfagem, rolagem, temperatura e suspensão de cada pneu, ângulos de deriva). Uma volta fica cerca de 2 vezes maior. As voltas antigas abrem, e as leituras novas aparecem como "não gravado". O envio dos colaboradores cabe nos limites (40 colunas, 4 MB).
+  - **Nome do circuito pelo formato** ([ADR-0021](0021-pistas-pela-telemetria.md)), na lista de voltas e na análise. O que não bate com nenhuma rota leva a marca "custom" (EventLab), e o jogador pode dar nome a qualquer pista.
+  - **Controle ([ADR-0026](0026-gatilhos-e-vibracao-do-dualsense.md)):** "Testar ao mudar" e um "i" em cada controle.
+  - **Velocímetro:**
+    - os arcos ficam sem caixa por padrão, mas a caixa continua nas opções;
+    - os modelos de barra se chamam "Barra horizontal" e "Barra vertical";
+    - os modelos aparecem em miniaturas numa caixa de cantos arredondados, por cima do exemplo, à esquerda;
+    - todos os modelos e cores que já existiam ficam.
+  - **Ainda não:**
+    - o modelo "Legacy", igual ao do jogo (falta o dono mandar prints);
+    - densidade e animações da janela;
+    - o vidro fosco, que só existe na análise 3D;
+    - o fundo e o tamanho do texto, que só mudam depois de reiniciar o app.
+- **2026-12-04, voltas de outros jogadores** (pedido do dono: *"exportar um 'fantasma' que essencialmente é a telemetria da sua volta pra outro jogador poder carregar lá no app dele e depois usar como referência de delta"*; *"nem que seja só pra comparar pela barra de delta já é bem bom"*):
+  - **Exportar:** cada volta do jogador tem um botão de exportar, na página Voltas e na análise 3D. Sai um arquivo `.fplap` com a volta como o app grava e, se o jogador quiser, um nome que ele escreve (até 40 letras). Nada mais sobre ele vai no arquivo.
+  - **Importar:** em LABS › Voltas e no alto da escolha da volta A. O app trata o arquivo como dado de fora: até 40 MB, só os campos conhecidos, números de verdade, linhas do tamanho das colunas, distância e tempo que nunca voltam, e o nome sem caracteres de controle.
+  - **Separadas das voltas do jogador:** ficam em `imported/`, com o nome de quem dirigiu. Nunca contam como o melhor dele, não são enviadas ao site como dele, e "Limpar voltas" não mexe nelas.
+  - **Onde aparecem:** na lista própria da página Voltas, na análise 3D e numa referência nova da barra de delta e do radar, "Volta importada". A barra usa primeiro uma volta importada da mesma classe e, se não houver, a mais rápida de qualquer classe; em cima ela diz "VOLTA DE" e o nome.
+  - **O app não envia nada:** o jogador passa o arquivo como quiser. Não há servidor de voltas. É o "fantasma" que sobrou da ideia de 2026-11-29: a volta de outra pessoa como referência do delta, sem desenho dentro do jogo.
 - **2026-11-28, caixa de fundo e gravação de voltas** (pedidos do dono): as caixas ganharam opções de fundo (caixa, sombra ou nada, com opacidade e borda). As voltas da análise 3D passaram a ser guardadas só enquanto o jogador grava (botão ou atalho global do Windows), e podem ser apagadas no app.

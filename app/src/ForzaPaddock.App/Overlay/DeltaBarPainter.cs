@@ -118,7 +118,7 @@ namespace ForzaPaddock.App.Overlay
             foreach (var f in _designFields) key.Append(f.GetValue(d)).Append('|');
             var box = d.Box;
             if (box != null) foreach (var f in _boxFields) key.Append(f.GetValue(box)).Append('|');
-            key.Append(r.TopKind).Append('|').Append(r.Top != null).Append(r.Top?.IsLap).Append(r.Top?.Time).Append('|')
+            key.Append(r.TopKind).Append('|').Append(r.Top != null).Append(r.Top?.IsLap).Append(r.Top?.Time).Append(r.Top?.Source?.Driver).Append('|')
                .Append(r.Session != null).Append(r.Session?.Time).Append('|').Append(r.EstimateIsLap).Append(r.EstimateFrom);
             return key.ToString();
         }
@@ -421,8 +421,12 @@ namespace ForzaPaddock.App.Overlay
                 }
             }
 
-            private string TopName() =>
-                _r.TopKind == DeltaTop.Previous && _r.Top != null && !_r.Top.IsLap ? T.Get("deltabar.ref.PreviousRun") : T.Get("deltabar.ref." + _r.TopKind);
+            private string TopName()
+            {
+                if (_r.TopKind == DeltaTop.Imported && _r.Top?.Source != null && _r.Top.Source.Driver.Length > 0)
+                    return T.Format("deltabar.ref.ImportedBy", _r.Top.Source.Driver.ToUpper(T.Culture));
+                return _r.TopKind == DeltaTop.Previous && _r.Top != null && !_r.Top.IsLap ? T.Get("deltabar.ref.PreviousRun") : T.Get("deltabar.ref." + _r.TopKind);
+            }
 
             /// <summary>"Volta estimada 1:42.318" on one line, centred.</summary>
             private void EstimateLine(float x, float baseline)

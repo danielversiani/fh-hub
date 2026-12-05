@@ -7,6 +7,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 ## [Não lançado]
 
 ### Corrigido
+- 2026-12-04: **App: "Rotação em número" não mudava nada no painel digital** (apontado pelo dono, que usa um painel digital próprio): esse formato sempre mostrava a rotação grande à direita. Agora segue a opção. Desligada, a potência ou o turbo ficam no lugar e, sem nenhum dos dois, a velocidade e a marcha vão para o meio. Os outros formatos já seguiam a opção. O `--preview` desenha cada estilo com ela desligada e ligada (`speedo-rpm-number.png`).
+- 2026-12-04: **App: carros da análise 3D apagados ao longe:** a névoa da cena escurecia as setas A e B quando a câmera ficava longe, numa rota comprida. Agora as setas, as letras e as batidas não pegam névoa.
+- 2026-12-04: **App: "Mostrar mais" nas novidades do Início** (visto pelo dono na lista da Noa Miyako, com 120 mudanças): a lista aberta passava do fim do cartão, e a barra de rolagem parava onde a lista fechada acabava. Quando uma parte da página cresce (uma lista aberta, um texto com uma linha a mais), a página inteira agora se arruma de novo. O `--preview` tira uma foto do Início com as listas abertas (`main-home-open-end.png`) e anota as alturas em `news-open.txt`.
+- 2026-12-04: **README do app:** o caminho `%LOCALAPPDATA%\ForzaPaddock\app.json` aparecia estragado.
 - 2026-12-03: **Playlist nova sem entrar no site** (avisado pelo dono, na estreia da Série 8 "Horizon Holidays"). Eram dois atrasos somados:
   - o forza.net ainda não tinha publicado a semana nova na tabela oficial (às 17:07 UTC, 2 h 37 min depois da virada, a página dizia "City Life - Spring … through December 3");
   - o `sync` agendado "de hora em hora" roda só umas 3 vezes por dia no GitHub (8 h entre execuções em média) e estava havia 25 h sem rodar. Mesmo com o forza.net em dia, a semana nova podia levar um dia para chegar.
@@ -55,6 +59,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - 2026-11-22: **Traçado otimizado da Shirakawa na T4 e na T7**, a partir do desenho do dono ([ADR-0023](docs/adr/0023-esbocos-de-pista-pelo-mapa.md)): nas duas curvas, a linha vem encostada no lado de fora e vira só no começo da curva, em vez de cruzar cedo e colar no lado de dentro. A saída da T4 é a mesma do "curva a curva". Na T7, ela atravessa a T6 para a direita, segue o muro e faz o ápice na borda do asfalto. A dica da curva 4 no guia ganhou essa orientação.
 
 ### Alterado
+- 2026-12-04: **App: minimapa maior, com zoom e seguindo o carro** (pedidos do dono, que achou o mapa pequeno, os tempos difíceis de ler e a bolinha do fantasma grande demais):
+  - **o mapa maior** na caixa. Com "Girar a pista para caber maior" (ligada), a pista inteira gira uma vez para o ângulo em que fica maior;
+  - **"Zoom do mapa: seguindo o carro":** o carro no meio e o mapa andando com ele, com a distância do carro até a borda escolhida de 50 a 1000 m. Um fantasma fora do mapa vira uma seta na borda;
+  - **bolinhas menores,** proporcionais ao mapa, com a opção "Tamanho das bolinhas" (50% a 200%);
+  - **os tempos em duas colunas,** com o número maior.
+- 2026-12-04: **App: caixas sem a faixa lima e com opacidade da caixa inteira** (pedidos do dono): a faixa lima à esquerda das caixas vem desligada, inclusive nas configurações já salvas; quem quiser liga de novo em Overlays › Caixa de fundo. E uma nova **opacidade da caixa inteira**, de 50% a 100%, com textos e desenhos, na tela e no OBS. A opacidade de antes continua, agora com o nome **opacidade do fundo**. A barra de delta ganha as duas na página Delta.
 - 2026-11-29: **Modelo 3D das pistas no visual escuro do app** (dono: "sem o verde e o azul"; [ADR-0021](docs/adr/0021-pistas-pela-telemetria.md)): chão quase preto que some ao longe e céu do preto no horizonte ao cinza escuro no alto, no lugar do chão verde e do céu azul. A grama da beira da pista também ficou escura; a pista e o cenário mantêm as cores.
 - 2026-11-29: **App mais leve no jogo** (dono: perdia 15 a 20 fps com o app ligado; [ADR-0025](docs/adr/0025-app-de-overlays-no-jogo.md)):
   - **OBS aberto sem gravar:** a página `/layout` (ou `/box/…`) só pede a velocidade total quando o OBS grava, transmite ou está com o replay buffer ou a câmera virtual ligados. Fora disso, 2 imagens por segundo por caixa, o bastante para posicionar. Antes, com o OBS só aberto, o app fazia mais de 200 PNGs por segundo e o navegador do OBS desenhava todos;
@@ -117,6 +127,74 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   - 2026-11-26: o dono conferiu no jogo as corridas de asfalto (todas iguais à fonte). Entram o Nissan GT-R 2012 no Narai-Juku e no Satta Sprint, o Corvette Stingray 2020 como primeira opção no Ito Sprint e o Viper com o tune do LetzeLU no Hokubu Circuit; "Track Life" passa a ser só os tipos "Track"; o guia diz que corrida sem classe aceita qualquer classe, que as corridas de rua não têm restrição de carro e que os touge só travam a classe.
 
 ### Adicionado
+- 2026-12-05: **App 0.1.1-beta.3** (pedido do dono: "compila essa versão mais atualizada que temos e já publica lá no site como nova versão do beta"). Leva tudo o que o app ganhou desde a beta 2, descrito nas entradas abaixo:
+  - a janela nova, com a análise 3D dentro dela;
+  - o minimapa, os fantasmas escolhidos por pista e as voltas de outros jogadores;
+  - a caixa "Próximas corridas" e o velocímetro Legacy;
+  - a vibração do controle Xbox e o minimizar e fechar como numa janela comum;
+  - **na página do app no site:** o minimapa, os fantasmas e as próximas corridas, e o velocímetro com 14 estilos;
+  - **controle Xbox, ainda em teste:** nas duas primeiras voltas do dono, os efeitos ao vivo não chegaram ao controle com o jogo na frente. A aba Xbox do app avisa isso e diz para ligar de novo a vibração do jogo se nada vibrar;
+  - **ficam de fora:** as pistas medidas por vídeo e os guias, que esperam o dono.
+- 2026-12-04: **App: velocímetro Legacy, igual ao do jogo** (pedido do dono em 2026-12-03; prints dele de 2026-12-04, em km/h). Um formato novo e um estilo pronto com o mesmo nome:
+  - **como no jogo:** o arco fino com a zona rosa, a marcha num anel que fica rosa na hora da troca, LC e ABS em cima, e a velocidade em três algarismos com os zeros da frente apagados;
+  - **sem nada do jogo:** o app desenha com as fontes do Windows, a partir das medidas dos prints;
+  - **a velocidade é cortada, como no jogo:** 219, onde as outras caixas mostravam 220;
+  - **o anel da marcha** segue a curva do motor aprendida, como as outras luzes de troca;
+  - **o LC fica sempre apagado** (decisão do dono): não se sabe o que o acende no jogo;
+  - o `--preview` desenha os momentos dos prints (`speedo-legacy.png`). **Falta ver no jogo.**
+- 2026-12-04: **App: caixa "Próximas corridas"** (pedido do dono; [ADR-0030](docs/adr/0030-overlay-de-proximas-corridas.md), aprovado com "Pode começar"):
+  - **as rotas do campeonato do Horizon Play,** lidas na inscrição e na tela antes da largada, em qualquer idioma: o app usa as frações ("2/3"), os km, as voltas e os nomes das 91 rotas, não as palavras do jogo;
+  - **um quadro por rota:** o desenho (da sua volta mais rápida ou do traçado do app), o estado (feita, agora, próxima ou não corrida), as voltas, os km e o seu melhor ali;
+  - **na inscrição, o carro sugerido:** os mais rápidos nas suas voltas guardadas, na classe do campeonato, com um botão "Só fora do meta" clicável sobre o jogo;
+  - **três formatos** (B, em lista, o padrão; A, lado a lado; C, foco na de agora) e "Esconder depois de";
+  - **não pisca no Moonlight nem no OBS:** no primeiro teste do dono, ela piscava. A cada leitura da tela, uma vez por segundo com o carro parado, o app tirava as caixas da captura. Agora a caixa de corridas só é pintada de preto na cópia, e só as caixas de tunes e de notas saem da captura, quando a leitura delas está ligada;
+  - lida nos 7 prints do dono (as duas inscrições e a tela antes da largada certas; nada nas outras quatro). **Falta conferir no jogo:** o clique, as cores das outras classes, a chegada pela distância e o jogo em português.
+- 2026-12-04: **App: minimizar e fechar como uma janela comum** (pedido do dono): minimizar deixa o app na barra de tarefas (antes, ele sumia para a bandeja) e o X fecha o app. A bandeja virou opção em Ajustes › Geral, "O X manda para a bandeja", desligada de início; com ela, fechar de verdade é pelo botão direito no ícone, **Sair**.
+- 2026-12-04: **App: vibração do controle Xbox e do Elite Série 2** (pedido do dono; [ADR-0028](docs/adr/0028-vibracao-do-controle-xbox.md), aprovado depois do teste dele com o Elite 2):
+  - **nova aba Controle › Xbox,** ao lado da do DualSense: o controle que o Windows vê, um botão de teste para cada um dos quatro motores e os efeitos ao vivo, que começam desligados;
+  - **com as regras do DualSense:** pulso no gatilho esquerdo quando os pneus escorregam na freada, no direito quando patinam e no ponto ideal de troca, zebras no cabo do lado delas e batidas nos dois cabos. O ritmo dos pulsos sobe com o escorregamento;
+  - **é preciso desligar a vibração do FH6** (Vibration: Off): um comando acerta os quatro motores, e com os dois ligados um apaga o outro;
+  - **depois da primeira volta do dono** (os testes vibraram, os efeitos ao vivo não), o app reenvia os motores a cada pacote enquanto algo vibra e grava um registro por segundo do que leu e mandou (botão "Abrir registro"). Os botões de teste dos motores passaram a ocupar duas linhas, porque o quinto não cabia na janela estreita.
+- 2026-12-04: **App: fantasmas escolhidos por pista, até três** ([ADR-0029](docs/adr/0029-fantasma-minimapa-e-setores.md), etapa 3):
+  - **em LABS › Voltas, um círculo em cada volta** (sua ou importada) a escolhe como fantasma da pista dela. Até três por pista, numerados na ordem; o 2º e o 3º em roxos mais claros;
+  - **no jogo,** os escolhidos substituem a referência do radar nessa pista, desde a primeira volta, e o minimapa já vem inteiro. Com mais de um, as etiquetas "fantasma 1", "2" e "3". Uma opção na aba Radar soma a referência a eles;
+  - **o primeiro** vale também para os velocímetros, os pedais e o radar "De perto";
+  - uma volta apagada sai da lista sozinha, e "Limpar voltas" nunca apaga uma volta escolhida como fantasma.
+- 2026-12-04: **Proposta: o overlay de próximas corridas** ([ADR-0030](docs/adr/0030-overlay-de-proximas-corridas.md), Proposta), pedido do dono: um quadro por rota do campeonato (feita, agora, próxima), lido na tela de inscrição e na tela antes da largada (os prints do dono mostraram que as telas de carregamento não têm a lista), com o desenho da rota, nunca a imagem do jogo. Três formatos no mockup. O dono decidiu que os três viram opção e pediu, no lugar do "seu carro mais rápido", uma caixa de sugestão de carro pela média das voltas dele, com um botão para tirar os meta. Os nomes das rotas nos prints batem com os do app.
+- 2026-12-04: **Proposta: uma seção do LABS para setores, consistência e fantasmas** ([ADR-0031](docs/adr/0031-secao-de-setores-e-fantasmas.md), Proposta), pedido do dono: uma aba nova com o mapa do minimapa, os tempos por setor de cada volta, a média e uma nota de consistência em cores. A escolha dos fantasmas passa para lá, os setores entram na análise 3D, e um clique no nome da referência, no minimapa, troca o fantasma. O nome da aba é do dono (sugestão: "Treino"). Com mockup.
+- 2026-12-04: **App: o fantasma nos velocímetros e nos pedais** (o dono notou que ele ainda não aparecia no velocímetro; [ADR-0029](docs/adr/0029-fantasma-minimapa-e-setores.md), etapa 2):
+  - **o que o fantasma fez no mesmo lugar da pista** em que você está, em roxo: uma ponta na borda dos mostradores redondos e uma linha fina nos outros formatos, no giro dele; a marcha, a velocidade, a rotação, a potência e o turbo dele, pequenos, junto dos seus; um traço nas barrinhas de pedal. Desliga em Velocímetro › O que mostra;
+  - **na caixa dos pedais:** um traço roxo em cada barra e, no gráfico, o acelerador do fantasma em roxo cheio e o freio tracejado. Cada forma liga sozinha, e dá para mostrar só o freio do fantasma;
+  - **o fantasma é o do radar** (por padrão, a melhor volta da sessão: as marcas aparecem a partir da segunda volta), e a cor também;
+  - **as voltas guardadas passam a levar velocidade, giro, marcha, pedais, potência e turbo** em cada ponto. As melhores voltas de antes ganham esses valores da gravação da mesma volta em LABS › Voltas, quando existe; sem ela, ficam sem as marcas até você bater o tempo.
+- 2026-12-04: **App: minimapa do fantasma, com setores** (pedidos do dono; [ADR-0029](docs/adr/0029-fantasma-minimapa-e-setores.md), etapa 1):
+  - **o radar do fantasma ganha o modelo Minimapa,** que vira o padrão: a pista inteira vista de cima, o seu carro em branco e o fantasma em roxo com a etiqueta "fantasma". O mapa sai de uma volta desta rota que o app já tem e, numa rota nova, se desenha enquanto você anda. Sem leitor de tela;
+  - **três setores iguais** pintados quando você sai de cada um: verde mais rápido, vermelho mais lento, magenta o melhor da sessão. O jogador escolhe comparar com a volta anterior (padrão), a melhor volta da sessão ou o melhor setor da sessão;
+  - **tempos embaixo** (atual, estimada, última, melhor da sessão, melhor com este carro nesta pista) e o **possível melhor**, a soma dos melhores setores;
+  - **o radar de antes continua** como o modelo "De perto". O fantasma passa a ser, por padrão, a melhor volta da sessão, e a cor dele, roxo: a referência e o ciano guardados antes voltam ao padrão.
+- 2026-12-04: **App, análise 3D: limites e batidas** (pedidos do dono; [ADR-0025](docs/adr/0025-app-de-overlays-no-jogo.md)):
+  - **um limite para cada canal com limiar:** equilíbrio e pneus dianteiros e traseiros ganharam o controle que só o deslize tinha. Abaixo dele, a cortina some;
+  - **batidas:** um ícone laranja de choque no mapa onde o carro bateu, marcas na linha do tempo (um clique leva ao momento), a contagem na legenda e "Batida A · −N km/h" no quadro de valores. Tecla H liga e desliga. A batida sai da velocidade, porque o Data Out não diz quando o carro bate (regra no README do app).
+- 2026-12-04: **App: voltas de outros jogadores** (pedido do dono; [ADR-0025](docs/adr/0025-app-de-overlays-no-jogo.md)):
+  - **exportar:** um botão em cada volta, na página Voltas e na análise 3D, salva um arquivo `.fplap` com a volta e, se o jogador quiser, o nome dele;
+  - **importar:** em LABS › Voltas ou na escolha da volta A. O arquivo é conferido antes de entrar, e as voltas ficam numa pasta e numa lista à parte, com o nome de quem dirigiu;
+  - **na barra de delta e no radar,** a referência nova "Volta importada": primeiro a da mesma classe, se não houver, a mais rápida;
+  - o app não envia nada: o jogador manda o arquivo como quiser.
+- 2026-12-03: **App: a janela arrumada de novo, com a análise 3D dentro dela** (pedido do dono, sobre o mockup v2; [ADR-0025](docs/adr/0025-app-de-overlays-no-jogo.md), [ADR-0021](docs/adr/0021-pistas-pela-telemetria.md), [ADR-0026](docs/adr/0026-gatilhos-e-vibracao-do-dualsense.md)):
+  - **menu de ícones e abas embaixo:** Início, Overlays, LABS, Notas, Conexão, Controle e Ajustes à esquerda, com uma aba para cada parte embaixo. O botão do alto virou "Ligar overlays";
+  - **uma aba por overlay:** o exemplo mexendo no meio e as opções ao lado;
+  - **cor de destaque e "i":** a cor de destaque em Ajustes › Aparência, com sugestões, e um "i" ao lado das opções;
+  - **LABS › Análise 3D, dentro da janela,** com:
+    - a escolha das voltas numa caixa por cima;
+    - o nome do circuito pelo formato, com "custom" para o resto e um nome que o jogador pode dar;
+    - o canal de deslize, com limite;
+    - a telemetria 2D tocando junto (5, 10 ou 20 s, 30 leituras do Data Out);
+    - a divisão entre o 3D e o 2D, que se arrasta;
+  - **arquivo de volta, versão 2:** 36 colunas;
+  - **Controle:** "Testar ao mudar";
+  - **velocímetro:** arcos sem caixa por padrão, "Barra horizontal" e "Barra vertical", e a galeria de modelos flutuando sobre o exemplo;
+  - **novos comandos:** `pnpm app:routes`, que gera os formatos das rotas para o app, e `--routes-check`;
+  - **Edo Circuit (2026-12-04):** a pista nova passa a ter nome no app. A linha vem de uma volta do dono (`data/manual/route-lines/`, novo comando `pnpm telemetry:lap-line`), porque a lista do labsgg ainda não a tem.
 - 2026-12-03: **Playlist provisória quando o forza.net atrasa** ([ADR-0027](docs/adr/0027-reservas-da-playlist.md), pedido do dono depois da estreia da Série 8). Se a tabela oficial ainda não tem a semana nova, o site a monta com reservas:
   - nome da série e datas do artigo oficial da série no forza.net (fonte nova `forza-series`);
   - os eventos com carro da aba da semana na planilha de LogikJ (`logikj-playlist`), com tipo, piso, nome e restrição, e as mesmas sugestões do Forza Paddock.
