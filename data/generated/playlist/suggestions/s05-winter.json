@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T01:01:50.653Z",
+  "generatedAt": "2026-12-06T17:54:38.279Z",
   "items": [
     {
       "carId": "2018-mercedes-benz-x-class",
@@ -620,6 +620,26 @@
       "score": 0.554,
       "seasonId": "s05-winter",
       "tuneId": "nc-840affba0a"
+    },
+    {
+      "carId": "1985-porsche-185-959-prodrive-rally-raid",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s05-winter--horizon-life-the-trial--winter-rallies",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1.5"
+          }
+        }
+      ],
+      "score": 0.582,
+      "seasonId": "s05-winter",
+      "tuneId": "nc-299ab9c0d7"
     }
   ],
   "schemaVersion": 1

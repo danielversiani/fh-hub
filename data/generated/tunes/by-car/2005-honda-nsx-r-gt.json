@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T08:54:01.413Z",
+  "generatedAt": "2026-12-06T17:54:38.279Z",
   "items": [
     {
       "buildTags": [],
@@ -109,6 +109,44 @@
       "tierSource": "meta-table",
       "tires": "drift",
       "tunerId": "msr-sola"
+    },
+    {
+      "buildTags": [],
+      "carId": "2005-honda-nsx-r-gt",
+      "categories": [
+        "meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-63fe6be38a",
+      "lapRefs": [
+        {
+          "time": "1:05.2",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:05.2 全段加速快 弯速优秀 但是开起来有点晃",
+      "metaRank": 19,
+      "name": "A dirt AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 41,
+          "sourceId": "noa-miyako",
+          "tab": "a-dirt"
+        }
+      ],
+      "role": "allround",
+      "score": 0.676,
+      "surface": "dirt",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
     },
     {
       "buildTags": [],

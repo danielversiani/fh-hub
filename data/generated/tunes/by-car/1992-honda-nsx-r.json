@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T08:54:01.413Z",
+  "generatedAt": "2026-12-06T17:54:38.279Z",
   "items": [
     {
       "buildTags": [],
@@ -287,7 +287,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-5ca66ea1d1",
-      "metaRank": 67,
+      "metaRank": 38,
       "name": "A Dirt",
       "observations": [
         {
@@ -307,9 +307,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.511,
+      "score": 0.571,
       "surface": "dirt",
-      "tier": "t2",
+      "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "sr1-rain"
     },
@@ -577,6 +577,44 @@
       "tier": "meta",
       "tierSource": "meta-table",
       "tunerId": "atk-mang0"
+    },
+    {
+      "buildTags": [],
+      "carId": "1992-honda-nsx-r",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-953a024d77",
+      "lapRefs": [
+        {
+          "time": "1:05.8",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:05.8 加速一般 弯速极快 手感比较舒适 适合圈图",
+      "metaRank": 38,
+      "name": "A dirt AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 80,
+          "sourceId": "noa-miyako",
+          "tab": "a-dirt"
+        }
+      ],
+      "role": "handling",
+      "score": 0.62,
+      "surface": "dirt",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
     },
     {
       "buildTags": [
@@ -930,7 +968,7 @@
         "en": "Very strong handling; an edge on the tarmac sections.",
         "pt-br": "Muito bom nas curvas; vantagem nos trechos de asfalto."
       },
-      "metaRank": 67,
+      "metaRank": 71,
       "name": "A Dirt Grip Meta",
       "observations": [
         {

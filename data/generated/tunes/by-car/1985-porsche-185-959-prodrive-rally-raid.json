@@ -1,14 +1,17 @@
 {
-  "generatedAt": "2026-12-04T22:57:48.296Z",
+  "generatedAt": "2026-12-06T17:54:38.279Z",
   "items": [
     {
       "buildTags": [],
       "carId": "1985-porsche-185-959-prodrive-rally-raid",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-2417ab52f6",
+      "metaRank": 66,
       "name": "A Dirt",
       "observations": [
         {
@@ -28,20 +31,61 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "kapienpl"
     },
     {
       "buildTags": [],
       "carId": "1985-porsche-185-959-prodrive-rally-raid",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-299ab9c0d7",
+      "lapRefs": [
+        {
+          "time": "1:06.5",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:06.5 加速一般 弯速还可以",
+      "metaRank": 66,
+      "name": "A dirt AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 137,
+          "sourceId": "noa-miyako",
+          "tab": "a-dirt"
+        }
+      ],
+      "role": "allround",
+      "score": 0.582,
+      "surface": "dirt",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
+    },
+    {
+      "buildTags": [],
+      "carId": "1985-porsche-185-959-prodrive-rally-raid",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-340250f319",
+      "metaRank": 66,
       "name": "A Dirt (Super Smooth, 53s Sekibe)",
       "observations": [
         {
@@ -61,10 +105,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "sr1-rain"
     },
     {
@@ -140,11 +184,14 @@
     {
       "buildTags": [],
       "carId": "1985-porsche-185-959-prodrive-rally-raid",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-9330216d5e",
+      "metaRank": 66,
       "name": "Dirt Rally Allround",
       "observations": [
         {
@@ -164,10 +211,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "logikj"
     }
   ],
