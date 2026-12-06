@@ -1,6 +1,48 @@
 {
-  "generatedAt": "2026-12-05T10:45:29.176Z",
+  "generatedAt": "2026-12-06T01:01:50.653Z",
   "items": [
+    {
+      "buildTags": [],
+      "carId": "1987-nissan-skyline-gts-r",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-3caaf68108",
+      "lapRefs": [
+        {
+          "time": "1:05.8",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:05.8",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 67,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 138,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "street",
+      "tunerId": "noa-miyako"
+    },
     {
       "buildTags": [],
       "carId": "1987-nissan-skyline-gts-r",
@@ -25,12 +67,12 @@
         "en": "Low drag and strong top end.",
         "pt-br": "Pouco arrasto e bom fôlego no fim."
       },
-      "metaRank": 69,
+      "metaRank": 71,
       "name": "B road RWD",
       "observations": [
         {
           "raw": {},
-          "row": 142,
+          "row": 146,
           "sourceId": "noa-miyako",
           "tab": "b-road"
         }
@@ -42,48 +84,6 @@
       "tierSource": "meta-table",
       "tires": "stock",
       "tunerId": "msr-sam"
-    },
-    {
-      "buildTags": [],
-      "carId": "1987-nissan-skyline-gts-r",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "B",
-      "confidence": 0.8,
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-86e6a6bebf",
-      "lapRefs": [
-        {
-          "time": "1:05.9",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川1:05.9",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 103,
-      "name": "B road AWD",
-      "observations": [
-        {
-          "raw": {},
-          "row": 211,
-          "sourceId": "noa-miyako",
-          "tab": "b-road"
-        }
-      ],
-      "role": "allround",
-      "score": 0.582,
-      "surface": "road",
-      "tier": "t1.5",
-      "tierSource": "meta-table",
-      "tires": "street",
-      "tunerId": "msr-sola"
     }
   ],
   "schemaVersion": 1

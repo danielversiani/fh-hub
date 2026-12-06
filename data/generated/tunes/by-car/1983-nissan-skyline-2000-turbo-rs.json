@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T19:16:39.900Z",
+  "generatedAt": "2026-12-06T01:01:50.653Z",
   "items": [
     {
       "buildTags": [],
@@ -25,12 +25,12 @@
         "en": "Good cornering speed and handling.",
         "pt-br": "Boa velocidade de curva e bom nas curvas."
       },
-      "metaRank": 68,
+      "metaRank": 70,
       "name": "B road RWD",
       "observations": [
         {
           "raw": {},
-          "row": 140,
+          "row": 144,
           "sourceId": "noa-miyako",
           "tab": "b-road"
         }
@@ -75,6 +75,48 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "sr1-rain"
+    },
+    {
+      "buildTags": [],
+      "carId": "1983-nissan-skyline-2000-turbo-rs",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-45f93f252e",
+      "lapRefs": [
+        {
+          "time": "1:05.8",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:05.8",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 69,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 142,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "street",
+      "tunerId": "noa-miyako"
     },
     {
       "buildTags": [
@@ -164,7 +206,7 @@
       "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-c5ca26f9f9",
-      "metaRank": 68,
+      "metaRank": 69,
       "name": "Purist",
       "observations": [
         {
@@ -184,7 +226,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.477,
+      "score": 0.571,
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",

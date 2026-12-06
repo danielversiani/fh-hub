@@ -1,48 +1,6 @@
 {
-  "generatedAt": "2026-12-05T19:16:39.900Z",
+  "generatedAt": "2026-12-06T01:01:50.653Z",
   "items": [
-    {
-      "buildTags": [],
-      "carId": "1998-nissan-silvia-ks-aero",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "B",
-      "confidence": 0.8,
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-32a74eb030",
-      "lapRefs": [
-        {
-          "time": "1:05.6",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川 1:05.6 弯速不错 起步稍慢 后段不错 前胎较窄 有时候有点推 整体很好控 引擎需要红转之前换挡",
-      "metaNotesI18n": {
-        "en": "Good in corners, slightly slow off the line, good top end; narrow front tires, sometimes understeers. Easy to control; shift before the redline.",
-        "pt-br": "Bom nas curvas, largada um pouco lenta, bom em alta; pneus dianteiros estreitos, às vezes sai de frente. Fácil de controlar; troque de marcha antes da faixa vermelha."
-      },
-      "metaRank": 65,
-      "name": "B road AWD",
-      "observations": [
-        {
-          "raw": {},
-          "row": 134,
-          "sourceId": "noa-miyako",
-          "tab": "b-road"
-        }
-      ],
-      "role": "allround",
-      "score": 0.62,
-      "surface": "road",
-      "tier": "t1",
-      "tierSource": "meta-table",
-      "tires": "stock",
-      "tunerId": "caigou-yyy"
-    },
     {
       "buildTags": [],
       "carId": "1998-nissan-silvia-ks-aero",
@@ -80,6 +38,48 @@
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "msr-ane3tr"
+    },
+    {
+      "buildTags": [],
+      "carId": "1998-nissan-silvia-ks-aero",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-96a3e348fb",
+      "lapRefs": [
+        {
+          "time": "1:05.3",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 1:05.3",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 65,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 134,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "street",
+      "tunerId": "noa-miyako"
     },
     {
       "buildTags": [],
@@ -160,48 +160,6 @@
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "msr-hokaze"
-    },
-    {
-      "buildTags": [],
-      "carId": "1998-nissan-silvia-ks-aero",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "B",
-      "confidence": 0.8,
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-f69d82178e",
-      "lapRefs": [
-        {
-          "time": "1:05.6",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川 1:05.6 弯速不错 起步稍慢 后段不错 前胎较窄 有时候有点推 整体很好控 引擎需要红转之前换挡",
-      "metaNotesI18n": {
-        "en": "Good in corners, slightly slow off the line, good top end; narrow front tires, sometimes understeers. Easy to control; shift before the redline.",
-        "pt-br": "Bom nas curvas, largada um pouco lenta, bom em alta; pneus dianteiros estreitos, às vezes sai de frente. Fácil de controlar; troque de marcha antes da faixa vermelha."
-      },
-      "metaRank": 65,
-      "name": "B road AWD",
-      "observations": [
-        {
-          "raw": {},
-          "row": 134,
-          "sourceId": "noa-miyako",
-          "tab": "b-road"
-        }
-      ],
-      "role": "allround",
-      "score": 0.62,
-      "surface": "road",
-      "tier": "t1",
-      "tierSource": "meta-table",
-      "tires": "stock",
-      "tunerId": "msr-ane3tr"
     }
   ],
   "schemaVersion": 1

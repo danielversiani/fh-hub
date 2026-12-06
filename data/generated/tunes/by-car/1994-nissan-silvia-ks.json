@@ -1,6 +1,48 @@
 {
-  "generatedAt": "2026-12-05T19:16:39.900Z",
+  "generatedAt": "2026-12-06T01:01:50.653Z",
   "items": [
+    {
+      "buildTags": [],
+      "carId": "1994-nissan-silvia-ks",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-7a43f07cb4",
+      "lapRefs": [
+        {
+          "time": "1:06.0",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:06.0",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 106,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 217,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.582,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "street",
+      "tunerId": "noa-miyako"
+    },
     {
       "buildTags": [],
       "carId": "1994-nissan-silvia-ks",

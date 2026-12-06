@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T19:16:39.900Z",
+  "generatedAt": "2026-12-06T01:01:50.653Z",
   "items": [
     {
       "at": "2026-12-01T02:10:30.458Z",
@@ -4556,6 +4556,202 @@
       "kind": "added",
       "sourceId": "noa-miyako",
       "surface": "dirt"
+    },
+    {
+      "after": "t1.5",
+      "at": "2026-12-06T01:01:50.653Z",
+      "carId": "1961-jaguar-e-type",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|1961-jaguar-e-type|B|road",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "t2",
+      "at": "2026-12-06T01:01:50.653Z",
+      "carId": "1971-nissan-skyline-2000gt-r",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|1971-nissan-skyline-2000gt-r|B|road",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "t1.5",
+      "at": "2026-12-06T01:01:50.653Z",
+      "carId": "1987-buick-regal-gnx",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|1987-buick-regal-gnx|B|road",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "t1",
+      "at": "2026-12-06T01:01:50.653Z",
+      "before": "t1.5",
+      "carId": "1987-nissan-skyline-gts-r",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|1987-nissan-skyline-gts-r|B|road",
+        "type": "meta-ranking"
+      },
+      "kind": "tier-up",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "t1.5",
+      "at": "2026-12-06T01:01:50.653Z",
+      "carId": "1994-nissan-silvia-ks",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|1994-nissan-silvia-ks|B|road",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2026-12-06T01:01:50.653Z",
+      "carId": "1971-nissan-skyline-2000gt-r",
+      "class": "B",
+      "entity": {
+        "id": "nc-2b4ab57bdd",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2026-12-06T01:01:50.653Z",
+      "carId": "1961-jaguar-e-type",
+      "class": "B",
+      "entity": {
+        "id": "nc-2c7cc18495",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "at": "2026-12-06T01:01:50.653Z",
+      "before": "B road AWD",
+      "carId": "1998-nissan-silvia-ks-aero",
+      "class": "B",
+      "entity": {
+        "id": "nc-32a74eb030",
+        "type": "tune"
+      },
+      "kind": "removed",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2026-12-06T01:01:50.653Z",
+      "carId": "1987-nissan-skyline-gts-r",
+      "class": "B",
+      "entity": {
+        "id": "nc-3caaf68108",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2026-12-06T01:01:50.653Z",
+      "carId": "1987-buick-regal-gnx",
+      "class": "B",
+      "entity": {
+        "id": "nc-3dcf80edd6",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2026-12-06T01:01:50.653Z",
+      "carId": "1983-nissan-skyline-2000-turbo-rs",
+      "class": "B",
+      "entity": {
+        "id": "nc-45f93f252e",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2026-12-06T01:01:50.653Z",
+      "carId": "1994-nissan-silvia-ks",
+      "class": "B",
+      "entity": {
+        "id": "nc-7a43f07cb4",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "at": "2026-12-06T01:01:50.653Z",
+      "before": "B road AWD",
+      "carId": "1987-nissan-skyline-gts-r",
+      "class": "B",
+      "entity": {
+        "id": "nc-86e6a6bebf",
+        "type": "tune"
+      },
+      "kind": "removed",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2026-12-06T01:01:50.653Z",
+      "carId": "1998-nissan-silvia-ks-aero",
+      "class": "B",
+      "entity": {
+        "id": "nc-96a3e348fb",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "at": "2026-12-06T01:01:50.653Z",
+      "before": "B road AWD",
+      "carId": "1998-nissan-silvia-ks-aero",
+      "class": "B",
+      "entity": {
+        "id": "nc-f69d82178e",
+        "type": "tune"
+      },
+      "kind": "removed",
+      "sourceId": "noa-miyako",
+      "surface": "road"
     }
   ],
   "schemaVersion": 1
