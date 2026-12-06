@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T19:16:39.900Z",
+  "generatedAt": "2026-12-06T08:54:01.413Z",
   "items": [
     {
       "buildTags": [],
@@ -59,7 +59,7 @@
         "meta"
       ],
       "class": "A",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "RWD",
       "id": "nc-1f02db0a2a",
       "metaRank": 9,
@@ -82,7 +82,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.646,
+      "score": 0.661,
       "surface": "road",
       "tier": "meta",
       "tierSource": "meta-table",
@@ -95,7 +95,7 @@
         "meta"
       ],
       "class": "A",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-2351e78252",
       "metaRank": 9,
@@ -118,7 +118,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.646,
+      "score": 0.661,
       "surface": "road",
       "tier": "meta",
       "tierSource": "meta-table",
@@ -131,7 +131,7 @@
         "meta"
       ],
       "class": "A",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-3106c3c181",
       "metaRank": 9,
@@ -154,7 +154,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.646,
+      "score": 0.661,
       "surface": "road",
       "tier": "meta",
       "tierSource": "meta-table",
@@ -170,7 +170,7 @@
         "purist"
       ],
       "class": "A",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "RWD",
       "id": "nc-31c27745d1",
       "metaRank": 9,
@@ -193,7 +193,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.646,
+      "score": 0.661,
       "surface": "road",
       "tier": "meta",
       "tierSource": "meta-table",
@@ -206,7 +206,7 @@
         "meta"
       ],
       "class": "A",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-3776732434",
       "metaRank": 9,
@@ -229,11 +229,53 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.646,
+      "score": 0.661,
       "surface": "road",
       "tier": "meta",
       "tierSource": "meta-table",
       "tunerId": "slowbakedpanda"
+    },
+    {
+      "buildTags": [],
+      "carId": "1992-honda-nsx-r",
+      "categories": [
+        "meta"
+      ],
+      "class": "A",
+      "confidence": 0.95,
+      "drivetrain": "AWD",
+      "engine": "3.2L I6 + Centri",
+      "id": "nc-42ac6181ee",
+      "metaRank": 9,
+      "name": "Road Allround 59.4 Shira Clean",
+      "observations": [
+        {
+          "raw": {
+            "Aero": "WB",
+            "Build": "Balanced",
+            "Car": "Honda NSX-R 92'",
+            "Difficulty": "Very Easy",
+            "Driver": "LetzeLU",
+            "Drivetrain": "AWD",
+            "Engine": "3.2L I6 + Centri",
+            "Laptime": "0:59.452",
+            "Notes": "",
+            "Tier": "Meta < 59.5",
+            "Tires": "Rally",
+            "Tune": "LetzeLU",
+            "Tune Name": "Road Allround 59.4 Shira Clean"
+          },
+          "row": 8,
+          "sourceId": "letzelu-shirakawa",
+          "tab": "a700"
+        }
+      ],
+      "score": 0.68,
+      "surface": "road",
+      "tier": "meta",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "letzelu"
     },
     {
       "buildTags": [],
@@ -278,7 +320,7 @@
         "meta"
       ],
       "class": "A",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "credited": true,
       "difficulty": "very-easy",
       "drivetrain": "AWD",
@@ -306,7 +348,7 @@
         }
       ],
       "role": "allround",
-      "score": 0.713,
+      "score": 0.717,
       "surface": "road",
       "tier": "meta",
       "tierSource": "meta-table",
@@ -323,7 +365,7 @@
         "purist"
       ],
       "class": "A",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "RWD",
       "id": "nc-64598c62a3",
       "metaRank": 9,
@@ -346,7 +388,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.646,
+      "score": 0.661,
       "surface": "road",
       "tier": "meta",
       "tierSource": "meta-table",
@@ -507,7 +549,7 @@
         "purist"
       ],
       "class": "A",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "RWD",
       "id": "nc-9499e5b806",
       "metaRank": 9,
@@ -530,7 +572,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.646,
+      "score": 0.661,
       "surface": "road",
       "tier": "meta",
       "tierSource": "meta-table",
@@ -724,7 +766,7 @@
         "purist"
       ],
       "class": "A",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "RWD",
       "id": "nc-de371f2708",
       "metaRank": 9,
@@ -747,7 +789,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.646,
+      "score": 0.661,
       "surface": "road",
       "tier": "meta",
       "tierSource": "meta-table",
@@ -793,7 +835,7 @@
         "meta"
       ],
       "class": "A",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-ea2b19ba14",
       "metaRank": 9,
@@ -816,7 +858,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.646,
+      "score": 0.661,
       "surface": "road",
       "tier": "meta",
       "tierSource": "meta-table",
@@ -930,7 +972,7 @@
         "meta"
       ],
       "class": "A",
-      "confidence": 0.85,
+      "confidence": 1,
       "createdAt": "2026-10-25",
       "difficulty": "easy",
       "drivetrain": "AWD",
@@ -956,7 +998,7 @@
         }
       ],
       "recommended": true,
-      "score": 0.675,
+      "score": 0.712,
       "shareCode": "965896135",
       "surface": "road",
       "tier": "meta",

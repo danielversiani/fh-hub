@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T01:01:50.653Z",
+  "generatedAt": "2026-12-06T08:54:01.413Z",
   "items": [
     {
       "buildTags": [],
@@ -11,7 +11,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-062b9ff7b7",
-      "metaRank": 153,
+      "metaRank": 119,
       "name": "A Road Hurachungus",
       "observations": [
         {
@@ -31,9 +31,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.445,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t2",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "atk-mang0"
     },
@@ -47,7 +47,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-0a9f988579",
-      "metaRank": 153,
+      "metaRank": 119,
       "name": "1.7G Sprint Allround V1",
       "observations": [
         {
@@ -67,9 +67,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.445,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t2",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "slowbakedpanda"
     },
@@ -83,7 +83,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-1ba1050284",
-      "metaRank": 153,
+      "metaRank": 119,
       "name": "Sprint",
       "observations": [
         {
@@ -103,9 +103,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.445,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t2",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "dex-muka"
     },
@@ -118,44 +118,34 @@
       "class": "A",
       "confidence": 0.8,
       "credited": true,
-      "difficulty": "medium",
+      "difficulty": "very-easy",
       "drivetrain": "AWD",
       "fromMeta": true,
-      "id": "nc-76d6ae852b",
+      "id": "nc-87d9545173",
       "lapRefs": [
         {
-          "time": "1:01.299",
+          "time": "1:00.9",
           "track": "Shirakawa"
         }
       ],
-      "metaNotes": "白川 1:01.299 （街头减重） 加，还行 拐，全段一般 2个尾翼！！！（建议打开ABS驾驶）",
-      "metaNotesI18n": {
-        "en": "Street weight-reduction version: decent acceleration, average handling. Two rear wings! (best driven with ABS on)",
-        "pt-br": "Versão de rua com redução de peso: aceleração razoável, curvas medianas. Duas asas traseiras! (melhor pilotar com ABS ligado)"
-      },
-      "metaRank": 153,
+      "metaNotes": "白川1:00.9 这车实际上有两个尾翼",
+      "metaRank": 119,
       "name": "A road AWD",
       "observations": [
         {
           "raw": {},
-          "row": 312,
-          "sourceId": "noa-miyako",
-          "tab": "a-road"
-        },
-        {
-          "raw": {},
-          "row": 314,
+          "row": 243,
           "sourceId": "noa-miyako",
           "tab": "a-road"
         }
       ],
       "role": "allround",
-      "score": 0.479,
+      "score": 0.582,
       "surface": "road",
-      "tier": "t2",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tires": "rally",
-      "tunerId": "msr-mian"
+      "tunerId": "msr-hokaze"
     },
     {
       "buildTags": [
@@ -170,7 +160,7 @@
       "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-b413762746",
-      "metaRank": 92,
+      "metaRank": 93,
       "name": "Purist",
       "observations": [
         {
@@ -220,12 +210,12 @@
         "en": "1.7 version: decent low-end acceleration, average mid-range, weak top end; good handling throughout (nearly A-class level). A funny look, with two rear wings!",
         "pt-br": "Versão 1.7: aceleração razoável em baixa, mediana na média e fraca em alta; bom nas curvas em toda a faixa (quase no nível da classe A). Visual engraçado, com duas asas traseiras!"
       },
-      "metaRank": 92,
+      "metaRank": 93,
       "name": "B road AWD",
       "observations": [
         {
           "raw": {},
-          "row": 189,
+          "row": 191,
           "sourceId": "noa-miyako",
           "tab": "b-road"
         }
@@ -281,7 +271,7 @@
       "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-cd30720af1",
-      "metaRank": 153,
+      "metaRank": 119,
       "name": "A Allround Beast RWD",
       "observations": [
         {
@@ -301,9 +291,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.445,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t2",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "esv-lawrence"
     }

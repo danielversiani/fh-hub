@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T01:01:50.653Z",
+  "generatedAt": "2026-12-06T08:54:01.413Z",
   "items": [
     {
       "carId": "2017-ford-focus-rs",
@@ -332,6 +332,26 @@
       "tuneId": "sc-921519403"
     },
     {
+      "carId": "1969-nissan-fairlady-z-432",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s06-autumn--pr-stunt-speed-trap--konbini-dash",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.554,
+      "seasonId": "s06-autumn",
+      "tuneId": "nc-d1a052be74"
+    },
+    {
       "carId": "1998-nissan-silvia-ks-aero",
       "category": "off-meta",
       "confidence": 0.8,
@@ -372,26 +392,6 @@
       "tuneId": "nc-65f0f05533"
     },
     {
-      "carId": "1987-nissan-skyline-gts-r",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s06-autumn--pr-stunt-speed-trap--konbini-dash",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.62,
-      "seasonId": "s06-autumn",
-      "tuneId": "nc-3caaf68108"
-    },
-    {
       "carId": "1989-nissan-silvia-ks",
       "category": "purist",
       "confidence": 0.85,
@@ -414,7 +414,7 @@
       "tuneId": "sc-175563878"
     },
     {
-      "carId": "2003-nissan-fairlady-z",
+      "carId": "1969-nissan-fairlady-z-432",
       "category": "purist",
       "confidence": 0.8,
       "eventId": "s06-autumn--pr-stunt-speed-trap--konbini-dash",
@@ -432,9 +432,9 @@
           "key": "reason.purist"
         }
       ],
-      "score": 0.571,
+      "score": 0.505,
       "seasonId": "s06-autumn",
-      "tuneId": "nc-2236fa605a"
+      "tuneId": "nc-a95390d068"
     },
     {
       "carId": "1989-nissan-silvia-ks",
@@ -475,6 +475,26 @@
       "tuneId": "sc-921519403"
     },
     {
+      "carId": "1969-nissan-fairlady-z-432",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s06-autumn--pr-stunt-drift-zone--shiro-switch",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.554,
+      "seasonId": "s06-autumn",
+      "tuneId": "nc-d1a052be74"
+    },
+    {
       "carId": "1998-nissan-silvia-ks-aero",
       "category": "off-meta",
       "confidence": 0.8,
@@ -515,26 +535,6 @@
       "tuneId": "nc-65f0f05533"
     },
     {
-      "carId": "1987-nissan-skyline-gts-r",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s06-autumn--pr-stunt-drift-zone--shiro-switch",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.62,
-      "seasonId": "s06-autumn",
-      "tuneId": "nc-3caaf68108"
-    },
-    {
       "carId": "1989-nissan-silvia-ks",
       "category": "purist",
       "confidence": 0.85,
@@ -557,7 +557,7 @@
       "tuneId": "sc-175563878"
     },
     {
-      "carId": "2003-nissan-fairlady-z",
+      "carId": "1969-nissan-fairlady-z-432",
       "category": "purist",
       "confidence": 0.8,
       "eventId": "s06-autumn--pr-stunt-drift-zone--shiro-switch",
@@ -575,9 +575,9 @@
           "key": "reason.purist"
         }
       ],
-      "score": 0.571,
+      "score": 0.505,
       "seasonId": "s06-autumn",
-      "tuneId": "nc-2236fa605a"
+      "tuneId": "nc-a95390d068"
     },
     {
       "carId": "2022-subaru-brz-forza-edition",

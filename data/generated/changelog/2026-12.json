@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T01:01:50.653Z",
+  "generatedAt": "2026-12-06T08:54:01.413Z",
   "items": [
     {
       "at": "2026-12-01T02:10:30.458Z",
@@ -4751,6 +4751,111 @@
       },
       "kind": "removed",
       "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "t1",
+      "at": "2026-12-06T08:54:01.413Z",
+      "carId": "1969-nissan-fairlady-z-432",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|1969-nissan-fairlady-z-432|B|road",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "t1.5",
+      "at": "2026-12-06T08:54:01.413Z",
+      "before": "t2",
+      "carId": "2005-bmw-m3",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|2005-bmw-m3|A|road",
+        "type": "meta-ranking"
+      },
+      "kind": "tier-up",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "Road Allround 59.4 Shira Clean",
+      "at": "2026-12-06T08:54:01.413Z",
+      "carId": "1992-honda-nsx-r",
+      "class": "A",
+      "entity": {
+        "id": "nc-42ac6181ee",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "letzelu-shirakawa",
+      "surface": "road"
+    },
+    {
+      "at": "2026-12-06T08:54:01.413Z",
+      "before": "A road AWD",
+      "carId": "2005-bmw-m3",
+      "class": "A",
+      "entity": {
+        "id": "nc-76d6ae852b",
+        "type": "tune"
+      },
+      "kind": "removed",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "A road AWD",
+      "at": "2026-12-06T08:54:01.413Z",
+      "carId": "2005-bmw-m3",
+      "class": "A",
+      "entity": {
+        "id": "nc-87d9545173",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "at": "2026-12-06T08:54:01.413Z",
+      "before": "Road Handling Meta",
+      "carId": "2008-dodge-viper-srt-10-acr",
+      "class": "S1",
+      "entity": {
+        "id": "nc-c28db79159",
+        "type": "tune"
+      },
+      "kind": "removed",
+      "sourceId": "letzelu-shirakawa",
+      "surface": "road"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2026-12-06T08:54:01.413Z",
+      "carId": "1969-nissan-fairlady-z-432",
+      "class": "B",
+      "entity": {
+        "id": "nc-d1a052be74",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "Road Allround 54.6 Shira Clean",
+      "at": "2026-12-06T08:54:01.413Z",
+      "carId": "2021-bmw-m4-competition-coupe-welcome-pack",
+      "class": "S1",
+      "entity": {
+        "id": "nc-e10acc81b8",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "letzelu-shirakawa",
       "surface": "road"
     }
   ],

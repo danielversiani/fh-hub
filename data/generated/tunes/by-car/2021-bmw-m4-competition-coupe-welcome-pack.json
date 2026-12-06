@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T10:45:29.176Z",
+  "generatedAt": "2026-12-06T08:54:01.413Z",
   "items": [
     {
       "buildTags": [],
@@ -8,7 +8,7 @@
         "off-meta"
       ],
       "class": "S1",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-16e317c5d4",
       "metaRank": 31,
@@ -31,7 +31,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.571,
+      "score": 0.554,
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
@@ -77,7 +77,7 @@
         "off-meta"
       ],
       "class": "S1",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-1cf69938a6",
       "metaRank": 31,
@@ -100,7 +100,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.571,
+      "score": 0.554,
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
@@ -192,7 +192,7 @@
         "off-meta"
       ],
       "class": "S1",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-6ccca52c64",
       "metaRank": 31,
@@ -215,7 +215,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.571,
+      "score": 0.554,
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
@@ -228,7 +228,7 @@
         "off-meta"
       ],
       "class": "S1",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "credited": true,
       "difficulty": "very-easy",
       "drivetrain": "AWD",
@@ -265,7 +265,7 @@
         }
       ],
       "role": "allround",
-      "score": 0.62,
+      "score": 0.613,
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
@@ -279,7 +279,7 @@
         "off-meta"
       ],
       "class": "S1",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-85e9921101",
       "metaRank": 31,
@@ -302,7 +302,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.571,
+      "score": 0.554,
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
@@ -381,7 +381,7 @@
         "off-meta"
       ],
       "class": "S1",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-9601acfd0b",
       "metaRank": 31,
@@ -404,7 +404,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.571,
+      "score": 0.554,
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
@@ -417,7 +417,7 @@
         "off-meta"
       ],
       "class": "S1",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-a1228c1813",
       "metaRank": 31,
@@ -440,7 +440,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.571,
+      "score": 0.554,
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
@@ -453,7 +453,7 @@
         "off-meta"
       ],
       "class": "S1",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-b6bbd1d0e8",
       "metaRank": 31,
@@ -476,7 +476,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.571,
+      "score": 0.554,
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
@@ -607,7 +607,63 @@
         "off-meta"
       ],
       "class": "S1",
-      "confidence": 0.8,
+      "confidence": 0.95,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "engine": "4.0L V8 + Centru",
+      "id": "nc-e10acc81b8",
+      "lapRefs": [
+        {
+          "time": "54.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 54.6",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 31,
+      "name": "Road Allround 54.6 Shira Clean",
+      "observations": [
+        {
+          "raw": {
+            "Aero": "FA",
+            "Build": "Balanced",
+            "Car": "BMW M4 WP",
+            "Difficulty": "Brain AFK",
+            "Driver": "LetzeLU",
+            "Drivetrain": "AWD",
+            "Engine": "4.0L V8 + Centru",
+            "Laptime": "0:54.602",
+            "Notes": "",
+            "Tier": "Offmeta < 55.000",
+            "Tires": "Rally",
+            "Tune": "LetzeLU",
+            "Tune Name": "Road Allround 54.6 Shira Clean"
+          },
+          "row": 21,
+          "sourceId": "letzelu-shirakawa",
+          "tab": "s1-800"
+        }
+      ],
+      "role": "allround",
+      "score": 0.603,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "letzelu"
+    },
+    {
+      "buildTags": [],
+      "carId": "2021-bmw-m4-competition-coupe-welcome-pack",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "S1",
+      "confidence": 0.95,
       "credited": true,
       "difficulty": "very-easy",
       "drivetrain": "AWD",
@@ -644,7 +700,7 @@
         }
       ],
       "role": "allround",
-      "score": 0.62,
+      "score": 0.595,
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
@@ -691,7 +747,7 @@
         "off-meta"
       ],
       "class": "S1",
-      "confidence": 0.85,
+      "confidence": 1,
       "createdAt": "2026-05-18",
       "drivetrain": "AWD",
       "id": "sc-127785238",
@@ -706,7 +762,7 @@
           "tab": "online-picks"
         }
       ],
-      "score": 0.564,
+      "score": 0.548,
       "shareCode": "127785238",
       "surface": "road",
       "tier": "t1",

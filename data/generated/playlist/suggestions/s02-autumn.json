@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T19:16:39.900Z",
+  "generatedAt": "2026-12-06T08:54:01.413Z",
   "items": [
     {
       "carId": "1991-gmc-syclone",
@@ -98,7 +98,7 @@
     {
       "carId": "1992-honda-nsx-r",
       "category": "meta",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "eventId": "s02-autumn--pr-stunt-danger-sign--mt-fuji-view",
       "needsGamertagSearch": true,
       "origin": "rules",
@@ -109,9 +109,17 @@
             "source": "noa-miyako",
             "tier": "meta"
           }
+        },
+        {
+          "key": "reason.laptime",
+          "params": {
+            "class": "A",
+            "rank": 4,
+            "track": "Shirakawa"
+          }
         }
       ],
-      "score": 0.713,
+      "score": 0.717,
       "seasonId": "s02-autumn",
       "tuneId": "nc-63b0c5254e"
     },
@@ -216,7 +224,7 @@
     {
       "carId": "1992-honda-nsx-r",
       "category": "purist",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "eventId": "s02-autumn--pr-stunt-danger-sign--mt-fuji-view",
       "needsGamertagSearch": true,
       "origin": "rules",
@@ -229,10 +237,18 @@
           }
         },
         {
+          "key": "reason.laptime",
+          "params": {
+            "class": "A",
+            "rank": 4,
+            "track": "Shirakawa"
+          }
+        },
+        {
           "key": "reason.purist"
         }
       ],
-      "score": 0.646,
+      "score": 0.661,
       "seasonId": "s02-autumn",
       "tuneId": "nc-31c27745d1"
     },
@@ -282,7 +298,7 @@
     {
       "carId": "1992-honda-nsx-r",
       "category": "meta",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "eventId": "s02-autumn--pr-stunt-speed-trap--nangan-turn",
       "needsGamertagSearch": true,
       "origin": "rules",
@@ -293,9 +309,17 @@
             "source": "noa-miyako",
             "tier": "meta"
           }
+        },
+        {
+          "key": "reason.laptime",
+          "params": {
+            "class": "A",
+            "rank": 4,
+            "track": "Shirakawa"
+          }
         }
       ],
-      "score": 0.713,
+      "score": 0.717,
       "seasonId": "s02-autumn",
       "tuneId": "nc-63b0c5254e"
     },
@@ -400,7 +424,7 @@
     {
       "carId": "1992-honda-nsx-r",
       "category": "purist",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "eventId": "s02-autumn--pr-stunt-speed-trap--nangan-turn",
       "needsGamertagSearch": true,
       "origin": "rules",
@@ -413,10 +437,18 @@
           }
         },
         {
+          "key": "reason.laptime",
+          "params": {
+            "class": "A",
+            "rank": 4,
+            "track": "Shirakawa"
+          }
+        },
+        {
           "key": "reason.purist"
         }
       ],
-      "score": 0.646,
+      "score": 0.661,
       "seasonId": "s02-autumn",
       "tuneId": "nc-31c27745d1"
     },

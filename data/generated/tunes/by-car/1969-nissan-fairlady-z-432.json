@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:57:48.296Z",
+  "generatedAt": "2026-12-06T08:54:01.413Z",
   "items": [
     {
       "buildTags": [],
@@ -40,12 +40,14 @@
       ],
       "carId": "1969-nissan-fairlady-z-432",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-a95390d068",
+      "metaRank": 65,
       "name": "Road Purist Easy",
       "observations": [
         {
@@ -65,11 +67,53 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.505,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "logikj"
+    },
+    {
+      "buildTags": [],
+      "carId": "1969-nissan-fairlady-z-432",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-d1a052be74",
+      "lapRefs": [
+        {
+          "time": "1:05.8",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:05.8",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 65,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 134,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.554,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "vintage",
+      "tunerId": "noa-miyako"
     },
     {
       "buildTags": [],
