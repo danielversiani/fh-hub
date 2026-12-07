@@ -4,34 +4,6 @@
  */
 export const APP_SHOTS = {
   'pt-br': {
-    hero: {
-      w: 1600,
-      h: 900,
-    },
-    delta: {
-      w: 826,
-      h: 218,
-    },
-    ghost: {
-      w: 1600,
-      h: 606,
-    },
-    speedo: {
-      w: 1440,
-      h: 1552,
-    },
-    inputs: {
-      w: 1245,
-      h: 375,
-    },
-    tunes: {
-      w: 1140,
-      h: 444,
-    },
-    races: {
-      w: 884,
-      h: 392,
-    },
     analysis: {
       w: 1379,
       h: 804,
@@ -49,43 +21,11 @@ export const APP_SHOTS = {
       h: 161,
     },
     home: {
-      w: 1600,
-      h: 1126,
-    },
-    custom: {
       w: 1600,
       h: 1126,
     },
   },
   en: {
-    hero: {
-      w: 1600,
-      h: 900,
-    },
-    delta: {
-      w: 826,
-      h: 218,
-    },
-    ghost: {
-      w: 1600,
-      h: 606,
-    },
-    speedo: {
-      w: 1440,
-      h: 1552,
-    },
-    inputs: {
-      w: 1245,
-      h: 375,
-    },
-    tunes: {
-      w: 1140,
-      h: 444,
-    },
-    races: {
-      w: 884,
-      h: 392,
-    },
     analysis: {
       w: 1379,
       h: 804,
@@ -103,10 +43,6 @@ export const APP_SHOTS = {
       h: 161,
     },
     home: {
-      w: 1600,
-      h: 1126,
-    },
-    custom: {
       w: 1600,
       h: 1126,
     },
@@ -114,3 +50,23 @@ export const APP_SHOTS = {
 } as const;
 
 export type AppShotId = keyof (typeof APP_SHOTS)['pt-br'];
+
+/**
+ * Short muted loops cut from the owner's own recordings of the game (ADR-0010, update of
+ * 2026-12-05): public/app/clips/<id>.mp4 and a <id>.webp poster, 1280×720, the same in both
+ * languages (the game and the app were in English). app/README.md says where each one comes from.
+ */
+export const APP_CLIPS = [
+  'hero',
+  'delta',
+  'ghost',
+  'speedo',
+  'inputs',
+  'tunes',
+  'races',
+  'custom',
+] as const;
+
+export type AppClipId = (typeof APP_CLIPS)[number];
+
+export const APP_CLIP_SIZE = { w: 1280, h: 720 } as const;
