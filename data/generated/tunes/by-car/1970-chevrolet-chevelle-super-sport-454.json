@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T08:33:40.920Z",
+  "generatedAt": "2026-12-07T22:55:15.630Z",
   "items": [
     {
       "buildTags": [],
@@ -26,7 +26,7 @@
             "Tuner": "GReddy295",
             "fill": "FFED7D31"
           },
-          "row": 218,
+          "row": 222,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -36,6 +36,42 @@
       "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "greddy295"
+    },
+    {
+      "buildTags": [],
+      "carId": "1970-chevrolet-chevelle-super-sport-454",
+      "categories": [
+        "meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "drivetrain": "AWD",
+      "id": "nc-0904bad060",
+      "metaRank": 18,
+      "name": "B dirt no aero",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1970 Chevrolet Chevelle Super Sport 454",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "B dirt no aero",
+            "Tuner": "CharbieNazz21",
+            "fill": "FFED7D31"
+          },
+          "row": 219,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.55,
+      "surface": "dirt",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tunerId": "charbienazz21"
     },
     {
       "buildTags": [
@@ -63,7 +99,7 @@
             "Tuner": "SilvaSUPERBEE",
             "fill": "FFFF0000"
           },
-          "row": 1033,
+          "row": 1042,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -73,6 +109,39 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "silvasuperbee"
+    },
+    {
+      "buildTags": [],
+      "carId": "1970-chevrolet-chevelle-super-sport-454",
+      "categories": [],
+      "class": "A",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-1db8b5f05c",
+      "name": "Very nice a dirt",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1970 Chevrolet Chevelle Super Sport 454",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "Very nice a dirt",
+            "Tuner": "CharbieNazz21",
+            "fill": "FFFF0000"
+          },
+          "row": 1040,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "charbienazz21"
     },
     {
       "buildTags": [],
@@ -132,7 +201,7 @@
             "Tuner": "Cast Haste",
             "fill": "FFFF0000"
           },
-          "row": 1031,
+          "row": 1038,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -168,7 +237,7 @@
             "Tuner": "ESV Lawrence",
             "fill": "FFED7D31"
           },
-          "row": 220,
+          "row": 224,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -204,7 +273,7 @@
             "Tuner": "Falken JP",
             "fill": "FFED7D31"
           },
-          "row": 217,
+          "row": 221,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -214,6 +283,75 @@
       "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "falken-jp"
+    },
+    {
+      "buildTags": [],
+      "carId": "1970-chevrolet-chevelle-super-sport-454",
+      "categories": [],
+      "class": "A",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-a048b466df",
+      "name": "Ricky Bobby (Cross Country)",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1970 Chevrolet Chevelle Super Sport 454",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "Ricky Bobby (Cross Country)",
+            "Tuner": "CharbieNazz21",
+            "fill": "FFFF0000"
+          },
+          "row": 1039,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "cross-country",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "charbienazz21"
+    },
+    {
+      "buildTags": [],
+      "carId": "1970-chevrolet-chevelle-super-sport-454",
+      "categories": [
+        "meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "drivetrain": "AWD",
+      "id": "nc-a27922bb87",
+      "metaRank": 18,
+      "name": "Dirt aero",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1970 Chevrolet Chevelle Super Sport 454",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "Dirt aero",
+            "Tuner": "CharbieNazz21",
+            "fill": "FFED7D31"
+          },
+          "row": 220,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.55,
+      "surface": "dirt",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tunerId": "charbienazz21"
     },
     {
       "buildTags": [],
@@ -282,7 +420,7 @@
             "Tuner": "SR1 Rain",
             "fill": "FFED7D31"
           },
-          "row": 219,
+          "row": 223,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -357,7 +495,7 @@
             "Tuner": "Nomv1",
             "fill": "FFFF0000"
           },
-          "row": 1032,
+          "row": 1041,
           "sourceId": "kleis",
           "tab": "fh6"
         }

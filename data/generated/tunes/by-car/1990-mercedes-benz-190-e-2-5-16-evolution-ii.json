@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T08:33:40.920Z",
+  "generatedAt": "2026-12-07T22:55:15.630Z",
   "items": [
     {
       "buildTags": [],
@@ -23,7 +23,7 @@
             "Tuner": "SR1 Rain",
             "fill": "FFFF0000"
           },
-          "row": 2417,
+          "row": 2427,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -56,7 +56,7 @@
             "Tuner": "ZVTCJAU",
             "fill": "FFFF0000"
           },
-          "row": 2418,
+          "row": 2428,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -92,7 +92,7 @@
             "Tuner": "Nomv1",
             "fill": "FFED7D31"
           },
-          "row": 453,
+          "row": 459,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -125,7 +125,7 @@
             "Tuner": "ShaggyScroll660",
             "fill": "FFFF0000"
           },
-          "row": 2416,
+          "row": 2426,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -158,7 +158,7 @@
             "Tuner": "Myra Driving",
             "fill": "FFFF0000"
           },
-          "row": 2420,
+          "row": 2430,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -191,7 +191,7 @@
             "Tuner": "Cast Haste",
             "fill": "FFFF0000"
           },
-          "row": 2415,
+          "row": 2425,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -201,6 +201,39 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "cast-haste"
+    },
+    {
+      "buildTags": [],
+      "carId": "1990-mercedes-benz-190-e-2-5-16-evolution-ii",
+      "categories": [],
+      "class": "B",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-4999dcfcf3",
+      "name": "B Dirt 1.8L i4",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1990 Mercedes-Benz 190 E 2.5-16 Evolution II",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "B Dirt 1.8L i4",
+            "Tuner": "Kogest",
+            "fill": "FFED7D31"
+          },
+          "row": 456,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "kogest"
     },
     {
       "buildTags": [
@@ -230,7 +263,7 @@
             "Tuner": "Nomv1",
             "fill": "FFED7D31"
           },
-          "row": 454,
+          "row": 461,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -240,44 +273,6 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "nomv1"
-    },
-    {
-      "buildTags": [],
-      "carId": "1990-mercedes-benz-190-e-2-5-16-evolution-ii",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "B",
-      "confidence": 0.8,
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-7aeae4688b",
-      "lapRefs": [
-        {
-          "time": "1:05.1",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川1:05.1 2.0版本没防滚架没解悬挂，手感会比较怪",
-      "metaRank": 64,
-      "name": "B road AWD",
-      "observations": [
-        {
-          "raw": {},
-          "row": 132,
-          "sourceId": "noa-miyako",
-          "tab": "b-road"
-        }
-      ],
-      "role": "allround",
-      "score": 0.62,
-      "surface": "road",
-      "tier": "t1",
-      "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "msr-hokaze"
     },
     {
       "buildTags": [],
@@ -304,7 +299,7 @@
             "Tuner": "NDL RB38",
             "fill": "FFED7D31"
           },
-          "row": 452,
+          "row": 458,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -341,7 +336,7 @@
             "Tuner": "keerj",
             "fill": "FFFF0000"
           },
-          "row": 2419,
+          "row": 2429,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -351,6 +346,53 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "keerj"
+    },
+    {
+      "buildTags": [],
+      "carId": "1990-mercedes-benz-190-e-2-5-16-evolution-ii",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "id": "nc-cd70198e64",
+      "lapRefs": [
+        {
+          "time": "1:05.1",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:05.1 2.0版本没防滚架没解悬挂，手感会比较怪",
+      "metaRank": 64,
+      "name": "Road Allround T1 V2.1",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1990 Mercedes-Benz 190 E 2.5-16 Evolution II",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "Road Allround T1 V2.1",
+            "Tuner": "MSR Hokaze",
+            "fill": "FFED7D31"
+          },
+          "row": 457,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-hokaze"
     },
     {
       "buildTags": [],
@@ -374,7 +416,7 @@
             "Tuner": "NDL RB38",
             "fill": "theme:7"
           },
-          "row": 64,
+          "row": 66,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -384,6 +426,42 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "ndl-rb38"
+    },
+    {
+      "buildTags": [],
+      "carId": "1990-mercedes-benz-190-e-2-5-16-evolution-ii",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "drivetrain": "AWD",
+      "id": "nc-e4847ff9af",
+      "metaRank": 64,
+      "name": "G60 Road Allround OFFMETA Shirakawa 05.0 A/M",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1990 Mercedes-Benz 190 E 2.5-16 Evolution II",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "G60 Road Allround OFFMETA Shirakawa 05.0 A/M",
+            "Tuner": "ZVTCJAU",
+            "fill": "FFED7D31"
+          },
+          "row": 460,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.571,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tunerId": "zvtcjau"
     }
   ],
   "schemaVersion": 1

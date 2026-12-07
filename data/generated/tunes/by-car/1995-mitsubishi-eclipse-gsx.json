@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T08:33:40.920Z",
+  "generatedAt": "2026-12-07T22:55:15.630Z",
   "items": [
     {
       "buildTags": [
@@ -27,7 +27,7 @@
             "Tuner": "AMS Carver",
             "fill": "FFFF0000"
           },
-          "row": 2466,
+          "row": 2476,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -37,6 +37,41 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "ams-carver"
+    },
+    {
+      "buildTags": [
+        "stock-look"
+      ],
+      "carId": "1995-mitsubishi-eclipse-gsx",
+      "categories": [],
+      "class": "A",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-67cd1a06e3",
+      "name": "A Road Stock Look RC",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1995 Mitsubishi Eclipse GSX",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "A Road Stock Look RC",
+            "Tuner": "DarkZ704",
+            "fill": "FFFF0000"
+          },
+          "row": 2477,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "darkz704"
     },
     {
       "buildTags": [
@@ -62,7 +97,7 @@
             "Tuner": "GLiTcHeR053260",
             "fill": "FFED7D31"
           },
-          "row": 465,
+          "row": 472,
           "sourceId": "kleis",
           "tab": "fh6"
         }
