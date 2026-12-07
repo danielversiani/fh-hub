@@ -567,13 +567,12 @@ As imagens da página `/app/` do site (`public/app/shots/<idioma>/<nome>.webp`) 
 
 | Imagem | De onde vem |
 |---|---|
-| `analysis` | `analysis-cars.png` do `--preview-3d` |
 | `share`, `pad`, `home` | `main-laps.png`, `main-pad.png` e `main-home.png` |
 | `obs` | `obs-frame.png` |
 
-Os vídeos (`public/app/clips/<nome>.mp4`, com a imagem de capa `<nome>.webp`) são trechos de gravações do jogo feitas pelo dono em 2026-12-05, com o app ligado ([ADR-0010](../docs/adr/0010-politica-de-fontes.md), atualização de 2026-12-05). Servem aos dois idiomas, porque o jogo e o app estavam em inglês.
+Os vídeos (`public/app/clips/<nome>.mp4`, com a imagem de capa `<nome>.webp`) são trechos de gravações do jogo feitas pelo dono em 2026-12-05, com o app ligado ([ADR-0010](../docs/adr/0010-politica-de-fontes.md), atualização de 2026-12-05), e, no caso da `analysis`, de uma gravação da própria janela do app feita por ele em 2026-12-07. Servem aos dois idiomas, porque o jogo e o app estavam em inglês. Os vídeos do app levam o selo "No app", como as imagens (`APP_CLIPS_IN_APP` em `src/lib/app-shots.ts`).
 - **Gravações:** 3440 × 1440 a 60 quadros, com o jogo em 16:9 no meio (recorte `crop=2560:1440:440:0`). O contador "GPU:%" do canto, de outro programa, sai com `delogo=x=2390:y=1:w=168:h=38`.
-- **Edição (ffmpeg):** `zoompan` com aproximação suave (smoothstep), cortes com `concat`, e saída em 1280 × 720, 30 quadros, H.264 em duas passadas a 1,5 Mbit/s, sem som e com `+faststart`. A capa é um quadro do próprio vídeo.
+- **Edição (ffmpeg):** `zoompan` com aproximação suave (smoothstep), cortes com `concat`, e saída em 1280 × 720, 30 quadros, H.264 com qualidade por cena (CRF 21) e teto de 3,5 Mbit/s, sem som e com `+faststart`. Até 2026-12-06 era uma taxa fixa de 1,5 Mbit/s, e o jogo em movimento saía borrado e quadriculado (o dono achou "um pouco pixelizada"). As gravações intermediárias, sem perda visível (CRF 12, 60 quadros), ficam guardadas para refazer só essa etapa. A capa é um quadro do próprio vídeo.
 - **Loop sem emenda** (pedido do dono, 2026-12-06): os vídeos tocam em loop infinito na página. Cada um começa e termina no mesmo enquadramento, parado por pelo menos 0,6 s, e o último meio segundo se funde (`xfade`) com o primeiro, que então sai do começo. Assim a volta do fim para o início não pula.
 - **Gamertags:** nenhum pode aparecer, nem de outros jogadores nem do dono. Nos trechos online, o enquadramento fica só nas caixas do app.
 
@@ -587,6 +586,7 @@ Os vídeos (`public/app/clips/<nome>.mp4`, com a imagem de capa `<nome>.webp`) s
 | `tunes` | `18-47-03` (corridas online) | 46,6–55,6, só a caixa de tunes, na escolha de carro, aproximando e voltando; capa em 1,7 s |
 | `races` | `18-47-03` | 32,5–38, inscrição; 457,8–461,6, fim da corrida, só a caixa e depois a tela preta do fim (sem nomes até cerca de 462,3) |
 | `custom` | `18-04-43` | 885,5–895,5, a caixa de próximas corridas arrastada no modo de edição |
+| `analysis` | `Recording 2026-12-07 112314.mp4` (a janela do app, 1726 × 1114 a 30 quadros, recorte `crop=1653:930:70:75`, sem a barra lateral e o título) | 12,3–18,3, a câmera desce da pista inteira até uma freada (pedais), aproximando na vista 3D; 57–60,5, lado a lado numa curva fechada (yaw rate), o app inteiro; 145,5–150,5, o deslize numa curva, voltando ao app inteiro; capa no lado a lado |
 
 ### Estrutura
 

@@ -5,6 +5,7 @@ import { appVersion } from '../lib/app';
 import {
   APP_CLIP_SIZE,
   APP_CLIPS,
+  APP_CLIPS_IN_APP,
   APP_SHOTS,
   type AppClipId,
   type AppShotId,
@@ -17,8 +18,8 @@ interface Props {
 
 /**
  * The Windows app's page (ADR-0025), with its own place in the menu: each feature with the problem
- * it solves and a short clip from the game (or, for what happens outside it, a picture made from the
- * app itself), then the download, the setup and the questions.
+ * it solves and a short clip from the game (or, for what happens outside it, a clip or a picture of
+ * the app itself), then the download, the setup and the questions.
  */
 const { locale } = Astro.props;
 const version = appVersion().replace('-beta.', ' beta ');
@@ -32,6 +33,7 @@ const clip = (id: AppClipId) => ({
   ...APP_CLIP_SIZE,
 });
 const isClip = (id: string): id is AppClipId => (APP_CLIPS as readonly string[]).includes(id);
+const inApp = (id: AppClipId) => APP_CLIPS_IN_APP.includes(id);
 
 const chapters = [
   { id: 'track', n: '01', features: ['delta', 'ghost', 'speedo', 'inputs', 'pad'] },
@@ -184,7 +186,7 @@ const hero = clip('hero');
               )}
               <figcaption class="mt-3 text-xs leading-relaxed text-muted">
                 <span class="label mr-2 text-accent">
-                  {t(locale, isClip(id) ? 'app.clip.label' : 'app.shot.example')}
+                  {t(locale, isClip(id) && !inApp(id) ? 'app.clip.label' : 'app.shot.example')}
                 </span>
                 {isClip(id) ? t(locale, `app.clip.${id}`) : t(locale, `app.shot.${id}`)}
               </figcaption>
