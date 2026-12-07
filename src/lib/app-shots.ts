@@ -4,10 +4,6 @@
  */
 export const APP_SHOTS = {
   'pt-br': {
-    analysis: {
-      w: 1379,
-      h: 804,
-    },
     share: {
       w: 1600,
       h: 1126,
@@ -26,10 +22,6 @@ export const APP_SHOTS = {
     },
   },
   en: {
-    analysis: {
-      w: 1379,
-      h: 804,
-    },
     share: {
       w: 1600,
       h: 1126,
@@ -52,9 +44,10 @@ export const APP_SHOTS = {
 export type AppShotId = keyof (typeof APP_SHOTS)['pt-br'];
 
 /**
- * Short muted loops cut from the owner's own recordings of the game (ADR-0010, update of
- * 2026-12-05): public/app/clips/<id>.mp4 and a <id>.webp poster, 1280×720, the same in both
- * languages (the game and the app were in English). app/README.md says where each one comes from.
+ * Short muted loops cut from the owner's own recordings (public/app/clips/<id>.mp4 and a <id>.webp
+ * poster, 1280×720, the same in both languages, since the game and the app were in English): of the
+ * game (ADR-0010, update of 2026-12-05) and, for APP_CLIPS_IN_APP, of the app's own window.
+ * app/README.md says where each one comes from.
  */
 export const APP_CLIPS = [
   'hero',
@@ -65,8 +58,12 @@ export const APP_CLIPS = [
   'tunes',
   'races',
   'custom',
+  'analysis',
 ] as const;
 
 export type AppClipId = (typeof APP_CLIPS)[number];
+
+/** Clips recorded in the app rather than in the game: their caption says "No app", like the pictures. */
+export const APP_CLIPS_IN_APP: readonly AppClipId[] = ['analysis'];
 
 export const APP_CLIP_SIZE = { w: 1280, h: 720 } as const;
