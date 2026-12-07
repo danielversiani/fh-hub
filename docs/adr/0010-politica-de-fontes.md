@@ -42,3 +42,8 @@ O valor do portal vem do trabalho de tunadores e curadores da comunidade. Tecnic
 - **2026-11-08, imagens do jogo:** o item 5 ganha uma exceção: capturas de tela do jogo (fotos dos carros da Forza Wiki), usadas sob as regras de conteúdo da Microsoft ([ADR-0013](0013-miniaturas-dos-carros.md)).
 - **2026-11-08, pré-lançamento:** o item 2 ("só vão ao ar com `granted`") fica suspenso durante o pré-lançamento, por decisão do dono ([ADR-0015](0015-pre-lancamento-com-todas-as-fontes.md)). Crédito, link para a fonte e remoção em 7 dias continuam valendo.
 - **2026-11-08, traduções:** as observações das fontes podem aparecer traduzidas, sempre com o crédito à fonte original ([ADR-0014](0014-traducao-dos-textos-das-fontes.md)).
+- **2026-12-05, vídeos do jogo na página do app:** a pedido do dono, que gravou o jogo com o app ligado e pediu *"vídeos dinâmicos com cortes, zoom in e zoom out"* no lugar das imagens de exemplo, a página `/app/` mostra trechos curtos dessas gravações (8 vídeos de 9 a 11 s, sem som). Valem as mesmas regras de conteúdo da Microsoft do [ADR-0013](0013-miniaturas-dos-carros.md), com o aviso do rodapé. Cuidados:
+  - só gravações do próprio dono; o item 5 continua: nada de vídeos ou imagens de outros sites;
+  - nenhum gamertag aparece, nem de outros jogadores nem do dono, e nenhuma foto de perfil: nos trechos online, o enquadramento fica só nas caixas do app;
+  - o contador de desempenho do canto, de outro programa, é apagado;
+  - os nomes de tunadores aparecem como no site, com o crédito.

@@ -2,7 +2,13 @@
 import { t, type Locale } from '../i18n';
 import Base from '../layouts/Base.astro';
 import { appVersion } from '../lib/app';
-import { APP_SHOTS, type AppShotId } from '../lib/app-shots';
+import {
+  APP_CLIP_SIZE,
+  APP_CLIPS,
+  APP_SHOTS,
+  type AppClipId,
+  type AppShotId,
+} from '../lib/app-shots';
 import { APP_DOWNLOAD_URL, APP_SOURCE_URL, labFeedbackUrl } from '../lib/site';
 
 interface Props {
@@ -11,7 +17,8 @@ interface Props {
 
 /**
  * The Windows app's page (ADR-0025), with its own place in the menu: each feature with the problem
- * it solves and a picture made from the app itself, then the download, the setup and the questions.
+ * it solves and a short clip from the game (or, for what happens outside it, a picture made from the
+ * app itself), then the download, the setup and the questions.
  */
 const { locale } = Astro.props;
 const version = appVersion().replace('-beta.', ' beta ');
@@ -19,23 +26,29 @@ const shot = (id: AppShotId) => ({
   src: `/app/shots/${locale}/${id}.webp`,
   ...APP_SHOTS[locale][id],
 });
+const clip = (id: AppClipId) => ({
+  src: `/app/clips/${id}.mp4`,
+  poster: `/app/clips/${id}.webp`,
+  ...APP_CLIP_SIZE,
+});
+const isClip = (id: string): id is AppClipId => (APP_CLIPS as readonly string[]).includes(id);
 
 const chapters = [
-  { id: 'track', n: '01', features: ['delta', 'ghost', 'speedo', 'inputs'] },
+  { id: 'track', n: '01', features: ['delta', 'ghost', 'speedo', 'inputs', 'pad'] },
   { id: 'menus', n: '02', features: ['tunes', 'races'] },
   { id: 'after', n: '03', features: ['analysis', 'share'] },
 ] as const;
-const extras = ['custom', 'pad', 'obs', 'home'] as const;
+const extras = ['custom', 'obs', 'home'] as const;
 const toc = [...chapters.map(({ id, n }) => ({ id, n })), { id: 'more', n: '04' }] as const;
 const stats = ['free', 'telemetry', 'speedos', 'ghosts'] as const;
 const steps = [
   'app.setup.dataOut',
   'app.setup.open',
   'app.setup.preset',
-  'app.setup.simhub',
+  'app.setup.other',
 ] as const;
-const faq = ['safe', 'console', 'simhub', 'data'] as const;
-const hero = shot('hero');
+const faq = ['safe', 'console', 'other', 'pad', 'data'] as const;
+const hero = clip('hero');
 ---
 
 <Base
@@ -63,19 +76,23 @@ const hero = shot('hero');
       <p class="mt-3 text-xs text-muted">{t(locale, 'app.downloadNote', { version })}</p>
     </div>
     <figure class="lg:col-span-7">
-      <a href={hero.src} target="_blank" rel="noopener" title={t(locale, 'app.shot.zoom')}>
-        <img
-          src={hero.src}
-          width={hero.w}
-          height={hero.h}
-          alt={t(locale, 'app.hero.shotAlt')}
-          fetchpriority="high"
-          class="shot"
-        />
-      </a>
+      <video
+        src={hero.src}
+        poster={hero.poster}
+        width={hero.w}
+        height={hero.h}
+        aria-label={t(locale, 'app.hero.shotAlt')}
+        muted
+        loop
+        playsinline
+        controls
+        preload="metadata"
+        data-clip
+        class="shot"
+      ></video>
       <figcaption class="mt-3 text-xs leading-relaxed text-muted">
-        <span class="label mr-2 text-accent">{t(locale, 'app.shot.example')}</span>
-        {t(locale, 'app.shot.hero')}
+        <span class="label mr-2 text-accent">{t(locale, 'app.clip.label')}</span>
+        {t(locale, 'app.clip.hero')}
       </figcaption>
     </figure>
   </section>
@@ -123,7 +140,8 @@ const hero = shot('hero');
         </div>
       </header>
       {chapter.features.map((id, i) => {
-        const s = shot(id);
+        const c = isClip(id) ? clip(id) : null;
+        const s = isClip(id) ? null : shot(id);
         return (
           <article class="mt-14 grid items-start gap-8 lg:grid-cols-12">
             <div class:list={['lg:col-span-5', i % 2 === 1 && 'lg:order-last']}>
@@ -134,20 +152,41 @@ const hero = shot('hero');
               <p class="mt-1 leading-relaxed">{t(locale, `app.f.${id}.solution`)}</p>
             </div>
             <figure class="lg:col-span-7">
-              <a href={s.src} target="_blank" rel="noopener" title={t(locale, 'app.shot.zoom')}>
-                <img
-                  src={s.src}
-                  width={s.w}
-                  height={s.h}
-                  alt={t(locale, `app.f.${id}.title`)}
-                  loading="lazy"
-                  decoding="async"
+              {c ? (
+                <video
+                  src={c.src}
+                  poster={c.poster}
+                  width={c.w}
+                  height={c.h}
+                  aria-label={t(locale, `app.f.${id}.title`)}
+                  muted
+                  loop
+                  playsinline
+                  controls
+                  preload="none"
+                  data-clip
                   class="shot"
                 />
-              </a>
+              ) : (
+                s && (
+                  <a href={s.src} target="_blank" rel="noopener" title={t(locale, 'app.shot.zoom')}>
+                    <img
+                      src={s.src}
+                      width={s.w}
+                      height={s.h}
+                      alt={t(locale, `app.f.${id}.title`)}
+                      loading="lazy"
+                      decoding="async"
+                      class="shot"
+                    />
+                  </a>
+                )
+              )}
               <figcaption class="mt-3 text-xs leading-relaxed text-muted">
-                <span class="label mr-2 text-accent">{t(locale, 'app.shot.example')}</span>
-                {t(locale, `app.shot.${id}`)}
+                <span class="label mr-2 text-accent">
+                  {t(locale, isClip(id) ? 'app.clip.label' : 'app.shot.example')}
+                </span>
+                {isClip(id) ? t(locale, `app.clip.${id}`) : t(locale, `app.shot.${id}`)}
               </figcaption>
             </figure>
           </article>
@@ -166,8 +205,37 @@ const hero = shot('hero');
         <p class="mt-2 text-muted">{t(locale, 'app.chapter.moreText')}</p>
       </div>
     </header>
-    <ul class="mt-10 grid gap-6 md:grid-cols-2">
+    <ul class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {extras.map((id) => {
+        if (isClip(id)) {
+          const c = clip(id);
+          return (
+            <li class="card flex flex-col overflow-hidden">
+              <video
+                src={c.src}
+                poster={c.poster}
+                width={c.w}
+                height={c.h}
+                aria-label={t(locale, `app.f.${id}.title`)}
+                muted
+                loop
+                playsinline
+                controls
+                preload="none"
+                data-clip
+                class="extra-shot block aspect-[16/9] h-auto w-full border-b border-border"
+              />
+              <div class="flex flex-1 flex-col p-5">
+                <h3 class="display text-2xl">{t(locale, `app.f.${id}.title`)}</h3>
+                <p class="mt-2 text-sm leading-relaxed">{t(locale, `app.f.${id}.text`)}</p>
+                <p class="mt-auto pt-3 text-xs leading-relaxed text-muted">
+                  <span class="label mr-2 text-accent">{t(locale, 'app.clip.label')}</span>
+                  {t(locale, `app.clip.${id}`)}
+                </p>
+              </div>
+            </li>
+          );
+        }
         const s = shot(id);
         return (
           <li class="card flex flex-col overflow-hidden">
@@ -279,6 +347,35 @@ const hero = shot('hero');
   </section>
 </Base>
 
+<script>
+  /**
+   * The clips play, muted and looping, only while on screen; they load only then too (preload
+   * "none"). Anyone who asked the system for less motion gets the still poster and the controls.
+   */
+  let watcher: IntersectionObserver | undefined;
+
+  function setupClips() {
+    watcher?.disconnect();
+    const clips = [...document.querySelectorAll<HTMLVideoElement>('video[data-clip]')];
+    if (!clips.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    clips.forEach((video) => (video.controls = false));
+    watcher = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          const video = target as HTMLVideoElement;
+          if (!isIntersecting) video.pause();
+          else video.play().catch(() => (video.controls = true));
+        }
+      },
+      { threshold: 0.25 },
+    );
+    clips.forEach((video) => watcher?.observe(video));
+  }
+
+  document.addEventListener('astro:page-load', setupClips);
+  document.addEventListener('astro:before-swap', () => watcher?.disconnect());
+</script>
+
 <style>
   .shot {
     display: block;
@@ -322,6 +419,9 @@ const hero = shot('hero');
   }
   .extra-shot {
     background: var(--color-bg);
+  }
+  video.shot {
+    aspect-ratio: 16 / 9;
   }
   .faq summary::marker {
     color: var(--color-accent);

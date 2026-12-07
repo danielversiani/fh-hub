@@ -567,16 +567,26 @@ As imagens da página `/app/` do site (`public/app/shots/<idioma>/<nome>.webp`) 
 
 | Imagem | De onde vem |
 |---|---|
-| `hero` | `overlay-1080p.png` inteira |
-| `delta` | `deltabar-looks.png`, só o primeiro visual (de dia), sem a legenda |
-| `ghost` | `minimap-ghosts.png`, sem as legendas |
-| `speedo` | `speedo-accelerating.png` inteira |
-| `inputs` | cinco caixas de `box-models.png` (pedais em gráfico, volante, pneus, saindo de traseira, saindo de frente) sobre o fundo de `overlay-1080p.png` |
-| `tunes` | as caixas de notas e de tunes de `overlay-1080p.png`, lado a lado |
-| `races` | o formato "A" de `races-models.png` |
 | `analysis` | `analysis-cars.png` do `--preview-3d` |
-| `share`, `pad`, `home`, `custom` | `main-laps.png`, `main-pad.png`, `main-home.png` e `main-layout.png` |
+| `share`, `pad`, `home` | `main-laps.png`, `main-pad.png` e `main-home.png` |
 | `obs` | `obs-frame.png` |
+
+Os vídeos (`public/app/clips/<nome>.mp4`, com a imagem de capa `<nome>.webp`) são trechos de gravações do jogo feitas pelo dono em 2026-12-05, com o app ligado ([ADR-0010](../docs/adr/0010-politica-de-fontes.md), atualização de 2026-12-05). Servem aos dois idiomas, porque o jogo e o app estavam em inglês.
+- **Gravações:** 3440 × 1440 a 60 quadros, com o jogo em 16:9 no meio (recorte `crop=2560:1440:440:0`). O contador "GPU:%" do canto, de outro programa, sai com `delogo=x=2390:y=1:w=168:h=38`.
+- **Edição (ffmpeg):** `zoompan` com aproximação suave (smoothstep), cortes com `concat`, e saída em 1280 × 720, 30 quadros, H.264 em duas passadas a 1,5 Mbit/s, sem som e com `+faststart`. A capa é um quadro do próprio vídeo.
+- **Loop sem emenda** (pedido do dono, 2026-12-06): os vídeos tocam em loop infinito na página. Cada um começa e termina no mesmo enquadramento, parado por pelo menos 0,6 s, e o último meio segundo se funde (`xfade`) com o primeiro, que então sai do começo. Assim a volta do fim para o início não pula.
+- **Gamertags:** nenhum pode aparecer, nem de outros jogadores nem do dono. Nos trechos online, o enquadramento fica só nas caixas do app.
+
+| Vídeo | Gravação | Trechos (s) e enquadramento |
+|---|---|---|
+| `hero` | `18-04-43` (voltas sozinho, Murciélago) | 1157,5–1161; 427–430; 1203–1206; tela inteira com leve aproximação, começando e terminando um pouco mais perto do velocímetro |
+| `delta` | `18-04-43` | 426–432,5, aproxima na barra; 483–487, afasta |
+| `ghost` | `18-04-43` | 425–436, aproxima no minimapa e volta |
+| `speedo` | `18-04-43` | 1194,5–1200,5 e 1213–1216,5, no painel digital, abrindo e fechando na tela inteira |
+| `inputs` | `18-04-43` | 1208,6–1217, da caixa dos pedais para o aviso de escorregamento, e de volta à tela inteira |
+| `tunes` | `18-47-03` (corridas online) | 46,6–55,6, só a caixa de tunes, na escolha de carro, aproximando e voltando; capa em 1,7 s |
+| `races` | `18-47-03` | 32,5–38, inscrição; 457,8–461,6, fim da corrida, só a caixa e depois a tela preta do fim (sem nomes até cerca de 462,3) |
+| `custom` | `18-04-43` | 885,5–895,5, a caixa de próximas corridas arrastada no modo de edição |
 
 ### Estrutura
 
