@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T00:16:40.494Z",
+  "generatedAt": "2026-12-07T08:33:40.920Z",
   "items": [
     {
       "id": "forza-cars",
@@ -68,23 +68,24 @@
       "usedSnapshot": false
     },
     {
+      "error": "[noa-miyako/workbook/新车调校速递] header row not found; expected columns: 制造商, 车辆型号, 等级, 赛事, 竞争力, 调校师",
       "id": "noa-miyako",
       "lastChangedAt": "2026-12-07T00:16:40.494Z",
       "name": "Noa Miyako (QQ Docs)",
       "permission": "public",
       "public": true,
       "records": 1353,
-      "status": "healthy",
+      "status": "degraded",
       "url": "https://docs.qq.com/sheet/DYWZVRWR0dnh3aHhZ",
-      "usedSnapshot": false
+      "usedSnapshot": true
     },
     {
       "id": "kleis",
-      "lastChangedAt": "2026-12-04T22:57:48.296Z",
+      "lastChangedAt": "2026-12-07T08:33:40.920Z",
       "name": "Forza Tune & Design Sheet by kleis",
       "permission": "granted",
       "public": true,
-      "records": 3146,
+      "records": 3154,
       "status": "healthy",
       "url": "https://docs.google.com/spreadsheets/d/1Lv3OzABIpX8_vlXS5zuOXMmrBVhpuLsU",
       "usedSnapshot": false
@@ -135,11 +136,11 @@
     },
     {
       "id": "fhstats",
-      "lastChangedAt": "2026-12-06T08:54:01.413Z",
+      "lastChangedAt": "2026-12-07T08:33:40.920Z",
       "name": "FHStats (online meta list and Rivals statistics)",
       "permission": "public",
       "public": true,
-      "records": 2032,
+      "records": 2015,
       "status": "healthy",
       "url": "https://fhstats.com",
       "usedSnapshot": false

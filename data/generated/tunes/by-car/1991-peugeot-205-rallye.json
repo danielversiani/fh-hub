@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T00:16:40.494Z",
+  "generatedAt": "2026-12-07T08:33:40.920Z",
   "items": [
     {
       "buildTags": [],
@@ -106,7 +106,7 @@
             "Tuner": "SR1 Rain",
             "fill": "FFFF0000"
           },
-          "row": 2721,
+          "row": 2727,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -116,6 +116,39 @@
       "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "sr1-rain"
+    },
+    {
+      "buildTags": [],
+      "carId": "1991-peugeot-205-rallye",
+      "categories": [],
+      "class": "S1",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-e9741f5675",
+      "name": "S1 Dirt Mog Machine",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1991 Peugeot 205 Rallye",
+            "Comment": "PI flex",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "S1 Dirt Mog Machine",
+            "Tuner": "KapienPL",
+            "fill": "FF7030A0"
+          },
+          "row": 2728,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "kapienpl"
     }
   ],
   "schemaVersion": 1

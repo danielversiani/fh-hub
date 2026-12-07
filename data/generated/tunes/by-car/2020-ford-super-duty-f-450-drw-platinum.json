@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T00:16:40.494Z",
+  "generatedAt": "2026-12-07T08:33:40.920Z",
   "items": [
     {
       "buildTags": [],
@@ -84,7 +84,7 @@
             "Tuner": "Koarsse",
             "fill": "FFED7D31"
           },
-          "row": 318,
+          "row": 320,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -272,7 +272,7 @@
             "Tuner": "SilvaSUPERBEE",
             "fill": "FFFF0000"
           },
-          "row": 1647,
+          "row": 1653,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -282,6 +282,42 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "silvasuperbee"
+    },
+    {
+      "buildTags": [],
+      "carId": "2020-ford-super-duty-f-450-drw-platinum",
+      "categories": [
+        "meta"
+      ],
+      "class": "C",
+      "confidence": 0.8,
+      "drivetrain": "AWD",
+      "id": "nc-cca1dd6a6e",
+      "metaRank": 4,
+      "name": "C Dirt All-Around v1.1 (M/C)",
+      "observations": [
+        {
+          "raw": {
+            "Car": "2020 Ford Super Duty F-450 DRW PLATINUM",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "C Dirt All-Around v1.1 (M/C)",
+            "Tuner": "TheDannny",
+            "fill": "theme:7"
+          },
+          "row": 45,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.646,
+      "surface": "dirt",
+      "tier": "meta",
+      "tierSource": "meta-table",
+      "tunerId": "thedannny"
     },
     {
       "brainAfk": "auto",
@@ -358,7 +394,7 @@
             "Tuner": "LogikJ",
             "fill": "FFED7D31"
           },
-          "row": 319,
+          "row": 321,
           "sourceId": "kleis",
           "tab": "fh6"
         },

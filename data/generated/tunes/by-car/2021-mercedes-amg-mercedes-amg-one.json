@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:57:48.296Z",
+  "generatedAt": "2026-12-07T08:33:40.920Z",
   "items": [
     {
       "buildTags": [],
@@ -23,7 +23,7 @@
             "Tuner": "ESV Mars",
             "fill": "FF0070C0"
           },
-          "row": 2381,
+          "row": 2387,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -56,7 +56,7 @@
             "Tuner": "LetzeLU",
             "fill": "FF7030A0"
           },
-          "row": 2378,
+          "row": 2384,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -89,7 +89,7 @@
             "Tuner": "KapienPL",
             "fill": "FF7030A0"
           },
-          "row": 2375,
+          "row": 2381,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -99,41 +99,6 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "kapienpl"
-    },
-    {
-      "buildTags": [
-        "stock-look"
-      ],
-      "carId": "2021-mercedes-amg-mercedes-amg-one",
-      "categories": [],
-      "class": "S1",
-      "confidence": 0.35,
-      "drivetrain": "AWD",
-      "id": "nc-2cf340e635",
-      "name": "S1 Road | AMGV8 + Centri | Stock Look",
-      "observations": [
-        {
-          "raw": {
-            "Car": "2021 Mercedes-AMG Mercedes-AMG ONE",
-            "Comment": "",
-            "Design": "",
-            "Designer": "",
-            "Drivetrain": "AWD",
-            "Terrain": "Road",
-            "Tune": "S1 Road | AMGV8 + Centri | Stock Look",
-            "Tuner": "DRX Q3",
-            "fill": "FF7030A0"
-          },
-          "row": 2376,
-          "sourceId": "kleis",
-          "tab": "fh6"
-        }
-      ],
-      "score": 0.474,
-      "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
-      "tunerId": "drx-q3"
     },
     {
       "buildTags": [
@@ -159,7 +124,7 @@
             "Tuner": "DRX Q3",
             "fill": "FF7030A0"
           },
-          "row": 2377,
+          "row": 2383,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -192,7 +157,7 @@
             "Tuner": "Nalak28",
             "fill": "FF7030A0"
           },
-          "row": 2379,
+          "row": 2385,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -225,7 +190,7 @@
             "Tuner": "NEPOSHA",
             "fill": "FF0070C0"
           },
-          "row": 2383,
+          "row": 2389,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -258,7 +223,7 @@
             "Tuner": "K1Z Jumpy",
             "fill": "FFFF00FF"
           },
-          "row": 2385,
+          "row": 2391,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -291,7 +256,7 @@
             "Tuner": "Raceboy77",
             "fill": "FFFF00FF"
           },
-          "row": 2387,
+          "row": 2393,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -301,6 +266,39 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "raceboy77"
+    },
+    {
+      "buildTags": [],
+      "carId": "2021-mercedes-amg-mercedes-amg-one",
+      "categories": [],
+      "class": "S1",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-68008c3bf4",
+      "name": "S1 Road | AMGV8 | <15.6 Legend Island",
+      "observations": [
+        {
+          "raw": {
+            "Car": "2021 Mercedes-AMG Mercedes-AMG ONE",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "S1 Road | AMGV8 | <15.6 Legend Island",
+            "Tuner": "DRX Q3",
+            "fill": "FF7030A0"
+          },
+          "row": 2382,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "drx-q3"
     },
     {
       "buildTags": [],
@@ -324,7 +322,7 @@
             "Tuner": "LetzeLU",
             "fill": "FFFF00FF"
           },
-          "row": 2386,
+          "row": 2392,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -361,7 +359,7 @@
             "Tuner": "SeeyeahBoss",
             "fill": "FF0070C0"
           },
-          "row": 2384,
+          "row": 2390,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -394,7 +392,7 @@
             "Tuner": "VNX Ardent",
             "fill": "FF7030A0"
           },
-          "row": 2380,
+          "row": 2386,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -446,7 +444,7 @@
             "Tuner": "K1Z Gray",
             "fill": "FF0070C0"
           },
-          "row": 2382,
+          "row": 2388,
           "sourceId": "kleis",
           "tab": "fh6"
         }

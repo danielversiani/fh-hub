@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:57:48.296Z",
+  "generatedAt": "2026-12-07T08:33:40.920Z",
   "items": [
     {
       "buildTags": [],
@@ -50,6 +50,39 @@
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "noa-seako"
+    },
+    {
+      "buildTags": [],
+      "carId": "2012-jeep-wrangler-rubicon",
+      "categories": [],
+      "class": "B",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-48715ba593",
+      "name": "B Dirt (FH4 Winter Meta)",
+      "observations": [
+        {
+          "raw": {
+            "Car": "2012 Jeep Wrangler Rubicon",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "B Dirt (FH4 Winter Meta)",
+            "Tuner": "SR1 Rain",
+            "fill": "FFED7D31"
+          },
+          "row": 400,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "sr1-rain"
     },
     {
       "buildTags": [],
@@ -119,7 +152,7 @@
             "Tuner": "major esus",
             "fill": "FFFF0000"
           },
-          "row": 1891,
+          "row": 1897,
           "sourceId": "kleis",
           "tab": "fh6"
         }

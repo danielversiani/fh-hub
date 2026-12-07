@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:57:48.296Z",
+  "generatedAt": "2026-12-07T08:33:40.920Z",
   "items": [
     {
       "buildTags": [],
@@ -23,7 +23,7 @@
             "Tuner": "o NOMEL o",
             "fill": "FFED7D31"
           },
-          "row": 733,
+          "row": 738,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -33,6 +33,39 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "o-nomel-o"
+    },
+    {
+      "buildTags": [],
+      "carId": "1995-volkswagen-corrado-vr6",
+      "categories": [],
+      "class": "B",
+      "confidence": 0.35,
+      "drivetrain": "FWD",
+      "id": "nc-7fbb0a0984",
+      "name": "Corrado G60 | 06.2 Shirakawa",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1995 Volkswagen Corrado VR6",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "FWD",
+            "Terrain": "Road",
+            "Tune": "Corrado G60 | 06.2 Shirakawa",
+            "Tuner": "DRX Q3",
+            "fill": "FFED7D31"
+          },
+          "row": 734,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "drx-q3"
     },
     {
       "buildTags": [],
@@ -56,7 +89,7 @@
             "Tuner": "GreetedDust8",
             "fill": "FFFFC000"
           },
-          "row": 107,
+          "row": 108,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -91,7 +124,7 @@
             "Tuner": "GLiTcHeR053260",
             "fill": "FFED7D31"
           },
-          "row": 731,
+          "row": 736,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -126,7 +159,7 @@
             "Tuner": "KOROBCHONYSH",
             "fill": "FFFF0000"
           },
-          "row": 3119,
+          "row": 3127,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -163,7 +196,7 @@
             "Tuner": "K1Z Suimin",
             "fill": "FFFF0000"
           },
-          "row": 3120,
+          "row": 3128,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -200,7 +233,7 @@
             "Tuner": "major esus",
             "fill": "FFED7D31"
           },
-          "row": 732,
+          "row": 737,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -210,6 +243,43 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "major-esus"
+    },
+    {
+      "buildTags": [
+        "purist"
+      ],
+      "carId": "1995-volkswagen-corrado-vr6",
+      "categories": [
+        "purist"
+      ],
+      "class": "B",
+      "confidence": 0.35,
+      "drivetrain": "FWD",
+      "id": "nc-fff87509de",
+      "name": "Purist Dietrich | 07.1 Shirakawa",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1995 Volkswagen Corrado VR6",
+            "Comment": "Purist",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "FWD",
+            "Terrain": "Road",
+            "Tune": "Purist Dietrich | 07.1 Shirakawa",
+            "Tuner": "DRX Q3",
+            "fill": "FFED7D31"
+          },
+          "row": 735,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "drx-q3"
     }
   ],
   "schemaVersion": 1
