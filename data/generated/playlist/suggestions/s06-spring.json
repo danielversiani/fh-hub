@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T10:45:29.176Z",
+  "generatedAt": "2026-12-07T00:16:40.494Z",
   "items": [
     {
       "carId": "1980-renault-5-turbo",
@@ -259,6 +259,46 @@
       "tuneId": "nc-21e5382c8f"
     },
     {
+      "carId": "1994-mazda-mx-5-miata",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s06-spring--horizon-life-drift-attack--shimanoyama-drift-attack",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1.5"
+          }
+        }
+      ],
+      "score": 0.582,
+      "seasonId": "s06-spring",
+      "tuneId": "nc-751ed358dc"
+    },
+    {
+      "carId": "2013-mazda-mx-5",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s06-spring--horizon-life-drift-attack--shimanoyama-drift-attack",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1.5"
+          }
+        }
+      ],
+      "score": 0.582,
+      "seasonId": "s06-spring",
+      "tuneId": "nc-c851014b77"
+    },
+    {
       "carId": "1972-mazda-cosmo-110s-series-ii",
       "category": "purist",
       "confidence": 0.8,
@@ -282,20 +322,27 @@
       "tuneId": "nc-0a680a6d6c"
     },
     {
-      "carId": "2013-mazda-mx-5",
+      "carId": "1994-mazda-mx-5-miata",
       "category": "purist",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "eventId": "s06-spring--horizon-life-drift-attack--shimanoyama-drift-attack",
       "needsGamertagSearch": true,
       "origin": "rules",
       "reasons": [
         {
+          "key": "reason.tier",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1.5"
+          }
+        },
+        {
           "key": "reason.purist"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "seasonId": "s06-spring",
-      "tuneId": "nc-14bda8c0d9"
+      "tuneId": "nc-57bca0df77"
     },
     {
       "carId": "1972-mazda-cosmo-110s-series-ii",
@@ -316,6 +363,46 @@
       "score": 0.545,
       "seasonId": "s06-spring",
       "tuneId": "nc-21e5382c8f"
+    },
+    {
+      "carId": "1994-mazda-mx-5-miata",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s06-spring--pr-stunt-speed-trap--konbini-dash",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1.5"
+          }
+        }
+      ],
+      "score": 0.582,
+      "seasonId": "s06-spring",
+      "tuneId": "nc-751ed358dc"
+    },
+    {
+      "carId": "2013-mazda-mx-5",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s06-spring--pr-stunt-speed-trap--konbini-dash",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1.5"
+          }
+        }
+      ],
+      "score": 0.582,
+      "seasonId": "s06-spring",
+      "tuneId": "nc-c851014b77"
     },
     {
       "carId": "1972-mazda-cosmo-110s-series-ii",
@@ -341,20 +428,27 @@
       "tuneId": "nc-0a680a6d6c"
     },
     {
-      "carId": "2013-mazda-mx-5",
+      "carId": "1994-mazda-mx-5-miata",
       "category": "purist",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "eventId": "s06-spring--pr-stunt-speed-trap--konbini-dash",
       "needsGamertagSearch": true,
       "origin": "rules",
       "reasons": [
         {
+          "key": "reason.tier",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1.5"
+          }
+        },
+        {
           "key": "reason.purist"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "seasonId": "s06-spring",
-      "tuneId": "nc-14bda8c0d9"
+      "tuneId": "nc-57bca0df77"
     },
     {
       "carId": "1972-mazda-cosmo-110s-series-ii",
@@ -375,6 +469,46 @@
       "score": 0.545,
       "seasonId": "s06-spring",
       "tuneId": "nc-21e5382c8f"
+    },
+    {
+      "carId": "1994-mazda-mx-5-miata",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s06-spring--pr-stunt-drift-zone--kodachi-run",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1.5"
+          }
+        }
+      ],
+      "score": 0.582,
+      "seasonId": "s06-spring",
+      "tuneId": "nc-751ed358dc"
+    },
+    {
+      "carId": "2013-mazda-mx-5",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s06-spring--pr-stunt-drift-zone--kodachi-run",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1.5"
+          }
+        }
+      ],
+      "score": 0.582,
+      "seasonId": "s06-spring",
+      "tuneId": "nc-c851014b77"
     },
     {
       "carId": "1972-mazda-cosmo-110s-series-ii",
@@ -400,20 +534,27 @@
       "tuneId": "nc-0a680a6d6c"
     },
     {
-      "carId": "2013-mazda-mx-5",
+      "carId": "1994-mazda-mx-5-miata",
       "category": "purist",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "eventId": "s06-spring--pr-stunt-drift-zone--kodachi-run",
       "needsGamertagSearch": true,
       "origin": "rules",
       "reasons": [
         {
+          "key": "reason.tier",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1.5"
+          }
+        },
+        {
           "key": "reason.purist"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "seasonId": "s06-spring",
-      "tuneId": "nc-14bda8c0d9"
+      "tuneId": "nc-57bca0df77"
     },
     {
       "carId": "1962-peel-p50",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T19:16:39.900Z",
+  "generatedAt": "2026-12-07T00:16:40.494Z",
   "items": [
     {
       "buildTags": [],
@@ -7,41 +7,41 @@
       "categories": [
         "off-meta"
       ],
-      "class": "A",
+      "class": "B",
       "confidence": 0.8,
       "credited": true,
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "fromMeta": true,
-      "id": "nc-4d42ffc898",
+      "id": "nc-6e1c2c24cd",
       "lapRefs": [
         {
-          "time": "1:00.2",
+          "time": "1:06.2",
           "track": "Shirakawa"
         }
       ],
-      "metaNotes": "白川1:00.2",
+      "metaNotes": "白川1:06.2",
       "metaNotesI18n": {
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 93,
-      "name": "A road AWD",
+      "metaRank": 110,
+      "name": "B road AWD",
       "observations": [
         {
           "raw": {},
-          "row": 190,
+          "row": 225,
           "sourceId": "noa-miyako",
-          "tab": "a-road"
+          "tab": "b-road"
         }
       ],
       "role": "allround",
-      "score": 0.62,
+      "score": 0.582,
       "surface": "road",
-      "tier": "t1",
+      "tier": "t1.5",
       "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "msr-sola"
+      "tires": "offroad",
+      "tunerId": "noa-miyako"
     },
     {
       "buildTags": [],
@@ -123,7 +123,21 @@
       ],
       "class": "A",
       "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
       "id": "sc-290716716",
+      "lapRefs": [
+        {
+          "time": "59.9",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川59.9",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
       "metaRank": 93,
       "name": "A Allround",
       "observations": [
@@ -134,11 +148,13 @@
           "tab": "horizon-6"
         }
       ],
-      "score": 0.559,
+      "role": "allround",
+      "score": 0.607,
       "shareCode": "290716716",
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
+      "tires": "rally",
       "tunerId": "letzelu"
     }
   ],

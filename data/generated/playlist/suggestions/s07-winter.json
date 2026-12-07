@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T01:01:50.653Z",
+  "generatedAt": "2026-12-07T00:16:40.494Z",
   "items": [
     {
       "carId": "1989-nissan-s-cargo",
@@ -146,6 +146,26 @@
       "score": 0.545,
       "seasonId": "s07-winter",
       "tuneId": "nc-cb714e8025"
+    },
+    {
+      "carId": "1954-mercedes-benz-300-sl-coupe",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s07-winter--championship--raring-to-go",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.62,
+      "seasonId": "s07-winter",
+      "tuneId": "nc-cafdf7d121"
     },
     {
       "carId": "1961-jaguar-e-type",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T17:54:38.279Z",
+  "generatedAt": "2026-12-07T00:16:40.494Z",
   "items": [
     {
       "buildTags": [],
@@ -111,6 +111,48 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "sr1-rain"
+    },
+    {
+      "buildTags": [],
+      "carId": "1954-mercedes-benz-300-sl-coupe",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-cafdf7d121",
+      "lapRefs": [
+        {
+          "time": "1:05.8",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:05.8",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 63,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 130,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "noa-miyako"
     },
     {
       "buildTags": [],

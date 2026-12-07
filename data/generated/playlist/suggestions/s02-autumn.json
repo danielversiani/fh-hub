@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T08:54:01.413Z",
+  "generatedAt": "2026-12-07T00:16:40.494Z",
   "items": [
     {
       "carId": "1991-gmc-syclone",
@@ -163,6 +163,25 @@
       "tuneId": "sc-133299972"
     },
     {
+      "carId": "1995-nissan-nismo-gt-r-lm",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s02-autumn--pr-stunt-danger-sign--mt-fuji-view",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.607,
+      "seasonId": "s02-autumn",
+      "tuneId": "sc-290716716"
+    },
+    {
       "carId": "1998-toyota-supra-rz",
       "category": "off-meta",
       "confidence": 0.85,
@@ -200,26 +219,6 @@
       "score": 0.554,
       "seasonId": "s02-autumn",
       "tuneId": "nc-f19e16f55e"
-    },
-    {
-      "carId": "1995-nissan-nismo-gt-r-lm",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s02-autumn--pr-stunt-danger-sign--mt-fuji-view",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.62,
-      "seasonId": "s02-autumn",
-      "tuneId": "nc-4d42ffc898"
     },
     {
       "carId": "1992-honda-nsx-r",
@@ -363,6 +362,25 @@
       "tuneId": "sc-133299972"
     },
     {
+      "carId": "1995-nissan-nismo-gt-r-lm",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s02-autumn--pr-stunt-speed-trap--nangan-turn",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.607,
+      "seasonId": "s02-autumn",
+      "tuneId": "sc-290716716"
+    },
+    {
       "carId": "1998-toyota-supra-rz",
       "category": "off-meta",
       "confidence": 0.85,
@@ -400,26 +418,6 @@
       "score": 0.554,
       "seasonId": "s02-autumn",
       "tuneId": "nc-f19e16f55e"
-    },
-    {
-      "carId": "1995-nissan-nismo-gt-r-lm",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s02-autumn--pr-stunt-speed-trap--nangan-turn",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.62,
-      "seasonId": "s02-autumn",
-      "tuneId": "nc-4d42ffc898"
     },
     {
       "carId": "1992-honda-nsx-r",

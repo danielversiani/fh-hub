@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:57:48.296Z",
+  "generatedAt": "2026-12-07T00:16:40.494Z",
   "items": [
     {
       "buildTags": [
@@ -7,12 +7,14 @@
       ],
       "carId": "2013-mazda-mx-5",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-14bda8c0d9",
+      "metaRank": 106,
       "name": "Purist",
       "observations": [
         {
@@ -32,10 +34,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "k1z-suimin"
     },
     {
@@ -44,12 +46,14 @@
       ],
       "carId": "2013-mazda-mx-5",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-1c11b39ad0",
+      "metaRank": 106,
       "name": "Purist",
       "observations": [
         {
@@ -69,10 +73,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "dumbo-gt49"
     },
     {
@@ -107,6 +111,48 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "don-joewon-song"
+    },
+    {
+      "buildTags": [],
+      "carId": "2013-mazda-mx-5",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-c851014b77",
+      "lapRefs": [
+        {
+          "time": "1:06.5",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:06.5",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 106,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 217,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.582,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "street",
+      "tunerId": "noa-miyako"
     }
   ],
   "schemaVersion": 1

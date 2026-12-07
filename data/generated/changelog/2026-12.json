@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T17:54:38.279Z",
+  "generatedAt": "2026-12-07T00:16:40.494Z",
   "items": [
     {
       "at": "2026-12-01T02:10:30.458Z",
@@ -5026,6 +5026,175 @@
       "kind": "added",
       "sourceId": "noa-miyako",
       "surface": "dirt"
+    },
+    {
+      "after": "t1",
+      "at": "2026-12-07T00:16:40.494Z",
+      "carId": "1954-mercedes-benz-300-sl-coupe",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|1954-mercedes-benz-300-sl-coupe|B|road",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "t1.5",
+      "at": "2026-12-07T00:16:40.494Z",
+      "carId": "1994-mazda-mx-5-miata",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|1994-mazda-mx-5-miata|B|road",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "t1.5",
+      "at": "2026-12-07T00:16:40.494Z",
+      "carId": "1995-nissan-nismo-gt-r-lm",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|1995-nissan-nismo-gt-r-lm|B|road",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "t1.5",
+      "at": "2026-12-07T00:16:40.494Z",
+      "carId": "2013-mazda-mx-5",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|2013-mazda-mx-5|B|road",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2026-12-07T00:16:40.494Z",
+      "carId": "1997-nissan-stagea-rs-four-v",
+      "class": "B",
+      "entity": {
+        "id": "nc-030aa1bdcc",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2026-12-07T00:16:40.494Z",
+      "carId": "1993-porsche-928-gts",
+      "class": "B",
+      "entity": {
+        "id": "nc-441e071c7e",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "at": "2026-12-07T00:16:40.494Z",
+      "before": "A road AWD",
+      "carId": "1995-nissan-nismo-gt-r-lm",
+      "class": "A",
+      "entity": {
+        "id": "nc-4d42ffc898",
+        "type": "tune"
+      },
+      "kind": "removed",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2026-12-07T00:16:40.494Z",
+      "carId": "1995-nissan-nismo-gt-r-lm",
+      "class": "B",
+      "entity": {
+        "id": "nc-6e1c2c24cd",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2026-12-07T00:16:40.494Z",
+      "carId": "1994-mazda-mx-5-miata",
+      "class": "B",
+      "entity": {
+        "id": "nc-751ed358dc",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2026-12-07T00:16:40.494Z",
+      "carId": "1993-porsche-968-turbo-s",
+      "class": "B",
+      "entity": {
+        "id": "nc-7ec13410fb",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2026-12-07T00:16:40.494Z",
+      "carId": "2013-mazda-mx-5",
+      "class": "B",
+      "entity": {
+        "id": "nc-c851014b77",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2026-12-07T00:16:40.494Z",
+      "carId": "1954-mercedes-benz-300-sl-coupe",
+      "class": "B",
+      "entity": {
+        "id": "nc-cafdf7d121",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "A road AWD",
+      "at": "2026-12-07T00:16:40.494Z",
+      "carId": "2015-mclaren-570s-coupe",
+      "class": "A",
+      "entity": {
+        "id": "nc-fa43f98031",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
     }
   ],
   "schemaVersion": 1

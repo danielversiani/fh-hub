@@ -1,6 +1,48 @@
 {
-  "generatedAt": "2026-12-06T17:54:38.279Z",
+  "generatedAt": "2026-12-07T00:16:40.494Z",
   "items": [
+    {
+      "buildTags": [],
+      "carId": "1997-nissan-stagea-rs-four-v",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-030aa1bdcc",
+      "lapRefs": [
+        {
+          "time": "1:06.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:06.6",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 144,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 294,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.545,
+      "surface": "road",
+      "tier": "t2",
+      "tierSource": "meta-table",
+      "tires": "street",
+      "tunerId": "noa-miyako"
+    },
     {
       "buildTags": [],
       "carId": "1997-nissan-stagea-rs-four-v",
@@ -25,12 +67,12 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 142,
+      "metaRank": 147,
       "name": "B road AWD",
       "observations": [
         {
           "raw": {},
-          "row": 290,
+          "row": 300,
           "sourceId": "noa-miyako",
           "tab": "b-road"
         }
