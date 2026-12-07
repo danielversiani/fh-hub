@@ -12,7 +12,7 @@ O sistema tem quatro partes:
 3. **Automação** (`.github/workflows/` + rotina do Claude): roda o pipeline de hora em hora, publica o site e, uma vez por semana, enriquece a curadoria da playlist via Pull Request.
 4. **App para Windows** (`app/`): caixas por cima da tela do jogo, a partir da telemetria do próprio PC do jogador ([ADR-0025](adr/0025-app-de-overlays-no-jogo.md), [§4.1](#41-app-para-windows)).
 
-Não há servidor nem banco de dados na v1 ([ADR-0002](adr/0002-site-estatico-sem-banco.md)). A única exceção é o recebimento das voltas de colaboradores (`worker/`, [ADR-0021](adr/0021-pistas-pela-telemetria.md), etapa 5): um Worker do Cloudflare que responde só em `/api/collab/*` e guarda as voltas enviadas até o dono baixá-las.
+Não há servidor nem banco de dados na v1 ([ADR-0002](adr/0002-site-estatico-sem-banco.md)). A única exceção é o recebimento das voltas de colaboradores (`worker/`, [ADR-0021](adr/0021-pistas-pela-telemetria.md), etapa 5): um Worker do Cloudflare que responde em `/api/collab/*` e guarda as voltas enviadas até o dono baixá-las. O mesmo Worker entrega os vídeos da página do app (`/app/clips/*`) em pedaços, como o Safari e o iPhone exigem para tocar vídeo; os arquivos continuam estáticos ([ADR-0012](adr/0012-hospedagem-cloudflare-pages.md), atualização de 2026-12-07).
 
 ```mermaid
 flowchart LR
@@ -88,7 +88,7 @@ fh-hub/
 │  ├─ testing.ts                 # roda os adaptadores sobre as fixtures (usado nos testes)
 │  └─ __fixtures__/              # amostras reais das fontes (ver DATA_SOURCES.md)
 ├─ app/                          # app para Windows em C# (ADR-0025): Core (lógica), App (WinForms) e testes; ver app/README.md
-├─ worker/                       # Worker do Cloudflare: só /api/collab/* (convites e voltas de colaboradores, ADR-0021); local.ts é um servidor de teste
+├─ worker/                       # Worker do Cloudflare: /api/collab/* (convites e voltas de colaboradores, ADR-0021) e /app/clips/* (vídeos em pedaços, clips.ts); local.ts é um servidor de teste
 ├─ collab-inbox/                 # git-ignored: voltas baixadas dos colaboradores, por rota (o nome de quem enviou fica só aqui)
 ├─ src/                          # site Astro
 │  ├─ pages/                     # rotas (PT-BR na raiz, EN em /en/)

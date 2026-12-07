@@ -11,6 +11,10 @@ Site estático ([ADR-0002](0002-site-estatico-sem-banco.md)), público global, c
 
 O site roda em **Cloudflare Workers** (assets estáticos, `wrangler.jsonc`) e o endereço oficial é **https://forzapaddock.racing** (`www` também responde). O domínio foi registrado no Porkbun (renovação anual de cerca de US$ 10,79), e o DNS fica no Cloudflare (nameservers trocados no Porkbun). O endereço `forzapaddock.danielversiani.workers.dev` continua funcionando, e toda página aponta o `.racing` como canônico (`<link rel="canonical">`). Os domínios estão declarados em `routes` no `wrangler.jsonc`.
 
+## Atualização (2026-12-07): vídeos da página do app em pedaços
+
+Os vídeos da página `/app/` passam pelo Worker (`worker/clips.ts`; `run_worker_first` inclui `/app/clips/*`). O Safari e o iPhone pedem um vídeo em pedaços (cabeçalho `Range`) e não tocam quando o servidor manda o arquivo inteiro, e era isso que os arquivos estáticos faziam (conferido em 2026-12-07: resposta 200 com o arquivo todo a um pedido de 2 bytes). O Worker pega o mesmo arquivo estático de `./dist` e devolve só o pedaço pedido (206, com `Content-Range`). O site continua estático ([ADR-0002](0002-site-estatico-sem-banco.md)): nada é gerado na hora. Cada pedido de vídeo conta como uma execução do Worker, longe do limite do plano gratuito.
+
 ## Decisão
 
 - **Cloudflare Pages**, plano gratuito: CDN global, HTTPS, domínio próprio e analytics sem cookies (Cloudflare Web Analytics).
