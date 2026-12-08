@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:55:15.630Z",
+  "generatedAt": "2026-12-08T20:31:57.212Z",
   "items": [
     {
       "buildTags": [
@@ -1278,42 +1278,6 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "logikj"
-    },
-    {
-      "buildTags": [],
-      "carId": "1954-mercedes-benz-300-sl-coupe",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "A",
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-035b92b27d",
-      "lapRefs": [
-        {
-          "time": "1:05.6",
-          "track": "Ine"
-        }
-      ],
-      "metaNotes": "伊根1:05.6极限 干净05.9 操控还可以 比较均衡 刹车有点立正",
-      "metaNotesI18n": {
-        "en": "Decent handling, well balanced; the brakes make it stand up a little.",
-        "pt-br": "Curvas razoáveis, bem equilibrado; o freio trava um pouco o carro."
-      },
-      "metaRank": 49,
-      "name": "A dirt AWD",
-      "role": "allround",
-      "score": 0.62,
-      "sourceIds": [
-        "noa-miyako"
-      ],
-      "surface": "dirt",
-      "tier": "t1",
-      "tierSource": "meta-table",
-      "tires": "offroad",
-      "tunerId": "lphanhan"
     },
     {
       "buildTags": [],
@@ -4289,6 +4253,23 @@
     },
     {
       "buildTags": [],
+      "carId": "1954-mercedes-benz-300-sl-coupe",
+      "categories": [],
+      "class": "B",
+      "drivetrain": "AWD",
+      "id": "nc-0caa86a5cb",
+      "name": "B Dirt Meta - Very Strong All-Around",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "falken-jp"
+    },
+    {
+      "buildTags": [],
       "carId": "2020-jeep-jt",
       "categories": [
         "meta"
@@ -5111,42 +5092,6 @@
       "tier": "t3",
       "tierSource": "meta-table",
       "tunerId": "esv-lawrence"
-    },
-    {
-      "buildTags": [],
-      "carId": "1968-alfa-romeo-autodelta-tipo-33-2-daytona",
-      "categories": [
-        "meta"
-      ],
-      "class": "S1",
-      "credited": true,
-      "difficulty": "medium",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-0f72bbb0ef",
-      "lapRefs": [
-        {
-          "time": "1:00.5",
-          "track": "Ine"
-        }
-      ],
-      "metaNotes": "“请使用标题含Dirt/CC的调校” 伊根00.5 南岸世界纪录 更多的power 操作上限会更高 越野拉力通用调校",
-      "metaNotesI18n": {
-        "en": "Use the tune with \"Dirt/CC\" in the title. World record at Nangan. More power and a higher ceiling; an all-purpose off-road and rally tune.",
-        "pt-br": "Use a tune com \"Dirt/CC\" no título. Recorde mundial em Nangan. Mais potência e teto mais alto; tune versátil para off-road e rally."
-      },
-      "metaRank": 2,
-      "name": "S1 cross-country AWD",
-      "role": "power",
-      "score": 0.685,
-      "sourceIds": [
-        "noa-miyako"
-      ],
-      "surface": "cross-country",
-      "tier": "meta-plus",
-      "tierSource": "meta-table",
-      "tires": "offroad",
-      "tunerId": "lphanhan"
     },
     {
       "buildTags": [],
@@ -6840,50 +6785,6 @@
     },
     {
       "buildTags": [],
-      "carId": "1968-alfa-romeo-33-stradale",
-      "categories": [
-        "meta"
-      ],
-      "class": "S1",
-      "credited": true,
-      "difficulty": "medium",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-1425971af1",
-      "lapRefs": [
-        {
-          "time": "55.8",
-          "track": "Sunflower"
-        },
-        {
-          "time": "1:01.4",
-          "track": "Ine"
-        },
-        {
-          "time": "59.7",
-          "track": "Taiyaki"
-        }
-      ],
-      "metaNotes": "向日葵55.8 伊根01.4 鲷鱼烧59.7(lphanhan)",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 11,
-      "name": "S1 dirt AWD",
-      "role": "allround",
-      "score": 0.61,
-      "sourceIds": [
-        "noa-miyako"
-      ],
-      "surface": "dirt",
-      "tier": "t0.5",
-      "tierSource": "meta-table",
-      "tires": "offroad",
-      "tunerId": "lphanhan"
-    },
-    {
-      "buildTags": [],
       "carId": "1971-nissan-skyline-2000gt-r",
       "categories": [
         "off-meta"
@@ -8477,6 +8378,23 @@
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "k1z-bard"
+    },
+    {
+      "buildTags": [],
+      "carId": "1955-mercedes-benz-300-slr",
+      "categories": [],
+      "class": "S1",
+      "drivetrain": "AWD",
+      "id": "nc-18fd30c242",
+      "name": "Super Dirt Rocket T1.5 Sunflower 56.4 A/M",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "zvtcjau"
     },
     {
       "buildTags": [
@@ -13234,6 +13152,23 @@
     },
     {
       "buildTags": [],
+      "carId": "1954-mercedes-benz-300-sl-coupe",
+      "categories": [],
+      "class": "A",
+      "drivetrain": "AWD",
+      "id": "nc-272bef6db0",
+      "name": "Ine 05.6Rewind/05.9Clean Well-Balanced",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": null,
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "lphanhan"
+    },
+    {
+      "buildTags": [],
       "carId": "1998-toyota-supra-rz",
       "categories": [
         "off-meta"
@@ -13410,23 +13345,6 @@
       "tier": "meta",
       "tierSource": "meta-table",
       "tunerId": "cast-haste"
-    },
-    {
-      "buildTags": [],
-      "carId": "1955-mercedes-benz-300-slr",
-      "categories": [],
-      "class": "S1",
-      "drivetrain": "AWD",
-      "id": "nc-27aa99389d",
-      "name": "Strong S1 Dirt",
-      "score": 0.474,
-      "sourceIds": [
-        "kleis"
-      ],
-      "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
-      "tunerId": "sr1-rain"
     },
     {
       "buildTags": [
@@ -16678,23 +16596,6 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "silvasuperbee"
-    },
-    {
-      "buildTags": [],
-      "carId": "1998-tvr-cerbera-speed-12",
-      "categories": [],
-      "class": "S1",
-      "drivetrain": "AWD",
-      "id": "nc-304ae6c0ec",
-      "name": "Ine 01.1 Clean Still strong (Meta 1.0)",
-      "score": 0.474,
-      "sourceIds": [
-        "kleis"
-      ],
-      "surface": null,
-      "tier": "t3",
-      "tierSource": "default",
-      "tunerId": "iphanhan"
     },
     {
       "buildTags": [],
@@ -21007,26 +20908,6 @@
     },
     {
       "buildTags": [],
-      "carId": "1994-mazda-mx-5-miata-forza-edition",
-      "categories": [
-        "meta"
-      ],
-      "class": "S1",
-      "drivetrain": "AWD",
-      "id": "nc-3be698a29b",
-      "metaRank": 7,
-      "name": "Dirt Grip Meta 1.3",
-      "score": 0.646,
-      "sourceIds": [
-        "kleis"
-      ],
-      "surface": "dirt",
-      "tier": "meta",
-      "tierSource": "meta-table",
-      "tunerId": "iphanhan"
-    },
-    {
-      "buildTags": [],
       "carId": "1994-subaru-vivio-rx-r",
       "categories": [
         "off-meta"
@@ -23939,6 +23820,23 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "sr1-rain"
+    },
+    {
+      "buildTags": [],
+      "carId": "1988-mitsubishi-starion-esi-r",
+      "categories": [],
+      "class": "A",
+      "drivetrain": "AWD",
+      "id": "nc-44ab2f4ff5",
+      "name": "A dirt",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "icefrice8724"
     },
     {
       "buildTags": [],
@@ -27571,28 +27469,6 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "destrukdi"
-    },
-    {
-      "buildTags": [
-        "full-aero"
-      ],
-      "carId": "1968-alfa-romeo-autodelta-tipo-33-2-daytona",
-      "categories": [
-        "meta"
-      ],
-      "class": "S1",
-      "drivetrain": "AWD",
-      "id": "nc-4f90f2e47b",
-      "metaRank": 1,
-      "name": "S1 Dirt Allround Meta+(Full Aero)",
-      "score": 0.61,
-      "sourceIds": [
-        "kleis"
-      ],
-      "surface": "dirt",
-      "tier": "meta-plus",
-      "tierSource": "meta-table",
-      "tunerId": "iphanhan"
     },
     {
       "buildTags": [],
@@ -31962,26 +31838,6 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "sr1-rain"
-    },
-    {
-      "buildTags": [],
-      "carId": "2004-maserati-mc12",
-      "categories": [
-        "meta"
-      ],
-      "class": "S1",
-      "drivetrain": "AWD",
-      "id": "nc-5cb38a8f48",
-      "metaRank": 21,
-      "name": "Ine 1:01.9 Dirt Meta 1.0 (CLK Mini)",
-      "score": 0.55,
-      "sourceIds": [
-        "kleis"
-      ],
-      "surface": "dirt",
-      "tier": "t0.5",
-      "tierSource": "meta-table",
-      "tunerId": "iphanhan"
     },
     {
       "buildTags": [
@@ -36630,6 +36486,41 @@
       "tunerId": "ver-polaksz"
     },
     {
+      "buildTags": [],
+      "carId": "1954-mercedes-benz-300-sl-coupe",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "id": "nc-6aa911a2e4",
+      "lapRefs": [
+        {
+          "time": "1:05.8",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:05.8",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 63,
+      "name": "B Road Allround Strong Shirakawa 1:05.8",
+      "role": "allround",
+      "score": 0.62,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "noa-miyako"
+    },
+    {
       "buildTags": [
         "stock-look"
       ],
@@ -39533,6 +39424,49 @@
     },
     {
       "buildTags": [],
+      "carId": "1968-alfa-romeo-33-stradale",
+      "categories": [
+        "meta"
+      ],
+      "class": "S1",
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "id": "nc-7303cb5e47",
+      "lapRefs": [
+        {
+          "time": "55.8",
+          "track": "Sunflower"
+        },
+        {
+          "time": "1:01.4",
+          "track": "Ine"
+        },
+        {
+          "time": "59.7",
+          "track": "Taiyaki"
+        }
+      ],
+      "metaNotes": "向日葵55.8 伊根01.4 鲷鱼烧59.7(lphanhan)",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 11,
+      "name": "Dirt Sprint Meta Ine 01.4 Clean",
+      "role": "allround",
+      "score": 0.61,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "dirt",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "lphanhan"
+    },
+    {
+      "buildTags": [],
       "carId": "2011-lamborghini-sesto-elemento",
       "categories": [
         "meta"
@@ -41602,6 +41536,27 @@
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "noa-miyako"
+    },
+    {
+      "buildTags": [
+        "purist"
+      ],
+      "carId": "1992-mitsubishi-galant-vr-4",
+      "categories": [
+        "purist"
+      ],
+      "class": "A",
+      "drivetrain": "AWD",
+      "id": "nc-792bddbe86",
+      "name": "Purist",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "k1z-suimin"
     },
     {
       "buildTags": [],
@@ -45167,6 +45122,25 @@
       "tunerId": "thedannny"
     },
     {
+      "buildTags": [
+        "stock-look"
+      ],
+      "carId": "1997-mitsubishi-gto",
+      "categories": [],
+      "class": "B",
+      "drivetrain": "AWD",
+      "id": "nc-8383817dc1",
+      "name": "LFA Stock Look Road Allround T1+ Shirakawa 05.6 A/M",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "zvtcjau"
+    },
+    {
       "buildTags": [],
       "carId": "1988-bmw-m3",
       "categories": [
@@ -45727,6 +45701,23 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "logikj"
+    },
+    {
+      "buildTags": [],
+      "carId": "1992-mitsubishi-galant-vr-4",
+      "categories": [],
+      "class": "B",
+      "drivetrain": "AWD",
+      "id": "nc-855222f12b",
+      "name": "4G63 WRC Dirt Allround T2 Sunflower 04.7 A/M",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "zvtcjau"
     },
     {
       "buildTags": [
@@ -48872,6 +48863,26 @@
       "tunerId": "don-joewon-song"
     },
     {
+      "buildTags": [],
+      "carId": "1997-mitsubishi-gto",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "drivetrain": "AWD",
+      "id": "nc-8e1bedbc9c",
+      "metaRank": 129,
+      "name": "a road (lfa engine)",
+      "score": 0.475,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tunerId": "korbendallas709"
+    },
+    {
       "buildTags": [
         "powerbuild"
       ],
@@ -50290,23 +50301,6 @@
     },
     {
       "buildTags": [],
-      "carId": "2020-jeep-jt",
-      "categories": [],
-      "class": "B",
-      "drivetrain": "AWD",
-      "id": "nc-92707e8ee7",
-      "name": "O M G ? !",
-      "score": 0.474,
-      "sourceIds": [
-        "kleis"
-      ],
-      "surface": null,
-      "tier": "t3",
-      "tierSource": "default",
-      "tunerId": "iphanhan"
-    },
-    {
-      "buildTags": [],
       "carId": "2022-toyota-gr86",
       "categories": [
         "meta"
@@ -50894,6 +50888,23 @@
       "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "theeire6463"
+    },
+    {
+      "buildTags": [],
+      "carId": "1954-mercedes-benz-300-sl-coupe",
+      "categories": [],
+      "class": "A",
+      "drivetrain": "AWD",
+      "id": "nc-93b1e308bc",
+      "name": "we love classics in the mud",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": null,
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "letzelu"
     },
     {
       "buildTags": [],
@@ -51690,6 +51701,23 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "jsr-chronic"
+    },
+    {
+      "buildTags": [],
+      "carId": "1955-mercedes-benz-300-slr",
+      "categories": [],
+      "class": "S1",
+      "drivetrain": "AWD",
+      "id": "nc-962ce1bebc",
+      "name": "S1 Dirt Updated",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "sr1-rain"
     },
     {
       "buildTags": [],
@@ -57824,26 +57852,6 @@
     },
     {
       "buildTags": [],
-      "carId": "1968-alfa-romeo-autodelta-tipo-33-2-daytona",
-      "categories": [
-        "meta"
-      ],
-      "class": "S1",
-      "drivetrain": "AWD",
-      "id": "nc-a8939a997c",
-      "metaRank": 2,
-      "name": "Strong Dirt/CC Allround Meta+++",
-      "score": 0.61,
-      "sourceIds": [
-        "kleis"
-      ],
-      "surface": "cross-country",
-      "tier": "meta-plus",
-      "tierSource": "meta-table",
-      "tunerId": "iphanhan"
-    },
-    {
-      "buildTags": [],
       "carId": "2017-volkswagen-34-andretti-rally-cross-beetle",
       "categories": [],
       "class": "A",
@@ -59367,26 +59375,6 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "f1r-devvo"
-    },
-    {
-      "buildTags": [],
-      "carId": "1990-alfa-romeo-se-048sp",
-      "categories": [
-        "meta"
-      ],
-      "class": "S2",
-      "drivetrain": "AWD",
-      "id": "nc-ad31046fea",
-      "metaRank": 5,
-      "name": "S2 Road Allround Meta+",
-      "score": 0.646,
-      "sourceIds": [
-        "kleis"
-      ],
-      "surface": "road",
-      "tier": "meta",
-      "tierSource": "meta-table",
-      "tunerId": "iphanhan"
     },
     {
       "buildTags": [],
@@ -62579,6 +62567,41 @@
       "tunerId": "msr-mian"
     },
     {
+      "buildTags": [],
+      "carId": "1990-alfa-romeo-se-048sp",
+      "categories": [
+        "meta"
+      ],
+      "class": "S2",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "id": "nc-b4d2e0021f",
+      "lapRefs": [
+        {
+          "time": "47.3",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "3.1G 普通全热熔更均衡 白川47.3",
+      "metaNotesI18n": {
+        "en": "3.1 version: regular slicks, more balanced.",
+        "pt-br": "Versão 3.1: slicks comuns, mais equilibrada."
+      },
+      "metaRank": 5,
+      "name": "S2 Road Allround Meta+",
+      "role": "allround",
+      "score": 0.713,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "meta",
+      "tierSource": "meta-table",
+      "tires": "slick",
+      "tunerId": "lphanhan"
+    },
+    {
       "buildTags": [
         "powerbuild"
       ],
@@ -62884,6 +62907,23 @@
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "caigou-yyy"
+    },
+    {
+      "buildTags": [],
+      "carId": "1954-mercedes-benz-300-sl-coupe",
+      "categories": [],
+      "class": "B",
+      "drivetrain": "AWD",
+      "id": "nc-b59a65eb36",
+      "name": "NEW B Dirt META E36 Centri (1:03.4 Sunflower)",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "thedannny"
     },
     {
       "buildTags": [],
@@ -70719,6 +70759,26 @@
     },
     {
       "buildTags": [],
+      "carId": "1954-mercedes-benz-300-sl-coupe",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "drivetrain": "AWD",
+      "id": "nc-cacd6b70a0",
+      "metaRank": 63,
+      "name": "3.2I6 Road Sprint T2+ Shirakawa 06.6 A/M",
+      "score": 0.571,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tunerId": "zvtcjau"
+    },
+    {
+      "buildTags": [],
       "carId": "2020-audi-r8-v10-performance",
       "categories": [],
       "class": "S1",
@@ -70881,42 +70941,6 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "zvtcjau"
-    },
-    {
-      "buildTags": [],
-      "carId": "1954-mercedes-benz-300-sl-coupe",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "B",
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-cafdf7d121",
-      "lapRefs": [
-        {
-          "time": "1:05.8",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川1:05.8",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 63,
-      "name": "B road AWD",
-      "role": "allround",
-      "score": 0.62,
-      "sourceIds": [
-        "noa-miyako"
-      ],
-      "surface": "road",
-      "tier": "t1",
-      "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "noa-miyako"
     },
     {
       "buildTags": [],
@@ -71451,42 +71475,6 @@
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "msr-sola"
-    },
-    {
-      "buildTags": [],
-      "carId": "1990-alfa-romeo-se-048sp",
-      "categories": [
-        "meta"
-      ],
-      "class": "S2",
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-cca12cf1c5",
-      "lapRefs": [
-        {
-          "time": "47.3",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "3.1G 普通全热熔更均衡 白川47.3",
-      "metaNotesI18n": {
-        "en": "3.1 version: regular slicks, more balanced.",
-        "pt-br": "Versão 3.1: slicks comuns, mais equilibrada."
-      },
-      "metaRank": 5,
-      "name": "S2 road AWD",
-      "role": "allround",
-      "score": 0.713,
-      "sourceIds": [
-        "noa-miyako"
-      ],
-      "surface": "road",
-      "tier": "meta",
-      "tierSource": "meta-table",
-      "tires": "slick",
-      "tunerId": "lphanhan"
     },
     {
       "buildTags": [],
@@ -72992,6 +72980,23 @@
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "noa-seako"
+    },
+    {
+      "buildTags": [],
+      "carId": "1997-mitsubishi-gto",
+      "categories": [],
+      "class": "A",
+      "drivetrain": "AWD",
+      "id": "nc-d0fb028c54",
+      "name": "Dirty GTO LFA Buff",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": null,
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "cast-haste"
     },
     {
       "buildTags": [],
@@ -80649,6 +80654,23 @@
     },
     {
       "buildTags": [],
+      "carId": "1997-mitsubishi-gto",
+      "categories": [],
+      "class": "B",
+      "drivetrain": "AWD",
+      "id": "nc-e940b3ac82",
+      "name": "amanda",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "razkinzmango"
+    },
+    {
+      "buildTags": [],
       "carId": "1989-volkswagen-rallye-golf",
       "categories": [
         "meta"
@@ -80886,26 +80908,6 @@
       "tier": "meta-plus",
       "tierSource": "meta-table",
       "tunerId": "esv-mars"
-    },
-    {
-      "buildTags": [],
-      "carId": "1968-alfa-romeo-33-stradale",
-      "categories": [
-        "meta"
-      ],
-      "class": "S1",
-      "drivetrain": "AWD",
-      "id": "nc-e9da514b3b",
-      "metaRank": 11,
-      "name": "Dirt Sprint Meta Ine 01.4 Clean",
-      "score": 0.55,
-      "sourceIds": [
-        "kleis"
-      ],
-      "surface": "dirt",
-      "tier": "t0.5",
-      "tierSource": "meta-table",
-      "tunerId": "iphanhan"
     },
     {
       "buildTags": [],
@@ -81451,6 +81453,41 @@
       "tier": "meta",
       "tierSource": "meta-table",
       "tunerId": "k1z-bard"
+    },
+    {
+      "buildTags": [],
+      "carId": "1968-alfa-romeo-autodelta-tipo-33-2-daytona",
+      "categories": [
+        "meta"
+      ],
+      "class": "S1",
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "id": "nc-eb43bfb923",
+      "lapRefs": [
+        {
+          "time": "1:00.5",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "“请使用标题含Dirt/CC的调校” 伊根00.5 南岸世界纪录 更多的power 操作上限会更高 越野拉力通用调校",
+      "metaNotesI18n": {
+        "en": "Use the tune with \"Dirt/CC\" in the title. World record at Nangan. More power and a higher ceiling; an all-purpose off-road and rally tune.",
+        "pt-br": "Use a tune com \"Dirt/CC\" no título. Recorde mundial em Nangan. Mais potência e teto mais alto; tune versátil para off-road e rally."
+      },
+      "metaRank": 2,
+      "name": "Strong Dirt/CC Allround Meta+++",
+      "role": "power",
+      "score": 0.685,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "cross-country",
+      "tier": "meta-plus",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "lphanhan"
     },
     {
       "buildTags": [
@@ -85660,26 +85697,6 @@
       "tierSource": "meta-table",
       "tires": "drift",
       "tunerId": "msr-pyke"
-    },
-    {
-      "buildTags": [],
-      "carId": "1999-dodge-viper-gts-acr-forza-edition",
-      "categories": [
-        "meta"
-      ],
-      "class": "S1",
-      "drivetrain": "AWD",
-      "id": "nc-f6fe7581b4",
-      "metaRank": 1,
-      "name": "CC Power Meta 2.1",
-      "score": 0.61,
-      "sourceIds": [
-        "kleis"
-      ],
-      "surface": "cross-country",
-      "tier": "meta-plus",
-      "tierSource": "meta-table",
-      "tunerId": "iphanhan"
     },
     {
       "buildTags": [],
@@ -91346,10 +91363,11 @@
       "metaRank": 26,
       "name": "O M G ? !",
       "role": "power",
-      "score": 0.5,
+      "score": 0.582,
       "shareCode": "136165602",
       "sourceIds": [
-        "fhstats"
+        "fhstats",
+        "kleis"
       ],
       "surface": "cross-country",
       "tier": "t1",
@@ -92261,10 +92279,11 @@
       "metaRank": 7,
       "name": "Dirt Grip Meta 1.3",
       "role": "handling",
-      "score": 0.71,
+      "score": 0.793,
       "shareCode": "148537263",
       "sourceIds": [
-        "fhstats"
+        "fhstats",
+        "kleis"
       ],
       "surface": "dirt",
       "tier": "meta",
@@ -92516,10 +92535,11 @@
       "metaRank": 1,
       "name": "CC Power Meta 2.1",
       "role": "power",
-      "score": 0.684,
+      "score": 0.767,
       "shareCode": "151334885",
       "sourceIds": [
-        "fhstats"
+        "fhstats",
+        "kleis"
       ],
       "surface": "cross-country",
       "tier": "meta-plus",
@@ -95864,10 +95884,11 @@
       "metaRank": 1,
       "name": "S1 Dirt Allround Meta+ (Full Aero)",
       "role": "allround",
-      "score": 0.694,
+      "score": 0.777,
       "shareCode": "215156091",
       "sourceIds": [
-        "fhstats"
+        "fhstats",
+        "kleis"
       ],
       "surface": "dirt",
       "tier": "meta-plus",
@@ -96543,10 +96564,11 @@
         "sourceId": "noa-miyako"
       },
       "role": "allround",
-      "score": 0.616,
+      "score": 0.698,
       "shareCode": "279119210",
       "sourceIds": [
-        "fhstats"
+        "fhstats",
+        "kleis"
       ],
       "surface": "dirt",
       "tier": "t0.5",
@@ -98580,10 +98602,11 @@
       "metaRank": 8,
       "name": "Ine 01.1 Clean Still strong (Meta 1.0)",
       "role": "allround",
-      "score": 0.714,
+      "score": 0.796,
       "shareCode": "508532344",
       "sourceIds": [
-        "fhstats"
+        "fhstats",
+        "kleis"
       ],
       "surface": "dirt",
       "tier": "meta",

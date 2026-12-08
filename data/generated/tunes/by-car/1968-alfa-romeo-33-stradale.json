@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:55:15.630Z",
+  "generatedAt": "2026-12-08T20:31:57.212Z",
   "items": [
     {
       "buildTags": [],
@@ -26,7 +26,7 @@
             "Tuner": "TheDannny",
             "fill": "FF7030A0"
           },
-          "row": 1210,
+          "row": 1217,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -62,7 +62,7 @@
             "Tuner": "Noa Miyako",
             "fill": "FF7030A0"
           },
-          "row": 1208,
+          "row": 1215,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -72,56 +72,6 @@
       "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "noa-miyako"
-    },
-    {
-      "buildTags": [],
-      "carId": "1968-alfa-romeo-33-stradale",
-      "categories": [
-        "meta"
-      ],
-      "class": "S1",
-      "confidence": 0.8,
-      "credited": true,
-      "difficulty": "medium",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-1425971af1",
-      "lapRefs": [
-        {
-          "time": "55.8",
-          "track": "Sunflower"
-        },
-        {
-          "time": "1:01.4",
-          "track": "Ine"
-        },
-        {
-          "time": "59.7",
-          "track": "Taiyaki"
-        }
-      ],
-      "metaNotes": "向日葵55.8 伊根01.4 鲷鱼烧59.7(lphanhan)",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 11,
-      "name": "S1 dirt AWD",
-      "observations": [
-        {
-          "raw": {},
-          "row": 25,
-          "sourceId": "noa-miyako",
-          "tab": "s1-dirt"
-        }
-      ],
-      "role": "allround",
-      "score": 0.61,
-      "surface": "dirt",
-      "tier": "t0.5",
-      "tierSource": "meta-table",
-      "tires": "offroad",
-      "tunerId": "lphanhan"
     },
     {
       "buildTags": [
@@ -151,7 +101,7 @@
             "Tuner": "RazkinzMango",
             "fill": "FFFF0000"
           },
-          "row": 801,
+          "row": 808,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -187,7 +137,7 @@
             "Tuner": "KapienPL",
             "fill": "FFFF0000"
           },
-          "row": 795,
+          "row": 802,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -223,7 +173,7 @@
             "Tuner": "TheDannny",
             "fill": "FFFF0000"
           },
-          "row": 798,
+          "row": 805,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -262,7 +212,7 @@
             "Tuner": "K1Z Jumpy",
             "fill": "FFFF0000"
           },
-          "row": 800,
+          "row": 807,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -272,6 +222,65 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "k1z-jumpy"
+    },
+    {
+      "buildTags": [],
+      "carId": "1968-alfa-romeo-33-stradale",
+      "categories": [
+        "meta"
+      ],
+      "class": "S1",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "id": "nc-7303cb5e47",
+      "lapRefs": [
+        {
+          "time": "55.8",
+          "track": "Sunflower"
+        },
+        {
+          "time": "1:01.4",
+          "track": "Ine"
+        },
+        {
+          "time": "59.7",
+          "track": "Taiyaki"
+        }
+      ],
+      "metaNotes": "向日葵55.8 伊根01.4 鲷鱼烧59.7(lphanhan)",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 11,
+      "name": "Dirt Sprint Meta Ine 01.4 Clean",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1968 Alfa Romeo 33 Stradale",
+            "Comment": "",
+            "Design": "WATERMELON",
+            "Designer": "Pheori",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "Dirt Sprint Meta Ine 01.4 Clean",
+            "Tuner": "lphanhan",
+            "fill": "FF7030A0"
+          },
+          "row": 1213,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "role": "allround",
+      "score": 0.61,
+      "surface": "dirt",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "lphanhan"
     },
     {
       "buildTags": [],
@@ -298,7 +307,7 @@
             "Tuner": "SR1 Rain",
             "fill": "FF7030A0"
           },
-          "row": 1209,
+          "row": 1216,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -413,7 +422,7 @@
             "Tuner": "KapienPL",
             "fill": "FF7030A0"
           },
-          "row": 1207,
+          "row": 1214,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -452,7 +461,7 @@
             "Tuner": "F1R Kilian",
             "fill": "FFFF0000"
           },
-          "row": 799,
+          "row": 806,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -462,42 +471,6 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "f1r-kilian"
-    },
-    {
-      "buildTags": [],
-      "carId": "1968-alfa-romeo-33-stradale",
-      "categories": [
-        "meta"
-      ],
-      "class": "S1",
-      "confidence": 0.8,
-      "drivetrain": "AWD",
-      "id": "nc-e9da514b3b",
-      "metaRank": 11,
-      "name": "Dirt Sprint Meta Ine 01.4 Clean",
-      "observations": [
-        {
-          "raw": {
-            "Car": "1968 Alfa Romeo 33 Stradale",
-            "Comment": "",
-            "Design": "WATERMELON",
-            "Designer": "Pheori",
-            "Drivetrain": "AWD",
-            "Terrain": "Dirt/CC",
-            "Tune": "Dirt Sprint Meta Ine 01.4 Clean",
-            "Tuner": "Iphanhan",
-            "fill": "FF7030A0"
-          },
-          "row": 1206,
-          "sourceId": "kleis",
-          "tab": "fh6"
-        }
-      ],
-      "score": 0.55,
-      "surface": "dirt",
-      "tier": "t0.5",
-      "tierSource": "meta-table",
-      "tunerId": "iphanhan"
     },
     {
       "buildTags": [],
@@ -524,7 +497,7 @@
             "Tuner": "SlowBakedPanda",
             "fill": "FFFF0000"
           },
-          "row": 797,
+          "row": 804,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -595,7 +568,7 @@
             "Tuner": "Noa Miyako",
             "fill": "FFFF0000"
           },
-          "row": 796,
+          "row": 803,
           "sourceId": "kleis",
           "tab": "fh6"
         }

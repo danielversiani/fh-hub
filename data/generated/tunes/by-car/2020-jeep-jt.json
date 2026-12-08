@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:55:15.630Z",
+  "generatedAt": "2026-12-08T20:31:57.212Z",
   "items": [
     {
       "buildTags": [],
@@ -175,39 +175,6 @@
       "tunerId": "caigou-yyy"
     },
     {
-      "buildTags": [],
-      "carId": "2020-jeep-jt",
-      "categories": [],
-      "class": "B",
-      "confidence": 0.35,
-      "drivetrain": "AWD",
-      "id": "nc-92707e8ee7",
-      "name": "O M G ? !",
-      "observations": [
-        {
-          "raw": {
-            "Car": "2020 Jeep JT",
-            "Comment": "",
-            "Design": "ROCK JOCK GLADIATOR",
-            "Designer": "EaglezRock",
-            "Drivetrain": "AWD",
-            "Terrain": "Dirt/CC",
-            "Tune": "O M G ? !",
-            "Tuner": "Iphanhan",
-            "fill": "FFED7D31"
-          },
-          "row": 405,
-          "sourceId": "kleis",
-          "tab": "fh6"
-        }
-      ],
-      "score": 0.474,
-      "surface": null,
-      "tier": "t3",
-      "tierSource": "default",
-      "tunerId": "iphanhan"
-    },
-    {
       "buildTags": [
         "powerbuild"
       ],
@@ -310,10 +277,26 @@
           "row": 223,
           "sourceId": "fhstats",
           "tab": "online"
+        },
+        {
+          "raw": {
+            "Car": "2020 Jeep JT",
+            "Comment": "",
+            "Design": "ROCK JOCK GLADIATOR",
+            "Designer": "EaglezRock",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "O M G ? !",
+            "Tuner": "lphanhan",
+            "fill": "FFED7D31"
+          },
+          "row": 405,
+          "sourceId": "kleis",
+          "tab": "fh6"
         }
       ],
       "role": "power",
-      "score": 0.5,
+      "score": 0.582,
       "shareCode": "136165602",
       "surface": "cross-country",
       "tier": "t1",

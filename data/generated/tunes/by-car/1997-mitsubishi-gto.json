@@ -1,6 +1,41 @@
 {
-  "generatedAt": "2026-12-06T08:54:01.413Z",
+  "generatedAt": "2026-12-08T20:31:57.212Z",
   "items": [
+    {
+      "buildTags": [
+        "stock-look"
+      ],
+      "carId": "1997-mitsubishi-gto",
+      "categories": [],
+      "class": "B",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-8383817dc1",
+      "name": "LFA Stock Look Road Allround T1+ Shirakawa 05.6 A/M",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1997 Mitsubishi GTO",
+            "Comment": "",
+            "Design": "IMPORT TUNER TOKYO",
+            "Designer": "GusTaveau3107",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "LFA Stock Look Road Allround T1+ Shirakawa 05.6 A/M",
+            "Tuner": "ZVTCJAU",
+            "fill": "FFED7D31"
+          },
+          "row": 482,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "zvtcjau"
+    },
     {
       "buildTags": [],
       "carId": "1997-mitsubishi-gto",
@@ -51,6 +86,75 @@
       ],
       "class": "A",
       "confidence": 0.8,
+      "drivetrain": "AWD",
+      "id": "nc-8e1bedbc9c",
+      "metaRank": 129,
+      "name": "a road (lfa engine)",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1997 Mitsubishi GTO",
+            "Comment": "",
+            "Design": "SUPER TAIKYU GT2",
+            "Designer": "X30 Neo",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "a road (lfa engine)",
+            "Tuner": "KorbenDallas709",
+            "fill": "FFFF0000"
+          },
+          "row": 2495,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.475,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tunerId": "korbendallas709"
+    },
+    {
+      "buildTags": [],
+      "carId": "1997-mitsubishi-gto",
+      "categories": [],
+      "class": "A",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-d0fb028c54",
+      "name": "Dirty GTO LFA Buff",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1997 Mitsubishi GTO",
+            "Comment": "",
+            "Design": "GTO",
+            "Designer": "Kapris",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "Dirty GTO LFA Buff",
+            "Tuner": "Cast Haste",
+            "fill": "FFFF0000"
+          },
+          "row": 2494,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": null,
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "cast-haste"
+    },
+    {
+      "buildTags": [],
+      "carId": "1997-mitsubishi-gto",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
       "credited": true,
       "difficulty": "medium",
       "drivetrain": "AWD",
@@ -84,6 +188,39 @@
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "noa-seako"
+    },
+    {
+      "buildTags": [],
+      "carId": "1997-mitsubishi-gto",
+      "categories": [],
+      "class": "B",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-e940b3ac82",
+      "name": "amanda",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1997 Mitsubishi GTO",
+            "Comment": "",
+            "Design": "2 FAST 2 FURIOUS",
+            "Designer": "RageXP3",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "amanda",
+            "Tuner": "RazkinzMango",
+            "fill": "FFED7D31"
+          },
+          "row": 483,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "razkinzmango"
     }
   ],
   "schemaVersion": 1

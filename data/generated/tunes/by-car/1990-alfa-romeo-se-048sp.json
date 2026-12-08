@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:55:15.630Z",
+  "generatedAt": "2026-12-08T20:31:57.212Z",
   "items": [
     {
       "buildTags": [
@@ -28,7 +28,7 @@
             "Tuner": "DRX Q3",
             "fill": "FF0070C0"
           },
-          "row": 1213,
+          "row": 1220,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -64,7 +64,7 @@
             "Tuner": "NDL Samu",
             "fill": "FFFF00FF"
           },
-          "row": 1221,
+          "row": 1228,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -97,7 +97,7 @@
             "Tuner": "SR1 Rain",
             "fill": "FF0070C0"
           },
-          "row": 1212,
+          "row": 1219,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -133,7 +133,7 @@
             "Tuner": "SR1 Rain",
             "fill": "FF0070C0"
           },
-          "row": 1218,
+          "row": 1225,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -169,7 +169,7 @@
             "Tuner": "TheDannny",
             "fill": "FFFF00FF"
           },
-          "row": 1222,
+          "row": 1229,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -202,7 +202,7 @@
             "Tuner": "KapienPL",
             "fill": "FF0070C0"
           },
-          "row": 1211,
+          "row": 1218,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -238,7 +238,7 @@
             "Tuner": "x R A P 7 U R 3 x",
             "fill": "FF0070C0"
           },
-          "row": 1220,
+          "row": 1227,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -324,8 +324,21 @@
       ],
       "class": "S2",
       "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
       "drivetrain": "AWD",
-      "id": "nc-ad31046fea",
+      "id": "nc-b4d2e0021f",
+      "lapRefs": [
+        {
+          "time": "47.3",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "3.1G 普通全热熔更均衡 白川47.3",
+      "metaNotesI18n": {
+        "en": "3.1 version: regular slicks, more balanced.",
+        "pt-br": "Versão 3.1: slicks comuns, mais equilibrada."
+      },
       "metaRank": 5,
       "name": "S2 Road Allround Meta+",
       "observations": [
@@ -338,19 +351,21 @@
             "Drivetrain": "AWD",
             "Terrain": "Road",
             "Tune": "S2 Road Allround Meta+",
-            "Tuner": "Iphanhan",
+            "Tuner": "lphanhan",
             "fill": "FF0070C0"
           },
-          "row": 1215,
+          "row": 1222,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.646,
+      "role": "allround",
+      "score": 0.713,
       "surface": "road",
       "tier": "meta",
       "tierSource": "meta-table",
-      "tunerId": "iphanhan"
+      "tires": "slick",
+      "tunerId": "lphanhan"
     },
     {
       "buildTags": [],
@@ -377,7 +392,7 @@
             "Tuner": "Inayamei",
             "fill": "FF0070C0"
           },
-          "row": 1214,
+          "row": 1221,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -413,7 +428,7 @@
             "Tuner": "TheDannny",
             "fill": "FF0070C0"
           },
-          "row": 1219,
+          "row": 1226,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -423,48 +438,6 @@
       "tier": "meta",
       "tierSource": "meta-table",
       "tunerId": "thedannny"
-    },
-    {
-      "buildTags": [],
-      "carId": "1990-alfa-romeo-se-048sp",
-      "categories": [
-        "meta"
-      ],
-      "class": "S2",
-      "confidence": 0.8,
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-cca12cf1c5",
-      "lapRefs": [
-        {
-          "time": "47.3",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "3.1G 普通全热熔更均衡 白川47.3",
-      "metaNotesI18n": {
-        "en": "3.1 version: regular slicks, more balanced.",
-        "pt-br": "Versão 3.1: slicks comuns, mais equilibrada."
-      },
-      "metaRank": 5,
-      "name": "S2 road AWD",
-      "observations": [
-        {
-          "raw": {},
-          "row": 12,
-          "sourceId": "noa-miyako",
-          "tab": "s2-road"
-        }
-      ],
-      "role": "allround",
-      "score": 0.713,
-      "surface": "road",
-      "tier": "meta",
-      "tierSource": "meta-table",
-      "tires": "slick",
-      "tunerId": "lphanhan"
     },
     {
       "buildTags": [],
@@ -540,7 +513,7 @@
             "Tuner": "Noa Miyako",
             "fill": "FF0070C0"
           },
-          "row": 1217,
+          "row": 1224,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -578,7 +551,7 @@
             "Tuner": "K1Z Jumpy",
             "fill": "FF0070C0"
           },
-          "row": 1216,
+          "row": 1223,
           "sourceId": "kleis",
           "tab": "fh6"
         }

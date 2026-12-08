@@ -1,47 +1,122 @@
 {
-  "generatedAt": "2026-12-07T22:55:15.630Z",
+  "generatedAt": "2026-12-08T20:31:57.212Z",
   "items": [
+    {
+      "buildTags": [],
+      "carId": "1954-mercedes-benz-300-sl-coupe",
+      "categories": [],
+      "class": "B",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-0caa86a5cb",
+      "name": "B Dirt Meta - Very Strong All-Around",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1954 Mercedes-Benz 300 SL Coupé",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "B Dirt Meta - Very Strong All-Around",
+            "Tuner": "Falken JP",
+            "fill": "FFED7D31"
+          },
+          "row": 455,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "falken-jp"
+    },
+    {
+      "buildTags": [],
+      "carId": "1954-mercedes-benz-300-sl-coupe",
+      "categories": [],
+      "class": "A",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-272bef6db0",
+      "name": "Ine 05.6Rewind/05.9Clean Well-Balanced",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1954 Mercedes-Benz 300 SL Coupé",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "Ine 05.6Rewind/05.9Clean Well-Balanced",
+            "Tuner": "lphanhan",
+            "fill": "FFFF0000"
+          },
+          "row": 2416,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": null,
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "lphanhan"
+    },
     {
       "buildTags": [],
       "carId": "1954-mercedes-benz-300-sl-coupe",
       "categories": [
         "off-meta"
       ],
-      "class": "A",
+      "class": "B",
       "confidence": 0.8,
       "credited": true,
       "difficulty": "very-easy",
       "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-035b92b27d",
+      "id": "nc-6aa911a2e4",
       "lapRefs": [
         {
-          "time": "1:05.6",
-          "track": "Ine"
+          "time": "1:05.8",
+          "track": "Shirakawa"
         }
       ],
-      "metaNotes": "伊根1:05.6极限 干净05.9 操控还可以 比较均衡 刹车有点立正",
+      "metaNotes": "白川1:05.8",
       "metaNotesI18n": {
-        "en": "Decent handling, well balanced; the brakes make it stand up a little.",
-        "pt-br": "Curvas razoáveis, bem equilibrado; o freio trava um pouco o carro."
+        "en": "",
+        "pt-br": ""
       },
-      "metaRank": 49,
-      "name": "A dirt AWD",
+      "metaRank": 63,
+      "name": "B Road Allround Strong Shirakawa 1:05.8",
       "observations": [
         {
-          "raw": {},
-          "row": 102,
-          "sourceId": "noa-miyako",
-          "tab": "a-dirt"
+          "raw": {
+            "Car": "1954 Mercedes-Benz 300 SL Coupé",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "B Road Allround Strong Shirakawa 1:05.8",
+            "Tuner": "Noa Miyako",
+            "fill": "FFED7D31"
+          },
+          "row": 458,
+          "sourceId": "kleis",
+          "tab": "fh6"
         }
       ],
       "role": "allround",
       "score": 0.62,
-      "surface": "dirt",
+      "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
-      "tires": "offroad",
-      "tunerId": "lphanhan"
+      "tires": "rally",
+      "tunerId": "noa-miyako"
     },
     {
       "buildTags": [],
@@ -65,7 +140,7 @@
             "Tuner": "SR1 Rain",
             "fill": "FFED7D31"
           },
-          "row": 455,
+          "row": 456,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -75,6 +150,72 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "sr1-rain"
+    },
+    {
+      "buildTags": [],
+      "carId": "1954-mercedes-benz-300-sl-coupe",
+      "categories": [],
+      "class": "A",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-93b1e308bc",
+      "name": "we love classics in the mud",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1954 Mercedes-Benz 300 SL Coupé",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "we love classics in the mud",
+            "Tuner": "LetzeLU",
+            "fill": "FFFF0000"
+          },
+          "row": 2417,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": null,
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "letzelu"
+    },
+    {
+      "buildTags": [],
+      "carId": "1954-mercedes-benz-300-sl-coupe",
+      "categories": [],
+      "class": "B",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-b59a65eb36",
+      "name": "NEW B Dirt META E36 Centri (1:03.4 Sunflower)",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1954 Mercedes-Benz 300 SL Coupé",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "NEW B Dirt META E36 Centri (1:03.4 Sunflower)",
+            "Tuner": "TheDannny",
+            "fill": "FFED7D31"
+          },
+          "row": 457,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "thedannny"
     },
     {
       "buildTags": [],
@@ -101,7 +242,7 @@
             "Tuner": "SR1 Rain",
             "fill": "FFFF0000"
           },
-          "row": 2409,
+          "row": 2418,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -120,39 +261,33 @@
       ],
       "class": "B",
       "confidence": 0.8,
-      "credited": true,
-      "difficulty": "very-easy",
       "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-cafdf7d121",
-      "lapRefs": [
-        {
-          "time": "1:05.8",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川1:05.8",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
+      "id": "nc-cacd6b70a0",
       "metaRank": 63,
-      "name": "B road AWD",
+      "name": "3.2I6 Road Sprint T2+ Shirakawa 06.6 A/M",
       "observations": [
         {
-          "raw": {},
-          "row": 130,
-          "sourceId": "noa-miyako",
-          "tab": "b-road"
+          "raw": {
+            "Car": "1954 Mercedes-Benz 300 SL Coupé",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "3.2I6 Road Sprint T2+ Shirakawa 06.6 A/M",
+            "Tuner": "ZVTCJAU",
+            "fill": "FFED7D31"
+          },
+          "row": 459,
+          "sourceId": "kleis",
+          "tab": "fh6"
         }
       ],
-      "role": "allround",
-      "score": 0.62,
+      "score": 0.571,
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "noa-miyako"
+      "tunerId": "zvtcjau"
     },
     {
       "buildTags": [],

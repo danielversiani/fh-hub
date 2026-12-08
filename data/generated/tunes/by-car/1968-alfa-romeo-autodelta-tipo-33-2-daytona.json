@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:55:15.630Z",
+  "generatedAt": "2026-12-08T20:31:57.212Z",
   "items": [
     {
       "buildTags": [
@@ -29,7 +29,7 @@
             "Tuner": "RazkinzMango",
             "fill": "FFFF0000"
           },
-          "row": 794,
+          "row": 801,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -39,48 +39,6 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "razkinzmango"
-    },
-    {
-      "buildTags": [],
-      "carId": "1968-alfa-romeo-autodelta-tipo-33-2-daytona",
-      "categories": [
-        "meta"
-      ],
-      "class": "S1",
-      "confidence": 0.8,
-      "credited": true,
-      "difficulty": "medium",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-0f72bbb0ef",
-      "lapRefs": [
-        {
-          "time": "1:00.5",
-          "track": "Ine"
-        }
-      ],
-      "metaNotes": "“请使用标题含Dirt/CC的调校” 伊根00.5 南岸世界纪录 更多的power 操作上限会更高 越野拉力通用调校",
-      "metaNotesI18n": {
-        "en": "Use the tune with \"Dirt/CC\" in the title. World record at Nangan. More power and a higher ceiling; an all-purpose off-road and rally tune.",
-        "pt-br": "Use a tune com \"Dirt/CC\" no título. Recorde mundial em Nangan. Mais potência e teto mais alto; tune versátil para off-road e rally."
-      },
-      "metaRank": 2,
-      "name": "S1 cross-country AWD",
-      "observations": [
-        {
-          "raw": {},
-          "row": 5,
-          "sourceId": "noa-miyako",
-          "tab": "s1-cross-country"
-        }
-      ],
-      "role": "power",
-      "score": 0.685,
-      "surface": "cross-country",
-      "tier": "meta-plus",
-      "tierSource": "meta-table",
-      "tires": "offroad",
-      "tunerId": "lphanhan"
     },
     {
       "buildTags": [],
@@ -124,7 +82,7 @@
             "Tuner": "LetzeLU",
             "fill": "FF7030A0"
           },
-          "row": 1203,
+          "row": 1210,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -252,7 +210,7 @@
             "Tuner": "GamerLogicFTW",
             "fill": "FF7030A0"
           },
-          "row": 1195,
+          "row": 1202,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -310,44 +268,6 @@
       "tunerId": "msr-sam"
     },
     {
-      "buildTags": [
-        "full-aero"
-      ],
-      "carId": "1968-alfa-romeo-autodelta-tipo-33-2-daytona",
-      "categories": [
-        "meta"
-      ],
-      "class": "S1",
-      "confidence": 0.8,
-      "drivetrain": "AWD",
-      "id": "nc-4f90f2e47b",
-      "metaRank": 1,
-      "name": "S1 Dirt Allround Meta+(Full Aero)",
-      "observations": [
-        {
-          "raw": {
-            "Car": "1968 Alfa Romeo Autodelta Tipo 33/2 Daytona",
-            "Comment": "",
-            "Design": "",
-            "Designer": "",
-            "Drivetrain": "AWD",
-            "Terrain": "Dirt/CC",
-            "Tune": "S1 Dirt Allround Meta+(Full Aero)",
-            "Tuner": "Iphanhan",
-            "fill": "FF7030A0"
-          },
-          "row": 1197,
-          "sourceId": "kleis",
-          "tab": "fh6"
-        }
-      ],
-      "score": 0.61,
-      "surface": "dirt",
-      "tier": "meta-plus",
-      "tierSource": "meta-table",
-      "tunerId": "iphanhan"
-    },
-    {
       "buildTags": [],
       "carId": "1968-alfa-romeo-autodelta-tipo-33-2-daytona",
       "categories": [
@@ -372,7 +292,7 @@
             "Tuner": "K1Z Bard",
             "fill": "FFFF0000"
           },
-          "row": 790,
+          "row": 797,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -411,7 +331,7 @@
             "Tuner": "DRX Q3",
             "fill": "FFFF0000"
           },
-          "row": 791,
+          "row": 798,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -447,7 +367,7 @@
             "Tuner": "ZVTCJAU",
             "fill": "FF7030A0"
           },
-          "row": 1201,
+          "row": 1208,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -483,7 +403,7 @@
             "Tuner": "Air Jerden",
             "fill": "FF7030A0"
           },
-          "row": 1202,
+          "row": 1209,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -519,7 +439,7 @@
             "Tuner": "TheDannny",
             "fill": "FF7030A0"
           },
-          "row": 1200,
+          "row": 1207,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -529,42 +449,6 @@
       "tier": "meta-plus",
       "tierSource": "meta-table",
       "tunerId": "thedannny"
-    },
-    {
-      "buildTags": [],
-      "carId": "1968-alfa-romeo-autodelta-tipo-33-2-daytona",
-      "categories": [
-        "meta"
-      ],
-      "class": "S1",
-      "confidence": 0.8,
-      "drivetrain": "AWD",
-      "id": "nc-a8939a997c",
-      "metaRank": 2,
-      "name": "Strong Dirt/CC Allround Meta+++",
-      "observations": [
-        {
-          "raw": {
-            "Car": "1968 Alfa Romeo Autodelta Tipo 33/2 Daytona",
-            "Comment": "",
-            "Design": "",
-            "Designer": "",
-            "Drivetrain": "AWD",
-            "Terrain": "Dirt/CC",
-            "Tune": "Strong Dirt/CC Allround Meta+++",
-            "Tuner": "Iphanhan",
-            "fill": "FF7030A0"
-          },
-          "row": 1196,
-          "sourceId": "kleis",
-          "tab": "fh6"
-        }
-      ],
-      "score": 0.61,
-      "surface": "cross-country",
-      "tier": "meta-plus",
-      "tierSource": "meta-table",
-      "tunerId": "iphanhan"
     },
     {
       "buildTags": [],
@@ -633,7 +517,7 @@
             "Tuner": "SR1 Rain",
             "fill": "FF7030A0"
           },
-          "row": 1199,
+          "row": 1206,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -672,7 +556,7 @@
             "Tuner": "K1Z Bard",
             "fill": "FFFF0000"
           },
-          "row": 793,
+          "row": 800,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -710,7 +594,7 @@
             "Tuner": "zombiejesus52",
             "fill": "FF7030A0"
           },
-          "row": 1205,
+          "row": 1212,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -749,7 +633,7 @@
             "Tuner": "GamerLogicFTW",
             "fill": "FFFF0000"
           },
-          "row": 792,
+          "row": 799,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -802,7 +686,7 @@
             "Tuner": "LetzeLU",
             "fill": "FF7030A0"
           },
-          "row": 1204,
+          "row": 1211,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -840,7 +724,7 @@
             "Tuner": "TheDannny",
             "fill": "FFFF0000"
           },
-          "row": 789,
+          "row": 796,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -850,6 +734,57 @@
       "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "thedannny"
+    },
+    {
+      "buildTags": [],
+      "carId": "1968-alfa-romeo-autodelta-tipo-33-2-daytona",
+      "categories": [
+        "meta"
+      ],
+      "class": "S1",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "id": "nc-eb43bfb923",
+      "lapRefs": [
+        {
+          "time": "1:00.5",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "“请使用标题含Dirt/CC的调校” 伊根00.5 南岸世界纪录 更多的power 操作上限会更高 越野拉力通用调校",
+      "metaNotesI18n": {
+        "en": "Use the tune with \"Dirt/CC\" in the title. World record at Nangan. More power and a higher ceiling; an all-purpose off-road and rally tune.",
+        "pt-br": "Use a tune com \"Dirt/CC\" no título. Recorde mundial em Nangan. Mais potência e teto mais alto; tune versátil para off-road e rally."
+      },
+      "metaRank": 2,
+      "name": "Strong Dirt/CC Allround Meta+++",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1968 Alfa Romeo Autodelta Tipo 33/2 Daytona",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "Strong Dirt/CC Allround Meta+++",
+            "Tuner": "lphanhan",
+            "fill": "FF7030A0"
+          },
+          "row": 1203,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "role": "power",
+      "score": 0.685,
+      "surface": "cross-country",
+      "tier": "meta-plus",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "lphanhan"
     },
     {
       "buildTags": [
@@ -879,10 +814,26 @@
           "row": 93,
           "sourceId": "fhstats",
           "tab": "online"
+        },
+        {
+          "raw": {
+            "Car": "1968 Alfa Romeo Autodelta Tipo 33/2 Daytona",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "S1 Dirt Allround Meta+(Full Aero)",
+            "Tuner": "lphanhan",
+            "fill": "FF7030A0"
+          },
+          "row": 1204,
+          "sourceId": "kleis",
+          "tab": "fh6"
         }
       ],
       "role": "allround",
-      "score": 0.694,
+      "score": 0.777,
       "shareCode": "215156091",
       "surface": "dirt",
       "tier": "meta-plus",
@@ -922,7 +873,7 @@
             "Tuner": "Rocklxd",
             "fill": "FF7030A0"
           },
-          "row": 1198,
+          "row": 1205,
           "sourceId": "kleis",
           "tab": "fh6"
         }

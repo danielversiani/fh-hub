@@ -1,0 +1,76 @@
+{
+  "generatedAt": "2026-12-08T20:31:57.212Z",
+  "items": [
+    {
+      "buildTags": [
+        "purist"
+      ],
+      "carId": "1992-mitsubishi-galant-vr-4",
+      "categories": [
+        "purist"
+      ],
+      "class": "A",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-792bddbe86",
+      "name": "Purist",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1992 Mitsubishi Galant VR-4",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "Purist",
+            "Tuner": "K1Z Suimin",
+            "fill": "FFFF0000"
+          },
+          "row": 2487,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "k1z-suimin"
+    },
+    {
+      "buildTags": [],
+      "carId": "1992-mitsubishi-galant-vr-4",
+      "categories": [],
+      "class": "B",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-855222f12b",
+      "name": "4G63 WRC Dirt Allround T2 Sunflower 04.7 A/M",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1992 Mitsubishi Galant VR-4",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "4G63 WRC Dirt Allround T2 Sunflower 04.7 A/M",
+            "Tuner": "ZVTCJAU",
+            "fill": "FFED7D31"
+          },
+          "row": 476,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "zvtcjau"
+    }
+  ],
+  "schemaVersion": 1
+}

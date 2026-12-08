@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:55:15.630Z",
+  "generatedAt": "2026-12-08T20:31:57.212Z",
   "items": [
     {
       "buildTags": [],
@@ -8,8 +8,8 @@
       "class": "S1",
       "confidence": 0.35,
       "drivetrain": "AWD",
-      "id": "nc-27aa99389d",
-      "name": "Strong S1 Dirt",
+      "id": "nc-18fd30c242",
+      "name": "Super Dirt Rocket T1.5 Sunflower 56.4 A/M",
       "observations": [
         {
           "raw": {
@@ -19,11 +19,11 @@
             "Designer": "",
             "Drivetrain": "AWD",
             "Terrain": "Dirt/CC",
-            "Tune": "Strong S1 Dirt",
-            "Tuner": "SR1 Rain",
+            "Tune": "Super Dirt Rocket T1.5 Sunflower 56.4 A/M",
+            "Tuner": "ZVTCJAU",
             "fill": "FF7030A0"
           },
-          "row": 2413,
+          "row": 2423,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -32,7 +32,7 @@
       "surface": "dirt",
       "tier": "t3",
       "tierSource": "default",
-      "tunerId": "sr1-rain"
+      "tunerId": "zvtcjau"
     },
     {
       "buildTags": [],
@@ -59,7 +59,7 @@
             "Tuner": "SR1 Rain",
             "fill": "FFFF0000"
           },
-          "row": 2411,
+          "row": 2420,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -68,6 +68,39 @@
       "surface": "dirt",
       "tier": "t2",
       "tierSource": "meta-table",
+      "tunerId": "sr1-rain"
+    },
+    {
+      "buildTags": [],
+      "carId": "1955-mercedes-benz-300-slr",
+      "categories": [],
+      "class": "S1",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-962ce1bebc",
+      "name": "S1 Dirt Updated",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1955 Mercedes-Benz 300 SLR",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "S1 Dirt Updated",
+            "Tuner": "SR1 Rain",
+            "fill": "FF7030A0"
+          },
+          "row": 2422,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
       "tunerId": "sr1-rain"
     },
     {
@@ -96,7 +129,7 @@
             "Tuner": "SilvaSUPERBEE",
             "fill": "FFFF0000"
           },
-          "row": 2412,
+          "row": 2421,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -132,7 +165,7 @@
             "Tuner": "KapienPL",
             "fill": "FFFF0000"
           },
-          "row": 2410,
+          "row": 2419,
           "sourceId": "kleis",
           "tab": "fh6"
         }
