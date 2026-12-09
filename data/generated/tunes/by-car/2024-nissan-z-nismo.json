@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T20:31:57.212Z",
+  "generatedAt": "2026-12-09T21:05:04.961Z",
   "items": [
     {
       "buildTags": [],
@@ -236,23 +236,44 @@
         "off-meta"
       ],
       "class": "A",
-      "confidence": 0.8,
+      "confidence": 0.85,
+      "createdAt": "2026-10-06",
+      "difficulty": "easy",
+      "drivetrain": "AWD",
       "id": "sc-137188277",
       "metaRank": 88,
-      "name": "A Allround",
+      "name": "A Road - Very Strong Allround",
       "observations": [
         {
           "raw": {},
           "row": 134,
           "sourceId": "attax-johnson",
           "tab": "horizon-6"
+        },
+        {
+          "raw": {
+            "Date Created": "2026-10-06",
+            "Difficulty": "Easy",
+            "Drivetrain": "AWD",
+            "Manufacturer": "Nissan",
+            "Model/Car": "2024 Z NISMO",
+            "Sharecode": "137 188 277",
+            "Tune Name": "A Road - Very Strong Allround",
+            "Tuner": "K1Z Bard",
+            "Tyre Compound": "Rally"
+          },
+          "row": 17,
+          "sourceId": "forza-paddock",
+          "tab": "a-700-road"
         }
       ],
-      "score": 0.559,
+      "recommended": true,
+      "score": 0.671,
       "shareCode": "137188277",
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
+      "tires": "rally",
       "tunerId": "k1z-bard"
     }
   ],

@@ -1162,6 +1162,99 @@
       {
         "car": {
           "make": "Nissan",
+          "model": "Silvia Spec-R",
+          "text": "2002 Nissan Silvia Spec-R",
+          "year": 2002
+        },
+        "carClass": "A",
+        "createdAt": "2026-12-08",
+        "difficulty": "Medium-Easy",
+        "drivetrain": "AWD",
+        "name": "Removing HICAS fixes Understeer",
+        "raw": {
+          "Date Created": "2026-12-08",
+          "Difficulty": "Medium-Easy",
+          "Drivetrain": "AWD",
+          "Manufacturer": "Nissan",
+          "Model/Car": "2002 Silvia Spec-R",
+          "Sharecode": "116 808 246",
+          "Tune Name": "Removing HICAS fixes Understeer",
+          "Tuner": "MSR Hokaze",
+          "Tyre Compound": "Rally"
+        },
+        "recommended": true,
+        "row": 16,
+        "shareCode": "116 808 246",
+        "surfaceText": "road",
+        "tab": "a-700-road",
+        "tires": "Rally",
+        "tuner": "MSR Hokaze"
+      },
+      {
+        "car": {
+          "make": "Nissan",
+          "model": "Z NISMO",
+          "text": "2024 Nissan Z NISMO",
+          "year": 2024
+        },
+        "carClass": "A",
+        "createdAt": "2026-10-06",
+        "difficulty": "Easy",
+        "drivetrain": "AWD",
+        "name": "A Road - Very Strong Allround",
+        "raw": {
+          "Date Created": "2026-10-06",
+          "Difficulty": "Easy",
+          "Drivetrain": "AWD",
+          "Manufacturer": "Nissan",
+          "Model/Car": "2024 Z NISMO",
+          "Sharecode": "137 188 277",
+          "Tune Name": "A Road - Very Strong Allround",
+          "Tuner": "K1Z Bard",
+          "Tyre Compound": "Rally"
+        },
+        "recommended": true,
+        "row": 17,
+        "shareCode": "137 188 277",
+        "surfaceText": "road",
+        "tab": "a-700-road",
+        "tires": "Rally",
+        "tuner": "K1Z Bard"
+      },
+      {
+        "car": {
+          "make": "BMW",
+          "model": "M3",
+          "text": "1997 BMW M3",
+          "year": 1997
+        },
+        "carClass": "A",
+        "createdAt": "2026-12-08",
+        "difficulty": "Easy",
+        "drivetrain": "AWD",
+        "name": "Reapz Spec",
+        "raw": {
+          "Date Created": "2026-12-08",
+          "Difficulty": "Easy",
+          "Drivetrain": "AWD",
+          "Manufacturer": "BMW",
+          "Model/Car": "1997 M3",
+          "Sharecode": "131 476 175",
+          "Tune Name": "Reapz Spec",
+          "Tuner": "Reapz M3",
+          "Tyre Compound": "Rally"
+        },
+        "recommended": true,
+        "row": 18,
+        "shareCode": "131 476 175",
+        "surfaceText": "road",
+        "tab": "a-700-road",
+        "tires": "Rally",
+        "tuner": "Reapz M3"
+      },
+      {
+        "car": {
+          "make": "Nissan",
           "model": "Silvia K's",
           "text": "1989 Nissan Silvia K's",
           "year": 1989
@@ -1286,7 +1379,7 @@
     ],
     "warnings": []
   },
-  "records": 41,
+  "records": 44,
   "schemaVersion": 1,
   "sourceId": "forza-paddock"
 }

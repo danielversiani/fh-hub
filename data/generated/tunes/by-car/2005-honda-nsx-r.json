@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T20:31:57.212Z",
+  "generatedAt": "2026-12-09T21:05:04.961Z",
   "items": [
     {
       "buildTags": [
@@ -11,7 +11,7 @@
         "purist"
       ],
       "class": "A",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "RWD",
       "id": "nc-0d0af7796d",
       "metaRank": 24,
@@ -34,7 +34,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.616,
+      "score": 0.629,
       "surface": "road",
       "tier": "t0.5",
       "tierSource": "meta-table",
@@ -47,7 +47,49 @@
         "meta"
       ],
       "class": "A",
-      "confidence": 0.8,
+      "confidence": 0.95,
+      "drivetrain": "AWD",
+      "engine": "3.2L I6 + Centri",
+      "id": "nc-3bde1d49c3",
+      "metaRank": 24,
+      "name": "Road Allround 59.5 Shira Clean",
+      "observations": [
+        {
+          "raw": {
+            "Aero": "FA",
+            "Build": "Balanced",
+            "Car": "Honda NSX-R 05'",
+            "Difficulty": "Very Easy",
+            "Driver": "LetzeLU",
+            "Drivetrain": "AWD",
+            "Engine": "3.2L I6 + Centri",
+            "Laptime": "0:59.594",
+            "Notes": "",
+            "Tier": "Offmeta < 1:00.5",
+            "Tires": "Rally",
+            "Tune": "LetzeLU",
+            "Tune Name": "Road Allround 59.5 Shira Clean"
+          },
+          "row": 10,
+          "sourceId": "letzelu-shirakawa",
+          "tab": "a700"
+        }
+      ],
+      "score": 0.647,
+      "surface": "road",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "letzelu"
+    },
+    {
+      "buildTags": [],
+      "carId": "2005-honda-nsx-r",
+      "categories": [
+        "meta"
+      ],
+      "class": "A",
+      "confidence": 0.95,
       "credited": true,
       "difficulty": "very-easy",
       "drivetrain": "AWD",
@@ -75,7 +117,7 @@
         }
       ],
       "role": "allround",
-      "score": 0.676,
+      "score": 0.68,
       "surface": "road",
       "tier": "t0.5",
       "tierSource": "meta-table",
@@ -126,7 +168,7 @@
         "meta"
       ],
       "class": "A",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "credited": true,
       "difficulty": "very-easy",
       "drivetrain": "AWD",
@@ -154,7 +196,7 @@
         }
       ],
       "role": "allround",
-      "score": 0.676,
+      "score": 0.68,
       "surface": "road",
       "tier": "t0.5",
       "tierSource": "meta-table",
@@ -171,7 +213,7 @@
         "purist"
       ],
       "class": "A",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "RWD",
       "id": "nc-9f16fa8cbb",
       "metaRank": 24,
@@ -194,7 +236,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.616,
+      "score": 0.629,
       "surface": "road",
       "tier": "t0.5",
       "tierSource": "meta-table",
@@ -248,7 +290,7 @@
         "purist"
       ],
       "class": "A",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "RWD",
       "id": "nc-aff886f0a8",
       "metaRank": 24,
@@ -271,7 +313,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.616,
+      "score": 0.629,
       "surface": "road",
       "tier": "t0.5",
       "tierSource": "meta-table",
@@ -287,7 +329,7 @@
         "purist"
       ],
       "class": "A",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "drivetrain": "RWD",
       "id": "nc-f5a3bea639",
       "metaRank": 24,
@@ -310,7 +352,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.616,
+      "score": 0.629,
       "surface": "road",
       "tier": "t0.5",
       "tierSource": "meta-table",
@@ -323,7 +365,7 @@
         "meta"
       ],
       "class": "A",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "id": "sc-110890238",
       "metaRank": 24,
       "name": "A Allround",
@@ -335,7 +377,7 @@
           "tab": "horizon-6"
         }
       ],
-      "score": 0.604,
+      "score": 0.647,
       "shareCode": "110890238",
       "surface": "road",
       "tier": "t0.5",
@@ -351,7 +393,7 @@
         "meta"
       ],
       "class": "A",
-      "confidence": 0.85,
+      "confidence": 1,
       "createdAt": "2026-07-01",
       "drivetrain": "AWD",
       "id": "sc-447024784",
@@ -366,7 +408,7 @@
           "tab": "online-picks"
         }
       ],
-      "score": 0.611,
+      "score": 0.623,
       "shareCode": "447024784",
       "surface": "road",
       "tier": "t0.5",

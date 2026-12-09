@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T20:31:57.212Z",
+  "generatedAt": "2026-12-09T21:05:04.961Z",
   "items": [
     {
       "buildTags": [],
@@ -420,6 +420,46 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "grt-nicck"
+    },
+    {
+      "buildTags": [],
+      "carId": "2002-nissan-silvia-spec-r",
+      "categories": [
+        "meta"
+      ],
+      "class": "A",
+      "confidence": 0.85,
+      "createdAt": "2026-12-08",
+      "drivetrain": "AWD",
+      "id": "sc-116808246",
+      "metaRank": 26,
+      "name": "Removing HICAS fixes Understeer",
+      "observations": [
+        {
+          "raw": {
+            "Date Created": "2026-12-08",
+            "Difficulty": "Medium-Easy",
+            "Drivetrain": "AWD",
+            "Manufacturer": "Nissan",
+            "Model/Car": "2002 Silvia Spec-R",
+            "Sharecode": "116 808 246",
+            "Tune Name": "Removing HICAS fixes Understeer",
+            "Tuner": "MSR Hokaze",
+            "Tyre Compound": "Rally"
+          },
+          "row": 16,
+          "sourceId": "forza-paddock",
+          "tab": "a-700-road"
+        }
+      ],
+      "recommended": true,
+      "score": 0.561,
+      "shareCode": "116808246",
+      "surface": "road",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-hokaze"
     },
     {
       "buildTags": [],

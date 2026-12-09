@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:57:48.296Z",
+  "generatedAt": "2026-12-09T21:05:04.961Z",
   "items": [
     {
       "carId": "2001-mitsubishi-lancer-evolution-vi-gsr-tm-edition",
@@ -75,7 +75,7 @@
     {
       "carId": "2005-honda-nsx-r",
       "category": "meta",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "eventId": "s02-winter--championship--retro-rewind",
       "needsGamertagSearch": true,
       "origin": "rules",
@@ -86,9 +86,17 @@
             "source": "noa-miyako",
             "tier": "t0.5"
           }
+        },
+        {
+          "key": "reason.laptime",
+          "params": {
+            "class": "A",
+            "rank": 6,
+            "track": "Shirakawa"
+          }
         }
       ],
-      "score": 0.676,
+      "score": 0.68,
       "seasonId": "s02-winter",
       "tuneId": "nc-4dcc1076b3"
     },
@@ -206,7 +214,7 @@
     {
       "carId": "2005-honda-nsx-r",
       "category": "purist",
-      "confidence": 0.8,
+      "confidence": 0.95,
       "eventId": "s02-winter--championship--retro-rewind",
       "needsGamertagSearch": true,
       "origin": "rules",
@@ -219,10 +227,18 @@
           }
         },
         {
+          "key": "reason.laptime",
+          "params": {
+            "class": "A",
+            "rank": 6,
+            "track": "Shirakawa"
+          }
+        },
+        {
           "key": "reason.purist"
         }
       ],
-      "score": 0.616,
+      "score": 0.629,
       "seasonId": "s02-winter",
       "tuneId": "nc-0d0af7796d"
     },
