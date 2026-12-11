@@ -821,6 +821,97 @@
       },
       {
         "car": {
+          "make": "Mercedes-AMG",
+          "model": "Mercedes-AMG ONE",
+          "text": "2021 Mercedes-AMG Mercedes-AMG ONE",
+          "year": 2021
+        },
+        "carClass": "S1",
+        "createdAt": "2026-12-02",
+        "difficulty": "Very Easy",
+        "drivetrain": "AWD",
+        "name": "Road Handling V8",
+        "raw": {
+          "Date Created": "2026-12-02",
+          "Difficulty": "Very Easy",
+          "Drivetrain": "AWD",
+          "Manufacturer": "Mercedes-AMG",
+          "Model/Car": "2021 Mercedes-AMG ONE",
+          "Sharecode": "143 841 706",
+          "Tune Name": "Road Handling V8",
+          "Tuner": "LetzeLU",
+          "Tyre Compound": "Rally"
+        },
+        "recommended": true,
+        "row": 18,
+        "shareCode": "143 841 706",
+        "surfaceText": "road",
+        "tab": "s1-800-road",
+        "tires": "Rally",
+        "tuner": "LetzeLU"
+      },
+      {
+        "car": {
+          "make": "Porsche",
+          "model": "918 Spyder",
+          "text": "2014 Porsche 918 Spyder",
+          "year": 2014
+        },
+        "carClass": "S1",
+        "createdAt": "2026-12-01",
+        "drivetrain": "AWD",
+        "name": "Road Handling 54.8 Shira Clean (buffed meta)",
+        "raw": {
+          "Date Created": "2026-12-01",
+          "Difficulty": "",
+          "Drivetrain": "AWD",
+          "Manufacturer": "Porsche",
+          "Model/Car": "2014 918 Spyder",
+          "Sharecode": "316 031 945",
+          "Tune Name": "Road Handling 54.8 Shira Clean (buffed meta)",
+          "Tuner": "LetzeLU",
+          "Tyre Compound": "Rally"
+        },
+        "recommended": true,
+        "row": 19,
+        "shareCode": "316 031 945",
+        "surfaceText": "road",
+        "tab": "s1-800-road",
+        "tires": "Rally",
+        "tuner": "LetzeLU"
+      },
+      {
+        "car": {
+          "make": "Porsche",
+          "model": "Cayman GT3 WTAC",
+          "text": "2005 Porsche Cayman GT3 WTAC",
+          "year": 2005
+        },
+        "carClass": "S1",
+        "createdAt": "2026-06-30",
+        "drivetrain": "AWD",
+        "name": "sl road grip",
+        "raw": {
+          "Date Created": "2026-06-30",
+          "Difficulty": "",
+          "Drivetrain": "AWD",
+          "Manufacturer": "Porsche",
+          "Model/Car": "2005 Cayman GT3 WTAC",
+          "Sharecode": "120 019 906",
+          "Tune Name": "sl road grip",
+          "Tuner": "trviis",
+          "Tyre Compound": "Rally"
+        },
+        "recommended": true,
+        "row": 20,
+        "shareCode": "120 019 906",
+        "surfaceText": "road",
+        "tab": "s1-800-road",
+        "tires": "Rally",
+        "tuner": "trviis"
+      },
+      {
+        "car": {
           "make": "Cadillac",
           "model": "ATS-V",
           "text": "2016 Cadillac ATS-V",
@@ -1223,37 +1314,6 @@
       },
       {
         "car": {
-          "make": "BMW",
-          "model": "M3",
-          "text": "1997 BMW M3",
-          "year": 1997
-        },
-        "carClass": "A",
-        "createdAt": "2026-12-08",
-        "difficulty": "Easy",
-        "drivetrain": "AWD",
-        "name": "Reapz Spec",
-        "raw": {
-          "Date Created": "2026-12-08",
-          "Difficulty": "Easy",
-          "Drivetrain": "AWD",
-          "Manufacturer": "BMW",
-          "Model/Car": "1997 M3",
-          "Sharecode": "131 476 175",
-          "Tune Name": "Reapz Spec",
-          "Tuner": "Reapz M3",
-          "Tyre Compound": "Rally"
-        },
-        "recommended": true,
-        "row": 18,
-        "shareCode": "131 476 175",
-        "surfaceText": "road",
-        "tab": "a-700-road",
-        "tires": "Rally",
-        "tuner": "Reapz M3"
-      },
-      {
-        "car": {
           "make": "Nissan",
           "model": "Silvia K's",
           "text": "1989 Nissan Silvia K's",
@@ -1379,7 +1439,7 @@
     ],
     "warnings": []
   },
-  "records": 44,
+  "records": 46,
   "schemaVersion": 1,
   "sourceId": "forza-paddock"
 }

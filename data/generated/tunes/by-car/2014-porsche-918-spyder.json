@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T03:32:21.361Z",
+  "generatedAt": "2026-12-11T20:56:44.707Z",
   "items": [
     {
       "buildTags": [
@@ -87,48 +87,6 @@
       "categories": [
         "off-meta"
       ],
-      "class": "S1",
-      "confidence": 0.8,
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-5d52bc3689",
-      "lapRefs": [
-        {
-          "time": "54.8",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川 54.8",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 70,
-      "name": "S1 road AWD",
-      "observations": [
-        {
-          "raw": {},
-          "row": 144,
-          "sourceId": "noa-miyako",
-          "tab": "s1-road"
-        }
-      ],
-      "role": "allround",
-      "score": 0.62,
-      "surface": "road",
-      "tier": "t1",
-      "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "letzelu"
-    },
-    {
-      "buildTags": [],
-      "carId": "2014-porsche-918-spyder",
-      "categories": [
-        "off-meta"
-      ],
       "class": "A",
       "confidence": 0.8,
       "drivetrain": "RWD",
@@ -158,6 +116,60 @@
       "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "darkz704"
+    },
+    {
+      "buildTags": [],
+      "carId": "2014-porsche-918-spyder",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "S1",
+      "confidence": 0.85,
+      "createdAt": "2026-12-01",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "id": "sc-316031945",
+      "lapRefs": [
+        {
+          "time": "54.8",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 54.8",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 70,
+      "name": "Road Handling 54.8 Shira Clean (buffed meta)",
+      "observations": [
+        {
+          "raw": {
+            "Date Created": "2026-12-01",
+            "Difficulty": "",
+            "Drivetrain": "AWD",
+            "Manufacturer": "Porsche",
+            "Model/Car": "2014 918 Spyder",
+            "Sharecode": "316 031 945",
+            "Tune Name": "Road Handling 54.8 Shira Clean (buffed meta)",
+            "Tuner": "LetzeLU",
+            "Tyre Compound": "Rally"
+          },
+          "row": 19,
+          "sourceId": "forza-paddock",
+          "tab": "s1-800-road"
+        }
+      ],
+      "recommended": true,
+      "role": "allround",
+      "score": 0.652,
+      "shareCode": "316031945",
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "letzelu"
     },
     {
       "buildTags": [

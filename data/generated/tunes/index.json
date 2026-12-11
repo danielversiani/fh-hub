@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T03:32:21.361Z",
+  "generatedAt": "2026-12-11T20:56:44.707Z",
   "items": [
     {
       "buildTags": [
@@ -10171,23 +10171,6 @@
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "lphanhan"
-    },
-    {
-      "buildTags": [],
-      "carId": "2021-mercedes-amg-mercedes-amg-one",
-      "categories": [],
-      "class": "S1",
-      "drivetrain": "AWD",
-      "id": "nc-1e01438149",
-      "name": "Road Handling V8",
-      "score": 0.474,
-      "sourceIds": [
-        "kleis"
-      ],
-      "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
-      "tunerId": "letzelu"
     },
     {
       "buildTags": [
@@ -32004,42 +31987,6 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "destrukdi"
-    },
-    {
-      "buildTags": [],
-      "carId": "2014-porsche-918-spyder",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "S1",
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-5d52bc3689",
-      "lapRefs": [
-        {
-          "time": "54.8",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川 54.8",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 70,
-      "name": "S1 road AWD",
-      "role": "allround",
-      "score": 0.62,
-      "sourceIds": [
-        "noa-miyako"
-      ],
-      "surface": "road",
-      "tier": "t1",
-      "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "letzelu"
     },
     {
       "buildTags": [],
@@ -90225,6 +90172,30 @@
     },
     {
       "buildTags": [],
+      "carId": "2005-porsche-cayman-gt3-wtac",
+      "categories": [
+        "meta"
+      ],
+      "class": "S1",
+      "createdAt": "2026-06-30",
+      "drivetrain": "AWD",
+      "id": "sc-120019906",
+      "metaRank": 26,
+      "name": "sl road grip",
+      "recommended": true,
+      "score": 0.569,
+      "shareCode": "120019906",
+      "sourceIds": [
+        "forza-paddock"
+      ],
+      "surface": "road",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "trviis"
+    },
+    {
+      "buildTags": [],
       "carId": "1955-chevrolet-150-utility-sedan",
       "categories": [
         "meta"
@@ -90898,28 +90869,6 @@
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "aions580pio"
-    },
-    {
-      "buildTags": [],
-      "carId": "1997-bmw-m3",
-      "categories": [],
-      "class": "A",
-      "createdAt": "2026-12-08",
-      "difficulty": "easy",
-      "drivetrain": "AWD",
-      "id": "sc-131476175",
-      "name": "Reapz Spec",
-      "recommended": true,
-      "score": 0.563,
-      "shareCode": "131476175",
-      "sourceIds": [
-        "forza-paddock"
-      ],
-      "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
-      "tires": "rally",
-      "tunerId": "reapz-m3"
     },
     {
       "buildTags": [],
@@ -92009,6 +91958,29 @@
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "caigou-yyy"
+    },
+    {
+      "buildTags": [],
+      "carId": "2021-mercedes-amg-mercedes-amg-one",
+      "categories": [],
+      "class": "S1",
+      "createdAt": "2026-12-02",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "id": "sc-143841706",
+      "name": "Road Handling V8",
+      "recommended": true,
+      "score": 0.729,
+      "shareCode": "143841706",
+      "sourceIds": [
+        "forza-paddock",
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tires": "rally",
+      "tunerId": "letzelu"
     },
     {
       "buildTags": [],
@@ -96857,6 +96829,44 @@
       "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "logikj"
+    },
+    {
+      "buildTags": [],
+      "carId": "2014-porsche-918-spyder",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "S1",
+      "createdAt": "2026-12-01",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "id": "sc-316031945",
+      "lapRefs": [
+        {
+          "time": "54.8",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 54.8",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 70,
+      "name": "Road Handling 54.8 Shira Clean (buffed meta)",
+      "recommended": true,
+      "role": "allround",
+      "score": 0.652,
+      "shareCode": "316031945",
+      "sourceIds": [
+        "forza-paddock"
+      ],
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "letzelu"
     },
     {
       "buildTags": [],

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T03:32:21.361Z",
+  "generatedAt": "2026-12-11T20:56:44.707Z",
   "items": [
     {
       "carId": "2024-nissan-z-nismo",
@@ -97,6 +97,25 @@
       "tuneId": "sc-944180172"
     },
     {
+      "carId": "2014-porsche-918-spyder",
+      "category": "off-meta",
+      "confidence": 0.85,
+      "eventId": "s08-autumn--championship--claus-a-scene",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.652,
+      "seasonId": "s08-autumn",
+      "tuneId": "sc-316031945"
+    },
+    {
       "carId": "2023-porsche-911-gt3-rs",
       "category": "off-meta",
       "confidence": 0.95,
@@ -123,26 +142,6 @@
       "score": 0.61,
       "seasonId": "s08-autumn",
       "tuneId": "nc-b8dccd8d9a"
-    },
-    {
-      "carId": "2014-porsche-918-spyder",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s08-autumn--championship--claus-a-scene",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.62,
-      "seasonId": "s08-autumn",
-      "tuneId": "nc-5d52bc3689"
     },
     {
       "carId": "2019-porsche-70-porsche-motorsport-935",
