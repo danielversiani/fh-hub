@@ -1,6 +1,44 @@
 {
-  "generatedAt": "2026-12-10T09:41:44.602Z",
+  "generatedAt": "2026-12-11T03:32:21.361Z",
   "items": [
+    {
+      "category": "reward",
+      "id": "s08-autumn--season-reward--season-reward-1",
+      "name": "Season Reward 1",
+      "points": 15,
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "15 pts",
+      "reward": "Car: 2011 Ford F-150 SVT Raptor",
+      "routeRaw": "",
+      "routes": [],
+      "row": 644,
+      "seasonId": "s08-autumn",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Season Reward"
+    },
+    {
+      "category": "reward",
+      "id": "s08-autumn--season-reward--season-reward-2",
+      "name": "Season Reward 2",
+      "points": 30,
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "30 pts",
+      "reward": "Car: 2017 Mercedes-AMG GGT R",
+      "routeRaw": "",
+      "routes": [],
+      "row": 645,
+      "seasonId": "s08-autumn",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Season Reward"
+    },
     {
       "category": "weekly-challenge",
       "id": "s08-autumn--weekly-challenge--nissan-at-the-top",
@@ -15,98 +53,196 @@
         "status": "parsed"
       },
       "requirementRaw": "2024 Nissan Z NISMO",
+      "reward": "Credits: 150000",
       "routeRaw": "",
       "routes": [],
-      "row": 3,
+      "row": 646,
       "seasonId": "s08-autumn",
       "seriesId": "s08",
       "surface": null,
       "type": "Weekly Challenge"
     },
     {
-      "category": "trial",
-      "id": "s08-autumn--horizon-life-the-trial--utility-skills",
-      "name": "Utility Skills",
+      "category": "daily-challenge",
+      "id": "s08-autumn--daily-challenge--danger-sign",
+      "name": "Danger Sign",
       "requirement": {
-        "carIds": [
-          "1992-gmc-typhoon",
-          "2005-subaru-forester-sti-version",
-          "2011-bmw-x5-m",
-          "2015-land-rover-range-rover-sport-svr",
-          "2016-bentley-bentayga",
-          "2018-jeep-grand-cherokee-trackhawk",
-          "2018-porsche-cayenne-turbo",
-          "2019-lamborghini-urus",
-          "2020-land-rover-defender-110-x",
-          "2021-aston-martin-dbx",
-          "2021-dodge-durango-srt-hellcat",
-          "2022-bmw-ix-xdrive50",
-          "2023-hyundai-ioniq-5-n",
-          "2024-bmw-x6-m-competition",
-          "2024-ferrari-purosangue",
-          "2024-lexus-gx-550-overtrail",
-          "2024-subaru-outback-wilderness",
-          "2025-porsche-macan-gts",
-          "2025-toyota-land-cruiser"
-        ],
-        "class": "A",
-        "scope": "car-type",
-        "scopeLabel": "Sports Utility Heroes",
-        "status": "parsed"
+        "scope": "any",
+        "status": "no-car"
       },
-      "requirementRaw": "Sports Utility Heroes - A Class",
+      "requirementI18n": {
+        "en": "Earn at least 1 Star from Danger Signs",
+        "pt-br": "Consiga pelo menos 1 estrela em placas de perigo"
+      },
+      "requirementRaw": "Earn at least 1 Star from Danger Signs",
+      "reward": "Credits: 20000",
       "routeRaw": "",
       "routes": [],
-      "row": 9,
+      "row": 647,
       "seasonId": "s08-autumn",
       "seriesId": "s08",
-      "surface": "road",
-      "type": "Horizon Life - The Trial"
+      "surface": null,
+      "type": "Daily Challenge"
     },
     {
-      "category": "championship",
-      "id": "s08-autumn--championship--seasonal-championship-road",
-      "name": "Seasonal Championship (Road)",
+      "category": "daily-challenge",
+      "id": "s08-autumn--daily-challenge--link-air-skills",
+      "name": "LINK Air Skills",
       "requirement": {
-        "carIds": [
-          "2003-honda-s2000",
-          "2008-bmw-z4-m-coupe",
-          "2010-audi-tt-rs-coupe",
-          "2010-nissan-370z",
-          "2011-mazda-rx-8-r3",
-          "2013-mazda-mx-5",
-          "2013-subaru-brz",
-          "2013-toyota-86",
-          "2014-alfa-romeo-4c",
-          "2015-bmw-i8",
-          "2016-mazda-mx-5",
-          "2017-abarth-124-spider",
-          "2018-porsche-718-cayman-gts",
-          "2018-tvr-griffith",
-          "2019-bmw-z4-roadster",
-          "2019-nissan-370z-nismo",
-          "2019-porsche-911-carrera-s",
-          "2020-mercedes-amg-slc-43-final-edition",
-          "2020-toyota-gr-supra",
-          "2022-mazda-mx-5-miata-rf",
-          "2022-subaru-brz",
-          "2022-toyota-gr86",
-          "2023-lotus-emira",
-          "2024-nissan-z-nismo"
-        ],
-        "class": "A",
-        "scope": "car-type",
-        "scopeLabel": "Modern Sports Cars",
-        "status": "parsed"
+        "scope": "any",
+        "status": "no-car"
       },
-      "requirementRaw": "Modern Sports Cars - A Class",
+      "requirementRaw": "Earn 3 LINK Air Skills",
+      "reward": "Credits: 20000",
       "routeRaw": "",
       "routes": [],
-      "row": 18,
+      "row": 648,
       "seasonId": "s08-autumn",
       "seriesId": "s08",
-      "surface": "road",
-      "type": "Championship"
+      "surface": null,
+      "type": "Daily Challenge"
+    },
+    {
+      "category": "daily-challenge",
+      "id": "s08-autumn--daily-challenge--car-meet",
+      "name": "Car Meet",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementI18n": {
+        "en": "Park at any Car Meet",
+        "pt-br": "Estacione em qualquer encontro de carros (Car Meet)"
+      },
+      "requirementRaw": "Park at any Car Meet",
+      "reward": "Credits: 20000",
+      "routeRaw": "",
+      "routes": [],
+      "row": 649,
+      "seasonId": "s08-autumn",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Daily Challenge"
+    },
+    {
+      "category": "daily-challenge",
+      "id": "s08-autumn--daily-challenge--drift-attack",
+      "name": "Drift Attack",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "Complete 1 lap of Drift Attack",
+      "reward": "Credits: 20000",
+      "routeRaw": "",
+      "routes": [],
+      "row": 650,
+      "seasonId": "s08-autumn",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Daily Challenge"
+    },
+    {
+      "category": "daily-challenge",
+      "id": "s08-autumn--daily-challenge--speed-trap",
+      "name": "Speed Trap",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "Earn at least 1 Star from Speed Traps",
+      "reward": "Credits: 20000",
+      "routeRaw": "",
+      "routes": [],
+      "row": 651,
+      "seasonId": "s08-autumn",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Daily Challenge"
+    },
+    {
+      "category": "daily-challenge",
+      "id": "s08-autumn--daily-challenge--street-race",
+      "name": "Street Race",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementI18n": {
+        "en": "Complete a Street Race",
+        "pt-br": "Complete uma corrida de rua"
+      },
+      "requirementRaw": "Complete a Street Race",
+      "reward": "Credits: 20000",
+      "routeRaw": "",
+      "routes": [],
+      "row": 652,
+      "seasonId": "s08-autumn",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Daily Challenge"
+    },
+    {
+      "category": "daily-challenge",
+      "id": "s08-autumn--daily-challenge--wheelspin",
+      "name": "Wheelspin",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementI18n": {
+        "en": "Redeem a Wheelspin or Super Wheelspin",
+        "pt-br": "Use uma Roleta ou Superroleta"
+      },
+      "requirementRaw": "Redeem a Wheelspin or Super Wheelspin",
+      "reward": "Credits: 20000",
+      "routeRaw": "",
+      "routes": [],
+      "row": 653,
+      "seasonId": "s08-autumn",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Daily Challenge"
+    },
+    {
+      "category": "photo",
+      "id": "s08-autumn--photo-challenge--playthesubaru",
+      "name": "#PlayTheSubaru",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "Take a photo of any Subaru inside the Horizon Stadium",
+      "reward": "QuickChat: HO HO HO!",
+      "routeRaw": "",
+      "routes": [],
+      "row": 654,
+      "seasonId": "s08-autumn",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Photo Challenge"
+    },
+    {
+      "category": "treasure-hunt",
+      "id": "s08-autumn--treasure-hunt--takashiro-region",
+      "name": "Takashiro Region",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementI18n": {
+        "en": "Follow the Photo Clue to Discover the Treasure!",
+        "pt-br": "Siga a pista da foto para encontrar o tesouro!"
+      },
+      "requirementRaw": "Follow the Photo Clue to Discover the Treasure!",
+      "reward": "Credits: 100000",
+      "routeRaw": "",
+      "routes": [],
+      "row": 655,
+      "seasonId": "s08-autumn",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Treasure Hunt"
     },
     {
       "category": "championship",
@@ -157,9 +293,23 @@
         "status": "parsed"
       },
       "requirementRaw": "Porsche - S1 Class",
-      "routeRaw": "",
-      "routes": [],
-      "row": 24,
+      "reward": "Car: 1977 Holden Torana A9X",
+      "routeRaw": "Street: Nachi Run, Hokubu Ascent, Okishinaimura Run",
+      "routes": [
+        {
+          "discipline": "street",
+          "name": "Nachi Run"
+        },
+        {
+          "discipline": "street",
+          "name": "Hokubu Ascent"
+        },
+        {
+          "discipline": "street",
+          "name": "Okishinaimura Run"
+        }
+      ],
+      "row": 656,
       "seasonId": "s08-autumn",
       "seriesId": "s08",
       "surface": "road",
@@ -167,8 +317,68 @@
     },
     {
       "category": "championship",
-      "id": "s08-autumn--championship--seasonal-championship-dirt",
-      "name": "Seasonal Championship (Dirt)",
+      "id": "s08-autumn--championship--sports-day",
+      "name": "Sports Day",
+      "requirement": {
+        "carIds": [
+          "2003-honda-s2000",
+          "2008-bmw-z4-m-coupe",
+          "2010-audi-tt-rs-coupe",
+          "2010-nissan-370z",
+          "2011-mazda-rx-8-r3",
+          "2013-mazda-mx-5",
+          "2013-subaru-brz",
+          "2013-toyota-86",
+          "2014-alfa-romeo-4c",
+          "2015-bmw-i8",
+          "2016-mazda-mx-5",
+          "2017-abarth-124-spider",
+          "2018-porsche-718-cayman-gts",
+          "2018-tvr-griffith",
+          "2019-bmw-z4-roadster",
+          "2019-nissan-370z-nismo",
+          "2019-porsche-911-carrera-s",
+          "2020-mercedes-amg-slc-43-final-edition",
+          "2020-toyota-gr-supra",
+          "2022-mazda-mx-5-miata-rf",
+          "2022-subaru-brz",
+          "2022-toyota-gr86",
+          "2023-lotus-emira",
+          "2024-nissan-z-nismo"
+        ],
+        "class": "A",
+        "scope": "car-type",
+        "scopeLabel": "Modern Sports Cars",
+        "status": "parsed"
+      },
+      "requirementRaw": "Modern Sports Cars - A Class",
+      "reward": "Car: 2024 Nissan Z NISMO",
+      "routeRaw": "Road: Coastline Sprint, Yukimi Circuit, Festival Sprint",
+      "routes": [
+        {
+          "discipline": "sprint",
+          "name": "Coastline Sprint"
+        },
+        {
+          "discipline": "circuit",
+          "name": "Yukimi Circuit"
+        },
+        {
+          "discipline": "sprint",
+          "name": "Festival Sprint"
+        }
+      ],
+      "row": 657,
+      "seasonId": "s08-autumn",
+      "seriesId": "s08",
+      "surface": "road",
+      "type": "Championship"
+    },
+    {
+      "category": "championship",
+      "discipline": "sprint",
+      "id": "s08-autumn--championship--monster-mash",
+      "name": "Monster Mash",
       "requirement": {
         "carIds": [
           "1983-nissan-240rs",
@@ -194,13 +404,117 @@
         "status": "parsed"
       },
       "requirementRaw": "Rally Monsters - S1 Class",
-      "routeRaw": "",
-      "routes": [],
-      "row": 28,
+      "reward": "Car: 1985 Porsche #185 959 Prodrive Rally Raid",
+      "routeRaw": "Dirt: Airfield Trail, Bamboo Forest Scramble, Ine Scramble",
+      "routes": [
+        {
+          "discipline": "sprint",
+          "name": "Airfield Trail"
+        },
+        {
+          "discipline": "sprint",
+          "name": "Bamboo Forest Scramble"
+        },
+        {
+          "discipline": "sprint",
+          "name": "Ine Scramble"
+        }
+      ],
+      "row": 658,
       "seasonId": "s08-autumn",
       "seriesId": "s08",
       "surface": "dirt",
       "type": "Championship"
+    },
+    {
+      "category": "horizon-life",
+      "discipline": "drift",
+      "id": "s08-autumn--horizon-life-drift-attack--shimanoyama-drift-attack",
+      "name": "Shimanoyama Drift Attack",
+      "requirement": {
+        "carIds": [
+          "2003-honda-s2000",
+          "2008-bmw-z4-m-coupe",
+          "2010-audi-tt-rs-coupe",
+          "2010-nissan-370z",
+          "2011-mazda-rx-8-r3",
+          "2013-mazda-mx-5",
+          "2013-subaru-brz",
+          "2013-toyota-86",
+          "2014-alfa-romeo-4c",
+          "2015-bmw-i8",
+          "2016-mazda-mx-5",
+          "2017-abarth-124-spider",
+          "2018-porsche-718-cayman-gts",
+          "2018-tvr-griffith",
+          "2019-bmw-z4-roadster",
+          "2019-nissan-370z-nismo",
+          "2019-porsche-911-carrera-s",
+          "2020-mercedes-amg-slc-43-final-edition",
+          "2020-toyota-gr-supra",
+          "2022-mazda-mx-5-miata-rf",
+          "2022-subaru-brz",
+          "2022-toyota-gr86",
+          "2023-lotus-emira",
+          "2024-nissan-z-nismo"
+        ],
+        "class": "B",
+        "scope": "car-type",
+        "scopeLabel": "Modern Sports Cars",
+        "status": "parsed"
+      },
+      "requirementRaw": "Modern Sports Cars - B Class - 100,000 pts",
+      "reward": "Wheelspin",
+      "routeRaw": "",
+      "routes": [],
+      "row": 659,
+      "seasonId": "s08-autumn",
+      "seriesId": "s08",
+      "surface": "road",
+      "type": "Horizon Life - Drift Attack"
+    },
+    {
+      "category": "pr-stunt",
+      "discipline": "drift",
+      "id": "s08-autumn--pr-stunt-drift-zone--red-road",
+      "name": "Red Road",
+      "requirement": {
+        "carIds": [
+          "1980-subaru-brat-gl",
+          "1990-subaru-legacy-rs",
+          "1994-subaru-vivio-rx-r",
+          "1994-subaru-vivio-rx-r-forza-edition",
+          "1996-subaru-svx",
+          "1998-subaru-impreza-22b-sti-version",
+          "2004-subaru-impreza-wrx-sti",
+          "2005-subaru-forester-sti-version",
+          "2005-subaru-impreza-wrx-sti",
+          "2005-subaru-legacy-b4-2-0-gt",
+          "2008-subaru-impreza-wrx-sti",
+          "2011-subaru-wrx-sti",
+          "2013-subaru-brz",
+          "2015-subaru-wrx-sti",
+          "2018-subaru-wrx-sti-arx-supercar",
+          "2019-subaru-sti-s209",
+          "2022-subaru-brz",
+          "2022-subaru-brz-forza-edition",
+          "2022-subaru-wrx",
+          "2024-subaru-outback-wilderness"
+        ],
+        "class": "B",
+        "scope": "make",
+        "scopeLabel": "Subaru",
+        "status": "parsed"
+      },
+      "requirementRaw": "Subaru - B Class - 90,000 pts",
+      "reward": "Wheelspin",
+      "routeRaw": "",
+      "routes": [],
+      "row": 660,
+      "seasonId": "s08-autumn",
+      "seriesId": "s08",
+      "surface": "road",
+      "type": "PR Stunt - Drift Zone"
     },
     {
       "category": "pr-stunt",
@@ -242,55 +556,87 @@
         }
       },
       "requirementRaw": "Subaru - B Class - 35 seconds",
+      "reward": "Wheelspin",
       "routeRaw": "",
       "routes": [],
-      "row": 32,
+      "row": 661,
       "seasonId": "s08-autumn",
       "seriesId": "s08",
       "surface": "cross-country",
       "type": "PR Stunt - Trailblazer"
     },
     {
-      "category": "pr-stunt",
-      "discipline": "drift",
-      "id": "s08-autumn--pr-stunt-drift-zone--red-road",
-      "name": "Red Road",
+      "category": "trial",
+      "discipline": "sprint",
+      "id": "s08-autumn--horizon-life-the-trial--utility-skills",
+      "name": "Utility Skills",
       "requirement": {
         "carIds": [
-          "1980-subaru-brat-gl",
-          "1990-subaru-legacy-rs",
-          "1994-subaru-vivio-rx-r",
-          "1994-subaru-vivio-rx-r-forza-edition",
-          "1996-subaru-svx",
-          "1998-subaru-impreza-22b-sti-version",
-          "2004-subaru-impreza-wrx-sti",
+          "1992-gmc-typhoon",
           "2005-subaru-forester-sti-version",
-          "2005-subaru-impreza-wrx-sti",
-          "2005-subaru-legacy-b4-2-0-gt",
-          "2008-subaru-impreza-wrx-sti",
-          "2011-subaru-wrx-sti",
-          "2013-subaru-brz",
-          "2015-subaru-wrx-sti",
-          "2018-subaru-wrx-sti-arx-supercar",
-          "2019-subaru-sti-s209",
-          "2022-subaru-brz",
-          "2022-subaru-brz-forza-edition",
-          "2022-subaru-wrx",
-          "2024-subaru-outback-wilderness"
+          "2011-bmw-x5-m",
+          "2015-land-rover-range-rover-sport-svr",
+          "2016-bentley-bentayga",
+          "2018-jeep-grand-cherokee-trackhawk",
+          "2018-porsche-cayenne-turbo",
+          "2019-lamborghini-urus",
+          "2020-land-rover-defender-110-x",
+          "2021-aston-martin-dbx",
+          "2021-dodge-durango-srt-hellcat",
+          "2022-bmw-ix-xdrive50",
+          "2023-hyundai-ioniq-5-n",
+          "2024-bmw-x6-m-competition",
+          "2024-ferrari-purosangue",
+          "2024-lexus-gx-550-overtrail",
+          "2024-subaru-outback-wilderness",
+          "2025-porsche-macan-gts",
+          "2025-toyota-land-cruiser"
         ],
-        "class": "B",
-        "scope": "make",
-        "scopeLabel": "Subaru",
+        "class": "A",
+        "scope": "car-type",
+        "scopeLabel": "Sports Utility Heroes",
         "status": "parsed"
       },
-      "requirementRaw": "Subaru - B Class",
-      "routeRaw": "",
-      "routes": [],
-      "row": 36,
+      "requirementRaw": "Sports Utility Heroes - A Class",
+      "reward": "Car: 2022 Maserati MC20",
+      "routeRaw": "Road: Shikisai Sprint, Tateyama Kurobe Sprint, Venus Sprint",
+      "routes": [
+        {
+          "discipline": "sprint",
+          "name": "Shikisai Sprint"
+        },
+        {
+          "discipline": "sprint",
+          "name": "Tateyama Kurobe Sprint"
+        },
+        {
+          "discipline": "sprint",
+          "name": "Venus Sprint"
+        }
+      ],
+      "row": 662,
       "seasonId": "s08-autumn",
       "seriesId": "s08",
       "surface": "road",
-      "type": "PR Stunt - Drift Zone"
+      "type": "Horizon Life - The Trial"
+    },
+    {
+      "category": "online",
+      "id": "s08-autumn--horizon-play-touge-showdown--clean-showdown",
+      "name": "Clean Showdown",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "Complete a Touge Showdown",
+      "reward": "QuickChat: Happy Holidays!",
+      "routeRaw": "",
+      "routes": [],
+      "row": 663,
+      "seasonId": "s08-autumn",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Horizon Play - Touge Showdown"
     }
   ],
   "schemaVersion": 1

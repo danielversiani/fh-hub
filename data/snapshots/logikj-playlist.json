@@ -3,6 +3,73 @@
     "backupEvents": [
       {
         "kind": "weekly-challenge",
+        "name": "Nissan at the Top",
+        "requirement": "2024 Nissan Z NISMO",
+        "row": 2,
+        "season": "autumn",
+        "series": 8,
+        "tab": "Series 8 AutumnFall"
+      },
+      {
+        "kind": "trial",
+        "name": "Utility Skills",
+        "requirement": "Sports Utility Heroes - A Class",
+        "row": 5,
+        "season": "autumn",
+        "series": 8,
+        "surfaceText": "Road",
+        "tab": "Series 8 AutumnFall"
+      },
+      {
+        "kind": "championship",
+        "name": "Sports Day",
+        "requirement": "Modern Sports Cars - A Class",
+        "row": 14,
+        "season": "autumn",
+        "series": 8,
+        "surfaceText": "Road",
+        "tab": "Series 8 AutumnFall"
+      },
+      {
+        "kind": "championship",
+        "name": "Claus a Scene",
+        "requirement": "Porsche - S1 Class",
+        "row": 20,
+        "season": "autumn",
+        "series": 8,
+        "surfaceText": "Street",
+        "tab": "Series 8 AutumnFall"
+      },
+      {
+        "kind": "championship",
+        "name": "Seasonal Championship (Dirt)",
+        "requirement": "Rally Monsters - S1 Class",
+        "row": 24,
+        "season": "autumn",
+        "series": 8,
+        "surfaceText": "Dirt",
+        "tab": "Series 8 AutumnFall"
+      },
+      {
+        "kind": "trailblazer",
+        "name": "Bridge Underpasses",
+        "requirement": "Subaru - B Class - 35 seconds",
+        "row": 28,
+        "season": "autumn",
+        "series": 8,
+        "tab": "Series 8 AutumnFall"
+      },
+      {
+        "kind": "drift-zone",
+        "name": "Red Road",
+        "requirement": "Subaru - B Class",
+        "row": 32,
+        "season": "autumn",
+        "series": 8,
+        "tab": "Series 8 AutumnFall"
+      },
+      {
+        "kind": "weekly-challenge",
         "name": "Weekly Challenge",
         "requirement": "1995 Volkswagen Corrado VR6",
         "row": 2,
@@ -75,73 +142,6 @@
         "season": "summer",
         "series": 8,
         "tab": "Series 8 Summer"
-      },
-      {
-        "kind": "weekly-challenge",
-        "name": "Nissan at the Top",
-        "requirement": "2024 Nissan Z NISMO",
-        "row": 3,
-        "season": "autumn",
-        "series": 8,
-        "tab": "Series 8 AutumnFall (WIP)"
-      },
-      {
-        "kind": "trial",
-        "name": "Utility Skills",
-        "requirement": "Sports Utility Heroes - A Class",
-        "row": 9,
-        "season": "autumn",
-        "series": 8,
-        "surfaceText": "Road",
-        "tab": "Series 8 AutumnFall (WIP)"
-      },
-      {
-        "kind": "championship",
-        "name": "Seasonal Championship (Road)",
-        "requirement": "Modern Sports Cars - A Class",
-        "row": 18,
-        "season": "autumn",
-        "series": 8,
-        "surfaceText": "Road",
-        "tab": "Series 8 AutumnFall (WIP)"
-      },
-      {
-        "kind": "championship",
-        "name": "Claus a Scene",
-        "requirement": "Porsche - S1 Class",
-        "row": 24,
-        "season": "autumn",
-        "series": 8,
-        "surfaceText": "Street",
-        "tab": "Series 8 AutumnFall (WIP)"
-      },
-      {
-        "kind": "championship",
-        "name": "Seasonal Championship (Dirt)",
-        "requirement": "Rally Monsters - S1 Class",
-        "row": 28,
-        "season": "autumn",
-        "series": 8,
-        "surfaceText": "Dirt",
-        "tab": "Series 8 AutumnFall (WIP)"
-      },
-      {
-        "kind": "trailblazer",
-        "name": "Bridge Underpasses",
-        "requirement": "Subaru - B Class - 35 seconds",
-        "row": 32,
-        "season": "autumn",
-        "series": 8,
-        "tab": "Series 8 AutumnFall (WIP)"
-      },
-      {
-        "kind": "drift-zone",
-        "name": "Red Road",
-        "requirement": "Subaru - B Class",
-        "row": 36,
-        "season": "autumn",
-        "series": 8,
-        "tab": "Series 8 AutumnFall (WIP)"
       },
       {
         "kind": "weekly-challenge",
@@ -2185,6 +2185,448 @@
     "eventPicks": [
       {
         "car": {
+          "make": "Nissan",
+          "model": "Z Nismo",
+          "text": "2024 Nissan Z Nismo",
+          "year": 2024
+        },
+        "eventName": "Nissan at the Top",
+        "kind": "weekly-challenge",
+        "row": 2,
+        "season": "autumn",
+        "series": 8,
+        "shareCode": "110586817",
+        "tab": "Series 8 AutumnFall",
+        "tuneName": "AWD Drift",
+        "tuner": "OxGRIDRUNR"
+      },
+      {
+        "car": {
+          "make": "Nissan",
+          "model": "Z Nismo",
+          "text": "2024 Nissan Z Nismo",
+          "year": 2024
+        },
+        "eventName": "Nissan at the Top",
+        "kind": "weekly-challenge",
+        "row": 3,
+        "season": "autumn",
+        "series": 8,
+        "shareCode": "152943388",
+        "tab": "Series 8 AutumnFall",
+        "tuneName": "RWD Drift",
+        "tuner": "OxGRIDRUNR"
+      },
+      {
+        "car": {
+          "make": "Porsche",
+          "model": "Cayenne Turbo",
+          "text": "2018 Porsche Cayenne Turbo",
+          "year": 2018
+        },
+        "eventName": "Utility Skills",
+        "kind": "trial",
+        "row": 5,
+        "season": "autumn",
+        "series": 8,
+        "shareCode": "113510122",
+        "tab": "Series 8 AutumnFall",
+        "tuneName": "Road Allround Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Ferrari",
+          "model": "Purosangue",
+          "text": "2024 Ferrari Purosangue",
+          "year": 2024
+        },
+        "eventName": "Utility Skills",
+        "kind": "trial",
+        "row": 6,
+        "season": "autumn",
+        "series": 8,
+        "shareCode": "818590002",
+        "tab": "Series 8 AutumnFall",
+        "tuneName": "Road Allround Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "GMC",
+          "model": "Typhoon",
+          "text": "1992 GMC Typhoon",
+          "year": 1992
+        },
+        "eventName": "Utility Skills",
+        "kind": "trial",
+        "row": 7,
+        "season": "autumn",
+        "series": 8,
+        "shareCode": "505589669",
+        "tab": "Series 8 AutumnFall",
+        "tuneName": "Road Strong Allround",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "BMW",
+          "model": "X5 M",
+          "text": "2011 BMW X5 M",
+          "year": 2011
+        },
+        "eventName": "Utility Skills",
+        "kind": "trial",
+        "row": 8,
+        "season": "autumn",
+        "series": 8,
+        "shareCode": "157534035",
+        "tab": "Series 8 AutumnFall",
+        "tuneName": "Road Stock Look",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Jeep",
+          "model": "Grand Cherokee Trackhawk",
+          "text": "2018 Jeep Grand Cherokee Trackhawk",
+          "year": 2018
+        },
+        "eventName": "Utility Skills",
+        "kind": "trial",
+        "row": 9,
+        "season": "autumn",
+        "series": 8,
+        "shareCode": "553177792",
+        "tab": "Series 8 AutumnFall",
+        "tuneName": "Road Purist (+Rim Profile)",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Lamborghini",
+          "model": "Urus",
+          "text": "2019 Lamborghini Urus",
+          "year": 2019
+        },
+        "eventName": "Utility Skills",
+        "kind": "trial",
+        "row": 10,
+        "season": "autumn",
+        "series": 8,
+        "shareCode": "971570137",
+        "tab": "Series 8 AutumnFall",
+        "tuneName": "A Road Stock Look",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Hyundai",
+          "model": "IONIQ 5 N",
+          "text": "2023 Hyundai IONIQ 5 N",
+          "year": 2023
+        },
+        "eventName": "Utility Skills",
+        "kind": "trial",
+        "row": 11,
+        "season": "autumn",
+        "series": 8,
+        "shareCode": "163201500",
+        "tab": "Series 8 AutumnFall",
+        "tuneName": "Purist Street",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Ferrari",
+          "model": "Purosangue",
+          "text": "2024 Ferrari Purosangue",
+          "year": 2024
+        },
+        "eventName": "Utility Skills",
+        "kind": "trial",
+        "row": 12,
+        "season": "autumn",
+        "series": 8,
+        "shareCode": "160496112",
+        "tab": "Series 8 AutumnFall",
+        "tuneName": "Road Purist",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Nissan",
+          "model": "Z NISMO",
+          "text": "2024 Nissan Z NISMO",
+          "year": 2024
+        },
+        "eventName": "Sports Day",
+        "kind": "championship",
+        "row": 14,
+        "season": "autumn",
+        "series": 8,
+        "shareCode": "386550527",
+        "tab": "Series 8 AutumnFall",
+        "tuneName": "Road Stock Look Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Porsche",
+          "model": "718 Cayman GTS",
+          "text": "2018 Porsche 718 Cayman GTS",
+          "year": 2018
+        },
+        "eventName": "Sports Day",
+        "kind": "championship",
+        "row": 15,
+        "season": "autumn",
+        "series": 8,
+        "shareCode": "142644913",
+        "tab": "Series 8 AutumnFall",
+        "tuneName": "Road Allround Strong GT3",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Abarth",
+          "model": "124 Spider",
+          "text": "2017 Abarth 124 Spider",
+          "year": 2017
+        },
+        "eventName": "Sports Day",
+        "kind": "championship",
+        "row": 16,
+        "season": "autumn",
+        "series": 8,
+        "shareCode": "184395202",
+        "tab": "Series 8 AutumnFall",
+        "tuneName": "Road Allround Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "BMW",
+          "model": "Z4 Roadster",
+          "text": "2019 BMW Z4 Roadster",
+          "year": 2019
+        },
+        "eventName": "Sports Day",
+        "kind": "championship",
+        "row": 17,
+        "season": "autumn",
+        "series": 8,
+        "shareCode": "350243248",
+        "tab": "Series 8 AutumnFall",
+        "tuneName": "Road AWD Full Aero",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Nissan",
+          "model": "Z NISMO",
+          "text": "2024 Nissan Z NISMO",
+          "year": 2024
+        },
+        "eventName": "Sports Day",
+        "kind": "championship",
+        "row": 18,
+        "season": "autumn",
+        "series": 8,
+        "shareCode": "127406923",
+        "tab": "Series 8 AutumnFall",
+        "tuneName": "Road Purist",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Porsche",
+          "model": "911 GT1 Strassenversion",
+          "text": "1997 Porsche 911 GT1 Strassenversion",
+          "year": 1997
+        },
+        "eventName": "Claus a Scene",
+        "kind": "championship",
+        "row": 20,
+        "season": "autumn",
+        "series": 8,
+        "shareCode": "165909447",
+        "tab": "Series 8 AutumnFall",
+        "tuneName": "Road AWD Stock Look",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Porsche",
+          "model": "#203 Porsche AG 961",
+          "text": "1987 Porsche #203 Porsche AG 961",
+          "year": 1987
+        },
+        "eventName": "Claus a Scene",
+        "kind": "championship",
+        "row": 21,
+        "season": "autumn",
+        "series": 8,
+        "shareCode": "104242803",
+        "tab": "Series 8 AutumnFall",
+        "tuneName": "Road Grip Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Porsche",
+          "model": "718 Cayman GT4 RS",
+          "text": "2022 Porsche 718 Cayman GT4 RS",
+          "year": 2022
+        },
+        "eventName": "Claus a Scene",
+        "kind": "championship",
+        "row": 22,
+        "season": "autumn",
+        "series": 8,
+        "shareCode": "453828121",
+        "tab": "Series 8 AutumnFall",
+        "tuneName": "S1 Road Grip",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Audi",
+          "model": "#2 Audi Sport quattro S1",
+          "text": "1986 Audi #2 Audi Sport quattro S1",
+          "year": 1986
+        },
+        "eventName": "Seasonal Championship (Dirt)",
+        "kind": "championship",
+        "row": 24,
+        "season": "autumn",
+        "series": 8,
+        "shareCode": "399917499",
+        "tab": "Series 8 AutumnFall",
+        "tuneName": "S1 Dirt Rally Offmeta Upd",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Ford",
+          "model": "RS200 Evolution",
+          "text": "1985 Ford RS200 Evolution",
+          "year": 1985
+        },
+        "eventName": "Seasonal Championship (Dirt)",
+        "kind": "championship",
+        "row": 25,
+        "season": "autumn",
+        "series": 8,
+        "shareCode": "120342003",
+        "tab": "Series 8 AutumnFall",
+        "tuneName": "S1 Dirt Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Volkswagen",
+          "model": "#34 Andretti Rally Cross Beetle",
+          "text": "2017 Volkswagen #34 Andretti Rally Cross Beetle",
+          "year": 2017
+        },
+        "eventName": "Seasonal Championship (Dirt)",
+        "kind": "championship",
+        "row": 26,
+        "season": "autumn",
+        "series": 8,
+        "shareCode": "125692379",
+        "tab": "Series 8 AutumnFall",
+        "tuneName": "S1 Dirt",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Subaru",
+          "model": "SVX",
+          "text": "1996 Subaru SVX",
+          "year": 1996
+        },
+        "eventName": "Bridge Underpasses",
+        "kind": "trailblazer",
+        "row": 28,
+        "season": "autumn",
+        "series": 8,
+        "shareCode": "554283551",
+        "tab": "Series 8 AutumnFall",
+        "tuneName": "B Dirt Rally",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Subaru",
+          "model": "IMPREZA WRX STI",
+          "text": "2005 Subaru IMPREZA WRX STI",
+          "year": 2005
+        },
+        "eventName": "Bridge Underpasses",
+        "kind": "trailblazer",
+        "row": 29,
+        "season": "autumn",
+        "series": 8,
+        "shareCode": "138055519",
+        "tab": "Series 8 AutumnFall",
+        "tuneName": "B Dirt Rally (Updated - Race Gearbox)",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Subaru",
+          "model": "IMPREZA WRX STI",
+          "text": "2008 Subaru IMPREZA WRX STI",
+          "year": 2008
+        },
+        "eventName": "Bridge Underpasses",
+        "kind": "trailblazer",
+        "row": 30,
+        "season": "autumn",
+        "series": 8,
+        "shareCode": "933387533",
+        "tab": "Series 8 AutumnFall",
+        "tuneName": "B Dirt Rally Power",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Subaru",
+          "model": "BRZ",
+          "text": "2013 Subaru BRZ",
+          "year": 2013
+        },
+        "eventName": "Red Road",
+        "kind": "drift-zone",
+        "row": 32,
+        "season": "autumn",
+        "series": 8,
+        "shareCode": "114411350",
+        "tab": "Series 8 AutumnFall",
+        "tuneName": "RWD Drift",
+        "tuner": "OxGRIDRUNR"
+      },
+      {
+        "car": {
+          "make": "Subaru",
+          "model": "BRAT GL",
+          "text": "1980 Subaru BRAT GL",
+          "year": 1980
+        },
+        "eventName": "Red Road",
+        "kind": "drift-zone",
+        "row": 33,
+        "season": "autumn",
+        "series": 8,
+        "shareCode": "795307410",
+        "tab": "Series 8 AutumnFall",
+        "tuneName": "AWD Drift",
+        "tuner": "OxGRIDRUNR"
+      },
+      {
+        "car": {
           "make": "Volkswagen",
           "model": "Corrado VR6",
           "text": "1995 Volkswagen Corrado VR6",
@@ -2759,499 +3201,6 @@
         "tab": "Series 8 Summer",
         "tuneName": "Cross Country Allround",
         "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Nissan",
-          "model": "Z Nismo",
-          "text": "2024 Nissan Z Nismo",
-          "year": 2024
-        },
-        "eventName": "Nissan at the Top",
-        "kind": "weekly-challenge",
-        "row": 3,
-        "season": "autumn",
-        "series": 8,
-        "shareCode": "110586817",
-        "tab": "Series 8 AutumnFall (WIP)",
-        "tuneName": "AWD Drift",
-        "tuner": "OxGRIDRUNR"
-      },
-      {
-        "car": {
-          "make": "Nissan",
-          "model": "Z Nismo",
-          "text": "2024 Nissan Z Nismo",
-          "year": 2024
-        },
-        "eventName": "Nissan at the Top",
-        "kind": "weekly-challenge",
-        "row": 4,
-        "season": "autumn",
-        "series": 8,
-        "shareCode": "152943388",
-        "tab": "Series 8 AutumnFall (WIP)",
-        "tuneName": "RWD Drift",
-        "tuner": "OxGRIDRUNR"
-      },
-      {
-        "car": {
-          "make": "Nissan",
-          "model": "Z NISMO",
-          "text": "2024 Nissan Z NISMO",
-          "year": 2024
-        },
-        "eventName": "Nissan at the Top",
-        "kind": "weekly-challenge",
-        "row": 5,
-        "season": "autumn",
-        "series": 8,
-        "shareCode": "386550527",
-        "tab": "Series 8 AutumnFall (WIP)",
-        "tuneName": "Road Stock Look Strong",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Nissan",
-          "model": "Z NISMO",
-          "text": "2024 Nissan Z NISMO",
-          "year": 2024
-        },
-        "eventName": "Nissan at the Top",
-        "kind": "weekly-challenge",
-        "row": 6,
-        "season": "autumn",
-        "series": 8,
-        "shareCode": "163490629",
-        "tab": "Series 8 AutumnFall (WIP)",
-        "tuneName": "S1 Road Widebody",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Nissan",
-          "model": "Z NISMO",
-          "text": "2024 Nissan Z NISMO",
-          "year": 2024
-        },
-        "eventName": "Nissan at the Top",
-        "kind": "weekly-challenge",
-        "row": 7,
-        "season": "autumn",
-        "series": 8,
-        "shareCode": "127406923",
-        "tab": "Series 8 AutumnFall (WIP)",
-        "tuneName": "Road Purist",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Porsche",
-          "model": "Cayenne Turbo",
-          "text": "2018 Porsche Cayenne Turbo",
-          "year": 2018
-        },
-        "eventName": "Utility Skills",
-        "kind": "trial",
-        "row": 9,
-        "season": "autumn",
-        "series": 8,
-        "shareCode": "113510122",
-        "tab": "Series 8 AutumnFall (WIP)",
-        "tuneName": "Road Allround Strong",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Ferrari",
-          "model": "Purosangue",
-          "text": "2024 Ferrari Purosangue",
-          "year": 2024
-        },
-        "eventName": "Utility Skills",
-        "kind": "trial",
-        "row": 10,
-        "season": "autumn",
-        "series": 8,
-        "shareCode": "818590002",
-        "tab": "Series 8 AutumnFall (WIP)",
-        "tuneName": "Road Allround Strong",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "GMC",
-          "model": "Typhoon",
-          "text": "1992 GMC Typhoon",
-          "year": 1992
-        },
-        "eventName": "Utility Skills",
-        "kind": "trial",
-        "row": 11,
-        "season": "autumn",
-        "series": 8,
-        "shareCode": "505589669",
-        "tab": "Series 8 AutumnFall (WIP)",
-        "tuneName": "Road Strong Allround",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "BMW",
-          "model": "X5 M",
-          "text": "2011 BMW X5 M",
-          "year": 2011
-        },
-        "eventName": "Utility Skills",
-        "kind": "trial",
-        "row": 12,
-        "season": "autumn",
-        "series": 8,
-        "shareCode": "157534035",
-        "tab": "Series 8 AutumnFall (WIP)",
-        "tuneName": "Road Stock Look",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Jeep",
-          "model": "Grand Cherokee Trackhawk",
-          "text": "2018 Jeep Grand Cherokee Trackhawk",
-          "year": 2018
-        },
-        "eventName": "Utility Skills",
-        "kind": "trial",
-        "row": 13,
-        "season": "autumn",
-        "series": 8,
-        "shareCode": "553177792",
-        "tab": "Series 8 AutumnFall (WIP)",
-        "tuneName": "Road Purist (+Rim Profile)",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Lamborghini",
-          "model": "Urus",
-          "text": "2019 Lamborghini Urus",
-          "year": 2019
-        },
-        "eventName": "Utility Skills",
-        "kind": "trial",
-        "row": 14,
-        "season": "autumn",
-        "series": 8,
-        "shareCode": "971570137",
-        "tab": "Series 8 AutumnFall (WIP)",
-        "tuneName": "A Road Stock Look",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Hyundai",
-          "model": "IONIQ 5 N",
-          "text": "2023 Hyundai IONIQ 5 N",
-          "year": 2023
-        },
-        "eventName": "Utility Skills",
-        "kind": "trial",
-        "row": 15,
-        "season": "autumn",
-        "series": 8,
-        "shareCode": "163201500",
-        "tab": "Series 8 AutumnFall (WIP)",
-        "tuneName": "Purist Street",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Ferrari",
-          "model": "Purosangue",
-          "text": "2024 Ferrari Purosangue",
-          "year": 2024
-        },
-        "eventName": "Utility Skills",
-        "kind": "trial",
-        "row": 16,
-        "season": "autumn",
-        "series": 8,
-        "shareCode": "160496112",
-        "tab": "Series 8 AutumnFall (WIP)",
-        "tuneName": "Road Purist",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Nissan",
-          "model": "Z NISMO",
-          "text": "2024 Nissan Z NISMO",
-          "year": 2024
-        },
-        "eventName": "Seasonal Championship (Road)",
-        "kind": "championship",
-        "row": 18,
-        "season": "autumn",
-        "series": 8,
-        "shareCode": "386550527",
-        "tab": "Series 8 AutumnFall (WIP)",
-        "tuneName": "Road Stock Look Strong",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Porsche",
-          "model": "718 Cayman GTS",
-          "text": "2018 Porsche 718 Cayman GTS",
-          "year": 2018
-        },
-        "eventName": "Seasonal Championship (Road)",
-        "kind": "championship",
-        "row": 19,
-        "season": "autumn",
-        "series": 8,
-        "shareCode": "142644913",
-        "tab": "Series 8 AutumnFall (WIP)",
-        "tuneName": "Road Allround Strong GT3",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Abarth",
-          "model": "124 Spider",
-          "text": "2017 Abarth 124 Spider",
-          "year": 2017
-        },
-        "eventName": "Seasonal Championship (Road)",
-        "kind": "championship",
-        "row": 20,
-        "season": "autumn",
-        "series": 8,
-        "shareCode": "184395202",
-        "tab": "Series 8 AutumnFall (WIP)",
-        "tuneName": "Road Allround Strong",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "BMW",
-          "model": "Z4 Roadster",
-          "text": "2019 BMW Z4 Roadster",
-          "year": 2019
-        },
-        "eventName": "Seasonal Championship (Road)",
-        "kind": "championship",
-        "row": 21,
-        "season": "autumn",
-        "series": 8,
-        "shareCode": "350243248",
-        "tab": "Series 8 AutumnFall (WIP)",
-        "tuneName": "Road AWD Full Aero",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Nissan",
-          "model": "Z NISMO",
-          "text": "2024 Nissan Z NISMO",
-          "year": 2024
-        },
-        "eventName": "Seasonal Championship (Road)",
-        "kind": "championship",
-        "row": 22,
-        "season": "autumn",
-        "series": 8,
-        "shareCode": "127406923",
-        "tab": "Series 8 AutumnFall (WIP)",
-        "tuneName": "Road Purist",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Porsche",
-          "model": "911 GT1 Strassenversion",
-          "text": "1997 Porsche 911 GT1 Strassenversion",
-          "year": 1997
-        },
-        "eventName": "Claus a Scene",
-        "kind": "championship",
-        "row": 24,
-        "season": "autumn",
-        "series": 8,
-        "shareCode": "165909447",
-        "tab": "Series 8 AutumnFall (WIP)",
-        "tuneName": "Road AWD Stock Look",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Porsche",
-          "model": "#203 Porsche AG 961",
-          "text": "1987 Porsche #203 Porsche AG 961",
-          "year": 1987
-        },
-        "eventName": "Claus a Scene",
-        "kind": "championship",
-        "row": 25,
-        "season": "autumn",
-        "series": 8,
-        "shareCode": "104242803",
-        "tab": "Series 8 AutumnFall (WIP)",
-        "tuneName": "Road Grip Strong",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Porsche",
-          "model": "718 Cayman GT4 RS",
-          "text": "2022 Porsche 718 Cayman GT4 RS",
-          "year": 2022
-        },
-        "eventName": "Claus a Scene",
-        "kind": "championship",
-        "row": 26,
-        "season": "autumn",
-        "series": 8,
-        "shareCode": "453828121",
-        "tab": "Series 8 AutumnFall (WIP)",
-        "tuneName": "S1 Road Grip",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Audi",
-          "model": "#2 Audi Sport quattro S1",
-          "text": "1986 Audi #2 Audi Sport quattro S1",
-          "year": 1986
-        },
-        "eventName": "Seasonal Championship (Dirt)",
-        "kind": "championship",
-        "row": 28,
-        "season": "autumn",
-        "series": 8,
-        "shareCode": "399917499",
-        "tab": "Series 8 AutumnFall (WIP)",
-        "tuneName": "S1 Dirt Rally Offmeta Upd",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Ford",
-          "model": "RS200 Evolution",
-          "text": "1985 Ford RS200 Evolution",
-          "year": 1985
-        },
-        "eventName": "Seasonal Championship (Dirt)",
-        "kind": "championship",
-        "row": 29,
-        "season": "autumn",
-        "series": 8,
-        "shareCode": "120342003",
-        "tab": "Series 8 AutumnFall (WIP)",
-        "tuneName": "S1 Dirt Strong",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Volkswagen",
-          "model": "#34 Andretti Rally Cross Beetle",
-          "text": "2017 Volkswagen #34 Andretti Rally Cross Beetle",
-          "year": 2017
-        },
-        "eventName": "Seasonal Championship (Dirt)",
-        "kind": "championship",
-        "row": 30,
-        "season": "autumn",
-        "series": 8,
-        "shareCode": "125692379",
-        "tab": "Series 8 AutumnFall (WIP)",
-        "tuneName": "S1 Dirt",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Subaru",
-          "model": "SVX",
-          "text": "1996 Subaru SVX",
-          "year": 1996
-        },
-        "eventName": "Bridge Underpasses",
-        "kind": "trailblazer",
-        "row": 32,
-        "season": "autumn",
-        "series": 8,
-        "shareCode": "554283551",
-        "tab": "Series 8 AutumnFall (WIP)",
-        "tuneName": "B Dirt Rally",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Subaru",
-          "model": "IMPREZA WRX STI",
-          "text": "2005 Subaru IMPREZA WRX STI",
-          "year": 2005
-        },
-        "eventName": "Bridge Underpasses",
-        "kind": "trailblazer",
-        "row": 33,
-        "season": "autumn",
-        "series": 8,
-        "shareCode": "138055519",
-        "tab": "Series 8 AutumnFall (WIP)",
-        "tuneName": "B Dirt Rally (Updated - Race Gearbox)",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Subaru",
-          "model": "IMPREZA WRX STI",
-          "text": "2008 Subaru IMPREZA WRX STI",
-          "year": 2008
-        },
-        "eventName": "Bridge Underpasses",
-        "kind": "trailblazer",
-        "row": 34,
-        "season": "autumn",
-        "series": 8,
-        "shareCode": "933387533",
-        "tab": "Series 8 AutumnFall (WIP)",
-        "tuneName": "B Dirt Rally Power",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Subaru",
-          "model": "BRZ",
-          "text": "2013 Subaru BRZ",
-          "year": 2013
-        },
-        "eventName": "Red Road",
-        "kind": "drift-zone",
-        "row": 36,
-        "season": "autumn",
-        "series": 8,
-        "shareCode": "114411350",
-        "tab": "Series 8 AutumnFall (WIP)",
-        "tuneName": "RWD Drift",
-        "tuner": "OxGRIDRUNR"
-      },
-      {
-        "car": {
-          "make": "Subaru",
-          "model": "BRAT GL",
-          "text": "1980 Subaru BRAT GL",
-          "year": 1980
-        },
-        "eventName": "Red Road",
-        "kind": "drift-zone",
-        "row": 37,
-        "season": "autumn",
-        "series": 8,
-        "shareCode": "795307410",
-        "tab": "Series 8 AutumnFall (WIP)",
-        "tuneName": "AWD Drift",
-        "tuner": "OxGRIDRUNR"
       },
       {
         "car": {
@@ -17224,7 +17173,7 @@
       "tab \"Series 3 Summer\": other layout, skipped"
     ]
   },
-  "records": 1114,
+  "records": 1111,
   "schemaVersion": 1,
   "sourceId": "logikj-playlist"
 }

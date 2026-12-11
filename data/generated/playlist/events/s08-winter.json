@@ -1,6 +1,44 @@
 {
-  "generatedAt": "2026-12-07T00:16:40.494Z",
+  "generatedAt": "2026-12-11T03:32:21.361Z",
   "items": [
+    {
+      "category": "reward",
+      "id": "s08-winter--season-reward--season-reward-1",
+      "name": "Season Reward 1",
+      "points": 15,
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "15 pts",
+      "reward": "Car: 2025 Toyota 4Runner TRD Pro",
+      "routeRaw": "",
+      "routes": [],
+      "row": 664,
+      "seasonId": "s08-winter",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Season Reward"
+    },
+    {
+      "category": "reward",
+      "id": "s08-winter--season-reward--season-reward-2",
+      "name": "Season Reward 2",
+      "points": 30,
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "30 pts",
+      "reward": "Car: 1982 Lancia 037 Stradale",
+      "routeRaw": "",
+      "routes": [],
+      "row": 665,
+      "seasonId": "s08-winter",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Season Reward"
+    },
     {
       "category": "weekly-challenge",
       "id": "s08-winter--weekly-challenge--rallying-challenge",
@@ -19,51 +57,202 @@
         "status": "parsed"
       },
       "requirementRaw": "2011 Subaru WRX STI; Wreckage Skills; Dirt Racing; Danger Signs",
+      "reward": "Credits: 150000",
       "routeRaw": "",
       "routes": [],
-      "row": 3,
+      "row": 666,
       "seasonId": "s08-winter",
       "seriesId": "s08",
       "surface": null,
       "type": "Weekly Challenge"
     },
     {
-      "category": "trial",
-      "id": "s08-winter--horizon-life-the-trial--mistle-toe-to-toe-racing",
-      "name": "Mistle-toe to toe Racing",
+      "category": "daily-challenge",
+      "id": "s08-winter--daily-challenge--road-race",
+      "name": "Road Race",
       "requirement": {
-        "carIds": [
-          "1988-mitsubishi-starion-esi-r",
-          "1990-mitsubishi-269-attacking-the-clock-racing-minicab-time-attack",
-          "1992-mitsubishi-galant-vr-4",
-          "1995-mitsubishi-eclipse-gsx",
-          "1995-mitsubishi-lancer-evolution-iii-gsr",
-          "1995-mitsubishi-montero-exceed-2800-td",
-          "1997-mitsubishi-gto",
-          "1997-mitsubishi-montero-evolution",
-          "2001-mitsubishi-lancer-evolution-vi-gsr-tm-edition",
-          "2004-mitsubishi-lancer-evolution-viii-mr",
-          "2004-mitsubishi-lancer-evolution-viii-mr-welcome-pack",
-          "2005-mitsubishi-1-sierra-sierra-enterprises-lancer-evolution-time-attack",
-          "2006-mitsubishi-lancer-evolution-ix-mr",
-          "2008-mitsubishi-lancer-evolution-x-gsr"
-        ],
-        "class": "B",
-        "scope": "make",
-        "scopeLabel": "Mitsubishi",
-        "status": "parsed"
+        "scope": "any",
+        "status": "no-car"
       },
-      "requirementRaw": "Mitsubishi - B Class",
+      "requirementI18n": {
+        "en": "Complete a Road Race",
+        "pt-br": "Complete uma corrida de asfalto"
+      },
+      "requirementRaw": "Complete a Road Race",
+      "reward": "Credits: 20000",
       "routeRaw": "",
       "routes": [],
-      "row": 6,
+      "row": 667,
       "seasonId": "s08-winter",
       "seriesId": "s08",
-      "surface": "road",
-      "type": "Horizon Life - The Trial"
+      "surface": null,
+      "type": "Daily Challenge"
+    },
+    {
+      "category": "daily-challenge",
+      "id": "s08-winter--daily-challenge--clean-racing-skills",
+      "name": "Clean Racing Skills",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "Earn 3 Clean Racing Skills",
+      "reward": "Credits: 20000",
+      "routeRaw": "",
+      "routes": [],
+      "row": 668,
+      "seasonId": "s08-winter",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Daily Challenge"
+    },
+    {
+      "category": "daily-challenge",
+      "id": "s08-winter--daily-challenge--drift-skills",
+      "name": "Drift Skills",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "Earn 3 Drift or E-Drift Skills",
+      "reward": "Credits: 20000",
+      "routeRaw": "",
+      "routes": [],
+      "row": 669,
+      "seasonId": "s08-winter",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Daily Challenge"
+    },
+    {
+      "category": "daily-challenge",
+      "id": "s08-winter--daily-challenge--speed-skills",
+      "name": "Speed Skills",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "Earn 3 Speed Skills",
+      "reward": "Credits: 20000",
+      "routeRaw": "",
+      "routes": [],
+      "row": 670,
+      "seasonId": "s08-winter",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Daily Challenge"
+    },
+    {
+      "category": "daily-challenge",
+      "id": "s08-winter--daily-challenge--rivals",
+      "name": "Rivals",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "Beat a Rival's ghost",
+      "reward": "Credits: 20000",
+      "routeRaw": "",
+      "routes": [],
+      "row": 671,
+      "seasonId": "s08-winter",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Daily Challenge"
+    },
+    {
+      "category": "daily-challenge",
+      "id": "s08-winter--daily-challenge--drift-attack",
+      "name": "Drift Attack",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "Complete 1 lap of Drift Attack",
+      "reward": "Credits: 20000",
+      "routeRaw": "",
+      "routes": [],
+      "row": 672,
+      "seasonId": "s08-winter",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Daily Challenge"
+    },
+    {
+      "category": "daily-challenge",
+      "id": "s08-winter--daily-challenge--drift-zone",
+      "name": "Drift Zone",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "Earn at least 1 Star from any Drift Zone",
+      "reward": "Credits: 20000",
+      "routeRaw": "",
+      "routes": [],
+      "row": 673,
+      "seasonId": "s08-winter",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Daily Challenge"
+    },
+    {
+      "category": "photo",
+      "id": "s08-winter--photo-challenge--castleinthesnow",
+      "name": "#CastleInTheSnow",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "Take a photo of any Porsche at the Hirosaki Castle",
+      "reward": "Car Horn: Merry Christmas",
+      "routeRaw": "",
+      "routes": [],
+      "row": 674,
+      "seasonId": "s08-winter",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Photo Challenge"
+    },
+    {
+      "category": "other",
+      "id": "s08-winter--collectibles--holiday-spirit",
+      "name": "Holiday Spirit",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "Smash 15 Holiday Trees at the Horizon Stadium",
+      "reward": "Car: 1992 Honda NSX-R",
+      "routeRaw": "",
+      "routes": [],
+      "row": 675,
+      "seasonId": "s08-winter",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Collectibles"
+    },
+    {
+      "category": "other",
+      "id": "s08-winter--eventlab--fcg-creative-clash-boardwalk",
+      "name": "FCG Creative Clash Boardwalk",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "",
+      "reward": "QuickChat: If in doubt, flat out",
+      "routeRaw": "",
+      "routes": [],
+      "row": 676,
+      "seasonId": "s08-winter",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "EventLab"
     },
     {
       "category": "championship",
+      "discipline": "circuit",
       "id": "s08-winter--championship--up-to-snow-good",
       "name": "Up to Snow Good",
       "requirement": {
@@ -274,9 +463,21 @@
         "status": "parsed"
       },
       "requirementRaw": "Total AWD - B Class",
-      "routeRaw": "",
-      "routes": [],
-      "row": 16,
+      "reward": "Car: 2017 Ford GT",
+      "routeRaw": "Cross Country: Wind Farm Cross Country, Soni Highlands Cross Country, Oka Cross Country Circuit",
+      "routes": [
+        {
+          "name": "Wind Farm Cross Country"
+        },
+        {
+          "name": "Soni Highlands Cross Country"
+        },
+        {
+          "discipline": "circuit",
+          "name": "Oka Cross Country Circuit"
+        }
+      ],
+      "row": 677,
       "seasonId": "s08-winter",
       "seriesId": "s08",
       "surface": "cross-country",
@@ -316,59 +517,27 @@
         "status": "parsed"
       },
       "requirementRaw": "Retro Super Saloons - B Class",
-      "routeRaw": "",
-      "routes": [],
-      "row": 22,
+      "reward": "Car: 1968 Alfa Romeo 33 Stradale",
+      "routeRaw": "Street: Matsumi Climb, Minami Chase, Rainbow Bridge Descent",
+      "routes": [
+        {
+          "discipline": "street",
+          "name": "Matsumi Climb"
+        },
+        {
+          "discipline": "street",
+          "name": "Minami Chase"
+        },
+        {
+          "discipline": "street",
+          "name": "Rainbow Bridge Descent"
+        }
+      ],
+      "row": 678,
       "seasonId": "s08-winter",
       "seriesId": "s08",
       "surface": "road",
       "type": "Championship"
-    },
-    {
-      "category": "horizon-life",
-      "discipline": "time-attack",
-      "id": "s08-winter--horizon-life-time-attack--soni-time-attack",
-      "name": "Soni Time Attack",
-      "requirement": {
-        "carIds": [
-          "2006-vauxhall-astra-vxr",
-          "2009-ford-focus-rs",
-          "2010-renault-megane-rs-250",
-          "2010-volkswagen-golf-r",
-          "2011-audi-rs-3-sportback",
-          "2013-mercedes-benz-a-45-amg",
-          "2014-volkswagen-golf-r",
-          "2015-honda-civic-type-r",
-          "2017-ford-focus-rs",
-          "2018-honda-civic-type-r",
-          "2018-renault-megane-r-s",
-          "2019-hyundai-veloster-n",
-          "2020-hyundai-i30-n",
-          "2021-mini-john-cooper-works-gp",
-          "2021-volkswagen-golf-r",
-          "2022-volkswagen-golf-r",
-          "2023-honda-civic-type-r",
-          "2023-toyota-gr-corolla"
-        ],
-        "class": "B",
-        "scope": "car-type",
-        "scopeLabel": "Super Hot Hatch",
-        "status": "parsed",
-        "target": {
-          "kind": "time",
-          "raw": "01:05.000",
-          "unit": "s",
-          "value": 65
-        }
-      },
-      "requirementRaw": "Super Hot Hatch - B Class - 01:05.000",
-      "routeRaw": "",
-      "routes": [],
-      "row": 28,
-      "seasonId": "s08-winter",
-      "seriesId": "s08",
-      "surface": "road",
-      "type": "Horizon Life - Time Attack"
     },
     {
       "category": "horizon-life",
@@ -399,22 +568,108 @@
         "class": "B",
         "scope": "car-type",
         "scopeLabel": "Super Hot Hatch",
-        "status": "parsed",
-        "target": {
-          "kind": "time",
-          "raw": "01:10.000",
-          "unit": "s",
-          "value": 70
-        }
+        "status": "parsed"
       },
-      "requirementRaw": "Super Hot Hatch - B Class - 01:10.000",
+      "requirementRaw": "Super Hot Hatch - B Class - 01:10.000 or faster.",
+      "reward": "Wheelspin",
       "routeRaw": "",
       "routes": [],
-      "row": 32,
+      "row": 679,
       "seasonId": "s08-winter",
       "seriesId": "s08",
       "surface": "road",
       "type": "Horizon Life - Time Attack"
+    },
+    {
+      "category": "horizon-life",
+      "discipline": "time-attack",
+      "id": "s08-winter--horizon-life-time-attack--soni-time-attack",
+      "name": "Soni Time Attack",
+      "requirement": {
+        "carIds": [
+          "2006-vauxhall-astra-vxr",
+          "2009-ford-focus-rs",
+          "2010-renault-megane-rs-250",
+          "2010-volkswagen-golf-r",
+          "2011-audi-rs-3-sportback",
+          "2013-mercedes-benz-a-45-amg",
+          "2014-volkswagen-golf-r",
+          "2015-honda-civic-type-r",
+          "2017-ford-focus-rs",
+          "2018-honda-civic-type-r",
+          "2018-renault-megane-r-s",
+          "2019-hyundai-veloster-n",
+          "2020-hyundai-i30-n",
+          "2021-mini-john-cooper-works-gp",
+          "2021-volkswagen-golf-r",
+          "2022-volkswagen-golf-r",
+          "2023-honda-civic-type-r",
+          "2023-toyota-gr-corolla"
+        ],
+        "class": "B",
+        "scope": "car-type",
+        "scopeLabel": "Super Hot Hatch",
+        "status": "parsed"
+      },
+      "requirementRaw": "Super Hot Hatch - B Class - 01:05.000 or faster.",
+      "reward": "Wheelspin",
+      "routeRaw": "",
+      "routes": [],
+      "row": 680,
+      "seasonId": "s08-winter",
+      "seriesId": "s08",
+      "surface": "road",
+      "type": "Horizon Life - Time Attack"
+    },
+    {
+      "category": "pr-stunt",
+      "discipline": "danger-sign",
+      "id": "s08-winter--pr-stunt-danger-sign--seaside-heights",
+      "name": "Seaside Heights",
+      "requirement": {
+        "carIds": [
+          "1965-ford-mustang-gt-coupe",
+          "1967-chevrolet-corvette-stingray-427",
+          "1968-dodge-dart-hemi-super-stock",
+          "1968-ford-mustang-gt-2-2-fastback",
+          "1968-holden-monaro-gts-327",
+          "1968-plymouth-barracuda-formula-s",
+          "1969-chevrolet-camaro-super-sport-coupe",
+          "1969-chevrolet-nova-super-sport-396",
+          "1969-dodge-charger-daytona-hemi",
+          "1969-dodge-charger-r-t",
+          "1969-ford-mustang-boss-302",
+          "1970-chevrolet-camaro-z28",
+          "1970-chevrolet-chevelle-super-sport-454",
+          "1970-chevrolet-corvette-zr-1",
+          "1970-dodge-challenger-r-t",
+          "1970-dodge-coronet-super-bee",
+          "1971-plymouth-cuda-426-hemi",
+          "1973-ford-xb-falcon-gt",
+          "1977-holden-torana-a9x",
+          "1977-pontiac-firebird-trans-am",
+          "1979-chevrolet-camaro-z28"
+        ],
+        "class": "C",
+        "scope": "car-type",
+        "scopeLabel": "Classic Muscle",
+        "status": "parsed",
+        "target": {
+          "kind": "distance",
+          "raw": "393.7 feet",
+          "unit": "ft",
+          "value": 393.7
+        }
+      },
+      "requirementRaw": "Classic Muscle - C Class - 393.7 feet",
+      "reward": "Wheelspin",
+      "routeRaw": "",
+      "routes": [],
+      "row": 681,
+      "seasonId": "s08-winter",
+      "seriesId": "s08",
+      "surface": "road",
+      "type": "PR Stunt - Danger Sign"
     },
     {
       "category": "pr-stunt",
@@ -457,9 +712,10 @@
         }
       },
       "requirementRaw": "Classic Muscle - C Class - 105.0 mph",
+      "reward": "Wheelspin",
       "routeRaw": "",
       "routes": [],
-      "row": 36,
+      "row": 682,
       "seasonId": "s08-winter",
       "seriesId": "s08",
       "surface": "road",
@@ -506,62 +762,64 @@
         }
       },
       "requirementRaw": "Classic Muscle - C Class - 75.0 mph",
+      "reward": "Wheelspin",
       "routeRaw": "",
       "routes": [],
-      "row": 40,
+      "row": 683,
       "seasonId": "s08-winter",
       "seriesId": "s08",
       "surface": "road",
       "type": "PR Stunt - Speed Zone"
     },
     {
-      "category": "pr-stunt",
-      "discipline": "danger-sign",
-      "id": "s08-winter--pr-stunt-danger-sign--seaside-heights",
-      "name": "Seaside Heights",
+      "category": "trial",
+      "discipline": "circuit",
+      "id": "s08-winter--horizon-life-the-trial--misstle-toe-to-toe-racing",
+      "name": "Misstle-toe to toe Racing",
       "requirement": {
         "carIds": [
-          "1965-ford-mustang-gt-coupe",
-          "1967-chevrolet-corvette-stingray-427",
-          "1968-dodge-dart-hemi-super-stock",
-          "1968-ford-mustang-gt-2-2-fastback",
-          "1968-holden-monaro-gts-327",
-          "1968-plymouth-barracuda-formula-s",
-          "1969-chevrolet-camaro-super-sport-coupe",
-          "1969-chevrolet-nova-super-sport-396",
-          "1969-dodge-charger-daytona-hemi",
-          "1969-dodge-charger-r-t",
-          "1969-ford-mustang-boss-302",
-          "1970-chevrolet-camaro-z28",
-          "1970-chevrolet-chevelle-super-sport-454",
-          "1970-chevrolet-corvette-zr-1",
-          "1970-dodge-challenger-r-t",
-          "1970-dodge-coronet-super-bee",
-          "1971-plymouth-cuda-426-hemi",
-          "1973-ford-xb-falcon-gt",
-          "1977-holden-torana-a9x",
-          "1977-pontiac-firebird-trans-am",
-          "1979-chevrolet-camaro-z28"
+          "1988-mitsubishi-starion-esi-r",
+          "1990-mitsubishi-269-attacking-the-clock-racing-minicab-time-attack",
+          "1992-mitsubishi-galant-vr-4",
+          "1995-mitsubishi-eclipse-gsx",
+          "1995-mitsubishi-lancer-evolution-iii-gsr",
+          "1995-mitsubishi-montero-exceed-2800-td",
+          "1997-mitsubishi-gto",
+          "1997-mitsubishi-montero-evolution",
+          "2001-mitsubishi-lancer-evolution-vi-gsr-tm-edition",
+          "2004-mitsubishi-lancer-evolution-viii-mr",
+          "2004-mitsubishi-lancer-evolution-viii-mr-welcome-pack",
+          "2005-mitsubishi-1-sierra-sierra-enterprises-lancer-evolution-time-attack",
+          "2006-mitsubishi-lancer-evolution-ix-mr",
+          "2008-mitsubishi-lancer-evolution-x-gsr"
         ],
-        "class": "C",
-        "scope": "car-type",
-        "scopeLabel": "Classic Muscle",
-        "status": "parsed",
-        "target": {
-          "kind": "distance",
-          "raw": "394 ft",
-          "unit": "ft",
-          "value": 394
-        }
+        "class": "B",
+        "scope": "make",
+        "scopeLabel": "Mitsubishi",
+        "status": "parsed"
       },
-      "requirementRaw": "Classic Muscle - C Class - 394 ft",
-      "routeRaw": "",
-      "routes": [],
-      "row": 44,
+      "requirementRaw": "Mitsubishi - B Class",
+      "reward": "Car: 2019 Zenvo TSR-S",
+      "routeRaw": "Road: Shirakawa Circuit, Shimanoyama Circuit, Narai-Juku Circuit",
+      "routes": [
+        {
+          "discipline": "circuit",
+          "name": "Shirakawa Circuit"
+        },
+        {
+          "discipline": "circuit",
+          "name": "Shimanoyama Circuit"
+        },
+        {
+          "discipline": "circuit",
+          "name": "Narai-Juku Circuit"
+        }
+      ],
+      "row": 684,
       "seasonId": "s08-winter",
       "seriesId": "s08",
       "surface": "road",
-      "type": "PR Stunt - Danger Sign"
+      "type": "Horizon Life - The Trial"
     }
   ],
   "schemaVersion": 1

@@ -1,10 +1,48 @@
 {
-  "generatedAt": "2026-12-04T16:18:58.898Z",
+  "generatedAt": "2026-12-11T03:32:21.361Z",
   "items": [
     {
+      "category": "reward",
+      "id": "s08-summer--season-reward--season-reward-1",
+      "name": "Season Reward 1",
+      "points": 15,
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "15 pts",
+      "reward": "Car: 1971 Datsun #46 V-Sport 1600 WTAC",
+      "routeRaw": "",
+      "routes": [],
+      "row": 622,
+      "seasonId": "s08-summer",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Season Reward"
+    },
+    {
+      "category": "reward",
+      "id": "s08-summer--season-reward--season-reward-2",
+      "name": "Season Reward 2",
+      "points": 30,
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "30 pts",
+      "reward": "Car: 1984 De Tomaso Pantera GT5",
+      "routeRaw": "",
+      "routes": [],
+      "row": 623,
+      "seasonId": "s08-summer",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Season Reward"
+    },
+    {
       "category": "weekly-challenge",
-      "id": "s08-summer--weekly-challenge--weekly-challenge",
-      "name": "Weekly Challenge",
+      "id": "s08-summer--weekly-challenge--corrado-adventure",
+      "name": "Corrado Adventure",
       "requirement": {
         "activities": [],
         "carIds": [
@@ -15,46 +53,268 @@
         "status": "parsed"
       },
       "requirementRaw": "1995 Volkswagen Corrado VR6",
+      "reward": "Credits: 150000",
       "routeRaw": "",
       "routes": [],
-      "row": 2,
+      "row": 624,
       "seasonId": "s08-summer",
       "seriesId": "s08",
       "surface": null,
       "type": "Weekly Challenge"
     },
     {
-      "category": "trial",
-      "id": "s08-summer--horizon-life-the-trial--sleighing-it",
-      "name": "Sleighing It!",
+      "category": "daily-challenge",
+      "id": "s08-summer--daily-challenge--wreckage-skills",
+      "name": "Wreckage Skills",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "Earn 3 Wreckage Skills",
+      "reward": "Credits: 20000",
+      "routeRaw": "",
+      "routes": [],
+      "row": 625,
+      "seasonId": "s08-summer",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Daily Challenge"
+    },
+    {
+      "category": "daily-challenge",
+      "id": "s08-summer--daily-challenge--aftermarket-car",
+      "name": "Aftermarket Car",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementI18n": {
+        "en": "Purchase an Aftermarket Car",
+        "pt-br": "Compre um carro na loja de usados (Aftermarket)"
+      },
+      "requirementRaw": "Purchase an Aftermarket Car",
+      "reward": "Credits: 20000",
+      "routeRaw": "",
+      "routes": [],
+      "row": 626,
+      "seasonId": "s08-summer",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Daily Challenge"
+    },
+    {
+      "category": "daily-challenge",
+      "id": "s08-summer--daily-challenge--time-attack",
+      "name": "Time Attack",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "Complete 1 lap of Time Attack",
+      "reward": "Credits: 20000",
+      "routeRaw": "",
+      "routes": [],
+      "row": 627,
+      "seasonId": "s08-summer",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Daily Challenge"
+    },
+    {
+      "category": "daily-challenge",
+      "id": "s08-summer--daily-challenge--drag-meet",
+      "name": "Drag Meet",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "Complete a run at any Drag Meet",
+      "reward": "Credits: 20000",
+      "routeRaw": "",
+      "routes": [],
+      "row": 628,
+      "seasonId": "s08-summer",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Daily Challenge"
+    },
+    {
+      "category": "daily-challenge",
+      "id": "s08-summer--daily-challenge--drift-zone",
+      "name": "Drift Zone",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementI18n": {
+        "en": "Earn at least 1 Star from Drift Zones",
+        "pt-br": "Consiga pelo menos 1 estrela em zonas de drift"
+      },
+      "requirementRaw": "Earn at least 1 Star from Drift Zones",
+      "reward": "Credits: 20000",
+      "routeRaw": "",
+      "routes": [],
+      "row": 629,
+      "seasonId": "s08-summer",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Daily Challenge"
+    },
+    {
+      "category": "daily-challenge",
+      "id": "s08-summer--daily-challenge--dirt-race",
+      "name": "Dirt Race",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementI18n": {
+        "en": "Complete a Dirt Race",
+        "pt-br": "Complete uma corrida de terra"
+      },
+      "requirementRaw": "Complete a Dirt Race",
+      "reward": "Credits: 20000",
+      "routeRaw": "",
+      "routes": [],
+      "row": 630,
+      "seasonId": "s08-summer",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Daily Challenge"
+    },
+    {
+      "category": "daily-challenge",
+      "id": "s08-summer--daily-challenge--rivals",
+      "name": "Rivals",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementI18n": {
+        "en": "Beat a Rival's Ghost",
+        "pt-br": "Vença o fantasma de um rival"
+      },
+      "requirementRaw": "Beat a Rival's Ghost",
+      "reward": "Credits: 20000",
+      "routeRaw": "",
+      "routes": [],
+      "row": 631,
+      "seasonId": "s08-summer",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Daily Challenge"
+    },
+    {
+      "category": "photo",
+      "id": "s08-summer--photo-challenge--opelsights",
+      "name": "#OpelSights",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "Take a photo of the 1984 Opel Manta 400 at Narai-Juku",
+      "reward": "Emote: What's Inside",
+      "routeRaw": "",
+      "routes": [],
+      "row": 632,
+      "seasonId": "s08-summer",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Photo Challenge"
+    },
+    {
+      "category": "treasure-hunt",
+      "id": "s08-summer--treasure-hunt--shimanoyama-region",
+      "name": "Shimanoyama Region",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementI18n": {
+        "en": "Follow the Photo Clue to Discover the Treasure!",
+        "pt-br": "Siga a pista da foto para encontrar o tesouro!"
+      },
+      "requirementRaw": "Follow the Photo Clue to Discover the Treasure!",
+      "reward": "Credits: 100000",
+      "routeRaw": "",
+      "routes": [],
+      "row": 633,
+      "seasonId": "s08-summer",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Treasure Hunt"
+    },
+    {
+      "category": "other",
+      "id": "s08-summer--eventlab--tokyo-tower-takeover",
+      "name": "Tokyo Tower Takeover",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "Eclectic Domestics",
+      "reward": "Clothing: New Doll Outfit",
+      "routeRaw": "",
+      "routes": [],
+      "row": 634,
+      "seasonId": "s08-summer",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "EventLab"
+    },
+    {
+      "category": "championship",
+      "discipline": "street",
+      "id": "s08-summer--championship--its-super-hatchy",
+      "name": "It's Super Hatchy",
       "requirement": {
         "carIds": [
-          "2004-mitsubishi-lancer-evolution-viii-mr",
-          "2004-mitsubishi-lancer-evolution-viii-mr-welcome-pack",
-          "2004-subaru-impreza-wrx-sti",
-          "2005-subaru-impreza-wrx-sti",
-          "2006-mitsubishi-lancer-evolution-ix-mr",
-          "2008-mitsubishi-lancer-evolution-x-gsr",
-          "2008-subaru-impreza-wrx-sti",
-          "2011-subaru-wrx-sti",
-          "2015-subaru-wrx-sti",
-          "2019-subaru-sti-s209",
-          "2021-toyota-gr-yaris",
-          "2022-subaru-wrx"
+          "2006-vauxhall-astra-vxr",
+          "2009-ford-focus-rs",
+          "2010-renault-megane-rs-250",
+          "2010-volkswagen-golf-r",
+          "2011-audi-rs-3-sportback",
+          "2013-mercedes-benz-a-45-amg",
+          "2014-volkswagen-golf-r",
+          "2015-honda-civic-type-r",
+          "2017-ford-focus-rs",
+          "2018-honda-civic-type-r",
+          "2018-renault-megane-r-s",
+          "2019-hyundai-veloster-n",
+          "2020-hyundai-i30-n",
+          "2021-mini-john-cooper-works-gp",
+          "2021-volkswagen-golf-r",
+          "2022-volkswagen-golf-r",
+          "2023-honda-civic-type-r",
+          "2023-toyota-gr-corolla"
         ],
         "class": "B",
         "scope": "car-type",
-        "scopeLabel": "Modern Rally",
+        "scopeLabel": "Super Hot Hatch",
         "status": "parsed"
       },
-      "requirementRaw": "Modern Rally - B Class",
-      "routeRaw": "",
-      "routes": [],
-      "row": 5,
+      "requirementRaw": "Super Hot Hatch - B Class",
+      "reward": "Car: 2001 Acura Integra Type R",
+      "routeRaw": "Street: Festival Chase, Shimanoyama Charge, River Descent",
+      "routes": [
+        {
+          "discipline": "street",
+          "name": "Festival Chase"
+        },
+        {
+          "discipline": "street",
+          "name": "Shimanoyama Charge"
+        },
+        {
+          "discipline": "street",
+          "name": "River Descent"
+        }
+      ],
+      "row": 635,
       "seasonId": "s08-summer",
       "seriesId": "s08",
       "surface": "road",
-      "type": "Horizon Life - The Trial"
+      "type": "Championship"
     },
     {
       "category": "championship",
@@ -111,49 +371,23 @@
         "status": "parsed"
       },
       "requirementRaw": "Track Toys - S1 Class",
-      "routeRaw": "",
-      "routes": [],
-      "row": 15,
-      "seasonId": "s08-summer",
-      "seriesId": "s08",
-      "surface": "road",
-      "type": "Championship"
-    },
-    {
-      "category": "championship",
-      "discipline": "street",
-      "id": "s08-summer--championship--its-super-hatchy",
-      "name": "It's Super Hatchy!",
-      "requirement": {
-        "carIds": [
-          "2006-vauxhall-astra-vxr",
-          "2009-ford-focus-rs",
-          "2010-renault-megane-rs-250",
-          "2010-volkswagen-golf-r",
-          "2011-audi-rs-3-sportback",
-          "2013-mercedes-benz-a-45-amg",
-          "2014-volkswagen-golf-r",
-          "2015-honda-civic-type-r",
-          "2017-ford-focus-rs",
-          "2018-honda-civic-type-r",
-          "2018-renault-megane-r-s",
-          "2019-hyundai-veloster-n",
-          "2020-hyundai-i30-n",
-          "2021-mini-john-cooper-works-gp",
-          "2021-volkswagen-golf-r",
-          "2022-volkswagen-golf-r",
-          "2023-honda-civic-type-r",
-          "2023-toyota-gr-corolla"
-        ],
-        "class": "B",
-        "scope": "car-type",
-        "scopeLabel": "Super Hot Hatch",
-        "status": "parsed"
-      },
-      "requirementRaw": "Super Hot Hatch - B Class",
-      "routeRaw": "",
-      "routes": [],
-      "row": 20,
+      "reward": "Car: 2010 BMW M3 GTS",
+      "routeRaw": "Road: Yukimi Circuit, Shimanoyama Sprint, Narai-Juku Circuit",
+      "routes": [
+        {
+          "discipline": "circuit",
+          "name": "Yukimi Circuit"
+        },
+        {
+          "discipline": "sprint",
+          "name": "Shimanoyama Sprint"
+        },
+        {
+          "discipline": "circuit",
+          "name": "Narai-Juku Circuit"
+        }
+      ],
+      "row": 636,
       "seasonId": "s08-summer",
       "seriesId": "s08",
       "surface": "road",
@@ -162,8 +396,8 @@
     {
       "category": "horizon-life",
       "discipline": "time-attack",
-      "id": "s08-summer--horizon-life-time-attack--yukumi-time-attack",
-      "name": "Yukumi Time Attack",
+      "id": "s08-summer--horizon-life-time-attack--yukimi-time-attack",
+      "name": "Yukimi Time Attack",
       "requirement": {
         "carIds": [
           "1970-porsche-3-917-lh-forza-edition",
@@ -213,92 +447,64 @@
           "2022-aston-martin-valkyrie-amr-pro",
           "2022-ford-supervan-4"
         ],
+        "class": "S2",
         "scope": "car-type",
         "scopeLabel": "Extreme Track Toys",
         "status": "parsed"
       },
-      "requirementRaw": "Extreme Track Toys",
+      "requirementRaw": "Extreme Track Toys - S2 Class",
+      "reward": "Wheelspin",
       "routeRaw": "",
       "routes": [],
-      "row": 30,
+      "row": 637,
       "seasonId": "s08-summer",
       "seriesId": "s08",
       "surface": "road",
       "type": "Horizon Life - Time Attack"
     },
     {
-      "category": "pr-stunt",
-      "discipline": "speed-zone",
-      "id": "s08-summer--pr-stunt-speed-zone--farmland-curve",
-      "name": "Farmland Curve",
+      "category": "horizon-life",
+      "discipline": "drift",
+      "id": "s08-summer--horizon-life-drift-attack--yukimi-drift-attack",
+      "name": "Yukimi Drift Attack",
       "requirement": {
         "carIds": [
-          "1993-toyota-1-t100-baja-truck",
-          "1999-dodge-viper-gts-acr-forza-edition",
-          "2013-deberti-jeep-wrangler-unlimited",
-          "2014-ford-11-rockstar-f-150-trophy-truck",
-          "2015-honda-ridgeline-baja-trophy-truck",
-          "2016-jeep-trailcat",
-          "2016-rj-anderson-37-polaris-rzr-pro-2-truck",
-          "2017-ford-25-brocky-ultra4-bronco-rtr",
-          "2019-casey-currie-motorsports-4402-ultra-4-trophy-jeep",
-          "2019-deberti-ford-super-duty-f-250-lariat-transformer",
-          "2019-jimco-240-fastball-racing-class-6100-spec-trophy-truck",
-          "2021-rj-anderson-37-polaris-rzr-pro-4-truck",
-          "2022-alumicraft-6165-trick-truck",
-          "2022-subaru-brz-forza-edition",
-          "2554-amg-transport-dynamics-m12s-warthog-cst"
+          "1968-ford-mustang-gt-2-2-fastback-forza-edition",
+          "1974-mazda-123-mad-mike-808-wagon-fursty",
+          "1986-ford-f-150-xlt-lariat-forza-edition",
+          "1989-formula-drift-98-bmw-325i",
+          "1990-jaguar-xj-s-forza-edition",
+          "1993-mazda-trmnl-racing-rx-7",
+          "1995-formula-drift-34-toyota-supra-mkiv",
+          "1997-formula-drift-777-nissan-240sx",
+          "2006-formula-drift-43-dodge-viper-srt-10-acr",
+          "2007-formula-drift-117-599-gtb-fiorano",
+          "2009-formula-drift-99-mazda-rx-8",
+          "2013-formula-drift-777-chevrolet-corvette",
+          "2015-formula-drift-13-ford-mustang",
+          "2016-formula-drift-530-hsv-maloo-gen-f",
+          "2018-deberti-chevrolet-silverado-1500-drift-truck",
+          "2019-deberti-toyota-tacoma-trd-the-performance-truck",
+          "2019-formula-drift-411-toyota-corolla-hatchback",
+          "2020-formula-drift-151-toyota-gr-supra",
+          "2020-formula-drift-91-bmw-m2",
+          "2020-lotus-evija-forza-edition",
+          "2023-formula-drift-64-forsberg-racing-nissan-z"
         ],
-        "class": "A",
+        "class": "S1",
         "scope": "car-type",
-        "scopeLabel": "Unlimited Offroad",
+        "scopeLabel": "Drift Cars",
         "status": "parsed"
       },
-      "requirementRaw": "Unlimited Offroad - A Class",
+      "requirementRaw": "Drift Cars - S1 Class",
+      "reward": "Wheelspin",
       "routeRaw": "",
       "routes": [],
-      "row": 36,
+      "row": 638,
       "seasonId": "s08-summer",
       "seriesId": "s08",
       "surface": "road",
-      "type": "PR Stunt - Speed Zone"
-    },
-    {
-      "category": "pr-stunt",
-      "discipline": "speed-trap",
-      "id": "s08-summer--pr-stunt-speed-trap--lake-view",
-      "name": "Lake View",
-      "requirement": {
-        "carIds": [
-          "1993-toyota-1-t100-baja-truck",
-          "1999-dodge-viper-gts-acr-forza-edition",
-          "2013-deberti-jeep-wrangler-unlimited",
-          "2014-ford-11-rockstar-f-150-trophy-truck",
-          "2015-honda-ridgeline-baja-trophy-truck",
-          "2016-jeep-trailcat",
-          "2016-rj-anderson-37-polaris-rzr-pro-2-truck",
-          "2017-ford-25-brocky-ultra4-bronco-rtr",
-          "2019-casey-currie-motorsports-4402-ultra-4-trophy-jeep",
-          "2019-deberti-ford-super-duty-f-250-lariat-transformer",
-          "2019-jimco-240-fastball-racing-class-6100-spec-trophy-truck",
-          "2021-rj-anderson-37-polaris-rzr-pro-4-truck",
-          "2022-alumicraft-6165-trick-truck",
-          "2022-subaru-brz-forza-edition",
-          "2554-amg-transport-dynamics-m12s-warthog-cst"
-        ],
-        "class": "A",
-        "scope": "car-type",
-        "scopeLabel": "Unlimited Offroad",
-        "status": "parsed"
-      },
-      "requirementRaw": "Unlimited Offroad - A Class",
-      "routeRaw": "",
-      "routes": [],
-      "row": 40,
-      "seasonId": "s08-summer",
-      "seriesId": "s08",
-      "surface": "road",
-      "type": "PR Stunt - Speed Trap"
+      "type": "Horizon Life - Drift Attack"
     },
     {
       "category": "pr-stunt",
@@ -326,16 +532,177 @@
         "class": "A",
         "scope": "car-type",
         "scopeLabel": "Unlimited Offroad",
-        "status": "parsed"
+        "status": "parsed",
+        "target": {
+          "kind": "distance",
+          "raw": "853.0 feet",
+          "unit": "ft",
+          "value": 853
+        }
       },
-      "requirementRaw": "Unlimited Offroad - A Class",
+      "requirementRaw": "Unlimited Offroad - A Class - 853.0 feet",
+      "reward": "Wheelspin",
       "routeRaw": "",
       "routes": [],
-      "row": 44,
+      "row": 639,
       "seasonId": "s08-summer",
       "seriesId": "s08",
       "surface": "road",
       "type": "PR Stunt - Danger Sign"
+    },
+    {
+      "category": "pr-stunt",
+      "discipline": "speed-trap",
+      "id": "s08-summer--pr-stunt-speed-trap--lake-view",
+      "name": "Lake View",
+      "requirement": {
+        "carIds": [
+          "1993-toyota-1-t100-baja-truck",
+          "1999-dodge-viper-gts-acr-forza-edition",
+          "2013-deberti-jeep-wrangler-unlimited",
+          "2014-ford-11-rockstar-f-150-trophy-truck",
+          "2015-honda-ridgeline-baja-trophy-truck",
+          "2016-jeep-trailcat",
+          "2016-rj-anderson-37-polaris-rzr-pro-2-truck",
+          "2017-ford-25-brocky-ultra4-bronco-rtr",
+          "2019-casey-currie-motorsports-4402-ultra-4-trophy-jeep",
+          "2019-deberti-ford-super-duty-f-250-lariat-transformer",
+          "2019-jimco-240-fastball-racing-class-6100-spec-trophy-truck",
+          "2021-rj-anderson-37-polaris-rzr-pro-4-truck",
+          "2022-alumicraft-6165-trick-truck",
+          "2022-subaru-brz-forza-edition",
+          "2554-amg-transport-dynamics-m12s-warthog-cst"
+        ],
+        "class": "A",
+        "scope": "car-type",
+        "scopeLabel": "Unlimited Offroad",
+        "status": "parsed",
+        "target": {
+          "kind": "speed",
+          "raw": "85.0 mph",
+          "unit": "mph",
+          "value": 85
+        }
+      },
+      "requirementRaw": "Unlimited Offroad - A Class - 85.0 mph",
+      "reward": "Wheelspin",
+      "routeRaw": "",
+      "routes": [],
+      "row": 640,
+      "seasonId": "s08-summer",
+      "seriesId": "s08",
+      "surface": "road",
+      "type": "PR Stunt - Speed Trap"
+    },
+    {
+      "category": "pr-stunt",
+      "discipline": "speed-zone",
+      "id": "s08-summer--pr-stunt-speed-zone--farmland-curve",
+      "name": "Farmland Curve",
+      "requirement": {
+        "carIds": [
+          "1993-toyota-1-t100-baja-truck",
+          "1999-dodge-viper-gts-acr-forza-edition",
+          "2013-deberti-jeep-wrangler-unlimited",
+          "2014-ford-11-rockstar-f-150-trophy-truck",
+          "2015-honda-ridgeline-baja-trophy-truck",
+          "2016-jeep-trailcat",
+          "2016-rj-anderson-37-polaris-rzr-pro-2-truck",
+          "2017-ford-25-brocky-ultra4-bronco-rtr",
+          "2019-casey-currie-motorsports-4402-ultra-4-trophy-jeep",
+          "2019-deberti-ford-super-duty-f-250-lariat-transformer",
+          "2019-jimco-240-fastball-racing-class-6100-spec-trophy-truck",
+          "2021-rj-anderson-37-polaris-rzr-pro-4-truck",
+          "2022-alumicraft-6165-trick-truck",
+          "2022-subaru-brz-forza-edition",
+          "2554-amg-transport-dynamics-m12s-warthog-cst"
+        ],
+        "class": "A",
+        "scope": "car-type",
+        "scopeLabel": "Unlimited Offroad",
+        "status": "parsed",
+        "target": {
+          "kind": "speed",
+          "raw": "80.0 mph",
+          "unit": "mph",
+          "value": 80
+        }
+      },
+      "requirementRaw": "Unlimited Offroad - A Class - 80.0 mph",
+      "reward": "Wheelspin",
+      "routeRaw": "",
+      "routes": [],
+      "row": 641,
+      "seasonId": "s08-summer",
+      "seriesId": "s08",
+      "surface": "road",
+      "type": "PR Stunt - Speed Zone"
+    },
+    {
+      "category": "trial",
+      "discipline": "sprint",
+      "id": "s08-summer--horizon-life-the-trial--sleighing-it",
+      "name": "Sleighing It!",
+      "requirement": {
+        "carIds": [
+          "2004-mitsubishi-lancer-evolution-viii-mr",
+          "2004-mitsubishi-lancer-evolution-viii-mr-welcome-pack",
+          "2004-subaru-impreza-wrx-sti",
+          "2005-subaru-impreza-wrx-sti",
+          "2006-mitsubishi-lancer-evolution-ix-mr",
+          "2008-mitsubishi-lancer-evolution-x-gsr",
+          "2008-subaru-impreza-wrx-sti",
+          "2011-subaru-wrx-sti",
+          "2015-subaru-wrx-sti",
+          "2019-subaru-sti-s209",
+          "2021-toyota-gr-yaris",
+          "2022-subaru-wrx"
+        ],
+        "class": "B",
+        "scope": "car-type",
+        "scopeLabel": "Modern Rally",
+        "status": "parsed"
+      },
+      "requirementRaw": "Modern Rally - B Class",
+      "reward": "Car: 1984 Opel Manta 400",
+      "routeRaw": "Dirt: Taiyaki Scramble, Cherry Field Trail, Horizon Stadium Scramble",
+      "routes": [
+        {
+          "discipline": "sprint",
+          "name": "Taiyaki Scramble"
+        },
+        {
+          "discipline": "sprint",
+          "name": "Cherry Field Trail"
+        },
+        {
+          "discipline": "sprint",
+          "name": "Horizon Stadium Scramble"
+        }
+      ],
+      "row": 642,
+      "seasonId": "s08-summer",
+      "seriesId": "s08",
+      "surface": "dirt",
+      "type": "Horizon Life - The Trial"
+    },
+    {
+      "category": "online",
+      "id": "s08-summer--horizon-play-horizon-stunt-party--mini-games",
+      "name": "Mini Games",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "Complete any Horizon Stunt Party -",
+      "reward": "Clothing: Traditional Fox Mask",
+      "routeRaw": "",
+      "routes": [],
+      "row": 643,
+      "seasonId": "s08-summer",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Horizon Play - Horizon Stunt Party"
     }
   ],
   "schemaVersion": 1

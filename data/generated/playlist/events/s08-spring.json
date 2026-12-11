@@ -1,6 +1,44 @@
 {
-  "generatedAt": "2026-12-07T00:16:40.494Z",
+  "generatedAt": "2026-12-11T03:32:21.361Z",
   "items": [
+    {
+      "category": "reward",
+      "id": "s08-spring--season-reward--season-reward-1",
+      "name": "Season Reward 1",
+      "points": 15,
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "15 pts",
+      "reward": "Car: 1989 Porsche #65 Rothsport Racing 911 'Desert Flyer'",
+      "routeRaw": "",
+      "routes": [],
+      "row": 685,
+      "seasonId": "s08-spring",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Season Reward"
+    },
+    {
+      "category": "reward",
+      "id": "s08-spring--season-reward--season-reward-2",
+      "name": "Season Reward 2",
+      "points": 30,
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "30 pts",
+      "reward": "Car: 1988 Lamborghini Countach LP5000 QV",
+      "routeRaw": "",
+      "routes": [],
+      "row": 686,
+      "seasonId": "s08-spring",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Season Reward"
+    },
     {
       "category": "weekly-challenge",
       "id": "s08-spring--weekly-challenge--winning-carrera",
@@ -19,16 +57,426 @@
         "status": "parsed"
       },
       "requirementRaw": "2019 Porsche 911 Carrera S; Speed; Road Racing; Time Attack",
+      "reward": "Credits: 150000",
       "routeRaw": "",
       "routes": [],
-      "row": 3,
+      "row": 687,
       "seasonId": "s08-spring",
       "seriesId": "s08",
       "surface": null,
       "type": "Weekly Challenge"
     },
     {
+      "category": "daily-challenge",
+      "id": "s08-spring--daily-challenge--gift-drop",
+      "name": "Gift Drop",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "Send a Gift Drop to another player",
+      "reward": "Credits: 20000",
+      "routeRaw": "",
+      "routes": [],
+      "row": 688,
+      "seasonId": "s08-spring",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Daily Challenge"
+    },
+    {
+      "category": "daily-challenge",
+      "id": "s08-spring--daily-challenge--stunt-party",
+      "name": "Stunt Party",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "Finish round 3 of a Horizon Play - Horizon Stunt Party",
+      "reward": "Credits: 20000",
+      "routeRaw": "",
+      "routes": [],
+      "row": 689,
+      "seasonId": "s08-spring",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Daily Challenge"
+    },
+    {
+      "category": "daily-challenge",
+      "id": "s08-spring--daily-challenge--cross-country-race",
+      "name": "Cross Country Race",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "Complete a Cross Country Race",
+      "reward": "Credits: 20000",
+      "routeRaw": "",
+      "routes": [],
+      "row": 690,
+      "seasonId": "s08-spring",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Daily Challenge"
+    },
+    {
+      "category": "daily-challenge",
+      "id": "s08-spring--daily-challenge--kangaroo-skills",
+      "name": "Kangaroo Skills",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "Earn 3 Kangaroo Skills",
+      "reward": "Credits: 20000",
+      "routeRaw": "",
+      "routes": [],
+      "row": 691,
+      "seasonId": "s08-spring",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Daily Challenge"
+    },
+    {
+      "category": "daily-challenge",
+      "id": "s08-spring--daily-challenge--trailblazer",
+      "name": "Trailblazer",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementI18n": {
+        "en": "Earn at least 1 Star from Trailblazers",
+        "pt-br": "Consiga pelo menos 1 estrela em desbravadores (Trailblazers)"
+      },
+      "requirementRaw": "Earn at least 1 Star from Trailblazers",
+      "reward": "Credits: 20000",
+      "routeRaw": "",
+      "routes": [],
+      "row": 692,
+      "seasonId": "s08-spring",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Daily Challenge"
+    },
+    {
+      "category": "daily-challenge",
+      "id": "s08-spring--daily-challenge--speed-zone",
+      "name": "Speed Zone",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementI18n": {
+        "en": "Earn at least 1 Star from Speed Zones",
+        "pt-br": "Consiga pelo menos 1 estrela em zonas de velocidade"
+      },
+      "requirementRaw": "Earn at least 1 Star from Speed Zones",
+      "reward": "Credits: 20000",
+      "routeRaw": "",
+      "routes": [],
+      "row": 693,
+      "seasonId": "s08-spring",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Daily Challenge"
+    },
+    {
+      "category": "daily-challenge",
+      "id": "s08-spring--daily-challenge--upgrade",
+      "name": "Upgrade",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "Spend 20,000 on upgrades",
+      "reward": "Credits: 20000",
+      "routeRaw": "",
+      "routes": [],
+      "row": 694,
+      "seasonId": "s08-spring",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Daily Challenge"
+    },
+    {
+      "category": "photo",
+      "id": "s08-spring--photo-challenge--nissanholiday",
+      "name": "#NissanHoliday",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "Take a photo of any Nissan at the Sotoyama Ski Resort",
+      "reward": "QuickChat: Merry Christmas!",
+      "routeRaw": "",
+      "routes": [],
+      "row": 695,
+      "seasonId": "s08-spring",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Photo Challenge"
+    },
+    {
+      "category": "treasure-hunt",
+      "id": "s08-spring--treasure-hunt--sotoyama-region",
+      "name": "Sotoyama Region",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementI18n": {
+        "en": "Follow the Photo Clue to Discover the Treasure!",
+        "pt-br": "Siga a pista da foto para encontrar o tesouro!"
+      },
+      "requirementRaw": "Follow the Photo Clue to Discover the Treasure!",
+      "reward": "Credits: 100000",
+      "routeRaw": "",
+      "routes": [],
+      "row": 696,
+      "seasonId": "s08-spring",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Treasure Hunt"
+    },
+    {
+      "category": "championship",
+      "discipline": "circuit",
+      "id": "s08-spring--championship--yule-ready-for-this",
+      "name": "Yule Ready for This!",
+      "requirement": {
+        "class": "B",
+        "scope": "unknown",
+        "scopeLabel": "Pickups & 4v4's",
+        "status": "unparsed"
+      },
+      "requirementRaw": "Pickups & 4v4's - B Class",
+      "reward": "Car: 2013 Lamborghini Veneno",
+      "routeRaw": "Cross Country: Snow Forest Cross Country Circuit, Tateyama Alpine Cross Country, Takashiro Cross Country",
+      "routes": [
+        {
+          "discipline": "circuit",
+          "name": "Snow Forest Cross Country Circuit"
+        },
+        {
+          "name": "Tateyama Alpine Cross Country"
+        },
+        {
+          "name": "Takashiro Cross Country"
+        }
+      ],
+      "row": 697,
+      "seasonId": "s08-spring",
+      "seriesId": "s08",
+      "surface": "cross-country",
+      "type": "Championship"
+    },
+    {
+      "category": "championship",
+      "discipline": "street",
+      "id": "s08-spring--championship--make-it-rein",
+      "name": "Make it Rein",
+      "requirement": {
+        "carIds": [
+          "1957-bmw-isetta-300-export",
+          "1973-bmw-2002-turbo",
+          "1981-bmw-m1",
+          "1988-bmw-m3",
+          "1988-bmw-m5",
+          "1995-bmw-850csi",
+          "1995-bmw-m5",
+          "1997-bmw-m3",
+          "2003-bmw-m5",
+          "2005-bmw-m3",
+          "2008-bmw-m3",
+          "2008-bmw-z4-m-coupe",
+          "2009-bmw-m5",
+          "2010-bmw-m3-gts",
+          "2011-bmw-x5-m",
+          "2012-bmw-m5",
+          "2014-bmw-m4-coupe",
+          "2015-bmw-i8",
+          "2016-bmw-m4-gts",
+          "2019-bmw-z4-roadster",
+          "2020-bmw-m2-competition-coupe",
+          "2020-bmw-m8-competition-coupe",
+          "2021-bmw-m4-competition-coupe",
+          "2021-bmw-m4-competition-coupe-welcome-pack",
+          "2022-bmw-ix-xdrive50",
+          "2022-bmw-m5-cs",
+          "2023-bmw-m2",
+          "2023-bmw-m2-forza-edition",
+          "2024-bmw-x6-m-competition",
+          "2025-bmw-m4-cs"
+        ],
+        "class": "A",
+        "scope": "make",
+        "scopeLabel": "BMW",
+        "status": "parsed"
+      },
+      "requirementRaw": "BMW - A Class",
+      "reward": "Car: 2019 Porsche 911 Carrera S",
+      "routeRaw": "Street: Norikura Descent, Hokubu Ascent, Okishinaimura Run",
+      "routes": [
+        {
+          "discipline": "street",
+          "name": "Norikura Descent"
+        },
+        {
+          "discipline": "street",
+          "name": "Hokubu Ascent"
+        },
+        {
+          "discipline": "street",
+          "name": "Okishinaimura Run"
+        }
+      ],
+      "row": 698,
+      "seasonId": "s08-spring",
+      "seriesId": "s08",
+      "surface": "road",
+      "type": "Championship"
+    },
+    {
+      "category": "horizon-life",
+      "discipline": "drift",
+      "id": "s08-spring--horizon-life-drift-attack--yukimi-drift-attack",
+      "name": "Yukimi Drift Attack",
+      "requirement": {
+        "carIds": [
+          "1972-mazda-cosmo-110s-series-ii",
+          "1973-mazda-rx-3",
+          "1973-mazda-rx-3-forza-edition",
+          "1974-mazda-123-mad-mike-808-wagon-fursty",
+          "1985-mazda-rx-7-gsl-se",
+          "1986-mazda-trmnl-racing-rx-7",
+          "1990-mazda-savanna-rx-7",
+          "1991-mazda-55-mazda-787b",
+          "1992-mazda-rx-7-type-r",
+          "1993-mazda-trmnl-racing-rx-7",
+          "1994-mazda-mx-5-miata",
+          "1994-mazda-mx-5-miata-forza-edition",
+          "2005-mazda-mazdaspeed-mx-5",
+          "2008-mazda-furai",
+          "2010-mazda-mazdaspeed-3",
+          "2011-mazda-rx-8-r3",
+          "2013-mazda-mx-5",
+          "2016-mazda-mx-5",
+          "2017-mazda-mx-5-cup",
+          "2022-mazda-mx-5-miata-rf"
+        ],
+        "class": "S1",
+        "scope": "make",
+        "scopeLabel": "Mazda",
+        "status": "parsed"
+      },
+      "requirementRaw": "Mazda - S1 Class - 140,000 pts",
+      "reward": "Wheelspin",
+      "routeRaw": "",
+      "routes": [],
+      "row": 699,
+      "seasonId": "s08-spring",
+      "seriesId": "s08",
+      "surface": "road",
+      "type": "Horizon Life - Drift Attack"
+    },
+    {
+      "category": "pr-stunt",
+      "discipline": "danger-sign",
+      "id": "s08-spring--pr-stunt-danger-sign--alpine-heights",
+      "name": "Alpine Heights",
+      "requirement": {
+        "class": "B",
+        "scope": "any",
+        "scopeLabel": "Japan",
+        "status": "parsed",
+        "target": {
+          "kind": "distance",
+          "raw": "656.2 feet",
+          "unit": "ft",
+          "value": 656.2
+        }
+      },
+      "requirementRaw": "Japan - B Class - 656.2 feet",
+      "reward": "Wheelspin",
+      "routeRaw": "",
+      "routes": [],
+      "row": 700,
+      "seasonId": "s08-spring",
+      "seriesId": "s08",
+      "surface": "road",
+      "type": "PR Stunt - Danger Sign"
+    },
+    {
+      "category": "pr-stunt",
+      "discipline": "drift",
+      "id": "s08-spring--pr-stunt-drift-zone--nukabira-turn",
+      "name": "Nukabira Turn",
+      "requirement": {
+        "class": "B",
+        "scope": "any",
+        "scopeLabel": "Japan",
+        "status": "parsed"
+      },
+      "requirementRaw": "Japan - B Class - 55,000 pts",
+      "reward": "Wheelspin",
+      "routeRaw": "",
+      "routes": [],
+      "row": 701,
+      "seasonId": "s08-spring",
+      "seriesId": "s08",
+      "surface": "road",
+      "type": "PR Stunt - Drift Zone"
+    },
+    {
+      "category": "pr-stunt",
+      "discipline": "trailblazer",
+      "id": "s08-spring--pr-stunt-trailblazer--nachi-falls",
+      "name": "Nachi Falls",
+      "requirement": {
+        "class": "B",
+        "scope": "any",
+        "scopeLabel": "Japan",
+        "status": "parsed",
+        "target": {
+          "kind": "time",
+          "raw": "38 seconds",
+          "unit": "s",
+          "value": 38
+        }
+      },
+      "requirementRaw": "Japan - B Class - 38 seconds",
+      "reward": "Wheelspin",
+      "routeRaw": "",
+      "routes": [],
+      "row": 702,
+      "seasonId": "s08-spring",
+      "seriesId": "s08",
+      "surface": "cross-country",
+      "type": "PR Stunt - Trailblazer"
+    },
+    {
+      "category": "other",
+      "id": "s08-spring--seasonal-job-food-delivery--tokyo-city-food-delivery",
+      "name": "Tokyo City Food Delivery",
+      "requirement": {
+        "scope": "any",
+        "status": "no-car"
+      },
+      "requirementRaw": "Complete a full shift of Tokyo City Food Delivery",
+      "reward": "Clothing: Shark Outfit",
+      "routeRaw": "",
+      "routes": [],
+      "row": 703,
+      "seasonId": "s08-spring",
+      "seriesId": "s08",
+      "surface": null,
+      "type": "Seasonal Job - Food Delivery"
+    },
+    {
       "category": "trial",
+      "discipline": "circuit",
       "id": "s08-spring--horizon-life-the-trial--toying-around",
       "name": "Toying Around",
       "requirement": {
@@ -80,162 +528,49 @@
         "status": "parsed"
       },
       "requirementRaw": "Toyota - B Class",
-      "routeRaw": "",
-      "routes": [],
-      "row": 6,
+      "reward": "Car: 1964 Jaguar Lightweight E-Type",
+      "routeRaw": "Road: Yukimi Circuit, Highway Circuit, Electric Town Circuit",
+      "routes": [
+        {
+          "discipline": "circuit",
+          "name": "Yukimi Circuit"
+        },
+        {
+          "discipline": "circuit",
+          "name": "Highway Circuit"
+        },
+        {
+          "discipline": "circuit",
+          "name": "Electric Town Circuit"
+        }
+      ],
+      "row": 704,
       "seasonId": "s08-spring",
       "seriesId": "s08",
       "surface": "road",
       "type": "Horizon Life - The Trial"
     },
     {
-      "category": "championship",
-      "id": "s08-spring--championship--yule-ready-for-this",
-      "name": "Yule Ready for This!",
+      "category": "online",
+      "id": "s08-spring--horizon-play-horizon-stunt-party--mini-games",
+      "name": "Mini Games",
       "requirement": {
-        "class": "B",
-        "scope": "unknown",
-        "scopeLabel": "Pickups & 4v4's",
-        "status": "unparsed"
-      },
-      "requirementRaw": "Pickups & 4v4's - B Class",
-      "routeRaw": "",
-      "routes": [],
-      "row": 16,
-      "seasonId": "s08-spring",
-      "seriesId": "s08",
-      "surface": "cross-country",
-      "type": "Championship"
-    },
-    {
-      "category": "championship",
-      "discipline": "street",
-      "id": "s08-spring--championship--make-it-rein",
-      "name": "Make it Rein",
-      "requirement": {
-        "carIds": [
-          "1957-bmw-isetta-300-export",
-          "1973-bmw-2002-turbo",
-          "1981-bmw-m1",
-          "1988-bmw-m3",
-          "1988-bmw-m5",
-          "1995-bmw-850csi",
-          "1995-bmw-m5",
-          "1997-bmw-m3",
-          "2003-bmw-m5",
-          "2005-bmw-m3",
-          "2008-bmw-m3",
-          "2008-bmw-z4-m-coupe",
-          "2009-bmw-m5",
-          "2010-bmw-m3-gts",
-          "2011-bmw-x5-m",
-          "2012-bmw-m5",
-          "2014-bmw-m4-coupe",
-          "2015-bmw-i8",
-          "2016-bmw-m4-gts",
-          "2019-bmw-z4-roadster",
-          "2020-bmw-m2-competition-coupe",
-          "2020-bmw-m8-competition-coupe",
-          "2021-bmw-m4-competition-coupe",
-          "2021-bmw-m4-competition-coupe-welcome-pack",
-          "2022-bmw-ix-xdrive50",
-          "2022-bmw-m5-cs",
-          "2023-bmw-m2",
-          "2023-bmw-m2-forza-edition",
-          "2024-bmw-x6-m-competition",
-          "2025-bmw-m4-cs"
-        ],
-        "class": "A",
-        "scope": "make",
-        "scopeLabel": "BMW",
-        "status": "parsed"
-      },
-      "requirementRaw": "BMW - A Class",
-      "routeRaw": "",
-      "routes": [],
-      "row": 22,
-      "seasonId": "s08-spring",
-      "seriesId": "s08",
-      "surface": "road",
-      "type": "Championship"
-    },
-    {
-      "category": "pr-stunt",
-      "discipline": "trailblazer",
-      "id": "s08-spring--pr-stunt-trailblazer--nachi-falls",
-      "name": "Nachi Falls",
-      "requirement": {
-        "class": "B",
         "scope": "any",
-        "scopeLabel": "Japan",
-        "status": "parsed",
-        "target": {
-          "kind": "time",
-          "raw": "38 seconds",
-          "unit": "s",
-          "value": 38
-        }
+        "status": "no-car"
       },
-      "requirementRaw": "Japan - B Class - 38 seconds",
+      "requirementI18n": {
+        "en": "Complete any Horizon Stunt Party",
+        "pt-br": "Complete qualquer Horizon Stunt Party"
+      },
+      "requirementRaw": "Complete any Horizon Stunt Party",
+      "reward": "Car Horn: Pinball Machine",
       "routeRaw": "",
       "routes": [],
-      "row": 28,
+      "row": 705,
       "seasonId": "s08-spring",
       "seriesId": "s08",
-      "surface": "cross-country",
-      "type": "PR Stunt - Trailblazer"
-    },
-    {
-      "category": "pr-stunt",
-      "discipline": "danger-sign",
-      "id": "s08-spring--pr-stunt-danger-sign--danger-sign",
-      "name": "Danger Sign",
-      "requirement": {
-        "class": "B",
-        "scope": "any",
-        "scopeLabel": "Japan",
-        "status": "parsed",
-        "target": {
-          "kind": "distance",
-          "raw": "656.2ft",
-          "unit": "ft",
-          "value": 656.2
-        }
-      },
-      "requirementRaw": "Japan - B Class - 656.2ft",
-      "routeRaw": "",
-      "routes": [],
-      "row": 32,
-      "seasonId": "s08-spring",
-      "seriesId": "s08",
-      "surface": "road",
-      "type": "PR Stunt - Danger Sign"
-    },
-    {
-      "category": "pr-stunt",
-      "discipline": "drift",
-      "id": "s08-spring--pr-stunt-drift-zone--drift-zone",
-      "name": "Drift Zone",
-      "requirement": {
-        "class": "B",
-        "scope": "any",
-        "scopeLabel": "Japan",
-        "status": "parsed",
-        "target": {
-          "kind": "score",
-          "raw": "55,000 points",
-          "unit": "pts",
-          "value": 55000
-        }
-      },
-      "requirementRaw": "Japan - B Class - 55,000 points",
-      "routeRaw": "",
-      "routes": [],
-      "row": 36,
-      "seasonId": "s08-spring",
-      "seriesId": "s08",
-      "surface": "road",
-      "type": "PR Stunt - Drift Zone"
+      "surface": null,
+      "type": "Horizon Play - Horizon Stunt Party"
     }
   ],
   "schemaVersion": 1
