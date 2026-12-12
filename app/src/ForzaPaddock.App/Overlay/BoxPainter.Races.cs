@@ -56,7 +56,8 @@ namespace ForzaPaddock.App.Overlay
             if (board.ShowPicks)
             {
                 var rows = Math.Max(1, Math.Min(CarPick.Shown, board.Picks.Count));
-                picksHeight = u * 2.3f + rows * u * 1.45f + u * 0.3f;
+                // The title, the line that says what the times are, and the cars.
+                picksHeight = u * 3.35f + rows * u * 1.45f + u * 0.3f;
                 // Never more than about half the box: fewer cars then.
                 while (rows > 1 && picksHeight > (r.Bottom - pad - top) * 0.5f)
                 {
@@ -252,7 +253,10 @@ namespace ForzaPaddock.App.Overlay
             var parts = new List<string>();
             if ((slot.Route != null || slot.Laps.HasValue) && !(narrow && slot.Laps.HasValue)) parts.Add(T.Get(slot.IsCircuit ? "races.circuit" : "races.sprint"));
             if (slot.Laps.HasValue) parts.Add(slot.Laps == 1 ? T.Get("races.oneLap") : T.Format("races.laps", slot.Laps.Value));
-            if (slot.Km.HasValue) parts.Add(T.Format("races.km", slot.Km.Value.ToString("0.0", T.Culture)));
+            // The length in the speedometer's unit, as the HUD boxes write distances.
+            if (slot.Km.HasValue)
+                parts.Add(Mph ? T.Format("races.mi", (slot.Km.Value / 1.609344).ToString("0.0", T.Culture))
+                              : T.Format("races.km", slot.Km.Value.ToString("0.0", T.Culture)));
             if (parts.Count > 0)
             {
                 Line(g, string.Join(" · ", parts), small, Muted, box.Left, y, box.Width);
@@ -391,6 +395,10 @@ namespace ForzaPaddock.App.Overlay
                 Line(g, T.Get(board.OffMeta ? "races.picks.noneOffMeta" : "races.picks.none"), small, Muted, box.Left, y, box.Width);
                 return;
             }
+            // What the times are (the owner, 2026-12-08, did not know what "7:08.1" was): each car's best
+            // on each route, a circuit's lap times its laps, added up over the championship.
+            Line(g, T.Format("races.picks.how", board.Picks[0].Row.Of), small, Muted, box.Left, y, box.Width);
+            y += small.Height * 1.2f;
             var rowHeight = u * 1.45f;
             var room = Math.Max(1, (int)((box.Bottom - y + u * 0.2f) / rowHeight));
             for (var i = 0; i < Math.Min(room, board.Picks.Count); i++)
@@ -419,7 +427,22 @@ namespace ForzaPaddock.App.Overlay
                     DrawText(g, metaText, metaFont, Warn, metaBox.Left + u * 0.1f, metaBox.Top);
                     nameRight = metaBox.Left - u * 0.35f;
                 }
-                Line(g, pick.Name, i == 0 ? bold : normal, i == 0 ? Text : Color.FromArgb(225, Text), left, textY, nameRight - left);
+                // Only names the app stands by (2026-12-12): a guess from the save's tunes with a small "?",
+                // like the car box; a number with no name to trust, muted.
+                var nameFont = i == 0 ? bold : normal;
+                var nameColor = pick.Unnamed ? Muted : i == 0 ? Text : Color.FromArgb(225, Text);
+                if (pick.Guess)
+                {
+                    var mark = FontOf(u * 0.62f, true);
+                    var nameRoom = nameRight - left - g.MeasureString("?", mark).Width;
+                    var used = Math.Min(nameRoom, g.MeasureString(pick.Name, nameFont).Width);
+                    Line(g, pick.Name, nameFont, nameColor, left, textY, nameRoom);
+                    if (nameRoom > 4f) DrawText(g, "?", mark, Muted, left + used, textY + (nameFont.Height - mark.Height) * 0.8f);
+                }
+                else
+                {
+                    Line(g, pick.Name, nameFont, nameColor, left, textY, nameRight - left);
+                }
                 y += rowHeight;
             }
         }

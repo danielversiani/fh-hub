@@ -334,9 +334,9 @@ public class SlopeTests
     public void TheShiftLightsLookAheadByTheRpmsClimb()
     {
         var r = new SpeedoReading { MaxRpm = 8000f, Rpm = 6000f, Gear = 3, ShiftRpm = 7600f, ZoneStartRpm = 5200f };
-        var flat = SpeedoMath.ShiftLightsOn(r, 0.9f, 0f, 10);
+        var flat = SpeedoMath.ShiftLightsOn(r, 0f, 10);
         r.LeadRpm = 600f;
-        Assert.True(SpeedoMath.ShiftLightsOn(r, 0.9f, 0f, 10) > flat);
+        Assert.True(SpeedoMath.ShiftLightsOn(r, 0f, 10) > flat);
     }
 
     [Fact]

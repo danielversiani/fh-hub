@@ -77,6 +77,35 @@ namespace ForzaPaddock.Core.Presets
         public BoxPlacement? Find(BoxKind kind) => Boxes.Find(b => b.KindValue == kind);
 
         /// <summary>
+        /// A whole HUD in place of the game's own (the owner, 2026-12-10: "total substituição do hud do
+        /// jogo"), laid out roughly where the game puts each element at 16:9 (the agent's suggestion, to be
+        /// tuned by eye): laps, times and position top left, as wide as each other like the game's rows
+        /// (from the composed preview, hud-preset*.png), the times 0.125 high for their four rows (0.03125
+        /// each: 45 px apart at 1440, a Legacy plate about 41 px tall, like the game's) and the position
+        /// about one such row; the minimap bottom left with the compass above it.
+        /// The upcoming races box comes too, at its own place (<see cref="Placement"/>): the race's laps come
+        /// only from the championship that box reads, and the screen is read only with it in the preset
+        /// (ADR-0030, item 7), so without it the lap counter would never know the total (the agent's
+        /// suggestion). It shows on the screen before the start, where the speedometer shows too, so the
+        /// speedometer sits under its column, bottom right: its height follows its width and its design's
+        /// shape, and at 0.15 wide the default design (0.86) still ends on screen at 21:9 (3440 × 1440).
+        /// </summary>
+        public static Preset Hud(string name) => new Preset
+        {
+            Name = name,
+            Boxes = new List<BoxPlacement>
+            {
+                new BoxPlacement(BoxKind.Laps, 0.02, 0.035, 0.13, 0.065),
+                new BoxPlacement(BoxKind.Times, 0.02, 0.105, 0.13, 0.125),
+                new BoxPlacement(BoxKind.Position, 0.02, 0.235, 0.13, 0.036),
+                new BoxPlacement(BoxKind.Radar, 0.02, 0.60, 0.14, 0.30),
+                new BoxPlacement(BoxKind.Compass, 0.02, 0.555, 0.14, 0.04),
+                new BoxPlacement(BoxKind.Speedometer, 0.82, 0.69, 0.15, 0.28),
+                Placement(BoxKind.Races),
+            },
+        };
+
+        /// <summary>
         /// Where a box goes when the player turns it on. The speedometer is not in the default preset (the
         /// game shows its own), so it comes from here: low on the right, its height set by its design. The
         /// ghost radar neither (it is new, and the delta bar already shows the gap).
@@ -89,6 +118,33 @@ namespace ForzaPaddock.Core.Presets
             // Nor the upcoming races (ADR-0030): a column on the right, where the sign-up and the screen
             // before the start leave the screen free at 16:9 (the owner's prints of 2026-12-04).
             if (kind == BoxKind.Races) return new BoxPlacement(BoxKind.Races, 0.836, 0.17, 0.158, 0.52);
+            // Nor the boxes that stand in for the game's HUD. Turned on in a preset of the player's own, they
+            // must not sit on the boxes that show with them (the HUD preset's places would put them on the
+            // car box and across the radar), nor on the game's list of the cars ("Time Splits", top right),
+            // which stays on because the Data Out has no other cars. Laps, times and position stacked top
+            // left, between the default car box (to 0.22) and the delta bar (from 0.35), as tall as in the
+            // HUD preset; below them only the notes box, which shows in the menus, never during an event.
+            if (kind == BoxKind.Laps) return new BoxPlacement(BoxKind.Laps, 0.225, 0.035, 0.12, 0.065);
+            if (kind == BoxKind.Times) return new BoxPlacement(BoxKind.Times, 0.225, 0.105, 0.12, 0.125);
+            if (kind == BoxKind.Position) return new BoxPlacement(BoxKind.Position, 0.225, 0.235, 0.12, 0.036);
+            // The compass right under the radar's own place (0.44–0.74), above the inputs box (from 0.80).
+            if (kind == BoxKind.Compass) return new BoxPlacement(BoxKind.Compass, 0.03, 0.75, 0.15, 0.04);
+            // Nor the car's dynamics (2026-12-11), placed clear of the default boxes, of where the radar, the
+            // speedometer and the HUD boxes go when turned on, and of each other (the agent's suggestion, to be
+            // tuned by eye). The drift angle wide and thin right under the delta bar (0.35–0.65, which ends at
+            // about 0.14 at its default shape), as wide as it: the HUD stack on its left ends at 0.345. Since
+            // its number sits under the ruler (2026-12-11), 0.11 high instead of the first 0.07, for the two.
+            if (kind == BoxKind.Drift) return new BoxPlacement(BoxKind.Drift, 0.35, 0.19, 0.30, 0.11);
+            // The G-force radar square at 16:9 (height = width × 16/9), low right of the middle, between the
+            // slip box (to 0.57) and the speedometer's place (from 0.70).
+            if (kind == BoxKind.GForce) return new BoxPlacement(BoxKind.GForce, 0.585, 0.62, 0.11, 0.11 * 16.0 / 9.0);
+            // The suspension on the right, above the speedometer's place (from 0.62).
+            if (kind == BoxKind.Suspension) return new BoxPlacement(BoxKind.Suspension, 0.70, 0.40, 0.11, 0.17);
+            // Nor the controller boxes (2026-12-12): side by side at the bottom, the player's left of the middle
+            // and the ghost's right of it, between the inputs box (to 0.32) and the speedometer's place (from
+            // 0.70), under the slip box (to 0.75) and the G-force radar's place (to 0.82); about 5:3 at 16:9.
+            if (kind == BoxKind.Pad) return new BoxPlacement(BoxKind.Pad, 0.335, 0.82, 0.16, 0.17);
+            if (kind == BoxKind.GhostPad) return new BoxPlacement(BoxKind.GhostPad, 0.505, 0.82, 0.16, 0.17);
             return Default("").Find(kind) ?? new BoxPlacement(kind, 0.4, 0.4, 0.2, 0.1);
         }
     }

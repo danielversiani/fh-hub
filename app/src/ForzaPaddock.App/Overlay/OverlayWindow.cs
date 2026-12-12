@@ -28,6 +28,7 @@ namespace ForzaPaddock.App.Overlay
         private const int GWL_EXSTYLE = -20;
         private const int WM_NCHITTEST = 0x84;
         private const int WM_EXITSIZEMOVE = 0x232;
+        private const int WM_SIZING = 0x214;
         private const int WM_MOUSEACTIVATE = 0x21;
         private const int MA_NOACTIVATE = 3;
         private const int WM_LBUTTONDOWN = 0x201;
@@ -46,6 +47,10 @@ namespace ForzaPaddock.App.Overlay
         // The last picture put on the screen, to skip sending the same one again.
         private byte[] _shown = new byte[0];
         private bool _shownValid;
+        // The last drawing, to draw the box again at once when its size changes (owner, 2026-12-05: some
+        // speedometers kept their old picture, cut, while the box was resized).
+        private Action<Graphics, Rectangle>? _lastPaint;
+        private bool _rendering;
 
         public OverlayWindow()
         {
@@ -58,6 +63,26 @@ namespace ForzaPaddock.App.Overlay
 
         /// <summary>Raised when the player has moved or resized the box.</summary>
         public event EventHandler? Placed;
+
+        /// <summary>
+        /// The shape the box keeps while the player resizes it (height over width), or null for a free
+        /// shape. The speedometer and the delta bar have their design's shape: without it, the box took any
+        /// shape while dragged and jumped back to the design's when editing ended.
+        /// </summary>
+        public float? KeepAspect { get; set; }
+
+        /// <summary>The narrowest the player can make the box, in pixels (the delta bar's names need room).</summary>
+        public int MinWidth { get; set; }
+
+        /// <summary>Where the window is now, asked of Windows itself.</summary>
+        public Rectangle ScreenRect
+        {
+            get
+            {
+                if (!IsHandleCreated || !GetWindowRect(Handle, out var r)) return Bounds;
+                return Rectangle.FromLTRB(r.left, r.top, r.right, r.bottom);
+            }
+        }
 
         protected override bool ShowWithoutActivation => true;
 
@@ -146,27 +171,47 @@ namespace ForzaPaddock.App.Overlay
         /// <summary>Draws the box with <paramref name="paint"/> and puts it on screen when it changed.</summary>
         public void Render(Action<Graphics, Rectangle> paint)
         {
+            _lastPaint = paint;
             var size = ClientSize;
-            if (size.Width <= 0 || size.Height <= 0) return;
+            if (size.Width <= 0 || size.Height <= 0 || _rendering) return;
             if (!Allocate(size)) return;
-            using (var g = Graphics.FromImage(_buffer!))
+            _rendering = true;
+            try
             {
-                g.Clear(Color.Transparent);
-                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-                g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
-                paint(g, new Rectangle(Point.Empty, size));
+                using (var g = Graphics.FromImage(_buffer!))
+                {
+                    g.Clear(Color.Transparent);
+                    g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                    g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+                    paint(g, new Rectangle(Point.Empty, size));
+                }
+                GdiFlush();
+                var length = _size.Width * 4 * _size.Height;
+                if (_shownValid && memcmp(_bits, _shown, (UIntPtr)length) == 0)
+                {
+                    Skipped++;
+                    return;
+                }
+                Marshal.Copy(_bits, _shown, 0, length);
+                _shownValid = true;
+                Present();
+                Sent++;
             }
-            GdiFlush();
-            var length = _size.Width * 4 * _size.Height;
-            if (_shownValid && memcmp(_bits, _shown, (UIntPtr)length) == 0)
+            finally
             {
-                Skipped++;
-                return;
+                _rendering = false;
             }
-            Marshal.Copy(_bits, _shown, 0, length);
-            _shownValid = true;
-            Present();
-            Sent++;
+        }
+
+        /// <summary>
+        /// A new size (the player dragging the corner, or the box placed again): the box is drawn again at
+        /// once at that size. The speedometer and the delta bar are only drawn when their numbers change,
+        /// so without this they showed their old picture, cut or small, until the needle moved.
+        /// </summary>
+        protected override void OnResize(EventArgs e)
+        {
+            base.OnResize(e);
+            if (_lastPaint != null && IsHandleCreated && Visible) Render(_lastPaint);
         }
 
         /// <summary>Keeps the box above the game, which can take the top spot when it gets focus.</summary>
@@ -202,6 +247,17 @@ namespace ForzaPaddock.App.Overlay
                 var screen = new Point(unchecked((short)(long)m.LParam), unchecked((short)((long)m.LParam >> 16)));
                 var p = PointToClient(screen);
                 m.Result = new IntPtr(p.X >= Width - ResizeGrip && p.Y >= Height - ResizeGrip ? HTBOTTOMRIGHT : HTCAPTION);
+                return;
+            }
+            // While the corner is dragged, the box keeps its shape and its smallest width.
+            if (m.Msg == WM_SIZING && _editing && (KeepAspect.HasValue || MinWidth > 0))
+            {
+                var r = Marshal.PtrToStructure<RECT>(m.LParam);
+                var width = Math.Max(Math.Max(MinWidth, MinimumSize.Width), r.right - r.left);
+                r.right = r.left + width;
+                if (KeepAspect.HasValue) r.bottom = r.top + Math.Max(MinimumSize.Height, (int)Math.Round(width * KeepAspect.Value));
+                Marshal.StructureToPtr(r, m.LParam, false);
+                m.Result = new IntPtr(1);
                 return;
             }
             base.WndProc(ref m);
@@ -258,9 +314,10 @@ namespace ForzaPaddock.App.Overlay
         {
             var size = new SIZE { cx = _size.Width, cy = _size.Height };
             var source = new POINT();
-            var top = new POINT { x = Left, y = Top };
             var blend = new BLENDFUNCTION { BlendOp = 0, BlendFlags = 0, SourceConstantAlpha = _alpha, AlphaFormat = 1 };
-            UpdateLayeredWindow(Handle, IntPtr.Zero, ref top, ref size, _dc, ref source, 0, ref blend, 2);
+            // No position: the picture never moves the window. Only the player's drag and Bounds do, so a
+            // picture drawn while the box is dragged cannot put it back where it was.
+            UpdateLayeredWindow(Handle, IntPtr.Zero, IntPtr.Zero, ref size, _dc, ref source, 0, ref blend, 2);
         }
 
         protected override void Dispose(bool disposing)
@@ -273,6 +330,12 @@ namespace ForzaPaddock.App.Overlay
         private struct POINT
         {
             public int x, y;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct RECT
+        {
+            public int left, top, right, bottom;
         }
 
         [StructLayout(LayoutKind.Sequential)]
@@ -304,7 +367,7 @@ namespace ForzaPaddock.App.Overlay
         }
 
         [DllImport("user32.dll", SetLastError = true)]
-        private static extern bool UpdateLayeredWindow(IntPtr hwnd, IntPtr hdcDst, ref POINT pptDst, ref SIZE psize,
+        private static extern bool UpdateLayeredWindow(IntPtr hwnd, IntPtr hdcDst, IntPtr pptDst, ref SIZE psize,
                                                        IntPtr hdcSrc, ref POINT pprSrc, int crKey, ref BLENDFUNCTION pblend, int dwFlags);
 
         [DllImport("user32.dll")]
@@ -339,6 +402,9 @@ namespace ForzaPaddock.App.Overlay
 
         [DllImport("user32.dll")]
         private static extern int SetWindowLong(IntPtr hWnd, int nIndex, int dwNewLong);
+
+        [DllImport("user32.dll")]
+        private static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
 
         [DllImport("user32.dll")]
         private static extern bool SetWindowPos(IntPtr hWnd, IntPtr after, int x, int y, int cx, int cy, uint flags);

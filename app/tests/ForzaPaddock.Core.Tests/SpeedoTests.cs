@@ -33,6 +33,8 @@ public class SpeedoDesignTests
         Assert.False(d.plate);
         Assert.Equal(240f, d.sweepAngle);
         Assert.True(d.italic);
+        // In Barlow, which ships inside the app (the closest free font to the game's).
+        Assert.Equal(SpeedoFont.Barlow, d.Font);
         // Saved and read again, a copy keeps the layout.
         Assert.Equal(SpeedoLayout.Legacy, SpeedoDesign.FromJson(d.Copy().ToJson())!.Layout);
         // The needle's trail is unknown until the animator sets it, and a copy of the reading keeps it.
@@ -43,9 +45,67 @@ public class SpeedoDesignTests
     }
 
     [Fact]
+    public void LegacyMakesRoomForItsExtras()
+    {
+        var d = SpeedoStyles.Find("Legacy")!.Copy();
+        Assert.Equal(1f, d.Aspect, 4);
+        // Lights inside the dial take no room; over it, they make it taller (the bar more than the crown).
+        d.showShiftLights = true;
+        Assert.Equal(1f, d.Aspect, 4);
+        d.lightShape = nameof(SpeedoLightShape.Crown);
+        var crown = d.Aspect;
+        Assert.True(crown > 1.05f, $"crown {crown}");
+        d.lightShape = nameof(SpeedoLightShape.Straight);
+        Assert.True(d.Aspect > crown);
+        // A small dial on the left makes it wider, so the box is no longer taller than wide.
+        d.dialBottom = nameof(SpeedoSatellite.Boost);
+        Assert.True(d.HasSatellites);
+        Assert.True(d.LegacyFrame.Left > 1.7f, $"left {d.LegacyFrame.Left}");
+        Assert.True(d.Aspect < 1f, $"aspect {d.Aspect}");
+        // Lights off: the room over the dial goes away, whatever their shape says.
+        d.showShiftLights = false;
+        Assert.Equal(150f / 138f, d.LegacyFrame.Top, 4);
+        // Other layouts do not change with Legacy's options.
+        var dial = SpeedoStyles.BuiltIn.First(x => x.Layout == SpeedoLayout.Dial).Copy();
+        var before = dial.Aspect;
+        dial.lightShape = nameof(SpeedoLightShape.Straight);
+        dial.dialTop = nameof(SpeedoSatellite.Power);
+        Assert.Equal(before, dial.Aspect);
+        // Names it does not know come back as the defaults; the ones it knows stay.
+        var read = SpeedoDesign.FromJson("{\"layout\":\"Legacy\",\"lightShape\":\"Halo\",\"lightColours\":\"Rainbow\",\"dialTop\":\"Oil\",\"dialBottom\":\"GForce\"}")!;
+        Assert.Equal(SpeedoLightShape.Row, read.LightShape);
+        Assert.Equal(SpeedoLightColours.Classic, read.LightColours);
+        Assert.Equal(SpeedoSatellite.None, read.DialTop);
+        Assert.Equal(SpeedoSatellite.GForce, read.DialBottom);
+        Assert.Equal("Row", read.lightShape);
+        // The two styles built on them use the pieces of mockups A and B.
+        var coroa = SpeedoStyles.Find("Legacy Coroa")!;
+        Assert.Equal(SpeedoLightShape.Crown, coroa.LightShape);
+        Assert.True(coroa.ringChips);
+        var instrumentos = SpeedoStyles.Find("Legacy Instrumentos")!;
+        Assert.Equal(SpeedoLightShape.Straight, instrumentos.LightShape);
+        Assert.Equal(SpeedoLightColours.Design, instrumentos.LightColours);
+        Assert.True(instrumentos.lightsFromEnds && instrumentos.gearChevrons);
+    }
+
+    [Fact]
+    public void ThePainelIsAWideDashWithAScale()
+    {
+        var d = SpeedoStyles.Find("Painel")!;
+        Assert.Equal(SpeedoLayout.Panel, d.Layout);
+        Assert.False(d.IsRound);
+        Assert.True(d.HasDial);
+        Assert.Equal(SpeedoDesign.PanelHeight / SpeedoDesign.PanelWidth, d.Aspect, 4);
+        Assert.InRange(d.Aspect, 0.15f, 0.25f);
+        Assert.Equal(SpeedoLayout.Panel, SpeedoDesign.FromJson(d.Copy().ToJson())!.Layout);
+        Assert.False(SpeedoStyles.BuiltIn.First(x => x.Layout == SpeedoLayout.Bar).HasDial);
+    }
+
+    [Fact]
     public void AFileWrittenByHandComesBackInRange()
     {
-        var text = "{\"name\":\"  \",\"layout\":\"Spaceship\",\"sweepAngle\":999,\"segments\":-4,\"glow\":7," +
+        // "redline" was the red zone's slider until 2026-12-07: old files still carry it and still load.
+        var text = "{\"name\":\"  \",\"layout\":\"Spaceship\",\"sweepAngle\":999,\"segments\":-4,\"glow\":7,\"redline\":0.6," +
                    "\"lowColour\":\"lime\",\"highColour\":\"#00FF00\",\"startAngle\":-90}";
         var d = SpeedoDesign.FromJson(text)!;
         Assert.Equal("Meu velocímetro", d.name);
@@ -57,6 +117,31 @@ public class SpeedoDesignTests
         Assert.Equal("#FF00FF00", d.highColour);
         Assert.Equal(270f, d.startAngle);
         Assert.Null(SpeedoDesign.FromJson("not json"));
+    }
+
+    [Fact]
+    public void TheTcAndAbsLightsSplitFromTheirOldSharedOption()
+    {
+        // Saved before 2026-12-12, one option held both lights: a design keeps the look it had.
+        var off = SpeedoDesign.FromJson("{\"layout\":\"Dial\",\"showAssists\":false,\"showStability\":true}")!;
+        Assert.False(off.showTc || off.showAbs);
+        Assert.True(off.showStability);
+        var on = SpeedoDesign.FromJson("{\"layout\":\"Dial\",\"showAssists\":true}")!;
+        Assert.True(on.showTc && on.showAbs);
+        var none = SpeedoDesign.FromJson("{\"layout\":\"Dial\"}")!;
+        Assert.True(none.showTc && none.showAbs);
+        // Saved since, each keeps its own; the old option is written as "either on", for an older app.
+        var tcOnly = new SpeedoDesign { showTc = true, showAbs = false };
+        Assert.Contains("\"showAssists\": true", tcOnly.ToJson());
+        var back = SpeedoDesign.FromJson(tcOnly.ToJson())!;
+        Assert.True(back.showTc);
+        Assert.False(back.showAbs);
+        var neither = SpeedoDesign.FromJson(new SpeedoDesign { showTc = false, showAbs = false }.ToJson())!;
+        Assert.Contains("\"showAssists\": false", neither.ToJson());
+        Assert.False(neither.showTc || neither.showAbs);
+        // The built-in styles look as before: "Mínimo" without either, the others with both.
+        Assert.False(SpeedoStyles.Find("Mínimo")!.showTc || SpeedoStyles.Find("Mínimo")!.showAbs);
+        Assert.True(SpeedoStyles.Find("Forza Paddock")!.showTc && SpeedoStyles.Find("Legacy")!.showAbs);
     }
 
     [Fact]
@@ -76,6 +161,8 @@ public class SpeedoDesignTests
         Assert.Equal("Rali (meu)", SpeedoStyles.FreeName("Rali", new[] { "Rali" }));
         Assert.Equal("Rali (meu 2)", SpeedoStyles.FreeName("Rali (meu)", new[] { "Rali", "Rali (meu)" }));
         Assert.Equal("Rali (meu 3)", SpeedoStyles.FreeName("Rali", new[] { "rali (MEU)", "Rali (meu 2)" }));
+        Assert.Equal("Rally (mine)", SpeedoStyles.FreeName("Rally", new[] { "Rali" }, "mine"));
+        Assert.Equal("Rally (mine 2)", SpeedoStyles.FreeName("Rally (mine)", new[] { "Rally (mine)" }, "mine"));
     }
 
     [Fact]
@@ -191,6 +278,44 @@ public class SpeedoReadingTests
     }
 
     [Fact]
+    public void TheGForceIsWhereTheCarPushesAndThePeaksAreKept()
+    {
+        var t = new SpeedoTracker();
+        var p = Car();
+        p.Accel = 255;
+        p.Boost = 12f;
+        p.Power = 300000f;
+        // Braking (the car slows: its acceleration points back) in a right turn (it points right).
+        p.AccelerationZ = -9.80665f;
+        p.AccelerationX = 4.9f;
+        for (var i = 0; i < 60; i++) t.Update(p, i * 16);
+        Assert.Equal(-1f, t.Reading.LongG, 2);
+        Assert.Equal(0.5f, t.Reading.LatG, 2);
+        // A spike from a hit is cut at 5 g.
+        p.AccelerationX = 500f;
+        for (var i = 0; i < 60; i++) t.Update(p, 1000 + i * 16);
+        Assert.InRange(t.Reading.LatG, 4.9f, 5f);
+        // Less boost and power now: the most seen stays.
+        p.Boost = 5f;
+        p.Power = 100000f;
+        t.Update(p, 2000);
+        Assert.Equal(12f, t.Reading.MaxBoost, 3);
+        Assert.Equal(300000f, t.Reading.PeakPower, 0);
+        // Off the throttle, boost does not count (a blow-off spike is not the turbo's top).
+        p.Accel = 0;
+        p.Boost = 20f;
+        t.Update(p, 2016);
+        Assert.Equal(12f, t.Reading.MaxBoost, 3);
+        // Another car starts from nothing.
+        p.CarOrdinal = 8;
+        p.Accel = 255;
+        p.Boost = 3f;
+        t.Update(p, 2032);
+        Assert.Equal(3f, t.Reading.MaxBoost, 3);
+        Assert.Equal(100000f, t.Reading.PeakPower, 0);
+    }
+
+    [Fact]
     public void TheGearChangeIsTimed()
     {
         var t = new SpeedoTracker();
@@ -214,15 +339,15 @@ public class SpeedoReadingTests
     [Fact]
     public void TheShiftArrowComesAlittleEarly()
     {
-        var r = new SpeedoReading { MaxRpm = 8000f, Rpm = 7000f, Gear = 3, Throttle = 1f };
-        Assert.False(SpeedoMath.ShiftUp(r, 0.9f)); // 7,200 is the target.
+        var r = new SpeedoReading { MaxRpm = 8000f, Rpm = 6400f, Gear = 3, Throttle = 1f };
+        Assert.False(SpeedoMath.ShiftUp(r)); // 6,640 (83% of the max) is the target until the curve is known.
         r.RpmRate = 1500f; // 300 more in 0.2 s.
-        Assert.True(SpeedoMath.ShiftUp(r, 0.9f));
+        Assert.True(SpeedoMath.ShiftUp(r));
         r.Throttle = 0.5f;
-        Assert.False(SpeedoMath.ShiftUp(r, 0.9f));
+        Assert.False(SpeedoMath.ShiftUp(r));
         r.Throttle = 1f;
         r.Gear = 11; // Neutral.
-        Assert.False(SpeedoMath.ShiftUp(r, 0.9f));
+        Assert.False(SpeedoMath.ShiftUp(r));
     }
 
     [Fact]

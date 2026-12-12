@@ -5,7 +5,9 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
+using ForzaPaddock.App.Overlay;
 using ForzaPaddock.App.Speedo;
+using ForzaPaddock.Core.Presets;
 using ForzaPaddock.Core.Speedo;
 using ForzaPaddock.Core.Telemetry;
 
@@ -23,7 +25,7 @@ namespace ForzaPaddock.App.Ui
         private readonly Card _game = new Card(T.Get("speedo.game.eyebrow"));
         private readonly Toggle _show = new Toggle(T.Get("speedo.show"), T.Get("speedo.show.description"));
         private readonly Segmented _speedUnit = new Segmented(new[] { ("kmh", "km/h"), ("mph", "mph") });
-        private readonly Segmented _powerUnit = new Segmented(new[] { ("cv", "cv"), ("hp", "hp"), ("kw", "kW") });
+        private readonly Segmented _powerUnit = new Segmented(new[] { ("cv", SpeedoUnits.LabelOf("cv")), ("hp", "hp"), ("kw", "kW") });
         private readonly Segmented _fps = new Segmented(new[] { ("60", "60"), ("30", "30") });
         private readonly SliderRow _tc = new SliderRow(T.Get("speedo.lights.tc"), 0, 100);
         private readonly SliderRow _abs = new SliderRow(T.Get("speedo.lights.abs"), 0, 100);
@@ -38,6 +40,7 @@ namespace ForzaPaddock.App.Ui
         private readonly TextBlock _slopeNow = new TextBlock("", Theme.Body(9f), Theme.Muted);
         private readonly PillButton _forgetEngine;
         private readonly Workbench _bench;
+        private readonly OwnOpacityRows _opacity;
         private int _car;
         private bool _loading;
         private int _ticks;
@@ -54,14 +57,16 @@ namespace ForzaPaddock.App.Ui
             {
                 if (!_loading) _app.SetBox(BoxKind.Speedometer, _show.Checked);
             };
-            var units = _game.Add(new Row { Gap = Theme.S(10) });
+            var units = _game.Add(new Row { Gap = Theme.S(10), Wrap = true, GroupGap = Theme.S(9) }); // in the narrow window the frame rate goes to a line of its own
             units.Add(new TextBlock(T.Get("speedo.unit.speed"), Theme.Body(9f), Theme.Muted) { SingleLine = true });
             units.Add(_speedUnit);
-            units.Add(new TextBlock("   " + T.Get("speedo.unit.power"), Theme.Body(9f), Theme.Muted) { SingleLine = true });
+            units.Group(); units.Add(new TextBlock(T.Get("speedo.unit.power"), Theme.Body(9f), Theme.Muted) { SingleLine = true });
             units.Add(_powerUnit);
-            units.Add(new TextBlock("   " + T.Get("speedo.unit.fps"), Theme.Body(9f), Theme.Muted) { SingleLine = true });
+            units.Group(); units.Add(new TextBlock(T.Get("speedo.unit.fps"), Theme.Body(9f), Theme.Muted) { SingleLine = true });
             units.Add(_fps);
             foreach (var s in new[] { _speedUnit, _powerUnit, _fps }) s.ValueChanged += (o, e) => SaveUnits();
+            // The whole speedometer more see-through (2026-12-08: each overlay its own opacity).
+            _opacity = new OwnOpacityRows(app, BoxKind.Speedometer, () => _bench?.Invalidate(true), c => _game.Add(c));
 
             // The lights.
             var lights = Content.Add(new Card(T.Get("speedo.lights.eyebrow"), T.Get("speedo.lights.title"), T.Get("speedo.lights.description")));
@@ -98,9 +103,13 @@ namespace ForzaPaddock.App.Ui
             _app.Speedo.Changed += () => _game.Refresh(T.Format("speedo.game.title", Workbench.Shown(_app.Speedo.Current)));
         }
 
+        /// <summary>The designs' bench (for the pictures of --preview).</summary>
+        internal Workbench Bench => _bench;
+
         public override void Entered()
         {
             LoadShown();
+            _opacity.Load();
             _bench.Entered();
             LoadEngine();
         }
@@ -134,7 +143,7 @@ namespace ForzaPaddock.App.Ui
             // The slope now, so the player can see what the cues take in.
             var slope = !f.Driving ? "" : !_app.Settings.SlopeAware ? T.Get("speedo.slope.off")
                 : T.Format(r.Grade >= 0.01f ? "speedo.slope.up" : r.Grade <= -0.01f ? "speedo.slope.down" : "speedo.slope.flat",
-                           Math.Abs(r.Grade * 100f).ToString("0", CultureInfo.CurrentCulture)) + (r.Climbing ? "  ·  " + T.Get("speedo.slope.climbing") : "");
+                           Math.Abs(r.Grade * 100f).ToString("0", T.Culture)) + (r.Climbing ? "  ·  " + T.Get("speedo.slope.climbing") : "");
             if (_slopeNow.Text != slope)
             {
                 _slopeNow.Text = slope;
@@ -164,7 +173,7 @@ namespace ForzaPaddock.App.Ui
             var name = _app.IsPreview ? T.Get("speedo.engine.demo") : _app.CarName(curve.CarOrdinal);
             if (name.Length == 0) name = T.Format("car.number", curve.CarOrdinal);
             name += " · PI " + curve.PerformanceIndex.ToString(CultureInfo.InvariantCulture);
-            var n0 = CultureInfo.CurrentCulture;
+            var n0 = T.Culture;
             if (!curve.Ready)
             {
                 _engineStatus.Text = T.Format("speedo.engine.learning", name, ((int)Math.Round(curve.Coverage * 100f)).ToString(n0));
@@ -174,8 +183,10 @@ namespace ForzaPaddock.App.Ui
             {
                 var unit = _app.Speedo.Units.Power;
                 _engineStatus.Text = T.Format("speedo.engine.ready", name,
-                    SpeedoMath.PowerIn(curve.PeakPower, unit).ToString("N0", n0) + " " + (unit == "kw" ? "kW" : unit), curve.PeakPowerRpm.ToString("N0", n0),
+                    SpeedoMath.PowerIn(curve.PeakPower, unit).ToString("N0", n0) + " " + SpeedoUnits.LabelOf(unit), curve.PeakPowerRpm.ToString("N0", n0),
                     curve.PeakTorque.ToString("N0", n0), curve.PeakTorqueRpm.ToString("N0", n0));
+                if (curve.Limiter > 0f)
+                    _engineStatus.Text += " " + T.Format("speedo.engine.cut", curve.Limiter.ToString("N0", n0), curve.RedLine.ToString("N0", n0));
                 var shifts = new List<string>();
                 for (var gear = 1; gear < EngineCurve.MaxGears; gear++)
                     if (curve.KnowsGear(gear)) shifts.Add(gear.ToString(CultureInfo.InvariantCulture) + "›" + (gear + 1).ToString(CultureInfo.InvariantCulture) + " " + curve.ShiftPoint(gear).ToString("N0", n0));
@@ -255,6 +266,8 @@ namespace ForzaPaddock.App.Ui
         private readonly PillButton _use;
         private readonly PillButton _copy;
         private readonly PillButton _delete;
+        private readonly PillButton _arrange;
+        private readonly PillButton _reset;
         private readonly SpeedoPreview _preview;
         private readonly List<DesignTile> _tiles = new List<DesignTile>();
         private readonly List<Action<SpeedoDesign>> _loaders = new List<Action<SpeedoDesign>>();
@@ -284,6 +297,25 @@ namespace ForzaPaddock.App.Ui
             _use = _actions.Add(new PillButton(T.Get("speedo.use"), PillKind.Primary, Theme.Glyph.Check, (s, e) => Use()));
             _copy = _actions.Add(new PillButton(T.Get("speedo.copy"), PillKind.Secondary, Theme.Glyph.Add, (s, e) => Select(_app.Speedo.CopyAsMine(_shown), rebuild: true)));
             _delete = _actions.Add(new PillButton(T.Get("button.delete"), PillKind.Danger, Theme.Glyph.Delete, (s, e) => Delete()));
+            // Arranging the pieces inside the box (the owner's request of 2026-12-08): over the preview's top right,
+            // by what they change.
+            _arrange = new PillButton(T.Get("speedo.arrange"), PillKind.Secondary, Theme.Glyph.Grid, (s, e) =>
+            {
+                _preview.Arranging = !_preview.Arranging;
+                RefreshArrange();
+            });
+            _reset = new PillButton(T.Get("speedo.arrange.reset"), PillKind.Secondary, Theme.Glyph.Undo, (s, e) => ResetPlaces());
+            foreach (var b in new[] { _reset, _arrange })
+            {
+                // The preview's backdrop at its top, behind the corners.
+                b.BackColor = Color.FromArgb(0x3A, 0x44, 0x4E);
+                _preview.Controls.Add(b);
+            }
+            _preview.Change = (change, reload) =>
+            {
+                Edit(change);
+                if (reload) Reload();
+            };
             BuildEditor();
             BuildGallery();
             Load(_shown);
@@ -350,6 +382,20 @@ namespace ForzaPaddock.App.Ui
             var inset = Theme.S(12);
             _galleryBox.SetBounds(inset, inset, galleryWidth, Math.Max(Theme.S(120), h - top - inset * 2));
             _preview.LeftInset = galleryWidth + inset;
+            // Arranging, over the preview's top right; the speedometer is drawn under the buttons.
+            var right = w - inset;
+            var tallest = 0;
+            foreach (var b in new[] { _arrange, _reset })
+            {
+                if (b == _reset && _resetShown != true) continue;
+                var bw = Sizing.WidthOf(b);
+                var bh = Sizing.HeightFor(b, bw);
+                right -= bw;
+                b.SetBounds(right, inset, bw, bh);
+                right -= Theme.S(8);
+                tallest = Math.Max(tallest, bh);
+            }
+            _preview.TopInset = Math.Max(0, inset + tallest - Theme.S(12));
         }
 
         protected override void OnBackColorChanged(EventArgs e)
@@ -373,9 +419,9 @@ namespace ForzaPaddock.App.Ui
             _gallery.Content.Clear();
             _gallery.Content.Gap = Theme.S(10);
             _gallery.Content.Padding = new Padding(0, 0, Theme.S(8), Theme.S(8));
-            _gallery.Content.Add(new TextBlock(T.Get("speedo.gallery.styles").ToUpper(CultureInfo.CurrentCulture), Theme.Eyebrow, Theme.Muted));
+            _gallery.Content.Add(new TextBlock(T.Get("speedo.gallery.styles").ToUpper(T.Culture), Theme.Eyebrow, Theme.Muted));
             foreach (var d in SpeedoStyles.BuiltIn) AddTile(d);
-            _gallery.Content.Add(new TextBlock(T.Get("speedo.gallery.mine").ToUpper(CultureInfo.CurrentCulture), Theme.Eyebrow, Theme.Muted));
+            _gallery.Content.Add(new TextBlock(T.Get("speedo.gallery.mine").ToUpper(T.Culture), Theme.Eyebrow, Theme.Muted));
             if (_app.Speedo.Mine.Count == 0) _gallery.Content.Add(new TextBlock(T.Get("speedo.gallery.none"), Theme.Body(8.75f), Theme.Faint));
             foreach (var d in _app.Speedo.Mine) AddTile(d);
             // Files: a design from someone else in, the one shown out.
@@ -459,7 +505,7 @@ namespace ForzaPaddock.App.Ui
                 }
                 catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
                 {
-                    _status.Text = ex.Message;
+                    _status.Text = T.Format("laps.export.failed", T.SystemError(ex));
                 }
             }
         }
@@ -479,7 +525,59 @@ namespace ForzaPaddock.App.Ui
             foreach (var (row, applies) in _conditional) row.Enabled = applies(d);
             _delete.Enabled = !d.BuiltIn;
             _loading = false;
+            _preview.Forget();
+            RefreshArrange();
             _preview.Invalidate();
+        }
+
+        /// <summary>
+        /// For the pictures of --preview: a design shown, arranging or not, with a piece chosen. Nothing is saved:
+        /// <see cref="Select"/> only saves edits still waiting, and --preview makes none.
+        /// </summary>
+        internal SpeedoPreview View => _preview;
+
+        /// <summary>The design shown (a copy, once a built-in style was changed).</summary>
+        internal SpeedoDesign ShownDesign => _shown;
+
+        internal void ShowForPicture(SpeedoDesign d, bool arranging, SpeedoPart? chosen)
+        {
+            Select(d, rebuild: false);
+            _preview.Arranging = arranging;
+            RefreshArrange();
+            _preview.Selected = chosen;
+        }
+
+        /// <summary>The arrange button's look, and "restore default" while arranging or once a piece was placed.</summary>
+        private void RefreshArrange()
+        {
+            // Only what changed: this runs on every step of a drag. (Visible is read back false until the page shows,
+            // so the last state set is kept here.)
+            var arranging = _preview.Arranging;
+            var placed = _shown.places.Count > 0;
+            _reset.Enabled = placed;
+            var show = arranging || placed;
+            if (_arrangeLook == arranging && _resetShown == show) return;
+            if (_arrangeLook != arranging)
+                _arrange.Set(arranging ? T.Get("speedo.arrange.done") : T.Get("speedo.arrange"), arranging ? PillKind.Primary : PillKind.Secondary,
+                             arranging ? Theme.Glyph.Check : Theme.Glyph.Grid);
+            _arrangeLook = arranging;
+            _resetShown = show;
+            _reset.Visible = show;
+            PerformLayout();
+            _preview.Invalidate();
+        }
+
+        private bool? _arrangeLook;
+        private bool? _resetShown;
+
+        /// <summary>Every piece back where the model puts it (the owner: "uma opção de restaurar padrão").</summary>
+        private void ResetPlaces()
+        {
+            if (_shown.places.Count == 0) return;
+            if (!Dialogs.Confirm(FindForm(), T.Get("speedo.arrange.reset"), T.Get("speedo.arrange.reset.question"), T.Get("speedo.arrange.reset.yes"))) return;
+            Edit(d => d.ResetPlaces());
+            _preview.Forget();
+            RefreshArrange();
         }
 
         /// <summary>
@@ -515,6 +613,7 @@ namespace ForzaPaddock.App.Ui
             _saveTimer.Start();
             _app.Speedo.Touch();
             _tiles.Find(t => ReferenceEquals(t.Design, d))?.Stale();
+            RefreshArrange();
             _preview.Invalidate();
         }
 
@@ -551,12 +650,11 @@ namespace ForzaPaddock.App.Ui
             Slider(gauge, "speedo.thickness", 1, 60, 1, d => d.thickness, (d, v) => d.thickness = v, Whole);
             Slider(gauge, "speedo.start", 0, 359, 1, d => d.startAngle, (d, v) => d.startAngle = v, Degrees, d => d.IsRound);
             Slider(gauge, "speedo.sweep", 60, 340, 1, d => d.sweepAngle, (d, v) => d.sweepAngle = v, Degrees, d => d.IsRound);
-            Choice(gauge, "speedo.needle", Options<SpeedoNeedle>("needle"), d => d.needle, (d, v) => d.needle = v, d => d.IsRound);
-            Check(gauge, "speedo.ticks", d => d.ticks, (d, v) => d.ticks = v, d => d.IsRound);
-            Check(gauge, "speedo.tickNumbers", d => d.tickNumbers, (d, v) => d.tickNumbers = v, d => d.IsRound);
+            Choice(gauge, "speedo.needle", Options<SpeedoNeedle>("needle"), d => d.needle, (d, v) => d.needle = v, d => d.HasDial);
+            Check(gauge, "speedo.ticks", d => d.ticks, (d, v) => d.ticks = v, d => d.HasDial);
+            Check(gauge, "speedo.tickNumbers", d => d.tickNumbers, (d, v) => d.tickNumbers = v, d => d.HasDial);
             Slider(gauge, "speedo.minorTicks", 0, 9, 1, d => d.minorTicks, (d, v) => d.minorTicks = (int)v, Whole, d => d.IsRound && d.ticks);
             Check(gauge, "speedo.gradient", d => d.gradient, (d, v) => d.gradient = v);
-            Slider(gauge, "speedo.redline", 50, 100, 1, d => d.redline * 100f, (d, v) => d.redline = v / 100f, Percent);
 
             var colours = Section(T.Get("speedo.section.colours"), open: false);
             Colour(colours, "speedo.colour.background", d => d.background, (d, v) => d.background = SpeedoColour.WithAlpha(v, SpeedoColour.Alpha(d.background)));
@@ -597,13 +695,26 @@ namespace ForzaPaddock.App.Ui
             Check(shows, "speedo.showShiftLights", d => d.showShiftLights, (d, v) => d.showShiftLights = v);
             Slider(shows, "speedo.shiftLights", 3, 20, 1, d => d.shiftLights, (d, v) => d.shiftLights = (int)v, Whole, d => d.showShiftLights);
             Slider(shows, "speedo.shiftLightsFrom", 0, 95, 1, d => d.shiftLightsFrom * 100f, (d, v) => d.shiftLightsFrom = v / 100f, Percent, d => d.showShiftLights);
+            Choice(shows, "speedo.lightColours", Options<SpeedoLightColours>("lightColours"), d => d.lightColours, (d, v) => d.lightColours = v, d => d.showShiftLights);
+            Check(shows, "speedo.lightsFromEnds", d => d.lightsFromEnds, (d, v) => d.lightsFromEnds = v, d => d.showShiftLights);
             Check(shows, "speedo.showPower", d => d.showPower, (d, v) => d.showPower = v);
             Check(shows, "speedo.showBoost", d => d.showBoost, (d, v) => d.showBoost = v);
             Check(shows, "speedo.showPedals", d => d.showPedals, (d, v) => d.showPedals = v);
-            Check(shows, "speedo.showAssists", d => d.showAssists, (d, v) => d.showAssists = v);
+            // TC and ABS each on its own (the owner, 2026-12-12); they were one option. Legacy has TC only in its ring.
+            Check(shows, "speedo.showTc", d => d.showTc, (d, v) => d.showTc = v, d => d.Layout != SpeedoLayout.Legacy || d.ringChips);
+            Check(shows, "speedo.showAbs", d => d.showAbs, (d, v) => d.showAbs = v);
             Check(shows, "speedo.showStability", d => d.showStability, (d, v) => d.showStability = v);
             Check(shows, "speedo.showGhost", d => d.showGhost, (d, v) => d.showGhost = v);
             Choice(shows, "speedo.clock", Options<SpeedoClock>("clock"), d => d.clock, (d, v) => d.clock = v);
+
+            // Legacy's extras (the owner's request of 2026-12-07): each piece on its own, for Legacy only.
+            var legacy = Section(T.Get("speedo.section.legacy"), open: false);
+            Choice(legacy, "speedo.lightShape", Options<SpeedoLightShape>("lightShape"), d => d.lightShape, (d, v) => d.lightShape = v,
+                   d => d.Layout == SpeedoLayout.Legacy && d.showShiftLights);
+            Choice(legacy, "speedo.dialTop", Options<SpeedoSatellite>("dial"), d => d.dialTop, (d, v) => d.dialTop = v, d => d.Layout == SpeedoLayout.Legacy);
+            Choice(legacy, "speedo.dialBottom", Options<SpeedoSatellite>("dial"), d => d.dialBottom, (d, v) => d.dialBottom = v, d => d.Layout == SpeedoLayout.Legacy);
+            Check(legacy, "speedo.ringChips", d => d.ringChips, (d, v) => d.ringChips = v, d => d.Layout == SpeedoLayout.Legacy);
+            Check(legacy, "speedo.gearChevrons", d => d.gearChevrons, (d, v) => d.gearChevrons = v, d => d.Layout == SpeedoLayout.Legacy && d.showGear);
         }
 
         private void Reload()
@@ -685,11 +796,11 @@ namespace ForzaPaddock.App.Ui
             return text == key ? name : text;
         }
 
-        private static string Whole(float v) => v.ToString("0", CultureInfo.CurrentCulture);
+        private static string Whole(float v) => v.ToString("0", T.Culture);
 
-        private static string Percent(float v) => v.ToString("0", CultureInfo.CurrentCulture) + "%";
+        private static string Percent(float v) => v.ToString("0", T.Culture) + "%";
 
-        private static string Degrees(float v) => v.ToString("0", CultureInfo.CurrentCulture) + "°";
+        private static string Degrees(float v) => v.ToString("0", T.Culture) + "°";
     }
 
     /// <summary>One design in the gallery: its picture (drawn once, again only when it changes) and its name.</summary>
@@ -786,7 +897,7 @@ namespace ForzaPaddock.App.Ui
             {
                 var chip = new Rectangle(Theme.S(6), Theme.S(6), Theme.S(54), Theme.S(18));
                 using (var b = new SolidBrush(Theme.Accent)) g.FillRectangle(b, chip);
-                TextRenderer.DrawText(g, T.Get("speedo.inUseShort").ToUpper(CultureInfo.CurrentCulture), Theme.Eyebrow, chip, Theme.OnAccent, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+                TextRenderer.DrawText(g, T.Get("speedo.inUseShort").ToUpper(T.Culture), Theme.Eyebrow, chip, Theme.OnAccent, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
             }
             TextRenderer.DrawText(g, Workbench.Shown(Design), Theme.Body(9f), new Rectangle(0, pictureHeight + Theme.S(4), Width, Theme.S(20)),
                                   _selected ? Theme.Text : Theme.Muted, TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
@@ -799,16 +910,46 @@ namespace ForzaPaddock.App.Ui
         }
     }
 
-    /// <summary>The design shown big, moving: the live telemetry while driving, a made-up drive otherwise.</summary>
+    /// <summary>
+    /// The design shown big, moving: the live telemetry while driving, a made-up drive otherwise. While
+    /// arranging (the owner's request of 2026-12-08), each piece can be dragged, resized from its corners
+    /// (the same both ways, never stretched), nudged with the arrow keys and hidden; the hidden ones wait in a
+    /// tray under it. The box's own proportion does not change.
+    /// </summary>
     internal sealed class SpeedoPreview : Control
     {
         private readonly MainForm _app;
         private readonly Timer _timer = new Timer { Interval = 16 };
         private readonly SpeedoAnimator _animator = new SpeedoAnimator();
+        /// <summary>Each piece's box at the last picture, in the speedometer's units.</summary>
+        private readonly List<SpeedoPartBox> _boxes = new List<SpeedoPartBox>();
+        /// <summary>The hidden pieces' chips in the tray, at the last picture.</summary>
+        private readonly List<(SpeedoPart part, Rectangle chip)> _tray = new List<(SpeedoPart, Rectangle)>();
+        /// <summary>The lines a piece snapped to while dragged: x (vertical lines) and y (horizontal ones), in units.</summary>
+        private readonly List<float> _guidesX = new List<float>();
+        private readonly List<float> _guidesY = new List<float>();
+        private RectangleF _frame;
+        private bool _arranging;
+        private SpeedoPart? _selected;
+        private SpeedoPart? _hover;
+        private Drag? _drag;
+
+        /// <summary>A piece being moved or resized: where it was when the mouse went down.</summary>
+        private sealed class Drag
+        {
+            public SpeedoPart Part;
+            /// <summary>-1 to move; else the corner held (0 top left, 1 top right, 2 bottom right, 3 bottom left).</summary>
+            public int Corner = -1;
+            public Point Start;
+            public RectangleF Box;
+            public RectangleF Home;
+            /// <summary>Pressed inside the piece already chosen: a click without moving chooses what is under it instead.</summary>
+            public bool Pending;
+        }
 
         public SpeedoPreview(MainForm app)
         {
-            SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
+            SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw | ControlStyles.Selectable, true);
             _app = app;
             _timer.Tick += (s, e) =>
             {
@@ -822,24 +963,484 @@ namespace ForzaPaddock.App.Ui
         /// <summary>Pixels on the left covered by the floating styles box: the speedometer is drawn right of them.</summary>
         public int LeftInset { get; set; }
 
+        /// <summary>Pixels at the top kept for the buttons over the preview.</summary>
+        public int TopInset { get; set; }
+
         /// <summary>The time in the made-up drive (fixed in --preview, so its picture is the same every time).</summary>
         public double? FixedTime { get; set; }
+
+        /// <summary>Changes the design shown (a built-in style is copied first); true when the options at the side must be read again.</summary>
+        public Action<Action<SpeedoDesign>, bool>? Change { get; set; }
+
+        /// <summary>Organizing the pieces.</summary>
+        public bool Arranging
+        {
+            get => _arranging;
+            set
+            {
+                _arranging = value;
+                Forget();
+                if (value) Focus();
+                Invalidate();
+            }
+        }
+
+        /// <summary>Lets go of the chosen piece (another design was picked).</summary>
+        public void Forget()
+        {
+            _selected = null;
+            _hover = null;
+            _drag = null;
+            _guidesX.Clear();
+            _guidesY.Clear();
+            Cursor = Cursors.Default;
+        }
+
+        /// <summary>The piece chosen while arranging, for the pictures of --preview.</summary>
+        public SpeedoPart? Selected
+        {
+            get => _selected;
+            set
+            {
+                _selected = value;
+                Invalidate();
+            }
+        }
+
+        private float K => _frame.Width / SpeedoDesign.Units;
+
+        /// <summary>A piece's box on the screen at the last picture, while arranging (for the checks of --preview).</summary>
+        internal Rectangle? PixelsOf(SpeedoPart part) => BoxOf(part) is SpeedoPartBox b ? Rectangle.Round(Px(b.Box)) : (Rectangle?)null;
+
+        /// <summary>A hidden piece's chip in the tray at the last picture (for the checks of --preview).</summary>
+        internal Rectangle? ChipOf(SpeedoPart part)
+        {
+            foreach (var (p, chip) in _tray)
+                if (p == part) return chip;
+            return null;
+        }
+
+        private RectangleF Px(RectangleF u) => new RectangleF(_frame.X + u.X * K, _frame.Y + u.Y * K, u.Width * K, u.Height * K);
+
+        private PointF Units(Point p) => new PointF((p.X - _frame.X) / K, (p.Y - _frame.Y) / K);
+
+        private string _trayTitle = "";
+        private Rectangle _trayTitleBox;
 
         protected override void OnPaint(PaintEventArgs e)
         {
             var g = e.Graphics;
             var area = new RectangleF(0, 0, Width, Height);
             SpeedoPainter.Backdrop(g, area);
+            _boxes.Clear();
+            _tray.Clear();
             if (Design == null) return;
             var frame = _app.Live();
             var time = FixedTime ?? _animator.Time;
             var target = frame.Driving && !_app.IsPreview ? frame.Speedo : SpeedoDemo.At(time);
             var shown = FixedTime.HasValue ? target : _animator.Step(target, Design.smoothing);
-            var room = new RectangleF(LeftInset, 0, Math.Max(Theme.Sf(120), Width - LeftInset), Height);
-            SpeedoPainter.Paint(g, RectangleF.Inflate(room, -Theme.Sf(24), -Theme.Sf(24)), Design, shown, time, _app.Speedo.Units);
-            var hint = frame.Driving && !_app.IsPreview ? T.Get("speedo.preview.live") : T.Get("speedo.preview.demo");
-            TextRenderer.DrawText(g, hint, Theme.Body(8.5f), new Rectangle(Theme.S(12), Height - Theme.S(26), Width - Theme.S(24), Theme.S(20)), Color.FromArgb(200, 255, 255, 255),
-                                  TextFormatFlags.Right | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+            // The hint along the bottom (on more lines when narrow), and while arranging the tray over it.
+            var hint = _arranging ? T.Get("speedo.arrange.hint") : frame.Driving && !_app.IsPreview ? T.Get("speedo.preview.live") : T.Get("speedo.preview.demo");
+            var hintFont = Theme.Body(8.5f);
+            const TextFormatFlags hintFlags = TextFormatFlags.Right | TextFormatFlags.WordBreak | TextFormatFlags.NoPadding;
+            var hintWidth = Math.Max(Theme.S(60), Width - LeftInset - Theme.S(24));
+            var hintHeight = Math.Max(Theme.S(20), TextRenderer.MeasureText(hint, hintFont, new Size(hintWidth, int.MaxValue), hintFlags).Height);
+            var hintBox = new Rectangle(LeftInset + Theme.S(12), Height - Theme.S(6) - hintHeight, hintWidth, hintHeight);
+            var bottom = _arranging ? LayTray(hintBox.Top - Theme.S(8)) : Height;
+            var room = new RectangleF(LeftInset, TopInset, Math.Max(Theme.Sf(120), Width - LeftInset), Math.Max(Theme.Sf(80), bottom - TopInset));
+            var inner = RectangleF.Inflate(room, -Theme.Sf(24), -Theme.Sf(24));
+            // At the speedometer's own opacity (not while arranging: the pieces must read clearly).
+            var opacity = _arranging ? 1f : (_app.Settings.Boxes ?? BoxStyle.Standard()).BoxOpacityOf(BoxKind.Speedometer);
+            BoxBackground.PaintFaded(g, inner, opacity, (pg, r) => SpeedoPainter.Paint(pg, r, Design, shown, time, _app.Speedo.Units, _arranging ? _boxes : null));
+            _frame = SpeedoPainter.Frame(inner, Design);
+            if (_arranging) PaintArranging(g);
+            TextRenderer.DrawText(g, hint, hintFont, hintBox, Color.FromArgb(200, 255, 255, 255), hintFlags);
+        }
+
+        /// <summary>
+        /// Lays out the tray (the hidden pieces' chips after its title, on more lines when they do not fit) so it
+        /// ends at <paramref name="bottom"/>; returns where the speedometer's room ends, above it.
+        /// </summary>
+        private int LayTray(int bottom)
+        {
+            var d = Design!;
+            var font = Theme.Body(8.5f);
+            var hidden = d.Parts.Where(p => !d.Shows(p)).ToList();
+            var left = LeftInset + Theme.S(24);
+            var right = Width - Theme.S(12);
+            var h = Theme.S(26);
+            var gap = Theme.S(6);
+            _trayTitle = hidden.Count == 0 ? T.Get("speedo.arrange.noneHidden") : T.Get("speedo.arrange.hidden");
+            var titleWidth = Math.Max(0, Math.Min(right - left, TextRenderer.MeasureText(_trayTitle, font, Size.Empty, TextFormatFlags.NoPadding).Width + 2));
+            var spots = new List<(SpeedoPart part, int x, int line, int w)>();
+            var x = left + titleWidth + Theme.S(8);
+            var line = 0;
+            foreach (var part in hidden)
+            {
+                var w = TextRenderer.MeasureText("+ " + PartName(part), font, Size.Empty, TextFormatFlags.NoPadding).Width + Theme.S(18);
+                if (x + w > right && x > left)
+                {
+                    line++;
+                    x = left;
+                }
+                spots.Add((part, x, line, w));
+                x += w + gap;
+            }
+            var top = bottom - (line + 1) * h - line * gap;
+            _trayTitleBox = new Rectangle(left, top, titleWidth, h);
+            foreach (var (part, at, row, w) in spots) _tray.Add((part, new Rectangle(at, top + row * (h + gap), w, h)));
+            return top - Theme.S(4);
+        }
+
+        private void PaintArranging(Graphics g)
+        {
+            Theme.Smooth(g);
+            // The box: its proportion stays.
+            using (var pen = new Pen(Color.FromArgb(150, Theme.Accent), 1f) { DashPattern = new[] { 4f, 4f } })
+                g.DrawRectangle(pen, _frame.X, _frame.Y, _frame.Width, _frame.Height);
+            foreach (var b in _boxes)
+            {
+                if (b.Part == _selected) continue;
+                var hover = b.Part == _hover && _drag == null;
+                using (var pen = new Pen(Color.FromArgb(hover ? 220 : 90, 255, 255, 255), hover ? 1.4f : 1f) { DashPattern = new[] { 3f, 3f } })
+                    g.DrawRectangle(pen, Px(b.Box).X, Px(b.Box).Y, Px(b.Box).Width, Px(b.Box).Height);
+                if (hover) Label(g, b.Part, Px(b.Box), Color.FromArgb(230, 255, 255, 255), Color.FromArgb(0x10, 0x10, 0x10));
+            }
+            // The snapping lines.
+            using (var pen = new Pen(Theme.Accent, 1f))
+            {
+                foreach (var x in _guidesX) g.DrawLine(pen, _frame.X + x * K, _frame.Top - Theme.Sf(8), _frame.X + x * K, _frame.Bottom + Theme.Sf(8));
+                foreach (var y in _guidesY) g.DrawLine(pen, _frame.Left - Theme.Sf(8), _frame.Y + y * K, _frame.Right + Theme.Sf(8), _frame.Y + y * K);
+            }
+            var chosen = _boxes.FindIndex(b => b.Part == _selected);
+            if (chosen >= 0)
+            {
+                var r = Px(_boxes[chosen].Box);
+                using (var pen = new Pen(Theme.Accent, 1.6f)) g.DrawRectangle(pen, r.X, r.Y, r.Width, r.Height);
+                foreach (var corner in Corners(r))
+                {
+                    var h = HandleBox(corner);
+                    using (var b = new SolidBrush(Theme.Accent)) g.FillRectangle(b, h);
+                    using (var pen = new Pen(Theme.OnAccent, 1f)) g.DrawRectangle(pen, h.X, h.Y, h.Width, h.Height);
+                }
+                Label(g, _boxes[chosen].Part, r, Theme.Accent, Theme.OnAccent);
+            }
+            PaintTray(g);
+        }
+
+        /// <summary>A piece's name on a small tag over its box.</summary>
+        private static void Label(Graphics g, SpeedoPart part, RectangleF r, Color back, Color fore)
+        {
+            var text = PartName(part);
+            var font = Theme.Body(8f);
+            var size = TextRenderer.MeasureText(text, font, Size.Empty, TextFormatFlags.NoPadding);
+            var tag = new Rectangle((int)r.X, (int)r.Y - size.Height - Theme.S(6), size.Width + Theme.S(10), size.Height + Theme.S(4));
+            if (tag.Y < 0) tag.Y = (int)r.Bottom + Theme.S(2);
+            using (var b = new SolidBrush(back)) g.FillRectangle(b, tag);
+            TextRenderer.DrawText(g, text, font, tag, fore, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+        }
+
+        public static string PartName(SpeedoPart part) => T.Get("speedo.part." + part);
+
+        /// <summary>The tray, as <see cref="LayTray"/> laid it out: the pieces hidden, each a chip that brings it back.</summary>
+        private void PaintTray(Graphics g)
+        {
+            var font = Theme.Body(8.5f);
+            TextRenderer.DrawText(g, _trayTitle, font, _trayTitleBox, Color.FromArgb(200, 255, 255, 255),
+                                  TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding | TextFormatFlags.EndEllipsis);
+            foreach (var (part, chip) in _tray)
+            {
+                using (var path = Theme.Round(new RectangleF(chip.X + 0.5f, chip.Y + 0.5f, chip.Width - 1f, chip.Height - 1f), Theme.Sf(2)))
+                {
+                    using (var b = new SolidBrush(Color.FromArgb(220, Theme.Surface2))) g.FillPath(b, path);
+                    using (var pen = new Pen(Theme.BorderStrong, 1f)) g.DrawPath(pen, path);
+                }
+                TextRenderer.DrawText(g, "+ " + PartName(part), font, chip, Theme.Text, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+            }
+        }
+
+        private static PointF[] Corners(RectangleF r) => new[] { new PointF(r.Left, r.Top), new PointF(r.Right, r.Top), new PointF(r.Right, r.Bottom), new PointF(r.Left, r.Bottom) };
+
+        private static RectangleF HandleBox(PointF corner)
+        {
+            var s = Theme.Sf(8);
+            return new RectangleF(corner.X - s / 2f, corner.Y - s / 2f, s, s);
+        }
+
+        /// <summary>The piece under a point: the smallest box that holds it (a rev counter holds the others).</summary>
+        private SpeedoPartBox? BoxAt(Point p)
+        {
+            SpeedoPartBox? best = null;
+            var bestArea = float.MaxValue;
+            foreach (var b in _boxes)
+            {
+                var r = Px(b.Box);
+                r.Inflate(Theme.Sf(3), Theme.Sf(3));
+                if (!r.Contains(p)) continue;
+                var area = r.Width * r.Height;
+                if (area > bestArea) continue;
+                best = b;
+                bestArea = area;
+            }
+            return best;
+        }
+
+        private SpeedoPartBox? BoxOf(SpeedoPart? part)
+        {
+            foreach (var b in _boxes)
+                if (b.Part == part) return b;
+            return null;
+        }
+
+        private int CornerAt(Point p)
+        {
+            if (!(BoxOf(_selected) is SpeedoPartBox b)) return -1;
+            var corners = Corners(Px(b.Box));
+            for (var i = 0; i < 4; i++)
+            {
+                var h = HandleBox(corners[i]);
+                h.Inflate(Theme.Sf(4), Theme.Sf(4));
+                if (h.Contains(p)) return i;
+            }
+            return -1;
+        }
+
+        protected override void OnMouseDown(MouseEventArgs e)
+        {
+            base.OnMouseDown(e);
+            if (!_arranging || Design == null) return;
+            Focus();
+            foreach (var (part, chip) in _tray)
+            {
+                if (!chip.Contains(e.Location)) continue;
+                if (e.Button == MouseButtons.Left)
+                {
+                    Change?.Invoke(d => d.Show(part, true), true);
+                    _selected = part;
+                }
+                Invalidate();
+                return;
+            }
+            if (e.Button == MouseButtons.Right)
+            {
+                var under = BoxAt(e.Location);
+                _selected = under?.Part;
+                Invalidate();
+                if (under is SpeedoPartBox b) Menu(b.Part, e.Location);
+                return;
+            }
+            if (e.Button != MouseButtons.Left) return;
+            var corner = CornerAt(e.Location);
+            if (corner >= 0 && BoxOf(_selected) is SpeedoPartBox held)
+            {
+                _drag = new Drag { Part = held.Part, Corner = corner, Start = e.Location, Box = held.Box, Home = held.Home };
+                return;
+            }
+            if (BoxOf(_selected) is SpeedoPartBox chosen && Px(chosen.Box).Contains(e.Location))
+            {
+                _drag = new Drag { Part = chosen.Part, Start = e.Location, Box = chosen.Box, Home = chosen.Home, Pending = true };
+                return;
+            }
+            var hit = BoxAt(e.Location);
+            _selected = hit?.Part;
+            if (hit is SpeedoPartBox picked) _drag = new Drag { Part = picked.Part, Start = e.Location, Box = picked.Box, Home = picked.Home };
+            Invalidate();
+        }
+
+        protected override void OnMouseMove(MouseEventArgs e)
+        {
+            base.OnMouseMove(e);
+            if (!_arranging || Design == null) return;
+            if (_drag == null)
+            {
+                var over = BoxAt(e.Location)?.Part;
+                if (over != _hover)
+                {
+                    _hover = over;
+                    Invalidate();
+                }
+                var corner = CornerAt(e.Location);
+                Cursor = corner == 0 || corner == 2 ? Cursors.SizeNWSE : corner == 1 || corner == 3 ? Cursors.SizeNESW
+                    : _tray.Exists(t => t.chip.Contains(e.Location)) ? Cursors.Hand : over != null ? Cursors.SizeAll : Cursors.Default;
+                return;
+            }
+            var drag = _drag;
+            if (drag.Pending)
+            {
+                if (Math.Abs(e.X - drag.Start.X) + Math.Abs(e.Y - drag.Start.Y) < Theme.S(4)) return;
+                drag.Pending = false;
+            }
+            var height = SpeedoDesign.Units * Design.Aspect;
+            var size = drag.Box.Width / Math.Max(1e-3f, drag.Home.Width);
+            _guidesX.Clear();
+            _guidesY.Clear();
+            float cx, cy;
+            if (drag.Corner < 0)
+            {
+                var dx = (e.X - drag.Start.X) / K;
+                var dy = (e.Y - drag.Start.Y) / K;
+                var moved = new RectangleF(drag.Box.X + dx, drag.Box.Y + dy, drag.Box.Width, drag.Box.Height);
+                // Snapping to the box's middle and edges and to the other pieces (Alt moves freely).
+                if ((ModifierKeys & Keys.Alt) == 0)
+                {
+                    var xs = new List<float> { 0f, SpeedoDesign.Units / 2f, SpeedoDesign.Units };
+                    var ys = new List<float> { 0f, height / 2f, height };
+                    foreach (var b in _boxes)
+                    {
+                        if (b.Part == drag.Part) continue;
+                        xs.AddRange(new[] { b.Box.Left, b.Box.Left + b.Box.Width / 2f, b.Box.Right });
+                        ys.AddRange(new[] { b.Box.Top, b.Box.Top + b.Box.Height / 2f, b.Box.Bottom });
+                    }
+                    var reach = Theme.Sf(6) / K;
+                    moved.X += Snap(new[] { moved.Left, moved.Left + moved.Width / 2f, moved.Right }, xs, reach, _guidesX);
+                    moved.Y += Snap(new[] { moved.Top, moved.Top + moved.Height / 2f, moved.Bottom }, ys, reach, _guidesY);
+                }
+                cx = moved.X + moved.Width / 2f;
+                cy = moved.Y + moved.Height / 2f;
+            }
+            else
+            {
+                // From the opposite corner, which stays put: the same scale both ways.
+                var corners = Corners(drag.Box);
+                var anchor = corners[(drag.Corner + 2) % 4];
+                var held = corners[drag.Corner];
+                var m = Units(e.Location);
+                var f = Math.Max(Math.Abs(m.X - anchor.X) / Math.Max(1e-3f, drag.Box.Width), Math.Abs(m.Y - anchor.Y) / Math.Max(1e-3f, drag.Box.Height));
+                var next = Math.Max(SpeedoDesign.MinPartSize, Math.Min(SpeedoDesign.MaxPartSize, size * f));
+                f = next / size;
+                size = next;
+                var sx = held.X >= anchor.X ? 1f : -1f;
+                var sy = held.Y >= anchor.Y ? 1f : -1f;
+                cx = anchor.X + sx * drag.Box.Width * f / 2f;
+                cy = anchor.Y + sy * drag.Box.Height * f / 2f;
+            }
+            cx = Math.Max(0f, Math.Min(SpeedoDesign.Units, cx));
+            cy = Math.Max(0f, Math.Min(height, cy));
+            var part = drag.Part;
+            var sized = size;
+            Change?.Invoke(d => d.Move(part, cx, cy, sized), false);
+            Invalidate();
+        }
+
+        /// <summary>How far to move so one of the piece's lines meets the nearest target within reach (0 if none); the line met is kept.</summary>
+        private static float Snap(float[] lines, List<float> targets, float reach, List<float> met)
+        {
+            var best = reach;
+            var shift = 0f;
+            float? at = null;
+            foreach (var line in lines)
+                foreach (var t in targets)
+                {
+                    var d = t - line;
+                    if (Math.Abs(d) >= best) continue;
+                    best = Math.Abs(d);
+                    shift = d;
+                    at = t;
+                }
+            if (at.HasValue) met.Add(at.Value);
+            return shift;
+        }
+
+        protected override void OnMouseUp(MouseEventArgs e)
+        {
+            base.OnMouseUp(e);
+            if (!_arranging) return;
+            // A click inside the chosen piece, without moving: what is under it is chosen instead (a small piece in a big one).
+            if (_drag != null && _drag.Pending) _selected = BoxAt(e.Location)?.Part;
+            _drag = null;
+            _guidesX.Clear();
+            _guidesY.Clear();
+            Invalidate();
+        }
+
+        protected override void OnMouseWheel(MouseEventArgs e)
+        {
+            base.OnMouseWheel(e);
+            // The wheel over the chosen piece resizes it around its centre.
+            if (!_arranging || _drag != null || !(BoxOf(_selected) is SpeedoPartBox b) || !Px(b.Box).Contains(e.Location)) return;
+            Rescale(b, e.Delta > 0 ? 1.05f : 1f / 1.05f);
+        }
+
+        private void Rescale(SpeedoPartBox b, float factor)
+        {
+            var size = Math.Max(SpeedoDesign.MinPartSize, Math.Min(SpeedoDesign.MaxPartSize, b.Box.Width / Math.Max(1e-3f, b.Home.Width) * factor));
+            var part = b.Part;
+            var cx = b.Box.X + b.Box.Width / 2f;
+            var cy = b.Box.Y + b.Box.Height / 2f;
+            Change?.Invoke(d => d.Move(part, cx, cy, size), false);
+            Invalidate();
+        }
+
+        protected override bool IsInputKey(Keys keyData)
+        {
+            var key = keyData & Keys.KeyCode;
+            if (_arranging && (key == Keys.Left || key == Keys.Right || key == Keys.Up || key == Keys.Down)) return true;
+            return base.IsInputKey(keyData);
+        }
+
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            base.OnKeyDown(e);
+            if (!_arranging || !(BoxOf(_selected) is SpeedoPartBox b)) return;
+            var step = e.Shift ? 10f : 1f;
+            var dx = e.KeyCode == Keys.Left ? -step : e.KeyCode == Keys.Right ? step : 0f;
+            var dy = e.KeyCode == Keys.Up ? -step : e.KeyCode == Keys.Down ? step : 0f;
+            var part = b.Part;
+            if (dx != 0f || dy != 0f)
+            {
+                var size = b.Box.Width / Math.Max(1e-3f, b.Home.Width);
+                var cx = Math.Max(0f, Math.Min(SpeedoDesign.Units, b.Box.X + b.Box.Width / 2f + dx));
+                var cy = Math.Max(0f, Math.Min(SpeedoDesign.Units * Design!.Aspect, b.Box.Y + b.Box.Height / 2f + dy));
+                Change?.Invoke(d => d.Move(part, cx, cy, size), false);
+                e.Handled = true;
+            }
+            else if (e.KeyCode == Keys.Delete || e.KeyCode == Keys.Back)
+            {
+                Change?.Invoke(d => d.Show(part, false), true);
+                _selected = null;
+                e.Handled = true;
+            }
+            else if (e.KeyCode == Keys.Oemplus || e.KeyCode == Keys.Add)
+            {
+                Rescale(b, 1.05f);
+                e.Handled = true;
+            }
+            else if (e.KeyCode == Keys.OemMinus || e.KeyCode == Keys.Subtract)
+            {
+                Rescale(b, 1f / 1.05f);
+                e.Handled = true;
+            }
+            else if (e.KeyCode == Keys.Escape)
+            {
+                _selected = null;
+                e.Handled = true;
+            }
+            Invalidate();
+        }
+
+        /// <summary>The piece's menu: hide it, or put it back where the model puts it, or at its own size.</summary>
+        private void Menu(SpeedoPart part, Point at)
+        {
+            var menu = new ContextMenuStrip { Renderer = new DarkMenuRenderer(), ShowImageMargin = false, Font = Theme.Body(9.5f) };
+            var place = Design?.PlaceOf(part);
+            void Item(string key, bool enabled, Action<SpeedoDesign> change, bool reload)
+            {
+                var item = new ToolStripMenuItem(T.Get(key)) { ForeColor = Theme.Text, Enabled = enabled };
+                item.Click += (s, a) =>
+                {
+                    Change?.Invoke(change, reload);
+                    Invalidate();
+                };
+                menu.Items.Add(item);
+            }
+            Item("speedo.arrange.hide", true, d => d.Show(part, false), true);
+            Item("speedo.arrange.home", place != null, d => d.Unmove(part), false);
+            Item("speedo.arrange.ownSize", place != null && Math.Abs(place.size - 1f) > 1e-3f, d =>
+            {
+                if (d.PlaceOf(part) is SpeedoPlace p) d.Move(part, p.x, p.y, 1f);
+            }, false);
+            menu.Closed += (s, a) => BeginInvoke(new Action(menu.Dispose));
+            menu.Show(this, at);
         }
 
         protected override void Dispose(bool disposing)

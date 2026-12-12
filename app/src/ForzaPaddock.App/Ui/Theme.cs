@@ -219,6 +219,12 @@ namespace ForzaPaddock.App.Ui
             public const string Tunes = "";
             /// <summary>Stopwatch (Segoe Fluent Icons).</summary>
             public const string Timer = "";
+            /// <summary>A monitor (Segoe Fluent Icons): the boxes that stand in for the game's HUD.</summary>
+            public const string Hud = "\uE7F4";
+            /// <summary>A pulse in a box (Segoe Fluent Icons, "Diagnostic"): the car's dynamics (drift angle, G-force, suspension).</summary>
+            public const string Dynamics = "\uE9D9";
+            /// <summary>A filled heart ("HeartFill", in both Segoe Fluent Icons and MDL2 Assets): backing the project.</summary>
+            public const string Heart = "\uEB52";
         }
 
         /// <summary>The site's corners: 2 px (global.css), chosen by the owner over Wisp's round ones; 6 px when the player picks soft ones.</summary>

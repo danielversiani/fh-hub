@@ -158,6 +158,8 @@ namespace ForzaPaddock.Core.Telemetry
             int speed = lap.Channels.IndexOf("speed"), rpm = lap.Channels.IndexOf("rpm"), gear = lap.Channels.IndexOf("gear"),
                 throttle = lap.Channels.IndexOf("throttle"), brake = lap.Channels.IndexOf("brake"),
                 power = lap.Channels.IndexOf("power"), boost = lap.Channels.IndexOf("boost");
+            // The steering, clutch and handbrake for the ghost's controller box (2026-12-12); files of version 1 have only the steering.
+            int steer = lap.Channels.IndexOf("steer"), clutch = lap.Channels.IndexOf("clutch"), handbrake = lap.Channels.IndexOf("handbrake");
             foreach (var row in lap.Samples)
             {
                 if (row.Length <= Math.Max(Math.Max(d, t), Math.Max(x, z))) continue;
@@ -172,6 +174,12 @@ namespace ForzaPaddock.Core.Telemetry
                     s.Brake = row[brake];
                     if (power >= 0 && row.Length > power) s.Power = row[power] * 1000f;
                     if (boost >= 0 && row.Length > boost) s.Boost = row[boost];
+                }
+                if (steer >= 0 && row.Length > steer)
+                {
+                    s.Steer = Math.Max(-1f, Math.Min(1f, row[steer]));
+                    if (clutch >= 0 && row.Length > clutch) s.Clutch = Math.Max(0f, Math.Min(1f, row[clutch]));
+                    if (handbrake >= 0 && row.Length > handbrake) s.Handbrake = Math.Max(0f, Math.Min(1f, row[handbrake]));
                 }
                 r.Samples.Add(s);
             }

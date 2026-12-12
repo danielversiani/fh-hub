@@ -10,15 +10,18 @@ using ForzaPaddock.Core.Telemetry;
 namespace ForzaPaddock.App.Pad
 {
     /// <summary>
-    /// What the Xbox live effects read and sent: one line a second while they are on and the telemetry
-    /// comes in, plus what the player did on the page. It is there to tell, from a drive, whether the app
-    /// asked the motors for something and sent it (2026-12-04: the tests moved the motors, the live
-    /// effects did not). One text file per run in the diagnostics folder, on this PC only; a file starts
-    /// only once the live effects are on or a test is played, and the newest <see cref="KeepFiles"/> stay.
+    /// What the Xbox live effects read and asked for: one line a second while they are on and the
+    /// telemetry comes in, plus what the player did on the page. The pump adds what it found (each
+    /// controller's ids, link, way and the form of the report it took, the virtual controllers it left
+    /// alone, the devices that would not open), a line a second while it writes (per controller: the way,
+    /// writes that went, failed or timed out, their mean and longest time, the resend, the zeros and why),
+    /// and every change of way. "Game in front" changes get a line of their own. Ids and numbers only:
+    /// no names. One text file per run in the diagnostics folder, on this PC only; a file starts only once
+    /// the live effects are on or a test is played, and the newest <see cref="KeepFiles"/> stay.
     /// </summary>
     /// <remarks>
-    /// The telemetry thread counts under this class's own lock; the window's timer writes the file.
-    /// Callers may hold <see cref="XboxLab"/>'s lock: this class never calls back into it.
+    /// The telemetry thread and the pump's thread write under this class's own lock; the window's timer
+    /// writes the file. Callers may hold <see cref="XboxLab"/>'s lock: this class never calls back into it.
     /// </remarks>
     internal sealed class XboxLog
     {
@@ -37,9 +40,9 @@ namespace ForzaPaddock.App.Pad
 
         // The second being counted.
         private long _windowStart = -1;
-        private int _packets, _withCar, _shift, _wanted, _sent, _failed, _held, _noPad;
+        private int _packets, _withCar, _shift, _wanted, _posted, _held;
         private float _brake, _throttle, _rumble, _slipFront, _slipRear, _left, _right, _leftTrigger, _rightTrigger;
-        private string _error = "";
+        private bool? _front;
 
         public XboxLog(bool off)
         {
@@ -91,28 +94,17 @@ namespace ForzaPaddock.App.Pad
             }
         }
 
-        /// <summary>What became of a packet's motors: sent, or why not.</summary>
-        public void Sent(bool ok, string error = "")
+        /// <summary>A packet's motors went to the pump (its own line says how the writes went).</summary>
+        public void Posted()
         {
             if (_off) return;
-            lock (_gate)
-            {
-                if (ok) _sent++;
-                else _failed++;
-                if (error.Length > 0) _error = error;
-            }
+            lock (_gate) _posted++;
         }
 
         public void Held()
         {
             if (_off) return;
             lock (_gate) _held++;
-        }
-
-        public void NoPad()
-        {
-            if (_off) return;
-            lock (_gate) _noPad++;
         }
 
         /// <summary>The window's timer: closes a second that is over and writes what waits (never throws).</summary>
@@ -122,6 +114,11 @@ namespace ForzaPaddock.App.Pad
             List<string> lines;
             lock (_gate)
             {
+                if (_armed && _front != gameInFront)
+                {
+                    _pending.Add(Stamp(DateTime.Now) + "  game in front: " + (gameInFront ? "yes" : "no"));
+                    _front = gameInFront;
+                }
                 if (_windowStart >= 0 && nowMs - _windowStart >= 1000)
                 {
                     _pending.Add(Summary(gameInFront));
@@ -139,7 +136,8 @@ namespace ForzaPaddock.App.Pad
                     Prune();
                     _path = Path.Combine(Paths.Diagnostics, Prefix + _started.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture) + ".txt");
                     lines.Insert(0, "Forza Paddock " + System.Windows.Forms.Application.ProductVersion +
-                        " - Xbox controller (ADR-0028). One line a second while the live effects are on and telemetry comes in.");
+                        " - Xbox controller (ADR-0028, ADR-0034). One line a second while the live effects are on and telemetry comes in," +
+                        " and one (\"motors\") while the motors are written. Ids and numbers only.");
                 }
                 if (_lines >= MaxLines) return;
                 System.IO.File.AppendAllText(_path, string.Join("\r\n", lines) + "\r\n", new UTF8Encoding(false));
@@ -162,7 +160,8 @@ namespace ForzaPaddock.App.Pad
                 var s = feel[e];
                 return e + " " + (s.on ? Pct(s.strength) : "off");
             });
-            return "settings: overall " + Pct(feel.Overall) + ", " + string.Join(", ", parts);
+            return "settings: overall " + Pct(feel.Overall) + ", " + string.Join(", ", parts) + ", shift cue on " + feel.Cue
+                + ", kerbs follow the speed " + (feel.kerbsFollowSpeed ? "on" : "off") + ", triggers on the grips with XInput " + (feel.foldTriggers ? "on" : "off");
         }
 
         // Under _gate.
@@ -174,12 +173,10 @@ namespace ForzaPaddock.App.Pad
             b.Append("  |  brake ").Append(Pct(_brake)).Append(" throttle ").Append(Pct(_throttle));
             b.Append(" rumble ").Append(N(_rumble)).Append(" slip front ").Append(N(_slipFront)).Append(" rear ").Append(N(_slipRear));
             b.Append(" shift ").Append(_shift);
-            b.Append("  |  asked ").Append(_wanted).Append(" sent ").Append(_sent).Append(" failed ").Append(_failed);
+            b.Append("  |  asked ").Append(_wanted).Append(" posted ").Append(_posted);
             if (_held > 0) b.Append(" held by a test ").Append(_held);
-            if (_noPad > 0) b.Append(" no controller ").Append(_noPad);
             b.Append("  |  top L ").Append(N(_left)).Append(" R ").Append(N(_right))
                 .Append(" LT ").Append(N(_leftTrigger)).Append(" RT ").Append(N(_rightTrigger));
-            if (_error.Length > 0) b.Append("  |  error: ").Append(_error);
             return b.ToString();
         }
 
@@ -187,9 +184,8 @@ namespace ForzaPaddock.App.Pad
         private void Reset()
         {
             _windowStart = -1;
-            _packets = _withCar = _shift = _wanted = _sent = _failed = _held = _noPad = 0;
+            _packets = _withCar = _shift = _wanted = _posted = _held = 0;
             _brake = _throttle = _rumble = _slipFront = _slipRear = _left = _right = _leftTrigger = _rightTrigger = 0f;
-            _error = "";
         }
 
         /// <summary>Keeps the newest files only, so a log a run does not pile up.</summary>

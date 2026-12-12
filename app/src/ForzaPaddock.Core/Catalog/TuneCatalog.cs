@@ -15,6 +15,14 @@ namespace ForzaPaddock.Core.Catalog
         [DataMember] public int year;
         [DataMember] public string make = "";
         [DataMember] public string model = "";
+        /// <summary>"common", "rare", "epic", "legendary", "forza-edition"; null when the site does not know.</summary>
+        [DataMember] public string? rarity;
+        /// <summary>
+        /// The stock class ("A", "S1"…) and PI, from the official roster (src/lib/browse.ts); null and 0 in
+        /// a copy of the site's data from before the app read them, or when the site does not know.
+        /// </summary>
+        [DataMember] public string? cls;
+        [DataMember] public int pi;
     }
 
     [DataContract]
@@ -67,34 +75,114 @@ namespace ForzaPaddock.Core.Catalog
         private Dictionary<string, List<CatalogTune>>? _byCar;
 
         /// <summary>
-        /// The car a screen names: same year, and the most words of make and model in common. Cards cut
-        /// long names short, so the words read count more than the words missing. Null when unsure.
+        /// The car a screen names: same year, and the make and model read. Two measures, the better
+        /// counts: the words in common (a word with one letter wrong still counts), and the letters
+        /// alone, without spaces and with the letters the OCR mixes up taken as one (O and 0; I, L and
+        /// 1), so "M3GTS" is the M3 GTS and "0.114" is nearly "M4". A card cuts a long name short
+        /// ("M4 COMPETITION COUP..."): then only the start of each car's name is compared. When the
+        /// name read is a car's whole name, that car wins over its special editions (the M4
+        /// Competition Coupé was not recognised because of its Welcome Pack, 2026-12-08); a name cut
+        /// short that fits a car and its editions alike goes to the one with the card's rarity (a Forza
+        /// Edition's card says so), else to the plain car. Null when unsure.
         /// </summary>
-        public CatalogCar? FindCar(int? year, string text)
+        public CatalogCar? FindCar(int? year, string text, string? rarity = null)
         {
             var read = Words(text);
             if (read.Count == 0) return null;
-            CatalogCar? best = null;
-            double bestScore = 0, second = 0;
+            var trimmed = text.TrimEnd();
+            var cut = trimmed.EndsWith("..", StringComparison.Ordinal) || trimmed.EndsWith("…", StringComparison.Ordinal);
+            var squashed = Squash(text);
+            // A cut name too short says little: only the words count then.
+            var letters = squashed.Length >= (cut ? 6 : 3);
+            var scored = new List<(CatalogCar car, double score, bool whole, int words)>();
             foreach (var car in cars)
             {
                 if (year.HasValue && car.year != year.Value) continue;
                 var words = Words(car.make + " " + car.model);
-                var common = read.Count(words.Contains);
+                if (words.Count == 0) continue;
+                var common = read.Count(r => words.Any(w => Races.RouteNames.SameWord(r, w)));
                 // Mostly how much of what was read belongs to this car, a little how much of the car was read.
-                var score = 0.75 * common / read.Count + 0.25 * common / Math.Max(1, words.Count);
-                if (score > bestScore)
+                var score = 0.75 * common / read.Count + 0.25 * common / words.Count;
+                var name = Squash(car.make + " " + car.model);
+                var whole = false;
+                if (letters)
                 {
-                    second = bestScore;
-                    bestScore = score;
-                    best = car;
+                    var against = cut && name.Length > squashed.Length ? name.Substring(0, squashed.Length) : name;
+                    var alike = Races.RouteNames.Similarity(squashed, against);
+                    score = Math.Max(score, alike);
+                    whole = alike >= 1.0;
                 }
-                else if (score > second)
-                {
-                    second = score;
-                }
+                scored.Add((car, score, whole, words.Count));
             }
-            return bestScore >= 0.6 && bestScore - second >= 0.1 ? best : null;
+            if (scored.Count == 0) return null;
+            var ranked = scored.OrderByDescending(x => x.score).ThenBy(x => x.words).ToList();
+            var best = ranked[0];
+            if (best.score < 0.6) return null;
+            if (ranked.Count == 1) return best.car;
+            var second = ranked[1];
+            if (best.score - second.score >= 0.1) return best.car;
+            // Close: the whole name of one car only, or a plain car against its own special editions.
+            var tied = ranked.Where(x => best.score - x.score < 0.1).ToList();
+            if (rarity != null && PlainOf(tied.Select(x => x.car).ToList()) != null)
+            {
+                var wanted = ScreenParser.Normalize(rarity);
+                var same = tied.Where(x => ScreenParser.Normalize(x.car.rarity ?? "") == wanted).ToList();
+                if (same.Count == 1) return same[0].car;
+            }
+            var wholes = tied.Where(x => x.whole).ToList();
+            if (wholes.Count >= 1)
+            {
+                var plain = PlainOf(wholes.Select(x => x.car).ToList());
+                if (plain != null) return plain;
+            }
+            return PlainOf(tied.Select(x => x.car).ToList());
+        }
+
+        /// <summary>
+        /// A card whose model the OCR left out ("M2"): the one car of that year and make with the card's
+        /// rarity, or null when there are several (2026-12-08; 556 of the 681 cars are alone so).
+        /// </summary>
+        public CatalogCar? FindByMake(int? year, string make, string? rarity)
+        {
+            var found = CarsByMake(year, make, rarity);
+            return found.Count == 1 ? found[0] : null;
+        }
+
+        /// <summary>The cars of that year and make (and rarity, when given).</summary>
+        public List<CatalogCar> CarsByMake(int? year, string make, string? rarity = null)
+        {
+            var read = Squash(make);
+            if (!year.HasValue || read.Length < 2) return new List<CatalogCar>();
+            var wanted = rarity == null ? null : ScreenParser.Normalize(rarity);
+            return cars
+                .Where(c => c.year == year.Value && Races.RouteNames.Similarity(read, Squash(c.make)) >= 0.85)
+                .Where(c => wanted == null || ScreenParser.Normalize(c.rarity ?? "") == wanted)
+                .ToList();
+        }
+
+        /// <summary>
+        /// Of cars that are one car and its special editions (each one's words hold the plain car's
+        /// words), the plain one; null when they are different cars.
+        /// </summary>
+        private static CatalogCar? PlainOf(List<CatalogCar> cars)
+        {
+            if (cars.Count == 0) return null;
+            var plain = cars.OrderBy(c => Words(c.make + " " + c.model).Count).First();
+            var words = Words(plain.make + " " + plain.model);
+            return cars.All(c => c == plain || words.All(Words(c.make + " " + c.model).Contains)) ? plain : null;
+        }
+
+        /// <summary>The letters and digits of a name, upper case, with the ones the OCR mixes up made one.</summary>
+        internal static string Squash(string text)
+        {
+            var normal = ScreenParser.Normalize(text);
+            var chars = new System.Text.StringBuilder(normal.Length);
+            foreach (var c in normal)
+            {
+                if (c == ' ') continue;
+                chars.Append(c == 'O' || c == 'Q' ? '0' : c == 'I' || c == 'L' ? '1' : c);
+            }
+            return chars.ToString();
         }
 
         /// <summary>The tunes of a car: the Forza Paddock's picks first, then by tier and score.</summary>
@@ -115,8 +203,8 @@ namespace ForzaPaddock.Core.Catalog
         public TuneVerdict Judge(string carId, string? name, string? creator)
         {
             if (string.IsNullOrWhiteSpace(creator)) return new TuneVerdict(TuneMatch.Unknown, null);
-            var who = ScreenParser.Normalize(creator!);
-            var byTuner = TunesFor(carId).Where(t => ScreenParser.Normalize(t.tunerName) == who).ToList();
+            // The OCR mixes up some letters ("KIZ Bard" for "K1Z Bard"): compared without them.
+            var byTuner = TunesFor(carId).Where(t => Garage.Gamertag.Same(t.tunerName, creator)).ToList();
             if (byTuner.Count == 0) return new TuneVerdict(TuneMatch.NotListed, null);
             var title = Words(name ?? "");
             var same = byTuner

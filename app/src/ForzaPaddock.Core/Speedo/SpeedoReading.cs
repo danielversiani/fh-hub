@@ -7,8 +7,16 @@ namespace ForzaPaddock.Core.Speedo
     public sealed class SpeedoReading
     {
         public float Rpm;
+        /// <summary>The end of the game's rev counter: the engine cuts below it (see <see cref="LimiterRpm"/>).</summary>
         public float MaxRpm;
         public float IdleRpm;
+        /// <summary>Where this engine cuts (rpm), learned from its curve; 0 while not known.</summary>
+        public float LimiterRpm;
+        /// <summary>
+        /// Where this engine's red zone starts (rpm): its power peak, learned from its curve; 0 while not
+        /// known (see <see cref="EngineCurve.RedLine"/>).
+        /// </summary>
+        public float RedRpm;
         /// <summary>Metres per second.</summary>
         public float Speed;
         /// <summary>0 = reverse, 11 = neutral (the game's numbers).</summary>
@@ -19,7 +27,7 @@ namespace ForzaPaddock.Core.Speedo
         public float Torque;
         /// <summary>
         /// This gear's shift point from the engine's learned curve (rpm), or 0 while the curve is not known
-        /// yet: then the design's red zone is the shift point.
+        /// yet: then the red zone's start is the shift point.
         /// </summary>
         public float ShiftRpm;
         /// <summary>Where this gear's ideal zone starts (rpm), with <see cref="ShiftRpm"/>.</summary>
@@ -65,7 +73,8 @@ namespace ForzaPaddock.Core.Speedo
 
         public float RpmShare => MaxRpm > 0f ? Math.Max(0f, Math.Min(1.05f, Rpm / MaxRpm)) : 0f;
 
-        public bool AtLimiter => MaxRpm > 0f && Rpm >= MaxRpm * 0.985f;
+        /// <summary>At the cut: the learned one, or 98.5% of the max while it is not known.</summary>
+        public bool AtLimiter => MaxRpm > 0f && Rpm >= (LimiterRpm > 0f ? LimiterRpm - 75f : MaxRpm * 0.985f);
 
         /// <summary>
         /// Where the needle was a moment ago (rpm), for the Legacy needle's trail; NaN when not known (the
@@ -73,11 +82,32 @@ namespace ForzaPaddock.Core.Speedo
         /// </summary>
         public float TrailRpm = float.NaN;
 
+        /// <summary>
+        /// The engine's peak power (W): from its learned curve, or the most seen with this car so far; 0 when
+        /// not known. Legacy's power dial is scaled by it and marks it in pink.
+        /// </summary>
+        public float PeakPower;
+        /// <summary>The most boost (psi) this engine has made at full throttle; 0 when not known.</summary>
+        public float MaxBoost;
+        /// <summary>
+        /// The car's acceleration in g, smoothed: sideways (positive to the right) and lengthways (positive
+        /// speeding up, negative braking), as the game's Data Out gives it (checked on the owner's laps of
+        /// 2026-12-05: positive sideways while steering right).
+        /// </summary>
+        public float LatG;
+        public float LongG;
+        /// <summary>Where the g-force dot was a moment ago, newest first, as (sideways, lengthways) pairs; null when not known.</summary>
+        public float[]? GTrail;
+        /// <summary>The boost and the power a moment ago, for the small dials' needle trails; NaN when not known.</summary>
+        public float TrailBoost = float.NaN;
+        public float TrailPower = float.NaN;
+
         public SpeedoReading Clone() => (SpeedoReading)MemberwiseClone();
     }
 
     /// <summary>
-    /// When the TC, ABS and STAB lights come on, from three sliders (0–100, 50 = the default).
+    /// When the TC, ABS and STAB lights come on, from three sliders (0–100, 50 = the thresholds as measured;
+    /// since 2026-12-12 the app starts at TC 0, ABS 100 and STAB 0, the owner's choice).
     /// </summary>
     /// <remarks>
     /// The game normalises slip so that 1 is the grip limit. The default thresholds are the ones FH
@@ -101,6 +131,7 @@ namespace ForzaPaddock.Core.Speedo
         public float StabWarn { get; }
         public float StabSlide { get; }
 
+        /// <summary>The thresholds as measured (every slider at 50), until the app gives the player's.</summary>
         public static LightThresholds Default { get; } = From(50, 50, 50);
 
         public static LightThresholds From(int tc, int abs, int stab)
@@ -171,6 +202,10 @@ namespace ForzaPaddock.Core.Speedo
         private float _rpmBefore;
         private float _rate;
         private int _car;
+        // The g-force, smoothed (a packet alone shakes with every bump), and the most power and boost seen
+        // with this car since it was picked (until its engine's curve knows better).
+        private float _latG, _longG;
+        private float _powerSeen, _boostSeen;
         // The slope, from the car's height over the last metres driven (not the body's pitch, which
         // squats under power and dives under brakes), and the acceleration.
         private bool _hasSlopeAnchor;
@@ -218,7 +253,22 @@ namespace ForzaPaddock.Core.Speedo
             }
             _rpmBefore = p.CurrentEngineRpm;
             _rpmAt = nowMs;
+            if (p.CarOrdinal != _car)
+            {
+                _powerSeen = 0f;
+                _boostSeen = 0f;
+                _latG = 0f;
+                _longG = 0f;
+            }
             _car = p.CarOrdinal;
+            if (p.Power > _powerSeen && p.Power < 5_000_000f) _powerSeen = p.Power;
+            if (p.Throttle01 >= 0.5f && !float.IsNaN(p.Boost) && p.Boost > _boostSeen && p.Boost < 60f) _boostSeen = p.Boost;
+            // About a tenth of a second of smoothing at 60 packets a second; a hit's spike is cut at 5 g.
+            if (!float.IsNaN(p.AccelerationX) && !float.IsNaN(p.AccelerationZ))
+            {
+                _latG += (Math.Max(-5f, Math.Min(5f, p.AccelerationX / 9.80665f)) - _latG) * 0.2f;
+                _longG += (Math.Max(-5f, Math.Min(5f, p.AccelerationZ / 9.80665f)) - _longG) * 0.2f;
+            }
             Engines.Update(p, nowMs);
             Slope(p, nowMs);
 
@@ -256,11 +306,24 @@ namespace ForzaPaddock.Core.Speedo
                 Grade = _grade,
                 Accel = _accel,
                 LeadRpm = SlopeAware && p.EngineMaxRpm > 1000f ? Math.Max(0f, Math.Min(p.EngineMaxRpm * 0.08f, _rate * 0.2f)) : 0f,
+                LatG = _latG,
+                LongG = _longG,
+                PeakPower = _powerSeen,
+                MaxBoost = _boostSeen,
             };
 
             // From the learned curve: this gear's ideal zone, its shift point, and whether a gear down
             // would pull harder (only when the player wants to go, or is braking for a corner).
             var curve = Engines.Current;
+            if (p.HasCar && curve != null)
+            {
+                // What the engine is known to do, when it knows more than this drive has shown.
+                if (curve.Power.Count > 0) _reading.PeakPower = Math.Max(_reading.PeakPower, curve.PeakPower);
+                _reading.MaxBoost = Math.Max(_reading.MaxBoost, curve.MaxBoost);
+                // Where this engine cuts (the limiter) and where its red zone starts (its power peak).
+                _reading.LimiterRpm = curve.Limiter;
+                _reading.RedRpm = curve.RedLine;
+            }
             var gear = p.Gear;
             if (p.HasCar && curve != null && curve.Ready && gear >= 1 && gear <= EngineCurve.MaxGears)
             {
@@ -347,16 +410,35 @@ namespace ForzaPaddock.Core.Speedo
     public static class SpeedoMath
     {
         /// <summary>
-        /// The rpm to shift up at: this gear's point from the engine's learned curve, or, until the curve
-        /// is known, the design's red zone (never past 98.5% of the max, where the limiter cuts).
+        /// Until the engine's curve is learned, the red zone starts at 83% of the max: where the game's own
+        /// rev counter started it in the owner's prints of 2026-12-04 (about 7,490 of 9,000), and near the
+        /// middle of where the owner's 70 learned engines make their peak power (64% to 98% of the max).
         /// </summary>
-        public static float ShiftTarget(SpeedoReading r, float redlineShare) =>
-            r.ShiftRpm > 0f ? Math.Min(r.ShiftRpm, r.MaxRpm * 0.985f) : r.MaxRpm * Math.Min(0.985f, redlineShare);
+        public const float UnknownRedShare = 0.83f;
+
+        /// <summary>
+        /// Where the red zone starts (rpm), on every speedometer: this engine's power peak, learned from its
+        /// curve (<see cref="EngineCurve.RedLine"/>); 83% of the max until then. No slider: the owner's
+        /// request of 2026-12-07.
+        /// </summary>
+        public static float RedFrom(SpeedoReading r) =>
+            r.RedRpm > 0f && r.RedRpm <= r.MaxRpm ? r.RedRpm : r.MaxRpm * UnknownRedShare;
+
+        /// <summary>The red zone's start as a share of the max rpm (the end of the scale).</summary>
+        public static float RedShare(SpeedoReading r) =>
+            r.MaxRpm > 0f ? Math.Max(0.5f, Math.Min(1f, RedFrom(r) / r.MaxRpm)) : UnknownRedShare;
+
+        /// <summary>
+        /// The rpm to shift up at: this gear's point from the engine's learned curve, or, until the curve
+        /// is known, the red zone's start (never past 98.5% of the max).
+        /// </summary>
+        public static float ShiftTarget(SpeedoReading r) =>
+            Math.Min(r.ShiftRpm > 0f ? r.ShiftRpm : RedFrom(r), r.MaxRpm * 0.985f);
 
         /// <summary>Where this gear's ideal zone starts: from the learned curve, or 70% of the shift point until then.</summary>
-        public static float ZoneStart(SpeedoReading r, float redlineShare)
+        public static float ZoneStart(SpeedoReading r)
         {
-            var end = ShiftTarget(r, redlineShare);
+            var end = ShiftTarget(r);
             return r.ShiftRpm > 0f && r.ZoneStartRpm > 0f && r.ZoneStartRpm < end ? r.ZoneStartRpm : end * 0.7f;
         }
 
@@ -364,16 +446,16 @@ namespace ForzaPaddock.Core.Speedo
         /// Time to shift up: full throttle and the RPM at the shift point, or about to be there in 0.2 s
         /// (a reaction time; at most 8% early), so the arrow comes before the point, not after it.
         /// </summary>
-        public static bool ShiftUp(SpeedoReading r, float redlineShare)
+        public static bool ShiftUp(SpeedoReading r)
         {
             if (r.MaxRpm <= 1000f || r.Gear < 1 || r.Gear > 10 || r.Throttle < 0.8f) return false;
-            var target = ShiftTarget(r, redlineShare);
+            var target = ShiftTarget(r);
             var ahead = Math.Max(0f, Math.Min(r.MaxRpm * 0.08f, r.RpmRate * 0.2f));
             return r.Rpm + ahead >= target;
         }
 
         /// <summary>Past the shift point: the lights flash.</summary>
-        public static bool PastShift(SpeedoReading r, float redlineShare) => r.MaxRpm > 1000f && r.Gear >= 1 && r.Gear <= 10 && r.Rpm >= ShiftTarget(r, redlineShare);
+        public static bool PastShift(SpeedoReading r) => r.MaxRpm > 1000f && r.Gear >= 1 && r.Gear <= 10 && r.Rpm >= ShiftTarget(r);
 
         /// <summary>
         /// How many shift lights are on. They fill across the gear's ideal zone, from where
@@ -381,11 +463,11 @@ namespace ForzaPaddock.Core.Speedo
         /// all at the shift point. With the slope on, the rpm is taken a reaction time ahead
         /// (<see cref="SpeedoReading.LeadRpm"/>).
         /// </summary>
-        public static int ShiftLightsOn(SpeedoReading r, float redlineShare, float fromShare, int count)
+        public static int ShiftLightsOn(SpeedoReading r, float fromShare, int count)
         {
             if (r.MaxRpm <= 1000f) return 0;
-            var end = ShiftTarget(r, redlineShare);
-            var zone = ZoneStart(r, redlineShare);
+            var end = ShiftTarget(r);
+            var zone = ZoneStart(r);
             var start = zone + (end - zone) * Math.Max(0f, Math.Min(0.95f, fromShare));
             // Looking ahead by the rpm's climb: sooner downhill, later uphill (when the slope is on).
             var rpm = r.Rpm + Math.Max(0f, r.LeadRpm);
@@ -432,7 +514,14 @@ namespace ForzaPaddock.Core.Speedo
         {
             const float max = 8500f;
             var cycle = (float)(t % 9.0);
-            var r = new SpeedoReading { MaxRpm = max, IdleRpm = 900f, CarOrdinal = 1, RaceTime = (float)t + 63.4f, LapTime = (float)(t % 80.0) };
+            var r = new SpeedoReading
+            {
+                // The made-up engine cuts at 8,100 rpm, under the scale's end like the game's engines, and makes
+                // its most power at 7,300: red from there.
+                MaxRpm = max, LimiterRpm = 8100f, RedRpm = 7300f, IdleRpm = 900f, CarOrdinal = 1, RaceTime = (float)t + 63.4f, LapTime = (float)(t % 80.0),
+                // The made-up engine's peak (at the top of its pulls) and its most boost.
+                PeakPower = 380_000f * 8400f / max, MaxBoost = 14f * 8400f / max,
+            };
             if (cycle < 7f)
             {
                 var gear = 1 + (int)(cycle / 1.4f);
@@ -450,6 +539,9 @@ namespace ForzaPaddock.Core.Speedo
                 r.Power = 380_000f * (r.Rpm / max);
                 r.Boost = 14f * (r.Rpm / max);
                 r.Tc = gear == 1 && r.SinceGearChange < 0.5f;
+                // Pulling out of a long left-hander: pushed back, and a little outward.
+                r.LongG = 0.55f - 0.07f * gear;
+                r.LatG = -0.7f * (float)Math.Cos(cycle * 0.45);
             }
             else
             {
@@ -462,6 +554,9 @@ namespace ForzaPaddock.Core.Speedo
                 r.SinceGearChange = (cycle - 7f) % 0.67f;
                 r.Boost = -2f;
                 r.Abs = r.SinceGearChange < 0.25f;
+                // Braking hard, then turning in to the right.
+                r.LongG = -1.35f + 0.4f * u;
+                r.LatG = 1.1f * u;
                 r.ShiftRpm = 7900f;
                 r.ZoneStartRpm = 5300f;
                 // Late in the braking, a gear down would pull harder out of the corner.

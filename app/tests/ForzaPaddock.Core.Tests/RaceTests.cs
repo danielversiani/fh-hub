@@ -225,6 +225,253 @@ public sealed class RaceTests
         Assert.True(RaceReader.ReadLength("5 mi", out km, out _));
         Assert.Equal(8.05, km, 2);
         Assert.False(RaceReader.ReadLength("Road Racing", out _, out _));
+        // A speed on the tunes or garage screens is no length.
+        Assert.False(RaceReader.ReadLength("309.4 km/h", out _, out _));
+        Assert.False(RaceReader.ReadLength("Top speed 250 km / h", out _, out _));
+    }
+
+    /// <summary><see cref="SignUpStart"/> without the lines of the given routes (a row caught sliding out, or missed).</summary>
+    private static OcrLine[] SignUpWithout(params string[] names)
+    {
+        var lines = SignUpStart.ToList();
+        foreach (var name in names)
+        {
+            var at = lines.FindIndex(l => l.Text == name);
+            lines.RemoveRange(at, 2);
+        }
+        return lines.ToArray();
+    }
+
+    /// <summary><see cref="Lobby"/> for another route, race and length.</summary>
+    private static OcrLine[] LobbyOf(string route, string fraction, string length) =>
+        Lobby.Select(l => l.Text == "Daikoku Circuit" ? new OcrLine(route, l.Box)
+            : l.Text == "Event 213" ? new OcrLine(fraction, l.Box)
+            : l.Text == "3 Laps - 2.7 km" ? new OcrLine(length, l.Box)
+            : l).ToArray();
+
+    [Fact]
+    public void A_sign_up_read_with_a_row_missing_keeps_the_total_and_the_places()
+    {
+        var screen = RaceReader.Read(SignUpWithout("Daikoku Circuit"), W, H, Names)!;
+        Assert.True(screen.Partial);
+        Assert.Equal((1, 3), (screen.Number, screen.Total));
+        Assert.Equal(new[] { "seaside-park-sprint", null, "shikisai-sprint" }, screen.Rows.Select(r => r.Route?.id));
+
+        // The first row missing: the fraction is further up, and the rows still go to their places.
+        screen = RaceReader.Read(SignUpWithout("Seaside Park Sprint"), W, H, Names)!;
+        Assert.True(screen.Partial);
+        Assert.Equal(new[] { null, "daikoku-circuit", "shikisai-sprint" }, screen.Rows.Select(r => r.Route?.id));
+        Assert.Equal(new double?[] { null, 8.1, 7.7 }, screen.Rows.Select(r => r.Km));
+
+        // Read whole: as before.
+        Assert.False(RaceReader.Read(SignUpStart, W, H, Names)!.Partial);
+    }
+
+    [Fact]
+    public void A_screen_not_read_whole_is_read_again_and_the_log_has_route_ids_only()
+    {
+        var whole = RaceReader.Read(SignUpStart, W, H, Names)!;
+        Assert.True(whole.Whole);
+        Assert.False(RaceReader.Read(SignUpWithout("Daikoku Circuit"), W, H, Names)!.Whole);
+        Assert.True(RaceReader.Read(Lobby, W, H, Names)!.Whole);
+        Assert.Equal("sign-up 1/3 [seaside-park-sprint 7.3 km, daikoku-circuit 8.1 km 3 laps, shikisai-sprint 7.7 km]", whole.Describe());
+        // The screen before the start lists the drivers and their cars: none of it goes to the log.
+        Assert.Equal("screen before race 2/3 daikoku-circuit 8.1 km 3 laps class A", RaceReader.Read(Lobby, W, H, Names)!.Describe());
+        // A sign-up sliding in with no route name read yet still looks like one.
+        Assert.True(RaceReader.LooksLikeOne(new[] { L("Joining Horizon Play Racing 1/3", 419, 209), L("7.3 KM", 545, 303) }));
+        Assert.False(RaceReader.LooksLikeOne(new[] { L("Top speed 309.4 km/h", 100, 100), L("Tunes 1/3", 100, 200) }));
+    }
+
+    [Fact]
+    public void A_short_read_of_the_sign_up_never_replaces_the_one_read_whole()
+    {
+        // The owner, 2026-12-09: after choosing a new car the box knew only race 1. The sign-up's last
+        // read, as it slid away, had 2 of its 3 rows and made a championship of 2 races; the screen
+        // before race 1 ("1/3") then did not fit it and started one that knew only race 1.
+        var tracker = new ChampionshipTracker();
+        tracker.Seen(RaceReader.Read(SignUpStart, W, H, Names)!, T0);
+        tracker.Seen(RaceReader.Read(SignUpWithout("Daikoku Circuit"), W, H, Names)!, T0.AddSeconds(1));
+        // A shorter read whose fraction was missed too.
+        var noFraction = SignUpWithout("Shikisai Sprint").Where(l => !l.Text.StartsWith("Joining")).ToArray();
+        tracker.Seen(RaceReader.Read(noFraction, W, H, Names)!, T0.AddSeconds(2));
+        tracker.CarMenus(T0.AddSeconds(10));
+        tracker.Seen(RaceReader.Read(LobbyOf("Seaside Park Sprint", "Event 1/3", "7.3 km"), W, H, Names)!, T0.AddSeconds(60));
+        var view = tracker.View(T0.AddSeconds(60))!;
+        Assert.Equal(new[] { "seaside-park-sprint", "daikoku-circuit", "shikisai-sprint" }, view.Slots.Select(s => s.Route?.id));
+        Assert.Equal(new[] { RaceState.Now, RaceState.Later, RaceState.Later }, view.Slots.Select(s => s.State));
+    }
+
+    [Fact]
+    public void The_screen_before_the_start_takes_the_routes_of_the_sign_up_read_before_it()
+    {
+        // The sign-up read, then the championship forgotten (free roam with the new car), or replaced:
+        // the screen before race 1 starts it again with every route the sign-up said.
+        var log = new List<string>();
+        var tracker = new ChampionshipTracker { Log = log.Add };
+        tracker.Seen(RaceReader.Read(SignUpStart, W, H, Names)!, T0);
+        var t = T0;
+        for (var i = 0; i < 35; i++, t = t.AddSeconds(1)) tracker.Packet(Roaming(60f), t);
+        Assert.Null(tracker.View(t));
+        tracker.Seen(RaceReader.Read(LobbyOf("Seaside Park Sprint", "Event 1/3", "7.3 km"), W, H, Names)!, t);
+        var view = tracker.View(t)!;
+        Assert.Equal(new[] { "seaside-park-sprint", "daikoku-circuit", "shikisai-sprint" }, view.Slots.Select(s => s.Route?.id));
+        Assert.Contains(log, l => l.Contains("routes from the sign-up"));
+
+        // Joined midway: the race before the one joined stays "not raced" when the lobby of race 2 comes alone.
+        tracker = new ChampionshipTracker();
+        tracker.Seen(RaceReader.Read(SignUpJoining2, W, H, Names)!, T0);
+        t = T0;
+        for (var k = 0; k < 35; k++, t = t.AddSeconds(1)) tracker.Packet(Roaming(60f), t);
+        tracker.Seen(RaceReader.Read(Lobby, W, H, Names)!, t);
+        view = tracker.View(t)!;
+        Assert.Equal(new[] { "legend-island-circuit", "daikoku-circuit", "highway-circuit" }, view.Slots.Select(s => s.Route?.id));
+        Assert.Equal(new[] { RaceState.Missed, RaceState.Now, RaceState.Later }, view.Slots.Select(s => s.State));
+    }
+
+    [Fact]
+    public void A_finished_championships_sign_up_is_not_taken_by_the_next_one()
+    {
+        var tracker = new ChampionshipTracker();
+        tracker.Seen(RaceReader.Read(SignUpStart, W, H, Names)!, T0);
+        var t = DriveAll(tracker, T0.AddMinutes(1));
+        Assert.True(tracker.View(t)!.Over);
+        // Its own sign-up read again after the last race: left aside, and not kept either.
+        tracker.Seen(RaceReader.Read(SignUpStart, W, H, Names)!, t.AddSeconds(30));
+        Assert.True(tracker.View(t.AddSeconds(30))!.Over);
+        Assert.Null(tracker.View(t + ChampionshipTracker.OverShows));
+        // Another championship whose race 1 is also Seaside Park, its sign-up not read: only that race.
+        t = t + ChampionshipTracker.OverShows + TimeSpan.FromSeconds(10);
+        Assert.True(t - T0 < ChampionshipTracker.SignUpKept);
+        tracker.Seen(RaceReader.Read(LobbyOf("Seaside Park Sprint", "Event 1/3", "7.3 km"), W, H, Names)!, t);
+        var view = tracker.View(t)!;
+        Assert.Equal(new[] { "seaside-park-sprint", null, null }, view.Slots.Select(s => s.Route?.id));
+    }
+
+    [Fact]
+    public void A_sign_up_with_no_route_in_common_is_not_taken_for_the_finished_championships_own()
+    {
+        // A finished championship that knew only its race 2 (started by the screen before it).
+        var tracker = new ChampionshipTracker();
+        tracker.Seen(RaceReader.Read(Lobby, W, H, Names)!, T0);
+        var t = T0.AddSeconds(30);
+        for (var d = 0f; d <= 17900f; d += 100f, t = t.AddSeconds(1)) tracker.Packet(Racing(d), t);
+        for (var k = 0; k < 5; k++, t = t.AddSeconds(1)) tracker.Packet(new Packet(), t);
+        for (var d = 0f; d <= 6000f; d += 100f, t = t.AddSeconds(1)) tracker.Packet(Racing(d), t);
+        Assert.True(tracker.View(t)!.Over);
+        // The next sign-up, its row 2 not read: nothing in common, so it is a new championship.
+        tracker.Seen(RaceReader.Read(SignUpWithout("Daikoku Circuit"), W, H, Names)!, t.AddSeconds(30));
+        var view = tracker.View(t.AddSeconds(30))!;
+        Assert.False(view.Over);
+        Assert.True(view.AtSignUp);
+        Assert.Equal(new[] { "seaside-park-sprint", null, "shikisai-sprint" }, view.Slots.Select(s => s.Route?.id));
+    }
+
+    [Fact]
+    public void The_packet_at_a_lap_line_does_not_end_the_next_race_too()
+    {
+        // Race 2's route not read: it is taken as a sprint and ends after one lap's worth. The packet
+        // without the clock that comes at every lap line used to let the rest of the circuit end race
+        // 3 as well.
+        var tracker = new ChampionshipTracker();
+        tracker.Seen(RaceReader.Read(SignUpWithout("Daikoku Circuit"), W, H, Names)!, T0);
+        var t = T0.AddMinutes(1);
+        for (var d = 0f; d <= 6000f; d += 100f, t = t.AddSeconds(1)) tracker.Packet(Racing(d), t);
+        for (var k = 0; k < 10; k++, t = t.AddSeconds(1)) tracker.Packet(new Packet(), t);
+        for (var d = 0f; d <= 6000f; d += 100f, t = t.AddSeconds(1)) tracker.Packet(Racing(d), t);
+        Assert.Equal(new[] { RaceState.Done, RaceState.Done, RaceState.Now }, tracker.View(t)!.Slots.Select(s => s.State));
+        // The lap line, then laps 2 and 3 of the same circuit.
+        tracker.Packet(Roaming(150f), t);
+        t = t.AddSeconds(0.1);
+        for (var d = 6000f; d <= 17900f; d += 100f, t = t.AddSeconds(1)) tracker.Packet(Racing(d), t);
+        Assert.Equal(RaceState.Now, tracker.View(t)!.Slots[2].State);
+        Assert.False(tracker.View(t)!.Over);
+    }
+
+    [Fact]
+    public void A_circuit_taken_for_a_sprint_keeps_the_championship_for_its_other_laps()
+    {
+        // Race 2's route not read, so it ends after one lap's worth; its other laps take more than the
+        // 5 minutes after which a championship with nothing seen is forgotten (review, 2026-12-09).
+        var tracker = new ChampionshipTracker();
+        tracker.Seen(RaceReader.Read(SignUpWithout("Daikoku Circuit"), W, H, Names)!, T0);
+        var t = T0.AddSeconds(30);
+        tracker.Seen(RaceReader.Read(LobbyOf("Seaside Park Sprint", "Event 1/3", "7.3 km"), W, H, Names)!, t);
+        for (var d = 0f; d <= 6000f; d += 100f, t = t.AddSeconds(1)) tracker.Packet(Racing(d), t);
+        for (var k = 0; k < 20; k++, t = t.AddSeconds(1)) tracker.Packet(new Packet(), t);
+        for (var d = 0f; d <= 17900f; d += 100f, t = t.AddSeconds(3))
+        {
+            tracker.Packet(Racing(d), t);
+            Assert.NotNull(tracker.View(t));
+        }
+        Assert.Equal("shikisai-sprint", tracker.View(t)!.Slots[2].Route?.id);
+    }
+
+    [Fact]
+    public void A_short_read_without_its_fraction_fills_the_place_not_read()
+    {
+        // The sign-up sliding in, its row 2 missed, then sliding out with rows 2 and 3 and no fraction:
+        // the short read fills the place, and never makes a championship of 2 races.
+        var tracker = new ChampionshipTracker();
+        tracker.Seen(RaceReader.Read(SignUpWithout("Daikoku Circuit"), W, H, Names)!, T0);
+        var slidingOut = SignUpWithout("Seaside Park Sprint").Where(l => !l.Text.StartsWith("Joining")).ToArray();
+        var piece = RaceReader.Read(slidingOut, W, H, Names)!;
+        Assert.Equal((2, false), (piece.Total, piece.Header.HasValue));
+        tracker.Seen(piece, T0.AddSeconds(1));
+        Assert.Equal(new[] { "seaside-park-sprint", "daikoku-circuit", "shikisai-sprint" }, tracker.View(T0.AddSeconds(1))!.Slots.Select(s => s.Route?.id));
+        // Forgotten while the car is chosen: the screen before race 1 takes the routes from the sign-up kept.
+        var t = T0.AddSeconds(1);
+        for (var i = 0; i < 35; i++, t = t.AddSeconds(1)) tracker.Packet(Roaming(60f), t);
+        tracker.Seen(RaceReader.Read(LobbyOf("Seaside Park Sprint", "Event 1/3", "7.3 km"), W, H, Names)!, t);
+        Assert.Equal(new[] { "seaside-park-sprint", "daikoku-circuit", "shikisai-sprint" }, tracker.View(t)!.Slots.Select(s => s.Route?.id));
+    }
+
+    [Fact]
+    public void The_same_sign_up_read_again_from_race_1_does_not_mark_race_1_not_raced()
+    {
+        // A sign-up joined at race 2 and left; the same routes signed up again from race 1 within the
+        // 10 minutes the sign-up is kept. Race 1 is raced, then the screen before race 2 comes.
+        var tracker = new ChampionshipTracker();
+        tracker.Seen(RaceReader.Read(SignUpJoining2, W, H, Names)!, T0);
+        var t = T0;
+        for (var i = 0; i < 35; i++, t = t.AddSeconds(1)) tracker.Packet(Roaming(60f), t);
+        Assert.Null(tracker.View(t));
+        var fromStart = SignUpJoining2.Select(l => l.Text.StartsWith("Joining") ? new OcrLine("Joining Horizon Play Racing 1/3 - 43.3 KM", l.Box) : l).ToArray();
+        tracker.Seen(RaceReader.Read(fromStart, W, H, Names)!, t);
+        tracker.Seen(RaceReader.Read(LobbyOf("Legend Island Circuit", "Event 1/3", "3 Laps - 4.7 km"), W, H, Names)!, t);
+        for (var d = 0f; d <= 17900f; d += 100f, t = t.AddSeconds(1)) tracker.Packet(Racing(d), t);
+        for (var k = 0; k < 5; k++, t = t.AddSeconds(1)) tracker.Packet(new Packet(), t);
+        tracker.Seen(RaceReader.Read(Lobby, W, H, Names)!, t);
+        Assert.Equal(new[] { RaceState.Done, RaceState.Now, RaceState.Later }, tracker.View(t)!.Slots.Select(s => s.State));
+    }
+
+    [Fact]
+    public void A_championship_left_after_its_start_lends_no_routes_to_the_next()
+    {
+        var tracker = new ChampionshipTracker();
+        tracker.Seen(RaceReader.Read(SignUpStart, W, H, Names)!, T0);
+        tracker.Seen(RaceReader.Read(LobbyOf("Seaside Park Sprint", "Event 1/3", "7.3 km"), W, H, Names)!, T0.AddSeconds(30));
+        // The player left it: the tunes screen after the start.
+        tracker.CarMenus(T0.AddSeconds(60));
+        Assert.Null(tracker.View(T0.AddSeconds(60)));
+        // Another championship whose race 1 is also Seaside Park, its sign-up not read: only that race.
+        tracker.Seen(RaceReader.Read(LobbyOf("Seaside Park Sprint", "Event 1/3", "7.3 km"), W, H, Names)!, T0.AddMinutes(4));
+        Assert.Equal(new[] { "seaside-park-sprint", null, null }, tracker.View(T0.AddMinutes(4))!.Slots.Select(s => s.Route?.id));
+    }
+
+    [Theory]
+    [InlineData("A 718 2017 Chevrolet Camaro ZL1")]
+    [InlineData("Level 113")]
+    public void A_car_or_a_number_far_from_the_routes_is_not_their_fraction(string top)
+    {
+        // The real fraction not read: the car's "A 718" in the top bar reads as "7/8" (review, 2026-12-09).
+        var lines = new[] { L(top, 47, 50, 420) }.Concat(SignUpStart.Where(l => !l.Text.StartsWith("Joining"))).ToArray();
+        var screen = RaceReader.Read(lines, W, H, Names)!;
+        Assert.Null(screen.Header);
+        Assert.Equal((0, 3), (screen.Number, screen.Total));
+        Assert.Equal(new[] { "seaside-park-sprint", "daikoku-circuit", "shikisai-sprint" }, screen.Rows.Select(r => r.Route?.id));
+        // One route alone takes only its own "1/1", never a row of a longer sign-up.
+        var one = new[] { L("Something 1/3", 419, 209, 300), L("Daikoku Circuit", 545, 407), L("8.1 KM - 3 LAPS", 545, 440) };
+        Assert.Null(RaceReader.Read(one, W, H, Names));
     }
 
     [Fact]
@@ -308,14 +555,117 @@ public sealed class RaceTests
         var tracker = new ChampionshipTracker();
         tracker.Seen(RaceReader.Read(SignUpStart, W, H, Names)!, T0);
         var t = T0;
-        for (var i = 0; i < 80; i++, t = t.AddSeconds(1)) tracker.Packet(Roaming(60f), t);
+        for (var i = 0; i < 25; i++, t = t.AddSeconds(1)) tracker.Packet(Roaming(60f), t);
         Assert.NotNull(tracker.View(t));
-        for (var i = 0; i < 15; i++, t = t.AddSeconds(1)) tracker.Packet(Roaming(60f), t);
+        for (var i = 0; i < 10; i++, t = t.AddSeconds(1)) tracker.Packet(Roaming(60f), t);
         Assert.Null(tracker.View(t));
 
+        // Once a race is on its way, a long silence (the podium, the loading screens) is allowed.
         tracker.Seen(RaceReader.Read(SignUpStart, W, H, Names)!, T0);
-        Assert.NotNull(tracker.View(T0.AddMinutes(9)));
+        tracker.Seen(RaceReader.Read(Lobby, W, H, Names)!, T0);
+        Assert.NotNull(tracker.View(T0.AddMinutes(4)));
         Assert.Null(tracker.View(T0 + ChampionshipTracker.Forgotten));
+    }
+
+    [Fact]
+    public void A_sign_up_that_never_starts_is_forgotten_sooner()
+    {
+        // The owner, 2026-12-08: a championship called off for want of players left the box up.
+        var tracker = new ChampionshipTracker();
+        tracker.Seen(RaceReader.Read(SignUpStart, W, H, Names)!, T0);
+        Assert.NotNull(tracker.View(T0.AddMinutes(2)));
+        Assert.Null(tracker.View(T0 + ChampionshipTracker.SignUpForgotten));
+    }
+
+    [Fact]
+    public void The_garage_or_the_tunes_screen_ends_a_started_championship_but_not_a_sign_up()
+    {
+        var tracker = new ChampionshipTracker();
+        tracker.Seen(RaceReader.Read(SignUpStart, W, H, Names)!, T0);
+        // Choosing the car and its tune at the sign-up.
+        tracker.CarMenus(T0.AddSeconds(20));
+        Assert.NotNull(tracker.View(T0.AddSeconds(20)));
+        // After a race, the garage or the tunes screen means it is over.
+        tracker.Seen(RaceReader.Read(Lobby, W, H, Names)!, T0.AddMinutes(1));
+        tracker.CarMenus(T0.AddMinutes(3));
+        Assert.Null(tracker.View(T0.AddMinutes(3)));
+    }
+
+    /// <summary>Races 1 to 3 of <see cref="SignUpStart"/> driven to their ends (a sprint, 3 laps, a sprint).</summary>
+    private static DateTime DriveAll(ChampionshipTracker tracker, DateTime t)
+    {
+        foreach (var length in new[] { 6000f, 17900f, 6000f })
+        {
+            for (var d = 0f; d <= length; d += 100f, t = t.AddSeconds(1)) tracker.Packet(Racing(d), t);
+            for (var i = 0; i < 5; i++, t = t.AddSeconds(1)) tracker.Packet(new Packet(), t);
+        }
+        return t;
+    }
+
+    [Fact]
+    public void The_screens_after_a_race_do_not_bring_it_back()
+    {
+        // The owner, 2026-12-08: the box stayed after a championship. The results after a race can
+        // read like the screen before it.
+        var tracker = new ChampionshipTracker();
+        tracker.Seen(RaceReader.Read(SignUpStart, W, H, Names)!, T0);
+        tracker.Seen(RaceReader.Read(Lobby, W, H, Names)!, T0);
+        var t = T0.AddMinutes(1);
+        for (var d = 0f; d <= 17900f; d += 100f, t = t.AddSeconds(1)) tracker.Packet(Racing(d), t);
+        var finished = t;
+        Assert.Equal(new[] { RaceState.Done, RaceState.Done, RaceState.Now }, tracker.View(t)!.Slots.Select(s => s.State));
+
+        // The screen of race 2, read again and again: race 2 stays done, and it keeps nothing alive.
+        for (; t < finished.AddMinutes(4); t = t.AddSeconds(30)) tracker.Seen(RaceReader.Read(Lobby, W, H, Names)!, t);
+        Assert.Equal(RaceState.Done, tracker.View(t)!.Slots[1].State);
+        Assert.Null(tracker.View(finished + ChampionshipTracker.Forgotten));
+    }
+
+    [Fact]
+    public void A_championship_over_is_not_started_again_by_its_own_screens()
+    {
+        var tracker = new ChampionshipTracker();
+        tracker.Seen(RaceReader.Read(SignUpStart, W, H, Names)!, T0);
+        var t = DriveAll(tracker, T0.AddMinutes(1));
+        Assert.True(tracker.View(t)!.Over);
+
+        // The routes or a race of it read on the screens after the last race.
+        tracker.Seen(RaceReader.Read(SignUpStart, W, H, Names)!, t.AddSeconds(30));
+        tracker.Seen(RaceReader.Read(Lobby, W, H, Names)!, t.AddSeconds(40));
+        var view = tracker.View(t.AddSeconds(40))!;
+        Assert.True(view.Over);
+        Assert.False(view.AtSignUp);
+        Assert.Null(tracker.View(t + ChampionshipTracker.OverShows));
+    }
+
+    [Fact]
+    public void A_screen_with_a_fraction_and_a_length_but_no_route_starts_nothing()
+    {
+        var lines = Lobby.Select(l => l.Text == "Daikoku Circuit" ? new OcrLine("Championship Results", l.Box) : l).ToArray();
+        var screen = RaceReader.Read(lines, W, H, Names);
+        Assert.NotNull(screen);
+        Assert.Null(screen!.Rows[0].Route);
+        var tracker = new ChampionshipTracker();
+        tracker.Seen(screen, T0);
+        Assert.Null(tracker.View(T0));
+    }
+
+    [Fact]
+    public void A_number_on_a_sprints_line_does_not_make_it_a_circuit()
+    {
+        // The owner, 2026-12-08: a sprint was drawn closed, with a straight line from its end to its start.
+        var lines = (OcrLine[])SignUpStart.Clone();
+        lines[4] = L("7.3 KM 4", 545, 303, 90);
+        var screen = RaceReader.Read(lines, W, H, Names)!;
+        Assert.Equal("seaside-park-sprint", screen.Rows[0].Route?.id);
+        Assert.Null(screen.Rows[0].Laps);
+        var tracker = new ChampionshipTracker();
+        tracker.Seen(screen, T0);
+        var slot = tracker.View(T0)!.Slots[0];
+        Assert.False(slot.IsCircuit);
+        // A route not known: the laps still say it is a circuit.
+        Assert.True(new RaceSlot { Laps = 3 }.IsCircuit);
+        Assert.False(new RaceSlot { Laps = 3, Route = Routes.First(r => r.id == "shikisai-sprint") }.IsCircuit);
     }
 
     [Fact]

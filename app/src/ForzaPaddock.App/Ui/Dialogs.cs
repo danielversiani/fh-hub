@@ -57,6 +57,73 @@ namespace ForzaPaddock.App.Ui
             }
         }
 
+        /// <summary>A long text to read and copy (a licence), in a window that can be resized.</summary>
+        public static void ShowText(IWin32Window? owner, string title, string text)
+        {
+            using (var form = TextWindow(title, text)) form.ShowDialog(owner);
+        }
+
+        /// <summary>The window of <see cref="ShowText"/>, not shown yet (--preview photographs it).</summary>
+        internal static Form TextWindow(string title, string text)
+        {
+            var form = new Form
+            {
+                Text = title,
+                FormBorderStyle = FormBorderStyle.Sizable,
+                StartPosition = FormStartPosition.CenterParent,
+                MinimizeBox = false,
+                ShowInTaskbar = false,
+                BackColor = Theme.Surface,
+                ForeColor = Theme.Text,
+                Font = Theme.Body(),
+                AutoScaleMode = AutoScaleMode.None,
+                ClientSize = new Size(Theme.S(760), Theme.S(600)),
+                MinimumSize = new Size(Theme.S(420), Theme.S(320)),
+                KeyPreview = true,
+            };
+            form.HandleCreated += (s, e) => Theme.DarkTitleBar(form);
+            form.KeyDown += (s, e) =>
+            {
+                if (e.KeyCode == Keys.Escape) form.DialogResult = DialogResult.Cancel;
+            };
+            var box = new TextBox
+            {
+                Multiline = true,
+                ReadOnly = true,
+                WordWrap = true,
+                ScrollBars = ScrollBars.Vertical,
+                BorderStyle = BorderStyle.None,
+                BackColor = Theme.Bg,
+                ForeColor = Theme.Text,
+                Font = Theme.Body(9.5f),
+                Dock = DockStyle.Fill,
+                // A TextBox breaks lines only on CR LF.
+                Text = text.Replace("\r\n", "\n").Replace("\n", "\r\n"),
+            };
+            Theme.DarkScroll(box);
+            // One panel holds everything, so a picture of the first control shows the whole window.
+            var root = new Panel { Dock = DockStyle.Fill, BackColor = Theme.Surface };
+            var frame = new Panel { Dock = DockStyle.Fill, BackColor = Theme.Bg, Padding = new Padding(Theme.S(16), Theme.S(12), Theme.S(4), Theme.S(12)) };
+            frame.Controls.Add(box);
+            var bar = new Stack { BackColor = Theme.Surface, Padding = new Padding(Theme.S(16), Theme.S(12), Theme.S(16), Theme.S(14)), Dock = DockStyle.Bottom };
+            var row = bar.Add(new Row());
+            row.Spring();
+            row.Add(new PillButton(T.Get("ok"), PillKind.Primary, null, (s, e) => form.DialogResult = DialogResult.OK));
+            bar.Height = bar.HeightFor(form.ClientSize.Width);
+            // The text fills what the bar leaves: the fill control goes in first.
+            root.Controls.Add(frame);
+            root.Controls.Add(bar);
+            form.Controls.Add(root);
+            // Nothing selected when it opens, and the text starts at the top.
+            form.Shown += (s, e) =>
+            {
+                box.SelectionStart = 0;
+                box.SelectionLength = 0;
+                box.ScrollToCaret();
+            };
+            return form;
+        }
+
         internal static Form Frame(string title, out Stack stack)
         {
             var form = new Form

@@ -17,10 +17,12 @@ using ForzaPaddock.Core.Telemetry;
 namespace ForzaPaddock.App
 {
     /// <summary>
-    /// <c>--perf-bench &lt;folder&gt;</c>: what each box of the player's preset costs per picture at the
-    /// screen's size, on the made-up drive: drawing it, putting it on a window (placed off every screen,
-    /// so nothing shows) and making its OBS picture. Reads the settings, the preset and the speedometer
-    /// designs; writes nothing of the player's. Writes perf-bench.txt. For developers.
+    /// <c>--perf-bench &lt;folder&gt; [preset.json | hud]</c>: what each box of the player's preset (or of a
+    /// preset file, or of the HUD preset with "hud") costs per picture at the screen's size, on the made-up
+    /// drive: drawing it, putting it on a window (placed off every screen, so nothing shows) and making its
+    /// OBS picture; then each HUD box and each of the car's dynamics boxes in each of its looks. Reads the
+    /// settings, the preset and the speedometer designs; writes nothing of the player's. Writes
+    /// perf-bench.txt. For developers.
     /// </summary>
     internal static class PerfBench
     {
@@ -28,14 +30,20 @@ namespace ForzaPaddock.App
         // Pictures drawn before measuring (the first ones pay for compiling the code), from other moments of the drive.
         private const int WarmUp = 60;
 
-        public static void Run(string folder)
+        /// <param name="presetFrom">A preset file to measure instead of the player's, or "hud" for <see cref="Preset.Hud"/>.</param>
+        public static void Run(string folder, string? presetFrom = null)
         {
             Directory.CreateDirectory(folder);
             Application.EnableVisualStyles();
             var settings = AppSettings.Load();
-            var presetFile = Path.Combine(Paths.Presets, settings.PresetName + ".json");
-            var text = Paths.ReadText(presetFile);
-            var preset = (text == null ? null : Json.Read<Preset>(text)) ?? Preset.Default("bench");
+            Preset? preset;
+            if (string.Equals(presetFrom, "hud", StringComparison.OrdinalIgnoreCase)) preset = Preset.Hud("HUD");
+            else
+            {
+                var text = Paths.ReadText(presetFrom ?? Path.Combine(Paths.Presets, settings.PresetName + ".json"));
+                preset = text == null ? null : Json.Read<Preset>(text);
+            }
+            preset ??= Preset.Default("bench");
             var speedo = new SpeedoStore(settings, saves: true);
             var deltaBar = new DeltaBarStore(settings, saves: false);
             var style = settings.Boxes ?? BoxStyle.Standard();
@@ -136,6 +144,117 @@ namespace ForzaPaddock.App
                 }
             }
             report.AppendLine(string.Format(CultureInfo.InvariantCulture, "driving (all but the menu boxes): {0:0} ms a second on the screen, {1:0} ms a second more for OBS recording", screenTotal, obsTotal));
+            // The boxes that stand in for the game's HUD (2026-12-10), in each look or model, at their size in the HUD preset.
+            report.AppendLine();
+            report.AppendLine("HUD and dynamics boxes, each look (draw ms at the HUD preset's size or the default one; a second at their rate)");
+            var hud = Preset.Hud("HUD");
+            var looks = new (BoxKind kind, string name, Action<BoxOptions> set)[]
+            {
+                (BoxKind.Laps, "Paddock", o => o.lapsLook = nameof(HudLook.Paddock)),
+                (BoxKind.Laps, "Legacy", o => o.lapsLook = nameof(HudLook.Legacy)),
+                (BoxKind.Times, "Paddock", o => o.timesLook = nameof(HudLook.Paddock)),
+                (BoxKind.Times, "Legacy", o => o.timesLook = nameof(HudLook.Legacy)),
+                (BoxKind.Position, "Paddock", o => o.positionLook = nameof(HudLook.Paddock)),
+                (BoxKind.Position, "Legacy", o => o.positionLook = nameof(HudLook.Legacy)),
+                (BoxKind.Compass, "Tape", o => o.compassModel = nameof(CompassModel.Tape)),
+                (BoxKind.Compass, "Ring", o => o.compassModel = nameof(CompassModel.Ring)),
+            };
+            var chosen = BoxPainter.Options;
+            // The car's dynamics (2026-12-11), at their default places.
+            var dynamics = new (BoxKind kind, string name, Action<BoxOptions> set)[]
+            {
+                (BoxKind.Drift, "Ruler", o => o.driftLook = nameof(DriftLook.Ruler)),
+                (BoxKind.Drift, "Minimal", o => o.driftLook = nameof(DriftLook.Minimal)),
+                (BoxKind.GForce, "Classic", o => o.gforceLook = nameof(GForceLook.Classic)),
+                (BoxKind.GForce, "Minimal", o => o.gforceLook = nameof(GForceLook.Minimal)),
+                (BoxKind.Suspension, "Bars", o => o.suspensionLook = nameof(SuspensionLook.Bars)),
+                (BoxKind.Suspension, "Trace", o => o.suspensionLook = nameof(SuspensionLook.Trace)),
+            };
+            foreach (var (kind, name, set) in looks.Concat(dynamics))
+            {
+                var options = Json.Read<BoxOptions>(Json.Write(chosen)) ?? new BoxOptions();
+                set(options);
+                BoxPainter.Options = options;
+                var b = hud.Find(kind) ?? Preset.Placement(kind);
+                var width = Math.Max(60, (int)Math.Round(b.Width * screen.Width));
+                var height = Math.Max(30, (int)Math.Round(b.Height * screen.Height));
+                using (var picture = new Bitmap(width, height, PixelFormat.Format32bppPArgb))
+                {
+                    for (var i = 0; i < WarmUp; i++) DrawBox(picture, kind, frames[i % frames.Count], style);
+                    var clock = Stopwatch.StartNew();
+                    for (var i = 0; i < Pictures; i++) DrawBox(picture, kind, frames[(WarmUp + i) % frames.Count], style);
+                    var ms = clock.Elapsed.TotalMilliseconds / Pictures;
+                    var rate = 32.0 / OverlayManager.EveryTicks(kind);
+                    report.AppendLine(string.Format(CultureInfo.InvariantCulture, "  {0,-10} {1,-8} {2,-9} {3,6:0.00} ms  {4,3:0}/s  {5,5:0.0} ms/s",
+                                                    kind, name, width + "x" + height, ms, rate, ms * rate));
+                }
+            }
+            // The controller boxes (2026-12-12), each look at their default places: the frames get the demo's
+            // fingers (the recorded ones have no controller) and the ghost's demo, and get their own back after.
+            report.AppendLine("controller boxes, each look (the demo's inputs on the recorded frames)");
+            var pads = frames.Select(f => (f.Pad, f.GhostPad)).ToList();
+            var controls = new (BoxKind kind, string name, Core.Pad.PadFamily family, Action<BoxOptions> set)[]
+            {
+                (BoxKind.Pad, "DualSense", Core.Pad.PadFamily.DualSense, o => o.padLook = nameof(Core.Pad.PadLook.DualSense)),
+                (BoxKind.Pad, "Xbox", Core.Pad.PadFamily.Xbox, o => o.padLook = nameof(Core.Pad.PadLook.Xbox)),
+                (BoxKind.Pad, "Minimal", Core.Pad.PadFamily.Xbox, o => o.padLook = nameof(Core.Pad.PadLook.Minimal)),
+                (BoxKind.GhostPad, "DualSense", Core.Pad.PadFamily.DualSense, o => o.ghostPadLook = nameof(Core.Pad.PadLook.DualSense)),
+                (BoxKind.GhostPad, "Xbox", Core.Pad.PadFamily.Xbox, o => o.ghostPadLook = nameof(Core.Pad.PadLook.Xbox)),
+                (BoxKind.GhostPad, "Minimal", Core.Pad.PadFamily.Xbox, o => o.ghostPadLook = nameof(Core.Pad.PadLook.Minimal)),
+            };
+            foreach (var (kind, name, family, set) in controls)
+            {
+                for (var i = 0; i < frames.Count; i++)
+                {
+                    frames[i].Pad = Core.Pad.PadDemo.At(i / 60.0, family);
+                    frames[i].GhostPad = Core.Pad.PadDemo.Ghost(i / 60.0);
+                }
+                var options = Json.Read<BoxOptions>(Json.Write(chosen)) ?? new BoxOptions();
+                options.padSource = nameof(Core.Pad.PadSourceChoice.Controller);
+                set(options);
+                BoxPainter.Options = options;
+                var b = Preset.Placement(kind);
+                var width = Math.Max(60, (int)Math.Round(b.Width * screen.Width));
+                var height = Math.Max(30, (int)Math.Round(b.Height * screen.Height));
+                using (var picture = new Bitmap(width, height, PixelFormat.Format32bppPArgb))
+                {
+                    for (var i = 0; i < WarmUp; i++) DrawBox(picture, kind, frames[i % frames.Count], style);
+                    var clock = Stopwatch.StartNew();
+                    for (var i = 0; i < Pictures; i++) DrawBox(picture, kind, frames[(WarmUp + i) % frames.Count], style);
+                    var ms = clock.Elapsed.TotalMilliseconds / Pictures;
+                    var rate = 32.0 / OverlayManager.EveryTicks(kind);
+                    report.AppendLine(string.Format(CultureInfo.InvariantCulture, "  {0,-10} {1,-9} {2,-9} {3,6:0.00} ms  {4,3:0}/s  {5,5:0.0} ms/s",
+                                                    kind, name, width + "x" + height, ms, rate, ms * rate));
+                }
+            }
+            for (var i = 0; i < frames.Count; i++) (frames[i].Pad, frames[i].GhostPad) = pads[i];
+            BoxPainter.Options = chosen;
+            // Every built-in speedometer, at a fifth of the screen's width (the Painel at half, as at the bottom of the screen).
+            report.AppendLine();
+            report.AppendLine("speedometer styles (draw ms, 60 a second while driving)");
+            foreach (var design in Core.Speedo.SpeedoStyles.BuiltIn)
+            {
+                var width = design.Layout == Core.Speedo.SpeedoLayout.Panel ? screen.Width / 2 : screen.Width / 5;
+                var height = Math.Max(30, (int)Math.Round(width * design.Aspect));
+                var animator = new SpeedoAnimator();
+                using (var picture = new Bitmap(width, height, System.Drawing.Imaging.PixelFormat.Format32bppPArgb))
+                using (var g = Graphics.FromImage(picture))
+                {
+                    var r = new RectangleF(0f, 0f, width, height);
+                    for (var i = 0; i < WarmUp; i++)
+                    {
+                        g.Clear(Color.Transparent);
+                        SpeedoPainter.Paint(g, r, design, animator.Step(frames[i % frames.Count].Speedo, design.smoothing), i / 60.0, speedo.Units);
+                    }
+                    var clock = Stopwatch.StartNew();
+                    for (var i = 0; i < Pictures; i++)
+                    {
+                        g.Clear(Color.Transparent);
+                        SpeedoPainter.Paint(g, r, design, animator.Step(frames[(WarmUp + i) % frames.Count].Speedo, design.smoothing), i / 60.0, speedo.Units);
+                    }
+                    report.AppendLine(string.Format(CultureInfo.InvariantCulture, "{0,-22} {1,-11} {2,7:0.00}", design.name, width + "x" + height, clock.Elapsed.TotalMilliseconds / Pictures));
+                }
+            }
             // The delta bar's parts: what each option costs to draw.
             report.AppendLine();
             report.AppendLine("delta bar variants (draw ms)");
@@ -229,6 +348,34 @@ namespace ForzaPaddock.App
                 }
                 report.AppendLine(string.Format(CultureInfo.InvariantCulture, "  {0,-10} {1}x{2}  {3:0.00} / {4:0.00}  {5} px, {6}", "radar box", rw, rh, whole / 120, kept / 120, differ, most));
             }
+            // And for the G-force radar's plate (2026-12-11), in the player's look.
+            var gforce = preset.Boxes.FirstOrDefault(x => x.KindValue == BoxKind.GForce) ?? Preset.Placement(BoxKind.GForce);
+            var gw = Math.Max(60, (int)Math.Round(gforce.Width * screen.Width));
+            var gh = Math.Max(30, (int)Math.Round(gforce.Height * screen.Height));
+            using (var a = new Bitmap(gw, gh, PixelFormat.Format32bppPArgb))
+            using (var b = new Bitmap(gw, gh, PixelFormat.Format32bppPArgb))
+            {
+                double whole = 0, kept = 0;
+                long differ = 0;
+                var most = 0;
+                for (var i = 0; i < 120; i++)
+                {
+                    var f = frames[(WarmUp + i * 3) % frames.Count];
+                    var clock = Stopwatch.StartNew();
+                    BoxPainter.KeepStill = false;
+                    DrawBox(a, BoxKind.GForce, f, style);
+                    whole += clock.Elapsed.TotalMilliseconds;
+                    clock.Restart();
+                    BoxPainter.KeepStill = true;
+                    DrawBox(b, BoxKind.GForce, f, style);
+                    kept += clock.Elapsed.TotalMilliseconds;
+                    if (i % 10 != 0) continue;
+                    var (n, m) = Compare(a, b);
+                    differ += n;
+                    most = Math.Max(most, m);
+                }
+                report.AppendLine(string.Format(CultureInfo.InvariantCulture, "  {0,-10} {1}x{2}  {3:0.00} / {4:0.00}  {5} px, {6}", "g-force", gw, gh, whole / 120, kept / 120, differ, most));
+            }
             File.WriteAllText(Path.Combine(folder, "perf-bench.txt"), report.ToString(), new UTF8Encoding(false));
         }
 
@@ -287,10 +434,11 @@ namespace ForzaPaddock.App
         /// <summary>Moments of a made-up event, one every 16 ms, while the car drives its first laps.</summary>
         private static List<Frame> Frames()
         {
-            var session = new TelemetrySession();
+            // The championship's laps, as the app gives them (the laps box reads "2/3" and the distance left).
+            var session = new TelemetrySession { HudRace = OverlayManager.SampleRace };
             var list = new List<Frame>();
             long now = 0;
-            foreach (var p in SyntheticDrive.Event(2, paceGain: 0.02f))
+            foreach (var p in SyntheticDrive.Event(3, paceGain: 0.02f))
             {
                 now += 16;
                 session.Update(p, now);

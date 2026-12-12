@@ -298,6 +298,20 @@ namespace ForzaPaddock.App.Ui
 
         public int Gap { get; set; } = Theme.S(8);
 
+        /// <summary>
+        /// Lets a row of groups (see <see cref="Group"/>) break into lines when the window is too narrow
+        /// for all of them, a group never split. Off, the row stays on one line, as before.
+        /// </summary>
+        public bool Wrap { get; set; }
+
+        /// <summary>The extra space before each group but the first on its line.</summary>
+        public int GroupGap { get; set; }
+
+        private readonly HashSet<int> _groupStarts = new HashSet<int> { 0 };
+
+        /// <summary>The next item starts a group: a label and its control, kept together when the row wraps.</summary>
+        public void Group() => _groupStarts.Add(_items.Count);
+
         public T Add<T>(T control, bool fill = false) where T : Control
         {
             _items.Add((control, fill));
@@ -309,6 +323,38 @@ namespace ForzaPaddock.App.Ui
 
         /// <summary>Pushes the next items to the right.</summary>
         public void Spring() => Add(new Spacer(), fill: true);
+
+        /// <summary>The first item of each line, when the row wraps; a single line otherwise.</summary>
+        private List<int> LineStarts(int width)
+        {
+            var starts = new List<int> { 0 };
+            if (!Wrap || _items.Any(i => i.fill)) return starts;
+            var x = 0;
+            for (var i = 0; i < _items.Count; i++)
+            {
+                var w = Sizing.WidthOf(_items[i].control);
+                var lineStart = starts[starts.Count - 1] == i;
+                if (_groupStarts.Contains(i) && !lineStart)
+                {
+                    var end = i;
+                    var groupWidth = 0;
+                    while (end < _items.Count && (end == i || !_groupStarts.Contains(end)))
+                    {
+                        groupWidth += Sizing.WidthOf(_items[end].control) + (end == i ? 0 : Gap);
+                        end++;
+                    }
+                    if (x + Gap + GroupGap + groupWidth > width)
+                    {
+                        starts.Add(i);
+                        x = w;
+                        continue;
+                    }
+                    x += Gap + GroupGap + w;
+                }
+                else x += (lineStart ? 0 : Gap) + w;
+            }
+            return starts;
+        }
 
         protected override void OnBackColorChanged(EventArgs e)
         {
@@ -328,21 +374,41 @@ namespace ForzaPaddock.App.Ui
         public int HeightFor(int width)
         {
             var widths = Widths(width);
+            var starts = LineStarts(width);
+            var total = 0;
+            for (var line = 0; line < starts.Count; line++)
+                total += LineHeight(starts, line, widths) + (line > 0 ? Gap : 0);
+            return total;
+        }
+
+        private int LineHeight(List<int> starts, int line, int[] widths)
+        {
+            var end = line + 1 < starts.Count ? starts[line + 1] : _items.Count;
             var h = 0;
-            for (var i = 0; i < _items.Count; i++) h = Math.Max(h, Sizing.HeightFor(_items[i].control, widths[i]));
+            for (var i = starts[line]; i < end; i++) h = Math.Max(h, Sizing.HeightFor(_items[i].control, widths[i]));
             return h;
         }
 
         protected override void OnLayout(LayoutEventArgs e)
         {
             var widths = Widths(ClientSize.Width);
-            var x = 0;
-            for (var i = 0; i < _items.Count; i++)
+            var starts = LineStarts(ClientSize.Width);
+            // One line: centred in the row's height, as it always was.
+            var top = 0;
+            for (var line = 0; line < starts.Count; line++)
             {
-                var c = _items[i].control;
-                var h = Sizing.HeightFor(c, widths[i]);
-                c.SetBounds(x, (ClientSize.Height - h) / 2, widths[i], h);
-                x += widths[i] + Gap;
+                var end = line + 1 < starts.Count ? starts[line + 1] : _items.Count;
+                var lineHeight = starts.Count == 1 ? ClientSize.Height : LineHeight(starts, line, widths);
+                var x = 0;
+                for (var i = starts[line]; i < end; i++)
+                {
+                    var c = _items[i].control;
+                    var h = Sizing.HeightFor(c, widths[i]);
+                    if (i > starts[line] && _groupStarts.Contains(i)) x += GroupGap;
+                    c.SetBounds(x, top + (lineHeight - h) / 2, widths[i], h);
+                    x += widths[i] + Gap;
+                }
+                top += lineHeight + Gap;
             }
         }
 
@@ -479,6 +545,8 @@ namespace ForzaPaddock.App.Ui
         {
             get
             {
+                // An icon with no text (the header's "Back the project" in a narrow window): a square button.
+                if (Text.Length == 0 && Glyph != null) return Theme.S(40) + Theme.ButtonShadow;
                 var w = TextRenderer.MeasureText(Text, Font, Size.Empty, TextFormatFlags.NoPadding).Width + Theme.S(32) + Theme.ButtonShadow;
                 if (Glyph != null) w += Theme.S(22);
                 return w;
@@ -577,15 +645,17 @@ namespace ForzaPaddock.App.Ui
             if (lit && !_hover) Theme.FillAccent(g, r, Theme.Corner);
             else Theme.Fill(g, r, Theme.Corner, fill, border);
             var box = Rectangle.Round(r);
-            var textSize = TextRenderer.MeasureText(Text, Font, Size.Empty, TextFormatFlags.NoPadding);
-            var total = textSize.Width + (Glyph != null ? Theme.S(22) : 0);
+            var textSize = Text.Length == 0 ? Size.Empty : TextRenderer.MeasureText(Text, Font, Size.Empty, TextFormatFlags.NoPadding);
+            // The icon alone is centred on its own; with a text, the two together.
+            var total = Text.Length == 0 ? Theme.S(18) : textSize.Width + (Glyph != null ? Theme.S(22) : 0);
             var x = box.Left + (box.Width - total) / 2;
             if (Glyph != null)
             {
                 TextRenderer.DrawText(g, Glyph, Theme.Icon(10f), new Rectangle(x, box.Top, Theme.S(18), box.Height), text, TextFormatFlags.VerticalCenter | TextFormatFlags.HorizontalCenter | TextFormatFlags.NoPadding);
                 x += Theme.S(22);
             }
-            TextRenderer.DrawText(g, Text, Font, new Rectangle(x, box.Top, textSize.Width + 2, box.Height), text, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+            if (Text.Length > 0)
+                TextRenderer.DrawText(g, Text, Font, new Rectangle(x, box.Top, textSize.Width + 2, box.Height), text, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
         }
     }
 

@@ -30,15 +30,36 @@
     <AssemblyName>ForzaPaddockColaborador</AssemblyName>
     <AssemblyTitle>Forza Paddock Colaborador</AssemblyTitle>
   </PropertyGroup>
-  <ItemGroup Condition="'$(Edition)' != 'Collaborator'">
+  <!--
+    The owner's edition (ADR-0033): `dotnet build -p:Edition=Owner` makes ForzaPaddockDono.exe, the
+    collaborators' app plus the sheet mode (Sheet/), which fills the Forza Paddock sheet from the tune
+    screens. It is built on the owner's PC only and never goes into a release.
+  -->
+  <PropertyGroup Condition="'$(Edition)' == 'Owner'">
+    <DefineConstants>$(DefineConstants);COLLABORATOR;OWNER</DefineConstants>
+    <AssemblyName>ForzaPaddockDono</AssemblyName>
+    <AssemblyTitle>Forza Paddock Dono</AssemblyTitle>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(Edition)' != 'Collaborator' And '$(Edition)' != 'Owner'">
     <Compile Remove="Collab\**" />
   </ItemGroup>
-  <ItemGroup Condition="'$(Edition)' == 'Collaborator'">
+  <ItemGroup Condition="'$(Edition)' == 'Collaborator' Or '$(Edition)' == 'Owner'">
     <Reference Include="System.Net.Http" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Edition)' != 'Owner'">
+    <Compile Remove="Sheet\**" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Edition)' == 'Owner'">
+    <EmbeddedResource Include="$(RepoRoot)\tools\sheet-writer\sheet-writer.gs" LogicalName="ForzaPaddock.sheet-writer.gs" />
+    <EmbeddedResource Include="$(RepoRoot)\data\manual\opt-out.yaml" LogicalName="ForzaPaddock.opt-out.yaml" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="..\ForzaPaddock.Core\**\*.cs" Exclude="..\ForzaPaddock.Core\obj\**;..\ForzaPaddock.Core\bin\**" LinkBase="Core" />
     <EmbeddedResource Include="icon.ico" LogicalName="ForzaPaddock.icon.ico" />
+    <!-- Barlow (SIL Open Font License 1.1, Fonts/OFL.txt): the Legacy speedometer's typeface. -->
+    <EmbeddedResource Include="Fonts/Barlow-Medium.ttf" LogicalName="ForzaPaddock.fonts.Barlow-Medium.ttf" />
+    <EmbeddedResource Include="Fonts/Barlow-MediumItalic.ttf" LogicalName="ForzaPaddock.fonts.Barlow-MediumItalic.ttf" />
+    <EmbeddedResource Include="Fonts/OFL.txt" LogicalName="ForzaPaddock.fonts.OFL.txt" />
     <Reference Include="System.Runtime.Serialization" />
   </ItemGroup>
   <ItemGroup>
@@ -66,6 +87,12 @@
       <EmbeddedResource Include="$(PkgMicrosoft_Web_WebView2)\build\native\x64\WebView2Loader.dll" LogicalName="ForzaPaddock.loader.x64.WebView2Loader.dll" />
       <EmbeddedResource Include="$(PkgMicrosoft_Web_WebView2)\build\native\x86\WebView2Loader.dll" LogicalName="ForzaPaddock.loader.x86.WebView2Loader.dll" />
       <EmbeddedResource Include="$(PkgMicrosoft_Web_WebView2)\build\native\arm64\WebView2Loader.dll" LogicalName="ForzaPaddock.loader.arm64.WebView2Loader.dll" />
+      <!-- The licences shown in Settings › About (ADR-0032). LICENSE.md and three.js are skipped when missing; the page then links to them. -->
+      <EmbeddedResource Include="$(RepoRoot)\LICENSE.md" LogicalName="ForzaPaddock.licenses.LICENSE.md" Condition="Exists('$(RepoRoot)\LICENSE.md')" />
+      <EmbeddedResource Include="$(MSBuildThisFileDirectory)..\..\THIRD_PARTY_NOTICES.md" LogicalName="ForzaPaddock.licenses.notices.md" />
+      <EmbeddedResource Include="$(RepoRoot)\node_modules\three\LICENSE" LogicalName="ForzaPaddock.licenses.three.txt" Condition="Exists('$(RepoRoot)\node_modules\three\LICENSE')" />
+      <EmbeddedResource Include="$(PkgMicrosoft_Web_WebView2)\LICENSE.txt" LogicalName="ForzaPaddock.licenses.webview2.txt" />
+      <EmbeddedResource Include="$(PkgMicrosoft_Web_WebView2)\NOTICE.txt" LogicalName="ForzaPaddock.licenses.webview2-notice.txt" />
     </ItemGroup>
   </Target>
 </Project>

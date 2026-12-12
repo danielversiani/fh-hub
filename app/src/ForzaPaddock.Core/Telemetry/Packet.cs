@@ -66,6 +66,13 @@ namespace ForzaPaddock.Core.Telemetry
         public WheelSet TireSlipAngle;
         /// <summary>Above 1 the tyre has passed its grip limit.</summary>
         public WheelSet TireCombinedSlip;
+        /// <summary>
+        /// The suspension's travel in metres (the Dash format's SuspensionTravelMeters, bytes 196–211). In FH6
+        /// it is exactly linear in <see cref="SuspensionTravel"/> and about 0 with the car at rest: negative
+        /// stretched, positive compressed (the owner's recordings, 2026-12-11; see
+        /// <see cref="Dynamics.SuspensionTracker"/>). 0 in recordings and made-up packets from before it was read.
+        /// </summary>
+        public WheelSet SuspensionMetres;
         public int CarOrdinal, CarClass, CarPerformanceIndex, DrivetrainType, NumCylinders;
         public float PositionX, PositionY, PositionZ;
         /// <summary>m/s.</summary>
@@ -160,6 +167,7 @@ namespace ForzaPaddock.Core.Telemetry
                 SurfaceRumble = Wheels(data, 148),
                 TireSlipAngle = Wheels(data, 164),
                 TireCombinedSlip = Wheels(data, 180),
+                SuspensionMetres = Wheels(data, 196),
                 CarOrdinal = I32(data, 212),
                 CarClass = I32(data, 216),
                 CarPerformanceIndex = I32(data, 220),
@@ -219,6 +227,7 @@ namespace ForzaPaddock.Core.Telemetry
             W(b, 148, SurfaceRumble);
             W(b, 164, TireSlipAngle);
             W(b, 180, TireCombinedSlip);
+            W(b, 196, SuspensionMetres);
             W(b, 212, CarOrdinal);
             W(b, 216, CarClass);
             W(b, 220, CarPerformanceIndex);

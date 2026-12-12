@@ -1,6 +1,8 @@
 using System;
 using System.Reflection;
 using System.Runtime.Serialization;
+using ForzaPaddock.Core.Dynamics;
+using ForzaPaddock.Core.Hud;
 using ForzaPaddock.Core.Telemetry;
 
 namespace ForzaPaddock.Core.Presets
@@ -28,6 +30,38 @@ namespace ForzaPaddock.Core.Presets
     /// (A), or the race on now large with the others small (C).
     /// </summary>
     public enum RacesModel { List, SideBySide, Focus }
+
+    /// <summary>
+    /// The look of the laps, times and position boxes: the app's own (the default), or like the game's own
+    /// HUD, drawn by the app with its own fonts (a suggestion, after the Legacy speedometer the owner asked for).
+    /// </summary>
+    public enum HudLook { Paddock, Legacy }
+
+    /// <summary>The compass box: a heading tape (the default), or a ring like the edge of the game's minimap.</summary>
+    public enum CompassModel { Tape, Ring }
+
+    /// <summary>
+    /// The drift angle box's looks (the owner, 2026-12-11: one like the delta bar's ruler, one simpler and
+    /// minimal): a ruler from −range to +range (the default), or a big number over a thin half-arc.
+    /// </summary>
+    public enum DriftLook { Ruler, Minimal }
+
+    /// <summary>
+    /// Where the ruler look writes the drift's number (the owner, 2026-12-11: "pode ficar em baixo em vez de
+    /// na esquerda, ou pelo menos dar essa opção de posicionamento"): under the ruler (the default), over
+    /// it, on its left (the first layout), on its right, or nowhere (only the ruler and the peak's flag).
+    /// Under and over, the ruler takes the box's whole width.
+    /// </summary>
+    public enum DriftReadoutPlace { Below, Above, Left, Right, Hidden }
+
+    /// <summary>The G-force radar's looks: FH Companion's "Classic circle" (the default, the owner's pick), or only rings and the dot.</summary>
+    public enum GForceLook { Classic, Minimal }
+
+    /// <summary>The suspension box's looks: four bars laid out like the car (the default), or four lines over the last seconds.</summary>
+    public enum SuspensionLook { Bars, Trace }
+
+    /// <summary>What the suspension box writes under each bar: the travel used in %, or in mm (when the game gives them).</summary>
+    public enum SuspensionUnit { Percent, Millimetres }
 
     /// <summary>
     /// What the standard boxes show and when the slip box warns: the player's, kept in the app's settings
@@ -59,6 +93,107 @@ namespace ForzaPaddock.Core.Presets
         [DataMember(Order = 14)] public bool racesOffMeta;
         /// <summary>The box hides this many seconds after the last championship screen; 0 = it stays in the menus.</summary>
         [DataMember(Order = 15)] public int racesHide;
+        // The boxes that stand in for the game's HUD (2026-12-10).
+        /// <summary>The laps box's look (<see cref="HudLook"/>).</summary>
+        [DataMember(Order = 16)] public string lapsLook = nameof(HudLook.Paddock);
+        /// <summary>The times box's look (<see cref="HudLook"/>).</summary>
+        [DataMember(Order = 17)] public string timesLook = nameof(HudLook.Paddock);
+        /// <summary>The position box's look (<see cref="HudLook"/>).</summary>
+        [DataMember(Order = 18)] public string positionLook = nameof(HudLook.Paddock);
+        /// <summary>A thin bar with the lap's (or the race's, when known) progress under the laps.</summary>
+        [DataMember(Order = 19)] public bool lapsBar = true;
+        /// <summary>The distance left to the finish, when a stored lap of the route gives it.</summary>
+        [DataMember(Order = 20)] public bool lapsRemaining = true;
+        /// <summary>Which reference the "Target" row shows (<see cref="HudTarget"/>).</summary>
+        [DataMember(Order = 21)] public string timesTarget = nameof(HudTarget.CarBest);
+        /// <summary>The times box's rows: target, lap, last lap (the game has no such row), best, race time.</summary>
+        [DataMember(Order = 22)] public bool timesRowTarget = true;
+        [DataMember(Order = 23)] public bool timesRowLap = true;
+        [DataMember(Order = 24)] public bool timesRowLast;
+        [DataMember(Order = 25)] public bool timesRowBest = true;
+        [DataMember(Order = 26)] public bool timesRowTotal = true;
+        /// <summary>Decimals of the times, 1–3 (3, like the game).</summary>
+        [DataMember(Order = 27)] public int timesDecimals = 3;
+        /// <summary>A "!" before the time of a lap with a rewind.</summary>
+        [DataMember(Order = 28)] public bool timesFlag = true;
+        /// <summary>An arrow and a colour for a few seconds after the position changes.</summary>
+        [DataMember(Order = 29)] public bool positionChange = true;
+        /// <summary>The compass box's model (<see cref="CompassModel"/>).</summary>
+        [DataMember(Order = 30)] public string compassModel = nameof(CompassModel.Tape);
+        /// <summary>The heading in degrees on the compass ("247°").</summary>
+        [DataMember(Order = 31)] public bool compassDegrees = true;
+        // The car's dynamics (2026-12-11).
+        /// <summary>The drift angle box's look (<see cref="Presets.DriftLook"/>).</summary>
+        [DataMember(Order = 32)] public string driftLook = nameof(DriftLook.Ruler);
+        /// <summary>The ruler's scale, ± degrees: one of <see cref="DriftRangeChoices"/>.</summary>
+        [DataMember(Order = 33)] public int driftRange = 60;
+        /// <summary>The angle (degrees) a drift needs, <see cref="MinDriftThreshold"/>–<see cref="MaxDriftThreshold"/>.</summary>
+        [DataMember(Order = 34)] public int driftThreshold = 10;
+        /// <summary>When the drift angle box shows (<see cref="Dynamics.DriftShow"/>).</summary>
+        [DataMember(Order = 35)] public string driftShow = nameof(DriftShow.Drifting);
+        /// <summary>The drift's peak marked on the box, with its value.</summary>
+        [DataMember(Order = 36)] public bool driftPeak = true;
+        /// <summary>The G-force radar's look (<see cref="Presets.GForceLook"/>).</summary>
+        [DataMember(Order = 37)] public string gforceLook = nameof(GForceLook.Classic);
+        /// <summary>The G-force radar's scale (<see cref="Dynamics.GForceScale"/>).</summary>
+        [DataMember(Order = 38)] public string gforceScale = nameof(GForceScale.Auto);
+        /// <summary>The trail of the last seconds.</summary>
+        [DataMember(Order = 39)] public bool gforceTrail = true;
+        /// <summary>The trail's length (s), <see cref="MinTrailSeconds"/>–<see cref="MaxTrailSeconds"/>.</summary>
+        [DataMember(Order = 40)] public int gforceTrailSeconds = 2;
+        /// <summary>The car's envelope (the most it held in each direction).</summary>
+        [DataMember(Order = 41)] public bool gforceEnvelope = true;
+        /// <summary>The car's peaks on the four sides.</summary>
+        [DataMember(Order = 42)] public bool gforcePeaks = true;
+        /// <summary>The force the driver feels (outwards in a corner, forwards braking) instead of the car's acceleration.</summary>
+        [DataMember(Order = 43)] public bool gforceFelt = true;
+        /// <summary>The dot coloured by the G (green to red), else white.</summary>
+        [DataMember(Order = 44)] public bool gforceColourByG = true;
+        /// <summary>The suspension box's look (<see cref="Presets.SuspensionLook"/>).</summary>
+        [DataMember(Order = 45)] public string suspensionLook = nameof(SuspensionLook.Bars);
+        /// <summary>The unit under each bar (<see cref="Presets.SuspensionUnit"/>).</summary>
+        [DataMember(Order = 46)] public string suspensionUnit = nameof(SuspensionUnit.Percent);
+        /// <summary>A bar flashes red at the bump stop and blue with the wheel hanging.</summary>
+        [DataMember(Order = 47)] public bool suspensionAlert = true;
+        /// <summary>Each wheel's bump-stop hits this lap (the last minute in free roam).</summary>
+        [DataMember(Order = 48)] public bool suspensionCount = true;
+        /// <summary>The trace's length (s), <see cref="MinTraceSeconds"/>–<see cref="MaxTraceSeconds"/>.</summary>
+        [DataMember(Order = 49)] public int suspensionTraceSeconds = 5;
+        /// <summary>
+        /// The G-force radar's smoothing in %, 0–<see cref="MaxGForceSmoothing"/> (FH Companion's 40 by default):
+        /// how much of the value before the G shown keeps.
+        /// </summary>
+        [DataMember(Order = 50)] public int gforceSmoothing = 40;
+        // The drift's number (the owner, 2026-12-11: "dar essa opção de posicionamento, redimensionamento do número, etc.").
+        /// <summary>Where the ruler look writes the number (<see cref="Presets.DriftReadoutPlace"/>).</summary>
+        [DataMember(Order = 51)] public string driftReadout = nameof(DriftReadoutPlace.Below);
+        /// <summary>
+        /// The drift's number in % of its natural size for its place, <see cref="MinDriftReadoutSize"/>–<see cref="MaxDriftReadoutSize"/>,
+        /// in both looks; the painter makes it smaller when the box has no room for it.
+        /// </summary>
+        [DataMember(Order = 52)] public int driftReadoutSize = 100;
+        /// <summary>The small arrow beside the number, on the side of the slide, in both looks.</summary>
+        [DataMember(Order = 53)] public bool driftArrow = true;
+        // The controller boxes (the owner, 2026-12-12): the player's own and the ghost's.
+        /// <summary>The player's controller box's look (<see cref="Pad.PadLook"/>).</summary>
+        [DataMember(Order = 54)] public string padLook = nameof(Pad.PadLook.Auto);
+        /// <summary>The ghost's controller box's look (<see cref="Pad.PadLook"/>; Auto = the player's box's look).</summary>
+        [DataMember(Order = 55)] public string ghostPadLook = nameof(Pad.PadLook.Auto);
+        /// <summary>Where the player's box takes its inputs (<see cref="Pad.PadSourceChoice"/>).</summary>
+        [DataMember(Order = 56)] public string padSource = nameof(Pad.PadSourceChoice.Controller);
+        /// <summary>The controller looks' lit triggers, bumpers, sticks and middle buttons ("#RRGGBB"), both boxes.</summary>
+        [DataMember(Order = 57)] public string padHighlight = DefaultPadColour;
+        /// <summary>The controller looks' pressed face buttons and d-pad ("#RRGGBB"), both boxes.</summary>
+        [DataMember(Order = 58)] public string padFace = DefaultPadColour;
+        /// <summary>How the controller looks' lit parts glow (<see cref="Pad.PadGlow"/>), both boxes.</summary>
+        [DataMember(Order = 59)] public string padGlow = nameof(Pad.PadGlow.Soft);
+        /// <summary>
+        /// The boxes' background plate behind the player's controller drawing: off by default, the controller
+        /// floating over the game like the owner's HTML overlay. The minimal look always has it.
+        /// </summary>
+        [DataMember(Order = 60)] public bool padBackground;
+        /// <summary>The same for the ghost's controller box.</summary>
+        [DataMember(Order = 61)] public bool ghostPadBackground;
 
         [OnDeserializing]
         private void Defaults(StreamingContext context)
@@ -72,9 +207,69 @@ namespace ForzaPaddock.Core.Presets
         public TyresModel Tyres => Parse(tyres, TyresModel.Car);
         public SlipSensitivity SlipSensitivity => Parse(slipSensitivity, SlipSensitivity.Medium);
         public RacesModel Races => Parse(races, RacesModel.List);
+        public HudLook LapsLook => Parse(lapsLook, HudLook.Paddock);
+        public HudLook TimesLook => Parse(timesLook, HudLook.Paddock);
+        public HudLook PositionLook => Parse(positionLook, HudLook.Paddock);
+        public HudTarget TimesTarget => Parse(timesTarget, HudTarget.CarBest);
+        public CompassModel Compass => Parse(compassModel, CompassModel.Tape);
+        public DriftLook DriftLook => Parse(driftLook, DriftLook.Ruler);
+        public DriftShow DriftShow => Parse(driftShow, DriftShow.Drifting);
+        public DriftReadoutPlace DriftReadout => Parse(driftReadout, DriftReadoutPlace.Below);
+        public GForceLook GForceLook => Parse(gforceLook, GForceLook.Classic);
+        public GForceScale GForceScale => Parse(gforceScale, GForceScale.Auto);
+        public SuspensionLook SuspensionLook => Parse(suspensionLook, SuspensionLook.Bars);
+        public SuspensionUnit SuspensionUnit => Parse(suspensionUnit, SuspensionUnit.Percent);
+        public Pad.PadLook PadLook => Parse(padLook, Pad.PadLook.Auto);
+        public Pad.PadLook GhostPadLook => Parse(ghostPadLook, Pad.PadLook.Auto);
+        public Pad.PadSourceChoice PadSource => Parse(padSource, Pad.PadSourceChoice.Controller);
+        public Pad.PadGlow PadGlow => Parse(padGlow, Pad.PadGlow.Soft);
+
+        /// <summary>The controller looks' colours by default: white, like the owner's HTML overlay.</summary>
+        public const string DefaultPadColour = "#FFFFFF";
+
+        /// <summary>The colours offered for <see cref="padHighlight"/> (the owner's HTML overlay's): white, lime, blue, green.</summary>
+        public static readonly string[] PadHighlightChoices = { "#FFFFFF", "#B8E600", "#3B82F6", "#10B981" };
+
+        /// <summary>The colours offered for <see cref="padFace"/> (the owner's HTML overlay's): white, lime, blue, red.</summary>
+        public static readonly string[] PadFaceChoices = { "#FFFFFF", "#B8E600", "#3B82F6", "#F5455F" };
+
+        /// <summary>
+        /// The look the player's controller box draws: its choice, or for Auto the controller read (an Xbox
+        /// drawing when it is not a DualSense or not known).
+        /// </summary>
+        public Pad.PadLook ResolvePadLook(Pad.PadFamily family) => Resolve(PadLook, family);
+
+        /// <summary>
+        /// The look the ghost's controller box draws: its choice, or for Auto the player's box's look, so the
+        /// two match side by side.
+        /// </summary>
+        public Pad.PadLook ResolveGhostPadLook(Pad.PadFamily family) =>
+            GhostPadLook == Pad.PadLook.Auto ? ResolvePadLook(family) : GhostPadLook;
+
+        private static Pad.PadLook Resolve(Pad.PadLook look, Pad.PadFamily family) =>
+            look != Pad.PadLook.Auto ? look : family == Pad.PadFamily.DualSense ? Pad.PadLook.DualSense : Pad.PadLook.Xbox;
+
+        /// <summary>A colour as "#RRGGBB" ("#rgb" and a missing "#" are taken too), or <paramref name="fallback"/> when it is not one.</summary>
+        public static string CleanColour(string? text, string fallback = DefaultPadColour) =>
+            Look.AppLook.TryParse(text, out var rgb) ? "#" + (rgb & 0xffffff).ToString("X6", System.Globalization.CultureInfo.InvariantCulture) : fallback;
+
+        /// <summary>The choices for <see cref="timesDecimals"/>.</summary>
+        public const int MinDecimals = 1, MaxDecimals = 3;
 
         /// <summary>The choices for <see cref="racesHide"/>, in seconds.</summary>
         public static readonly int[] RacesHideChoices = { 0, 15, 30, 60 };
+
+        /// <summary>The choices for <see cref="driftRange"/>, in ± degrees.</summary>
+        public static readonly int[] DriftRangeChoices = { 45, 60, 90 };
+
+        /// <summary>The ranges of <see cref="driftThreshold"/> (degrees), <see cref="gforceTrailSeconds"/> and <see cref="suspensionTraceSeconds"/> (s), and <see cref="gforceSmoothing"/> (%).</summary>
+        public const int MinDriftThreshold = 5, MaxDriftThreshold = 30;
+        public const int MinTrailSeconds = 1, MaxTrailSeconds = 5;
+        public const int MinTraceSeconds = 2, MaxTraceSeconds = 10;
+        public const int MaxGForceSmoothing = 90;
+
+        /// <summary>The range of <see cref="driftReadoutSize"/> (%).</summary>
+        public const int MinDriftReadoutSize = 50, MaxDriftReadoutSize = 200;
 
         public void Clean()
         {
@@ -83,6 +278,42 @@ namespace ForzaPaddock.Core.Presets
             slipSensitivity = SlipSensitivity.ToString();
             races = Races.ToString();
             if (Array.IndexOf(RacesHideChoices, racesHide) < 0) racesHide = 0;
+            lapsLook = LapsLook.ToString();
+            timesLook = TimesLook.ToString();
+            positionLook = PositionLook.ToString();
+            timesTarget = TimesTarget.ToString();
+            compassModel = Compass.ToString();
+            timesDecimals = Math.Max(MinDecimals, Math.Min(MaxDecimals, timesDecimals));
+            driftLook = DriftLook.ToString();
+            if (Array.IndexOf(DriftRangeChoices, driftRange) < 0) driftRange = 60;
+            driftThreshold = Math.Max(MinDriftThreshold, Math.Min(MaxDriftThreshold, driftThreshold));
+            driftShow = DriftShow.ToString();
+            gforceLook = GForceLook.ToString();
+            gforceScale = GForceScale.ToString();
+            gforceTrailSeconds = Math.Max(MinTrailSeconds, Math.Min(MaxTrailSeconds, gforceTrailSeconds));
+            suspensionLook = SuspensionLook.ToString();
+            suspensionUnit = SuspensionUnit.ToString();
+            suspensionTraceSeconds = Math.Max(MinTraceSeconds, Math.Min(MaxTraceSeconds, suspensionTraceSeconds));
+            gforceSmoothing = Math.Max(0, Math.Min(MaxGForceSmoothing, gforceSmoothing));
+            driftReadout = DriftReadout.ToString();
+            driftReadoutSize = Math.Max(MinDriftReadoutSize, Math.Min(MaxDriftReadoutSize, driftReadoutSize));
+            padLook = PadLook.ToString();
+            ghostPadLook = GhostPadLook.ToString();
+            padSource = PadSource.ToString();
+            padGlow = PadGlow.ToString();
+            padHighlight = CleanColour(padHighlight);
+            padFace = CleanColour(padFace);
+        }
+
+        /// <summary>
+        /// Puts the drift and G-force choices the session's trackers use on it (the threshold, when the drift
+        /// box shows, the smoothing); call it inside the hub's Configure, like <see cref="ApplyTo(SlipJudge)"/>.
+        /// </summary>
+        public void ApplyDynamicsTo(TelemetrySession session)
+        {
+            session.DriftThreshold = Math.Max(MinDriftThreshold, Math.Min(MaxDriftThreshold, driftThreshold));
+            session.DriftShow = DriftShow;
+            session.GForceSmoothing = Math.Max(0, Math.Min(MaxGForceSmoothing, gforceSmoothing)) / 100f;
         }
 
         /// <summary>Puts the slip choices on the session's judge.</summary>

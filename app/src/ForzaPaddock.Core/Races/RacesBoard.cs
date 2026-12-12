@@ -40,5 +40,9 @@ namespace ForzaPaddock.Core.Races
         public string Name = "";
         public CarPickRow Row = new CarPickRow();
         public bool Meta;
+        /// <summary>The name is the app's guess (the save's tunes), not proven by a screen: shown with a "?" (2026-12-12).</summary>
+        public bool Guess;
+        /// <summary>No name to trust: <see cref="Name"/> is "Car no. 77" (no link, or a guess the number's laps contradict).</summary>
+        public bool Unnamed;
     }
 }

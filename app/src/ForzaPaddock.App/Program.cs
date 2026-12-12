@@ -45,6 +45,17 @@ namespace ForzaPaddock.App
                 Preview.Ocr(args[1], args.Skip(2).ToArray());
                 return;
             }
+            if (args.Length >= 2 && args[0] == "--preview-speedo")
+            {
+                Preview.RenderSpeedo(args[1]);
+                return;
+            }
+            // Only pictures, never a window: safe while the game is open.
+            if (args.Length >= 2 && args[0] == "--preview-pads")
+            {
+                Preview.RenderPads(args[1]);
+                return;
+            }
             if (args.Length >= 2 && args[0] == "--preview")
             {
                 Application.EnableVisualStyles();
@@ -53,7 +64,7 @@ namespace ForzaPaddock.App
             }
             if (args.Length >= 2 && args[0] == "--perf-bench")
             {
-                PerfBench.Run(args[1]);
+                PerfBench.Run(args[1], args.Length >= 3 ? args[2] : null);
                 return;
             }
             if (args.Length >= 2 && args[0] == "--send-demo")

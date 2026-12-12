@@ -169,7 +169,7 @@ namespace ForzaPaddock.App.Overlay
                 : T.Format(reading.Ahead > 0 ? "radar.ahead" : "radar.behind", Math.Abs(reading.Ahead).ToString("0", CultureInfo.InvariantCulture));
             var big = Display(Math.Max(9f, numbers * 0.62f));
             DrawText(g, where, big, Text, r.Left + pad, y0 + (numbers - big.Height) / 2f + 1f);
-            var gap = DeltaText.Gap(reading.Gap, look.decimals) + " s";
+            var gap = DeltaText.Gap(reading.Gap, look.decimals, T.Culture) + " s";
             var colour = DeltaText.IsZero(reading.Gap, look.decimals) ? SpeedoPainter.ColourOf(look.textColour)
                 : reading.Gap < 0f ? SpeedoPainter.ColourOf(look.fasterColour) : SpeedoPainter.ColourOf(look.slowerColour);
             DrawTextRight(g, gap, big, colour, r.Right - pad, y0 + (numbers - big.Height) / 2f + 1f);

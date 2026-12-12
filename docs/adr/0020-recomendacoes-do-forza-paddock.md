@@ -1,6 +1,7 @@
 # 0020. Publicar as recomendações do próprio Forza Paddock e as recomendações por evento da comunidade
 
 - **Status:** Aceita (decisões do dono, 2026-11-14)
+- **Substituída em parte por:** [ADR-0033](0033-preencher-a-planilha-pelo-app.md) (item 6), que deixa de fora também a linha sem "Difficulty": a data sozinha não põe mais a linha no ar (ver Atualizações).
 - **Data:** 2026-11-14
 
 ## Contexto
@@ -40,6 +41,7 @@ O dono começou a montar uma planilha própria de tunes recomendadas ("Forza Pad
 ## Atualizações
 
 - **2026-11-22, 中等 = Médio** (dono): a planilha de Noa Miyako também usa 中等 ("médio"), que não estava na regra acima. O código o tratava como Fácil, e um carro marcado 中等 aparecia como "Fácil" no site. Agora 中等 é Médio, como escrito; os demais níveis seguem a regra de subir um degrau.
+- **2026-12-08, linha sem "Difficulty" também fica de fora** (dono): o app do dono passa a acrescentar linhas na planilha sozinho, já com a "Date Created" ([ADR-0033](0033-preencher-a-planilha-pelo-app.md), item 6, opção A). Só a data não basta mais para dizer que a linha está pronta. A dificuldade é sempre o dono quem preenche, então é a revisão dele que põe a linha no ar. Nenhuma das linhas publicadas em 2026-12-08 perdeu o lugar: as 41 tinham dificuldade. Quando a regra foi ao ar (2026-12-12, com a beta 4 do app), duas tunes publicadas estavam sem dificuldade (aba S1 800 Road, linhas 19 e 20): saem do site até o dono preencher a dificuldade.
 
 ## Alternativas consideradas
 

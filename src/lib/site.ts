@@ -3,6 +3,7 @@
  *
  * DONATE_LINKS: the owner's donation pages, one button each in the donation box (the first one
  * is the main button). Add a Ko-fi link here for supporters abroad. The site has no ads (ADR-0013).
+ * The app's "Apoie o projeto" page has a copy (app/src/ForzaPaddock.App/Creator.cs): change both.
  */
 export const DONATE_LINKS: {
   url: string;

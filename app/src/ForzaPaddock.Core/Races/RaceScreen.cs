@@ -42,6 +42,33 @@ namespace ForzaPaddock.Core.Races
         public int? Pi;
         /// <summary>The line with the fraction ("Joining … 2/3"), to find the class card from (sign-up).</summary>
         public Box? Header;
+        /// <summary>
+        /// Sign-up: the fraction says more races than the rows read (a row caught sliding in or out, or
+        /// missed by the OCR). The rows are then in their places by their height, with empty rows for
+        /// the ones not read, and <see cref="Total"/> is the fraction's.
+        /// </summary>
+        public bool Partial;
+        /// <summary>For the races log: a fraction seen above the routes but not taken, and why.</summary>
+        public string? Dropped;
+
+        /// <summary>
+        /// Nothing is missing: a sign-up with its fraction and every route known, or a screen before the
+        /// start with its route. Until then the screen is read again sooner.
+        /// </summary>
+        public bool Whole => Rows.Count > 0 && Rows.All(r => r.Route != null) && (Kind == RaceScreenKind.Lobby || (Header != null && !Partial));
+
+        /// <summary>One line for the races log: route ids and numbers only.</summary>
+        public string Describe()
+        {
+            string Row(RaceRow r) => (r.Route?.id ?? "?")
+                + (r.Km.HasValue ? " " + r.Km.Value.ToString("0.0", CultureInfo.InvariantCulture) + " km" : "")
+                + (r.Laps.HasValue ? " " + r.Laps.Value + " laps" : "");
+            var what = Kind == RaceScreenKind.SignUp
+                ? "sign-up " + Number + "/" + Total + " [" + string.Join(", ", Rows.Select(Row)) + "]"
+                  + (Header == null ? " (no fraction" + (Dropped != null ? ": " + Dropped : "") + ")" : "") + (Partial ? " (rows missing)" : "")
+                : "screen before race " + Number + "/" + Total + " " + string.Join(", ", Rows.Select(Row));
+            return what + (Class != null ? " class " + Class : "");
+        }
     }
 
     /// <summary>
@@ -55,8 +82,8 @@ namespace ForzaPaddock.Core.Races
     /// </summary>
     public static class RaceReader
     {
-        /// <summary>A length: "14.2 KM", "2,7 km", "8 mi".</summary>
-        private static readonly Regex Length = new Regex(@"(?<![\d.,])(\d{1,3}(?:[.,]\d{1,2})?)\s*(km|mi)\b", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
+        /// <summary>A length: "14.2 KM", "2,7 km", "8 mi"; never a speed ("309.4 km/h").</summary>
+        private static readonly Regex Length = new Regex(@"(?<![\d.,])(\d{1,3}(?:[.,]\d{1,2})?)\s*(km|mi)\b(?!\s*/)", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
 
         /// <summary>A small whole number on its own (the laps).</summary>
         private static readonly Regex Small = new Regex(@"(?<![\d.,])(\d{1,2})(?![\d.,])", RegexOptions.CultureInvariant);
@@ -73,12 +100,29 @@ namespace ForzaPaddock.Core.Races
         private const float UnderName = 0.05f;
         /// <summary>The fraction above the sign-up's first route, at most this far.</summary>
         private const float HeaderAbove = 0.15f;
+        /// <summary>
+        /// From the fraction's line to the first route's name, and from one route's name to the next, on
+        /// the sign-up (prints 78 and 83: 61 and 137.5 pixels of 1,124). Used only to put the rows in
+        /// their places when one was not read.
+        /// </summary>
+        private const float FirstRow = 0.054f, RowStep = 0.1223f;
+        /// <summary>A row's name is this close to its place, or the places are not trusted.</summary>
+        private const float RowSlack = 0.03f;
+        /// <summary>The fraction's line starts at most this far left of the routes (0.11 on the prints).</summary>
+        private const float HeaderLeft = 0.16f;
 
         public static RaceScreen? Read(IReadOnlyList<OcrLine> lines, int width, int height, RouteNames routes)
         {
             if (lines.Count == 0 || routes.Count == 0 || height <= 0) return null;
             return ReadSignUp(lines, height, routes) ?? ReadLobby(lines, height, routes);
         }
+
+        /// <summary>
+        /// Lines that look like a championship screen not read as one (a length and a fraction): one
+        /// still sliding in or out, read again sooner.
+        /// </summary>
+        public static bool LooksLikeOne(IReadOnlyList<OcrLine> lines) =>
+            lines.Any(l => ReadLength(l.Text, out _, out _)) && lines.Any(l => ReadFraction(l.Text, out _, out _));
 
         /// <summary>The length (km) and laps a line says, or false when it says no length.</summary>
         public static bool ReadLength(string text, out double km, out int? laps)
@@ -131,7 +175,7 @@ namespace ForzaPaddock.Core.Races
                     .FirstOrDefault();
                 if (name == null) continue;
                 var route = routes.Find(name.Text, laps.HasValue);
-                rows.Add((name, detail, new RaceRow { Route = route, Km = km, Laps = laps }, route != null));
+                rows.Add((name, detail, new RaceRow { Route = route, Km = km, Laps = RaceSlot.LapsOf(route, laps) }, route != null));
             }
             var matched = rows.Where(r => r.matched).ToList();
             if (matched.Count == 0) return null;
@@ -140,22 +184,73 @@ namespace ForzaPaddock.Core.Races
             var column = rows.Where(r => Math.Abs(r.name.Box.X - left) <= h * SameLeft).OrderBy(r => r.name.Box.Y).ToList();
 
             var first = column[0].name;
+            // The nearest fraction above, starting just left of the routes (prints 78 and 83: 0.11 of
+            // the height) and saying at most two races more than were read; a row not read at the top
+            // puts it one or two rows further up. Not the car's "A 718" in the top bar (read "7/8").
             var header = lines
-                .Where(l => l.Box.Y < first.Box.Y && first.Box.Y - l.Box.Y <= h * HeaderAbove)
+                .Where(l => l.Box.Y < first.Box.Y && first.Box.Y - l.Box.Y <= h * (HeaderAbove + 2 * RowStep)
+                    && l.Box.X >= left - h * HeaderLeft)
                 .Select(l => (line: l, ok: ReadFraction(l.Text, out var n, out var t), n, t))
-                .Where(f => f.ok && f.t == column.Count)
+                .Where(f => f.ok && f.t >= column.Count && f.t - column.Count <= 2)
                 .OrderByDescending(f => f.line.Box.Y)
                 .FirstOrDefault();
+            var result = column.Select(r => r.row).ToList();
+            var partial = false;
+            string? dropped = null;
+            if (header.line != null && header.t == column.Count)
+            {
+                if (first.Box.Y - header.line.Box.Y > h * HeaderAbove)
+                {
+                    dropped = header.n + "/" + header.t + " too far above";
+                    header = default;
+                }
+            }
+            else if (header.line != null)
+            {
+                // Fewer rows than the fraction says: each in its place, or none of it is trusted. Until
+                // 2026-12-09 such a read made a shorter championship, which replaced the one read whole
+                // and left every race after the first unknown (the owner's "Route not read").
+                var placed = Place(column.Select(r => r.name).ToList(), header.line, header.t, h);
+                if (placed == null)
+                {
+                    dropped = header.n + "/" + header.t + " with " + column.Count + " rows not in their places";
+                    header = default;
+                }
+                else
+                {
+                    result = Enumerable.Range(0, header.t).Select(_ => new RaceRow()).ToList();
+                    for (var i = 0; i < placed.Length; i++) result[placed[i]] = column[i].row;
+                    partial = true;
+                }
+            }
             var withHeader = header.line != null;
-            if (column.Count(r => r.matched) < 2 && !(withHeader && column.Count == 1)) return null;
+            // One route alone only with its own "1/1": one row of a longer sign-up is too little.
+            if (column.Count(r => r.matched) < 2 && !(withHeader && !partial && column.Count == 1)) return null;
             return new RaceScreen
             {
                 Kind = RaceScreenKind.SignUp,
                 Number = withHeader ? header.n : 0,
-                Total = column.Count,
-                Rows = column.Select(r => r.row).ToList(),
+                Total = result.Count,
+                Rows = result,
                 Header = header.line?.Box,
+                Partial = partial,
+                Dropped = dropped,
             };
+        }
+
+        /// <summary>Each route name's place (from 0) under the fraction, or null when one is not near a place.</summary>
+        private static int[]? Place(IReadOnlyList<OcrLine> names, OcrLine header, int total, float h)
+        {
+            var places = new int[names.Count];
+            for (var i = 0; i < names.Count; i++)
+            {
+                var steps = (names[i].Box.Y - header.Box.Y - h * FirstRow) / (h * RowStep);
+                var place = (int)Math.Round(steps);
+                if (place < 0 || place >= total || Math.Abs(steps - place) * RowStep > RowSlack) return null;
+                if (i > 0 && place <= places[i - 1]) return null;
+                places[i] = place;
+            }
+            return places;
         }
 
         private static RaceScreen? ReadLobby(IReadOnlyList<OcrLine> lines, int height, RouteNames routes)
@@ -181,6 +276,8 @@ namespace ForzaPaddock.Core.Races
                     .Where(m => m != null)
                     .OrderByDescending(m => m!.Sure)
                     .FirstOrDefault();
+                // A number on a sprint's line is not its laps (the length is then one run's).
+                laps = RaceSlot.LapsOf(title?.Route, laps);
                 var screen = new RaceScreen
                 {
                     Kind = RaceScreenKind.Lobby,

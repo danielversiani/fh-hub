@@ -113,7 +113,7 @@ namespace ForzaPaddock.App.Obs
             }
             catch (SocketException e)
             {
-                Error = e.SocketErrorCode == SocketError.AddressAlreadyInUse ? "busy" : e.Message;
+                Error = e.SocketErrorCode == SocketError.AddressAlreadyInUse ? "busy" : T.SystemError(e);
                 _listener = null;
                 _running = false;
             }

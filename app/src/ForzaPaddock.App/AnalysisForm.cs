@@ -71,7 +71,8 @@ namespace ForzaPaddock.App
             }
             catch (WebView2RuntimeNotFoundException)
             {
-                if (MessageBox.Show(FindForm(), T.Get("analysis.noRuntime"), "Forza Paddock", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                // The app's own dialog: a MessageBox would label its buttons in the Windows language.
+                if (Ui.Dialogs.Confirm(FindForm(), T.Get("analysis.title"), T.Get("analysis.noRuntime"), T.Get("analysis.install")))
                     Process.Start("https://developer.microsoft.com/microsoft-edge/webview2/");
                 return;
             }

@@ -27,6 +27,42 @@ namespace ForzaPaddock.Core.Speedo
         /// arc, a needle near its edge, the gear in a ring, and three big digits at the bottom right.
         /// </summary>
         Legacy,
+        /// <summary>
+        /// A car's full dash, wide and low, for the bottom of the screen (the owner's idea of 2026-12-04, from
+        /// another game's cockpit; round 2 of the mockup): a wide oval rev counter under a hood with shift
+        /// lights on its brow, two small displays in its wings, and paddle shifters on the sides.
+        /// </summary>
+        Panel,
+    }
+
+    /// <summary>How the shift lights are laid out. Only Legacy offers the crown and the straight bar.</summary>
+    public enum SpeedoLightShape
+    {
+        /// <summary>A row of round lights inside the gauge.</summary>
+        Row,
+        /// <summary>An arc of lights over the dial, centred on 12 o'clock.</summary>
+        Crown,
+        /// <summary>A straight bar of slanted lights over the dial.</summary>
+        Straight,
+    }
+
+    /// <summary>The shift lights' colours.</summary>
+    public enum SpeedoLightColours
+    {
+        /// <summary>Green, yellow, then the red zone's colour.</summary>
+        Classic,
+        /// <summary>The design's text colour, then its red zone's colour (white and pink on Legacy).</summary>
+        Design,
+    }
+
+    /// <summary>A small dial beside Legacy's (the owner's request of 2026-12-07).</summary>
+    public enum SpeedoSatellite
+    {
+        None,
+        Boost,
+        Power,
+        /// <summary>The g-force: where the car's weight is being thrown.</summary>
+        GForce,
     }
 
     /// <summary>The shape of the RPM fill.</summary>
@@ -48,7 +84,7 @@ namespace ForzaPaddock.Core.Speedo
         Glow,
     }
 
-    /// <summary>The typeface of the numbers (all come with Windows).</summary>
+    /// <summary>The typeface of the numbers (Windows' own, and Barlow, which ships inside the app).</summary>
     public enum SpeedoFont
     {
         /// <summary>Bahnschrift SemiBold Condensed, the app's titles.</summary>
@@ -59,6 +95,8 @@ namespace ForzaPaddock.Core.Speedo
         Simple,
         /// <summary>Consolas Bold, every digit the same width.</summary>
         Mono,
+        /// <summary>Barlow Medium, the site's typeface and Legacy's (SIL Open Font License, inside the app).</summary>
+        Barlow,
     }
 
     /// <summary>The frame around the whole speedometer.</summary>
@@ -89,7 +127,7 @@ namespace ForzaPaddock.Core.Speedo
     /// a file from a newer version still opens. Saved in %APPDATA%\ForzaPaddock\speedometers.
     /// </summary>
     [DataContract]
-    public sealed class SpeedoDesign
+    public sealed partial class SpeedoDesign
     {
         // General.
         [DataMember(Order = 1)] public string name = "Meu velocímetro";
@@ -108,8 +146,8 @@ namespace ForzaPaddock.Core.Speedo
         [DataMember(Order = 18)] public int minorTicks = 4;
         /// <summary>The fill goes from the low colour to the high colour along the RPM.</summary>
         [DataMember(Order = 19)] public bool gradient = true;
-        /// <summary>Where the red zone starts, as a share of the maximum RPM.</summary>
-        [DataMember(Order = 20)] public float redline = 0.9f;
+        // Order 20 was "redline", the red zone's start as a share of the max rpm: since 2026-12-07 it is where
+        // each engine cuts, learned (SpeedoMath.RedFrom). Old files that still carry it are read without it.
 
         // Colours.
         [DataMember(Order = 30)] public string background = "#C0101216";
@@ -150,14 +188,24 @@ namespace ForzaPaddock.Core.Speedo
         [DataMember(Order = 83)] public bool showGear = true;
         [DataMember(Order = 84)] public bool showShiftLights;
         [DataMember(Order = 85)] public int shiftLights = 10;
-        /// <summary>Where the first shift light comes on, as a share of the red zone's start.</summary>
+        /// <summary>Where the first shift light comes on, as a share of the gear's ideal zone (0 = its start).</summary>
         [DataMember(Order = 86)] public float shiftLightsFrom = 0f;
         [DataMember(Order = 87)] public bool showShiftArrow = true;
         [DataMember(Order = 88)] public bool showPower;
         [DataMember(Order = 89)] public bool showBoost;
         [DataMember(Order = 90)] public bool showPedals;
-        /// <summary>The TC and ABS lights.</summary>
-        [DataMember(Order = 91)] public bool showAssists = true;
+        /// <summary>
+        /// The TC and ABS lights were one option until 2026-12-12 (now <see cref="showTc"/> and <see cref="showAbs"/>).
+        /// Files keep its name, written as "either light on", so an older app reads them as before; a design saved
+        /// before the split takes both lights from it (<see cref="SplitAssists"/>). The painters never read it.
+        /// </summary>
+        [DataMember(Name = "showAssists", Order = 91)]
+        private bool AssistsBeforeSplit
+        {
+            get => showTc || showAbs;
+            set => _assistsBeforeSplit = value;
+        }
+        private bool _assistsBeforeSplit = true;
         /// <summary>The STAB light: warns before the car slides in a corner.</summary>
         [DataMember(Order = 92)] public bool showStability = true;
         [DataMember(Order = 93)] public string clock = nameof(SpeedoClock.Off);
@@ -166,6 +214,36 @@ namespace ForzaPaddock.Core.Speedo
         /// rpm, and its gear, speed and numbers, small, beside the player's.
         /// </summary>
         [DataMember(Order = 94)] public bool showGhost = true;
+
+        // The shift lights' look and Legacy's extras (the owner's request of 2026-12-07: "lightbar" and the
+        // features of the other models, every piece the player's choice).
+        /// <summary>A row inside the gauge; on Legacy also a crown over the dial or a straight bar.</summary>
+        [DataMember(Order = 95)] public string lightShape = nameof(SpeedoLightShape.Row);
+        [DataMember(Order = 96)] public string lightColours = nameof(SpeedoLightColours.Classic);
+        /// <summary>The lights come on from both ends toward the middle, not from the left.</summary>
+        [DataMember(Order = 97)] public bool lightsFromEnds;
+        /// <summary>Legacy: the small dial on the upper left and the one on the lower left.</summary>
+        [DataMember(Order = 98)] public string dialTop = nameof(SpeedoSatellite.None);
+        [DataMember(Order = 99)] public string dialBottom = nameof(SpeedoSatellite.None);
+        /// <summary>Legacy: TC and STAB as two more pieces of the ring around LC and ABS.</summary>
+        [DataMember(Order = 100)] public bool ringChips;
+        /// <summary>Legacy: an up and a down chevron by the gear's ring.</summary>
+        [DataMember(Order = 101)] public bool gearChevrons;
+
+        // Where the player put each piece (the owner's request of 2026-12-08, SpeedoParts.cs).
+        /// <summary>The pieces moved, resized or hidden; empty = the model's own arrangement.</summary>
+        [DataMember(Order = 102)] public List<SpeedoPlace> places = new List<SpeedoPlace>();
+        /// <summary>The box's height over width since the first piece was placed: it stays, whatever is turned on later.</summary>
+        [DataMember(Order = 103)] public float placesAspect;
+        /// <summary>The model the pieces were placed in: another model starts from its own arrangement.</summary>
+        [DataMember(Order = 104)] public string placesLayout = "";
+
+        // The TC and ABS lights, each on its own (the owner, 2026-12-12: "TCS e ABS estão em um checkbox juntos, tem
+        // que ter a opção de ligar/desligar cada um desses individualmente").
+        /// <summary>The TC light; on Legacy, the TC piece of the ring (with <see cref="ringChips"/>).</summary>
+        [DataMember(Order = 105)] public bool showTc = true;
+        /// <summary>The ABS light; on Legacy, the LC and ABS pieces of the ring.</summary>
+        [DataMember(Order = 106)] public bool showAbs = true;
 
         /// <summary>A built-in style: never saved over, only copied.</summary>
         [IgnoreDataMember] public bool BuiltIn;
@@ -180,6 +258,20 @@ namespace ForzaPaddock.Core.Speedo
             var fresh = new SpeedoDesign();
             foreach (var field in typeof(SpeedoDesign).GetFields(System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public))
                 field.SetValue(this, field.GetValue(fresh));
+            // A file without even the old option (hand-written) shows both lights.
+            _assistsBeforeSplit = true;
+        }
+
+        /// <summary>
+        /// A design saved before TC and ABS had options of their own has neither: both follow the old one. One saved
+        /// since wrote the old one as "either on", so this changes nothing.
+        /// </summary>
+        [OnDeserialized]
+        private void SplitAssists(StreamingContext context)
+        {
+            if (_assistsBeforeSplit) return;
+            showTc = false;
+            showAbs = false;
         }
 
         public SpeedoLayout Layout { get => Parse(layout, SpeedoLayout.Dial); set => layout = value.ToString(); }
@@ -188,9 +280,20 @@ namespace ForzaPaddock.Core.Speedo
         public SpeedoFrame Frame { get => Parse(frame, SpeedoFrame.Plate); set => frame = value.ToString(); }
         public SpeedoFont Font { get => Parse(font, SpeedoFont.Condensed); set => font = value.ToString(); }
         public SpeedoClock Clock { get => Parse(clock, SpeedoClock.Off); set => clock = value.ToString(); }
+        public SpeedoLightShape LightShape { get => Parse(lightShape, SpeedoLightShape.Row); set => lightShape = value.ToString(); }
+        public SpeedoLightColours LightColours { get => Parse(lightColours, SpeedoLightColours.Classic); set => lightColours = value.ToString(); }
+        public SpeedoSatellite DialTop { get => Parse(dialTop, SpeedoSatellite.None); set => dialTop = value.ToString(); }
+        public SpeedoSatellite DialBottom { get => Parse(dialBottom, SpeedoSatellite.None); set => dialBottom = value.ToString(); }
 
-        /// <summary>Height over width of each layout; the box over the game keeps it.</summary>
-        public float Aspect
+        /// <summary>
+        /// Height over width of the box; the box over the game keeps it. Once the player places a piece it is
+        /// locked (the owner, 2026-12-08: "a única coisa que vai ser travada é o tamanho (proporção) da caixa
+        /// externa").
+        /// </summary>
+        public float Aspect => places.Count > 0 && placesAspect > 0f ? placesAspect : NaturalAspect;
+
+        /// <summary>Height over width of each layout as it comes, with what is turned on.</summary>
+        public float NaturalAspect
         {
             get
             {
@@ -201,13 +304,52 @@ namespace ForzaPaddock.Core.Speedo
                     case SpeedoLayout.Column: return 2.1f;
                     case SpeedoLayout.Digital: return 0.5f;
                     case SpeedoLayout.Twin: return 0.6f;
+                    case SpeedoLayout.Legacy: return LegacyFrame.Height / LegacyFrame.Width;
+                    case SpeedoLayout.Panel: return PanelHeight / PanelWidth;
                     default: return 1f;
                 }
             }
         }
 
+        /// <summary>The Panel's drawing, in its own units (the mockup's): wide and low, paddles included.</summary>
+        public const float PanelWidth = 1820f;
+        public const float PanelHeight = 376f;
+
+        /// <summary>Where Legacy's small dials sit: their centres this far from the dial's, in parts of its radius R.</summary>
+        public const float SatelliteDistance = 1.46f;
+        /// <summary>A small dial's radius, in parts of R.</summary>
+        public const float SatelliteRadius = 0.4f;
+        /// <summary>The small dials' angles around the dial (degrees clockwise from 3 o'clock): above and below 9 o'clock.</summary>
+        public const float SatelliteTopAngle = 203f;
+        public const float SatelliteBottomAngle = 157f;
+
+        /// <summary>Whether Legacy has a small dial beside it.</summary>
+        public bool HasSatellites => DialTop != SpeedoSatellite.None || DialBottom != SpeedoSatellite.None;
+
+        /// <summary>
+        /// Legacy's box around its dial's centre, in parts of its radius R: the dial alone is 1.087 R each way
+        /// (300 units over R = 138); lights over it raise the top, small dials widen the left.
+        /// </summary>
+        public LegacyBox LegacyFrame
+        {
+            get
+            {
+                const float plain = 150f / 138f;
+                var top = plain;
+                if (showShiftLights && LightShape == SpeedoLightShape.Crown) top = 1.21f;
+                if (showShiftLights && LightShape == SpeedoLightShape.Straight) top = 1.31f;
+                var left = plain;
+                if (HasSatellites)
+                    left = -SatelliteDistance * (float)Math.Cos(SatelliteTopAngle * Math.PI / 180.0) + SatelliteRadius + 0.06f;
+                return new LegacyBox(left, top, plain, plain);
+            }
+        }
+
         /// <summary>Whether the layout is round, so the needle and the arc angles apply.</summary>
         public bool IsRound => Layout == SpeedoLayout.Dial || Layout == SpeedoLayout.Arc || Layout == SpeedoLayout.Twin || Layout == SpeedoLayout.Legacy;
+
+        /// <summary>Whether the layout has a scale with marks, numbers and a needle (the round ones and the Painel).</summary>
+        public bool HasDial => IsRound || Layout == SpeedoLayout.Panel;
 
         private static T Parse<T>(string? text, T fallback) where T : struct =>
             Enum.TryParse(text, true, out T value) && Enum.IsDefined(typeof(T), value) ? value : fallback;
@@ -240,12 +382,15 @@ namespace ForzaPaddock.Core.Speedo
             frame = Frame.ToString();
             font = Font.ToString();
             clock = Clock.ToString();
+            lightShape = LightShape.ToString();
+            lightColours = LightColours.ToString();
+            dialTop = DialTop.ToString();
+            dialBottom = DialBottom.ToString();
             startAngle = ((Number(startAngle, 135f) % 360f) + 360f) % 360f;
             sweepAngle = Clamp(Number(sweepAngle, 270f), 60f, 340f);
             thickness = Clamp(Number(thickness, 10f), 1f, 60f);
             segments = Math.Max(4, Math.Min(120, segments));
             minorTicks = Math.Max(0, Math.Min(9, minorTicks));
-            redline = Clamp(Number(redline, 0.9f), 0.5f, 1f);
             glow = Clamp(Number(glow, 0f), 0f, 1f);
             smoothing = Clamp(Number(smoothing, 0.5f), 0f, 0.95f);
             cornerRadius = Clamp(Number(cornerRadius, 2f), 0f, 80f);
@@ -263,6 +408,7 @@ namespace ForzaPaddock.Core.Speedo
             textColour = Colour(textColour, fresh.textColour);
             dimColour = Colour(dimColour, fresh.dimColour);
             accentColour = Colour(accentColour, fresh.accentColour);
+            CleanPlaces();
             return this;
         }
 
@@ -273,6 +419,25 @@ namespace ForzaPaddock.Core.Speedo
         internal static float Clamp(float value, float min, float max) => Math.Max(min, Math.Min(max, value));
 
         private static string Colour(string? text, string fallback) => SpeedoColour.TryParse(text, out var argb) ? SpeedoColour.Text(argb) : fallback;
+    }
+
+    /// <summary>Legacy's box around its dial's centre, each side in parts of the arc's radius R.</summary>
+    public readonly struct LegacyBox
+    {
+        public LegacyBox(float left, float top, float right, float bottom)
+        {
+            Left = left;
+            Top = top;
+            Right = right;
+            Bottom = bottom;
+        }
+
+        public float Left { get; }
+        public float Top { get; }
+        public float Right { get; }
+        public float Bottom { get; }
+        public float Width => Left + Right;
+        public float Height => Top + Bottom;
     }
 
     /// <summary>Colours as "#AARRGGBB" (or "#RRGGBB", opaque), read into 0xAARRGGBB.</summary>
@@ -377,20 +542,59 @@ namespace ForzaPaddock.Core.Speedo
                     thickness = 14f, startAngle = 150f, sweepAngle = 240f, gradient = false, background = "#E00D0F10",
                     frameColour = "#FF3A4045", trackColour = "#2EFFFFFF", lowColour = "#FFCAFF02", highColour = "#FFCAFF02",
                     redlineColour = "#FFF87171", accentColour = "#FFCAFF02", textColour = "#FFF2F4F5", dimColour = "#FF9AA1A9",
-                    cornerRadius = 2f, font = "Condensed", glow = 0.15f, showAssists = true, showStability = true,
+                    cornerRadius = 2f, font = "Condensed", glow = 0.15f, showTc = true, showAbs = true, showStability = true,
                 },
                 // Legacy: the game's own speedometer (the owner's request of 2026-12-03, from their prints of
-                // 2026-12-04). Drawn by the app, with Windows' fonts: no file of the game. The red zone starts
+                // 2026-12-04). Drawn by the app in Barlow, a free font inside it: no file of the game. Its greys
+                // are white seen through, as in the game (the same share over the prints' light and dark
+                // grounds): the arc 29%, the unit 52%, the numbers a little less. The red zone starts
                 // at 90% of the max RPM and runs to the end of the dial, as in the prints; the speed is cut,
                 // not rounded, like the game's (219 where the app's other boxes said 220).
                 new SpeedoDesign
                 {
                     name = "Legacy", layout = "Legacy", frame = "None", plate = false, needle = "Line", startAngle = 120f, sweepAngle = 240f,
-                    background = "#00000000", frameColour = "#FF8C8C8C", trackColour = "#B4C4C4C4", lowColour = "#FFFFFFFF",
+                    background = "#00000000", frameColour = "#FF8C8C8C", trackColour = "#4AF5F5F5", lowColour = "#FFFFFFFF",
                     highColour = "#FFFFFFFF", redlineColour = "#FFFF1A8C", needleColour = "#FFFFFFFF", textColour = "#FFFFFFFF",
-                    dimColour = "#FFB4B4B4", accentColour = "#FFFF1A8C", font = "Condensed", italic = true, minorTicks = 0,
+                    dimColour = "#85FFFFFF", accentColour = "#FFFF1A8C", font = "Barlow", italic = true, minorTicks = 0,
                     gradient = false, redlinePulse = false, limiterFlash = false, gearPop = false, smoothing = 0.35f,
                     showStability = false, cornerRadius = 2f,
+                },
+                // Legacy with extras (the owner's request of 2026-12-07; mockups A and B, every piece an option):
+                // a crown of lights over the dial, the g-force and the boost beside it, the pedals inside it,
+                // and TC and STAB in the ring.
+                new SpeedoDesign
+                {
+                    name = "Legacy Coroa", layout = "Legacy", frame = "None", plate = false, needle = "Line", startAngle = 120f, sweepAngle = 240f,
+                    background = "#00000000", frameColour = "#FF8C8C8C", trackColour = "#4AF5F5F5", lowColour = "#FFFFFFFF",
+                    highColour = "#FFFFFFFF", redlineColour = "#FFFF1A8C", needleColour = "#FFFFFFFF", textColour = "#FFFFFFFF",
+                    dimColour = "#85FFFFFF", accentColour = "#FFFF1A8C", font = "Barlow", italic = true, minorTicks = 0,
+                    gradient = false, redlinePulse = false, limiterFlash = false, gearPop = false, smoothing = 0.35f,
+                    cornerRadius = 2f, showShiftLights = true, shiftLights = 15, lightShape = "Crown", dialTop = "GForce",
+                    dialBottom = "Boost", showPedals = true, ringChips = true, showStability = true, glow = 0.5f, glowFollowsRpm = false,
+                },
+                // The other mockup: a straight bar of lights in Legacy's white and pink, lighting from the ends,
+                // the power and the boost beside the dial, and chevrons for up and down.
+                new SpeedoDesign
+                {
+                    name = "Legacy Instrumentos", layout = "Legacy", frame = "None", plate = false, needle = "Line", startAngle = 120f, sweepAngle = 240f,
+                    background = "#00000000", frameColour = "#FF8C8C8C", trackColour = "#4AF5F5F5", lowColour = "#FFFFFFFF",
+                    highColour = "#FFFFFFFF", redlineColour = "#FFFF1A8C", needleColour = "#FFFFFFFF", textColour = "#FFFFFFFF",
+                    dimColour = "#85FFFFFF", accentColour = "#FFFF1A8C", font = "Barlow", italic = true, minorTicks = 0,
+                    gradient = false, redlinePulse = false, limiterFlash = false, gearPop = false, smoothing = 0.35f,
+                    showStability = false, cornerRadius = 2f, showShiftLights = true, shiftLights = 15, lightShape = "Straight",
+                    lightColours = "Design", lightsFromEnds = true, dialTop = "Power", dialBottom = "Boost", gearChevrons = true, glow = 0.5f, glowFollowsRpm = false,
+                },
+                // The car's full dash (the owner's pick of 2026-12-04, round 2): a wide oval rev counter under a
+                // hood, shift lights on its brow, boost and power on the left, the lap and the hour on the right,
+                // carbon paddles on the sides. Red from the car's limiter; the lime notch is the learned shift point.
+                new SpeedoDesign
+                {
+                    name = "Painel", layout = "Panel", frame = "None", plate = true, needle = "Wedge", background = "#F50D1113",
+                    frameColour = "#FF5D666C", trackColour = "#30FFFFFF", lowColour = "#FFCAFF02", highColour = "#FFCAFF02",
+                    redlineColour = "#FFFF4A3D", needleColour = "#FFFF5A36", textColour = "#FFEEF1F3", dimColour = "#FF7D878E",
+                    accentColour = "#FFCAFF02", font = "Simple", redlinePulse = false, smoothing = 0.4f,
+                    showShiftLights = true, shiftLights = 15, shiftLightsFrom = 0f, showRpm = true, showBoost = true, showPower = true,
+                    showPedals = true, clock = "LapTime", cornerRadius = 2f, glow = 0.6f, glowFollowsRpm = false,
                 },
                 // Classic: white dial feel, red needle, chrome ring.
                 new SpeedoDesign
@@ -440,7 +644,7 @@ namespace ForzaPaddock.Core.Speedo
                 {
                     name = "Mínimo", layout = "Bar", frame = "None", plate = false, fill = "Smooth", background = "#00000000",
                     trackColour = "#33FFFFFF", lowColour = "#FFFFFFFF", highColour = "#FFFFFFFF", redlineColour = "#FFFF453A",
-                    textColour = "#FFFFFFFF", dimColour = "#B3FFFFFF", font = "Simple", showAssists = false, showStability = false,
+                    textColour = "#FFFFFFFF", dimColour = "#B3FFFFFF", font = "Simple", showTc = false, showAbs = false, showStability = false,
                     thickness = 4f, gradient = false,
                 },
                 // Speed and RPM side by side.
@@ -508,15 +712,18 @@ namespace ForzaPaddock.Core.Speedo
         public static SpeedoDesign? Find(string? name) =>
             BuiltIn.FirstOrDefault(d => string.Equals(d.name, name, StringComparison.OrdinalIgnoreCase));
 
-        /// <summary>A free name for a copy: "Brilho neon (meu)", "Brilho neon (meu 2)"…</summary>
-        public static string FreeName(string baseName, IEnumerable<string> taken)
+        /// <summary>
+        /// A free name for a copy: "Brilho neon (meu)", "Brilho neon (meu 2)"… The app passes the word in its
+        /// language ("mine" in English: "Neon glow (mine)").
+        /// </summary>
+        public static string FreeName(string baseName, IEnumerable<string> taken, string mine = "meu")
         {
             var used = new HashSet<string>(taken, StringComparer.OrdinalIgnoreCase);
             var core = baseName;
             var open = core.LastIndexOf(" (", StringComparison.Ordinal);
             if (open > 0 && core.EndsWith(")", StringComparison.Ordinal)) core = core.Substring(0, open);
-            var name = core + " (meu)";
-            for (var i = 2; used.Contains(name); i++) name = core + " (meu " + i.ToString(CultureInfo.InvariantCulture) + ")";
+            var name = core + " (" + mine + ")";
+            for (var i = 2; used.Contains(name); i++) name = core + " (" + mine + " " + i.ToString(CultureInfo.InvariantCulture) + ")";
             return name;
         }
     }

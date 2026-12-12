@@ -115,19 +115,19 @@ const TEXT = {
     run: 'Run',
     car: 'Car',
     circuit: 'Circuit',
-    sprint: 'Point to point',
+    sprint: 'Sprint',
     custom: 'custom',
     customHelp: 'No route of the game has this shape: an EventLab route.',
     rename: 'Name the track',
     best: 'best',
-    empty: 'No laps recorded yet. Finish a lap (or a point-to-point race) with the app open.',
+    empty: 'No laps recorded yet. Finish a lap (or a sprint) with the app open.',
     delta: 'Gap at this point',
     ahead: 'B ahead',
     behind: 'B behind',
     side: 'Side by side',
     charts: '2D telemetry',
     channels2d: '2D channels',
-    window: 'Slice',
+    window: 'Time window',
     play: 'Play',
     pause: 'Pause',
     atPoint: "at lap A's point",
@@ -446,7 +446,10 @@ function start() {
   document.body.append(app);
   const view = mountTelemetry3D(canvas);
 
-  let lang: Lang = navigator.language.toLowerCase().startsWith('pt') ? 'pt-br' : 'en';
+  // The app writes its own language in <html lang> (Windows, and so WebView2, may be in another);
+  // the 'list' message confirms it.
+  const pageLang = document.documentElement.lang || navigator.language;
+  let lang: Lang = pageLang.toLowerCase().startsWith('pt') ? 'pt-br' : 'en';
   let metas: LapMeta[] = [];
   let canSend = false;
   let canRename = false;

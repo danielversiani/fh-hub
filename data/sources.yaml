@@ -159,7 +159,7 @@ sources:
     active: true
     # The site's own picks (ADR-0020): first among sources, so its difficulty wins on merges.
     weight: 1
-    notes: The owner's own recommendations. Rows without "Date Created" are skipped.
+    notes: The owner's own recommendations. Rows without "Date Created" or "Difficulty" are skipped.
 
   - id: logikj-playlist
     name: LogikJ's FH6 Tune Sheet (playlist picks)

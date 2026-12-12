@@ -124,8 +124,7 @@ namespace ForzaPaddock.App.Ui
             else
             {
                 var built = feed.GeneratedAt;
-                var culture = CultureInfo.GetCultureInfo(T.Portuguese ? "pt-BR" : "en-US");
-                state = built.HasValue ? T.Format("news.built", built.Value.ToLocalTime().ToString("d MMM, HH:mm", culture)) : "";
+                state = built.HasValue ? T.Format("news.built", built.Value.ToLocalTime().ToString("d MMM, HH:mm", T.Culture)) : "";
                 if (busy) state += (state.Length > 0 ? "  ·  " : "") + T.Get("news.refreshing");
             }
             if (_newsState.Text != state) _newsState.Text = state;
@@ -221,7 +220,7 @@ namespace ForzaPaddock.App.Ui
             {
                 _saveTimer.Stop();
                 _saveTimer.Start();
-            }, c => _style.Add(c));
+            }, c => _style.Add(c), backgroundOpacity: false);
             _saveTimer.Tick += (s, e) =>
             {
                 _saveTimer.Stop();
@@ -283,6 +282,11 @@ namespace ForzaPaddock.App.Ui
             if (!_app.Settings.ObsOn)
             {
                 _obsStatus.Text = T.Get("obs.off");
+            }
+            else if (server == null && _app.IsPreview)
+            {
+                // The --preview pictures start no server: the address it would have, not a made-up error.
+                _obsStatus.Text = T.Format("obs.running", "http://127.0.0.1:" + _app.Settings.ObsPort.ToString(CultureInfo.InvariantCulture));
             }
             else if (server == null || !server.Running)
             {
@@ -381,7 +385,8 @@ namespace ForzaPaddock.App.Ui
         private readonly PillButton _record;
         private readonly TextBlock _recordStatus = new TextBlock("", Theme.BodySemibold(9.5f), Theme.Muted);
         private readonly HotkeyField _hotkey = new HotkeyField();
-        private readonly TextBlock _hotkeyStatus = new TextBlock("", Theme.Body(9f), Theme.Muted) { SingleLine = true };
+        // Wraps rather than cutting the hint short in the narrow window.
+        private readonly TextBlock _hotkeyStatus = new TextBlock("", Theme.Body(9f), Theme.Muted);
         private readonly TextBlock _count = new TextBlock("", Theme.Body(9f), Theme.Muted) { SingleLine = true };
         private readonly Row _head;
         private readonly Columns _filters = new Columns { Gap = Theme.S(20), StackBelow = Theme.S(620) };
@@ -594,10 +599,10 @@ namespace ForzaPaddock.App.Ui
         internal static string CarOf(MainForm app, LapInfo lap) =>
             CarName(app, lap.carOrdinal) + " " + Packet.ClassName(lap.carClass);
 
-        /// <summary>"30/11 14:36".</summary>
+        /// <summary>"30/11 14:36"; in English "30 Nov 14:36" (a US player would read 30/11 as month first).</summary>
         internal static string When(LapInfo lap) =>
             DateTime.TryParse(lap.recordedAt, CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out var at)
-                ? at.ToLocalTime().ToString("dd/MM HH:mm", T.Culture)
+                ? at.ToLocalTime().ToString(T.Portuguese ? "dd/MM HH:mm" : "d MMM HH:mm", T.Culture)
                 : "";
 
         /// <summary>"Circuito · 1,1 km · 2010 Lamborghini… · 27/11 15:39".</summary>
@@ -787,7 +792,7 @@ namespace ForzaPaddock.App.Ui
         public override void Tick() => _record.SetQuietly(_app.Hub.RecordingTo != null);
     }
 
-    /// <summary>Settings › About: the version and the site.</summary>
+    /// <summary>Settings › About: the version, the site, the app's licence and the parts from other projects (ADR-0032).</summary>
     internal sealed class AboutPage : Page
     {
         public AboutPage() : base(T.Get("tab.about"))
@@ -795,6 +800,23 @@ namespace ForzaPaddock.App.Ui
             var about = Content.Add(new Card(T.Get("settings.about.eyebrow"), Edition.Title + " " + Application.ProductVersion, T.Get("settings.about.description")));
             var links = about.Add(new Row());
             links.Add(new PillButton("forzapaddock.racing", PillKind.Secondary, Theme.Glyph.Open, (s, e) => System.Diagnostics.Process.Start("https://forzapaddock.racing")));
+
+            var licence = Content.Add(new Card(T.Get("about.licence.eyebrow"), T.Get("about.licence.title"), T.Get("about.licence.description")));
+            licence.Add(new TextBlock(T.Get("about.licence.rights"), Theme.Body(9f), Theme.Muted));
+            var licenceLinks = licence.Add(new Row());
+            licenceLinks.Add(new PillButton(T.Get("about.licence.read"), PillKind.Secondary, Theme.Glyph.List, (s, e) => Dialogs.ShowText(FindForm(), T.Get("about.licence.read"), Licences.Project())));
+            licenceLinks.Add(new PillButton(T.Get("about.licence.source"), PillKind.Ghost, Theme.Glyph.Open, (s, e) => System.Diagnostics.Process.Start(Licences.RepoUrl)));
+
+            var parts = Content.Add(new Card(T.Get("about.thirdparty.eyebrow"), T.Get("about.thirdparty.title"), T.Get("about.thirdparty.description")));
+            foreach (var (name, key) in new[] { ("three.js", "about.thirdparty.three"), ("Microsoft WebView2 SDK", "about.thirdparty.webview2"), ("Barlow", "about.thirdparty.barlow") })
+            {
+                var row = parts.Add(new Row { Ruled = true, Gap = Theme.S(12) });
+                row.Add(new TextBlock(name, Theme.BodySemibold(9.75f)));
+                row.Add(new TextBlock(T.Get(key), Theme.Body(9f), Theme.Muted), fill: true);
+            }
+            parts.Add(new TextBlock(T.Get("about.thirdparty.ideas"), Theme.Body(9f), Theme.Muted));
+            var partsLinks = parts.Add(new Row());
+            partsLinks.Add(new PillButton(T.Get("about.thirdparty.read"), PillKind.Secondary, Theme.Glyph.List, (s, e) => Dialogs.ShowText(FindForm(), T.Get("about.thirdparty.read"), Licences.ThirdParty())));
         }
     }
 }

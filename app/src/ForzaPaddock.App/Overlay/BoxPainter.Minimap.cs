@@ -332,7 +332,7 @@ namespace ForzaPaddock.App.Overlay
                         var colour = DeltaText.IsZero(gap, look.decimals) ? Muted
                             : gap < 0f ? SpeedoPainter.ColourOf(look.fasterColour) : SpeedoPainter.ColourOf(look.slowerColour);
                         var width = g.MeasureString(text, value).Width;
-                        DrawText(g, DeltaText.Gap(gap, look.decimals), gapFont, colour, cell.Left + width + l.Row * 0.1f, y + (value.Height - gapFont.Height) * 0.75f);
+                        DrawText(g, DeltaText.Gap(gap, look.decimals, T.Culture), gapFont, colour, cell.Left + width + l.Row * 0.1f, y + (value.Height - gapFont.Height) * 0.75f);
                     }
                 }
             }
@@ -356,7 +356,7 @@ namespace ForzaPaddock.App.Overlay
                         DrawText(g, name, part, Muted, x, y);
                         var best = sectors.Best[k];
                         var nameWidth = g.MeasureString(name, part).Width * 0.9f;
-                        var time = best.HasValue ? best.Value.ToString("0.00", CultureInfo.InvariantCulture) : "—";
+                        var time = best.HasValue ? best.Value.ToString("0.00", T.Culture) : "—";
                         DrawText(g, time, part, best.HasValue ? magenta : Muted, x + nameWidth, y);
                         if (!best.HasValue) continue;
                         var lap = T.Format("minimap.fromLap", sectors.BestLap[k].ToString(CultureInfo.InvariantCulture));
@@ -476,8 +476,11 @@ namespace ForzaPaddock.App.Overlay
         private static string Clock(float seconds)
         {
             if (seconds < 0f) seconds = 0f;
-            var m = (int)(seconds / 60f);
-            var s = seconds - m * 60;
+            // Rounded to the whole millisecond first, so 59.9996 s reads 1:00.000 (not 0:60.000), the same rule as
+            // the HUD boxes' clocks (BoxPainter.Hud.cs HudClock).
+            var ms = (long)Math.Round(seconds * 1000.0, MidpointRounding.AwayFromZero);
+            var m = ms / 60000;
+            var s = (ms - m * 60000) / 1000.0;
             return m.ToString(CultureInfo.InvariantCulture) + ":" + s.ToString("00.000", CultureInfo.InvariantCulture);
         }
     }

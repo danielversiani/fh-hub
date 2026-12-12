@@ -270,6 +270,32 @@ public class ScreenTests
     }
 
     [Fact]
+    public void TheHighlightedCardAloneTellsAnotherCar()
+    {
+        // The card at column 2, row 1, frame included (2026-12-12: looked at every 0.4 s on a car list).
+        var card = new Box(480, 190, 220, 170);
+        ScreenLook Part(byte[] bgra) => ScreenLook.OfPart(bgra, 1720, 720, 1720 * 4, card, new Box[0]);
+        var read = Part(Picture(2, 1));
+        Assert.True(Part(Picture(2, 1)).AddsNothingTo(read));
+        // A shine on the car's picture is the same card.
+        var shine = Picture(2, 1);
+        for (var y = 260; y < 263; y++)
+            for (var x = 560; x < 563; x++)
+                shine[(y * 1720 + x) * 4] = 0;
+        Assert.True(Part(shine).AddsNothingTo(read));
+        // Another car's name in the same frame (the grid scrolled under it).
+        var name = Picture(2, 1);
+        for (var y = 330; y < 342; y++)
+            for (var x = 500; x < 580; x++)
+                name[(y * 1720 + x) * 4] = name[(y * 1720 + x) * 4 + 1] = name[(y * 1720 + x) * 4 + 2] = 20;
+        Assert.False(Part(name).AddsNothingTo(read));
+        // The frame moved off this card.
+        Assert.False(Part(Picture(3, 1)).AddsNothingTo(read));
+        // A whole screen's look is another thing.
+        Assert.False(Look(Picture(2, 1)).AddsNothingTo(read));
+    }
+
+    [Fact]
     public void TheAppsOwnBoxesAreNotAChangeInTheScreen()
     {
         // Over the chosen card (column 2, row 1), whole.
@@ -320,6 +346,51 @@ public class ScreenTests
         hold.Clear();
         Assert.Null(hold.Shown);
         Assert.Same(nothing, hold.Take(nothing));
+    }
+
+    [Fact]
+    public void FindsTheFrameInABandOfTheScreenWithTheScreensSizes()
+    {
+        // 2026-12-12 (review): a look at the card copies only a band of the screen around it.
+        const int w = 400, h = 200, stride = w * 4;
+        var pixels = new byte[stride * h];
+        void Lime(int x, int y)
+        {
+            var i = y * stride + x * 4;
+            pixels[i] = 2;
+            pixels[i + 1] = 255;
+            pixels[i + 2] = 202;
+            pixels[i + 3] = 255;
+        }
+        for (var y = 40; y < 150; y++)
+        {
+            for (var x = 100; x < 104; x++) Lime(x, y);
+            for (var x = 196; x < 200; x++) Lime(x, y);
+        }
+        for (var x = 100; x < 200; x++)
+        {
+            for (var y = 40; y < 44; y++) Lime(x, y);
+            for (var y = 146; y < 150; y++) Lime(x, y);
+        }
+        byte[] Band(int x0, int y0, int bw, int bh)
+        {
+            var band = new byte[bw * 4 * bh];
+            for (var y = 0; y < bh; y++) Buffer.BlockCopy(pixels, (y0 + y) * stride + x0 * 4, band, y * bw * 4, bw * 4);
+            return band;
+        }
+        var whole = Highlight.Find(pixels, w, h, stride);
+        Assert.NotNull(whole);
+        // A band 160 wide: the frame is more than half of it, but not of the screen.
+        var part = Band(70, 10, 160, 180);
+        Assert.Null(Highlight.Find(part, 160, 180, 160 * 4));
+        var found = Highlight.Find(part, 160, 180, 160 * 4, w, h);
+        Assert.NotNull(found);
+        Assert.Equal(whole!.Value.X, found!.Value.X + 70);
+        Assert.Equal(whole.Value.Y, found.Value.Y + 10);
+        Assert.Equal(whole.Value.Width, found.Value.Width);
+        Assert.Equal(whole.Value.Height, found.Value.Height);
+        // A band that cuts the frame finds none: the whole screen is read then.
+        Assert.Null(Highlight.Find(Band(150, 10, 200, 180), 200, 180, 200 * 4, w, h));
     }
 
     [Fact]
