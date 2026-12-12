@@ -14,8 +14,18 @@ namespace ForzaPaddock.App
         public static readonly bool Collaborator = false;
 #endif
 
+        /// <summary>
+        /// The owner's own app (`-p:Edition=Owner`, ForzaPaddockDono.exe, ADR-0033): the collaborators'
+        /// app plus the sheet mode in Sheet/. Built on his PC only, never released.
+        /// </summary>
+#if OWNER
+        public static readonly bool Owner = true;
+#else
+        public static readonly bool Owner = false;
+#endif
+
         /// <summary>The app's name in the window and the tray.</summary>
-        public static string Title => Collaborator ? "Forza Paddock " + T.Get("edition.collab") : "Forza Paddock";
+        public static string Title => Owner ? "Forza Paddock " + T.Get("edition.owner") : Collaborator ? "Forza Paddock " + T.Get("edition.collab") : "Forza Paddock";
 
         /// <summary>
         /// Where the player gets a newer copy: the download page, in the app's language, or for the

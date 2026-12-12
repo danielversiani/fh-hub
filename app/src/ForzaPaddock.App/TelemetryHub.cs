@@ -32,10 +32,11 @@ namespace ForzaPaddock.App
         public const long RecordLimit = 300L * 1024 * 1024;
 
         /// <param name="engines">Where learned engine curves are kept (this PC's file when null).</param>
-        public TelemetryHub(IReferenceStore store, LapStore laps, Core.Speedo.IEngineStore? engines = null)
+        /// <param name="gforce">Where the G-force radar keeps each car's records (this PC's file when null).</param>
+        public TelemetryHub(IReferenceStore store, LapStore laps, Core.Speedo.IEngineStore? engines = null, Core.Dynamics.IGForceStore? gforce = null)
         {
             // Best laps from before the ghost marks get their car values from the same lap's recording, when there is one.
-            _session = new TelemetrySession(new FillingReferenceStore(store, laps), engines ?? new FileEngineStore());
+            _session = new TelemetrySession(new FillingReferenceStore(store, laps), engines ?? new FileEngineStore(), gforce ?? new FileGForceStore());
             // Laps are kept for the 3D analysis only while recording (the owner's choice: no pile of laps nobody asked for).
             _session.Laps.LapFinished += lap =>
             {
@@ -145,7 +146,7 @@ namespace ForzaPaddock.App
             lock (_lock)
             {
                 _session.Update(p, _clock.ElapsedMilliseconds);
-                shiftNow = sink != null && Core.Speedo.SpeedoMath.ShiftUp(_session.Speedo.Reading, ShiftRedline);
+                shiftNow = sink != null && Core.Speedo.SpeedoMath.ShiftUp(_session.Speedo.Reading);
             }
             sink?.Invoke(p, shiftNow);
         }
@@ -157,12 +158,6 @@ namespace ForzaPaddock.App
         /// not throw.
         /// </summary>
         public Action<Packet, bool>? PacketSink { get; set; }
-
-        /// <summary>
-        /// The shift point (share of the top rpm) while a car's curve is still being learned; after that
-        /// the curve decides. The speedometer's red zone starts here by default.
-        /// </summary>
-        public float ShiftRedline { get; set; } = 0.9f;
 
         /// <summary>Which reference the ghost marks on the speedometers and pedals follow (ADR-0029; a plain value, no lock).</summary>
         public Core.Delta.GhostRef GhostKind
@@ -185,14 +180,54 @@ namespace ForzaPaddock.App
 
         public Frame Snapshot()
         {
-            lock (_lock) return _session.Snapshot(_clock.ElapsedMilliseconds);
+            Frame frame;
+            lock (_lock) frame = _session.Snapshot(_clock.ElapsedMilliseconds);
+            // The player's controller box (2026-12-12): the controller itself when it is read, else what the game receives.
+            if (_padSource == Core.Pad.PadSourceChoice.Controller && Pad.PadReader.Shared.TryRead(out var pad))
+                frame.Pad = pad.WithGame(frame.Driving ? frame.Packet : null);
+            return frame;
         }
+
+        private volatile Core.Pad.PadSourceChoice _padSource = Core.Pad.PadSourceChoice.Controller;
+
+        /// <summary>
+        /// Where the player's controller box takes its inputs (its option; a plain value, set from any thread):
+        /// the physical controller while <see cref="Pad.PadReader.Shared"/> runs and reads one, else (and for
+        /// <see cref="Core.Pad.PadSourceChoice.Game"/>) what the game receives, from the Data Out.
+        /// </summary>
+        public Core.Pad.PadSourceChoice PadSource
+        {
+            get => _padSource;
+            set => _padSource = value;
+        }
+
+        private volatile Core.Hud.HudRace? _race;
+
+        /// <summary>
+        /// What the championship says of the race being driven (its laps, circuit or sprint), for the boxes
+        /// that stand in for the game's HUD: set by the overlays at every tick, null when not known. The demo
+        /// drive has its own while it runs.
+        /// </summary>
+        public Core.Hud.HudRace? HudRace
+        {
+            get => _race;
+            set
+            {
+                _race = value;
+                if (!_demoOn) _session.HudRace = value;
+            }
+        }
+
+        /// <summary>The demo's race: three laps of the made-up circuit, which counts metres (<see cref="SyntheticDrive.LapLength"/>).</summary>
+        private static readonly Core.Hud.HudRace DemoRace = new Core.Hud.HudRace(3, true, SyntheticDrive.LapLength);
 
         /// <summary>Made-up laps at the game's pace, to try the boxes without the game.</summary>
         public void SetDemo(bool on)
         {
             if (on == _demoOn) return;
             _demoOn = on;
+            // A plain value the session reads under its lock (HudRace is immutable).
+            _session.HudRace = on ? DemoRace : _race;
             if (!on) return;
             _demo = new Thread(DemoLoop) { IsBackground = true, Name = "Demo" };
             _demo.Start();
@@ -205,7 +240,7 @@ namespace ForzaPaddock.App
             long next = 0;
             while (_demoOn)
             {
-                foreach (var p in SyntheticDrive.Event(3, paceGain: 0.015f, carOrdinal: 9999, startClockMs: clock))
+                foreach (var p in SyntheticDrive.Event(3, paceGain: 0.015f, carOrdinal: SyntheticDrive.DemoCar, startClockMs: clock))
                 {
                     if (!_demoOn) return;
                     Push(p);
@@ -307,12 +342,25 @@ namespace ForzaPaddock.App
             lock (_lock) _session.Speedo.Engines.Forget(key);
         }
 
+        /// <summary>
+        /// Clears the G-force radar's records of one car (its peaks, envelope and driving time) and writes
+        /// the file: the car the player confirmed, even if the game changed car since.
+        /// </summary>
+        public void ResetGForceCar(int car)
+        {
+            lock (_lock) _session.GForce.ResetCar(car);
+        }
+
         public void Dispose()
         {
             _demoOn = false;
             StopListener();
             StopRecording();
-            lock (_lock) _session.Speedo.Engines.Flush();
+            lock (_lock)
+            {
+                _session.Speedo.Engines.Flush();
+                _session.GForce.Flush();
+            }
         }
     }
 }

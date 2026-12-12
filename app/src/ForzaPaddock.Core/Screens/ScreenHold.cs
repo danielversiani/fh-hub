@@ -21,13 +21,54 @@ namespace ForzaPaddock.Core.Screens
 
         private const short Unseen = -1;
 
+        /// <summary>In a part (the highlighted card), one spot every this many pixels: a card is small.</summary>
+        private const int PartStep = 4;
+        /// <summary>
+        /// The share of a part's spots that may change while it shows the same card (a shine on the car's
+        /// picture); another car's name or PI changes more. Moving the frame is always a change.
+        /// </summary>
+        private const double PartAllowed = 0.005;
+
         private readonly short[] _spots;
         private readonly int _across;
+        private readonly double _allowed;
 
-        private ScreenLook(short[] spots, int across)
+        private ScreenLook(short[] spots, int across, double allowed = Allowed)
         {
             _spots = spots;
             _across = across;
+            _allowed = allowed;
+        }
+
+        /// <summary>
+        /// How one part of the screen looks (the highlighted card, 2026-12-12): the car list is looked at
+        /// every 0.4 s, and only a card that changed is read again.
+        /// </summary>
+        public static ScreenLook OfPart(byte[] bgra, int width, int height, int stride, Box part, IReadOnlyList<Box> covered)
+        {
+            var x0 = Math.Max(0, (int)part.X);
+            var y0 = Math.Max(0, (int)part.Y);
+            var x1 = Math.Min(width - 1, (int)part.Right);
+            var y1 = Math.Min(height - 1, (int)part.Bottom);
+            var across = Math.Max(0, (x1 - x0) / PartStep);
+            var down = Math.Max(0, (y1 - y0) / PartStep);
+            var spots = new short[across * down];
+            for (var j = 0; j < down; j++)
+            {
+                for (var i = 0; i < across; i++)
+                {
+                    var x = x0 + i * PartStep + j * 3 % PartStep;
+                    var y = y0 + j * PartStep + i * 3 % PartStep;
+                    if (x > x1 || y > y1 || IsCovered(covered, x, y))
+                    {
+                        spots[j * across + i] = Unseen;
+                        continue;
+                    }
+                    var at = y * stride + x * 4;
+                    spots[j * across + i] = (short)((bgra[at] + 2 * bgra[at + 1] + bgra[at + 2]) / 4);
+                }
+            }
+            return new ScreenLook(spots, across, PartAllowed);
         }
 
         /// <param name="covered">What hides the game there (the app's own boxes), left out.</param>
@@ -63,7 +104,7 @@ namespace ForzaPaddock.Core.Screens
         public bool AddsNothingTo(ScreenLook? read)
         {
             if (read == null || read._across != _across || read._spots.Length != _spots.Length) return false;
-            var allowed = (int)(_spots.Length * Allowed);
+            var allowed = (int)(_spots.Length * _allowed);
             var seen = false;
             for (var i = 0; i < _spots.Length; i++)
             {

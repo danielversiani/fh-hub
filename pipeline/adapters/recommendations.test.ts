@@ -1,7 +1,9 @@
+import ExcelJS from 'exceljs';
 import { describe, expect, it } from 'vitest';
 import { placeEventPicks } from '../build/event-picks';
 import type { PlaylistEvent } from '../schema/entities';
-import { parseSheetDate, splitYear } from './forza-paddock';
+import { SourceDef } from '../schema/source';
+import { forzaPaddock, parseSheetDate, splitYear } from './forza-paddock';
 import { officialClass, parseEventCell, toOfficialRequirement } from './logikj-playlist';
 import { parseNoaSeasonTab, parseZhCar } from './noa-season';
 
@@ -20,6 +22,71 @@ describe('Forza Paddock sheet (ADR-0020)', () => {
       model: '#203 Porsche AG 961',
     });
     expect(splitYear('GEN-F GTS')).toEqual({ model: 'GEN-F GTS' });
+  });
+  it('leaves out rows without a date or a difficulty (ADR-0033 item 6A)', async () => {
+    const workbook = new ExcelJS.Workbook();
+    const sheet = workbook.addWorksheet('A 700 - Road');
+    sheet.addRow(['Forza Paddock Tune Recommendations']);
+    sheet.addRow(['A 700 road tunes picked by the Forza Paddock']);
+    sheet.addRow(['Tunes: 3']);
+    sheet.addRow([
+      'Manufacturer',
+      'Model/Car',
+      'Tuner',
+      'Tune Name',
+      'Drivetrain',
+      'Power',
+      'Weight',
+      'Suspension',
+      'Tyre Compound',
+      'Date Created',
+      'Sharecode',
+      'Difficulty',
+    ]);
+    const row = (name: string, date: string, difficulty: string) =>
+      sheet.addRow([
+        'Toyota',
+        '22 GR86',
+        'Tuner A',
+        name,
+        'RWD',
+        '300 hp',
+        '1200 kg',
+        'Race',
+        'Sport',
+        date,
+        '123456789',
+        difficulty,
+      ]);
+    row('Complete', '20/08/2026', 'Medium-Easy');
+    row('No difficulty', '20/08/2026', '');
+    row('No date', '', 'Easy');
+    const source = SourceDef.parse({
+      id: 'forza-paddock',
+      name: 'Forza Paddock Tune Recommendations',
+      kind: 'google-xlsx',
+      url: 'https://docs.google.com/spreadsheets/d/test',
+      docId: 'test',
+      fetcher: 'google-xlsx',
+      adapter: 'forza-paddock',
+      tabs: [{ id: 'workbook', role: 'tunes', sheet: '*' }],
+      permission: 'granted',
+      active: true,
+      weight: 1,
+    });
+    const bytes = Buffer.from(await workbook.xlsx.writeBuffer());
+
+    const out = await forzaPaddock.parse({
+      source,
+      tabs: { workbook: { kind: 'workbook', bytes } },
+    });
+
+    expect(out.tunes).toHaveLength(1);
+    expect(out.tunes[0]).toMatchObject({
+      name: 'Complete',
+      difficulty: 'Medium-Easy',
+      createdAt: '2026-08-20',
+    });
   });
 });
 

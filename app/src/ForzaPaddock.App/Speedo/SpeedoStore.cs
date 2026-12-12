@@ -61,11 +61,15 @@ namespace ForzaPaddock.App.Speedo
             Changed?.Invoke();
         }
 
-        /// <summary>A copy of a design, saved as the player's, with a free name.</summary>
+        /// <summary>
+        /// A copy of a design, saved as the player's, with a free name in the app's language: a built-in
+        /// style's copy starts from the name the player sees ("Rally (mine)" in English, "Rali (meu)" in
+        /// Portuguese).
+        /// </summary>
         public SpeedoDesign CopyAsMine(SpeedoDesign d)
         {
             var copy = d.Copy();
-            copy.name = SpeedoStyles.FreeName(d.name, All.Select(x => x.name));
+            copy.name = SpeedoStyles.FreeName(Ui.Workbench.Shown(d), All.Select(x => x.name), CopyWord);
             _mine.Add(copy);
             Save(copy);
             return copy;
@@ -126,13 +130,18 @@ namespace ForzaPaddock.App.Speedo
             }
             var d = SpeedoDesign.FromJson(text);
             if (d == null) return null;
-            if (All.Any(x => Same(x.name, d.name))) d.name = SpeedoStyles.FreeName(d.name, All.Select(x => x.name));
+            // A file with no name gets Core's default, which is Portuguese: the English app names it in English.
+            if (!T.Portuguese && d.name == new SpeedoDesign().name) d.name = T.Get("speedo.defaultName");
+            if (All.Any(x => Same(x.name, d.name))) d.name = SpeedoStyles.FreeName(d.name, All.Select(x => x.name), CopyWord);
             _mine.Add(d);
             Save(d);
             return d;
         }
 
         public static void Export(SpeedoDesign d, string path) => File.WriteAllText(path, d.ToJson());
+
+        /// <summary>The word a copy's name ends with: "(meu)" in Portuguese, "(mine)" in English.</summary>
+        private static string CopyWord => T.Get("speedo.copy.mine");
 
         // ---- The lights' sensitivity ----
 
@@ -227,7 +236,7 @@ namespace ForzaPaddock.App.Speedo
             {
                 if (named.Contains(d.name))
                 {
-                    d.name = SpeedoStyles.FreeName(d.name, taken);
+                    d.name = SpeedoStyles.FreeName(d.name, taken, CopyWord);
                     taken.Add(d.name);
                     var moved = FileOf(d.name);
                     if (!File.Exists(moved))

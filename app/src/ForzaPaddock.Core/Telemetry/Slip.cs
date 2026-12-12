@@ -115,7 +115,7 @@ namespace ForzaPaddock.Core.Telemetry
     /// </summary>
     /// <remarks>
     /// The numbers are first choices of mine, to be tuned with the owner's laps. The spin and lock limits
-    /// are the ones the speedometer's TC and ABS lights use (FH Companion's measurements, see
+    /// are the ones the speedometer's TC and ABS lights have with their sliders at 50 (FH Companion's measurements, see
     /// THIRD_PARTY_NOTICES): under power a driven wheel is above 1.5 only 5% of the time, and a real lock
     /// is below −3. Not thread-safe: the session is locked around it.
     /// </remarks>

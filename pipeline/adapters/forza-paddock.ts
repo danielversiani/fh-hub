@@ -68,7 +68,9 @@ async function readTabs(bytes: Buffer): Promise<{ name: string; rows: Table }[]>
 /**
  * The Forza Paddock's own tune recommendations (owner's sheet, ADR-0020): one tab per class ×
  * surface, one row per recommended tune (any tuner). Rows without a creation date are left out
- * (owner, 2026-11-14: unfinished rows), so a row goes live once its date is filled in.
+ * (owner, 2026-11-14: unfinished rows), and so are rows without a difficulty (owner, 2026-12-08,
+ * ADR-0033: his app now appends rows, date included, but only he fills the difficulty). A row
+ * goes live once both are filled in. Any difficulty text counts ("Medium-Easy" too).
  */
 export const forzaPaddock: Adapter = {
   id: 'forza-paddock',
@@ -88,7 +90,8 @@ export const forzaPaddock: Adapter = {
           const tuner = cell(row, col.Tuner);
           const name = cell(row, col['Tune Name']);
           const createdAt = parseSheetDate(cell(row, col['Date Created']));
-          if (!make || !model || !tuner || !name || !createdAt) return;
+          const difficulty = cell(row, col.Difficulty);
+          if (!make || !model || !tuner || !name || !createdAt || !difficulty) return;
           out.tunes.push({
             tab: slugify(sheet),
             row: index + offset + 2,
@@ -101,7 +104,7 @@ export const forzaPaddock: Adapter = {
             tires: cell(row, col['Tyre Compound']),
             shareCode: cell(row, col.Sharecode),
             createdAt,
-            difficulty: cell(row, col.Difficulty) || undefined,
+            difficulty,
             recommended: true,
             raw: Object.fromEntries(COLUMNS.map((c) => [c, cell(row, col[c])])),
           });

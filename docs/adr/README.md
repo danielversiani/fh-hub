@@ -26,7 +26,7 @@ Eles explicam o *porquê* do projeto ser como é. Ver [ADR-0001](0001-registrar-
 | [0017](0017-ranking-proprio-e-alternativas.md) | Ranking próprio a partir de todas as fontes, com destaque para as alternativas ao meta | Aceita |
 | [0018](0018-cerebro-desligado.md) | Marcar tunes fortes demais e fáceis demais como "Cérebro desligado" | Aceita |
 | [0019](0019-mundo-animado-e-modo-pista.md) | Mundo animado de blocos (modo pista) com um modo normal | Aceita |
-| [0020](0020-recomendacoes-do-forza-paddock.md) | Recomendações do Forza Paddock, escala de dificuldade de 6 níveis e recomendações por evento | Aceita |
+| [0020](0020-recomendacoes-do-forza-paddock.md) | Recomendações do Forza Paddock, escala de dificuldade de 6 níveis e recomendações por evento | Aceita (substituída em parte por 0033) |
 | [0021](0021-pistas-pela-telemetria.md) | Páginas de pista a partir da telemetria do jogo | Aceita (substituída em parte por 0025) |
 | [0022](0022-busca-e-assistentes-de-ia.md) | Abrir o site para buscadores e assistentes de IA | Aceita |
 | [0023](0023-esbocos-de-pista-pelo-mapa.md) | Esboçar as pistas ainda não gravadas a partir do mapa, com traçados calculados | Aceita |
@@ -34,11 +34,15 @@ Eles explicam o *porquê* do projeto ser como é. Ver [ADR-0001](0001-registrar-
 | [0025](0025-app-de-overlays-no-jogo.md) | Criar o app Forza Paddock para Windows, com overlays sobre o jogo | Aceita |
 | [0026](0026-gatilhos-e-vibracao-do-dualsense.md) | Controlar os gatilhos e a vibração do DualSense direto pelo app | Aceita |
 | [0027](0027-reservas-da-playlist.md) | Usar fontes de reserva para a playlist quando a oficial atrasa ou falha | Aceita |
-| [0028](0028-vibracao-do-controle-xbox.md) | Controlar os quatro motores do controle Xbox pelo app | Aceita |
+| [0028](0028-vibracao-do-controle-xbox.md) | Controlar os quatro motores do controle Xbox pelo app | Aceita (substituída em parte por 0034; item 4 ampliado por 0035) |
 | [0029](0029-fantasma-minimapa-e-setores.md) | O fantasma em todos os overlays, o minimapa e os setores | Aceita |
 | [0030](0030-overlay-de-proximas-corridas.md) | O overlay de próximas corridas | Aceita |
 | [0031](0031-secao-de-setores-e-fantasmas.md) | Uma seção do LABS para setores, consistência e fantasmas | Proposta |
 | [0032](0032-licenca-polyform-noncommercial.md) | A licença do projeto: código não comercial, textos e imagens reservados | Aceita |
+| [0033](0033-preencher-a-planilha-pelo-app.md) | Preencher a planilha do Forza Paddock pelo app do dono | Aceita |
+| [0034](0034-vibracao-xbox-pelo-relatorio-do-controle.md) | Vibrar o controle Xbox pelo relatório de vibração, reenviado rápido | Aceita |
+| [0035](0035-ajustes-da-vibracao-xbox-pedidos-pelo-dono.md) | Ajustar a vibração do Xbox: aviso de troca no controle todo, intensidade e frequência em cada efeito | Aceita (detalhes sugeridos aguardam o teste no jogo) |
+| [0036](0036-aba-de-treino-com-avisos-em-audio.md) | Aba de treino com avisos em áudio, dicas da pista e recordes | Aceita em parte (o que o dono não respondeu segue como sugestão) |
 
 ## Como escrever um novo ADR
 

@@ -8,8 +8,11 @@ using ForzaPaddock.App.Screens;
 using ForzaPaddock.App.Speedo;
 using ForzaPaddock.Core.Catalog;
 using ForzaPaddock.Core.Delta;
+using ForzaPaddock.Core.Dynamics;
 using ForzaPaddock.Core.Garage;
+using ForzaPaddock.Core.Hud;
 using ForzaPaddock.Core.Presets;
+using ForzaPaddock.Core.Races;
 using ForzaPaddock.Core.Screens;
 using ForzaPaddock.Core.Speedo;
 using ForzaPaddock.Core.Telemetry;
@@ -49,6 +52,12 @@ namespace ForzaPaddock.App.Overlay
         private bool _obsSpeedo, _obsDelta;
         private readonly Dictionary<BoxPlacement, OverlayWindow> _windows = new Dictionary<BoxPlacement, OverlayWindow>();
         private readonly Lazy<Frame> _sample = new Lazy<Frame>(SampleFrame);
+        // The controller is read only while a controller box that needs it can be drawn (2026-12-12, PadWanted).
+        private readonly PadReaderHold _padReader = new PadReaderHold();
+        private long _padNeededAt = long.MinValue / 2;
+
+        /// <summary>How long the controller is still read once no box can draw it: a pause, a lap line or a quick look away never stops and starts it.</summary>
+        private const long PadLingerMs = 5000;
         private Preset? _preset;
         private bool _loaded;
         private bool _editing;
@@ -120,6 +129,8 @@ namespace ForzaPaddock.App.Overlay
         {
             public CarInfo Info = new CarInfo();
             public DateTime At;
+            /// <summary>The garage's links when it was made: a car just learned shows at once.</summary>
+            public int Links;
         }
 
         private volatile CarEntry? _car;
@@ -132,8 +143,9 @@ namespace ForzaPaddock.App.Overlay
         private CarInfo? CarInfoFor(int ordinal)
         {
             var entry = _car;
-            var stale = entry == null || entry.Info.Ordinal != ordinal || (DateTime.UtcNow - entry.At).TotalSeconds > 5;
             var garage = Garage;
+            var stale = entry == null || entry.Info.Ordinal != ordinal || (DateTime.UtcNow - entry.At).TotalSeconds > 5
+                || (garage != null && entry.Links != garage.LinksVersion);
             if (stale && garage != null && System.Threading.Interlocked.Exchange(ref _carBusy, 1) == 0)
             {
                 var catalog = _catalog?.Catalog;
@@ -142,7 +154,8 @@ namespace ForzaPaddock.App.Overlay
                     try
                     {
                         if (catalog != null && garage.View().Ordinals.CarOf(ordinal) == null) garage.LearnFromSave(catalog);
-                        _car = new CarEntry { Info = CarInfo.Build(ordinal, garage.View(), catalog), At = DateTime.UtcNow };
+                        var links = garage.LinksVersion;
+                        _car = new CarEntry { Info = CarInfo.Build(ordinal, garage.View(), catalog), At = DateTime.UtcNow, Links = links };
                     }
                     finally
                     {
@@ -194,6 +207,9 @@ namespace ForzaPaddock.App.Overlay
             }
         }
 
+        /// <summary>The owner's sheet mode is on (ADR-0033): the screen is read in the menus, boxes or not.</summary>
+        public bool SheetReading { get; set; }
+
         private OverlayWindow? _notice;
         private readonly Timer _noticeTimer = new Timer { Interval = 2500 };
 
@@ -201,7 +217,10 @@ namespace ForzaPaddock.App.Overlay
         /// A short notice over the game for 2.5 s (recording laps started or stopped by the keys), so the
         /// player knows without leaving the game.
         /// </summary>
-        public void Notice(string text, bool on)
+        public void Notice(string text, bool on) => Notice(text, on ? Color.FromArgb(0xff, 0x4d, 0x4d) : Color.FromArgb(0x9a, 0xa1, 0xa9));
+
+        /// <summary>The same notice with a dot of any colour (the owner's sheet mode: lime when it went well, amber when not).</summary>
+        public void Notice(string text, Color dotColour)
         {
             if (_notice == null)
             {
@@ -221,7 +240,7 @@ namespace ForzaPaddock.App.Overlay
             {
                 BoxBackground.Paint(g, new RectangleF(0f, 0f, r.Width, r.Height), BoxStyle.Standard());
                 var dot = r.Height * 0.3f;
-                using (var b = new SolidBrush(on ? Color.FromArgb(0xff, 0x4d, 0x4d) : Color.FromArgb(0x9a, 0xa1, 0xa9)))
+                using (var b = new SolidBrush(dotColour))
                     g.FillEllipse(b, r.Height * 0.45f, (r.Height - dot) / 2f, dot, dot);
                 using (var font = new Font("Segoe UI Semibold", r.Height * 0.34f, FontStyle.Regular, GraphicsUnit.Pixel))
                 using (var format = new StringFormat { LineAlignment = StringAlignment.Center, Trimming = StringTrimming.EllipsisCharacter, FormatFlags = StringFormatFlags.NoWrap })
@@ -292,6 +311,11 @@ namespace ForzaPaddock.App.Overlay
         private void Place(BoxPlacement b, OverlayWindow w)
         {
             var screen = _game.ScreenBounds;
+            // The shape the box keeps while the player drags its corner, the same SizeOn gives it.
+            w.KeepAspect = b.KindValue == BoxKind.Speedometer && _speedo != null ? _speedo.Current.Aspect
+                         : b.KindValue == BoxKind.Delta && _deltaBar != null ? _deltaBar.Design.Aspect
+                         : (float?)null;
+            w.MinWidth = b.KindValue == BoxKind.Delta && _deltaBar != null ? (int)Math.Round(screen.Width * DeltaMinWidth) : 0;
             var size = SizeOn(b, screen.Size);
             var bounds = new Rectangle(
                 screen.Left + (int)Math.Round(b.X * screen.Width),
@@ -301,26 +325,35 @@ namespace ForzaPaddock.App.Overlay
             if (w.Bounds != bounds) w.Bounds = bounds;
         }
 
+        /// <summary>
+        /// Keeps where the player left the box, read from Windows itself, and puts the box exactly there at
+        /// once (kept on the screen, at its design's shape), so what the player sees while editing is what
+        /// stays when editing ends.
+        /// </summary>
         private void Remember(BoxPlacement b, OverlayWindow w)
         {
             var screen = _game.ScreenBounds;
-            b.X = (w.Left - screen.Left) / (double)screen.Width;
-            b.Y = (w.Top - screen.Top) / (double)screen.Height;
-            b.Width = w.Width / (double)screen.Width;
-            b.Height = w.Height / (double)screen.Height;
+            var at = w.ScreenRect;
+            b.X = (at.Left - screen.Left) / (double)screen.Width;
+            b.Y = (at.Top - screen.Top) / (double)screen.Height;
+            b.Width = at.Width / (double)screen.Width;
+            b.Height = at.Height / (double)screen.Height;
             b.Clamp();
+            Place(b, w);
             Moved?.Invoke(this, EventArgs.Empty);
         }
 
         /// <summary>A box's name in the OBS links: "delta", "speedometer", "tyres"…</summary>
         internal static string ObsId(BoxKind kind) => kind.ToString().ToLowerInvariant();
 
-        /// <summary>The whole box's opacity of a kind of box (the speedometer has no box style).</summary>
+        /// <summary>
+        /// The whole box's opacity of a kind of box: the delta bar's own, a box's own (2026-12-08) or the
+        /// shared one; the speedometer is whole unless given its own.
+        /// </summary>
         private double BoxOpacity(BoxKind kind)
         {
-            if (kind == BoxKind.Speedometer) return 1.0;
-            var style = kind == BoxKind.Delta && _deltaBar != null ? _deltaBar.Design.Box : BoxStyle;
-            return style.WindowAlpha / 255.0;
+            if (kind == BoxKind.Delta && _deltaBar != null) return _deltaBar.Design.Box.WindowAlpha / 255.0;
+            return BoxStyle.WindowAlphaOf(kind) / 255.0;
         }
 
         /// <summary>Where every box of the preset sits, as fractions of the OBS canvas.</summary>
@@ -374,6 +407,27 @@ namespace ForzaPaddock.App.Overlay
             obs.Publish(ObsId(kind), picture);
         }
 
+        /// <summary>
+        /// Whether the controller is read now (2026-12-12): only while a box of the preset needs it
+        /// (<see cref="PadBoxes.ReadsController"/>, the Inputs tab's rule too) and can be drawn: while placing
+        /// the boxes, or with the game sending and the box on the screen (the game in front when that is asked)
+        /// or watched in OBS. The boxes show only while driving, but the reading starts with the game's packets,
+        /// so the controller is known before the car moves and the Auto look does not change at the start; it
+        /// goes on <see cref="PadLingerMs"/> after.
+        /// </summary>
+        private bool PadWanted(Frame frame, bool gameOk, ObsServer? obs)
+        {
+            if ((!_loaded && !_editing) || _preset == null) return false;
+            var player = _preset.Find(BoxKind.Pad) != null && PadBoxes.ReadsController(BoxKind.Pad, Options);
+            var ghost = _preset.Find(BoxKind.GhostPad) != null && PadBoxes.ReadsController(BoxKind.GhostPad, Options);
+            if (!player && !ghost) return false;
+            var now = _clock.ElapsedMilliseconds;
+            var drawn = _editing || (frame.Fresh && ((OnScreen && gameOk)
+                                                     || (obs != null && ((player && obs.Watched(ObsId(BoxKind.Pad))) || (ghost && obs.Watched(ObsId(BoxKind.GhostPad)))))));
+            if (drawn) _padNeededAt = now;
+            return now - _padNeededAt < PadLingerMs;
+        }
+
         private void Tick()
         {
             // The ghost marks on the speedometers and pedals follow the radar's reference (ADR-0029).
@@ -383,7 +437,12 @@ namespace ForzaPaddock.App.Overlay
             if (obs != null && _ticks % 15 == 0) obs.SetLayout(ObsLayout());
             if (_windows.Count == 0)
             {
-                _screens?.Want(null);
+                _padReader.Want(false);
+                if (Races != null) Races.Logging = false;
+                _hub.HudRace = null;
+                _hudSlot = 0;
+                // The owner's sheet mode reads the tune screens even with no box (ADR-0033).
+                _screens?.Want(SheetReading && !_hub.DemoOn && _game.InFront && !_hub.Snapshot().Driving ? _game.ScreenBounds : (Rectangle?)null);
                 return;
             }
             var frame = _hub.Snapshot();
@@ -393,26 +452,45 @@ namespace ForzaPaddock.App.Overlay
             BoxPainter.Editing = _editing;
             if (_deltaBar != null) BoxPainter.DeltaLook = _deltaBar.Design;
             var gameOk = !OnlyWithGameInFront || _hub.DemoOn || _game.InFront;
-            // The championship follows the races even while the box is hidden (ADR-0030).
+            _padReader.Want(PadWanted(frame, gameOk, obs));
+            // The championship follows the races even while the box is hidden (ADR-0030), and only with
+            // the races box in the layout (item 7: the screen is read only with that box).
             var racesBox = _loaded && Races != null && _preset?.Find(BoxKind.Races) != null;
+            if (Races != null) Races.Logging = racesBox;
             if (racesBox)
             {
                 Races!.Packet(frame.Fresh ? frame.Packet : null);
                 frame.Races = Races.Board(_hub.LastCar(), Options);
             }
+            // The HUD boxes take the race's laps and kind from it (2026-12-10): the Data Out has no lap
+            // count. Without the races box there is none, and the laps box shows "2/–". They read it from
+            // the next packet on (a tick late at most).
+            _hub.HudRace = HudRaceOf(racesBox ? frame.Races?.View : null, frame);
             // The screen is read only when a context box could show: in the menus, the game in front. The
             // championship's sign-up shows over the world with the car standing: read then too.
             var tunesReading = !frame.Driving && _preset?.Find(BoxKind.Tunes) != null;
-            var readScreen = _loaded && !_editing && !_hub.DemoOn && _game.InFront && (tunesReading || (racesBox && frame.Standing));
+            // The car box names the car picked on a car list (2026-12-12): its menus are read too.
+            var carReading = !frame.Driving && _preset?.Find(BoxKind.Car) != null;
+            var sheetReading = SheetReading && !frame.Driving && !_editing && !_hub.DemoOn && _game.InFront;
+            var readScreen = sheetReading || (_loaded && !_editing && !_hub.DemoOn && _game.InFront && (tunesReading || carReading || (racesBox && frame.Standing)));
             // The game is read behind the boxes only for the tunes and notes, whose cards a box can cover.
             // The races box lives beside the game's lists: it is only blanked out, never left out of the
             // captures, or it blinks in Moonlight and OBS (owner, 2026-12-04).
             var shown = _windows
                 .Where(p => p.Value.Visible)
-                .Select(p => new OwnBox(p.Value.Bounds, p.Value.Handle, tunesReading && p.Key.KindValue != BoxKind.Races))
+                .Select(p => new OwnBox(p.Value.Bounds, p.Value.Handle, (tunesReading || sheetReading) && p.Key.KindValue != BoxKind.Races))
                 .ToList();
             _screens?.Want(readScreen ? _game.ScreenBounds : (Rectangle?)null, shown);
-            frame.Screen = readScreen ? _screens?.State : null;
+            if (racesBox)
+            {
+                var ocr = _screens != null && _screens.Available;
+                Races!.Reading(readScreen && ocr, !ocr ? "no Windows OCR" : !_game.InFront ? "game not in front" : _editing ? "placing the boxes"
+                    : _hub.DemoOn ? "test without the game" : "car moving or race on");
+            }
+            frame.Screen = readScreen && _loaded ? _screens?.State : null;
+            // A new car number after a car list, or the car moving after the menus: the screen reading learns
+            // which car it is (ADR-0025, item 5; 2026-12-12).
+            if (frame.Fresh && frame.Packet != null && frame.Packet.HasCar) _screens?.Packet(frame.Packet);
             if (frame.Packet != null && frame.Packet.HasCar && _preset?.Find(BoxKind.Car) != null) frame.Car = CarInfoFor(frame.Packet.CarOrdinal);
             var keepOnTop = ++_ticks % 30 == 0;
             _round++;
@@ -479,11 +557,15 @@ namespace ForzaPaddock.App.Overlay
                 var data = _editing && !frame.Driving ? _sample.Value : frame;
                 if (_editing && (kind == BoxKind.Tunes || kind == BoxKind.CarNotes)) data.Screen = SampleScreen(_catalog?.Catalog);
                 if (_editing && kind == BoxKind.Races) data.Races = Screens.RacesWatch.Sample(Races?.Routes, Options);
+                // While placing the boxes the drift angle shows whatever its option, never faded out.
+                if (_editing && kind == BoxKind.Drift) data.Drift = ShownAlways(data.Drift, Options);
+                // And the controller boxes move: the controller when it is read, else a made-up round of every button.
+                if (_editing && PadBoxes.Is(kind)) PadBoxes.Fill(data, frame, frame.Driving, kind, Options, _clock.ElapsedMilliseconds / 1000.0);
                 var style = BoxStyle;
                 if (show)
                 {
                     if (!_editing) Place(pair.Key, window);
-                    window.Alpha = style.WindowAlpha;
+                    window.Alpha = style.WindowAlphaOf(kind);
                     window.Render((g, r) =>
                     {
                         BoxPainter.Paint(kind, g, r, data, style);
@@ -501,7 +583,12 @@ namespace ForzaPaddock.App.Overlay
         /// <summary>
         /// How many ticks (about 31 ms each) between two pictures of a box. Drawing costs the same whether
         /// the box changed or not (owner, 2026-11-29: the game lost frames with the app on), and the car,
-        /// its tunes and its notes change only now and then, the tyres and the slip warning slowly.
+        /// its tunes and its notes change only now and then, the tyres and the slip warning slowly. Of the
+        /// HUD boxes (2026-12-10), the lap count and the position change only now and then (their bar and
+        /// distance left move slowly), the clocks at 16 a second; the compass turns with the car, at every
+        /// tick. Of the car's dynamics (2026-12-11), the drift angle and the G-force dot move fast, at every
+        /// tick; the suspension's bars and lines at 16 a second. The controller boxes (2026-12-12) follow the
+        /// fingers, at every tick.
         /// </summary>
         internal static int EveryTicks(BoxKind kind)
         {
@@ -511,13 +598,56 @@ namespace ForzaPaddock.App.Overlay
                 case BoxKind.Tunes:
                 case BoxKind.CarNotes:
                 case BoxKind.Races:
+                case BoxKind.Laps:
+                case BoxKind.Position:
                     return 4;
                 case BoxKind.Tyres:
                 case BoxKind.Slip:
+                case BoxKind.Times:
+                case BoxKind.Suspension:
                     return 2;
                 default:
                     return 1;
             }
+        }
+
+        // The championship's race the HUD boxes count (its number), or 0.
+        private int _hudSlot;
+        private HudRace? _hudRace;
+
+        /// <summary>
+        /// The laps and the kind of the championship's race being driven, for the HUD boxes (2026-12-10):
+        /// its race "now", taken when a race starts and held until the next one starts. Like the
+        /// championship tracker, any timed event while the championship lasts is taken for its race "now".
+        /// Null when there is no championship or its race is not known.
+        /// </summary>
+        /// <remarks>
+        /// A race starts (a new race or a restart) when the lap clock runs with the race clock still under
+        /// <see cref="LapTracker.RestartClock"/>. At any other moment the race taken is kept: the tracker
+        /// makes the next race "now" a little before the finish line, and after 20 s of a pause through the
+        /// menus mid-race (<see cref="ChampionshipTracker.StoppedEnds"/>); the lap clock is off at every lap
+        /// line and through that pause, and the race clock goes on from where it was when the race resumes.
+        /// </remarks>
+        private HudRace? HudRaceOf(ChampionshipView? view, Frame frame)
+        {
+            if (view == null)
+            {
+                _hudSlot = 0;
+                return null;
+            }
+            var starting = frame.Fresh && frame.Delta.InEvent && frame.Packet != null && frame.Packet.CurrentRaceTime < LapTracker.RestartClock;
+            var slot = _hudSlot > 0 ? view.Slots.FirstOrDefault(s => s.Number == _hudSlot) : null;
+            if (slot == null || starting)
+            {
+                slot = view.Now;
+                _hudSlot = slot?.Number ?? 0;
+            }
+            if (slot == null) return null;
+            // A route not matched and no laps read: neither its kind nor its laps are known.
+            var circuit = slot.Route != null || slot.Laps.HasValue ? slot.IsCircuit : (bool?)null;
+            var laps = circuit == true ? slot.Laps : null;
+            if (_hudRace == null || _hudRace.TotalLaps != laps || _hudRace.Circuit != circuit) _hudRace = new HudRace(laps, circuit);
+            return _hudRace;
         }
 
         /// <summary>The placement of a kind of box in the preset, or null.</summary>
@@ -560,7 +690,8 @@ namespace ForzaPaddock.App.Overlay
             if (onScreen)
             {
                 _speedoDrawn = key;
-                window!.Render((g, r) =>
+                window!.Alpha = BoxStyle.WindowAlphaOf(BoxKind.Speedometer);
+                window.Render((g, r) =>
                 {
                     SpeedoPainter.Paint(g, r, design, shown, time, units);
                     if (_editing) BoxPainter.PaintEditing(BoxKind.Speedometer, g, r);
@@ -626,11 +757,11 @@ namespace ForzaPaddock.App.Overlay
 
         private static string Signature(SpeedoDesign d, SpeedoReading r, double time, SpeedoUnits u)
         {
-            var moving = r.SinceGearChange < 0.3f || (r.MaxRpm > 0f && r.Rpm >= r.MaxRpm * d.redline * 0.98f);
+            var moving = r.SinceGearChange < 0.3f || (r.MaxRpm > 0f && r.Rpm >= SpeedoMath.RedFrom(r) * 0.98f);
             var clock = d.Clock == SpeedoClock.Real ? DateTime.Now.Minute : d.Clock == SpeedoClock.Off ? 0 : (int)((d.Clock == SpeedoClock.RaceTime ? r.RaceTime : r.LapTime) * 10f);
             return string.Join("|", (int)(r.Rpm / 4f), (int)(r.Speed * 36f), r.Gear, r.Tc, r.Abs, r.Stab, (int)(r.Throttle * 30f), (int)(r.Brake * 30f),
                                (int)(r.Power / 2000f), (int)(r.Boost * 10f), (int)(r.RpmRate / 500f), moving ? (int)(time * 60.0) : 0, clock, u.Mph, u.Power,
-                               GhostKey(d.showGhost ? r.Ghost : null), SpeedoPainter.GhostColour.ToArgb(),
+                               GhostKey(d.showGhost ? r.Ghost : null), SpeedoPainter.GhostColour.ToArgb(), (int)SpeedoMath.RedFrom(r),
                                System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(d));
         }
 
@@ -667,7 +798,7 @@ namespace ForzaPaddock.App.Overlay
             var first = source!.TunesFor(car.id)[0];
             var applied = new SavedTune { Folder = "sample", Ordinal = 1, Name = first.name, Creator = first.tunerName, WrittenAt = DateTime.Now };
             var ordinals = new CarOrdinals();
-            ordinals.Learn(1, car.id);
+            ordinals.Choose(1, car.id);
             var notes = new CarNotes();
             var note = notes.Edit(car.id);
             note.text = T.Get("notes.sampleCar");
@@ -675,30 +806,58 @@ namespace ForzaPaddock.App.Overlay
             return ScreenContext.Build(info, source, new GarageView(new[] { applied }, ordinals, notes, saveFound: true));
         }
 
+        /// <summary>
+        /// The made-up event's race, as the championship would give it (three laps), counted in metres like
+        /// <see cref="SyntheticDrive"/>, so the HUD boxes read "2/3" and the distance left in the samples.
+        /// </summary>
+        internal static readonly HudRace SampleRace = new HudRace(3, true, SyntheticDrive.LapLength);
+
+        /// <summary>
+        /// The drift reading as the box draws it with its "always" option: while placing the boxes and in the
+        /// tab's example the box shows even between drifts, and its minimal look does not fade away. The
+        /// threshold is the option's, so the made-up frames (whose session keeps the default) follow the
+        /// slider too: the grey zone, the tinted ticks and the readout's colour.
+        /// </summary>
+        internal static DriftReading ShownAlways(DriftReading drift, BoxOptions? options)
+        {
+            var threshold = (float)Math.Max(BoxOptions.MinDriftThreshold, Math.Min(BoxOptions.MaxDriftThreshold, options?.driftThreshold ?? (int)DriftTracker.DefaultThreshold));
+            if (drift.Show == DriftShow.Always && drift.Threshold == threshold) return drift;
+            var copy = drift.Clone();
+            copy.Show = DriftShow.Always;
+            copy.Threshold = threshold;
+            return copy;
+        }
+
+        /// <summary>
+        /// A made-up car and tune, for the Car box while editing, in its tab's example and in the pictures
+        /// (the tune's name in the app's language).
+        /// </summary>
+        internal static CarInfo SampleCar(int ordinal) => new CarInfo
+        {
+            Ordinal = ordinal,
+            Name = "1987 FIAT Panda",
+            TuneName = T.Get("car.sampleTune"),
+            TuneCreator = T.Get("car.sampleTuner"),
+            TuneCode = "123 456 789",
+            TuneListed = true,
+            SaveFound = true,
+        };
+
         /// <summary>A moment of a made-up lap, so boxes have something to show while editing without the game.</summary>
         internal static Frame SampleFrame()
         {
-            var session = new TelemetrySession();
+            var session = new TelemetrySession { HudRace = SampleRace };
             long now = 0;
             Frame? pick = null;
-            foreach (var p in SyntheticDrive.Event(2, paceGain: 0.02f))
+            // Three laps (two until 2026-12-10, the same moment of the second lap: only the HUD boxes see the third).
+            foreach (var p in SyntheticDrive.Event(3, paceGain: 0.02f))
             {
                 now += 16;
                 session.Update(p, now);
                 if (p.LapNumber == 1 && p.DistanceTraveled % 942f > 310f && p.DistanceTraveled % 942f < 330f)
                 {
                     pick = session.Snapshot(now);
-                    // A made-up car and tune, for the box while editing and in the pictures.
-                    pick.Car = new CarInfo
-                    {
-                        Ordinal = p.CarOrdinal,
-                        Name = "1987 FIAT Panda",
-                        TuneName = "Rally de terra",
-                        TuneCreator = T.Get("car.sampleTuner"),
-                        TuneCode = "123 456 789",
-                        TuneListed = true,
-                        SaveFound = true,
-                    };
+                    pick.Car = SampleCar(p.CarOrdinal);
                     break;
                 }
             }
@@ -707,6 +866,7 @@ namespace ForzaPaddock.App.Overlay
 
         public void Dispose()
         {
+            _padReader.Want(false);
             _timer.Dispose();
             _fast.Dispose();
             foreach (var w in _windows.Values) w.Dispose();

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
 using ForzaPaddock.App.Speedo;
@@ -25,22 +24,27 @@ namespace ForzaPaddock.App.Ui
         /// <param name="style">The style shown (read each time: it can be replaced).</param>
         /// <param name="changed">Called after each change.</param>
         /// <param name="add">Puts a row where it belongs.</param>
-        public BoxStyleRows(Func<BoxStyle> style, Action changed, Func<Control, Control> add)
+        /// <param name="backgroundOpacity">
+        /// Show the background's opacity. The standard boxes have it on each overlay's own page since
+        /// 2026-12-08 (<see cref="OwnOpacityRows"/>); the delta bar keeps it here, with the rest of its box.
+        /// </param>
+        public BoxStyleRows(Func<BoxStyle> style, Action changed, Func<Control, Control> add, bool backgroundOpacity = true)
         {
             _style = style;
             _changed = changed;
             _add = add;
             Choice("boxstyle.fill", Enum.GetNames(typeof(BoxFill)).Select(n => (n, T.Get("boxstyle.fill." + n))), s => s.fill, (s, v) => s.fill = v);
             Slider("boxstyle.boxOpacity", BoxStyle.MinBoxOpacity * 100f, 100, 1, s => s.boxOpacity * 100f, (s, v) => s.boxOpacity = v / 100f,
-                   v => v.ToString("0", CultureInfo.CurrentCulture) + "%", null);
-            Slider("boxstyle.opacity", 0, 100, 1, s => s.opacity * 100f, (s, v) => s.opacity = v / 100f, v => v.ToString("0", CultureInfo.CurrentCulture) + "%", s => s.Fill != BoxFill.None);
+                   v => v.ToString("0", T.Culture) + "%", null);
+            if (backgroundOpacity)
+                Slider("boxstyle.opacity", 0, 100, 1, s => s.opacity * 100f, (s, v) => s.opacity = v / 100f, v => v.ToString("0", T.Culture) + "%", s => s.Fill != BoxFill.None);
             Colour("boxstyle.colour", s => s.colour, (s, v) => s.colour = v, s => s.Fill == BoxFill.Box);
             Check("boxstyle.border", s => s.border, (s, v) => s.border = v, s => s.Fill == BoxFill.Box);
-            Slider("boxstyle.borderWidth", 0.5f, 6f, 0.5f, s => s.borderWidth, (s, v) => s.borderWidth = v, v => v.ToString("0.#", CultureInfo.CurrentCulture) + " px",
+            Slider("boxstyle.borderWidth", 0.5f, 6f, 0.5f, s => s.borderWidth, (s, v) => s.borderWidth = v, v => v.ToString("0.#", T.Culture) + " px",
                    s => s.Fill == BoxFill.Box && s.border);
             Colour("boxstyle.borderColour", s => s.borderColour, (s, v) => s.borderColour = v, s => s.Fill == BoxFill.Box && s.border);
             Check("boxstyle.stripe", s => s.stripe, (s, v) => s.stripe = v, s => s.Fill == BoxFill.Box);
-            Slider("boxstyle.corner", 0, 12, 1, s => s.corner, (s, v) => s.corner = v, v => v.ToString("0", CultureInfo.CurrentCulture) + " px", s => s.Fill == BoxFill.Box);
+            Slider("boxstyle.corner", 0, 12, 1, s => s.corner, (s, v) => s.corner = v, v => v.ToString("0", T.Culture) + " px", s => s.Fill == BoxFill.Box);
         }
 
         /// <summary>Shows the style's values in every row.</summary>

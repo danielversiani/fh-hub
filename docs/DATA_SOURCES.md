@@ -87,9 +87,10 @@ fhstats não é planilha: a amostra guarda os dados já extraídos da página (`
 
 ### `forza-paddock`: recomendações do próprio site
 - **URL:** https://docs.google.com/spreadsheets/d/1Lh2bk_Qy4ePUZK9ZR4W3aTvBEbOklDTl4bw7zCBIppI (do dono; link aberto só para leitura desde 2026-11-14, para a sincronização ler sem login).
-- **Formato:** uma aba por classe × piso ("S1 800 - Road", "A 700 - CC"). O site lê **todas** as abas nesse formato, inclusive novas. Colunas usadas: Manufacturer, Model/Car, Tuner, Tune Name, Drivetrain, Tyre Compound, Date Created, Sharecode, Difficulty.
+- **Formato:** uma aba por classe × piso ("S1 800 - Road", "A 700 - CC"). O site lê **todas** as abas nesse formato, inclusive novas. Colunas usadas: Manufacturer, Model/Car, Tuner, Tune Name, Drivetrain, Tyre Compound, Date Created, Sharecode, Difficulty. As abas também têm as colunas Power, Weight e Suspension, que o site não lê.
 - **Regras** ([ADR-0020](adr/0020-recomendacoes-do-forza-paddock.md)):
   - linha sem "Date Created" fica de fora;
+  - linha sem "Difficulty" fica de fora (desde 2026-12-08, [ADR-0033](adr/0033-preencher-a-planilha-pelo-app.md));
   - o ano do modelo pode vir com dois dígitos ("22 Valkyrie AMR Pro" = 2022);
   - a data é dia/mês/ano.
 - **"10 R8 V10 PLUS"** (2010) é o R8 V10 Plus de 2016, o único no jogo: apelido em `data/manual/car-aliases.yaml`.

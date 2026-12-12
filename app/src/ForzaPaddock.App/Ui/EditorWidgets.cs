@@ -157,7 +157,7 @@ namespace ForzaPaddock.App.Ui
             _min = min;
             _max = max;
             _step = step;
-            _format = format ?? (v => v.ToString("0", CultureInfo.CurrentCulture));
+            _format = format ?? (v => v.ToString("0", T.Culture));
             _value = min;
             Cursor = Cursors.Hand;
         }
@@ -506,7 +506,7 @@ namespace ForzaPaddock.App.Ui
             using (var p = new Pen(Theme.Border)) g.DrawLine(p, 0, Theme.S(4), Width, Theme.S(4));
             TextRenderer.DrawText(g, _open ? "" : "", Theme.Icon(8f), new Rectangle(0, Theme.S(4), Theme.S(16), Height - Theme.S(4)), Theme.Accent,
                                   TextFormatFlags.VerticalCenter | TextFormatFlags.HorizontalCenter | TextFormatFlags.NoPadding);
-            TextRenderer.DrawText(g, Text.ToUpper(CultureInfo.CurrentCulture), Theme.Eyebrow, new Rectangle(Theme.S(22), Theme.S(4), Width - Theme.S(22), Height - Theme.S(4)),
+            TextRenderer.DrawText(g, Text.ToUpper(T.Culture), Theme.Eyebrow, new Rectangle(Theme.S(22), Theme.S(4), Width - Theme.S(22), Height - Theme.S(4)),
                                   _open ? Theme.Accent : Theme.Text, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
         }
     }

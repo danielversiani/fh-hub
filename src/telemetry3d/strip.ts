@@ -38,7 +38,7 @@ const TEXT = {
   },
   en: {
     none: 'Pick readings in "2D channels" to see them here while the lap plays.',
-    old: 'not recorded in this lap (the app records it since 3 Dec)',
+    old: 'not recorded in this lap (the app has recorded it since 3 Dec)',
   },
 } as const;
 

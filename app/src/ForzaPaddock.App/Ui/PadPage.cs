@@ -115,7 +115,7 @@ namespace ForzaPaddock.App.Ui
             else ShowLive();
         }
 
-        private static string Percent(float v) => v.ToString("0", CultureInfo.CurrentCulture) + "%";
+        private static string Percent(float v) => v.ToString("0", T.Culture) + "%";
 
         /// <summary>"Test on change": plays this effect once the player stops moving its settings.</summary>
         private void TryLater(FeelEffect effect)
@@ -288,7 +288,7 @@ namespace ForzaPaddock.App.Ui
                 Show();
             }
 
-            private static string Hz(float v) => v.ToString("0", CultureInfo.CurrentCulture) + " Hz";
+            private static string Hz(float v) => v.ToString("0", T.Culture) + " Hz";
 
             private void Changed(Action change)
             {

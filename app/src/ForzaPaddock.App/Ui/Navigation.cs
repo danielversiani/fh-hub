@@ -180,8 +180,12 @@ namespace ForzaPaddock.App.Ui
             Invalidate();
         }
 
-        /// <summary>Each tab: 92 px, narrower when the window cannot hold them all (the overlays have ten).</summary>
-        private int ItemWidth => Math.Max(Theme.S(56), Math.Min(Theme.S(92), (_room - Theme.S(12) - ShadowOffset) / Math.Max(1, _items.Count)));
+        /// <summary>
+        /// Each tab: 92 px, narrower when the window cannot hold them all. The overlays have thirteen since the
+        /// Dynamics tab (2026-12-11): at the narrowest window each gets about 48 px (54 px with the twelve of
+        /// 2026-12-10), so the bar keeps its margins; the longer names end in "…" there.
+        /// </summary>
+        private int ItemWidth => Math.Max(Theme.S(46), Math.Min(Theme.S(92), (_room - Theme.S(12) - ShadowOffset) / Math.Max(1, _items.Count)));
 
         private int ShadowOffset => Theme.Shadows ? Theme.S(4) : 0;
 

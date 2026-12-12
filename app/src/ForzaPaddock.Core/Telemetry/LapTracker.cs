@@ -31,6 +31,15 @@ namespace ForzaPaddock.Core.Telemetry
         [DataMember(Order = 10)] public float Power;
         /// <summary>PSI (negative = vacuum).</summary>
         [DataMember(Order = 11)] public float Boost;
+        /// <summary>
+        /// -1 (full left) to 1 (full right), for the ghost's controller box (the owner, 2026-12-12). Null on
+        /// points recorded before it, so "not recorded" is told from "straight": the file leaves it out then.
+        /// </summary>
+        [DataMember(Order = 12, EmitDefaultValue = false)] public float? Steer;
+        /// <summary>0–1. Left out of the file at 0 (most of a lap): before 2026-12-12 it reads 0 too, and <see cref="HasInputs"/> tells.</summary>
+        [DataMember(Order = 13, EmitDefaultValue = false)] public float Clutch;
+        /// <summary>0–1; left out at 0, as <see cref="Clutch"/>.</summary>
+        [DataMember(Order = 14, EmitDefaultValue = false)] public float Handbrake;
 
         public LapSample(float d, float t, float x, float z)
         {
@@ -51,14 +60,24 @@ namespace ForzaPaddock.Core.Telemetry
             Brake = Round(p.Brake01, 3);
             Power = Round(p.Power, 0);
             Boost = Round(p.Boost, 2);
+            Steer = Round(p.Steer01, 3);
+            Clutch = Round(p.Clutch01, 2);
+            Handbrake = Round(p.HandBrake01, 2);
         }
 
         /// <summary>Recorded with what the car did (an engine always turns, so 0 rpm means an older point).</summary>
         public bool HasChannels => Rpm > 0f;
 
+        /// <summary>Recorded with the steering, clutch and handbrake (since 2026-12-12; imported laps when their file has the steering).</summary>
+        public bool HasInputs => Steer.HasValue;
+
         /// <summary>The same car values at another place and clock (where a lap closes at the line).</summary>
         public LapSample Moved(float d, float t, float x, float z) =>
-            new LapSample(d, t, x, z) { Speed = Speed, Rpm = Rpm, Gear = Gear, Throttle = Throttle, Brake = Brake, Power = Power, Boost = Boost };
+            new LapSample(d, t, x, z)
+            {
+                Speed = Speed, Rpm = Rpm, Gear = Gear, Throttle = Throttle, Brake = Brake, Power = Power, Boost = Boost,
+                Steer = Steer, Clutch = Clutch, Handbrake = Handbrake,
+            };
 
         // Rounded so the files stay small (the JSON writes the shortest exact number).
         private static float Round(float v, int digits) => (float)Math.Round(v, digits);
@@ -77,6 +96,13 @@ namespace ForzaPaddock.Core.Telemetry
         /// <summary>Watts.</summary>
         public float Power;
         public float Boost;
+        /// <summary>-1..1 (left negative); 0 when not <see cref="HasInputs"/>.</summary>
+        public float Steer;
+        /// <summary>0..1 (0 when not recorded).</summary>
+        public float Clutch;
+        public float Handbrake;
+        /// <summary>Both points around the place had the steering (laps recorded since 2026-12-12, or imported with it).</summary>
+        public bool HasInputs;
     }
 
     /// <summary>
@@ -152,46 +178,70 @@ namespace ForzaPaddock.Core.Telemetry
         /// <summary>Some point was kept before the car values (2026-12-04).</summary>
         public bool LacksChannels => Samples.Exists(p => !p.HasChannels);
 
+        /// <summary>Some point was kept before the steering, clutch and handbrake (2026-12-12).</summary>
+        public bool LacksInputs => Samples.Exists(p => !p.HasInputs);
+
         /// <summary>
-        /// Gives the points kept before the car values those of the same lap's recording (LABS ›
-        /// Voltas), so a best lap from before still shows the ghost marks. False when the recording is
-        /// another lap (car, class, kind or time differ) or gave nothing.
+        /// Gives the points kept before the car values (or, since 2026-12-12, before the steering, clutch and
+        /// handbrake) those of the same lap's recording (LABS › Voltas), so a best lap from before still
+        /// shows the ghost marks and the ghost's controller. False when the recording is another lap (car,
+        /// class, kind or time differ) or gave nothing.
         /// </summary>
         public bool FillFrom(RecordedLap lap)
         {
-            if (Samples.Count == 0 || !LacksChannels || lap.IsLap != IsLap || Math.Abs(lap.Time - Time) > 0.002f) return false;
+            if (Samples.Count == 0 || !(LacksChannels || LacksInputs) || lap.IsLap != IsLap || Math.Abs(lap.Time - Time) > 0.002f) return false;
             if (CarKey != lap.CarOrdinal.ToString(CultureInfo.InvariantCulture) + "/" + lap.CarClass.ToString(CultureInfo.InvariantCulture)) return false;
             var source = SharedLap.Reference(lap, "");
             if (source.Samples.Count < 2 || !source.Samples[0].HasChannels) return false;
             var filled = 0;
             foreach (var p in Samples)
             {
-                if (p.HasChannels) continue;
+                if (p.HasChannels && p.HasInputs) continue;
                 // The recording's first row can come a fraction after this lap's first point.
                 var g = source.GhostAt(Math.Max(p.D, source.Samples[0].D));
                 if (!g.HasValue) continue;
-                p.Speed = g.Value.Speed;
-                p.Rpm = g.Value.Rpm;
-                p.Gear = g.Value.Gear;
-                p.Throttle = g.Value.Throttle;
-                p.Brake = g.Value.Brake;
-                p.Power = g.Value.Power;
-                p.Boost = g.Value.Boost;
-                filled++;
+                var changed = false;
+                if (!p.HasChannels)
+                {
+                    p.Speed = g.Value.Speed;
+                    p.Rpm = g.Value.Rpm;
+                    p.Gear = g.Value.Gear;
+                    p.Throttle = g.Value.Throttle;
+                    p.Brake = g.Value.Brake;
+                    p.Power = g.Value.Power;
+                    p.Boost = g.Value.Boost;
+                    changed = true;
+                }
+                if (!p.HasInputs && g.Value.HasInputs)
+                {
+                    p.Steer = (float)Math.Round(g.Value.Steer, 3);
+                    p.Clutch = (float)Math.Round(g.Value.Clutch, 2);
+                    p.Handbrake = (float)Math.Round(g.Value.Handbrake, 2);
+                    changed = true;
+                }
+                if (changed) filled++;
             }
             return filled > 0;
         }
 
-        private static GhostValues Values(LapSample a, LapSample b, float f) => new GhostValues
+        private static GhostValues Values(LapSample a, LapSample b, float f)
         {
-            Speed = a.Speed + (b.Speed - a.Speed) * f,
-            Rpm = a.Rpm + (b.Rpm - a.Rpm) * f,
-            Gear = f < 0.5f ? a.Gear : b.Gear,
-            Throttle = a.Throttle + (b.Throttle - a.Throttle) * f,
-            Brake = a.Brake + (b.Brake - a.Brake) * f,
-            Power = a.Power + (b.Power - a.Power) * f,
-            Boost = a.Boost + (b.Boost - a.Boost) * f,
-        };
+            var inputs = a.HasInputs && b.HasInputs;
+            return new GhostValues
+            {
+                Speed = a.Speed + (b.Speed - a.Speed) * f,
+                Rpm = a.Rpm + (b.Rpm - a.Rpm) * f,
+                Gear = f < 0.5f ? a.Gear : b.Gear,
+                Throttle = a.Throttle + (b.Throttle - a.Throttle) * f,
+                Brake = a.Brake + (b.Brake - a.Brake) * f,
+                Power = a.Power + (b.Power - a.Power) * f,
+                Boost = a.Boost + (b.Boost - a.Boost) * f,
+                Steer = inputs ? a.Steer!.Value + (b.Steer!.Value - a.Steer.Value) * f : 0f,
+                Clutch = inputs ? a.Clutch + (b.Clutch - a.Clutch) * f : 0f,
+                Handbrake = inputs ? a.Handbrake + (b.Handbrake - a.Handbrake) * f : 0f,
+                HasInputs = inputs,
+            };
+        }
 
         /// <summary>
         /// Where the lap was (its distance) when its clock read <paramref name="t"/>: the ghost's place.
@@ -335,7 +385,7 @@ namespace ForzaPaddock.Core.Telemetry
         public bool LastWasBest;
         /// <summary>
         /// The gap here to each kind of reference, or null when there is none on this path yet: this car's
-        /// best ever (the same as <see cref="Delta"/>), the best of any car, this car's best since the app
+        /// best ever (the same as <see cref="Delta"/>), the best of any car of its class (since 2026-12-08), this car's best since the app
         /// opened, this car's last finished lap or run, and a lap another player exported (since
         /// 2026-12-04: of this car's class when there is one, else the fastest).
         /// </summary>
@@ -355,6 +405,63 @@ namespace ForzaPaddock.Core.Telemetry
         public LapReference? MapRoute;
         /// <summary>On a route not driven before: this lap's path so far, for the minimap to draw as it grows.</summary>
         public IReadOnlyList<LapSample>? DrivenPath;
+        /// <summary>
+        /// A rewind took the car back during this lap (the clock went back with the car where the lap
+        /// was then; the game flags such a lap, "REWIND USED").
+        /// </summary>
+        public bool LapRewound;
+        /// <summary>The last finished lap had such a rewind.</summary>
+        public bool LastRewound;
+
+        /// <summary>
+        /// A whole lap (circuit) or a whole run (sprint: one that reached the finish) of this route among
+        /// the references here, for the route's length; null while none is known. Not <see cref="MapRoute"/>
+        /// alone: an event that ends midway stores the part driven as a short run (the owner's recording
+        /// of 2026-11-27, a car put back on the road), and that is not the route's length.
+        /// </summary>
+        public LapReference? WholeRoute
+        {
+            get
+            {
+                LapReference? run = null;
+                foreach (var r in RouteCandidates())
+                {
+                    if (r == null || r.Samples.Count < 2 || r.Distance <= 0f) continue;
+                    if (r.IsLap) return r;
+                    if (run == null && r.Distance >= LapTracker.RouteDone) run = r;
+                }
+                return run;
+            }
+        }
+
+        /// <summary>
+        /// <see cref="WholeRoute"/>'s length in DistanceTraveled units, or null. A run counts from its go, on
+        /// the grid a little behind the start line.
+        /// </summary>
+        public float? RouteLength => WholeRoute?.Distance;
+
+        /// <summary><see cref="WholeRoute"/>'s length in metres along its path, or null.</summary>
+        public float? RouteMetres
+        {
+            get
+            {
+                var route = WholeRoute;
+                if (route == null) return null;
+                var metres = route.MetresAt(route.Distance);
+                return metres > 0f ? metres : (float?)null;
+            }
+        }
+
+        private IEnumerable<LapReference?> RouteCandidates()
+        {
+            yield return MapRoute;
+            yield return Session?.Source;
+            yield return Previous?.Source;
+            yield return CarBest?.Source;
+            yield return AnyCar?.Source;
+            yield return Imported?.Source;
+            foreach (var g in Chosen) yield return g.Source;
+        }
     }
 
     /// <summary>The gap to one reference at this point of the lap.</summary>
@@ -457,6 +564,8 @@ namespace ForzaPaddock.Core.Telemetry
         private bool _lapFinishedInEvent;
         private float? _lastLapTime;
         private bool _lastWasBest;
+        /// <summary>The last finished lap had a rewind (for the HUD's flag on it).</summary>
+        private bool _lastRewound;
         private float _freeRoamMetres;
         private int _offPackets;
         /// <summary>A line crossed with the lap clock stopped: the lap it started, and where.</summary>
@@ -581,6 +690,7 @@ namespace ForzaPaddock.Core.Telemetry
                 _lapFinishedInEvent = false;
                 _lastLapTime = null;
                 _lastWasBest = false;
+                _lastRewound = false;
                 _previous = null;
                 // Joined midway (the app started during the lap): no reference from this part.
                 _segment = new Segment(p, complete: clock < RestartClock);
@@ -594,7 +704,9 @@ namespace ForzaPaddock.Core.Telemetry
             var reference = Match(s, d, p.PositionX, p.PositionZ);
             var refTime = reference?.TimeAt(d);
             var carBest = Gap(reference, d, clock);
-            var anyCar = Gap(MatchIn(_references, s, d, p.PositionX, p.PositionZ, anyCar: true), d, clock);
+            // "Any car" is any car of this car's class (the owner, 2026-12-08: a lap in another class
+            // says nothing about this one).
+            var anyCar = Gap(MatchIn(_references, s, d, p.PositionX, p.PositionZ, anyCar: true, carClass: ClassOf(s.CarKey)), d, clock);
             var session = Gap(MatchIn(_session, s, d, p.PositionX, p.PositionZ, anyCar: false), d, clock);
             var previous = Gap(MatchIn(_latest, s, d, p.PositionX, p.PositionZ, anyCar: false), d, clock);
             var imported = Gap(MatchImported(s, d, p.PositionX, p.PositionZ), d, clock);
@@ -627,6 +739,8 @@ namespace ForzaPaddock.Core.Telemetry
                 Sectors = sectors,
                 MapRoute = mapRoute,
                 DrivenPath = mapRoute == null ? s.Snapshot() : null,
+                LapRewound = s.Rewound,
+                LastRewound = _lastRewound,
             };
         }
 
@@ -781,6 +895,7 @@ namespace ForzaPaddock.Core.Telemetry
             seg.CloseAtLine(p.DistanceTraveled - seg.Anchor, lapTime, p.PositionX, p.PositionZ);
             _lastWasBest = Finish(seg, lapTime, isLap: true);
             _lastLapTime = lapTime;
+            _lastRewound = seg.Rewound;
             _lapFinishedInEvent = true;
             _previous = seg;
             if (next)
@@ -1068,6 +1183,8 @@ namespace ForzaPaddock.Core.Telemetry
             public float Anchor { get; private set; }
             /// <summary>Joined midway and found on this reference.</summary>
             public LapReference? Locked { get; private set; }
+            /// <summary>A rewind took the car back during this lap (<see cref="RewindTo"/> said so).</summary>
+            public bool Rewound;
             /// <summary>Where and when the last packet put the car.</summary>
             public bool HasLast;
             public float LastD, LastT, LastX, LastZ;
@@ -1162,6 +1279,7 @@ namespace ForzaPaddock.Core.Telemetry
                 }
                 if (!Near(x, z, p.PositionX, p.PositionZ, RewindMatch)) return false;
                 Anchor = p.DistanceTraveled - d;
+                Rewound = true;
                 return true;
             }
 

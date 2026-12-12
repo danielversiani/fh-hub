@@ -26,6 +26,8 @@ namespace ForzaPaddock.App
         public static string Diagnostics => Path.Combine(Root, "diagnostics");
         public static string Speedometers => Path.Combine(Root, "speedometers");
         public static string Engines => Path.Combine(Root, "engines.json");
+        /// <summary>The G-force radar's records per car (its peaks, envelope and driving time).</summary>
+        public static string GForce => Path.Combine(Root, "gforce.json");
 
         /// <summary>Machine-local, not roaming: the 3D view's browser data and its loader DLL.</summary>
         public static readonly string Local =
@@ -53,9 +55,11 @@ namespace ForzaPaddock.App
         [DataMember(Order = 12)] public string PowerUnit = "cv";
         /// <summary>60 or 30 pictures a second.</summary>
         [DataMember(Order = 13)] public int SpeedoFps = 60;
-        [DataMember(Order = 14)] public int TcSensitivity = 50;
-        [DataMember(Order = 15)] public int AbsSensitivity = 50;
-        [DataMember(Order = 16)] public int StabSensitivity = 50;
+        // 0–100 each, 50 = the thresholds as measured (LightThresholds). Since 2026-12-12 the app starts at TC 0,
+        // ABS 100 and STAB 0 (the owner: "Deixar o padrão de configuração dos assists assim"); 50, 50, 50 before.
+        [DataMember(Order = 14)] public int TcSensitivity = 0;
+        [DataMember(Order = 15)] public int AbsSensitivity = 100;
+        [DataMember(Order = 16)] public int StabSensitivity = 0;
         /// <summary>Cars with their own sensitivity, by the game's car number.</summary>
         [DataMember(Order = 17)] public List<CarSensitivity> CarSensitivities = new List<CarSensitivity>();
 
@@ -120,6 +124,20 @@ namespace ForzaPaddock.App
         /// <summary>The laps chosen as ghosts, each for its own track, in the order chosen (LABS › Voltas; ADR-0029, stage 3).</summary>
         [DataMember(Order = 40)] public List<ForzaPaddock.Core.Delta.GhostPick>? Ghosts = new List<ForzaPaddock.Core.Delta.GhostPick>();
 
+        // The owner's sheet mode (ADR-0033). Kept by every edition, so that opening another one does not
+        // wipe them; only ForzaPaddockDono.exe uses them.
+        /// <summary>The Apps Script's web app address ("https://script.google.com/macros/s/…/exec").</summary>
+        [DataMember(Order = 41)] public string SheetUrl = "";
+        /// <summary>The secret the script checks: made by the app, pasted into the script with it, never in the repository.</summary>
+        [DataMember(Order = 42)] public string SheetToken = "";
+        [DataMember(Order = 43)] public string SheetHotkey = "Ctrl+Alt+P";
+
+        /// <summary>
+        /// The lights' general sensitivity has had the 2026-12-12 defaults put in once (<see cref="NewLightDefaults"/>):
+        /// a player who sets 50, 50, 50 after that keeps it. A new file starts with them already.
+        /// </summary>
+        [DataMember(Order = 44)] public bool LightDefaultsMoved = true;
+
         /// <summary>
         /// The reader does not run the initialisers above: without this, an older file (without the
         /// speedometer's options) would come back with 0 and empty texts.
@@ -130,6 +148,23 @@ namespace ForzaPaddock.App
             var fresh = new AppSettings();
             foreach (var field in typeof(AppSettings).GetFields(System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public))
                 field.SetValue(this, field.GetValue(fresh));
+            // A file without the mark is older than the new defaults.
+            LightDefaultsMoved = false;
+        }
+
+        /// <summary>
+        /// The old defaults (50, 50, 50, never moved) become the new ones (TC 0, ABS 100, STAB 0), once. Values the
+        /// player chose stay, and so do the cars' own.
+        /// </summary>
+        [OnDeserialized]
+        private void NewLightDefaults(StreamingContext context)
+        {
+            if (LightDefaultsMoved) return;
+            LightDefaultsMoved = true;
+            if (TcSensitivity != 50 || AbsSensitivity != 50 || StabSensitivity != 50) return;
+            TcSensitivity = 0;
+            AbsSensitivity = 100;
+            StabSensitivity = 0;
         }
 
         public static AppSettings Load()
@@ -142,14 +177,14 @@ namespace ForzaPaddock.App
         public void Save() => Paths.WriteText(Paths.Settings, Json.Write(this));
     }
 
-    /// <summary>The lights' sensitivity kept for one car (0–100 each, 50 = the default).</summary>
+    /// <summary>The lights' sensitivity kept for one car (0–100 each, 50 = the thresholds as measured; the general values' defaults here too).</summary>
     [DataContract]
     internal sealed class CarSensitivity
     {
         [DataMember(Order = 1)] public int Car;
-        [DataMember(Order = 2)] public int Tc = 50;
-        [DataMember(Order = 3)] public int Abs = 50;
-        [DataMember(Order = 4)] public int Stab = 50;
+        [DataMember(Order = 2)] public int Tc = 0;
+        [DataMember(Order = 3)] public int Abs = 100;
+        [DataMember(Order = 4)] public int Stab = 0;
     }
 
     /// <summary>The engine curves the speedometer learned, one file for all builds.</summary>
@@ -170,6 +205,40 @@ namespace ForzaPaddock.App
             catch (IOException)
             {
                 // A curve that could not be written is learned again next time.
+            }
+        }
+    }
+
+    /// <summary>
+    /// The G-force radar's records, one file for all cars (gforce.json): the tracker writes them every 30 s
+    /// while driving and at each change of car, and the app once more when it closes.
+    /// </summary>
+    internal sealed class FileGForceStore : ForzaPaddock.Core.Dynamics.IGForceStore
+    {
+        private readonly bool _saves;
+
+        /// <param name="saves">False for --preview: it reads the file but never writes it.</param>
+        public FileGForceStore(bool saves = true)
+        {
+            _saves = saves;
+        }
+
+        public ForzaPaddock.Core.Dynamics.GForceRecords? Load()
+        {
+            var text = Paths.ReadText(Paths.GForce);
+            return text == null ? null : Json.Read<ForzaPaddock.Core.Dynamics.GForceRecords>(text);
+        }
+
+        public void Save(ForzaPaddock.Core.Dynamics.GForceRecords records)
+        {
+            if (!_saves) return;
+            try
+            {
+                Paths.WriteText(Paths.GForce, Json.Write(records, indent: false));
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            {
+                // Records that could not be written are learned again while driving.
             }
         }
     }
@@ -209,6 +278,12 @@ namespace ForzaPaddock.App
             var file = FileOf(preset.Name);
             if (File.Exists(file)) File.Delete(file);
         }
+
+        /// <summary>
+        /// A file of this name is already there: one not loaded (unreadable, or renamed by hand so it holds
+        /// another preset's name) would be written over by a new preset of this name.
+        /// </summary>
+        public static bool FileTaken(string name) => File.Exists(FileOf(name));
 
         private static string FileOf(string name)
         {

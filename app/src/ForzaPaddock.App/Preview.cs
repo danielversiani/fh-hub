@@ -202,10 +202,35 @@ namespace ForzaPaddock.App
                 if (info.Kind == ScreenKind.Tunes) report.AppendLine("  tune read: " + info.TuneName + " · by " + info.TuneCreator);
                 report.AppendLine("  car found: " + (context.Car?.name ?? "-") + " · tunes: " + context.Tunes.Count + (context.Verdict != null ? " · verdict: " + context.Verdict.Match : ""));
                 var lines = ocr.Read(pixels, width, height);
+                // What the owner's sheet mode would take from this screen (ADR-0033).
+                if (info.Kind == ScreenKind.Tunes)
+                {
+                    var details = Core.Sheet.DetailsReader.Read(lines, height);
+                    var badge = Core.Sheet.DetailsReader.NewBadge(lines, width, height);
+                    var fromBadge = badge.HasValue ? Core.Sheet.DetailsReader.ClassAndPi(ocr.ReadPart(pixels, width, height, width * 4, badge.Value, 3f)) : null;
+                    var fromCard = highlight.HasValue ? Core.Sheet.DetailsReader.ClassAndPi(ocr.ReadPart(pixels, width, height, width * 4, highlight.Value)) : null;
+                    string Pi((string? Class, int Pi)? p) => p.HasValue ? (p.Value.Class ?? "?") + " " + p.Value.Pi : "-";
+                    report.AppendLine("  sheet: created " + (details.Created ?? "-") + " · power " + (details.Power ?? "-") + " · weight " + (details.Weight ?? "-")
+                        + " · suspension " + (details.Suspension ?? "-") + " · tyres " + (details.Tyres ?? "-") + " · drive " + (details.Drivetrain ?? "-")
+                        + " · badge " + Pi(fromBadge) + " · card " + Pi(fromCard)
+                        + " · surfaces " + string.Join("+", Core.Sheet.SheetRules.Surfaces(info.TuneName ?? "")));
+                }
+                if (Core.Sheet.ShareCodeReader.Title(lines) is Core.Screens.OcrLine codeTitle)
+                {
+                    var whole = Core.Sheet.ShareCodeReader.Read(lines, width, height);
+                    var part = Core.Sheet.ShareCodeReader.Code(ocr.ReadPart(pixels, width, height, width * 4, Core.Sheet.ShareCodeReader.Area(codeTitle, width, height)));
+                    report.AppendLine("  share code: " + (whole ?? "-") + " · read again: " + (part ?? "-"));
+                }
                 // Every line, with where it is: to write the rules of a new screen from a print.
                 if (Environment.GetEnvironmentVariable("FP_OCR_LINES") == "1")
+                {
                     foreach (var line in lines)
                         report.AppendLine("    | " + line.Text + " @" + (int)line.Box.X + "," + (int)line.Box.Y + " " + (int)line.Box.Width + "x" + (int)line.Box.Height);
+                    // The chosen card read again on its own, larger, as the app does when its name was missed.
+                    if (highlight.HasValue)
+                        foreach (var line in ocr.ReadPart(pixels, width, height, width * 4, highlight.Value))
+                            report.AppendLine("    card | " + line.Text + " @" + (int)line.Box.X + "," + (int)line.Box.Y + " " + (int)line.Box.Width + "x" + (int)line.Box.Height);
+                }
                 // A championship screen (ADR-0030): what was read, and the races box drawn over the print.
                 var race = Core.Races.RaceReader.Read(lines, width, height, names);
                 if (race != null && race.Kind == Core.Races.RaceScreenKind.SignUp && race.Header.HasValue)
@@ -269,7 +294,7 @@ namespace ForzaPaddock.App
                     Speedo.SpeedoPainter.Paint(g, RectangleF.Inflate(area, -16f, -16f), styles[i], reading, 0.0, units);
                     g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
                     using (var font = new Font("Segoe UI", 11f))
-                        g.DrawString(styles[i].name + " · " + styles[i].layout, font, Brushes.White, area.Left + 8f, area.Bottom + 4f);
+                        g.DrawString(Ui.Workbench.Shown(styles[i]) + " · " + styles[i].layout, font, Brushes.White, area.Left + 8f, area.Bottom + 4f);
                 }
                 sheet.Save(path, ImageFormat.Png);
             }
@@ -284,7 +309,9 @@ namespace ForzaPaddock.App
             var style = Core.Speedo.SpeedoStyles.BuiltIn.First(s => s.Layout == Core.Speedo.SpeedoLayout.Legacy);
             Core.Speedo.SpeedoReading At(float rpm, float trail, float kmh, int gear, float throttle, bool abs = false) => new Core.Speedo.SpeedoReading
             {
-                Rpm = rpm, TrailRpm = trail, MaxRpm = 8290f, IdleRpm = 900f, Speed = kmh / 3.6f, Gear = gear, Throttle = throttle, Abs = abs,
+                // The game sends 9,000 as the max of an engine that cuts near 8,300 and peaks near 7,500: red
+                // from the peak, as in the owner's prints of 2026-12-04.
+                Rpm = rpm, TrailRpm = trail, MaxRpm = 9000f, LimiterRpm = 8300f, RedRpm = 7490f, IdleRpm = 900f, Speed = kmh / 3.6f, Gear = gear, Throttle = throttle, Abs = abs,
                 CarOrdinal = 1,
             };
             var moments = new (string name, Core.Speedo.SpeedoReading reading, bool mph)[]
@@ -308,6 +335,387 @@ namespace ForzaPaddock.App
                     g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
                     using (var font = new Font("Segoe UI", 11f))
                         g.DrawString(moments[i].name, font, Brushes.White, area.Left + 8f, area.Bottom + 5f);
+                }
+                sheet.Save(path, ImageFormat.Png);
+            }
+        }
+
+        /// <summary>
+        /// <c>--preview-speedo &lt;folder&gt;</c>: only the speedometer's pictures (every style, Legacy with and
+        /// without its extras, the Painel), quicker than the whole <c>--preview</c>.
+        /// </summary>
+        public static void RenderSpeedo(string folder)
+        {
+            Directory.CreateDirectory(folder);
+            SpeedoSheet(Path.Combine(folder, "speedo-accelerating.png"), Core.Speedo.SpeedoDemo.At(6.8));
+            SpeedoSheet(Path.Combine(folder, "speedo-braking.png"), Core.Speedo.SpeedoDemo.At(8.4));
+            LegacySheet(Path.Combine(folder, "speedo-legacy.png"));
+            LegacyExtrasSheet(Path.Combine(folder, "speedo-legacy-extras.png"));
+            PanelSheet(Path.Combine(folder, "speedo-panel.png"));
+        }
+
+        /// <summary>How one controller look paints (<see cref="RenderPads"/>).</summary>
+        private delegate void PadPainter(Graphics g, RectangleF r, in Core.Pad.PadInputs v, PadColours c);
+
+        /// <summary>
+        /// The controller boxes' looks (2026-12-12), for <see cref="RenderPads"/>: the name in the files, the
+        /// controller its demo moments act out, and how it paints. A new look adds one line here.
+        /// </summary>
+        private static readonly (string name, Core.Pad.PadFamily family, PadPainter paint)[] PadLooks =
+        {
+            ("dualsense", Core.Pad.PadFamily.DualSense, BoxPainter.PadDualSense),
+            ("xbox", Core.Pad.PadFamily.Xbox, BoxPainter.PadXbox),
+        };
+
+        /// <summary>
+        /// <c>--preview-pads &lt;folder&gt;</c>: the controller looks drawn straight into pictures, never in a
+        /// window (nothing can take the focus from the game). Each look at rest, in a few demo moments, with
+        /// everything pressed in each glow, in lime, as the ghost and with no controller, at 480 × 270 and
+        /// 960 × 540: alone (see-through PNGs) and on sheets over a dark and a bright scene. timing.txt gets
+        /// the average time a paint takes.
+        /// </summary>
+        public static void RenderPads(string folder)
+        {
+            Directory.CreateDirectory(folder);
+            var timing = new StringBuilder();
+            timing.AppendLine("Average ms per paint (after the first, which builds the kept layer), " + Environment.ProcessorCount + " logical processors.");
+            foreach (var size in new[] { new Size(480, 270), new Size(960, 540) })
+                foreach (var (name, family, paint) in PadLooks)
+                {
+                    var moments = PadMoments(family);
+                    var tag = name + "-" + size.Width + "x" + size.Height;
+                    foreach (var (moment, v, c) in moments)
+                        using (var one = PadPicture(paint, size, v, c, null))
+                            one.Save(Path.Combine(folder, tag + "-" + moment + ".png"), ImageFormat.Png);
+                    foreach (var night in new[] { true, false })
+                        PadSheet(Path.Combine(folder, "sheet-" + tag + (night ? "-dark" : "-bright") + ".png"), paint, size, moments, night);
+                    timing.Append(tag).Append(':');
+                    foreach (var (moment, v, c) in moments)
+                        // demo-1.3: like driving (both triggers part-way, the sticks pushed, one button down).
+                        if (moment == "idle" || moment == "demo-1.3" || moment == "all-soft" || moment == "all-bloom" || moment == "ghost-1" || moment == "empty")
+                            timing.Append("  ").Append(moment).Append(' ').Append(PadTiming(paint, size, v, c).ToString("0.00", CultureInfo.InvariantCulture)).Append(" ms");
+                    timing.AppendLine();
+                }
+            PadMinimalPictures(folder, timing);
+            File.WriteAllText(Path.Combine(folder, "timing.txt"), timing.ToString());
+        }
+
+        /// <summary>
+        /// The minimal look (BoxPainter.PadMinimal.cs), through the boxes' own painter with their background:
+        /// the player's box with a DualSense and an Xbox (demo moments, everything pressed), with the game's
+        /// values, the ghost (also one recorded before 2026-12-12, without its steering, handbrake and clutch)
+        /// and empty in each case; at the default place's size on a 1080p and a 1440p screen, wide and small.
+        /// minimal-&lt;size&gt;-&lt;moment&gt;.png and a sheet per size over a dark and a bright scene; times in timing.txt.
+        /// </summary>
+        private static void PadMinimalPictures(string folder, StringBuilder timing)
+        {
+            var chosen = BoxPainter.Options;
+            var place = Preset.Placement(BoxKind.Pad);
+            var sizes = new[]
+            {
+                new Size((int)Math.Round(place.Width * 1920), (int)Math.Round(place.Height * 1080)),
+                new Size((int)Math.Round(place.Width * 2560), (int)Math.Round(place.Height * 1440)),
+                new Size(480, 160),
+                new Size(200, 120),
+            };
+            Core.Pad.PadInputs All(Core.Pad.PadFamily family)
+            {
+                var all = Core.Pad.PadDemo.At(0.0, family);
+                all.Buttons = (Core.Pad.PadButtons)0x1FFFF;
+                all.LeftTrigger = all.Brake = 0.7f;
+                all.RightTrigger = all.Throttle = 0.35f;
+                all.LeftX = all.Steer = -0.7f;
+                all.RightX = 0.6f;
+                all.RightY = -0.6f;
+                all.Handbrake = all.Clutch = 1f;
+                return all;
+            }
+            const string controller = nameof(Core.Pad.PadSourceChoice.Controller), game = nameof(Core.Pad.PadSourceChoice.Game);
+            var moments = new (string name, BoxKind kind, Core.Pad.PadInputs v, string source)[]
+            {
+                ("dualsense-demo", BoxKind.Pad, Core.Pad.PadDemo.At(1.3, Core.Pad.PadFamily.DualSense), controller),
+                ("dualsense-all", BoxKind.Pad, All(Core.Pad.PadFamily.DualSense), controller),
+                ("xbox-demo", BoxKind.Pad, Core.Pad.PadDemo.At(3.7, Core.Pad.PadFamily.Xbox), controller),
+                ("xbox-all", BoxKind.Pad, All(Core.Pad.PadFamily.Xbox), controller),
+                ("game", BoxKind.Pad, Core.Pad.PadInputs.FromGame(0.82f, 0f, -0.35f, 1f, 0f, 3, true, true, false, Core.Pad.PadSource.Game), game),
+                ("ghost", BoxKind.GhostPad, Core.Pad.PadDemo.Ghost(5.3), controller),
+                ("ghost-old", BoxKind.GhostPad, Core.Pad.PadInputs.FromGame(0.4f, 0.55f, 0f, 0f, 0f, 2, false, false, true, Core.Pad.PadSource.Ghost), controller),
+                ("empty", BoxKind.Pad, Core.Pad.PadInputs.Nothing, controller),
+                ("empty-game", BoxKind.Pad, Core.Pad.PadInputs.Nothing, game),
+                ("empty-ghost", BoxKind.GhostPad, Core.Pad.PadInputs.Nothing, controller),
+            };
+            Bitmap Picture(Size size, BoxKind kind, Core.Pad.PadInputs v, string source, bool? night)
+            {
+                BoxPainter.Options = new BoxOptions { padLook = nameof(Core.Pad.PadLook.Minimal), ghostPadLook = nameof(Core.Pad.PadLook.Minimal), padSource = source };
+                var picture = new Bitmap(size.Width, size.Height, PixelFormat.Format32bppPArgb);
+                using (var g = Graphics.FromImage(picture))
+                {
+                    if (night != null) DeltaBarPainter.Scene(g, new Rectangle(Point.Empty, size), night.Value);
+                    g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                    g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+                    var frame = kind == BoxKind.GhostPad ? new Frame { GhostPad = v } : new Frame { Pad = v };
+                    BoxPainter.Paint(kind, g, new Rectangle(Point.Empty, size), frame, BoxStyle.Standard());
+                }
+                return picture;
+            }
+            foreach (var size in sizes)
+            {
+                var tag = "minimal-" + size.Width + "x" + size.Height;
+                foreach (var (name, kind, v, source) in moments)
+                    using (var one = Picture(size, kind, v, source, null))
+                        one.Save(Path.Combine(folder, tag + "-" + name + ".png"), ImageFormat.Png);
+                // Both languages: the Portuguese words are the longer ones.
+                var portuguese = T.Portuguese;
+                foreach (var (night, language) in new[] { (true, "en"), (false, "en"), (true, "pt") })
+                {
+                    T.Use(language);
+                    const int columns = 4;
+                    var label = 22;
+                    var rows = (moments.Length + columns - 1) / columns;
+                    using (var sheet = new Bitmap(columns * (size.Width + 8) + 8, rows * (size.Height + label + 8) + 8, PixelFormat.Format32bppArgb))
+                    using (var g = Graphics.FromImage(sheet))
+                    using (var font = new Font("Segoe UI", 12f, FontStyle.Bold, GraphicsUnit.Pixel))
+                    {
+                        g.Clear(Color.FromArgb(24, 26, 30));
+                        for (var i = 0; i < moments.Length; i++)
+                        {
+                            var x = 8 + (i % columns) * (size.Width + 8);
+                            var y = 8 + (i / columns) * (size.Height + label + 8);
+                            using (var cell = Picture(size, moments[i].kind, moments[i].v, moments[i].source, night))
+                                g.DrawImage(cell, x, y, size.Width, size.Height);
+                            g.DrawString(moments[i].name, font, Brushes.White, x, y + size.Height + 3);
+                        }
+                        sheet.Save(Path.Combine(folder, "sheet-" + tag + (night ? "-dark" : "-bright") + (language == "pt" ? "-pt" : "") + ".png"), ImageFormat.Png);
+                    }
+                }
+                T.Use(portuguese ? "pt" : "en");
+                timing.Append(tag).Append(':');
+                foreach (var (name, kind, v, source) in moments)
+                {
+                    if (name != "xbox-all" && name != "game" && name != "ghost") continue;
+                    BoxPainter.Options = new BoxOptions { padLook = nameof(Core.Pad.PadLook.Minimal), ghostPadLook = nameof(Core.Pad.PadLook.Minimal), padSource = source };
+                    var frame = kind == BoxKind.GhostPad ? new Frame { GhostPad = v } : new Frame { Pad = v };
+                    using (var picture = new Bitmap(size.Width, size.Height, PixelFormat.Format32bppPArgb))
+                    using (var g = Graphics.FromImage(picture))
+                    {
+                        g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                        g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+                        var r = new Rectangle(Point.Empty, size);
+                        BoxPainter.Paint(kind, g, r, frame, BoxStyle.Standard());
+                        var clock = System.Diagnostics.Stopwatch.StartNew();
+                        for (var i = 0; i < 300; i++)
+                        {
+                            g.Clear(Color.Transparent);
+                            BoxPainter.Paint(kind, g, r, frame, BoxStyle.Standard());
+                        }
+                        timing.Append("  ").Append(name).Append(' ').Append((clock.Elapsed.TotalMilliseconds / 300).ToString("0.00", CultureInfo.InvariantCulture)).Append(" ms");
+                    }
+                }
+                timing.AppendLine();
+            }
+            BoxPainter.Options = chosen;
+        }
+
+        /// <summary>The moments every look is drawn in: a name for the file, the inputs and the colours.</summary>
+        private static List<(string name, Core.Pad.PadInputs v, PadColours c)> PadMoments(Core.Pad.PadFamily family)
+        {
+            var white = Color.White;
+            var lime = Color.FromArgb(0xb8, 0xe6, 0x00);
+            PadColours Colours(Core.Pad.PadGlow glow, bool ghost = false, string caption = "") => new PadColours(white, white, glow, ghost, caption);
+            var rest = Core.Pad.PadInputs.Nothing;
+            rest.Source = Core.Pad.PadSource.Controller;
+            rest.Family = family;
+            rest.HasSticks = rest.HasRightStick = rest.HasButtons = true;
+            // Everything down at once, like the HTML overlay's calibrate mode, the sticks pushed.
+            var all = rest;
+            all.Buttons = (Core.Pad.PadButtons)0x1FFFF;
+            all.LeftTrigger = 0.7f;
+            all.RightTrigger = 0.35f;
+            all.LeftX = -0.7f;
+            all.LeftY = 0.5f;
+            all.RightX = 0.6f;
+            all.RightY = -0.6f;
+            return new List<(string, Core.Pad.PadInputs, PadColours)>
+            {
+                ("idle", rest, Colours(Core.Pad.PadGlow.Soft)),
+                ("demo-0.2", Core.Pad.PadDemo.At(0.2, family), Colours(Core.Pad.PadGlow.Soft)),
+                ("demo-1.3", Core.Pad.PadDemo.At(1.3, family), Colours(Core.Pad.PadGlow.Soft)),
+                ("demo-3.7", Core.Pad.PadDemo.At(3.7, family), Colours(Core.Pad.PadGlow.Soft)),
+                ("demo-5.4", Core.Pad.PadDemo.At(5.4, family), Colours(Core.Pad.PadGlow.Soft)),
+                ("all-soft", all, Colours(Core.Pad.PadGlow.Soft)),
+                ("all-neon", all, Colours(Core.Pad.PadGlow.Neon)),
+                ("all-bloom", all, Colours(Core.Pad.PadGlow.Bloom)),
+                ("all-lime", all, new PadColours(lime, lime, Core.Pad.PadGlow.Neon, false, "")),
+                ("ghost-1", Core.Pad.PadDemo.Ghost(1.0), Colours(Core.Pad.PadGlow.Soft, ghost: true)),
+                ("ghost-5.3", Core.Pad.PadDemo.Ghost(5.3), Colours(Core.Pad.PadGlow.Soft, ghost: true)),
+                // The caption is the box's own text in the app; a fixed one is enough for the pictures.
+                ("empty", Core.Pad.PadInputs.Nothing, Colours(Core.Pad.PadGlow.Soft, caption: "SEM CONTROLE")),
+            };
+        }
+
+        /// <summary>One controller box as the overlay paints it (a see-through picture), over a scene when <paramref name="night"/> is given.</summary>
+        private static Bitmap PadPicture(PadPainter paint, Size size, Core.Pad.PadInputs v, PadColours c, bool? night)
+        {
+            var picture = new Bitmap(size.Width, size.Height, PixelFormat.Format32bppPArgb);
+            using (var g = Graphics.FromImage(picture))
+            {
+                if (night != null) DeltaBarPainter.Scene(g, new Rectangle(Point.Empty, size), night.Value);
+                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+                paint(g, new RectangleF(0f, 0f, size.Width, size.Height), v, c);
+            }
+            return picture;
+        }
+
+        /// <summary>A look's moments on one sheet, four a row, each over the scene with its name under it.</summary>
+        private static void PadSheet(string path, PadPainter paint, Size size, List<(string name, Core.Pad.PadInputs v, PadColours c)> moments, bool night)
+        {
+            const int columns = 4;
+            var label = 22;
+            var rows = (moments.Count + columns - 1) / columns;
+            using (var sheet = new Bitmap(columns * (size.Width + 8) + 8, rows * (size.Height + label + 8) + 8, PixelFormat.Format32bppArgb))
+            using (var g = Graphics.FromImage(sheet))
+            using (var font = new Font("Segoe UI", 12f, FontStyle.Bold, GraphicsUnit.Pixel))
+            {
+                g.Clear(Color.FromArgb(24, 26, 30));
+                for (var i = 0; i < moments.Count; i++)
+                {
+                    var x = 8 + (i % columns) * (size.Width + 8);
+                    var y = 8 + (i / columns) * (size.Height + label + 8);
+                    using (var cell = PadPicture(paint, size, moments[i].v, moments[i].c, night))
+                        g.DrawImage(cell, x, y, size.Width, size.Height);
+                    g.DrawString(moments[i].name, font, Brushes.White, x, y + size.Height + 3);
+                }
+                sheet.Save(path, ImageFormat.Png);
+            }
+        }
+
+        /// <summary>The average time one paint takes (ms), into the overlay's kind of picture, after a first paint that builds the kept layer.</summary>
+        private static double PadTiming(PadPainter paint, Size size, Core.Pad.PadInputs v, PadColours c)
+        {
+            const int paints = 300;
+            using (var picture = new Bitmap(size.Width, size.Height, PixelFormat.Format32bppPArgb))
+            using (var g = Graphics.FromImage(picture))
+            {
+                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+                var r = new RectangleF(0f, 0f, size.Width, size.Height);
+                g.Clear(Color.Transparent);
+                paint(g, r, v, c);
+                var clock = System.Diagnostics.Stopwatch.StartNew();
+                for (var i = 0; i < paints; i++)
+                {
+                    g.Clear(Color.Transparent);
+                    paint(g, r, v, c);
+                }
+                return clock.Elapsed.TotalMilliseconds / paints;
+            }
+        }
+
+        /// <summary>A moment for the Legacy extras and the Painel: a turbo car that cuts at 8,250 rpm (9,000 for the game), its curve learned.</summary>
+        private static Core.Speedo.SpeedoReading Moment(float rpm, float kmh, int gear, float throttle, float brake, float boost, float latG, float longG,
+                                                        bool abs = false, bool tc = false, int stab = 0, bool down = false, bool ghost = false)
+        {
+            var r = new Core.Speedo.SpeedoReading
+            {
+                Rpm = rpm, TrailRpm = rpm - (throttle > 0.5f ? 260f : -320f), MaxRpm = 9000f, LimiterRpm = 8250f, RedRpm = 7400f, IdleRpm = 900f, Speed = kmh / 3.6f, Gear = gear,
+                Throttle = throttle, Brake = brake, Abs = abs, Tc = tc, Stab = stab, ShiftDown = down, Boost = boost, TrailBoost = boost - 1.2f,
+                Power = 352000f * Math.Max(0.05f, rpm / 7400f) * (throttle > 0.1f ? 1f : 0.1f), PeakPower = 352000f, MaxBoost = 17.4f,
+                ShiftRpm = 7650f, ZoneStartRpm = 5900f, LatG = latG, LongG = longG, LapTime = 71.4f, CarOrdinal = 1,
+                GTrail = new[] { latG * 0.92f, longG * 0.9f, latG * 0.8f, longG * 0.75f, latG * 0.65f, longG * 0.6f },
+            };
+            r.TrailPower = r.Power * 0.94f;
+            if (ghost)
+                r.Ghost = new GhostValues { Rpm = rpm + 420f, Speed = (kmh + 6f) / 3.6f, Gear = gear, Throttle = 1f, Brake = 0f, Power = r.Power, Boost = boost };
+            return r;
+        }
+
+        /// <summary>
+        /// Legacy's extras (the owner's request of 2026-12-07): the two styles that use them at four moments,
+        /// then each piece on its own.
+        /// </summary>
+        private static void LegacyExtrasSheet(string path)
+        {
+            var coroa = Core.Speedo.SpeedoStyles.BuiltIn.First(s => s.name == "Legacy Coroa");
+            var instrumentos = Core.Speedo.SpeedoStyles.BuiltIn.First(s => s.name == "Legacy Instrumentos");
+            var plain = Core.Speedo.SpeedoStyles.BuiltIn.First(s => s.name == "Legacy");
+            Core.Speedo.SpeedoDesign With(Core.Speedo.SpeedoDesign from, string name, Action<Core.Speedo.SpeedoDesign> change)
+            {
+                var copy = from.Copy();
+                change(copy);
+                copy.name = name;
+                return copy;
+            }
+            var moments = new (string name, Core.Speedo.SpeedoReading reading)[]
+            {
+                ("3ª, 5.600 rpm, curva à direita", Moment(5600f, 118f, 3, 1f, 0f, 9.6f, 0.9f, 0.35f, tc: true)),
+                ("no ponto de troca", Moment(7700f, 162f, 3, 1f, 0f, 17.1f, 0.2f, 0.42f)),
+                ("freando, ABS, reduzir", Moment(3900f, 96f, 4, 0f, 0.85f, -6.5f, -0.3f, -1.25f, abs: true, stab: 1, down: true)),
+                ("com fantasma", Moment(6200f, 140f, 4, 1f, 0f, 13f, -0.6f, 0.3f, ghost: true)),
+            };
+            var pieces = new[]
+            {
+                With(plain, "pontos (Linha)", d => { d.showShiftLights = true; d.shiftLights = 10; }),
+                With(plain, "Coroa, cores clássicas", d => { d.showShiftLights = true; d.shiftLights = 15; d.lightShape = "Crown"; }),
+                With(plain, "Barra, cores do desenho, das pontas", d => { d.showShiftLights = true; d.shiftLights = 15; d.lightShape = "Straight"; d.lightColours = "Design"; d.lightsFromEnds = true; }),
+                With(plain, "mostradores: potência + G", d => { d.dialTop = "Power"; d.dialBottom = "GForce"; }),
+                With(plain, "só turbo embaixo", d => { d.dialBottom = "Boost"; }),
+                With(plain, "TC e STAB no anel, pedais, setas", d => { d.ringChips = true; d.showPedals = true; d.gearChevrons = true; d.showTc = true; d.showAbs = true; }),
+            };
+            const int tile = 420;
+            var rows = new List<(Core.Speedo.SpeedoDesign design, string name, Core.Speedo.SpeedoReading reading)>();
+            foreach (var style in new[] { coroa, instrumentos })
+                foreach (var (name, reading) in moments)
+                    rows.Add((style, Ui.Workbench.Shown(style) + " · " + name, reading));
+            foreach (var d in pieces) rows.Add((d, d.name, moments[1].reading));
+            const int columns = 4;
+            var count = (rows.Count + columns - 1) / columns;
+            using (var sheet = new Bitmap(tile * columns, (tile + 30) * count, PixelFormat.Format32bppArgb))
+            using (var g = Graphics.FromImage(sheet))
+            {
+                g.Clear(Color.FromArgb(0x0d, 0x0f, 0x10));
+                for (var i = 0; i < rows.Count; i++)
+                {
+                    var area = new RectangleF(i % columns * tile, i / columns * (tile + 30), tile, tile);
+                    Speedo.SpeedoPainter.Backdrop(g, RectangleF.Inflate(area, -4f, -4f));
+                    Speedo.SpeedoPainter.Paint(g, RectangleF.Inflate(area, -12f, -12f), rows[i].design, rows[i].reading, 0.0, new Speedo.SpeedoUnits());
+                    g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+                    using (var font = new Font("Segoe UI", 10f))
+                        g.DrawString(rows[i].name, font, Brushes.White, area.Left + 8f, area.Bottom + 5f);
+                }
+                sheet.Save(path, ImageFormat.Png);
+            }
+        }
+
+        /// <summary>The Painel at five moments, wide as it sits at the bottom of the screen; then without its hood.</summary>
+        private static void PanelSheet(string path)
+        {
+            var style = Core.Speedo.SpeedoStyles.BuiltIn.First(s => s.Layout == Core.Speedo.SpeedoLayout.Panel);
+            var bare = style.Copy();
+            bare.plate = false;
+            bare.showShiftArrow = false;
+            var moments = new (string name, Core.Speedo.SpeedoDesign design, Core.Speedo.SpeedoReading reading)[]
+            {
+                ("3ª, 5.600 rpm (TC)", style, Moment(5600f, 118f, 3, 1f, 0f, 9.6f, 0.9f, 0.35f, tc: true)),
+                ("no ponto de troca: luzes cheias, borboleta +", style, Moment(7700f, 162f, 3, 1f, 0f, 17.1f, 0.2f, 0.42f)),
+                ("freando com ABS: borboleta − (reduzir)", style, Moment(3900f, 96f, 4, 0f, 0.85f, -6.5f, -0.3f, -1.25f, abs: true, stab: 1, down: true)),
+                ("com fantasma", style, Moment(6200f, 140f, 4, 1f, 0f, 13f, -0.6f, 0.3f, ghost: true)),
+                ("sem capô nem borboletas", bare, Moment(6800f, 150f, 4, 1f, 0f, 14.2f, 0.1f, 0.3f)),
+            };
+            const int width = 1400;
+            var height = (int)Math.Round(width * style.Aspect);
+            using (var sheet = new Bitmap(width, (height + 34) * moments.Length, PixelFormat.Format32bppArgb))
+            using (var g = Graphics.FromImage(sheet))
+            {
+                g.Clear(Color.FromArgb(0x0d, 0x0f, 0x10));
+                for (var i = 0; i < moments.Length; i++)
+                {
+                    var area = new RectangleF(0f, i * (height + 34), width, height);
+                    Speedo.SpeedoPainter.Backdrop(g, area);
+                    Speedo.SpeedoPainter.Paint(g, area, moments[i].design, moments[i].reading, 0.0, new Speedo.SpeedoUnits());
+                    g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+                    using (var font = new Font("Segoe UI", 11f))
+                        g.DrawString(moments[i].name, font, Brushes.White, 8f, area.Bottom + 6f);
                 }
                 sheet.Save(path, ImageFormat.Png);
             }
@@ -489,6 +897,254 @@ namespace ForzaPaddock.App
         }
 
         /// <summary>
+        /// The boxes that stand in for the game's HUD (2026-12-10): each alone at its size in the HUD preset
+        /// on a 1080p screen, in each look or model it has (box-laps.png, box-laps-legacy.png…), and the
+        /// whole HUD preset with the minimap and the speedometer over a dark and a bright sky, in the app's
+        /// look and in the game's (hud-preset.png, hud-preset-bright.png, hud-preset-legacy.png,
+        /// hud-preset-legacy-bright.png).
+        /// </summary>
+        private static void HudSheets(string folder, Frame frame)
+        {
+            var screen = new Size(1920, 1080);
+            var preset = Preset.Hud("preview");
+            Rectangle At(BoxPlacement b) => new Rectangle((int)(b.X * screen.Width), (int)(b.Y * screen.Height),
+                                                          (int)(b.Width * screen.Width), (int)(b.Height * screen.Height));
+            Bitmap Draw(BoxKind kind, Size size)
+            {
+                var box = new Bitmap(size.Width, size.Height, PixelFormat.Format32bppArgb);
+                using (var g = Graphics.FromImage(box))
+                {
+                    g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                    g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+                    BoxPainter.Paint(kind, g, new Rectangle(Point.Empty, size), frame);
+                }
+                return box;
+            }
+            const string legacy = nameof(HudLook.Legacy);
+            var alone = new (BoxKind kind, string suffix, Action<BoxOptions> set)[]
+            {
+                (BoxKind.Laps, "", o => { }),
+                (BoxKind.Laps, "-legacy", o => o.lapsLook = legacy),
+                (BoxKind.Times, "", o => { }),
+                (BoxKind.Times, "-legacy", o => o.timesLook = legacy),
+                (BoxKind.Position, "", o => { }),
+                (BoxKind.Position, "-legacy", o => o.positionLook = legacy),
+                (BoxKind.Compass, "", o => { }),
+                (BoxKind.Compass, "-ring", o => o.compassModel = nameof(CompassModel.Ring)),
+            };
+            foreach (var (kind, suffix, set) in alone)
+            {
+                var options = new BoxOptions();
+                set(options);
+                BoxPainter.Options = options;
+                using (var box = Draw(kind, At(preset.Find(kind)!).Size))
+                    box.Save(Path.Combine(folder, "box-" + kind.ToString().ToLowerInvariant() + suffix + ".png"), ImageFormat.Png);
+            }
+            // The whole preset, as over a 1080p game: legible over a dark and a bright sky (like the delta bar's "Céu claro").
+            foreach (var game in new[] { false, true })
+                foreach (var bright in new[] { false, true })
+                {
+                    var options = new BoxOptions();
+                    if (game) options.lapsLook = options.timesLook = options.positionLook = legacy;
+                    BoxPainter.Options = options;
+                    using (var all = new Bitmap(screen.Width, screen.Height, PixelFormat.Format32bppArgb))
+                    using (var g = Graphics.FromImage(all))
+                    {
+                        var area = new Rectangle(Point.Empty, screen);
+                        if (bright) DeltaBarPainter.Scene(g, area, night: false);
+                        else
+                            using (var sky = new System.Drawing.Drawing2D.LinearGradientBrush(area, Color.FromArgb(70, 95, 120), Color.FromArgb(40, 45, 40), 90f))
+                                g.FillRectangle(sky, area);
+                        g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                        g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+                        foreach (var b in preset.Boxes)
+                        {
+                            var kind = b.KindValue!.Value;
+                            // The upcoming races box (it gives the laps box its total) shows only between the
+                            // races, standing: never in this moment of a race.
+                            if (kind == BoxKind.Races) continue;
+                            var r = At(b);
+                            if (kind == BoxKind.Speedometer)
+                            {
+                                // Its height follows its design, as over the game; in the game's look, the Legacy style.
+                                var style = game ? Core.Speedo.SpeedoStyles.BuiltIn.First(s => s.Layout == Core.Speedo.SpeedoLayout.Legacy) : Core.Speedo.SpeedoStyles.BuiltIn[0];
+                                Speedo.SpeedoPainter.Paint(g, new RectangleF(r.X, r.Y, r.Width, r.Width * style.Aspect), style, Core.Speedo.SpeedoDemo.At(6.8), 0.0, new Speedo.SpeedoUnits());
+                                continue;
+                            }
+                            using (var box = Draw(kind, r.Size)) g.DrawImage(box, r.Location);
+                        }
+                        all.Save(Path.Combine(folder, "hud-preset" + (game ? "-legacy" : "") + (bright ? "-bright" : "") + ".png"), ImageFormat.Png);
+                    }
+                }
+            BoxPainter.Options = new BoxOptions();
+        }
+
+        /// <summary>
+        /// The car's dynamics (2026-12-11): each box alone in each look, at its default size on a 1080p screen
+        /// (box-drift-ruler.png and its -above, -left, -right and -hidden places, box-drift-minimal.png,
+        /// box-gforce-classic.png, box-gforce-minimal.png, box-suspension-bars.png, box-suspension-trace.png;
+        /// box-drift-ruler-big.png, at 160%, on a 3440 × 1440 screen), and the three with the default preset and the
+        /// speedometer over a dark and a bright sky (dynamics-1080p.png, dynamics-1080p-bright.png), to see
+        /// that they read over the game and sit clear of the others.
+        /// </summary>
+        private static void DynamicsSheets(string folder, Frame frame)
+        {
+            var screen = new Size(1920, 1080);
+            Rectangle At(BoxPlacement b) => new Rectangle((int)(b.X * screen.Width), (int)(b.Y * screen.Height),
+                                                          (int)(b.Width * screen.Width), (int)(b.Height * screen.Height));
+            Bitmap Draw(BoxKind kind, Size size)
+            {
+                var box = new Bitmap(size.Width, size.Height, PixelFormat.Format32bppArgb);
+                using (var g = Graphics.FromImage(box))
+                {
+                    g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                    g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+                    BoxPainter.Paint(kind, g, new Rectangle(Point.Empty, size), frame);
+                }
+                return box;
+            }
+            var alone = new (BoxKind kind, string suffix, Action<BoxOptions> set)[]
+            {
+                // The ruler with its number under it (the default), then in the other places and at 160%
+                // (that one in a 1440p screen's default box, below).
+                (BoxKind.Drift, "-ruler", o => o.driftLook = nameof(DriftLook.Ruler)),
+                (BoxKind.Drift, "-ruler-above", o => o.driftReadout = nameof(DriftReadoutPlace.Above)),
+                (BoxKind.Drift, "-ruler-left", o => o.driftReadout = nameof(DriftReadoutPlace.Left)),
+                (BoxKind.Drift, "-ruler-right", o => o.driftReadout = nameof(DriftReadoutPlace.Right)),
+                (BoxKind.Drift, "-ruler-hidden", o => o.driftReadout = nameof(DriftReadoutPlace.Hidden)),
+                (BoxKind.Drift, "-ruler-big", o => o.driftReadoutSize = 160),
+                (BoxKind.Drift, "-minimal", o => o.driftLook = nameof(DriftLook.Minimal)),
+                (BoxKind.GForce, "-classic", o => o.gforceLook = nameof(GForceLook.Classic)),
+                (BoxKind.GForce, "-minimal", o => o.gforceLook = nameof(GForceLook.Minimal)),
+                (BoxKind.Suspension, "-bars", o => o.suspensionLook = nameof(SuspensionLook.Bars)),
+                (BoxKind.Suspension, "-trace", o => o.suspensionLook = nameof(SuspensionLook.Trace)),
+            };
+            foreach (var (kind, suffix, set) in alone)
+            {
+                var options = new BoxOptions();
+                set(options);
+                BoxPainter.Options = options;
+                // The big number at its default size on a 3440 × 1440 screen (1032 × 158), where 160% fits
+                // whole: on a 1080p screen the default box takes it up to about 140%.
+                var placement = Preset.Placement(kind);
+                var boxSize = suffix == "-ruler-big" ? new Size((int)(placement.Width * 3440), (int)(placement.Height * 1440)) : At(placement).Size;
+                using (var box = Draw(kind, boxSize))
+                    box.Save(Path.Combine(folder, "box-" + kind.ToString().ToLowerInvariant() + suffix + ".png"), ImageFormat.Png);
+            }
+            DriftPlacesSheet(Path.Combine(folder, "drift-places.png"), frame);
+            BoxPainter.Options = new BoxOptions();
+            foreach (var bright in new[] { false, true })
+                using (var all = new Bitmap(screen.Width, screen.Height, PixelFormat.Format32bppArgb))
+                using (var g = Graphics.FromImage(all))
+                {
+                    var area = new Rectangle(Point.Empty, screen);
+                    if (bright) DeltaBarPainter.Scene(g, area, night: false);
+                    else
+                        using (var sky = new System.Drawing.Drawing2D.LinearGradientBrush(area, Color.FromArgb(70, 95, 120), Color.FromArgb(40, 45, 40), 90f))
+                            g.FillRectangle(sky, area);
+                    g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                    g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+                    // The driving boxes only: the tunes and notes show in the menus.
+                    var boxes = Preset.Default("preview").Boxes.Select(b => b.KindValue!.Value)
+                                      .Where(k => k != BoxKind.Tunes && k != BoxKind.CarNotes)
+                                      .Concat(Ui.DynamicsPage.Kinds);
+                    foreach (var kind in boxes)
+                    {
+                        var r = At(Preset.Placement(kind));
+                        // The delta bar's height follows its look, as over the game.
+                        if (kind == BoxKind.Delta) r.Height = (int)Math.Round(r.Width * new DeltaBarDesign().Aspect);
+                        using (var box = Draw(kind, r.Size)) g.DrawImage(box, r.Location);
+                    }
+                    var speedo = Preset.Placement(BoxKind.Speedometer);
+                    var style = Core.Speedo.SpeedoStyles.BuiltIn[0];
+                    var sw = (int)(speedo.Width * screen.Width);
+                    Speedo.SpeedoPainter.Paint(g, new RectangleF((float)(speedo.X * screen.Width), (float)(speedo.Y * screen.Height), sw, sw * style.Aspect), style, Core.Speedo.SpeedoDemo.At(6.8), 0.0, new Speedo.SpeedoUnits());
+                    all.Save(Path.Combine(folder, "dynamics-1080p" + (bright ? "-bright" : "") + ".png"), ImageFormat.Png);
+                }
+        }
+
+        /// <summary>
+        /// The drift number's places and sizes (2026-12-11, drift-places.png): each place of the ruler and the
+        /// minimal look, a row each, at 50% (8°, under the threshold), 100% (47° to the left, in the amber
+        /// zone) and 200% over the dark box, at 100% with no box over a bright sky, and with no valid angle;
+        /// first at the default size on a 1080p screen, then at the first default's 0.07 of its height
+        /// (boxes placed before the number went under the ruler), so nothing is clipped and a thin box still reads.
+        /// </summary>
+        private static void DriftPlacesSheet(string path, Frame frame)
+        {
+            var wide = (int)(Preset.Placement(BoxKind.Drift).Width * 1920);
+            var heights = new[] { (int)(Preset.Placement(BoxKind.Drift).Height * 1080), (int)(0.07 * 1080) };
+            var left = frame.Drift.Clone();
+            left.Angle = -47f;
+            left.Side = -1;
+            left.Peak = 52f;
+            left.PeakSide = -1;
+            var small = frame.Drift.Clone();
+            small.Angle = 8f;
+            small.Side = 1;
+            small.Peak = 0f;
+            small.PeakSide = 0;
+            var none = frame.Drift.Clone();
+            none.Valid = false;
+            none.Angle = 0f;
+            none.Side = 0;
+            var columns = new (string name, int size, Core.Dynamics.DriftReading drift, bool bare)[]
+            {
+                ("50%, 8° (under the threshold)", 50, small, false),
+                ("100%, 47° to the left", 100, left, false),
+                ("200%, 25°", 200, frame.Drift, false),
+                ("100%, no box, bright sky", 100, frame.Drift, true),
+                ("100%, not valid (a dash)", 100, none, false),
+            };
+            var rows = Enum.GetNames(typeof(DriftReadoutPlace)).Concat(new[] { "Minimal" }).ToArray();
+            const int gap = 14, label = 22;
+            var rowHeight = heights.Select(h => h + label + gap).ToArray();
+            var sheetHeight = label + rows.Length * rowHeight.Sum() + gap * 2;
+            using (var sheet = new Bitmap(gap + columns.Length * (wide + gap), sheetHeight, PixelFormat.Format32bppArgb))
+            using (var g = Graphics.FromImage(sheet))
+            using (var font = new Font("Segoe UI", 9f))
+            using (var ink = new SolidBrush(Color.FromArgb(220, 230, 235)))
+            {
+                var all = new Rectangle(0, 0, sheet.Width, sheet.Height);
+                using (var sky = new System.Drawing.Drawing2D.LinearGradientBrush(all, Color.FromArgb(70, 95, 120), Color.FromArgb(40, 45, 40), 90f))
+                    g.FillRectangle(sky, all);
+                g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+                var y = gap;
+                for (var size = 0; size < heights.Length; size++)
+                    foreach (var row in rows)
+                    {
+                        var h = heights[size];
+                        g.DrawString(row + " — " + wide + "×" + h, font, ink, gap, y);
+                        y += label;
+                        for (var c = 0; c < columns.Length; c++)
+                        {
+                            var (name, percent, drift, bare) = columns[c];
+                            var at = new Rectangle(gap + c * (wide + gap), y, wide, h);
+                            if (size == 0 && row == rows[0]) g.DrawString(name, font, ink, at.Left + 200, y - label);
+                            var options = new BoxOptions { driftReadoutSize = percent };
+                            if (row == "Minimal") options.driftLook = nameof(DriftLook.Minimal);
+                            else options.driftReadout = row;
+                            BoxPainter.Options = options;
+                            if (bare) DeltaBarPainter.Scene(g, at, night: false);
+                            using (var box = new Bitmap(wide, h, PixelFormat.Format32bppArgb))
+                            {
+                                using (var bg = Graphics.FromImage(box))
+                                {
+                                    bg.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                                    bg.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+                                    BoxPainter.Paint(BoxKind.Drift, bg, new Rectangle(0, 0, wide, h), new Frame { Drift = drift }, bare ? BoxStyle.Bare() : null);
+                                }
+                                g.DrawImage(box, at.Location);
+                            }
+                        }
+                        y += h + gap;
+                    }
+                sheet.Save(path, ImageFormat.Png);
+            }
+            BoxPainter.Options = new BoxOptions();
+        }
+
+        /// <summary>
         /// The OBS server end to end, on a test port: the layout, the viewer page and one picture of the
         /// delta bar through its stream, written to obs-check.txt and obs-frame.png.
         /// </summary>
@@ -616,7 +1272,18 @@ namespace ForzaPaddock.App
                 Time("delta bar", 768, (int)(768 * bar.Aspect), (g, r) => DeltaBarPainter.Paint(g, r, bar, DeltaBarReading.From(frame.Delta, bar.Top), 0.0));
                 foreach (var kind in new[] { BoxKind.Inputs, BoxKind.Tyres, BoxKind.Slip, BoxKind.Car })
                     Time(kind.ToString(), 576, kind == BoxKind.Inputs ? 108 : 200, (g, r) => BoxPainter.Paint(kind, g, r, frame, BoxStyle.Standard()));
+                // The boxes that stand in for the game's HUD, at their sizes in the HUD preset (2026-12-10).
+                foreach (var b in Preset.Hud("preview").Boxes)
                 {
+                    var kind = b.KindValue!.Value;
+                    if (Array.IndexOf(Ui.HudPage.Kinds, kind) < 0) continue;
+                    Time(kind.ToString(), (int)(b.Width * 1920), (int)(b.Height * 1080), (g, r) => BoxPainter.Paint(kind, g, r, frame, BoxStyle.Standard()));
+                }
+                // The car's dynamics (2026-12-11), at their default sizes.
+                foreach (var kind in Ui.DynamicsPage.Kinds)
+                {
+                    var b = Preset.Placement(kind);
+                    Time(kind.ToString(), (int)(b.Width * 1920), (int)(b.Height * 1080), (g, r) => BoxPainter.Paint(kind, g, r, frame, BoxStyle.Standard()));
                 }
             }
             File.WriteAllText(Path.Combine(folder, "obs-check.txt"), report.ToString(), new UTF8Encoding(false));
@@ -762,9 +1429,13 @@ namespace ForzaPaddock.App
             }
             SpeedoSheet(Path.Combine(folder, "speedo-rpm-number.png"), Core.Speedo.SpeedoDemo.At(6.8), rpmBoth);
             LegacySheet(Path.Combine(folder, "speedo-legacy.png"));
+            LegacyExtrasSheet(Path.Combine(folder, "speedo-legacy-extras.png"));
+            PanelSheet(Path.Combine(folder, "speedo-panel.png"));
             DeltaSheet(Path.Combine(folder, "deltabar-looks.png"));
             ModelsSheets(folder, frame);
             RacesSheet(folder);
+            HudSheets(folder, frame);
+            DynamicsSheets(folder, frame);
             ObsCheck(folder, frame);
             // The learned engine curve of a made-up car, in third gear at 5,600 rpm.
             using (var chart = new Ui.EngineChart { Size = new Size(900, 260), Curve = Core.Speedo.EngineDemo.Curve(), Gear = 3, Rpm = 5600f })
@@ -796,9 +1467,19 @@ namespace ForzaPaddock.App
                     foreach (var lap in newest.Laps.Skip(1).Take(2)) GhostPicks.Toggle(form.Settings.Ghosts!, lap);
                 // One picture per page: main-home.png, main-overlays.png and so on.
                 form.RenderPages(folder);
+                // The HUD tab with each of its four boxes chosen (main-hud-laps.png…).
+                form.RenderHudBoxes(folder);
+                // The Dynamics tab with each of its three boxes chosen (main-dynamics-drift.png…).
+                form.RenderDynamicsBoxes(folder);
+                // The Inputs tab with each of its three boxes chosen (main-commands-inputs.png, -pad, -ghostpad).
+                form.RenderCommandsBoxes(folder);
+                SpeedoArranging(form, folder);
                 if (File.Exists(news)) form.RenderNewsOpen(folder);
                 var laps = form.Laps.List();
                 using (var clean = Ui.LapCleanup.Make(laps, form.GhostFiles(), out _)) ShootDialog(clean, Path.Combine(folder, "laps-clean.png"));
+                // Settings › About: the two licence windows (ADR-0032).
+                using (var licence = Ui.Dialogs.TextWindow(T.Get("about.licence.read"), Ui.Licences.Project())) ShootDialog(licence, Path.Combine(folder, "about-licence.png"));
+                using (var notices = Ui.Dialogs.TextWindow(T.Get("about.thirdparty.read"), Ui.Licences.ThirdParty())) ShootDialog(notices, Path.Combine(folder, "about-notices.png"));
 #if COLLABORATOR
                 if (laps.Count > 0)
                     using (var send = Collab.CollabUi.SendForm(form, laps[0], out _, out _)) ShootDialog(send, Path.Combine(folder, "collab-send.png"));
@@ -807,10 +1488,126 @@ namespace ForzaPaddock.App
                 form.ClientSize = new Size(Ui.Theme.S(760), Ui.Theme.S(760));
                 Application.DoEvents();
                 form.RenderPages(folder, "narrow-");
+                form.RenderDynamicsBoxes(folder, "narrow-dynamics-");
+                form.RenderCommandsBoxes(folder, "narrow-commands-");
                 form.Size = new Size(Math.Min(SystemInformation.MaxWindowTrackSize.Width, Ui.Theme.S(2560)), Ui.Theme.S(1200));
                 Application.DoEvents();
                 form.RenderPages(folder, "wide-");
             }
+        }
+
+        /// <summary>
+        /// Arranging the speedometer's pieces (the owner's request of 2026-12-08), on Rali with its shift lights: as
+        /// the model puts them, then the owner's example (the rev counter at the bottom, the gear on the other side),
+        /// while arranging and done. Shown, never saved.
+        /// </summary>
+        private static void SpeedoArranging(MainForm form, string folder)
+        {
+            // Tall enough for the whole designs card above the tabs.
+            var size = form.ClientSize;
+            form.ClientSize = new Size(Ui.Theme.S(1400), Ui.Theme.S(1040));
+            Application.DoEvents();
+            var builtIn = Core.Speedo.SpeedoStyles.BuiltIn.First(s => s.name == "Rali");
+            var rali = builtIn.Copy();
+            // The name the player sees, in the app's language ("Rally" in English).
+            rali.name = Ui.Workbench.Shown(builtIn);
+            rali.showShiftLights = true;
+            rali.Clean();
+            form.RenderSpeedoBench(Path.Combine(folder, "speedo-arrange.png"), bench => bench.ShowForPicture(rali, true, Core.Speedo.SpeedoPart.Gear));
+            var moved = rali.Copy();
+            var home = new List<Speedo.SpeedoPartBox>();
+            using (var bmp = new Bitmap(300, (int)Math.Ceiling(300 * moved.Aspect)))
+            using (var g = Graphics.FromImage(bmp))
+                Speedo.SpeedoPainter.Paint(g, new RectangleF(0f, 0f, bmp.Width, bmp.Height), moved, Core.Speedo.SpeedoDemo.At(6.8), 6.8, new Speedo.SpeedoUnits(), home);
+            RectangleF Home(Core.Speedo.SpeedoPart part) => home.First(b => b.Part == part).Home;
+            var height = Core.Speedo.SpeedoDesign.Units * moved.Aspect;
+            var tach = Home(Core.Speedo.SpeedoPart.Tach);
+            var gear = Home(Core.Speedo.SpeedoPart.Gear);
+            var speed = Home(Core.Speedo.SpeedoPart.Speed);
+            var middle = (speed.Top + speed.Bottom) / 2f - tach.Height;
+            moved.Move(Core.Speedo.SpeedoPart.Tach, 150f, height - 4f - tach.Height / 2f, 1f);
+            moved.Move(Core.Speedo.SpeedoPart.Gear, 300f - gear.Left - gear.Width / 2f, middle, 1f);
+            moved.Move(Core.Speedo.SpeedoPart.Speed, gear.Left + speed.Width / 2f, middle, 1f);
+            moved.Move(Core.Speedo.SpeedoPart.Assists, 185f, middle, 1f);
+            moved.Clean();
+            form.RenderSpeedoBench(Path.Combine(folder, "speedo-arrange-moved.png"), bench => bench.ShowForPicture(moved, true, Core.Speedo.SpeedoPart.Tach));
+            form.RenderSpeedoBench(Path.Combine(folder, "speedo-arrange-done.png"), bench => bench.ShowForPicture(moved, false, null));
+            ArrangeByMouse(form, folder, rali);
+            form.RenderSpeedoBench(Path.Combine(folder, "speedo-arrange-back.png"), bench => bench.ShowForPicture(form.Speedo.Current, false, null));
+            form.ClientSize = size;
+            Application.DoEvents();
+        }
+
+        /// <summary>
+        /// Arranging with the mouse and the keys, through the preview's own handlers (--preview saves no designs):
+        /// drag the gear (a picture with the snapping lines, the button still held), a corner, the wheel, the
+        /// arrows, Delete and the tray. Writes speedo-arrange.txt, a line per step.
+        /// </summary>
+        private static void ArrangeByMouse(MainForm form, string folder, Core.Speedo.SpeedoDesign design)
+        {
+            var report = new StringBuilder();
+            Ui.Workbench? held = null;
+            var gear = Core.Speedo.SpeedoPart.Gear;
+            // Off screen, a control only paints when drawn into a picture.
+            void Paint(Control c)
+            {
+                using (var picture = new Bitmap(Math.Max(1, c.Width), Math.Max(1, c.Height))) c.DrawToBitmap(picture, new Rectangle(0, 0, picture.Width, picture.Height));
+            }
+            void Call(Control c, string name, EventArgs e) =>
+                typeof(Control).GetMethod(name, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.Invoke(c, new object[] { e });
+            void Mouse(string name, MouseButtons button, Point at, int delta = 0)
+            {
+                Call(held!.View, name, new MouseEventArgs(button, name == "OnMouseDown" ? 1 : 0, at.X, at.Y, delta));
+                Paint(held.View);
+            }
+            void Key(Keys key)
+            {
+                Call(held!.View, "OnKeyDown", new KeyEventArgs(key));
+                Paint(held.View);
+            }
+            Point Middle(Rectangle r) => new Point(r.X + r.Width / 2, r.Y + r.Height / 2);
+            string Place(Core.Speedo.SpeedoPart part)
+            {
+                var d = held!.ShownDesign;
+                var p = d.PlaceOf(part);
+                return part + (d.Shows(part) ? "" : " hidden") + (p == null ? " where the model puts it"
+                    : string.Format(CultureInfo.InvariantCulture, " at {0:0.0}, {1:0.0}, size {2:0.00}", p.x, p.y, p.size));
+            }
+            form.RenderSpeedoBench(Path.Combine(folder, "speedo-arrange-drag.png"), bench =>
+            {
+                held = bench;
+                bench.ShowForPicture(design.Copy(), true, null);
+                Paint(bench.View);
+                var from = Middle(bench.View.PixelsOf(gear)!.Value);
+                report.AppendLine("gear's box before: " + bench.View.PixelsOf(gear) + ", " + Place(gear));
+                Mouse("OnMouseDown", MouseButtons.Left, from);
+                for (var i = 1; i <= 8; i++) Mouse("OnMouseMove", MouseButtons.Left, new Point(from.X + i * 20, from.Y + i * 2));
+                report.AppendLine("dragged 160 px right, 16 down (button held): " + Place(gear) + " · design " + bench.ShownDesign.name);
+            });
+            Mouse("OnMouseUp", MouseButtons.Left, Point.Empty);
+            var box = held!.View.PixelsOf(gear)!.Value;
+            Mouse("OnMouseDown", MouseButtons.Left, new Point(box.Right, box.Bottom));
+            Mouse("OnMouseMove", MouseButtons.Left, new Point(box.Right + 30, box.Bottom + 10));
+            Mouse("OnMouseUp", MouseButtons.Left, Point.Empty);
+            report.AppendLine("bottom right corner pulled 30 px: " + Place(gear) + ", box " + held.View.PixelsOf(gear));
+            Mouse("OnMouseWheel", MouseButtons.None, Middle(held.View.PixelsOf(gear)!.Value), -120);
+            report.AppendLine("wheel down over it: " + Place(gear));
+            Key(Keys.Left | Keys.Shift);
+            report.AppendLine("Shift+Left: " + Place(gear));
+            Key(Keys.Delete);
+            report.AppendLine("Delete: " + Place(gear) + ", showGear " + held.ShownDesign.showGear + ", in the tray " + held.View.ChipOf(gear));
+            Mouse("OnMouseDown", MouseButtons.Left, Middle(held.View.ChipOf(gear)!.Value));
+            Mouse("OnMouseUp", MouseButtons.Left, Point.Empty);
+            report.AppendLine("its chip clicked: " + Place(gear) + ", showGear " + held.ShownDesign.showGear);
+            var tach = Core.Speedo.SpeedoPart.Tach;
+            Mouse("OnMouseDown", MouseButtons.Left, Middle(held.View.PixelsOf(tach)!.Value));
+            Mouse("OnMouseUp", MouseButtons.Left, Point.Empty);
+            Key(Keys.Delete);
+            report.AppendLine("rev counter chosen, Delete: " + Place(tach) + ", entries " + held.ShownDesign.places.Count);
+            Mouse("OnMouseDown", MouseButtons.Left, Middle(held.View.ChipOf(tach)!.Value));
+            Mouse("OnMouseUp", MouseButtons.Left, Point.Empty);
+            report.AppendLine("its chip clicked: " + Place(tach) + ", entries " + held.ShownDesign.places.Count);
+            File.WriteAllText(Path.Combine(folder, "speedo-arrange.txt"), report.ToString());
         }
 
         /// <summary>

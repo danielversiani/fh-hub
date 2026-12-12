@@ -5,10 +5,11 @@ using ForzaPaddock.Core.Presets;
 namespace ForzaPaddock.Core.Telemetry
 {
     /// <summary>
-    /// Loads the player's best laps and, for those kept before the car values (2026-12-04), fills
-    /// them from the same lap's recording in LABS › Voltas when the player recorded it, then saves
-    /// them, so it happens once (ADR-0029, stage 2). A best lap with no recording keeps working for
-    /// the delta bar and the map, without the ghost marks, until the player beats it.
+    /// Loads the player's best laps and, for those kept before the car values (2026-12-04) or before the
+    /// steering, clutch and handbrake (2026-12-12, the ghost's controller box), fills them from the same
+    /// lap's recording in LABS › Voltas when the player recorded it, then saves them, so it happens once
+    /// (ADR-0029, stage 2). A best lap with no recording keeps working for the delta bar and the map,
+    /// without what it lacks, until the player beats it.
     /// </summary>
     public sealed class FillingReferenceStore : IReferenceStore
     {
@@ -30,7 +31,7 @@ namespace ForzaPaddock.Core.Telemetry
             List<LapInfo>? recorded = null;
             foreach (var r in _inner.Load())
             {
-                if (r.Samples.Count > 0 && r.LacksChannels)
+                if (r.Samples.Count > 0 && (r.LacksChannels || r.LacksInputs))
                 {
                     recorded ??= _laps.List();
                     if (Fill(r, recorded))

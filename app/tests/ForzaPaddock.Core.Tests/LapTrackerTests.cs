@@ -523,6 +523,40 @@ public class LapTrackerTests
         Assert.NotNull(late.AnyCar);
         Assert.True(late.AnyCar!.Delta > 0.5f, $"any car delta {late.AnyCar.Delta}");
     }
+
+    [Fact]
+    public void AnyCarIsAnyCarOfTheSameClass()
+    {
+        // The owner, 2026-12-08: "any car" means any car of the class being driven. Here a faster lap
+        // in class 6 (S2) is there, and a slower one in class 4 (A), the class driven.
+        var both = DriveAfter((99, 6, 1.2f), (98, 4, 1.1f));
+        var classA = DriveAfter((98, 4, 1.1f));
+        var classS2 = DriveAfter((99, 6, 1.2f));
+
+        Assert.NotNull(both?.AnyCar);
+        Assert.NotNull(classA?.AnyCar);
+        Assert.Equal(classA!.AnyCar!.Time, both!.AnyCar!.Time);
+        Assert.NotNull(classS2);
+        Assert.Null(classS2!.AnyCar);
+    }
+
+    /// <summary>Drives car 247 in class 4 after other cars' laps of the same circuit.</summary>
+    private static DeltaState? DriveAfter(params (int ordinal, int carClass, float pace)[] before)
+    {
+        var tracker = new LapTracker();
+        foreach (var (ordinal, carClass, pace) in before)
+        {
+            Feed(tracker, SyntheticDrive.Event(1, carOrdinal: ordinal, carClass: carClass, paceFactor: pace));
+            Leave(tracker);
+        }
+        DeltaState? late = null;
+        foreach (var p in SyntheticDrive.Event(1, carOrdinal: 247, carClass: 4).Take(2000))
+        {
+            tracker.Update(p);
+            if (tracker.State.InEvent) late = tracker.State;
+        }
+        return late;
+    }
 }
 
 public class RecordedLapTests

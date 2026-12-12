@@ -126,6 +126,20 @@ public class DeltaBarTests
     }
 
     [Fact]
+    public void NumbersFollowTheAppsLanguageWhenGiven()
+    {
+        var pt = System.Globalization.CultureInfo.GetCultureInfo("pt-BR");
+        var en = System.Globalization.CultureInfo.GetCultureInfo("en-GB");
+        Assert.Equal("−0,73", DeltaText.Gap(-0.734f, 2, pt));
+        Assert.Equal("−0.73", DeltaText.Gap(-0.734f, 2, en));
+        Assert.Equal("0,00", DeltaText.Gap(0.001f, 2, pt));
+        Assert.Equal("—", DeltaText.Gap(null, 2, pt));
+        Assert.Equal("+0,5", DeltaText.Mark(0.5f, pt));
+        Assert.Equal("−2", DeltaText.Mark(-2f, pt));
+        Assert.Equal("+0.5", DeltaText.Mark(0.5f, en));
+    }
+
+    [Fact]
     public void TheDemoLapDriftsBothWaysAndPastTheScale()
     {
         var sessions = new List<float>();

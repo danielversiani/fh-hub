@@ -40,13 +40,36 @@ namespace ForzaPaddock.App.Screens
             public HashSet<int> Meta = new HashSet<int>();
         }
 
+        /// <summary>A championship screen not read whole is read again sooner for this long (the sign-up slides in and out).</summary>
+        private static readonly TimeSpan EagerFor = TimeSpan.FromSeconds(2);
+        /// <summary>At most this long in a row: a screen that stays and is never read whole goes back to the usual pace.</summary>
+        private static readonly TimeSpan EagerAtMost = TimeSpan.FromSeconds(5);
+        /// <summary>The same reading goes to the log again only after this long.</summary>
+        private static readonly TimeSpan SameReadLogged = TimeSpan.FromSeconds(10);
+
+        private readonly RacesLog? _log;
+        private long _eagerUntil;
+        // The reading thread's: when the faster reading began (0 = not since a whole or a plain screen).
+        private DateTime _eagerSince;
+        // The races box is in the layout (from the window's thread each tick).
+        private volatile bool _wanted;
+        private bool _logging;
+        // The reading thread's last lines in the log.
+        private string _lastScreen = "", _lastRead = "";
+        private DateTime _lastReadAt;
+        // The window thread's.
+        private string _lastReading = "";
+
         private volatile Known _known = new Known();
         private int _busy;
         private volatile bool _lapsChanged = true;
-        private readonly Dictionary<int, string> _names = new Dictionary<int, string>();
+        private readonly Dictionary<int, (string name, bool guess, bool unnamed)> _names = new Dictionary<int, (string, bool, bool)>();
+        private int _namesVersion, _namesDriven;
 
-        public RacesWatch(LapStore laps, LapRoutes routes, GarageStore garage, CatalogStore catalog, Func<int, string> carName)
+        public RacesWatch(LapStore laps, LapRoutes routes, GarageStore garage, CatalogStore catalog, Func<int, string> carName, RacesLog? log = null)
         {
+            _log = log;
+            Tracker.Log = Note;
             _laps = laps;
             _routes = routes;
             _garage = garage;
@@ -54,6 +77,8 @@ namespace ForzaPaddock.App.Screens
             _carName = carName;
             Names = new RouteNames(routes.Matcher.Routes.Values);
             laps.Changed += () => _lapsChanged = true;
+            // Each number's classes in the laps: a guess they contradict is not shown (2026-12-12).
+            garage.WatchLaps(laps);
         }
 
         public ChampionshipTracker Tracker { get; } = new ChampionshipTracker();
@@ -140,14 +165,97 @@ namespace ForzaPaddock.App.Screens
 
         public RouteNames Names { get; }
 
-        /// <summary>From the screen reading thread: the lines just read, and the picture for the class card.</summary>
-        public void Screen(IReadOnlyList<OcrLine> lines, byte[] bgra, int width, int height, int stride)
+        /// <summary>A line for the races log (route ids and numbers only).</summary>
+        public void Note(string text) => _log?.Note(text);
+
+        /// <summary>Set each tick by the overlay: the races box is in the layout, so the log is kept.</summary>
+        public bool Logging
         {
+            set
+            {
+                _wanted = value;
+                if (value == _logging || _log == null) return;
+                if (!value) Note("log paused: the races box is not in the layout, or the overlays are off");
+                _log.On = _logging = value;
+                if (!value) return;
+                // Back on: the state of things is written again, not taken as already said.
+                _lastScreen = "";
+                _lastRead = "";
+                _lastReading = "";
+            }
+        }
+
+        /// <summary>
+        /// A championship screen was seen but not read whole a moment ago: the screen reading goes faster
+        /// and reads even a picture that looks unchanged, so a sign-up on screen for a second or two is
+        /// read whole (2026-12-09).
+        /// </summary>
+        public bool Eager => _wanted && DateTime.UtcNow.Ticks < Interlocked.Read(ref _eagerUntil);
+
+        /// <summary>
+        /// Reading faster for a while more, on a sign-up not read whole or a screen that looks like one;
+        /// never past <see cref="EagerAtMost"/> in a row. Null ends it.
+        /// </summary>
+        private void Hurry(DateTime now, bool on)
+        {
+            if (!on)
+            {
+                _eagerSince = default;
+                Interlocked.Exchange(ref _eagerUntil, 0);
+                return;
+            }
+            if (_eagerSince == default) _eagerSince = now;
+            if (now - _eagerSince <= EagerAtMost) Interlocked.Exchange(ref _eagerUntil, (now + EagerFor).Ticks);
+        }
+
+        /// <summary>From the window's thread: whether the screen is read now, and why not (logged when it changes).</summary>
+        public void Reading(bool on, string whyNot)
+        {
+            var text = on ? "screen reading on" : "screen reading off: " + whyNot;
+            if (text == _lastReading) return;
+            _lastReading = text;
+            Note(text);
+        }
+
+        /// <summary>
+        /// From the screen reading thread: the lines just read, the picture for the class card, and the
+        /// kind of screen the tunes box saw (the tunes screen, like the garage, ends a started championship).
+        /// </summary>
+        public void Screen(IReadOnlyList<OcrLine> lines, byte[] bgra, int width, int height, int stride, ScreenKind kind)
+        {
+            var now = DateTime.UtcNow;
+            var carMenus = kind == ScreenKind.Tunes || ScreenParser.IsGarage(lines, height);
+            var label = kind == ScreenKind.Tunes ? "tunes" : carMenus ? "garage" : kind.ToString();
+            if (label != _lastScreen)
+            {
+                _lastScreen = label;
+                Note("screen: " + label + ", " + lines.Count + " lines, " + width + "x" + height);
+            }
+            if (carMenus) Tracker.CarMenus(now);
             var screen = RaceReader.Read(lines, width, height, Names);
-            if (screen == null) return;
+            if (screen == null)
+            {
+                var looks = RaceReader.LooksLikeOne(lines);
+                Hurry(now, looks);
+                if (looks) Logged("a length and a race number, read as no championship screen", now);
+                return;
+            }
             if (screen.Kind == RaceScreenKind.SignUp && screen.Class == null && screen.Header.HasValue)
                 screen.Class = ClassBadge.Find(bgra, width, height, stride, screen.Header.Value);
-            Tracker.Seen(screen, DateTime.UtcNow);
+            // A sign-up only: the screen before the start shows one route, and results read like it stay up
+            // with no route known (those are read at the usual pace).
+            Hurry(now, screen.Kind == RaceScreenKind.SignUp && !screen.Whole);
+            Logged("read " + screen.Describe(), now);
+            Tracker.Seen(screen, now);
+        }
+
+        /// <summary>A reading in the log, unless it says the same as the last one a moment ago.</summary>
+        private void Logged(string text, DateTime now)
+        {
+            if (text == _lastRead && now - _lastReadAt < SameReadLogged) return;
+            _lastRead = text;
+            _lastReadAt = now;
+            Note(text);
         }
 
         /// <summary>Each tick, with the last packet when it is fresh (else null: the menus or no game).</summary>
@@ -212,17 +320,37 @@ namespace ForzaPaddock.App.Screens
             }
             if (board.ShowPicks && known.Key == key)
                 foreach (var row in known.Picks)
-                    board.Picks.Add(new CarPickLine { Row = row, Name = NameOf(row.CarOrdinal), Meta = known.Meta.Contains(row.CarOrdinal) });
+                {
+                    var (name, guess, unnamed) = NameOf(row.CarOrdinal);
+                    board.Picks.Add(new CarPickLine { Row = row, Name = name, Guess = guess, Unnamed = unnamed, Meta = known.Meta.Contains(row.CarOrdinal) });
+                }
             return board;
         }
 
-        private string NameOf(int ordinal)
+        /// <summary>
+        /// A car's name for the picks, kept until a link or the laps change (a car corrected shows at once).
+        /// Only a name the app can stand by (2026-12-12): a link a screen or the player proved shows its name,
+        /// a guess from the save's tunes a "?" after it, and a guess the number's own laps contradict (an
+        /// S2 car in 110 laps of class A) or no link at all the number ("Car no. 77").
+        /// </summary>
+        private (string name, bool guess, bool unnamed) NameOf(int ordinal)
         {
-            if (_names.TryGetValue(ordinal, out var name)) return name;
-            name = _carName(ordinal);
-            if (name.Length == 0) return "#" + ordinal;
-            _names[ordinal] = name;
-            return name;
+            var version = _garage.LinksVersion;
+            var driven = _garage.DrivenVersion;
+            if (version != _namesVersion || driven != _namesDriven)
+            {
+                _names.Clear();
+                _namesVersion = version;
+                _namesDriven = driven;
+            }
+            if (_names.TryGetValue(ordinal, out var known)) return known;
+            var name = _carName(ordinal);
+            var link = _garage.LinkOf(ordinal);
+            var guess = link != null && CarLinkSource.IsGuess(link.Source);
+            if (name.Length > 0 && guess && link != null && _garage.Check(_catalog.Catalog)?.Doubtful(ordinal, link.CarId) == true) name = "";
+            known = name.Length == 0 ? (T.Format("car.number", ordinal), false, true) : (name, guess, false);
+            _names[ordinal] = known;
+            return known;
         }
 
         /// <summary>The game's class number of a letter, or −1.</summary>
@@ -285,15 +413,27 @@ namespace ForzaPaddock.App.Screens
             var catalog = _catalog.Catalog;
             var garage = _garage.View();
             var letter = classNumber >= 0 ? Core.Telemetry.Packet.ClassName(classNumber) : null;
+            var check = _garage.Check(catalog);
             bool IsMeta(int ordinal)
             {
                 var id = catalog == null ? null : garage.Ordinals.CarOf(ordinal);
                 if (id == null) return false;
+                // A guess the number's laps contradict is not that car: its meta tag would be another car's.
+                if (CarLinkSource.IsGuess(garage.Ordinals.SourceOf(ordinal)) && check?.Doubtful(ordinal, id) == true) return false;
                 return catalog!.TunesFor(id).Any(t => (t.tier == "meta-plus" || t.tier == "meta") && (letter == null || t.cls == letter));
             }
             foreach (var ordinal in known.Times.Select(t => t.CarOrdinal).Distinct())
                 if (IsMeta(ordinal)) known.Meta.Add(ordinal);
             known.Picks = CarPick.Rank(known.Times, slots, classNumber, offMeta ? known.Meta.Contains : (Func<int, bool>?)null);
+            // Which name each pick gets (2026-12-12): the number, the site's car id and the link's source only.
+            if (known.Picks.Count > 0)
+                Note("car picks for class " + (letter ?? "?") + ": " + string.Join(", ", known.Picks.Take(8).Select(r =>
+                {
+                    var link = garage.Ordinals.LinkOf(r.CarOrdinal);
+                    if (link == null) return r.CarOrdinal + " unlinked";
+                    var doubtful = CarLinkSource.IsGuess(link.Source) && check?.Doubtful(r.CarOrdinal, link.CarId) == true;
+                    return r.CarOrdinal + " " + link.CarId + " (" + link.Source + (doubtful ? ", contradicted by its laps: number shown" : "") + ")";
+                })));
             return known;
         }
     }

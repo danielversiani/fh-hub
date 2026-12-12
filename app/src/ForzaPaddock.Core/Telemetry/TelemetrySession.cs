@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using ForzaPaddock.Core.Delta;
+using ForzaPaddock.Core.Dynamics;
+using ForzaPaddock.Core.Hud;
 using ForzaPaddock.Core.Screens;
 using ForzaPaddock.Core.Speedo;
 
@@ -23,6 +25,27 @@ namespace ForzaPaddock.Core.Telemetry
         Speedometer,
         /// <summary>A context box: the routes of the championship the player is in, and a car to pick (ADR-0030).</summary>
         Races,
+        // The boxes that stand in for the game's own HUD (the owner, 2026-12-10), from Frame.Hud.
+        /// <summary>The lap counter ("2/3"), or the progress in a sprint ("47%").</summary>
+        Laps,
+        /// <summary>The game's timing rows: target, lap, last, best and race time.</summary>
+        Times,
+        /// <summary>The race position and its last change.</summary>
+        Position,
+        /// <summary>The heading (free roam too); north is taken as +Z, not checked against the game.</summary>
+        Compass,
+        // The car's dynamics (the owner, 2026-12-11), from Frame.Drift, Frame.GForce and Frame.Suspension.
+        /// <summary>The drift angle: where the car points against where it goes.</summary>
+        Drift,
+        /// <summary>The G-force radar (after FH Companion's G-meter): the G now, its trail and the car's records.</summary>
+        GForce,
+        /// <summary>The four wheels' suspension travel, bump-stop hits and hanging wheels.</summary>
+        Suspension,
+        // The controller boxes (the owner, 2026-12-12), from Frame.Pad and Frame.GhostPad.
+        /// <summary>The player's own inputs on a controller: the controller itself, or what the game receives.</summary>
+        Pad,
+        /// <summary>The ghost's inputs on a controller: the same ghost the delta bar and the ghost marks follow.</summary>
+        GhostPad,
     }
 
     /// <summary>Everything the boxes draw, taken at one moment.</summary>
@@ -52,6 +75,22 @@ namespace ForzaPaddock.Core.Telemetry
         public SpeedoReading Speedo = new SpeedoReading();
         /// <summary>The championship the player is in, and the car to pick for it (null when none).</summary>
         public Races.RacesBoard? Races;
+        /// <summary>What the boxes standing in for the game's HUD show (laps, times, position, heading).</summary>
+        public HudReading Hud = HudReading.None;
+        /// <summary>The drift angle and the drift on now (the drift angle box).</summary>
+        public DriftReading Drift = DriftReading.None;
+        /// <summary>The G now, its trail and the car's records (the G-force radar).</summary>
+        public GForceReading GForce = GForceReading.None;
+        /// <summary>The four wheels' suspension (the suspension box).</summary>
+        public SuspensionReading Suspension = SuspensionReading.None;
+        /// <summary>
+        /// The player's controller box (the owner, 2026-12-12): what the game receives while driving
+        /// (<see cref="Pad.PadSource.Game"/>); the app puts the physical controller's reading here instead when
+        /// the box's source is the controller and one is found.
+        /// </summary>
+        public Pad.PadInputs Pad = Core.Pad.PadInputs.Nothing;
+        /// <summary>The ghost's controller box: what the ghost of the marks did at the player's place (ADR-0029).</summary>
+        public Pad.PadInputs GhostPad = Core.Pad.PadInputs.Nothing;
 
         public bool Driving => Fresh && Packet != null && Packet.HasCar;
 
@@ -76,7 +115,10 @@ namespace ForzaPaddock.Core.Telemetry
         {
             // Context boxes follow the screen, not the driving.
             if (kind == BoxKind.Tunes) return f.Screen != null && f.Screen.HasSomethingToShow;
-            if (kind == BoxKind.CarNotes) return f.Screen != null && f.Screen.Info.Kind != ScreenKind.None && f.Screen.Car != null;
+            // The notes come up with the tunes on the tunes screen, even for a car not recognised (they say
+            // so); on a car grid only for a car the site knows (the owner, 2026-12-08).
+            if (kind == BoxKind.CarNotes)
+                return f.Screen != null && f.Screen.Info.Kind != ScreenKind.None && (f.Screen.Car != null || f.Screen.Info.Kind == ScreenKind.Tunes);
             // In the menus between the races of a championship; it hides when the car moves (ADR-0030, item 4).
             if (kind == BoxKind.Races) return f.Races != null && f.Races.Visible && f.Standing;
             if (!f.Driving) return false;
@@ -84,9 +126,22 @@ namespace ForzaPaddock.Core.Telemetry
             {
                 case BoxKind.Delta:
                 case BoxKind.Radar:
+                // The ghost's controller with its ghost, in events (it says when the event has none).
+                case BoxKind.GhostPad:
                     return f.Delta.InEvent;
+                // The HUD's own reading stays a moment over the packet without the lap clock at each line
+                // (HudTracker.HoldMs): these boxes stand in for the game's and must not blink as the lap changes.
+                case BoxKind.Laps:
+                case BoxKind.Times:
+                    return f.Hud.InEvent;
+                // 0 outside events; 1 all through Rivals and solo events (the game sends no field count).
+                case BoxKind.Position:
+                    return f.Hud.InEvent && f.Hud.Position > 0;
                 case BoxKind.Slip:
                     return f.SlipRecently;
+                // Around a drift (its option's default), or all the time while driving.
+                case BoxKind.Drift:
+                    return f.Drift.Show == DriftShow.Always || f.Drift.Recently;
                 case BoxKind.Car:
                     return f.CarJustChanged || f.Packet!.SpeedKmh < 3f;
                 default:
@@ -107,6 +162,14 @@ namespace ForzaPaddock.Core.Telemetry
         private readonly InputTrace _trace = new InputTrace();
         private readonly SlipJudge _judge = new SlipJudge();
         private readonly SpeedoTracker _speedo;
+        private readonly HudTracker _hud = new HudTracker();
+        private readonly DriftTracker _drift = new DriftTracker();
+        private readonly GForceTracker _gforce;
+        private readonly SuspensionTracker _suspension = new SuspensionTracker();
+        // The controller boxes' gear flashes: the player's gear, and the ghost's at the player's place.
+        private readonly Pad.GearFlash _ownFlash = new Pad.GearFlash();
+        private readonly Pad.GearFlash _ghostFlash = new Pad.GearFlash();
+        private GhostValues? _ghost;
         private readonly Queue<long> _arrivals = new Queue<long>();
         private Packet? _last;
         private long _lastAt;
@@ -118,10 +181,12 @@ namespace ForzaPaddock.Core.Telemetry
         private int _carOrdinal;
 
         /// <param name="engines">Where the speedometer keeps the learned engine curves (none in the tests).</param>
-        public TelemetrySession(IReferenceStore? store = null, IEngineStore? engines = null)
+        /// <param name="gforce">Where the G-force radar keeps each car's records (none in the tests and the samples).</param>
+        public TelemetrySession(IReferenceStore? store = null, IEngineStore? engines = null, IGForceStore? gforce = null)
         {
             _speedo = new SpeedoTracker(engines);
             _laps = new LapTracker(store);
+            _gforce = new GForceTracker(gforce);
         }
 
         public LapTracker Laps => _laps;
@@ -138,6 +203,31 @@ namespace ForzaPaddock.Core.Telemetry
         /// </summary>
         public GhostRef GhostKind { get; set; } = GhostRef.CarBest;
 
+        /// <summary>Which reference the times box's "Target" row shows (its option; set from any thread).</summary>
+        public HudTarget HudTarget { get; set; } = HudTarget.CarBest;
+
+        /// <summary>
+        /// What the championship says about the race being driven (its laps and kind), or null: the app
+        /// sets it while the championship's race "now" is the one driven, and the demo with its lap's
+        /// length (set from any thread).
+        /// </summary>
+        public HudRace? HudRace { get; set; }
+
+        /// <summary>The angle (degrees, 5–30) a drift needs, for the drift angle box (its option; set from any thread).</summary>
+        public float DriftThreshold { get; set; } = DriftTracker.DefaultThreshold;
+
+        /// <summary>When the drift angle box shows (its option; set from any thread).</summary>
+        public DriftShow DriftShow { get; set; } = DriftShow.Drifting;
+
+        /// <summary>The G-force radar's smoothing, 0–0.95 (its option; FH Companion's 0.4 by default; set from any thread).</summary>
+        public float GForceSmoothing { get; set; } = GForceTracker.DefaultSmoothing;
+
+        /// <summary>
+        /// The G-force radar's records per car: reset the car in use (<see cref="GForceTracker.ResetCar"/>),
+        /// write them when the app closes (<see cref="GForceTracker.Flush"/>), or export and import them.
+        /// </summary>
+        public GForceTracker GForce => _gforce;
+
         /// <summary>The last car driven (a packet with a car), or null: its number, class and PI.</summary>
         public Packet? LastCar { get; private set; }
 
@@ -149,7 +239,17 @@ namespace ForzaPaddock.Core.Telemetry
             while (_arrivals.Count > 0 && nowMs - _arrivals.Peek() > 1000) _arrivals.Dequeue();
 
             _laps.Update(p);
+            _hud.Update(p, _laps.State, nowMs, HudTarget);
+            _drift.Threshold = DriftThreshold;
+            _drift.Show = DriftShow;
+            _drift.Update(p, nowMs);
+            _gforce.Smoothing = GForceSmoothing;
+            _gforce.Update(p, nowMs);
+            _suspension.Update(p, _laps.State, nowMs);
             var ghost = GhostMarks.At(_laps.State, GhostKind);
+            _ghost = ghost;
+            _ownFlash.Update(p.HasCar ? p.Gear : -1, nowMs);
+            _ghostFlash.Update(ghost?.Gear ?? -1, nowMs);
             _trace.Add(p, ghost);
             _speedo.Update(p, nowMs);
             _speedo.Reading.Ghost = ghost;
@@ -172,12 +272,13 @@ namespace ForzaPaddock.Core.Telemetry
         {
             while (_arrivals.Count > 0 && nowMs - _arrivals.Peek() > 1000) _arrivals.Dequeue();
             var fresh = _last != null && nowMs - _lastAt <= FreshMs;
+            var delta = fresh ? _laps.State : DeltaState.None;
             return new Frame
             {
                 Packet = _last,
                 Fresh = fresh,
                 PacketsPerSecond = _arrivals.Count,
-                Delta = fresh ? _laps.State : DeltaState.None,
+                Delta = delta,
                 Trace = _trace.Window(TraceWindowMs),
                 Slip = _slip,
                 SlipAlert = _alert,
@@ -185,7 +286,22 @@ namespace ForzaPaddock.Core.Telemetry
                 SlipRecently = nowMs - _slipAt <= SlipHoldMs,
                 CarJustChanged = nowMs - _carChangedAt <= CarShowMs,
                 Speedo = _speedo.Reading.Clone(),
+                Hud = _hud.Read(_last, fresh, delta, nowMs, HudRace),
+                Drift = DriftOf(fresh, nowMs),
+                GForce = _gforce.Read(fresh, nowMs),
+                Suspension = _suspension.Read(fresh, nowMs),
+                Pad = fresh && _last!.HasCar ? Pad.PadInputs.FromPacket(_last, _ownFlash, nowMs) : Pad.PadInputs.Nothing,
+                // The same ghost as the marks on the speedometers and pedals, at the player's place.
+                GhostPad = delta.InEvent && _ghost.HasValue ? Pad.PadInputs.FromGhost(_ghost.Value, _ghostFlash, nowMs) : Pad.PadInputs.Nothing,
             };
+        }
+
+        /// <summary>The drift reading, with the box's options as they are now (they may change between packets).</summary>
+        private DriftReading DriftOf(bool fresh, long nowMs)
+        {
+            _drift.Threshold = DriftThreshold;
+            _drift.Show = DriftShow;
+            return _drift.Read(fresh, nowMs);
         }
     }
 }

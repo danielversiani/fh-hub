@@ -82,7 +82,7 @@ namespace ForzaPaddock.App.Pad
                     {
                         if (write.IsInvalid)
                         {
-                            blocked = new Win32Exception(Marshal.GetLastWin32Error()).Message;
+                            blocked = T.SystemError(new Win32Exception(Marshal.GetLastWin32Error()));
                             probe.State = PadState.Busy;
                             probe.Error = blocked;
                             return probe;
@@ -93,6 +93,50 @@ namespace ForzaPaddock.App.Pad
                 }
             }
             return new PadProbe { State = PresentInWindows() ? PadState.Hidden : PadState.Missing };
+        }
+
+        /// <summary>
+        /// The controller's HID collection that sends input reports, for the controller boxes to read (the
+        /// owner, 2026-12-12), or null. Opens nothing for writing, and devices whose path is not a DualSense's
+        /// are not even opened. <see cref="PadProbe.OutputLength"/> holds the input report's length here.
+        /// </summary>
+        public static PadProbe? FindForReading()
+        {
+            foreach (var path in HidPaths())
+            {
+                if (!SonyPad.IsMatch(path)) continue;
+                using (var query = Open(path, 0))
+                {
+                    if (query.IsInvalid) continue;
+                    var attributes = new HiddAttributes { Size = Marshal.SizeOf(typeof(HiddAttributes)) };
+                    if (!HidD_GetAttributes(query, ref attributes)) continue;
+                    if (attributes.VendorID != Sony || (attributes.ProductID != DualSense && attributes.ProductID != DualSenseEdge)) continue;
+                    var length = InputLength(query);
+                    if (length < 10) continue;
+                    return new PadProbe
+                    {
+                        State = PadState.Ready,
+                        Path = path,
+                        Model = ModelName(attributes.ProductID),
+                        Link = IsBluetooth(path) ? PadLink.Bluetooth : PadLink.Usb,
+                        OutputLength = length,
+                    };
+                }
+            }
+            return null;
+        }
+
+        private static int InputLength(SafeFileHandle handle)
+        {
+            if (!HidD_GetPreparsedData(handle, out var data)) return 0;
+            try
+            {
+                return HidP_GetCaps(data, out var caps) == HidpStatusSuccess ? caps.InputReportByteLength : 0;
+            }
+            finally
+            {
+                HidD_FreePreparsedData(data);
+            }
         }
 
         /// <summary>Opens the controller found by <paramref name="probe"/> for writing.</summary>

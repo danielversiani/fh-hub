@@ -392,7 +392,7 @@ namespace ForzaPaddock.App.Overlay
                 var fromTop = _r.Session == null && _r.Top != null;
                 var s = new Side { Y = _d.CompactBar + 5f, Dir = -1, Gap = main };
                 s.Colour = ColourOf(main);
-                if (Moving) Text(DeltaText.Gap(main?.Delta, _d.decimals), _numbers, 40f, Mid, _d.CompactNumber, Align.Centre, s.Colour, 0f, glow: main != null);
+                if (Moving) Text(DeltaText.Gap(main?.Delta, _d.decimals, T.Culture), _numbers, 40f, Mid, _d.CompactNumber, Align.Centre, s.Colour, 0f, glow: main != null);
                 FillBar(s, 5f, marks: false);
                 var y = _d.CompactBar + 8f;
                 var label = WithAlpha(_text, 0.86f);
@@ -408,7 +408,7 @@ namespace ForzaPaddock.App.Overlay
                     }
                     else if (Moving)
                     {
-                        Text(DeltaText.Gap(other.Delta, _d.decimals), _numbers, 16f, X1, y + 1f, Align.Right, ColourOf(other), 0f);
+                        Text(DeltaText.Gap(other.Delta, _d.decimals, T.Culture), _numbers, 16f, X1, y + 1f, Align.Right, ColourOf(other), 0f);
                     }
                     y += 6f;
                 }
@@ -458,7 +458,7 @@ namespace ForzaPaddock.App.Overlay
                     using (var pen = new Pen(colour, 1.8f) { LineJoin = LineJoin.Round }) _g.DrawPath(pen, path);
                 }
                 if (Math.Abs(gap.Delta) > Range) Chevrons(Math.Sign(gap.Delta), top + 5.5f, colour);
-                var text = DeltaText.Gap(gap.Delta, _d.decimals);
+                var text = DeltaText.Gap(gap.Delta, _d.decimals, T.Culture);
                 var width = Advance(text, _numbers, 18f, 0f);
                 var nx = Math.Max(8f + width / 2f, Math.Min(_w - 8f - width / 2f, x));
                 Text(text, _numbers, 18f, nx, top - 4f, Align.Centre, colour, 0f);
@@ -600,7 +600,7 @@ namespace ForzaPaddock.App.Overlay
                 {
                     var v = i * step;
                     var colour = i == 0 ? WithAlpha(_text, 0.95f) : WithAlpha(_text, 0.72f);
-                    Text(DeltaText.Mark(v), _labels, 10.5f, X(v), band + 3.8f, Align.Centre, colour, 0.02f);
+                    Text(DeltaText.Mark(v, T.Culture), _labels, 10.5f, X(v), band + 3.8f, Align.Centre, colour, 0.02f);
                 }
             }
 
@@ -677,7 +677,7 @@ namespace ForzaPaddock.App.Overlay
 
             private void Number(Side s, float size, float baseline)
             {
-                var text = DeltaText.Gap(s.Gap?.Delta, _d.decimals);
+                var text = DeltaText.Gap(s.Gap?.Delta, _d.decimals, T.Culture);
                 var width = Advance(text, _numbers, size, 0f);
                 var tag = _d.Number == DeltaNumber.Tag;
                 var pad = tag ? 8f : 0f;
@@ -718,10 +718,27 @@ namespace ForzaPaddock.App.Overlay
                 if (_d.showEstimate)
                 {
                     var title = T.Get(_r.EstimateIsLap ? "deltabar.estimate" : "deltabar.estimateFinish");
-                    if (_r.EstimateFrom.HasValue) title += "  ·  " + T.Get("deltabar.from." + _r.EstimateFrom.Value);
+                    if (_r.EstimateFrom.HasValue)
+                    {
+                        // Between the names, the estimate's source goes only where it fits: a long one ("your best
+                        // with any car of the class", in either language) would run into the upper reference's
+                        // name, which already says what the estimate comes from.
+                        var full = title + "  ·  " + T.Get("deltabar.from." + _r.EstimateFrom.Value);
+                        if (!_d.showNames || FitsBetweenNames(full)) title = full;
+                    }
                     if (Still) Text(title, _labels, 10.5f, Mid, labelLine, Align.Centre, label, 0.12f);
                     if (Moving) Text(_r.Estimate.HasValue ? DeltaText.LapTime(_r.Estimate.Value) : "—", _numbers, 19f, Mid, valueLine + 1f, Align.Centre, _accent, 0f);
                 }
+            }
+
+            /// <summary>A title centred on the bar clears the bottom row's names (as <see cref="Bottom"/> places them) by a small gap.</summary>
+            private bool FitsBetweenNames(string title)
+            {
+                const float gap = 14f;
+                var leftEnd = X0 + 6f + Advance(T.Get("deltabar.ref.Session"), _labels, 10.5f, 0.12f);
+                var rightStart = _d.HasTop ? X1 - 6f - Advance(TopName(), _labels, 10.5f, 0.12f) : X1;
+                var half = Advance(title, _labels, 10.5f, 0.12f) / 2f;
+                return Mid - half >= leftEnd + gap && Mid + half <= rightStart - gap;
             }
 
             /// <summary>A reference's lap time under its name, or that it has no lap yet.</summary>

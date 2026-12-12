@@ -215,7 +215,7 @@ namespace ForzaPaddock.App.Pad
             }
             catch (Exception e)
             {
-                LiveError = e.Message;
+                LiveError = T.SystemError(e);
                 Interlocked.Increment(ref _changes);
             }
         }

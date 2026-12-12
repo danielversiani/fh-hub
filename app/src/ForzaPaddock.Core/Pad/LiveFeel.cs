@@ -36,7 +36,7 @@ namespace ForzaPaddock.Core.Pad
     [DataContract]
     public sealed class FeelSetting
     {
-        public FeelSetting(bool on, float strength, float hz = 0f, float hzTop = 0f, float slipStart = 0f, float slipFull = 0f, float pedal = 0f, float slipStartRear = 0f)
+        public FeelSetting(bool on, float strength, float hz = 0f, float hzTop = 0f, float slipStart = 0f, float slipFull = 0f, float pedal = 0f, float slipStartRear = 0f, float strengthStart = 0f)
         {
             this.on = on;
             this.strength = strength;
@@ -46,6 +46,7 @@ namespace ForzaPaddock.Core.Pad
             this.slipFull = slipFull;
             this.pedal = pedal;
             this.slipStartRear = slipStartRear;
+            this.strengthStart = strengthStart;
         }
 
         [DataMember(Order = 1)] public bool on;
@@ -62,6 +63,12 @@ namespace ForzaPaddock.Core.Pad
         [DataMember(Order = 7)] public float pedal;
         /// <summary>The rear tyres' slip where a slip effect starts.</summary>
         [DataMember(Order = 8)] public float slipStartRear;
+        /// <summary>
+        /// The Xbox's effects that grow with the slip (ADR-0035): the strength where the slip starts, climbing
+        /// to <see cref="strength"/> at its top. The DualSense keeps one strength (Race Element's amplitude),
+        /// so it leaves this at 0, which is never written; 0 in a file means "not set".
+        /// </summary>
+        [DataMember(Order = 9, EmitDefaultValue = false)] public float strengthStart;
 
         /// <summary>The strength when on, 0 when off.</summary>
         public float Use => on ? Math.Max(0f, Math.Min(1f, strength)) : 0f;

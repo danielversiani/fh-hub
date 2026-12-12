@@ -39,6 +39,7 @@ namespace ForzaPaddock.App
         private readonly List<Section> _sections = new List<Section>();
         private readonly Dictionary<string, Section> _sectionOf = new Dictionary<string, Section>();
         private readonly Dictionary<int, string> _carNames = new Dictionary<int, string>();
+        private int _carNamesVersion;
         private AnalysisPage? _analysis;
         private Page? _page;
         private Frame? _sample;
@@ -63,18 +64,21 @@ namespace ForzaPaddock.App
 #endif
             _startHidden = startHidden;
             IsPreview = preview;
+            // --preview may learn in memory (the Notes and Car tabs guess car numbers) but writes nothing.
+            Garage.Saves = !preview;
             Theme.Init();
             Settings = AppSettings.Load();
             if (Settings.Look == null) Settings.Look = new Core.Look.AppLook();
             Settings.Look.Clean();
             // The pictures of --preview keep the site's look, whatever the player chose.
             Look = preview ? new Core.Look.AppLook() : Settings.Look;
-            _header = new Header(() => SetLoaded(!(Overlay?.Loaded ?? false)));
+            _header = new Header(() => SetLoaded(!(Overlay?.Loaded ?? false)), () => Go("creator"));
             _body.BackColor = Theme.Bg;
             _main.BackColor = Theme.Bg;
             Speedo = new SpeedoStore(Settings, saves: !preview);
             DeltaBar = new DeltaBarStore(Settings, saves: !preview);
-            Hub = new TelemetryHub(new FileReferenceStore(), Laps);
+            // The G-force radar's records per car: read in --preview too, never written there.
+            Hub = new TelemetryHub(new FileReferenceStore(), Laps, gforce: new FileGForceStore(saves: !preview));
             Hub.SetSpeedoThresholds(Speedo.ThresholdsFor);
             if (Settings.Ghosts == null) Settings.Ghosts = new List<Core.Delta.GhostPick>();
             if (!preview)
@@ -90,7 +94,7 @@ namespace ForzaPaddock.App
                 Catalog.Start();
                 News.Start();
                 Updates.Start();
-                Screens = new ScreenWatcher(Catalog, Garage, Hub.LastCar);
+                Screens = new ScreenWatcher(Catalog, Garage);
             }
             else
             {
@@ -116,9 +120,17 @@ namespace ForzaPaddock.App
             };
             Overlay.Garage = Garage;
             // The upcoming races box (ADR-0030): the screens, the packets and the player's own laps.
-            Races = new RacesWatch(Laps, Routes, Garage, Catalog, CarName);
+            Races = new RacesWatch(Laps, Routes, Garage, Catalog, CarName, new RacesLog(preview));
             if (Screens != null) Screens.Races = Races;
             Overlay.Races = Races;
+#if OWNER
+            // The owner's sheet mode (ADR-0033): it reads the tune screens while it is on.
+            if (!preview && Screens != null)
+            {
+                SheetMode = new Sheet.SheetMode(this);
+                Screens.Sheet = SheetMode;
+            }
+#endif
             // The box's own button changed an option: kept like any other.
             Overlay.OptionsChanged += (s, e) => SaveSettings();
             ApplyBoxOptions();
@@ -164,7 +176,8 @@ namespace ForzaPaddock.App
             // One tab per overlay (the owner, 2026-12-03), in the order of the boxes.
             AddTab(overlays, "delta", Theme.Glyph.Timer, T.Get("tab.delta"), new DeltaPage(this));
             AddTab(overlays, "radar", Theme.Glyph.Radar, T.Get("tab.radar"), new RadarPage(this));
-            AddTab(overlays, "inputs", Theme.Glyph.Pedals, T.Get("tab.inputs"), new BoxPage(this, BoxKind.Inputs));
+            // The pedals and the two controller boxes (2026-12-12) share the "Comandos" tab: the bar has no room for more tabs.
+            AddTab(overlays, "inputs", Theme.Glyph.Pedals, T.Get("tab.inputs"), new CommandsPage(this));
             AddTab(overlays, "tyres", Theme.Glyph.Tyre, T.Get("tab.tyres"), new BoxPage(this, BoxKind.Tyres));
             AddTab(overlays, "slip", Theme.Glyph.Slip, T.Get("tab.slip"), new BoxPage(this, BoxKind.Slip));
             AddTab(overlays, "car", Theme.Glyph.Car, T.Get("tab.car"), new BoxPage(this, BoxKind.Car));
@@ -172,6 +185,11 @@ namespace ForzaPaddock.App
             AddTab(overlays, "carnotes", Theme.Glyph.Note, T.Get("tab.carnotes"), new BoxPage(this, BoxKind.CarNotes));
             AddTab(overlays, "races", Theme.Glyph.Flag, T.Get("tab.races"), new BoxPage(this, BoxKind.Races));
             AddTab(overlays, "speedo", Theme.Glyph.Speed, T.Get("tab.speedo"), new SpeedoPage(this));
+            // The four boxes that stand in for the game's HUD share one tab (2026-12-10): four more would not
+            // fit the bar at the narrowest window.
+            AddTab(overlays, "hud", Theme.Glyph.Hud, T.Get("tab.hud"), new HudPage(this));
+            // The car's dynamics (2026-12-11): the drift angle, the G-force radar and the suspension, one tab for the three.
+            AddTab(overlays, "dynamics", Theme.Glyph.Dynamics, T.Get("tab.dynamics"), new DynamicsPage(this));
             // LABS: the 3D analysis inside the window (the owner, 2026-12-03) and every lap recorded.
             var labs = AddSection("labs", Theme.Glyph.Chart, T.Get("nav.labs"));
             _analysis = new AnalysisPage(this);
@@ -182,10 +200,20 @@ namespace ForzaPaddock.App
             var connection = AddSection("connection", Theme.Glyph.Plug, T.Get("nav.connection"));
             AddTab(connection, "connection", Theme.Glyph.Plug, T.Get("nav.connection"), new ConnectionPage(this));
             var pad = AddSection("pad", Theme.Glyph.Game, T.Get("nav.pad"));
-            AddTab(pad, "pad", Theme.Glyph.Game, T.Get("tab.dualsense"), new PadPage(Controller, SaveSettings));
+            // The tab's key differs from the part's ("pad"): Go takes a part's key as the part, so a tab with
+            // the same key opened the part's last tab instead (the owner, 2026-12-12: after Xbox, DualSense
+            // could not be chosen again).
+            AddTab(pad, "dualsense", Theme.Glyph.Game, T.Get("tab.dualsense"), new PadPage(Controller, SaveSettings));
             AddTab(pad, "xbox", Theme.Glyph.Game, T.Get("tab.xbox"), new XboxPage(Xbox, SaveSettings));
+            // Backing the project (the owner, 2026-12-12): who makes the app, his contacts and the donation
+            // pages, one page; the header's heart button opens it too.
+            var creator = AddSection("creator", Theme.Glyph.Heart, T.Get("nav.creator"));
+            AddTab(creator, "creator", Theme.Glyph.Heart, T.Get("nav.creator"), new CreatorPage());
             var settings = AddSection("settings", Theme.Glyph.Settings, T.Get("nav.settings"), bottom: true);
             AddTab(settings, "general", Theme.Glyph.Settings, T.Get("tab.general"), new GeneralSettingsPage(this));
+#if OWNER
+            if (SheetMode != null) AddTab(settings, "sheet", Theme.Glyph.List, Sheet.SheetMode.S("Planilha", "Sheet"), new Sheet.SheetPage(this, SheetMode));
+#endif
             AddTab(settings, "appearance", Theme.Glyph.Palette, T.Get("tab.appearance"), new AppearancePage(this));
             AddTab(settings, "language", Theme.Glyph.Globe, T.Get("tab.language"), new LanguagePage(this));
             AddTab(settings, "support", Theme.Glyph.Repair, T.Get("tab.support"), new SupportPage(this));
@@ -326,11 +354,20 @@ namespace ForzaPaddock.App
             return _sample ??= OverlayManager.SampleFrame();
         }
 
-        /// <summary>A car's name from its number, once the app has learned it (else "").</summary>
+        /// <summary>
+        /// A car's name from its number, once the app has learned it (else ""). Kept until a link changes
+        /// (the tunes screen, driving off or the player correcting one), then looked up again.
+        /// </summary>
         public string CarName(int ordinal)
         {
+            var version = Garage.LinksVersion;
+            if (version != _carNamesVersion)
+            {
+                _carNames.Clear();
+                _carNamesVersion = version;
+            }
             if (_carNames.TryGetValue(ordinal, out var known)) return known;
-            var id = Garage.View().Ordinals.CarOf(ordinal);
+            var id = Garage.LinkOf(ordinal)?.CarId;
             var name = id == null ? null : Catalog.Catalog?.cars.FirstOrDefault(c => c.id == id)?.name;
             if (name != null) _carNames[ordinal] = name;
             return name ?? "";
@@ -367,6 +404,13 @@ namespace ForzaPaddock.App
                 ToggleRecording(fromHotkey: true);
                 return;
             }
+#if OWNER
+            if (m.Msg == Hotkey.WM_HOTKEY && m.WParam.ToInt32() == SheetHotkeyId)
+            {
+                SheetMode?.Toggle();
+                return;
+            }
+#endif
             base.WndProc(ref m);
         }
 
@@ -377,6 +421,16 @@ namespace ForzaPaddock.App
 
         /// <summary>Why the recording keys could not be set ("" when they work, or there are none).</summary>
         public string HotkeyError { get; private set; } = "";
+
+#if OWNER
+        /// <summary>The owner's sheet mode (ADR-0033), or null in --preview or without the OCR.</summary>
+        public Sheet.SheetMode? SheetMode { get; private set; }
+        private const int SheetHotkeyId = 0x4651;
+        private bool _sheetHotkeyOn;
+#endif
+
+        /// <summary>Why the sheet mode's keys could not be set (the owner's edition; "" otherwise).</summary>
+        public string SheetHotkeyError { get; private set; } = "";
 
         /// <summary>Raised when recording starts or stops.</summary>
         public event Action? RecordingChanged;
@@ -397,6 +451,16 @@ namespace ForzaPaddock.App
             if (_hotkeyOn) Hotkey.Unregister(Handle, RecordHotkeyId);
             _hotkeyOn = false;
             HotkeyError = "";
+#if OWNER
+            if (_sheetHotkeyOn) Hotkey.Unregister(Handle, SheetHotkeyId);
+            _sheetHotkeyOn = false;
+            SheetHotkeyError = "";
+            if (SheetMode != null && Hotkey.TryParse(Settings.SheetHotkey, out var sheetKeys))
+            {
+                _sheetHotkeyOn = Hotkey.Register(Handle, SheetHotkeyId, sheetKeys);
+                if (!_sheetHotkeyOn) SheetHotkeyError = T.Format("laps.hotkey.taken", Hotkey.Text(sheetKeys));
+            }
+#endif
             if (!Hotkey.TryParse(Settings.RecordHotkey, out var keys)) return;
             _hotkeyOn = Hotkey.Register(Handle, RecordHotkeyId, keys);
             if (!_hotkeyOn) HotkeyError = T.Format("laps.hotkey.taken", Hotkey.Text(keys));
@@ -469,7 +533,11 @@ namespace ForzaPaddock.App
         {
             _timer.Dispose();
             if (_hotkeyOn) Hotkey.Unregister(Handle, RecordHotkeyId);
+#if OWNER
+            if (_sheetHotkeyOn) Hotkey.Unregister(Handle, SheetHotkeyId);
+#endif
             Overlay.Dispose();
+            PadReader.Shared.Dispose();
             ObsServer?.Dispose();
             Screens?.Dispose();
             Hub.Dispose();
@@ -502,14 +570,23 @@ namespace ForzaPaddock.App
             Settings.Radar!.Clean();
             var slope = Settings.SlopeAware;
             var basis = Settings.Radar.Basis;
+            var target = options.TimesTarget;
             Hub.Configure(s =>
             {
                 options.ApplyTo(s.Slip);
                 s.Speedo.SlopeAware = slope;
                 s.Laps.SectorBasis = basis;
+                // The times box's "Target" row (its option).
+                s.HudTarget = target;
+                // The drift angle's threshold and when its box shows, the G-force radar's smoothing.
+                options.ApplyDynamicsTo(s);
             });
             Overlay.Options = options;
             Overlay.Radar = Settings.Radar;
+            // The player's controller box: the controller itself, or what the game receives.
+            Hub.PadSource = options.PadSource;
+            // The Xbox's understeer/oversteer grips follow the Slip tab's sensitivity (ADR-0035).
+            Xbox.BalanceSensitivity = options.SlipSensitivity;
         }
 
         public void ApplyPorts(int listen, int relay)
@@ -612,6 +689,27 @@ namespace ForzaPaddock.App
         private void SavePreset()
         {
             if (!IsPreview) PresetStore.Save(Current);
+        }
+
+        /// <summary>
+        /// "Criar preset HUD completa" (the HUD tab): a new preset laid out like the game's own HUD
+        /// (<see cref="Preset.Hud"/>), named "HUD Forza Paddock" (with a number when the name is taken),
+        /// chosen and loaded, so the boxes show over the game at once. Returns its name.
+        /// </summary>
+        public string CreateHudPreset()
+        {
+            var first = T.Get("hud.preset.name");
+            var name = first;
+            // Preset files are named after the preset, and Windows' file names ignore case. A file of that
+            // name not loaded (unreadable, or renamed by hand) is never written over either.
+            for (var n = 2; Presets.Any(p => string.Equals(p.Name, name, StringComparison.OrdinalIgnoreCase)) || (!IsPreview && PresetStore.FileTaken(name)); n++)
+                name = first + " " + n.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            var preset = Preset.Hud(name);
+            Presets.Add(preset);
+            if (!IsPreview) PresetStore.Save(preset);
+            UsePreset(preset);
+            if (!IsPreview) SetLoaded(true);
+            return name;
         }
 
         // ---- Recorded laps: the Laps page and the 3D analysis use the same actions ----
@@ -890,7 +988,7 @@ namespace ForzaPaddock.App
                 }
                 catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
                 {
-                    Dialogs.Tell(owner, T.Get("laps.export"), T.Format("laps.export.failed", e.Message));
+                    Dialogs.Tell(owner, T.Get("laps.export"), T.Format("laps.export.failed", T.SystemError(e)));
                     return;
                 }
                 Dialogs.Tell(owner, T.Get("laps.export"), T.Get("laps.export.done"));
@@ -931,6 +1029,9 @@ namespace ForzaPaddock.App
         {
             foreach (var key in _pages.Keys.ToList())
             {
+                // A key naming both a menu part and one of its tabs would open the part's last tab: show that tab.
+                var part = _sections.Find(s => s.Key == key);
+                if (part != null && part.Tabs.Any(t => t.key == key)) part.Last = key;
                 Go(key);
                 foreach (var page in _pages.Values) page.Tick();
                 PerformLayout();
@@ -991,6 +1092,93 @@ namespace ForzaPaddock.App
             home.AutoScrollPosition = Point.Empty;
         }
 
+        /// <summary>For --preview: the HUD tab with each of its boxes chosen (main-hud-laps.png…), and its bottom.</summary>
+        internal void RenderHudBoxes(string folder, string prefix = "main-hud-")
+        {
+            Go("hud");
+            var page = (HudPage)_pages["hud"];
+            foreach (var kind in HudPage.Kinds)
+            {
+                page.Choose(kind);
+                page.AutoScrollPosition = Point.Empty;
+                page.PerformLayout();
+                Application.DoEvents();
+                var name = prefix + kind.ToString().ToLowerInvariant();
+                Shoot(Path.Combine(folder, name + ".png"));
+                if (page.Content.Height <= page.ClientSize.Height + Theme.S(40)) continue;
+                page.AutoScrollPosition = new Point(0, page.Content.Height);
+                page.PerformLayout();
+                Application.DoEvents();
+                Shoot(Path.Combine(folder, name + "-end.png"));
+            }
+            page.Choose(HudPage.Kinds[0]);
+            page.AutoScrollPosition = Point.Empty;
+        }
+
+        /// <summary>For --preview: the Dynamics tab with each of its boxes chosen (main-dynamics-drift.png…), and its bottom.</summary>
+        internal void RenderDynamicsBoxes(string folder, string prefix = "main-dynamics-")
+        {
+            Go("dynamics");
+            var page = (DynamicsPage)_pages["dynamics"];
+            foreach (var kind in DynamicsPage.Kinds)
+            {
+                page.Choose(kind);
+                page.AutoScrollPosition = Point.Empty;
+                page.PerformLayout();
+                Application.DoEvents();
+                var name = prefix + kind.ToString().ToLowerInvariant();
+                Shoot(Path.Combine(folder, name + ".png"));
+                if (page.Content.Height <= page.ClientSize.Height + Theme.S(40)) continue;
+                page.AutoScrollPosition = new Point(0, page.Content.Height);
+                page.PerformLayout();
+                Application.DoEvents();
+                Shoot(Path.Combine(folder, name + "-end.png"));
+            }
+            page.Choose(DynamicsPage.Kinds[0]);
+            page.AutoScrollPosition = Point.Empty;
+        }
+
+        /// <summary>For --preview: the Inputs tab with each of its boxes chosen (main-commands-inputs.png…), and its bottom.</summary>
+        internal void RenderCommandsBoxes(string folder, string prefix = "main-commands-")
+        {
+            Go("inputs");
+            var page = (CommandsPage)_pages["inputs"];
+            foreach (var kind in CommandsPage.Kinds)
+            {
+                page.Choose(kind);
+                page.AutoScrollPosition = Point.Empty;
+                page.PerformLayout();
+                Application.DoEvents();
+                var name = prefix + kind.ToString().ToLowerInvariant();
+                Shoot(Path.Combine(folder, name + ".png"));
+                if (page.Content.Height <= page.ClientSize.Height + Theme.S(40)) continue;
+                page.AutoScrollPosition = new Point(0, page.Content.Height);
+                page.PerformLayout();
+                Application.DoEvents();
+                Shoot(Path.Combine(folder, name + "-end.png"));
+            }
+            page.Choose(CommandsPage.Kinds[0]);
+            page.AutoScrollPosition = Point.Empty;
+        }
+
+        /// <summary>For --preview: the speedometer's designs, scrolled into view, after <paramref name="setUp"/>.</summary>
+        internal void RenderSpeedoBench(string path, Action<Ui.Workbench> setUp)
+        {
+            Go("speedo");
+            var page = (Ui.SpeedoPage)_pages["speedo"];
+            setUp(page.Bench);
+            page.PerformLayout();
+            Application.DoEvents();
+            // Its bottom above the tabs that float over the page.
+            var top = 0;
+            for (Control? c = page.Bench; c != null && c != page.Content; c = c.Parent) top += c.Top;
+            page.AutoScrollPosition = new Point(0, Math.Max(0, top + page.Bench.Height + Ui.Theme.S(100) - page.ClientSize.Height));
+            page.PerformLayout();
+            Application.DoEvents();
+            Shoot(path);
+            page.AutoScrollPosition = Point.Empty;
+        }
+
         private void Shoot(string path)
         {
             using (var shot = new Bitmap(ClientSize.Width, ClientSize.Height))
@@ -1013,19 +1201,39 @@ namespace ForzaPaddock.App
         }
 
         /// <summary>
-        /// The part and the page on the left; on the right what the app is receiving and the button that
-        /// turns the overlays on and off (the owner: "Ligar overlays").
+        /// The part and the page on the left; on the right the button that backs the project, what the app is
+        /// receiving and the button that turns the overlays on and off (the owner: "Ligar overlays").
         /// </summary>
         private sealed class Header : Surface
         {
             private string _eyebrow = "";
             private string _title = "";
             private bool _loaded;
+            private readonly string _supportLabel = T.Get("nav.creator");
+            /// <summary>"Back the project" with its name, and with its heart only.</summary>
+            private readonly int _supportWide;
+            private readonly int _supportIcon;
+            private bool _supportShown = true;
+            /// <summary>Where the title's room ends, to draw the title again when it moves.</summary>
+            private int _roomRight = -1;
 
-            public Header(Action toggle)
+            public Header(Action toggle, Action support)
             {
                 Dock = DockStyle.Top;
                 Load = new PillButton(T.Get("button.overlaysOn"), PillKind.Primary, Theme.Glyph.Play, (s, e) => toggle());
+                // "Apoie o projeto" (the owner, 2026-12-12: "um botão pra isso, levar para doações (apoie o projeto,
+                // em vez de apoie o criador)"): it opens the part of the menu with the same name. In a narrow
+                // window only its heart, with the name on hover.
+                Support = new PillButton(_supportLabel, PillKind.Ghost, Theme.Glyph.Heart, (s, e) => support()) { AccessibleName = _supportLabel };
+                _supportWide = Support.PreferredWidth;
+                _supportIcon = Theme.S(40) + Theme.ButtonShadow;
+                Support.MouseEnter += (s, e) =>
+                {
+                    if (Support.Text.Length == 0) HelpTip.Show(Support, Support.ClientRectangle, _supportLabel);
+                };
+                Support.MouseLeave += (s, e) => HelpTip.Hide(Support);
+                Support.MouseDown += (s, e) => HelpTip.Hide(Support);
+                Controls.Add(Support);
                 Controls.Add(Status);
                 Controls.Add(Load);
                 Height = Theme.S(76);
@@ -1034,6 +1242,8 @@ namespace ForzaPaddock.App
             public StatusPill Status { get; } = new StatusPill();
 
             public PillButton Load { get; }
+
+            public PillButton Support { get; }
 
             public bool Loaded
             {
@@ -1062,6 +1272,30 @@ namespace ForzaPaddock.App
                 Load.SetBounds(right - bw, (Height - bh) / 2 + Theme.ButtonShadow / 2, bw, bh);
                 var sw = Math.Max(Theme.S(150), Math.Min(Theme.S(320), Status.PreferredWidth));
                 Status.SetBounds(right - bw - Theme.S(12) - sw, (Height - Theme.S(30)) / 2, sw, Theme.S(30));
+
+                // "Back the project", left of the pill: with its name while the title keeps room for the longest
+                // page names, its heart alone while it keeps room for most, and none in the narrowest window
+                // with the menu's names on (the menu's own entry is right there). Decided on the pill's longest
+                // usual text, so the button does not change each time the pill does (a pause, back to the race).
+                var steady = right - bw - Theme.S(12) - Math.Max(sw, Theme.S(220));
+                var wide = steady - Theme.S(12) - _supportWide - Theme.S(36) >= Theme.S(200);
+                _supportShown = wide || steady - Theme.S(12) - _supportIcon - Theme.S(36) >= Theme.S(120);
+                var text = wide ? _supportLabel : "";
+                if (Support.Text != text)
+                {
+                    // Not PillButton.Set, which would lay the header out again from inside its layout.
+                    Support.Text = text;
+                    Support.Invalidate();
+                }
+                Support.Visible = _supportShown;
+                if (!_supportShown || wide) HelpTip.Hide(Support);
+                var supportWidth = wide ? _supportWide : _supportIcon;
+                var supportHeight = Support.HeightFor(supportWidth);
+                Support.SetBounds(Status.Left - Theme.S(12) - supportWidth, (Height - supportHeight) / 2 + Theme.ButtonShadow / 2, supportWidth, supportHeight);
+                var roomRight = _supportShown ? Support.Left : Status.Left;
+                if (roomRight == _roomRight) return;
+                _roomRight = roomRight;
+                Invalidate();
             }
 
             protected override void OnPaint(PaintEventArgs e)
@@ -1069,26 +1303,40 @@ namespace ForzaPaddock.App
                 var g = e.Graphics;
                 Theme.Smooth(g);
                 using (var b = new SolidBrush(Theme.Bg)) g.FillRectangle(b, ClientRectangle);
-                var room = new Rectangle(Theme.S(24), 0, Math.Max(0, Status.Left - Theme.S(36)), Height);
+                // The title stops before the heart button, or before the pill when the button is away.
+                var room = new Rectangle(Theme.S(24), 0, Math.Max(0, (_supportShown ? Support.Left : Status.Left) - Theme.S(36)), Height);
                 var flags = TextFormatFlags.NoPadding | TextFormatFlags.EndEllipsis | TextFormatFlags.SingleLine;
                 var titleFont = Theme.Display(21f);
+                var eyebrow = _eyebrow.ToUpper(T.Culture);
+                // The collaborators' app says so beside the title, in the accent. When a long title leaves no
+                // room for it (English titles in the narrowest window), it goes on the eyebrow's line instead,
+                // or, with no eyebrow, the title gives way to it.
+                var badge = Edition.Collaborator ? T.Get("edition.collab").ToUpper(T.Culture) : "";
+                var gap = Theme.S(14);
+                var badgeWidth = badge.Length > 0 ? TextRenderer.MeasureText(g, badge, Theme.Eyebrow, Size.Empty, TextFormatFlags.NoPadding).Width : 0;
+                var titleWidth = TextRenderer.MeasureText(g, _title, titleFont, Size.Empty, TextFormatFlags.NoPadding).Width;
+                var eyebrowWidth = _eyebrow.Length > 0 ? TextRenderer.MeasureText(g, eyebrow, Theme.Eyebrow, Size.Empty, TextFormatFlags.NoPadding).Width : 0;
+                var besideTitle = badge.Length == 0 || titleWidth + gap + badgeWidth <= room.Width;
+                var onEyebrow = !besideTitle && _eyebrow.Length > 0 && eyebrowWidth + gap + badgeWidth <= room.Width;
+                var titleRoom = besideTitle || onEyebrow ? room.Width : Math.Max(0, room.Width - gap - badgeWidth);
                 if (_eyebrow.Length > 0)
                 {
                     var middle = Height / 2;
-                    TextRenderer.DrawText(g, _eyebrow.ToUpper(System.Globalization.CultureInfo.CurrentCulture), Theme.Eyebrow, new Rectangle(room.Left, middle - Theme.S(22), room.Width, Theme.S(16)), Theme.Muted, flags);
-                    TextRenderer.DrawText(g, _title, titleFont, new Rectangle(room.Left, middle - Theme.S(6), room.Width, Theme.S(30)), Theme.Text, flags);
+                    TextRenderer.DrawText(g, eyebrow, Theme.Eyebrow, new Rectangle(room.Left, middle - Theme.S(22), room.Width, Theme.S(16)), Theme.Muted, flags);
+                    // Tall enough for the descenders ("p", "g") of the condensed display font.
+                    TextRenderer.DrawText(g, _title, titleFont, new Rectangle(room.Left, middle - Theme.S(6), titleRoom, Theme.S(36)), Theme.Text, flags);
+                    if (onEyebrow)
+                        TextRenderer.DrawText(g, badge, Theme.Eyebrow, new Rectangle(room.Left + eyebrowWidth + gap, middle - Theme.S(22), badgeWidth + Theme.S(4), Theme.S(16)), Theme.Accent, flags);
                 }
                 else
                 {
-                    TextRenderer.DrawText(g, _title, titleFont, room, Theme.Text, flags | TextFormatFlags.VerticalCenter);
+                    TextRenderer.DrawText(g, _title, titleFont, new Rectangle(room.Left, room.Top, titleRoom, room.Height), Theme.Text, flags | TextFormatFlags.VerticalCenter);
                 }
-                if (Edition.Collaborator)
+                if (badge.Length > 0 && !onEyebrow)
                 {
-                    // The collaborators' app says so beside the title, in the accent.
-                    var w = TextRenderer.MeasureText(g, _title, titleFont, Size.Empty, TextFormatFlags.NoPadding).Width;
-                    var x = room.Left + Math.Min(room.Width - Theme.S(120), w + Theme.S(14));
-                    TextRenderer.DrawText(g, T.Get("edition.collab").ToUpper(System.Globalization.CultureInfo.CurrentCulture), Theme.Eyebrow,
-                                          new Rectangle(x, _eyebrow.Length > 0 ? Height / 2 + Theme.S(2) : 0, Theme.S(140), _eyebrow.Length > 0 ? Theme.S(20) : Height), Theme.Accent, flags | TextFormatFlags.VerticalCenter);
+                    var x = room.Left + Math.Min(titleWidth, titleRoom) + gap;
+                    TextRenderer.DrawText(g, badge, Theme.Eyebrow,
+                                          new Rectangle(x, _eyebrow.Length > 0 ? Height / 2 + Theme.S(2) : 0, badgeWidth + Theme.S(4), _eyebrow.Length > 0 ? Theme.S(20) : Height), Theme.Accent, flags | TextFormatFlags.VerticalCenter);
                 }
                 using (var p = new Pen(Theme.Border)) g.DrawLine(p, Theme.S(24), Height - 1, Width - Theme.S(24), Height - 1);
             }

@@ -63,6 +63,7 @@ namespace ForzaPaddock.App.Ui
         private readonly MainForm _app;
         private readonly Toggle _show = new Toggle(T.Get("radar.show"), T.Get("radar.show.description"));
         private readonly RadarBench _radar;
+        private readonly OwnOpacityRows _opacity;
         private bool _loading;
 
         public RadarPage(MainForm app) : base(T.Get("box.Radar"))
@@ -76,6 +77,8 @@ namespace ForzaPaddock.App.Ui
             };
             var look = Content.Add(new Card(T.Get("deltabar.look.eyebrow"), T.Get("deltabar.look.title"), T.Get("radar.look.description")));
             _radar = look.Add(new RadarBench(app));
+            // Its own opacity, or the one all overlays share (2026-12-08: the owner wants the minimap lighter).
+            _opacity = new OwnOpacityRows(app, BoxKind.Radar, () => _radar.Invalidate(true), c => look.Add(c));
             _app.PresetsChanged += LoadShown;
         }
 
@@ -83,6 +86,7 @@ namespace ForzaPaddock.App.Ui
         {
             LoadShown();
             _radar.Load();
+            _opacity.Load();
         }
 
         private void LoadShown()
@@ -216,9 +220,9 @@ namespace ForzaPaddock.App.Ui
             Check(refs, "deltabar.showEstimate", d => d.showEstimate, (d, v) => d.showEstimate = v);
 
             var ruler = Section(T.Get("deltabar.section.ruler"), open: true);
-            Choice(ruler, "deltabar.range", DeltaBarDesign.Ranges.Select(r => (r.ToString(CultureInfo.InvariantCulture), "±" + r.ToString(CultureInfo.CurrentCulture) + " s")),
+            Choice(ruler, "deltabar.range", DeltaBarDesign.Ranges.Select(r => (r.ToString(CultureInfo.InvariantCulture), "±" + r.ToString(T.Culture) + " s")),
                    d => d.range.ToString(CultureInfo.InvariantCulture), (d, v) => d.range = float.Parse(v, CultureInfo.InvariantCulture));
-            Choice(ruler, "deltabar.decimals", new[] { ("2", "0.00"), ("3", "0.000") }, d => d.decimals.ToString(CultureInfo.InvariantCulture), (d, v) => d.decimals = v == "3" ? 3 : 2);
+            Choice(ruler, "deltabar.decimals", new[] { ("2", 0.0.ToString("0.00", T.Culture)), ("3", 0.0.ToString("0.000", T.Culture)) }, d => d.decimals.ToString(CultureInfo.InvariantCulture), (d, v) => d.decimals = v == "3" ? 3 : 2);
             Choice(ruler, "deltabar.light", Options<DeltaLight>("light"), d => d.light, (d, v) => d.light = v);
             Choice(ruler, "deltabar.number", Options<DeltaNumber>("number"), d => d.number, (d, v) => d.number = v);
             Choice(ruler, "deltabar.font", Options<DeltaFont>("font"), d => d.font, (d, v) => d.font = v);
@@ -294,7 +298,7 @@ namespace ForzaPaddock.App.Ui
         private static IEnumerable<(string, string)> Options<TEnum>(string prefix) where TEnum : struct =>
             Enum.GetNames(typeof(TEnum)).Select(n => (n, T.Get("deltabar." + prefix + "." + n)));
 
-        private static string Percent(float v) => v.ToString("0", CultureInfo.CurrentCulture) + "%";
+        private static string Percent(float v) => v.ToString("0", T.Culture) + "%";
     }
 
     /// <summary>The bar shown big, over a made-up scene: the live gaps in an event, a made-up lap otherwise.</summary>
@@ -377,10 +381,10 @@ namespace ForzaPaddock.App.Ui
             // The minimap's own options (ADR-0029), then the close-up radar's.
             _mapRows.Add(Choice("radar.mapView", Enum.GetNames(typeof(MapView)).Select(n => (n, T.Get("radar.mapView." + n))), d => d.View.ToString(), (d, v) => d.mapView = v));
             _followRows.Add(Slider("radar.mapRange", GhostRadarDesign.MinMapRange, GhostRadarDesign.MaxMapRange, 10f, d => d.mapRange, (d, v) => d.mapRange = v,
-                                   v => v.ToString("0", CultureInfo.CurrentCulture) + " m"));
+                                   v => v.ToString("0", T.Culture) + " m"));
             _wholeRows.Add(Check("radar.fitTurn", d => d.fitTurn, (d, v) => d.fitTurn = v));
             _mapRows.Add(Slider("radar.dotSize", GhostRadarDesign.MinDot, GhostRadarDesign.MaxDot, 0.05f, d => d.dotSize, (d, v) => d.dotSize = v,
-                                v => (v * 100f).ToString("0", CultureInfo.CurrentCulture) + "%"));
+                                v => (v * 100f).ToString("0", T.Culture) + "%"));
             _mapRows.Add(Choice("radar.sectorBasis", Enum.GetNames(typeof(SectorBasis)).Select(n => (n, T.Get("radar.sectorBasis." + n))), d => d.Basis.ToString(), (d, v) => d.sectorBasis = v));
             _mapRows.Add(Check("radar.showSectors", d => d.showSectors, (d, v) => d.showSectors = v));
             _mapRows.Add(Check("radar.showTimes", d => d.showTimes, (d, v) => d.showTimes = v));
@@ -388,7 +392,7 @@ namespace ForzaPaddock.App.Ui
             // The ghosts chosen per track (ADR-0029, stage 3) are picked in LABS › Voltas; here only whether the reference joins them.
             _mapRows.Add(Check("radar.alsoReference", d => d.alsoReference, (d, v) => d.alsoReference = v));
             _mapRows.Add(_props.Add(new TextBlock(T.Get("radar.chosen.help"), Theme.Body(8.5f), Theme.Muted)));
-            _closeRows.Add(Choice("radar.range", GhostRadarDesign.Ranges.Select(r => (r.ToString(CultureInfo.InvariantCulture), r.ToString("0", CultureInfo.CurrentCulture) + " m")),
+            _closeRows.Add(Choice("radar.range", GhostRadarDesign.Ranges.Select(r => (r.ToString(CultureInfo.InvariantCulture), r.ToString("0", T.Culture) + " m")),
                    d => d.range.ToString(CultureInfo.InvariantCulture), (d, v) => d.range = float.Parse(v, CultureInfo.InvariantCulture)));
             _closeRows.Add(Check("radar.showPath", d => d.showPath, (d, v) => d.showPath = v));
             _closeRows.Add(Check("radar.showRings", d => d.showRings, (d, v) => d.showRings = v));
@@ -533,17 +537,17 @@ namespace ForzaPaddock.App.Ui
             var height = Math.Min(Height - Theme.S(44), Theme.S(330));
             var width = (int)(height * 0.89f);
             var box = new Rectangle((Width - width) / 2, Theme.S(14), width, height);
-            var style = _app.Settings.Boxes ?? BoxStyle.Standard();
+            var style = (_app.Settings.Boxes ?? BoxStyle.Standard()).ForBox(BoxKind.Radar);
             if (design.Model == RadarModel.Map)
             {
                 var map = live ? MinimapReading.From(frame.Delta, kind, design.alsoReference) : MinimapDemo.At(time, kind);
                 if (live && map.Path.Count < 2) map = MinimapDemo.At(time, kind);
-                BoxBackground.PaintFaded(g, box, style.boxOpacity, (pg, r) => BoxPainter.PaintMinimapBox(pg, Rectangle.Round(r), style, design, look, map));
+                BoxBackground.PaintFaded(g, box, style.BoxOpacityOf(BoxKind.Radar), (pg, r) => BoxPainter.PaintMinimapBox(pg, Rectangle.Round(r), style, design, look, map));
             }
             else
             {
                 var reading = live ? GhostRadarReading.From(frame.Delta, kind, design.range) : GhostRadarDemo.At(time, kind);
-                BoxBackground.PaintFaded(g, box, style.boxOpacity, (pg, r) => BoxPainter.PaintRadarBox(pg, Rectangle.Round(r), style, design, look, reading));
+                BoxBackground.PaintFaded(g, box, style.BoxOpacityOf(BoxKind.Radar), (pg, r) => BoxPainter.PaintRadarBox(pg, Rectangle.Round(r), style, design, look, reading));
             }
             var hint = live ? T.Get("radar.preview.live") : T.Get("radar.preview.demo");
             TextRenderer.DrawText(g, hint, Theme.Body(8.5f), new Rectangle(Theme.S(12), Height - Theme.S(26), Width - Theme.S(24), Theme.S(20)), Color.FromArgb(220, 255, 255, 255),

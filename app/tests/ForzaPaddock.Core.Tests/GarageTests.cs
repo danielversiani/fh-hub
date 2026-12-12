@@ -92,7 +92,7 @@ public class GarageTests
     {
         var saved = new[] { SavedTune.Parse("Tuning_1173_20260713220936", Header("What the fricker? Murci finally usable in a horiSON game? Wow.", "TheDannny"), DateTime.Now)! };
         var ordinals = new CarOrdinals();
-        ordinals.Learn(1173, "2010-lamborghini-murcielago-lp-670-4-sv");
+        ordinals.Choose(1173, "2010-lamborghini-murcielago-lp-670-4-sv");
         var notes = new CarNotes();
         var note = notes.Edit("2010-lamborghini-murcielago-lp-670-4-sv");
         note.text = "Freia cedo na T3.";

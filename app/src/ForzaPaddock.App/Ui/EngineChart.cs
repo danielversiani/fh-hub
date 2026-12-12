@@ -9,7 +9,8 @@ namespace ForzaPaddock.App.Ui
 {
     /// <summary>
     /// The learned engine curve: power (lime) and torque (white) against rpm, the shift point of each
-    /// known gear, and, while driving, the ideal zone of the gear in use and the rpm now.
+    /// known gear, the red zone (from just past the power peak) and the cut, and, while driving, the ideal zone of
+    /// the gear in use and the rpm now.
     /// </summary>
     internal sealed class EngineChart : Control, IMeasure
     {
@@ -58,6 +59,18 @@ namespace ForzaPaddock.App.Ui
                 TextRenderer.DrawText(g, T.Format("speedo.engine.zone", Gear), small, new Point((int)from + Theme.S(4), (int)plot.Bottom - Theme.S(18)), Theme.Accent, TextFormatFlags.NoPadding);
             }
 
+            // The red zone, as on the speedometers: from just past the power peak to the end of the scale, and the
+            // cut itself as a line.
+            var cut = curve.Limiter;
+            if (cut > 0f && cut <= max && curve.RedLine > 0f)
+            {
+                var from = X(curve.RedLine);
+                var pink = Color.FromArgb(255, 248, 113, 113);
+                using (var red = new SolidBrush(Color.FromArgb(46, 239, 68, 68))) g.FillRectangle(red, from, plot.Top, plot.Right - from, plot.Height);
+                using (var line = new Pen(Color.FromArgb(200, pink), 1.5f)) g.DrawLine(line, X(cut), plot.Top, X(cut), plot.Bottom);
+                TextRenderer.DrawText(g, T.Get("speedo.engine.redZone"), small, new Point((int)X(cut) + Theme.S(3), (int)plot.Bottom - Theme.S(18)), pink, TextFormatFlags.NoPadding);
+            }
+
             // Grid: every 1,000 rpm.
             using (var grid = new Pen(Color.FromArgb(40, 255, 255, 255)))
             {
@@ -65,7 +78,7 @@ namespace ForzaPaddock.App.Ui
                 {
                     var x = X(rpm);
                     g.DrawLine(grid, x, plot.Top, x, plot.Bottom);
-                    TextRenderer.DrawText(g, (rpm / 1000f).ToString("0", CultureInfo.CurrentCulture), small, new Rectangle((int)x - 20, (int)plot.Bottom + Theme.S(4), 40, Theme.S(14)), Theme.Faint,
+                    TextRenderer.DrawText(g, (rpm / 1000f).ToString("0", T.Culture), small, new Rectangle((int)x - 20, (int)plot.Bottom + Theme.S(4), 40, Theme.S(14)), Theme.Faint,
                                           TextFormatFlags.HorizontalCenter | TextFormatFlags.NoPadding);
                 }
                 g.DrawLine(grid, plot.Left, plot.Bottom, plot.Right, plot.Bottom);
@@ -79,8 +92,8 @@ namespace ForzaPaddock.App.Ui
             TextRenderer.DrawText(g, T.Get("speedo.engine.power") + " (" + PowerLabel() + ")", small, new Point((int)plot.Left - Theme.S(44), Theme.S(10)), Theme.Accent, TextFormatFlags.NoPadding);
             TextRenderer.DrawText(g, T.Get("speedo.engine.torque") + " (N·m)", small, new Rectangle((int)plot.Right - Theme.S(100), Theme.S(10), Theme.S(150), Theme.S(14)), Color.FromArgb(220, 255, 255, 255),
                                   TextFormatFlags.Right | TextFormatFlags.NoPadding);
-            TextRenderer.DrawText(g, SpeedoMath.PowerIn(curve.PeakPower, PowerUnit).ToString("0", CultureInfo.CurrentCulture), small, new Point((int)plot.Left - Theme.S(40), (int)Yp(curve.PeakPower) - Theme.S(7)), Theme.Accent, TextFormatFlags.NoPadding);
-            TextRenderer.DrawText(g, curve.PeakTorque.ToString("0", CultureInfo.CurrentCulture), small, new Point((int)plot.Right + Theme.S(6), (int)Yt(curve.PeakTorque) - Theme.S(7)), Color.FromArgb(220, 255, 255, 255), TextFormatFlags.NoPadding);
+            TextRenderer.DrawText(g, SpeedoMath.PowerIn(curve.PeakPower, PowerUnit).ToString("0", T.Culture), small, new Point((int)plot.Left - Theme.S(40), (int)Yp(curve.PeakPower) - Theme.S(7)), Theme.Accent, TextFormatFlags.NoPadding);
+            TextRenderer.DrawText(g, curve.PeakTorque.ToString("0", T.Culture), small, new Point((int)plot.Right + Theme.S(6), (int)Yt(curve.PeakTorque) - Theme.S(7)), Color.FromArgb(220, 255, 255, 255), TextFormatFlags.NoPadding);
             using (var dot = new SolidBrush(Theme.Accent)) g.FillEllipse(dot, X(curve.PeakPowerRpm) - 3f, Yp(curve.PeakPower) - 3f, 6f, 6f);
             using (var dot = new SolidBrush(Color.White)) g.FillEllipse(dot, X(curve.PeakTorqueRpm) - 3f, Yt(curve.PeakTorque) - 3f, 6f, 6f);
 
@@ -107,7 +120,7 @@ namespace ForzaPaddock.App.Ui
                 using (var now = new Pen(Color.White, 1.5f)) g.DrawLine(now, X(Rpm), plot.Top, X(Rpm), plot.Bottom);
         }
 
-        private string PowerLabel() => PowerUnit == "kw" ? "kW" : PowerUnit;
+        private string PowerLabel() => Speedo.SpeedoUnits.LabelOf(PowerUnit);
 
         private static void Line(Graphics g, EngineCurve curve, Func<float, float> value, Func<float, float> y, Func<float, float> x, Color colour, float width)
         {

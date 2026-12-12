@@ -301,11 +301,14 @@ namespace ForzaPaddock.Core.Delta
     /// <summary>Numbers as the bar writes them.</summary>
     public static class DeltaText
     {
-        /// <summary>"−0.73", "+1.06", "0.00" (a true minus sign); "—" without a value.</summary>
-        public static string Gap(float? value, int decimals)
+        /// <summary>
+        /// "−0.73", "+1.06", "0.00" (a true minus sign); "—" without a value. The culture gives the decimal
+        /// sign (the app passes its language's, "−0,73" in Portuguese); none = invariant.
+        /// </summary>
+        public static string Gap(float? value, int decimals, IFormatProvider? culture = null)
         {
             if (!value.HasValue || float.IsNaN(value.Value)) return "—";
-            var text = Math.Abs(value.Value).ToString("F" + decimals, CultureInfo.InvariantCulture);
+            var text = Math.Abs(value.Value).ToString("F" + decimals, culture ?? CultureInfo.InvariantCulture);
             if (IsZero(value.Value, decimals)) return text;
             return (value.Value < 0f ? "−" : "+") + text;
         }
@@ -327,12 +330,13 @@ namespace ForzaPaddock.Core.Delta
             return minutes.ToString(CultureInfo.InvariantCulture) + ":" + rest.ToString("00.000", CultureInfo.InvariantCulture);
         }
 
-        /// <summary>A scale mark: "−2", "−0.5", "0", "+1".</summary>
-        public static string Mark(float value)
+        /// <summary>A scale mark: "−2", "−0.5", "0", "+1" (the culture as in <see cref="Gap"/>).</summary>
+        public static string Mark(float value, IFormatProvider? culture = null)
         {
             if (Math.Abs(value) < 1e-4f) return "0";
             var a = Math.Abs(value);
-            var text = Math.Abs(a - Math.Round(a)) < 1e-4 ? a.ToString("0", CultureInfo.InvariantCulture) : a.ToString("0.0", CultureInfo.InvariantCulture);
+            var c = culture ?? CultureInfo.InvariantCulture;
+            var text = Math.Abs(a - Math.Round(a)) < 1e-4 ? a.ToString("0", c) : a.ToString("0.0", c);
             return (value < 0f ? "−" : "+") + text;
         }
     }

@@ -13,7 +13,10 @@ namespace ForzaPaddock.App.Overlay
     /// <summary>
     /// Draws each kind of box, in the site's look (graphite, lime accent, thin borders). The models of
     /// the inputs and tyres boxes, the slip box and the ghost radar are in BoxPainter.Models.cs and
-    /// BoxPainter.Radar.cs.
+    /// BoxPainter.Radar.cs; the boxes that stand in for the game's HUD in BoxPainter.Laps.cs, .Times.cs,
+    /// .Position.cs and .Compass.cs, with what they share in BoxPainter.Hud.cs; the car's dynamics (drift
+    /// angle, G-force radar, suspension) in BoxPainter.Drift.cs, .GForce.cs and .Suspension.cs; the controller
+    /// boxes in BoxPainter.PadMinimal.cs (the look chosen, the minimal look) and .PadLooks.cs (the drawings).
     /// </summary>
     internal static partial class BoxPainter
     {
@@ -72,12 +75,42 @@ namespace ForzaPaddock.App.Overlay
                 DeltaBarPainter.Paint(g, r, design, ForzaPaddock.Core.Delta.DeltaBarReading.From(f.Delta, design.Top), 0.0);
                 return;
             }
-            style = style ?? BoxStyle.Standard();
+            // Each box has its own background opacity (2026-12-08); the rest of the look is shared.
+            style = (style ?? BoxStyle.Standard()).ForBox(kind);
             _shadow = style.TextNeedsShadow;
             // The telemetry model of the inputs box has a round dial at its end: it draws its own background.
             if (kind == BoxKind.Inputs && Options.Inputs == InputsModel.Telemetry)
             {
                 Inputs(g, r, f, style);
+                return;
+            }
+            // The laps, times and position boxes in the game's look draw their own plates (or none), like the game.
+            if (kind == BoxKind.Laps && Options.LapsLook == HudLook.Legacy)
+            {
+                LapsLegacy(g, r, f, style);
+                return;
+            }
+            if (kind == BoxKind.Times && Options.TimesLook == HudLook.Legacy)
+            {
+                TimesLegacy(g, r, f, style);
+                return;
+            }
+            if (kind == BoxKind.Position && Options.PositionLook == HudLook.Legacy)
+            {
+                PositionLegacy(g, r, f, style);
+                return;
+            }
+            // The G-force radar draws its own round plate, in the box's background colour and opacity.
+            if (kind == BoxKind.GForce)
+            {
+                GForce(g, r, f, style);
+                return;
+            }
+            // The controller boxes (2026-12-12, BoxPainter.PadMinimal.cs): the controller drawings float over
+            // the game unless their option asks for the background.
+            if (kind == BoxKind.Pad || kind == BoxKind.GhostPad)
+            {
+                PadBox(g, r, f, style, kind == BoxKind.GhostPad);
                 return;
             }
             BoxBackground.Paint(g, new RectangleF(0f, 0f, r.Width, r.Height), style);
@@ -109,6 +142,26 @@ namespace ForzaPaddock.App.Overlay
                 case BoxKind.Races:
                     Races(g, r, f);
                     break;
+                // The boxes that stand in for the game's HUD (BoxPainter.Laps.cs … .Compass.cs, BoxPainter.Hud.cs).
+                case BoxKind.Laps:
+                    Laps(g, r, f);
+                    break;
+                case BoxKind.Times:
+                    Times(g, r, f);
+                    break;
+                case BoxKind.Position:
+                    Position(g, r, f);
+                    break;
+                case BoxKind.Compass:
+                    Compass(g, r, f);
+                    break;
+                // The car's dynamics (BoxPainter.Drift.cs, .Suspension.cs; the G-force radar is above).
+                case BoxKind.Drift:
+                    Drift(g, r, f, style);
+                    break;
+                case BoxKind.Suspension:
+                    Suspension(g, r, f, style);
+                    break;
             }
         }
 
@@ -123,9 +176,21 @@ namespace ForzaPaddock.App.Overlay
         {
             public string Key = "";
             public Bitmap? Picture;
+            /// <summary>When it was last drawn (<see cref="_keptClock"/>), to let the oldest go first.</summary>
+            public long Used;
         }
 
         private static readonly Dictionary<string, Kept> KeptLayers = new Dictionary<string, Kept>();
+
+        /// <summary>
+        /// How many kept pictures at most: each box that keeps one, at each size it is drawn (the screen and
+        /// an OBS canvas of another shape, a tab's example), with room to spare. Past it, the one drawn
+        /// longest ago goes, not all of them (2026-12-11: clearing all made every layer be drawn again at
+        /// every tick once one more id came in).
+        /// </summary>
+        private const int MaxKept = 16;
+
+        private static long _keptClock;
 
         /// <summary>Draws a box's still part from its kept picture, made again when <paramref name="key"/> (what it shows) changes.</summary>
         private static void DrawKept(Graphics g, string name, Rectangle r, string key, Action<Graphics> paint)
@@ -138,14 +203,26 @@ namespace ForzaPaddock.App.Overlay
             var id = name + "|" + r.Width + "x" + r.Height;
             if (!KeptLayers.TryGetValue(id, out var kept))
             {
-                if (KeptLayers.Count >= 8)
+                if (KeptLayers.Count >= MaxKept)
                 {
-                    foreach (var old in KeptLayers.Values) old.Picture?.Dispose();
-                    KeptLayers.Clear();
+                    string? oldest = null;
+                    var least = long.MaxValue;
+                    foreach (var pair in KeptLayers)
+                        if (pair.Value.Used < least)
+                        {
+                            least = pair.Value.Used;
+                            oldest = pair.Key;
+                        }
+                    if (oldest != null)
+                    {
+                        KeptLayers[oldest].Picture?.Dispose();
+                        KeptLayers.Remove(oldest);
+                    }
                 }
                 kept = new Kept();
                 KeptLayers[id] = kept;
             }
+            kept.Used = ++_keptClock;
             if (kept.Picture == null || kept.Key != key)
             {
                 kept.Picture?.Dispose();
@@ -406,8 +483,16 @@ namespace ForzaPaddock.App.Overlay
             var h = (float)r.Height;
             var width = r.Width - pad * 2f;
             var name = info?.Name ?? T.Format("car.number", p.CarOrdinal);
-            var big = Fit(g, name, h * 0.2f, true, width, 0.7f);
-            OneLine(g, name, big, info?.Name != null ? Text : Muted, r.Left + pad, r.Top + h * 0.2f, width);
+            // A car the app only guessed (a tune's name, or a link from before 2026-12-11): a small muted
+            // "?" after the name, until the tunes screen, driving off or the player confirm it.
+            var guess = info != null && info.Name != null && !info.Confirmed;
+            var mark = guess ? FontOf(h * 0.14f, true) : null;
+            var markWidth = mark != null ? g.MeasureString("?", mark, PointF.Empty, StringFormat.GenericTypographic).Width + h * 0.06f : 0f;
+            var big = Fit(g, name, h * 0.2f, true, width - markWidth, 0.7f);
+            var used = OneLine(g, name, big, info?.Name != null ? Text : Muted, r.Left + pad, r.Top + h * 0.2f, width - markWidth);
+            // On the name's baseline: Segoe UI's ascent is about 0.8 of its height.
+            if (mark != null)
+                OneLine(g, "?", mark, Muted, r.Left + pad + used + h * 0.03f, r.Top + h * 0.2f + (big.Height - mark.Height) * 0.8f, markWidth);
 
             var cls = Packet.ClassName(p.CarClass);
             var badgeText = cls + " " + p.CarPerformanceIndex.ToString(CultureInfo.InvariantCulture);
@@ -559,7 +644,7 @@ namespace ForzaPaddock.App.Overlay
         {
             var pad = Pad(r);
             Title(g, r, T.Get("carnotes.title"));
-            if (screen?.Car == null) return;
+            if (screen == null) return;
             var size = Math.Max(11f, Math.Min(17f, r.Height / 11f));
             var bold = FontOf(size * 1.1f, true);
             var normal = FontOf(size, false);
@@ -568,6 +653,14 @@ namespace ForzaPaddock.App.Overlay
             var x = r.Left + pad;
             var width = r.Width - 2 * pad;
             var y = r.Top + pad * 0.6f + Math.Max(7.5f, Math.Min(12f, r.Height * 0.12f)) * 1.6f;
+            if (screen.Car == null)
+            {
+                // The notes belong to a car of the site: say why there are none to show.
+                var read = (screen.Info.CarYear?.ToString(CultureInfo.InvariantCulture) + " " + screen.Info.CarText).Trim();
+                if (read.Length > 0) Line(g, read, bold, Text, x, y, width);
+                Paragraph(g, T.Get("carnotes.unknownCar"), small, Muted, x, y + lineH * 1.15f, width, r.Bottom - pad - y - lineH * 1.15f);
+                return;
+            }
             Line(g, screen.Car.name, bold, Text, x, y, width);
             y += lineH * 1.15f;
 

@@ -10,7 +10,7 @@ Este projeto é construído majoritariamente por um agente de IA, mas precisa po
 - Siga o `CONTRIBUTING.md`: TypeScript strict, zod nas fronteiras, testes sem rede, saídas determinísticas.
 - Atualize a documentação afetada **no mesmo PR**. Código sem a doc correspondente atualizada é considerado incompleto.
 - Nunca edite `data/generated/` à mão.
-- Publique só fontes com `permission` `granted`, `public` ou `not-required` ([ADR-0016](docs/adr/0016-fontes-publicas-com-opcao-de-saida.md)); `pending` e `denied` nunca vão ao ar. Tunadores em `data/manual/opt-out.yaml` nunca aparecem. Não acesse servidores do jogo (APIs internas, raspagem do Creative Hub ou de rankings).
+- Publique só fontes com `permission` `granted`, `public` ou `not-required` ([ADR-0016](docs/adr/0016-fontes-publicas-com-opcao-de-saida.md)); `pending` e `denied` nunca vão ao ar. Tunadores em `data/manual/opt-out.yaml` nunca aparecem. Não acesse servidores do jogo (APIs internas, raspagem do Creative Hub ou de rankings). Ler a tela do próprio dono no app dele, uma tune por vez e com o modo planilha ligado, não conta como raspagem (decisão do dono, [ADR-0033](docs/adr/0033-preencher-a-planilha-pelo-app.md)).
 
 ## Ao fazer a curadoria semanal (rotina agendada)
 - Siga o [ADR-0008](docs/adr/0008-curadoria-regras-e-ia.md) e o `docs/CURATION.md`.

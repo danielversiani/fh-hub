@@ -148,7 +148,7 @@ namespace ForzaPaddock.App.Pad
             }
             catch (Exception e) when (e is COMException || e is InvalidCastException)
             {
-                probe.Error = e.Message;
+                probe.Error = T.SystemError(e);
             }
             return probe;
         }
@@ -254,7 +254,7 @@ namespace ForzaPaddock.App.Pad
             catch (Exception e) when (e is COMException || e is InvalidCastException || e is NotSupportedException)
             {
                 // Most often the controller was unplugged.
-                Error = e.Message;
+                Error = T.SystemError(e);
             }
             finally
             {

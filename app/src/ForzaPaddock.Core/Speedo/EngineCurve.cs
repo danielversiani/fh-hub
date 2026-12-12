@@ -44,12 +44,22 @@ namespace ForzaPaddock.Core.Speedo
         [DataMember(Order = 9)] public List<float> Ratios = new List<float>();
         [DataMember(Order = 10)] public List<int> RatioSamples = new List<int>();
         [DataMember(Order = 11)] public string UpdatedAt = "";
+        /// <summary>The most boost (psi) seen at full throttle; 0 for an engine without a turbo, or not seen yet.</summary>
+        [DataMember(Order = 12)] public float MaxBoost;
+        /// <summary>
+        /// Packets seen at full throttle with no power at the top of the curve: the limiter cutting (counted
+        /// up to <see cref="CutReady"/>).
+        /// </summary>
+        [DataMember(Order = 13)] public int CutSamples;
+
+        /// <summary>The cut counts as seen after this many packets.</summary>
+        public const int CutReady = 5;
 
         private int _version;
         private int _cached = -1;
         private float[] _smooth = new float[0];
         private float[] _smoothTorque = new float[0];
-        private float _peakPower, _peakPowerRpm, _peakTorque, _peakTorqueRpm, _lowRpm, _topRpm;
+        private float _peakPower, _peakPowerRpm, _peakTorque, _peakTorqueRpm, _lowRpm, _topRpm, _fallRpm;
         private bool _ready;
         private float _coverage;
         private float[] _shift = new float[MaxGears + 1];
@@ -131,6 +141,17 @@ namespace ForzaPaddock.Core.Speedo
                     Torque[bin] = p.Torque;
                 }
                 Samples[bin]++;
+                // The most boost seen at full throttle: the pink mark on Legacy's boost dial.
+                if (!float.IsNaN(p.Boost) && p.Boost > MaxBoost + 0.05f && p.Boost < 60f) MaxBoost = p.Boost;
+                learned = true;
+            }
+            // Full throttle, no power, at the top of the curve or above: the limiter is cutting. Each engine
+            // cuts at its own rpm, below the max the game sends (the owner's laps of 2026-12-07: 450 to 850
+            // rpm below it; the 412 at 700 cuts near 8,250 of 9,000).
+            else if (p.Throttle01 >= 0.95f && p.Power <= 1000f && p.Speed > 2f && Power.Count > 0 && CutSamples < CutReady &&
+                     rpm >= (Power.Count - 1) * BinRpm && rpm < MaxRpm * 1.01f)
+            {
+                CutSamples++;
                 learned = true;
             }
             if (learned)
@@ -176,7 +197,8 @@ namespace ForzaPaddock.Core.Speedo
 
         /// <summary>
         /// Enough of the curve to trust: most 100 rpm bands from 35% to 97% of the max rpm, up to 88% of it
-        /// at least (above the usual shift point, where the curve bends).
+        /// at least (above the usual shift point, where the curve bends) or up to where the engine was seen
+        /// cutting.
         /// </summary>
         public bool Ready
         {
@@ -204,6 +226,44 @@ namespace ForzaPaddock.Core.Speedo
         /// <summary>The learned range, rpm.</summary>
         public float LowRpm => Get(ref _lowRpm);
         public float TopRpm => Get(ref _topRpm);
+
+        /// <summary>
+        /// Where the engine cuts (rpm): the top of its full-throttle curve, once the curve is ready or the cut
+        /// has been seen there; 0 while not known. The limiter's flash comes from it.
+        /// </summary>
+        public float Limiter
+        {
+            get
+            {
+                Analyse();
+                var seen = CutSamples >= CutReady && _topRpm >= MaxRpm * 0.75f;
+                if (_topRpm <= 0f || !(_ready || seen)) return 0f;
+                return Math.Min(MaxRpm, _topRpm + BinRpm / 2f);
+            }
+        }
+
+        /// <summary>
+        /// Where the red zone starts (rpm): where the power, past its peak, has fallen <see cref="RedFall"/>
+        /// below it (the end of the curve's flat top), once the cut is known (so the curve has been driven
+        /// past it); 0 while not known. From there each extra rpm gives clearly less power. In real engines
+        /// the red line sits a little above the power peak (the safe top, set by the moving parts), and the
+        /// limiter at it or above it. The game does not send its own red line: it was measured on its rev
+        /// counter in the owner's video of 2026-12-07 (five engines, 6,950 to 10,200 rpm, 82% to 94% of the
+        /// max). This rule came within 40 to 220 rpm on four of them and 410 on the fifth; the peak itself
+        /// came 0 to 950 rpm early, and a fixed share of the max up to 1,000 off. The owner, 2026-12-07: the
+        /// red zone is not "where the engine hits the limit", and it varies a lot from engine to engine.
+        /// </summary>
+        public float RedLine
+        {
+            get
+            {
+                var cut = Limiter;
+                return cut > 0f && _fallRpm > 0f ? Math.Min(_fallRpm, cut) : 0f;
+            }
+        }
+
+        /// <summary>How far the power falls past its peak where the red zone starts (0.5%).</summary>
+        public const float RedFall = 0.005f;
 
         private float Get(ref float field)
         {
@@ -363,7 +423,8 @@ namespace ForzaPaddock.Core.Speedo
             }
             _peakPower = _peakTorque = 0f;
             _peakPowerRpm = _peakTorqueRpm = 0f;
-            _lowRpm = _topRpm = 0f;
+            _lowRpm = _topRpm = _fallRpm = 0f;
+            var peakBin = -1;
             for (var i = 0; i < n; i++)
             {
                 if (float.IsNaN(_smooth[i])) continue;
@@ -374,11 +435,27 @@ namespace ForzaPaddock.Core.Speedo
                 {
                     _peakPower = _smooth[i];
                     _peakPowerRpm = rpm;
+                    peakBin = i;
                 }
                 if (_smoothTorque[i] > _peakTorque)
                 {
                     _peakTorque = _smoothTorque[i];
                     _peakTorqueRpm = rpm;
+                }
+            }
+            // Past the peak, where the power first falls RedFall below it (between two bands' centres); the
+            // top of the curve when it never does.
+            if (peakBin >= 0)
+            {
+                var floor = _peakPower * (1f - RedFall);
+                _fallRpm = _topRpm;
+                for (var i = peakBin + 1; i < n && !float.IsNaN(_smooth[i]); i++)
+                {
+                    if (_smooth[i] >= floor) continue;
+                    var a = _smooth[i - 1];
+                    var f = a > _smooth[i] ? (a - floor) / (a - _smooth[i]) : 0f;
+                    _fallRpm = (i - 0.5f + f) * BinRpm;
+                    break;
                 }
             }
             var lo = (int)(Math.Max(IdleRpm + 300f, MaxRpm * 0.35f) / BinRpm);
@@ -390,7 +467,9 @@ namespace ForzaPaddock.Core.Speedo
                 if (i < n && Samples[i] >= 2) have++;
             }
             _coverage = need > 0 ? have / (float)need : 0f;
-            _ready = MaxRpm > 1000f && _coverage >= 0.6f && _topRpm >= MaxRpm * 0.88f && _peakPower > 0f;
+            // High enough: 88% of the max, or the limiter seen cutting (an engine can cut below 88%).
+            var high = _topRpm >= MaxRpm * 0.88f || (CutSamples >= CutReady && _topRpm >= MaxRpm * 0.75f);
+            _ready = MaxRpm > 1000f && _coverage >= 0.6f && high && _peakPower > 0f;
         }
 
         private float Median(int i, List<float> values)
@@ -479,7 +558,10 @@ namespace ForzaPaddock.Core.Speedo
         }
     }
 
-    /// <summary>A made-up engine, learned the way the app learns one: for the --preview pictures.</summary>
+    /// <summary>
+    /// A made-up engine, learned the way the app learns one: for the --preview pictures. It cuts near 8,000
+    /// rpm, under the 8,500 the game would send as its max, as the game's engines do.
+    /// </summary>
     public static class EngineDemo
     {
         private static readonly float[] Ratios = { 110f, 78f, 58f, 45f, 37f };
@@ -508,7 +590,7 @@ namespace ForzaPaddock.Core.Speedo
                 CarPerformanceIndex = 800,
                 DrivetrainType = 1,
                 NumCylinders = 6,
-                EngineMaxRpm = 8000f,
+                EngineMaxRpm = 8500f,
                 EngineIdleRpm = 900f,
                 CurrentEngineRpm = rpm,
                 Gear = gear,

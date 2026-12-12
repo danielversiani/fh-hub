@@ -20,7 +20,7 @@ namespace ForzaPaddock.App.Ui
         /// <summary>Rows shown per list until "show more".</summary>
         private const int Cap = 12;
 
-        private static readonly CultureInfo Culture = CultureInfo.GetCultureInfo(T.Portuguese ? "pt-BR" : "en-US");
+        private static CultureInfo Culture => T.Culture;
 
         /// <summary>Noa Miyako's tier colours, as on the site (src/lib/ui.ts).</summary>
         private static readonly Dictionary<string, Color> Tiers = new Dictionary<string, Color>

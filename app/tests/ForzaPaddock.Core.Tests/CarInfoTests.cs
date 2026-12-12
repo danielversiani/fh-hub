@@ -27,7 +27,7 @@ public class CarInfoTests
     private static GarageView View(IReadOnlyList<SavedTune> saved, int? ordinal = 2177)
     {
         var ordinals = new CarOrdinals();
-        if (ordinal.HasValue) ordinals.Learn(ordinal.Value, "1987-fiat-panda");
+        if (ordinal.HasValue) ordinals.Choose(ordinal.Value, "1987-fiat-panda");
         return new GarageView(saved, ordinals, new CarNotes(), saveFound: true);
     }
 
