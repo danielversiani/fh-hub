@@ -1,6 +1,42 @@
 {
-  "generatedAt": "2026-12-13T02:57:42.464Z",
+  "generatedAt": "2026-12-13T17:49:15.797Z",
   "items": [
+    {
+      "buildTags": [],
+      "carId": "1987-mercedes-benz-amg-hammer-coupe",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "drivetrain": "AWD",
+      "id": "nc-64539cb1f2",
+      "metaRank": 85,
+      "name": "road a 1b",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1987 Mercedes-Benz AMG Hammer Coupé",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "road a 1b",
+            "Tuner": "Chiriteer",
+            "fill": "FFFF0000"
+          },
+          "row": 2428,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.571,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tunerId": "chiriteer"
+    },
     {
       "buildTags": [],
       "carId": "1987-mercedes-benz-amg-hammer-coupe",
@@ -68,7 +104,7 @@
             "Tuner": "x R A P 7 U R 3 x",
             "fill": "FFFF0000"
           },
-          "row": 2427,
+          "row": 2429,
           "sourceId": "kleis",
           "tab": "fh6"
         }
