@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T20:56:44.707Z",
+  "generatedAt": "2026-12-13T02:57:42.464Z",
   "items": [
     {
       "at": "2026-12-01T02:10:30.458Z",
@@ -5986,6 +5986,71 @@
         "type": "tune"
       },
       "kind": "added",
+      "sourceId": "forza-paddock",
+      "surface": "road"
+    },
+    {
+      "after": "VV10 Dirt Allround OFFMETA Sunflower 58.6 A/M",
+      "at": "2026-12-13T02:57:42.464Z",
+      "carId": "2011-ford-f-150-svt-raptor",
+      "class": "A",
+      "entity": {
+        "id": "nc-36b56117cd",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "dirt"
+    },
+    {
+      "after": "A Dirt",
+      "at": "2026-12-13T02:57:42.464Z",
+      "carId": "1989-nissan-silvia-ks",
+      "class": "A",
+      "entity": {
+        "id": "nc-9d898d4ce2",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "dirt"
+    },
+    {
+      "after": "A Road | <01.2 Shirakawa",
+      "at": "2026-12-13T02:57:42.464Z",
+      "carId": "2023-bmw-m2-forza-edition",
+      "class": "A",
+      "entity": {
+        "id": "nc-be4e1582fd",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "road"
+    },
+    {
+      "at": "2026-12-13T02:57:42.464Z",
+      "before": "sl road grip",
+      "carId": "2005-porsche-cayman-gt3-wtac",
+      "class": "S1",
+      "entity": {
+        "id": "sc-120019906",
+        "type": "tune"
+      },
+      "kind": "removed",
+      "sourceId": "forza-paddock",
+      "surface": "road"
+    },
+    {
+      "at": "2026-12-13T02:57:42.464Z",
+      "before": "Road Handling 54.8 Shira Clean (buffed meta)",
+      "carId": "2014-porsche-918-spyder",
+      "class": "S1",
+      "entity": {
+        "id": "sc-316031945",
+        "type": "tune"
+      },
+      "kind": "removed",
       "sourceId": "forza-paddock",
       "surface": "road"
     }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T20:31:57.212Z",
+  "generatedAt": "2026-12-13T02:57:42.464Z",
   "items": [
     {
       "buildTags": [],
@@ -59,7 +59,7 @@
             "Tuner": "DRX Q3",
             "fill": "FF7030A0"
           },
-          "row": 1323,
+          "row": 1324,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -92,7 +92,7 @@
             "Tuner": "DRX Q3",
             "fill": "FF7030A0"
           },
-          "row": 1321,
+          "row": 1322,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -125,7 +125,7 @@
             "Tuner": "SR1 Rain",
             "fill": "FF7030A0"
           },
-          "row": 1320,
+          "row": 1321,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -158,7 +158,7 @@
             "Tuner": "Nomv1",
             "fill": "FF7030A0"
           },
-          "row": 1322,
+          "row": 1323,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -193,7 +193,7 @@
             "Tuner": "ESV Vini",
             "fill": "FF7030A0"
           },
-          "row": 1324,
+          "row": 1325,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -229,7 +229,7 @@
             "Tuner": "ESV Lawrence",
             "fill": "FFFF0000"
           },
-          "row": 1007,
+          "row": 1009,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -239,6 +239,42 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "esv-lawrence"
+    },
+    {
+      "buildTags": [],
+      "carId": "2023-bmw-m2-forza-edition",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "drivetrain": "AWD",
+      "id": "nc-be4e1582fd",
+      "metaRank": 45,
+      "name": "A Road | <01.2 Shirakawa",
+      "observations": [
+        {
+          "raw": {
+            "Car": "2023 BMW M2 Forza Edition",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "A Road | <01.2 Shirakawa",
+            "Tuner": "DRX Q3",
+            "fill": "FFFF0000"
+          },
+          "row": 1007,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.571,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tunerId": "drx-q3"
     },
     {
       "buildTags": [],
