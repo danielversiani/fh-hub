@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T07:58:23.291Z",
+  "generatedAt": "2026-12-14T23:56:17.323Z",
   "items": [
     {
       "buildTags": [],
@@ -33,6 +33,46 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "darkz704"
+    },
+    {
+      "buildTags": [],
+      "carId": "2021-porsche-911-gt3",
+      "categories": [],
+      "class": "S1",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-6ecc06a960",
+      "lapRefs": [
+        {
+          "time": "56.2",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 56.2 手感还行 后置有点推头 但是问题不大",
+      "metaNotesI18n": {
+        "en": "Decent feel; the rear engine makes it understeer a little, but nothing serious.",
+        "pt-br": "Sensação razoável ao volante; o motor traseiro faz sair um pouco de frente, mas nada grave."
+      },
+      "metaRank": 140,
+      "name": "S1 road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 287,
+          "sourceId": "noa-miyako",
+          "tab": "s1-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.488,
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "caigou-yyy"
     }
   ],
   "schemaVersion": 1

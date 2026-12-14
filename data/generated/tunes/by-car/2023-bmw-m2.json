@@ -1,6 +1,48 @@
 {
-  "generatedAt": "2026-12-06T08:54:01.413Z",
+  "generatedAt": "2026-12-14T23:56:17.323Z",
   "items": [
+    {
+      "buildTags": [],
+      "carId": "2023-bmw-m2",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-0b2e90d846",
+      "lapRefs": [
+        {
+          "time": "1:01.0",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:01.0",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 127,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 259,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.582,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "k1z-bard"
+    },
     {
       "buildTags": [],
       "carId": "2023-bmw-m2",
@@ -23,12 +65,12 @@
         "en": "A restless rear, a little hard to control.",
         "pt-br": "Traseira inquieta, um pouco difícil de controlar."
       },
-      "metaRank": 173,
+      "metaRank": 188,
       "name": "A road RWD",
       "observations": [
         {
           "raw": {},
-          "row": 353,
+          "row": 383,
           "sourceId": "noa-miyako",
           "tab": "a-road"
         }
@@ -40,6 +82,48 @@
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "caigou-yyy"
+    },
+    {
+      "buildTags": [],
+      "carId": "2023-bmw-m2",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-fb9ac012cb",
+      "lapRefs": [
+        {
+          "time": "1:01.0",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:01.0",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 127,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 259,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.582,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-hokaze"
     }
   ],
   "schemaVersion": 1

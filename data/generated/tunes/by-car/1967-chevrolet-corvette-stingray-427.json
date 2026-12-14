@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T07:58:23.291Z",
+  "generatedAt": "2026-12-14T23:56:17.323Z",
   "items": [
     {
       "buildTags": [],
@@ -75,6 +75,48 @@
       "tierSource": "meta-table",
       "tires": "vintage",
       "tunerId": "noa-miyako"
+    },
+    {
+      "buildTags": [],
+      "carId": "1967-chevrolet-corvette-stingray-427",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-2d34a4a997",
+      "lapRefs": [
+        {
+          "time": "56.8",
+          "track": "Nangan"
+        }
+      ],
+      "metaNotes": "南岸56.8 公式化越野肌肉车，哪方面都不突出",
+      "metaNotesI18n": {
+        "en": "A by-the-numbers off-road muscle car: nothing stands out.",
+        "pt-br": "Muscle car off-road padrão: não se destaca em nada."
+      },
+      "metaRank": 35,
+      "name": "A cross-country AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 74,
+          "sourceId": "noa-miyako",
+          "tab": "a-cross-country"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "cross-country",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "noa-seako"
     },
     {
       "buildTags": [],

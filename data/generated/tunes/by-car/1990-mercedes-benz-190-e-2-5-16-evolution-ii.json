@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T07:58:23.291Z",
+  "generatedAt": "2026-12-14T23:56:17.323Z",
   "items": [
     {
       "buildTags": [],
@@ -205,11 +205,14 @@
     {
       "buildTags": [],
       "carId": "1990-mercedes-benz-190-e-2-5-16-evolution-ii",
-      "categories": [],
+      "categories": [
+        "meta"
+      ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-4999dcfcf3",
+      "metaRank": 26,
       "name": "B Dirt 1.8L i4",
       "observations": [
         {
@@ -229,10 +232,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.616,
       "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
       "tunerId": "kogest"
     },
     {
@@ -273,6 +276,48 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "nomv1"
+    },
+    {
+      "buildTags": [],
+      "carId": "1990-mercedes-benz-190-e-2-5-16-evolution-ii",
+      "categories": [
+        "meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-649b09e9ca",
+      "lapRefs": [
+        {
+          "time": "1:10.5",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:10.5 全段加速还可以 弯速不错 公路段手感舒适",
+      "metaNotesI18n": {
+        "en": "Decent acceleration throughout and good cornering; comfortable on tarmac.",
+        "pt-br": "Aceleração razoável em toda a faixa e boas curvas; confortável no asfalto."
+      },
+      "metaRank": 26,
+      "name": "B dirt AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 55,
+          "sourceId": "noa-miyako",
+          "tab": "b-dirt"
+        }
+      ],
+      "role": "allround",
+      "score": 0.676,
+      "surface": "dirt",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
     },
     {
       "buildTags": [],
@@ -366,6 +411,10 @@
         }
       ],
       "metaNotes": "白川1:05.1 2.0版本没防滚架没解悬挂，手感会比较怪",
+      "metaNotesI18n": {
+        "en": "Version 2.0 has no roll cage and no unlocked suspension, so it feels a bit odd.",
+        "pt-br": "Na versão 2.0, sem gaiola de proteção e sem a suspensão liberada, a sensação ao volante fica meio estranha."
+      },
       "metaRank": 64,
       "name": "Road Allround T1 V2.1",
       "observations": [

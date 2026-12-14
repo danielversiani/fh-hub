@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T07:58:23.291Z",
+  "generatedAt": "2026-12-14T23:56:17.323Z",
   "items": [
     {
       "buildTags": [],
@@ -40,13 +40,14 @@
       ],
       "carId": "1987-ford-sierra-cosworth-rs500",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "B",
       "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-0bad374cd7",
-      "metaRank": 157,
+      "metaRank": 136,
       "name": "Purist Race Cage",
       "observations": [
         {
@@ -66,9 +67,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.466,
+      "score": 0.511,
       "surface": "road",
-      "tier": "t3",
+      "tier": "t2",
       "tierSource": "meta-table",
       "tunerId": "dumbo-gt49"
     },
@@ -115,13 +116,14 @@
       ],
       "carId": "1987-ford-sierra-cosworth-rs500",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "B",
       "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-127d24941e",
-      "metaRank": 157,
+      "metaRank": 136,
       "name": "purist",
       "observations": [
         {
@@ -141,11 +143,53 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.466,
+      "score": 0.511,
       "surface": "road",
-      "tier": "t3",
+      "tier": "t2",
       "tierSource": "meta-table",
       "tunerId": "razkinzmango"
+    },
+    {
+      "buildTags": [],
+      "carId": "1987-ford-sierra-cosworth-rs500",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-2830433fff",
+      "lapRefs": [
+        {
+          "time": "1:06.4",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:06.4",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 136,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 278,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.545,
+      "surface": "road",
+      "tier": "t2",
+      "tierSource": "meta-table",
+      "tires": "street",
+      "tunerId": "noa-miyako"
     },
     {
       "buildTags": [
@@ -298,12 +342,14 @@
     {
       "buildTags": [],
       "carId": "1987-ford-sierra-cosworth-rs500",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "B",
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-4a1ef0174c",
-      "metaRank": 157,
+      "metaRank": 136,
       "name": "Road 1.0",
       "observations": [
         {
@@ -323,9 +369,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.466,
+      "score": 0.511,
       "surface": "road",
-      "tier": "t3",
+      "tier": "t2",
       "tierSource": "meta-table",
       "tunerId": "ndl-rb38"
     },
@@ -335,13 +381,14 @@
       ],
       "carId": "1987-ford-sierra-cosworth-rs500",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "B",
       "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-8d000fc642",
-      "metaRank": 157,
+      "metaRank": 136,
       "name": "Purist w Watanabe",
       "observations": [
         {
@@ -361,9 +408,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.466,
+      "score": 0.511,
       "surface": "road",
-      "tier": "t3",
+      "tier": "t2",
       "tierSource": "meta-table",
       "tunerId": "wisteriadrop"
     },
@@ -410,13 +457,14 @@
       ],
       "carId": "1987-ford-sierra-cosworth-rs500",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "B",
       "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-a35aaa5ffc",
-      "metaRank": 157,
+      "metaRank": 136,
       "name": "Purist Road",
       "observations": [
         {
@@ -436,9 +484,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.466,
+      "score": 0.511,
       "surface": "road",
-      "tier": "t3",
+      "tier": "t2",
       "tierSource": "meta-table",
       "tunerId": "sir-brandya1"
     },
@@ -495,12 +543,12 @@
         "en": "Very comfortable handling, but poor acceleration.",
         "pt-br": "Muito confortável nas curvas, mas acelera mal."
       },
-      "metaRank": 157,
+      "metaRank": 160,
       "name": "B road RWD",
       "observations": [
         {
           "raw": {},
-          "row": 321,
+          "row": 327,
           "sourceId": "noa-miyako",
           "tab": "b-road"
         }

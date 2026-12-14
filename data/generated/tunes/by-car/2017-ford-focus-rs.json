@@ -1,6 +1,48 @@
 {
-  "generatedAt": "2026-12-14T07:58:23.291Z",
+  "generatedAt": "2026-12-14T23:56:17.323Z",
   "items": [
+    {
+      "buildTags": [],
+      "carId": "2017-ford-focus-rs",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-12cd460da1",
+      "lapRefs": [
+        {
+          "time": "1:00.9",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:00.9",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 137,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 279,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.582,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-hokaze"
+    },
     {
       "buildTags": [],
       "carId": "2017-ford-focus-rs",
@@ -46,11 +88,56 @@
     {
       "buildTags": [],
       "carId": "2017-ford-focus-rs",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-d819b84673",
+      "lapRefs": [
+        {
+          "time": "1:00.9",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:00.9",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 137,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 279,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.582,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "k1z-bard"
+    },
+    {
+      "buildTags": [],
+      "carId": "2017-ford-focus-rs",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-deab639819",
+      "metaRank": 137,
       "name": "A Road WB w/Sport Trans",
       "observations": [
         {
@@ -70,19 +157,22 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "ver-enderau"
     },
     {
       "buildTags": [],
       "carId": "2017-ford-focus-rs",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "id": "sc-174356769",
+      "metaRank": 137,
       "name": "A Allround",
       "observations": [
         {
@@ -92,11 +182,11 @@
           "tab": "horizon-6"
         }
       ],
-      "score": 0.446,
+      "score": 0.529,
       "shareCode": "174356769",
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "k1z-jumpy"
     }
   ],

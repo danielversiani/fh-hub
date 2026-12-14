@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-12-14T23:56:17.323Z",
+  "items": [
+    {
+      "buildTags": [],
+      "carId": "2023-toyota-gr-corolla",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-49a772249a",
+      "lapRefs": [
+        {
+          "time": "1:11.5",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:11.5 加速不行只能跑圈图",
+      "metaNotesI18n": {
+        "en": "Weak acceleration: circuits only.",
+        "pt-br": "Aceleração fraca: só para circuitos."
+      },
+      "metaRank": 62,
+      "name": "B dirt AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 129,
+          "sourceId": "noa-miyako",
+          "tab": "b-dirt"
+        }
+      ],
+      "role": "handling",
+      "score": 0.582,
+      "surface": "dirt",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
+    }
+  ],
+  "schemaVersion": 1
+}

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T07:58:23.291Z",
+  "generatedAt": "2026-12-14T23:56:17.323Z",
   "items": [
     {
       "buildTags": [
@@ -7,12 +7,14 @@
       ],
       "carId": "2020-bmw-m2-competition-coupe",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-20d2c5a42a",
+      "metaRank": 128,
       "name": "rwd purist",
       "observations": [
         {
@@ -32,20 +34,23 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "onlynaps"
     },
     {
       "buildTags": [],
       "carId": "2020-bmw-m2-competition-coupe",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-4576831785",
+      "metaRank": 128,
       "name": "playlist sazonal",
       "observations": [
         {
@@ -65,20 +70,36 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "dex-muka"
     },
     {
       "buildTags": [],
       "carId": "2020-bmw-m2-competition-coupe",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "nc-57fcbcad85",
+      "lapRefs": [
+        {
+          "time": "1:00.8",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:00.8",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 128,
       "name": "A Road",
       "observations": [
         {
@@ -98,10 +119,12 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "role": "allround",
+      "score": 0.582,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
       "tunerId": "k1z-bard"
     },
     {
@@ -110,12 +133,14 @@
       ],
       "carId": "2020-bmw-m2-competition-coupe",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-58d786e6d5",
+      "metaRank": 128,
       "name": "Purist A",
       "observations": [
         {
@@ -135,10 +160,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "esv-troot"
     },
     {
@@ -147,12 +172,14 @@
       ],
       "carId": "2020-bmw-m2-competition-coupe",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-631e580921",
+      "metaRank": 128,
       "name": "Road Purist Slow n Easy",
       "observations": [
         {
@@ -172,20 +199,23 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "logikj"
     },
     {
       "buildTags": [],
       "carId": "2020-bmw-m2-competition-coupe",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-aab6090099",
+      "metaRank": 128,
       "name": "A class road car",
       "observations": [
         {
@@ -205,20 +235,65 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "jsr-chronic"
     },
     {
       "buildTags": [],
       "carId": "2020-bmw-m2-competition-coupe",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-ac4506a3db",
+      "lapRefs": [
+        {
+          "time": "1:00.8",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:00.8",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 128,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 261,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.582,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-hokaze"
+    },
+    {
+      "buildTags": [],
+      "carId": "2020-bmw-m2-competition-coupe",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-c6040a08f1",
+      "metaRank": 128,
       "name": "awd race",
       "observations": [
         {
@@ -238,20 +313,23 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "onlynaps"
     },
     {
       "buildTags": [],
       "carId": "2020-bmw-m2-competition-coupe",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-ce4dfa9183",
+      "metaRank": 128,
       "name": "A Sprint",
       "observations": [
         {
@@ -271,10 +349,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "esv-lawrence"
     },
     {
@@ -283,12 +361,14 @@
       ],
       "carId": "2020-bmw-m2-competition-coupe",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-daa4de5f29",
+      "metaRank": 128,
       "name": "Purist road",
       "observations": [
         {
@@ -308,10 +388,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "letzelu"
     },
     {
@@ -350,11 +430,14 @@
     {
       "buildTags": [],
       "carId": "2020-bmw-m2-competition-coupe",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-e9fea05fa2",
+      "metaRank": 128,
       "name": "A road v8",
       "observations": [
         {
@@ -374,20 +457,23 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "zaz490"
     },
     {
       "buildTags": [],
       "carId": "2020-bmw-m2-competition-coupe",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-f08a04ebee",
+      "metaRank": 128,
       "name": "A Road AWD No Aero",
       "observations": [
         {
@@ -407,10 +493,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "logikj"
     },
     {
@@ -419,12 +505,14 @@
       ],
       "carId": "2020-bmw-m2-competition-coupe",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-f40c6840ee",
+      "metaRank": 128,
       "name": "A Road Purist",
       "observations": [
         {
@@ -444,10 +532,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "esv-ruinz"
     }
   ],

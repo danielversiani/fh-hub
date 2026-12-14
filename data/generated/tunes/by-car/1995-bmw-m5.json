@@ -1,14 +1,59 @@
 {
-  "generatedAt": "2026-12-07T22:55:15.630Z",
+  "generatedAt": "2026-12-14T23:56:17.323Z",
   "items": [
     {
       "buildTags": [],
       "carId": "1995-bmw-m5",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-2489177437",
+      "lapRefs": [
+        {
+          "time": "1:06.4",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:06.4",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 131,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 268,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.545,
+      "surface": "road",
+      "tier": "t2",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-hokaze"
+    },
+    {
+      "buildTags": [],
+      "carId": "1995-bmw-m5",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-e727b9c564",
+      "metaRank": 131,
       "name": "an agent and her brunette partner",
       "observations": [
         {
@@ -28,10 +73,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.511,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t2",
+      "tierSource": "meta-table",
       "tunerId": "myra-driving"
     }
   ],

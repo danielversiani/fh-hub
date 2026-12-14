@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T07:58:23.291Z",
+  "generatedAt": "2026-12-14T23:56:17.323Z",
   "items": [
     {
       "buildTags": [],
@@ -38,13 +38,13 @@
       "buildTags": [],
       "carId": "1969-datsun-2000-roadster",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "B",
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-6c99f3eb96",
-      "metaRank": 58,
+      "metaRank": 13,
       "name": "B Dirt V2",
       "observations": [
         {
@@ -64,9 +64,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.511,
+      "score": 0.616,
       "surface": "dirt",
-      "tier": "t2",
+      "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "sr1-rain"
     },
@@ -111,7 +111,7 @@
       "buildTags": [],
       "carId": "1969-datsun-2000-roadster",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "B",
       "confidence": 0.8,
@@ -120,20 +120,31 @@
       "drivetrain": "AWD",
       "fromMeta": true,
       "id": "nc-b9a1950fea",
-      "metaRank": 58,
+      "lapRefs": [
+        {
+          "time": "1:10.4",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:10.4 加速不错 泥地弯速不错 公路段比较一般 车身刚性一般 动态可能奇怪 但是整体难度不高",
+      "metaNotesI18n": {
+        "en": "Good acceleration and good cornering on dirt; fairly average on tarmac. Average body rigidity, so it can behave oddly, but overall it is not hard.",
+        "pt-br": "Boa aceleração e boas curvas na terra; no asfalto, bem mediano. Rigidez da carroceria mediana, o comportamento pode ficar estranho, mas no geral não é difícil."
+      },
+      "metaRank": 13,
       "name": "B dirt AWD",
       "observations": [
         {
           "raw": {},
-          "row": 122,
+          "row": 29,
           "sourceId": "noa-miyako",
           "tab": "b-dirt"
         }
       ],
       "role": "allround",
-      "score": 0.545,
+      "score": 0.676,
       "surface": "dirt",
-      "tier": "t2",
+      "tier": "t0.5",
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "caigou-yyy"
@@ -142,16 +153,14 @@
       "buildTags": [],
       "carId": "1969-datsun-2000-roadster",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "B",
       "confidence": 0.85,
       "createdAt": "2026-06-04",
-      "credited": true,
-      "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "sc-490269753",
-      "metaRank": 58,
+      "metaRank": 13,
       "name": "B Dirt Grip",
       "observations": [
         {
@@ -177,13 +186,11 @@
           "tab": "fh6"
         }
       ],
-      "role": "allround",
-      "score": 0.633,
+      "score": 0.7,
       "shareCode": "490269753",
       "surface": "dirt",
-      "tier": "t2",
+      "tier": "t0.5",
       "tierSource": "meta-table",
-      "tires": "offroad",
       "tunerId": "noa-miyako"
     }
   ],

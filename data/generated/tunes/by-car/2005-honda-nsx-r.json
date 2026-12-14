@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T07:58:23.291Z",
+  "generatedAt": "2026-12-14T23:56:17.323Z",
   "items": [
     {
       "buildTags": [
@@ -48,9 +48,64 @@
       ],
       "class": "A",
       "confidence": 0.95,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-2675280724",
+      "lapRefs": [
+        {
+          "time": "59.5",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川59.5",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 24,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 51,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.68,
+      "surface": "road",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "k1z-bard"
+    },
+    {
+      "buildTags": [],
+      "carId": "2005-honda-nsx-r",
+      "categories": [
+        "meta"
+      ],
+      "class": "A",
+      "confidence": 0.95,
+      "credited": true,
+      "difficulty": "very-easy",
       "drivetrain": "AWD",
       "engine": "3.2L I6 + Centri",
       "id": "nc-3bde1d49c3",
+      "lapRefs": [
+        {
+          "time": "59.5",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川59.5",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
       "metaRank": 24,
       "name": "Road Allround 59.5 Shira Clean",
       "observations": [
@@ -75,7 +130,8 @@
           "tab": "a700"
         }
       ],
-      "score": 0.647,
+      "role": "allround",
+      "score": 0.697,
       "surface": "road",
       "tier": "t0.5",
       "tierSource": "meta-table",
@@ -97,11 +153,11 @@
       "id": "nc-4dcc1076b3",
       "lapRefs": [
         {
-          "time": "59.6",
+          "time": "59.5",
           "track": "Shirakawa"
         }
       ],
-      "metaNotes": "白川59.6",
+      "metaNotes": "白川59.5",
       "metaNotesI18n": {
         "en": "",
         "pt-br": ""
@@ -162,48 +218,6 @@
       "tunerId": "koeseg"
     },
     {
-      "buildTags": [],
-      "carId": "2005-honda-nsx-r",
-      "categories": [
-        "meta"
-      ],
-      "class": "A",
-      "confidence": 0.95,
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-97ed904606",
-      "lapRefs": [
-        {
-          "time": "59.6",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川59.6",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 24,
-      "name": "A road AWD",
-      "observations": [
-        {
-          "raw": {},
-          "row": 51,
-          "sourceId": "noa-miyako",
-          "tab": "a-road"
-        }
-      ],
-      "role": "allround",
-      "score": 0.68,
-      "surface": "road",
-      "tier": "t0.5",
-      "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "msr-ane3tr"
-    },
-    {
       "buildTags": [
         "purist"
       ],
@@ -262,12 +276,16 @@
         }
       ],
       "metaNotes": "伊根 1:05.5 加速和弯速都比较优秀 空力不均手感有点推头 整体均衡好开",
-      "metaRank": 39,
+      "metaNotesI18n": {
+        "en": "Very good acceleration and cornering; unbalanced aero gives it a slightly understeery feel. Balanced and easy to drive.",
+        "pt-br": "Muito bom em aceleração e nas curvas; a aerodinâmica desequilibrada faz sair um pouco de frente. Equilibrado e fácil de pilotar."
+      },
+      "metaRank": 42,
       "name": "A dirt AWD",
       "observations": [
         {
           "raw": {},
-          "row": 82,
+          "row": 88,
           "sourceId": "noa-miyako",
           "tab": "a-dirt"
         }
@@ -366,7 +384,21 @@
       ],
       "class": "A",
       "confidence": 0.95,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
       "id": "sc-110890238",
+      "lapRefs": [
+        {
+          "time": "59.5",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川59.5",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
       "metaRank": 24,
       "name": "A Allround",
       "observations": [
@@ -377,11 +409,13 @@
           "tab": "horizon-6"
         }
       ],
-      "score": 0.647,
+      "role": "allround",
+      "score": 0.697,
       "shareCode": "110890238",
       "surface": "road",
       "tier": "t0.5",
       "tierSource": "meta-table",
+      "tires": "rally",
       "tunerId": "letzelu"
     },
     {

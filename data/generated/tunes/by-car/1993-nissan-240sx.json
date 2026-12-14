@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T07:58:23.291Z",
+  "generatedAt": "2026-12-14T23:56:17.323Z",
   "items": [
     {
       "buildTags": [],
@@ -136,12 +136,12 @@
         "en": "Decent acceleration, fast in corners, lots of grip and no understeer. Very easy to drive.",
         "pt-br": "Aceleração razoável, rápido nas curvas, muita aderência e sem sair de frente. Muito fácil de pilotar."
       },
-      "metaRank": 23,
+      "metaRank": 24,
       "name": "B dirt AWD",
       "observations": [
         {
           "raw": {},
-          "row": 49,
+          "row": 51,
           "sourceId": "noa-miyako",
           "tab": "b-dirt"
         }
@@ -236,13 +236,55 @@
       "buildTags": [],
       "carId": "1993-nissan-240sx",
       "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-ae47c8dc3f",
+      "lapRefs": [
+        {
+          "time": "1:00.1",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 1:00.1 Hokaze的漂移悬需要控制方向输入 Ane3tr的拉力悬比较推头",
+      "metaNotesI18n": {
+        "en": "Hokaze's drift-suspension tune needs careful steering input; Ane3tr's rally-suspension one understeers more.",
+        "pt-br": "A tune de Hokaze, com suspensão de drift, pede cuidado com a direção; a de Ane3tr, com suspensão de rali, sai mais de frente."
+      },
+      "metaRank": 103,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 210,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-hokaze"
+    },
+    {
+      "buildTags": [],
+      "carId": "1993-nissan-240sx",
+      "categories": [
         "meta"
       ],
       "class": "B",
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-d23e3f09fe",
-      "metaRank": 23,
+      "metaRank": 24,
       "name": "giga super mega op DIRT META fr fr trust NO CAP ong",
       "observations": [
         {
@@ -313,6 +355,48 @@
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "msr-mian"
+    },
+    {
+      "buildTags": [],
+      "carId": "1993-nissan-240sx",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-f79d05de76",
+      "lapRefs": [
+        {
+          "time": "1:00.1",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 1:00.1 Hokaze的漂移悬需要控制方向输入 Ane3tr的拉力悬比较推头",
+      "metaNotesI18n": {
+        "en": "Hokaze's drift-suspension tune needs careful steering input; Ane3tr's rally-suspension one understeers more.",
+        "pt-br": "A tune de Hokaze, com suspensão de drift, pede cuidado com a direção; a de Ane3tr, com suspensão de rali, sai mais de frente."
+      },
+      "metaRank": 103,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 210,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-ane3tr"
     },
     {
       "buildTags": [],

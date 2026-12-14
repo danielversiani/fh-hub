@@ -1,6 +1,48 @@
 {
-  "generatedAt": "2026-12-14T07:58:23.291Z",
+  "generatedAt": "2026-12-14T23:56:17.323Z",
   "items": [
+    {
+      "buildTags": [],
+      "carId": "1970-chevrolet-corvette-zr-1",
+      "categories": [
+        "meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-302c0c19b3",
+      "lapRefs": [
+        {
+          "time": "56.6",
+          "track": "Nangan"
+        }
+      ],
+      "metaNotes": "南岸56.6 后轴非常抓地 稳定性不错 动力偏弱 没有鲜明个性的肌肉车",
+      "metaNotesI18n": {
+        "en": "Lots of rear-axle grip and good stability, but weak power: a muscle car without much personality.",
+        "pt-br": "Eixo traseiro com muita aderência e boa estabilidade, mas pouca potência: um muscle car sem personalidade marcante."
+      },
+      "metaRank": 15,
+      "name": "A cross-country AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 33,
+          "sourceId": "noa-miyako",
+          "tab": "a-cross-country"
+        }
+      ],
+      "role": "allround",
+      "score": 0.676,
+      "surface": "cross-country",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "noa-seako"
+    },
     {
       "buildTags": [
         "purist"
@@ -338,11 +380,14 @@
     {
       "buildTags": [],
       "carId": "1970-chevrolet-corvette-zr-1",
-      "categories": [],
+      "categories": [
+        "meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-e041099fcb",
+      "metaRank": 15,
       "name": "Strong Dirt/CC",
       "observations": [
         {
@@ -362,10 +407,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.616,
       "surface": "cross-country",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
       "tunerId": "kapienpl"
     }
   ],

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T07:58:23.291Z",
+  "generatedAt": "2026-12-14T23:56:17.323Z",
   "items": [
     {
       "buildTags": [],
@@ -243,9 +243,22 @@
       ],
       "class": "A",
       "confidence": 0.95,
+      "credited": true,
+      "difficulty": "very-easy",
       "drivetrain": "AWD",
       "engine": "3.2L I6 + Centri",
       "id": "nc-42ac6181ee",
+      "lapRefs": [
+        {
+          "time": "59.3",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川59.3",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
       "metaRank": 9,
       "name": "Road Allround 59.4 Shira Clean",
       "observations": [
@@ -270,12 +283,55 @@
           "tab": "a700"
         }
       ],
-      "score": 0.68,
+      "role": "allround",
+      "score": 0.736,
       "surface": "road",
       "tier": "meta",
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "letzelu"
+    },
+    {
+      "buildTags": [],
+      "carId": "1992-honda-nsx-r",
+      "categories": [
+        "meta"
+      ],
+      "class": "A",
+      "confidence": 0.95,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-4400d92381",
+      "lapRefs": [
+        {
+          "time": "59.3",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川59.3",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 9,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 20,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.717,
+      "surface": "road",
+      "tier": "meta",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "k1z-bard"
     },
     {
       "buildTags": [],
@@ -287,7 +343,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-5ca66ea1d1",
-      "metaRank": 38,
+      "metaRank": 41,
       "name": "A Dirt",
       "observations": [
         {
@@ -598,12 +654,16 @@
         }
       ],
       "metaNotes": "伊根 1:05.8 加速一般 弯速极快 手感比较舒适 适合圈图",
-      "metaRank": 38,
+      "metaNotesI18n": {
+        "en": "Average acceleration, but extremely fast in corners; comfortable to drive. Good for circuits.",
+        "pt-br": "Aceleração mediana, mas rapidíssimo nas curvas; confortável de pilotar. Bom para circuitos."
+      },
+      "metaRank": 41,
       "name": "A dirt AWD",
       "observations": [
         {
           "raw": {},
-          "row": 80,
+          "row": 86,
           "sourceId": "noa-miyako",
           "tab": "a-dirt"
         }
@@ -968,7 +1028,7 @@
         "en": "Very strong handling; an edge on the tarmac sections.",
         "pt-br": "Muito bom nas curvas; vantagem nos trechos de asfalto."
       },
-      "metaRank": 71,
+      "metaRank": 77,
       "name": "A Dirt Grip Meta",
       "observations": [
         {
@@ -1012,9 +1072,21 @@
       "class": "A",
       "confidence": 1,
       "createdAt": "2026-10-25",
+      "credited": true,
       "difficulty": "easy",
       "drivetrain": "AWD",
       "id": "sc-965896135",
+      "lapRefs": [
+        {
+          "time": "59.3",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川59.3",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
       "metaRank": 9,
       "name": "Road Allround Rocket Bunny",
       "observations": [
@@ -1036,7 +1108,8 @@
         }
       ],
       "recommended": true,
-      "score": 0.71,
+      "role": "allround",
+      "score": 0.764,
       "shareCode": "965896135",
       "surface": "road",
       "tier": "meta",

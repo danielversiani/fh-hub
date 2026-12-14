@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T00:16:40.494Z",
+  "generatedAt": "2026-12-14T23:56:17.323Z",
   "items": [
     {
       "buildTags": [],
@@ -16,17 +16,21 @@
       "id": "nc-391a33e558",
       "lapRefs": [
         {
-          "time": "1:00.3",
+          "time": "1:00.1",
           "track": "Shirakawa"
         }
       ],
-      "metaNotes": "白川 1:00.3 推头",
-      "metaRank": 96,
+      "metaNotes": "白川 1:00.1 拉力悬的调校会推头 Hokaze的漂移悬（标题Stupid HICAS OFF）需要注意方向输入",
+      "metaNotesI18n": {
+        "en": "The rally-suspension tune understeers; Hokaze's drift-suspension one (titled \"Stupid HICAS OFF\") needs careful steering input.",
+        "pt-br": "A tune com suspensão de rali sai de frente; a de Hokaze, com suspensão de drift (título \"Stupid HICAS OFF\"), pede cuidado com a direção."
+      },
+      "metaRank": 101,
       "name": "A road AWD",
       "observations": [
         {
           "raw": {},
-          "row": 196,
+          "row": 206,
           "sourceId": "noa-miyako",
           "tab": "a-road"
         }
@@ -105,12 +109,12 @@
         "en": "Fast through high-speed corners.",
         "pt-br": "Rápido em curvas de alta velocidade."
       },
-      "metaRank": 95,
+      "metaRank": 99,
       "name": "A road RWD",
       "observations": [
         {
           "raw": {},
-          "row": 194,
+          "row": 202,
           "sourceId": "noa-miyako",
           "tab": "a-road"
         }
@@ -129,6 +133,48 @@
       "categories": [
         "off-meta"
       ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-b18ee3794f",
+      "lapRefs": [
+        {
+          "time": "1:10.6",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:10.6 比较均衡的拉力车 出弯抓地不错 转向手感很重需要适应 但是上手难度不高",
+      "metaNotesI18n": {
+        "en": "A fairly balanced rally car with good grip on corner exit. The steering is very heavy and takes getting used to, but it is not hard to pick up.",
+        "pt-br": "Carro de rali bem equilibrado, com boa aderência na saída das curvas. A direção é bem pesada e pede adaptação, mas não é difícil para começar."
+      },
+      "metaRank": 51,
+      "name": "B dirt AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 106,
+          "sourceId": "noa-miyako",
+          "tab": "b-dirt"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "dirt",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
+    },
+    {
+      "buildTags": [],
+      "carId": "1998-nissan-silvia-ks-aero",
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
       "confidence": 0.8,
       "credited": true,
@@ -138,17 +184,21 @@
       "id": "nc-d7f7ba299e",
       "lapRefs": [
         {
-          "time": "1:00.3",
+          "time": "1:00.1",
           "track": "Shirakawa"
         }
       ],
-      "metaNotes": "白川 1:00.3 推头",
-      "metaRank": 96,
+      "metaNotes": "白川 1:00.1 拉力悬的调校会推头 Hokaze的漂移悬（标题Stupid HICAS OFF）需要注意方向输入",
+      "metaNotesI18n": {
+        "en": "The rally-suspension tune understeers; Hokaze's drift-suspension one (titled \"Stupid HICAS OFF\") needs careful steering input.",
+        "pt-br": "A tune com suspensão de rali sai de frente; a de Hokaze, com suspensão de drift (título \"Stupid HICAS OFF\"), pede cuidado com a direção."
+      },
+      "metaRank": 101,
       "name": "A road AWD",
       "observations": [
         {
           "raw": {},
-          "row": 196,
+          "row": 206,
           "sourceId": "noa-miyako",
           "tab": "a-road"
         }

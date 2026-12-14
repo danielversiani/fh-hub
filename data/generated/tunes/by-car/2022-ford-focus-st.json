@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T07:58:23.291Z",
+  "generatedAt": "2026-12-14T23:56:17.323Z",
   "items": [
     {
       "buildTags": [
@@ -39,6 +39,48 @@
       "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "zaz490"
+    },
+    {
+      "buildTags": [],
+      "carId": "2022-ford-focus-st",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-3e69a4e7b4",
+      "lapRefs": [
+        {
+          "time": "1:11.2",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:11.2",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 59,
+      "name": "B dirt AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 123,
+          "sourceId": "noa-miyako",
+          "tab": "b-dirt"
+        }
+      ],
+      "role": "allround",
+      "score": 0.582,
+      "surface": "dirt",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
     },
     {
       "buildTags": [

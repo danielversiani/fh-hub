@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T07:58:23.291Z",
+  "generatedAt": "2026-12-14T23:56:17.323Z",
   "items": [
     {
       "buildTags": [],
@@ -25,12 +25,12 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 103,
+      "metaRank": 104,
       "name": "B road AWD",
       "observations": [
         {
           "raw": {},
-          "row": 211,
+          "row": 213,
           "sourceId": "noa-miyako",
           "tab": "b-road"
         }
@@ -42,6 +42,48 @@
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "noa-miyako"
+    },
+    {
+      "buildTags": [],
+      "carId": "1961-jaguar-e-type",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-5ec4b70e82",
+      "lapRefs": [
+        {
+          "time": "1:10.6",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:10.6 全段加速都还行 泥地弯速还行 空力不均公路段有些奇怪 低速比较甩",
+      "metaNotesI18n": {
+        "en": "Decent acceleration throughout and decent dirt cornering. Unbalanced aero makes it a bit odd on tarmac, and the rear swings out quite a bit at low speed.",
+        "pt-br": "Aceleração razoável em toda a faixa e curvas razoáveis na terra. A aerodinâmica desequilibrada deixa o carro meio estranho no asfalto, e a traseira escapa bastante em baixa velocidade."
+      },
+      "metaRank": 42,
+      "name": "B dirt AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 88,
+          "sourceId": "noa-miyako",
+          "tab": "b-dirt"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "dirt",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
     },
     {
       "buildTags": [],

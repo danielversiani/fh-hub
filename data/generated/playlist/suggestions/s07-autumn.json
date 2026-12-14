@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T09:42:53.620Z",
+  "generatedAt": "2026-12-14T23:56:17.323Z",
   "items": [
     {
       "carId": "1932-ford-de-luxe-five-window-coupe",
@@ -126,6 +126,29 @@
       "score": 0.477,
       "seasonId": "s07-autumn",
       "tuneId": "nc-dffa78cf19"
+    },
+    {
+      "carId": "2011-ford-transit-supersportvan",
+      "category": "meme",
+      "confidence": 0.8,
+      "eventId": "s07-autumn--championship--ford-runner",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t2"
+          }
+        },
+        {
+          "key": "reason.meme"
+        }
+      ],
+      "score": 0.545,
+      "seasonId": "s07-autumn",
+      "tuneId": "nc-0990a67e79"
     },
     {
       "carId": "2004-subaru-impreza-wrx-sti",

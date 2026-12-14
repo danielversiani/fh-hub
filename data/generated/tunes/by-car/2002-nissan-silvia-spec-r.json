@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T07:58:23.291Z",
+  "generatedAt": "2026-12-14T23:56:17.323Z",
   "items": [
     {
       "buildTags": [],
@@ -25,12 +25,12 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 132,
+      "metaRank": 146,
       "name": "A road AWD",
       "observations": [
         {
           "raw": {},
-          "row": 269,
+          "row": 297,
           "sourceId": "noa-miyako",
           "tab": "a-road"
         }
@@ -152,12 +152,12 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 66,
+      "metaRank": 67,
       "name": "S1 road RWD",
       "observations": [
         {
           "raw": {},
-          "row": 136,
+          "row": 138,
           "sourceId": "noa-miyako",
           "tab": "s1-road"
         }
@@ -169,6 +169,48 @@
       "tierSource": "meta-table",
       "tires": "drift",
       "tunerId": "noa-miyako"
+    },
+    {
+      "buildTags": [],
+      "carId": "2002-nissan-silvia-spec-r",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-7757b48f61",
+      "lapRefs": [
+        {
+          "time": "1:00.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 1:00.6 Hokaze的漂移悬需要控制方向输入 Bard的原厂悬非常推头",
+      "metaNotesI18n": {
+        "en": "Hokaze's drift-suspension tune needs careful steering input; Bard's stock-suspension one understeers a lot.",
+        "pt-br": "A tune de Hokaze, com suspensão de drift, pede cuidado com a direção; a de Bard, com suspensão de fábrica, sai muito de frente."
+      },
+      "metaRank": 100,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 204,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "k1z-bard"
     },
     {
       "buildTags": [],
@@ -395,7 +437,7 @@
       "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-f6671a162b",
-      "metaRank": 66,
+      "metaRank": 67,
       "name": "S1 Road Shirakawa 54.8",
       "observations": [
         {
@@ -425,14 +467,27 @@
       "buildTags": [],
       "carId": "2002-nissan-silvia-spec-r",
       "categories": [
-        "meta"
+        "off-meta"
       ],
       "class": "A",
       "confidence": 0.85,
       "createdAt": "2026-12-08",
+      "credited": true,
+      "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "sc-116808246",
-      "metaRank": 26,
+      "lapRefs": [
+        {
+          "time": "1:00.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 1:00.6 Hokaze的漂移悬需要控制方向输入 Bard的原厂悬非常推头",
+      "metaNotesI18n": {
+        "en": "Hokaze's drift-suspension tune needs careful steering input; Bard's stock-suspension one understeers a lot.",
+        "pt-br": "A tune de Hokaze, com suspensão de drift, pede cuidado com a direção; a de Bard, com suspensão de fábrica, sai muito de frente."
+      },
+      "metaRank": 100,
       "name": "Removing HICAS fixes Understeer",
       "observations": [
         {
@@ -453,10 +508,11 @@
         }
       ],
       "recommended": true,
-      "score": 0.561,
+      "role": "allround",
+      "score": 0.653,
       "shareCode": "116808246",
       "surface": "road",
-      "tier": "t0.5",
+      "tier": "t1",
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "msr-hokaze"
@@ -470,7 +526,7 @@
       "class": "S1",
       "confidence": 0.8,
       "id": "sc-203327954",
-      "metaRank": 66,
+      "metaRank": 67,
       "name": "S1 Acceleration-Speed",
       "observations": [
         {

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T03:32:21.361Z",
+  "generatedAt": "2026-12-14T23:56:17.323Z",
   "items": [
     {
       "carId": "1995-volkswagen-corrado-vr6",
@@ -548,6 +548,26 @@
       "score": 0.474,
       "seasonId": "s08-summer",
       "tuneId": "nc-ecda3b4b98"
+    },
+    {
+      "carId": "1993-mazda-trmnl-racing-rx-7",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s08-summer--horizon-life-drift-attack--yukimi-drift-attack",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t2"
+          }
+        }
+      ],
+      "score": 0.545,
+      "seasonId": "s08-summer",
+      "tuneId": "nc-05747f9b63"
     },
     {
       "carId": "2008-mitsubishi-lancer-evolution-x-gsr",

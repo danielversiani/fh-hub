@@ -1,6 +1,48 @@
 {
-  "generatedAt": "2026-12-14T07:58:23.291Z",
+  "generatedAt": "2026-12-14T23:56:17.323Z",
   "items": [
+    {
+      "buildTags": [],
+      "carId": "1983-volvo-242-turbo-evolution",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-041b4cb819",
+      "lapRefs": [
+        {
+          "time": "1:10.7",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:10.7 前中段加速还可以 弯速还行 悬挂很软动态可能略微奇怪 但是难度不高",
+      "metaNotesI18n": {
+        "en": "Decent low and mid-range acceleration and decent cornering. The suspension is very soft, so it may behave a little oddly, but it is not hard.",
+        "pt-br": "Aceleração razoável em baixa e média e curvas razoáveis. A suspensão é bem mole e o comportamento pode ficar um pouco estranho, mas não é difícil."
+      },
+      "metaRank": 56,
+      "name": "B dirt AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 116,
+          "sourceId": "noa-miyako",
+          "tab": "b-dirt"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "dirt",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
+    },
     {
       "buildTags": [],
       "carId": "1983-volvo-242-turbo-evolution",
@@ -37,11 +79,14 @@
     {
       "buildTags": [],
       "carId": "1983-volvo-242-turbo-evolution",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-340177566e",
+      "metaRank": 56,
       "name": "B Dirt Rally AWD",
       "observations": [
         {
@@ -61,10 +106,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "logikj"
     },
     {

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T21:05:04.961Z",
+  "generatedAt": "2026-12-14T23:56:17.323Z",
   "items": [
     {
       "buildTags": [],
@@ -31,6 +31,48 @@
       "tierSource": "meta-table",
       "tires": "drift",
       "tunerId": "shinnosuke"
+    },
+    {
+      "buildTags": [],
+      "carId": "1932-ford-de-luxe-five-window-coupe",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-4dc6c1e24b",
+      "lapRefs": [
+        {
+          "time": "1:05.8",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:05.8 前中段加速不错 纸面侧G不高 但是实际弯速不慢 泥地弯速不错 SR1 Rain的动力强 菜狗的容错高",
+      "metaNotesI18n": {
+        "en": "Good low and mid-range acceleration. The lateral G on paper is not high, but real cornering speed is good, on dirt too. SR1 Rain's tune has more power; CaiGou's is more forgiving.",
+        "pt-br": "Boa aceleração em baixa e média. O G lateral nos números não é alto, mas na prática faz curva bem, e na terra também. A tune de SR1 Rain tem mais potência; a de CaiGou perdoa mais os erros."
+      },
+      "metaRank": 38,
+      "name": "A dirt AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 80,
+          "sourceId": "noa-miyako",
+          "tab": "a-dirt"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "dirt",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
     },
     {
       "buildTags": [],
@@ -73,6 +115,48 @@
       "tierSource": "meta-table",
       "tires": "vintage",
       "tunerId": "lnvrtebrate"
+    },
+    {
+      "buildTags": [],
+      "carId": "1932-ford-de-luxe-five-window-coupe",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-96ee6c5341",
+      "lapRefs": [
+        {
+          "time": "1:05.8",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:05.8 前中段加速不错 纸面侧G不高 但是实际弯速不慢 泥地弯速不错 SR1 Rain的动力强 菜狗的容错高",
+      "metaNotesI18n": {
+        "en": "Good low and mid-range acceleration. The lateral G on paper is not high, but real cornering speed is good, on dirt too. SR1 Rain's tune has more power; CaiGou's is more forgiving.",
+        "pt-br": "Boa aceleração em baixa e média. O G lateral nos números não é alto, mas na prática faz curva bem, e na terra também. A tune de SR1 Rain tem mais potência; a de CaiGou perdoa mais os erros."
+      },
+      "metaRank": 38,
+      "name": "A dirt AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 80,
+          "sourceId": "noa-miyako",
+          "tab": "a-dirt"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "dirt",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "sr1-rain"
     },
     {
       "buildTags": [
@@ -129,7 +213,7 @@
         "en": "Cherry Field in the high 2:03s; drive carefully.",
         "pt-br": "Cherry Field na casa de 2:03; pilote com cuidado."
       },
-      "metaRank": 73,
+      "metaRank": 79,
       "name": "A Dirt Power 1.0",
       "observations": [
         {

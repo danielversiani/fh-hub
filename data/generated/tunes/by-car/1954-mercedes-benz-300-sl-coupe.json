@@ -1,14 +1,17 @@
 {
-  "generatedAt": "2026-12-14T07:58:23.291Z",
+  "generatedAt": "2026-12-14T23:56:17.323Z",
   "items": [
     {
       "buildTags": [],
       "carId": "1954-mercedes-benz-300-sl-coupe",
-      "categories": [],
+      "categories": [
+        "meta"
+      ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-0caa86a5cb",
+      "metaRank": 25,
       "name": "B Dirt Meta - Very Strong All-Around",
       "observations": [
         {
@@ -28,10 +31,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.55,
       "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
       "tunerId": "falken-jp"
     },
     {
@@ -121,11 +124,14 @@
     {
       "buildTags": [],
       "carId": "1954-mercedes-benz-300-sl-coupe",
-      "categories": [],
+      "categories": [
+        "meta"
+      ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-7baede4f92",
+      "metaRank": 25,
       "name": "B Dirt Updated",
       "observations": [
         {
@@ -145,10 +151,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.55,
       "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
       "tunerId": "sr1-rain"
     },
     {
@@ -187,11 +193,56 @@
     {
       "buildTags": [],
       "carId": "1954-mercedes-benz-300-sl-coupe",
-      "categories": [],
+      "categories": [
+        "meta"
+      ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-b289e2e235",
+      "lapRefs": [
+        {
+          "time": "1:10.5",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:10.5 加速不错 弯速比较一般 手感笨重 有一定难度",
+      "metaNotesI18n": {
+        "en": "Good acceleration, fairly average cornering; feels heavy. Takes some skill.",
+        "pt-br": "Boa aceleração, curvas bem medianas; pesado ao volante. Tem certa dificuldade."
+      },
+      "metaRank": 25,
+      "name": "B dirt AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 53,
+          "sourceId": "noa-miyako",
+          "tab": "b-dirt"
+        }
+      ],
+      "role": "allround",
+      "score": 0.61,
+      "surface": "dirt",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
+    },
+    {
+      "buildTags": [],
+      "carId": "1954-mercedes-benz-300-sl-coupe",
+      "categories": [
+        "meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-b59a65eb36",
+      "metaRank": 25,
       "name": "NEW B Dirt META E36 Centri (1:03.4 Sunflower)",
       "observations": [
         {
@@ -211,10 +262,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.55,
       "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
       "tunerId": "thedannny"
     },
     {
@@ -227,7 +278,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-c804bc6a5b",
-      "metaRank": 49,
+      "metaRank": 53,
       "name": "A Dirt",
       "observations": [
         {
@@ -298,7 +349,7 @@
       "class": "A",
       "confidence": 0.8,
       "id": "sc-107124683",
-      "metaRank": 49,
+      "metaRank": 53,
       "name": "A Dirt Allround",
       "observations": [
         {

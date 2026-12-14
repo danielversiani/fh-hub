@@ -1,14 +1,17 @@
 {
-  "generatedAt": "2026-12-14T07:58:23.291Z",
+  "generatedAt": "2026-12-14T23:56:17.323Z",
   "items": [
     {
       "buildTags": [],
       "carId": "2011-ford-f-150-svt-raptor",
-      "categories": [],
+      "categories": [
+        "meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-36b56117cd",
+      "metaRank": 15,
       "name": "VV10 Dirt Allround OFFMETA Sunflower 58.6 A/M",
       "observations": [
         {
@@ -28,11 +31,199 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.616,
       "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
       "tunerId": "zvtcjau"
+    },
+    {
+      "buildTags": [],
+      "carId": "2011-ford-f-150-svt-raptor",
+      "categories": [
+        "meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-375967c641",
+      "lapRefs": [
+        {
+          "time": "2:34.8",
+          "track": "Takashiro"
+        },
+        {
+          "time": "2:05.2",
+          "track": "Rurikoji"
+        }
+      ],
+      "metaNotes": "高城 2:34.8 瑠璃光寺 2:05.2 原厂胎机抓非常不错 弯速快 同时加速后段也不落下风 但是自重较大 低速弯反应比较迟钝 整体很均衡好开的原厂胎",
+      "metaNotesI18n": {
+        "en": "On stock tires: very good mechanical grip, fast in corners and no slouch at the top end either. But it is heavy and a bit slow to respond in slow corners. Overall, a very balanced and easy stock-tire tune.",
+        "pt-br": "Com pneus de fábrica: aderência mecânica muito boa, rápido nas curvas e sem ficar atrás em alta. Mas é pesado e meio lento de reação nas curvas lentas. No geral, uma tune de pneus de fábrica muito equilibrada e fácil de pilotar."
+      },
+      "metaRank": 4,
+      "name": "B cross-country AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 9,
+          "sourceId": "noa-miyako",
+          "tab": "b-cross-country"
+        }
+      ],
+      "role": "power",
+      "score": 0.751,
+      "surface": "cross-country",
+      "tier": "meta-plus",
+      "tierSource": "meta-table",
+      "tires": "stock",
+      "tunerId": "noa-seako"
+    },
+    {
+      "buildTags": [],
+      "carId": "2011-ford-f-150-svt-raptor",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-676fb45926",
+      "lapRefs": [
+        {
+          "time": "1:10.8",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:10.8 加速比较一般 泥地弯速极快 抓地非常好 公路段较差 在泥地多的拉力图会有极强的表现",
+      "metaNotesI18n": {
+        "en": "Fairly average acceleration, but extremely fast in dirt corners with excellent grip; weaker on tarmac. Extremely strong on rally routes with lots of dirt.",
+        "pt-br": "Aceleração bem mediana, mas rapidíssimo nas curvas de terra, com aderência excelente; no asfalto fica atrás. Fortíssimo em rotas de rali com muita terra."
+      },
+      "metaRank": 39,
+      "name": "B dirt AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 82,
+          "sourceId": "noa-miyako",
+          "tab": "b-dirt"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "dirt",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
+    },
+    {
+      "buildTags": [],
+      "carId": "2011-ford-f-150-svt-raptor",
+      "categories": [
+        "meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-6e8f21b8cd",
+      "lapRefs": [
+        {
+          "time": "2:34.8",
+          "track": "Takashiro"
+        },
+        {
+          "time": "2:05.2",
+          "track": "Rurikoji"
+        }
+      ],
+      "metaNotes": "高城 2:34.8 瑠璃光寺 2:05.2 原厂胎机抓非常不错 弯速快 同时加速后段也不落下风 但是自重较大 低速弯反应比较迟钝 整体很均衡好开的原厂胎",
+      "metaNotesI18n": {
+        "en": "On stock tires: very good mechanical grip, fast in corners and no slouch at the top end either. But it is heavy and a bit slow to respond in slow corners. Overall, a very balanced and easy stock-tire tune.",
+        "pt-br": "Com pneus de fábrica: aderência mecânica muito boa, rápido nas curvas e sem ficar atrás em alta. Mas é pesado e meio lento de reação nas curvas lentas. No geral, uma tune de pneus de fábrica muito equilibrada e fácil de pilotar."
+      },
+      "metaRank": 4,
+      "name": "B cross-country AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 9,
+          "sourceId": "noa-miyako",
+          "tab": "b-cross-country"
+        },
+        {
+          "raw": {},
+          "row": 18,
+          "sourceId": "noa-miyako",
+          "tab": "b-cross-country"
+        },
+        {
+          "raw": {},
+          "row": 20,
+          "sourceId": "noa-miyako",
+          "tab": "b-cross-country"
+        }
+      ],
+      "role": "power",
+      "score": 0.751,
+      "surface": "cross-country",
+      "tier": "meta-plus",
+      "tierSource": "meta-table",
+      "tires": "stock",
+      "tunerId": "caigou-yyy"
+    },
+    {
+      "buildTags": [],
+      "carId": "2011-ford-f-150-svt-raptor",
+      "categories": [
+        "meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-86b0520fbe",
+      "lapRefs": [
+        {
+          "time": "1:05.0",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:05.0 前中段加速极快 没有后段 泥地弯速极快且刹车效率高 公路段偏船",
+      "metaNotesI18n": {
+        "en": "Extremely quick low and mid-range acceleration, no top end. On dirt it is extremely fast in corners and brakes very well; on tarmac it feels like a boat.",
+        "pt-br": "Aceleração fortíssima em baixa e média, sem fôlego em alta. Na terra é rapidíssimo nas curvas e freia muito bem; no asfalto fica pesado como um barco."
+      },
+      "metaRank": 15,
+      "name": "A dirt AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 33,
+          "sourceId": "noa-miyako",
+          "tab": "a-dirt"
+        }
+      ],
+      "role": "allround",
+      "score": 0.676,
+      "surface": "dirt",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
     }
   ],
   "schemaVersion": 1

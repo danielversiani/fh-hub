@@ -1,6 +1,48 @@
 {
-  "generatedAt": "2026-12-14T07:58:23.291Z",
+  "generatedAt": "2026-12-14T23:56:17.323Z",
   "items": [
+    {
+      "buildTags": [],
+      "carId": "2020-toyota-gr-supra",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-0a77d9b784",
+      "lapRefs": [
+        {
+          "time": "1:00.3",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:00.3",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 114,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 232,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-hokaze"
+    },
     {
       "buildTags": [],
       "carId": "2020-toyota-gr-supra",
@@ -44,7 +86,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-36af5340f7",
-      "metaRank": 141,
+      "metaRank": 114,
       "name": "V6 Widebody Circuits | 01.1 Shirakawa",
       "observations": [
         {
@@ -64,9 +106,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.541,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t1.5",
+      "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "drx-q3"
     },
@@ -80,7 +122,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-3d3b9feeb2",
-      "metaRank": 141,
+      "metaRank": 114,
       "name": "AWD Road | No Aero + Stock Motor",
       "observations": [
         {
@@ -100,9 +142,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.541,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t1.5",
+      "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "drx-q3"
     },
@@ -119,7 +161,7 @@
       "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-601454be4c",
-      "metaRank": 141,
+      "metaRank": 114,
       "name": "Purist",
       "observations": [
         {
@@ -139,9 +181,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.541,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t1.5",
+      "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "k1z-suimin"
     },
@@ -155,7 +197,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-61e56b951c",
-      "metaRank": 141,
+      "metaRank": 114,
       "name": "▯",
       "observations": [
         {
@@ -175,9 +217,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.541,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t1.5",
+      "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "seeyeahboss"
     },
@@ -194,7 +236,7 @@
       "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-789d676f1e",
-      "metaRank": 141,
+      "metaRank": 114,
       "name": "Road Purist + Toyota Wing",
       "observations": [
         {
@@ -214,9 +256,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.541,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t1.5",
+      "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "k1z-disco-doggo"
     },
@@ -235,29 +277,29 @@
       "id": "nc-7fb684bc2f",
       "lapRefs": [
         {
-          "time": "1:00.9",
+          "time": "1:00.3",
           "track": "Shirakawa"
         }
       ],
-      "metaNotes": "白川1:00.9",
+      "metaNotes": "白川1:00.3",
       "metaNotesI18n": {
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 141,
+      "metaRank": 114,
       "name": "A road AWD",
       "observations": [
         {
           "raw": {},
-          "row": 287,
+          "row": 232,
           "sourceId": "noa-miyako",
           "tab": "a-road"
         }
       ],
       "role": "allround",
-      "score": 0.582,
+      "score": 0.62,
       "surface": "road",
-      "tier": "t1.5",
+      "tier": "t1",
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "k1z-bard"

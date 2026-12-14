@@ -1,6 +1,48 @@
 {
-  "generatedAt": "2026-12-14T07:58:23.291Z",
+  "generatedAt": "2026-12-14T23:56:17.323Z",
   "items": [
+    {
+      "buildTags": [],
+      "carId": "2016-bmw-m4-gts",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-12fae0b2d2",
+      "lapRefs": [
+        {
+          "time": "1:00.9",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:00.9",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 130,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 265,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.582,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-hokaze"
+    },
     {
       "buildTags": [],
       "carId": "2016-bmw-m4-gts",
@@ -56,12 +98,12 @@
         "en": "A bit under-powered with weak acceleration, but at least it turns. And it has a light bar!",
         "pt-br": "Força um pouco abaixo e aceleração fraca, mas pelo menos faz curva. E tem sirene!"
       },
-      "metaRank": 170,
+      "metaRank": 185,
       "name": "A road AWD",
       "observations": [
         {
           "raw": {},
-          "row": 347,
+          "row": 377,
           "sourceId": "noa-miyako",
           "tab": "a-road"
         }
@@ -77,12 +119,14 @@
     {
       "buildTags": [],
       "carId": "2016-bmw-m4-gts",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-3dc72f4b7a",
-      "metaRank": 170,
+      "metaRank": 130,
       "name": "A Road AWD",
       "observations": [
         {
@@ -102,21 +146,23 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.466,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "drx-q3"
     },
     {
       "buildTags": [],
       "carId": "2016-bmw-m4-gts",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-5fd495a6ef",
-      "metaRank": 170,
+      "metaRank": 130,
       "name": "418d M Sport w/ M Performance & Technology Package",
       "observations": [
         {
@@ -136,9 +182,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.466,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "k1z-bard"
     },
@@ -147,12 +193,14 @@
         "stock-look"
       ],
       "carId": "2016-bmw-m4-gts",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-717a138718",
-      "metaRank": 170,
+      "metaRank": 130,
       "name": "Road Allround 4.0 V8 Centri Stock Look",
       "observations": [
         {
@@ -172,21 +220,23 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.466,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "letzelu"
     },
     {
       "buildTags": [],
       "carId": "2016-bmw-m4-gts",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-beb07afbed",
-      "metaRank": 170,
+      "metaRank": 130,
       "name": "A Road - Strong Allround",
       "observations": [
         {
@@ -206,9 +256,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.466,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "k1z-bard"
     },
@@ -217,12 +267,14 @@
         "stock-look"
       ],
       "carId": "2016-bmw-m4-gts",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-d2789f96fe",
-      "metaRank": 170,
+      "metaRank": 130,
       "name": "A Road - Strong Stock Look",
       "observations": [
         {
@@ -242,21 +294,23 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.466,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "k1z-bard"
     },
     {
       "buildTags": [],
       "carId": "2016-bmw-m4-gts",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-df7b2114ab",
-      "metaRank": 170,
+      "metaRank": 130,
       "name": "Road Allround T2 Shirakawa 01.3 A/M",
       "observations": [
         {
@@ -276,9 +330,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.466,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "zvtcjau"
     },
@@ -287,12 +341,14 @@
         "stock-look"
       ],
       "carId": "2016-bmw-m4-gts",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-ec4ee6abf3",
-      "metaRank": 170,
+      "metaRank": 130,
       "name": "stock look maxxing",
       "observations": [
         {
@@ -312,9 +368,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.466,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "aeroplane7616"
     }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T03:32:21.361Z",
+  "generatedAt": "2026-12-14T23:56:17.323Z",
   "items": [
     {
       "carId": "2019-porsche-911-carrera-s",
@@ -19,7 +19,7 @@
       ],
       "score": 0.62,
       "seasonId": "s08-spring",
-      "tuneId": "nc-e340da1f9a"
+      "tuneId": "nc-dd91941369"
     },
     {
       "carId": "2019-porsche-911-carrera-s",
@@ -64,6 +64,26 @@
       "tuneId": "sc-156476112"
     },
     {
+      "carId": "2020-bmw-m8-competition-coupe",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s08-spring--championship--make-it-rein",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.62,
+      "seasonId": "s08-spring",
+      "tuneId": "nc-5ca3276dae"
+    },
+    {
       "carId": "2014-bmw-m4-coupe",
       "category": "off-meta",
       "confidence": 0.8,
@@ -84,27 +104,7 @@
       "tuneId": "nc-072692b424"
     },
     {
-      "carId": "2025-bmw-m4-cs",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s08-spring--championship--make-it-rein",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.62,
-      "seasonId": "s08-spring",
-      "tuneId": "nc-eb16a331a2"
-    },
-    {
-      "carId": "2008-bmw-m3",
+      "carId": "1997-bmw-m3",
       "category": "purist",
       "confidence": 0.8,
       "eventId": "s08-spring--championship--make-it-rein",
@@ -115,32 +115,39 @@
           "key": "reason.tier",
           "params": {
             "source": "noa-miyako",
-            "tier": "t3"
+            "tier": "t1"
           }
         },
         {
           "key": "reason.purist"
         }
       ],
-      "score": 0.466,
+      "score": 0.571,
       "seasonId": "s08-spring",
-      "tuneId": "nc-04809bf6d2"
+      "tuneId": "nc-1f34af9749"
     },
     {
-      "carId": "1997-bmw-m3",
+      "carId": "2020-bmw-m2-competition-coupe",
       "category": "purist",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "eventId": "s08-spring--championship--make-it-rein",
       "needsGamertagSearch": true,
       "origin": "rules",
       "reasons": [
         {
+          "key": "reason.tier",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1.5"
+          }
+        },
+        {
           "key": "reason.purist"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "seasonId": "s08-spring",
-      "tuneId": "nc-1f34af9749"
+      "tuneId": "nc-20d2c5a42a"
     },
     {
       "carId": "1991-mazda-55-mazda-787b",
@@ -166,6 +173,26 @@
       "score": 0.894,
       "seasonId": "s08-spring",
       "tuneId": "sc-106443648"
+    },
+    {
+      "carId": "1993-mazda-trmnl-racing-rx-7",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s08-spring--horizon-life-drift-attack--yukimi-drift-attack",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t2"
+          }
+        }
+      ],
+      "score": 0.545,
+      "seasonId": "s08-spring",
+      "tuneId": "nc-05747f9b63"
     },
     {
       "carId": "1962-peel-p50",

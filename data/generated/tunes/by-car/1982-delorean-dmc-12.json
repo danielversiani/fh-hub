@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T07:58:23.291Z",
+  "generatedAt": "2026-12-14T23:56:17.323Z",
   "items": [
     {
       "buildTags": [],
@@ -70,11 +70,14 @@
     {
       "buildTags": [],
       "carId": "1982-delorean-dmc-12",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-0ef217de59",
+      "metaRank": 36,
       "name": "A Dirt",
       "observations": [
         {
@@ -94,10 +97,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "sr1-rain"
     },
     {
@@ -274,11 +277,14 @@
     {
       "buildTags": [],
       "carId": "1982-delorean-dmc-12",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-7682a4dfbf",
+      "metaRank": 36,
       "name": "A Dirt - V10_Centri casually giving you 750hp",
       "observations": [
         {
@@ -298,20 +304,65 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "thedannny"
     },
     {
       "buildTags": [],
       "carId": "1982-delorean-dmc-12",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-8723418dc7",
+      "lapRefs": [
+        {
+          "time": "1:05.5",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:05.5 加速不错 泥地弯速不错 公路段弯速一般",
+      "metaNotesI18n": {
+        "en": "Good acceleration and good cornering on dirt; average cornering on tarmac.",
+        "pt-br": "Boa aceleração e boas curvas na terra; no asfalto, curvas medianas."
+      },
+      "metaRank": 36,
+      "name": "A dirt AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 76,
+          "sourceId": "noa-miyako",
+          "tab": "a-dirt"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "dirt",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
+    },
+    {
+      "buildTags": [],
+      "carId": "1982-delorean-dmc-12",
+      "categories": [
+        "off-meta"
+      ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-9214f20f38",
+      "metaRank": 37,
       "name": "B Dirt",
       "observations": [
         {
@@ -331,11 +382,53 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "kapienpl"
+    },
+    {
+      "buildTags": [],
+      "carId": "1982-delorean-dmc-12",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-b4be942764",
+      "lapRefs": [
+        {
+          "time": "1:10.7",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:10.7 比较均衡 车尾较重 可能推头或者甩尾 但是比较可控",
+      "metaNotesI18n": {
+        "en": "Fairly balanced; a heavy rear means it may understeer or oversteer, but it stays quite controllable.",
+        "pt-br": "Bem equilibrado; traseira pesada, pode sair de frente ou de traseira, mas dá para controlar bem."
+      },
+      "metaRank": 37,
+      "name": "B dirt AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 78,
+          "sourceId": "noa-miyako",
+          "tab": "b-dirt"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "dirt",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
     },
     {
       "buildTags": [
@@ -377,11 +470,14 @@
     {
       "buildTags": [],
       "carId": "1982-delorean-dmc-12",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-df00f03b8f",
+      "metaRank": 37,
       "name": "B Dirt (56s Sekibe)",
       "observations": [
         {
@@ -401,10 +497,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "sr1-rain"
     },
     {
@@ -412,11 +508,14 @@
         "stock-look"
       ],
       "carId": "1982-delorean-dmc-12",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-fc65c1d710",
+      "metaRank": 37,
       "name": "B Dirt AWD Stock Look Strong",
       "observations": [
         {
@@ -436,10 +535,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "logikj"
     },
     {

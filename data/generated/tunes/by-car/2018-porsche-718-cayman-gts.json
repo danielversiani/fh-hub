@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T07:58:23.291Z",
+  "generatedAt": "2026-12-14T23:56:17.323Z",
   "items": [
     {
       "buildTags": [],
@@ -25,12 +25,12 @@
         "en": "Balanced and easy to drive, slightly weak acceleration.",
         "pt-br": "Equilibrado e fácil de pilotar, aceleração um pouco fraca."
       },
-      "metaRank": 164,
+      "metaRank": 179,
       "name": "A road AWD",
       "observations": [
         {
           "raw": {},
-          "row": 334,
+          "row": 364,
           "sourceId": "noa-miyako",
           "tab": "a-road"
         }
@@ -53,7 +53,7 @@
       "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-ba5aa50efe",
-      "metaRank": 164,
+      "metaRank": 150,
       "name": "A road",
       "observations": [
         {
@@ -73,11 +73,95 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.511,
+      "score": 0.475,
       "surface": "road",
-      "tier": "t2",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "icefrice8724"
+    },
+    {
+      "buildTags": [],
+      "carId": "2018-porsche-718-cayman-gts",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-bae611a33f",
+      "lapRefs": [
+        {
+          "time": "1:00.9",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:00.9 开起来很甩，不要带很多刹车打方向",
+      "metaNotesI18n": {
+        "en": "The rear swings out a lot: do not steer with much brake on.",
+        "pt-br": "A traseira escapa muito: não esterce com muito freio."
+      },
+      "metaRank": 150,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 305,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.517,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-hokaze"
+    },
+    {
+      "buildTags": [],
+      "carId": "2018-porsche-718-cayman-gts",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-fd4cf7d906",
+      "lapRefs": [
+        {
+          "time": "1:00.9",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:00.9 开起来很甩，不要带很多刹车打方向",
+      "metaNotesI18n": {
+        "en": "The rear swings out a lot: do not steer with much brake on.",
+        "pt-br": "A traseira escapa muito: não esterce com muito freio."
+      },
+      "metaRank": 150,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 305,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.517,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "k1z-bard"
     },
     {
       "buildTags": [],
@@ -89,7 +173,7 @@
       "confidence": 0.85,
       "createdAt": "2026-12-08",
       "id": "sc-142644913",
-      "metaRank": 164,
+      "metaRank": 150,
       "name": "Road Allround Strong GT3",
       "notes": "Online, Seasonal Modern Sports - Strong allround with centri upgrade",
       "observations": [
@@ -100,10 +184,10 @@
           "tab": "online-picks"
         }
       ],
-      "score": 0.528,
+      "score": 0.495,
       "shareCode": "142644913",
       "surface": "road",
-      "tier": "t2",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "logikj"
     }
