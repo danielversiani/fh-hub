@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T17:49:15.797Z",
+  "generatedAt": "2026-12-14T07:58:23.291Z",
   "items": [
     {
       "buildTags": [],
@@ -23,7 +23,7 @@
             "Tuner": "PlutoKaskade641",
             "fill": "FF7030A0"
           },
-          "row": 1303,
+          "row": 1309,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -89,15 +89,15 @@
           "raw": {
             "Car": "2016 BMW M4 GTS",
             "Comment": "",
-            "Design": "",
-            "Designer": "",
+            "Design": "DARKNESS",
+            "Designer": "Dcorrigan97",
             "Drivetrain": "AWD",
             "Terrain": "Road",
             "Tune": "A Road AWD",
             "Tuner": "DRX Q3",
             "fill": "FFFF0000"
           },
-          "row": 984,
+          "row": 987,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -131,7 +131,7 @@
             "Tuner": "K1Z Bard",
             "fill": "FFFF0000"
           },
-          "row": 986,
+          "row": 990,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -143,63 +143,31 @@
       "tunerId": "k1z-bard"
     },
     {
-      "buildTags": [],
-      "carId": "2016-bmw-m4-gts",
-      "categories": [],
-      "class": "A",
-      "confidence": 0.8,
-      "drivetrain": "AWD",
-      "id": "nc-68923adf90",
-      "metaRank": 170,
-      "name": "A Road",
-      "observations": [
-        {
-          "raw": {
-            "Car": "2016 BMW M4 GTS",
-            "Comment": "",
-            "Design": "",
-            "Designer": "",
-            "Drivetrain": "AWD",
-            "Terrain": "Road",
-            "Tune": "A Road",
-            "Tuner": "K1Z Bard",
-            "fill": "FFFF0000"
-          },
-          "row": 985,
-          "sourceId": "kleis",
-          "tab": "fh6"
-        }
+      "buildTags": [
+        "stock-look"
       ],
-      "score": 0.466,
-      "surface": "road",
-      "tier": "t3",
-      "tierSource": "meta-table",
-      "tunerId": "k1z-bard"
-    },
-    {
-      "buildTags": [],
       "carId": "2016-bmw-m4-gts",
       "categories": [],
       "class": "A",
       "confidence": 0.8,
       "drivetrain": "AWD",
-      "id": "nc-ec1e008db7",
+      "id": "nc-717a138718",
       "metaRank": 170,
-      "name": "Road Handling",
+      "name": "Road Allround 4.0 V8 Centri Stock Look",
       "observations": [
         {
           "raw": {
             "Car": "2016 BMW M4 GTS",
             "Comment": "",
-            "Design": "",
-            "Designer": "",
+            "Design": "ROTIFORM SERIES",
+            "Designer": "StuiiDesign",
             "Drivetrain": "AWD",
             "Terrain": "Road",
-            "Tune": "Road Handling",
+            "Tune": "Road Allround 4.0 V8 Centri Stock Look",
             "Tuner": "LetzeLU",
             "fill": "FFFF0000"
           },
-          "row": 987,
+          "row": 991,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -209,6 +177,146 @@
       "tier": "t3",
       "tierSource": "meta-table",
       "tunerId": "letzelu"
+    },
+    {
+      "buildTags": [],
+      "carId": "2016-bmw-m4-gts",
+      "categories": [],
+      "class": "A",
+      "confidence": 0.8,
+      "drivetrain": "AWD",
+      "id": "nc-beb07afbed",
+      "metaRank": 170,
+      "name": "A Road - Strong Allround",
+      "observations": [
+        {
+          "raw": {
+            "Car": "2016 BMW M4 GTS",
+            "Comment": "",
+            "Design": "M4 GTS DTM SAFETY CAR",
+            "Designer": "CyberNoelitH",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "A Road - Strong Allround",
+            "Tuner": "K1Z Bard",
+            "fill": "FFFF0000"
+          },
+          "row": 988,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.466,
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "meta-table",
+      "tunerId": "k1z-bard"
+    },
+    {
+      "buildTags": [
+        "stock-look"
+      ],
+      "carId": "2016-bmw-m4-gts",
+      "categories": [],
+      "class": "A",
+      "confidence": 0.8,
+      "drivetrain": "AWD",
+      "id": "nc-d2789f96fe",
+      "metaRank": 170,
+      "name": "A Road - Strong Stock Look",
+      "observations": [
+        {
+          "raw": {
+            "Car": "2016 BMW M4 GTS",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "A Road - Strong Stock Look",
+            "Tuner": "K1Z Bard",
+            "fill": "FFFF0000"
+          },
+          "row": 989,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.466,
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "meta-table",
+      "tunerId": "k1z-bard"
+    },
+    {
+      "buildTags": [],
+      "carId": "2016-bmw-m4-gts",
+      "categories": [],
+      "class": "A",
+      "confidence": 0.8,
+      "drivetrain": "AWD",
+      "id": "nc-df7b2114ab",
+      "metaRank": 170,
+      "name": "Road Allround T2 Shirakawa 01.3 A/M",
+      "observations": [
+        {
+          "raw": {
+            "Car": "2016 BMW M4 GTS",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "Road Allround T2 Shirakawa 01.3 A/M",
+            "Tuner": "ZVTCJAU",
+            "fill": "FFFF0000"
+          },
+          "row": 992,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.466,
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "meta-table",
+      "tunerId": "zvtcjau"
+    },
+    {
+      "buildTags": [
+        "stock-look"
+      ],
+      "carId": "2016-bmw-m4-gts",
+      "categories": [],
+      "class": "A",
+      "confidence": 0.8,
+      "drivetrain": "AWD",
+      "id": "nc-ec4ee6abf3",
+      "metaRank": 170,
+      "name": "stock look maxxing",
+      "observations": [
+        {
+          "raw": {
+            "Car": "2016 BMW M4 GTS",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "stock look maxxing",
+            "Tuner": "Aeroplane7616",
+            "fill": "FFFF0000"
+          },
+          "row": 986,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.466,
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "meta-table",
+      "tunerId": "aeroplane7616"
     }
   ],
   "schemaVersion": 1

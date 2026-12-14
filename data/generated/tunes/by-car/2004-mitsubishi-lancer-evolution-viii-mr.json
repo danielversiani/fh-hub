@@ -1,35 +1,32 @@
 {
-  "generatedAt": "2026-12-13T17:49:15.797Z",
+  "generatedAt": "2026-12-14T07:58:23.291Z",
   "items": [
     {
-      "buildTags": [
-        "purist"
-      ],
+      "buildTags": [],
       "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
       "categories": [
-        "off-meta",
-        "purist"
+        "off-meta"
       ],
       "class": "A",
       "confidence": 0.8,
       "drivetrain": "AWD",
-      "id": "nc-1b4bab6b74",
+      "id": "nc-1475e74ba2",
       "metaRank": 86,
-      "name": "A Road | 1:03.3 Shira | Purist lag",
+      "name": "the power difference isn't even fair lmao",
       "observations": [
         {
           "raw": {
             "Car": "2004 Mitsubishi Lancer Evolution VIII MR",
-            "Comment": "Purist",
-            "Design": "",
-            "Designer": "",
+            "Comment": "",
+            "Design": "NFS CARBON SCORPIOS",
+            "Designer": "i2TaildOtaku",
             "Drivetrain": "AWD",
             "Terrain": "Road",
-            "Tune": "A Road | 1:03.3 Shira | Purist lag",
-            "Tuner": "DarkZ704",
+            "Tune": "the power difference isn't even fair lmao",
+            "Tuner": "Aeroplane7616",
             "fill": "FFFF0000"
           },
-          "row": 2517,
+          "row": 2524,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -38,7 +35,40 @@
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
-      "tunerId": "darkz704"
+      "tunerId": "aeroplane7616"
+    },
+    {
+      "buildTags": [],
+      "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
+      "categories": [],
+      "class": "B",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-180e7198eb",
+      "name": "B Dirt Grip Updated",
+      "observations": [
+        {
+          "raw": {
+            "Car": "2004 Mitsubishi Lancer Evolution VIII MR",
+            "Comment": "",
+            "Design": "ADVAN RALLY",
+            "Designer": "BossyDesigns",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "B Dirt Grip Updated",
+            "Tuner": "LogikJ",
+            "fill": "FFED7D31"
+          },
+          "row": 485,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "logikj"
     },
     {
       "buildTags": [],
@@ -48,35 +78,33 @@
       ],
       "class": "A",
       "confidence": 0.8,
-      "credited": true,
-      "difficulty": "medium",
       "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-2bc13c3ce8",
-      "lapRefs": [
-        {
-          "time": "1:00.4",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川 1:00.4 要用重心转移翘后轮才能开快 Hokaze的更翘，Ane3tr的容错更高",
+      "id": "nc-22d4e82f11",
       "metaRank": 86,
-      "name": "A road AWD",
+      "name": "evo6 engine road",
       "observations": [
         {
-          "raw": {},
-          "row": 176,
-          "sourceId": "noa-miyako",
-          "tab": "a-road"
+          "raw": {
+            "Car": "2004 Mitsubishi Lancer Evolution VIII MR",
+            "Comment": "",
+            "Design": "MEGUMIN",
+            "Designer": "Sgt Reaper21",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "evo6 engine road",
+            "Tuner": "VER Korben",
+            "fill": "FFFF0000"
+          },
+          "row": 2530,
+          "sourceId": "kleis",
+          "tab": "fh6"
         }
       ],
-      "role": "allround",
-      "score": 0.554,
+      "score": 0.505,
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "msr-hokaze"
+      "tunerId": "ver-korben"
     },
     {
       "buildTags": [],
@@ -92,15 +120,15 @@
           "raw": {
             "Car": "2004 Mitsubishi Lancer Evolution VIII MR",
             "Comment": "",
-            "Design": "",
-            "Designer": "",
+            "Design": "SUBABISHI EVO WRX VIII VERSION 2.0",
+            "Designer": "shad0wpunch",
             "Drivetrain": "AWD",
             "Terrain": "Dirt/CC",
             "Tune": "S1 dirt/CC",
             "Tuner": "IceFrice8724",
             "fill": "FF7030A0"
           },
-          "row": 2520,
+          "row": 2532,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -130,15 +158,15 @@
           "raw": {
             "Car": "2004 Mitsubishi Lancer Evolution VIII MR",
             "Comment": "",
-            "Design": "",
-            "Designer": "",
+            "Design": "EVO 2004",
+            "Designer": "Kapris",
             "Drivetrain": "AWD",
             "Terrain": "Dirt/CC",
             "Tune": "Dirt Full Aero V1",
             "Tuner": "AIONS580Pio",
             "fill": "FFFF0000"
           },
-          "row": 2514,
+          "row": 2520,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -148,6 +176,53 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "aions580pio"
+    },
+    {
+      "buildTags": [],
+      "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "id": "nc-619ae9d1fa",
+      "lapRefs": [
+        {
+          "time": "1:00.4",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 1:00.4 要用重心转移翘后轮才能开快 Hokaze的更翘，Ane3tr的容错更高",
+      "metaRank": 86,
+      "name": "Better Outlook",
+      "observations": [
+        {
+          "raw": {
+            "Car": "2004 Mitsubishi Lancer Evolution VIII MR",
+            "Comment": "",
+            "Design": "EARL EVO",
+            "Designer": "YoxiD Kinokam",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "Better Outlook",
+            "Tuner": "MSR Hokaze",
+            "fill": "FFFF0000"
+          },
+          "row": 2527,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "role": "allround",
+      "score": 0.554,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-hokaze"
     },
     {
       "buildTags": [],
@@ -207,15 +282,15 @@
           "raw": {
             "Car": "2004 Mitsubishi Lancer Evolution VIII MR",
             "Comment": "Purist",
-            "Design": "",
-            "Designer": "",
+            "Design": "STREET RACING",
+            "Designer": "itsokcupcake76",
             "Drivetrain": "AWD",
             "Terrain": "Road",
             "Tune": "purist",
             "Tuner": "KorbenDallas709",
             "fill": "FFFF0000"
           },
-          "row": 2518,
+          "row": 2525,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -246,15 +321,15 @@
           "raw": {
             "Car": "2004 Mitsubishi Lancer Evolution VIII MR",
             "Comment": "Purist, Varis bodykit",
-            "Design": "",
-            "Designer": "",
+            "Design": "NIKON EVO8 - VARIS KIT",
+            "Designer": "ManInTheBox55",
             "Drivetrain": "AWD",
             "Terrain": "Road",
             "Tune": "Varis Purist Road / Street - 3:10.2 Mt Haruna",
             "Tuner": "Saeenu",
             "fill": "FFFF0000"
           },
-          "row": 2519,
+          "row": 2529,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -264,6 +339,78 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "saeenu"
+    },
+    {
+      "buildTags": [],
+      "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "drivetrain": "AWD",
+      "id": "nc-876546b729",
+      "metaRank": 86,
+      "name": "A Road - Strong Allround",
+      "observations": [
+        {
+          "raw": {
+            "Car": "2004 Mitsubishi Lancer Evolution VIII MR",
+            "Comment": "",
+            "Design": "2 FAST & 2 FURIOUS",
+            "Designer": "prg2012br",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "A Road - Strong Allround",
+            "Tuner": "K1Z Bard",
+            "fill": "FFFF0000"
+          },
+          "row": 2526,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.505,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tunerId": "k1z-bard"
+    },
+    {
+      "buildTags": [],
+      "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "drivetrain": "AWD",
+      "id": "nc-bc0234af1d",
+      "metaRank": 51,
+      "name": "A Dirt (53.1 Sekibe)",
+      "observations": [
+        {
+          "raw": {
+            "Car": "2004 Mitsubishi Lancer Evolution VIII MR",
+            "Comment": "",
+            "Design": "WRC PANIZZI 10",
+            "Designer": "Turnballer",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "A Dirt (53.1 Sekibe)",
+            "Tuner": "SR1 Rain",
+            "fill": "FFFF0000"
+          },
+          "row": 2523,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.571,
+      "surface": "dirt",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tunerId": "sr1-rain"
     },
     {
       "buildTags": [
@@ -285,15 +432,15 @@
           "raw": {
             "Car": "2004 Mitsubishi Lancer Evolution VIII MR",
             "Comment": "Purist",
-            "Design": "",
-            "Designer": "",
+            "Design": "CHIYO",
+            "Designer": "HiddenMissile",
             "Drivetrain": "AWD",
             "Terrain": "Dirt/CC",
             "Tune": "A Dirt Purist",
             "Tuner": "KapienPL",
             "fill": "FFFF0000"
           },
-          "row": 2515,
+          "row": 2521,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -303,6 +450,89 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "kapienpl"
+    },
+    {
+      "buildTags": [],
+      "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "drivetrain": "AWD",
+      "id": "nc-d307fedc75",
+      "metaRank": 86,
+      "name": "4G63 Road Allround T2 Shirakawa 00.7 A/M",
+      "observations": [
+        {
+          "raw": {
+            "Car": "2004 Mitsubishi Lancer Evolution VIII MR",
+            "Comment": "",
+            "Design": "SHADOW DRAGON",
+            "Designer": "icetihiii",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "4G63 Road Allround T2 Shirakawa 00.7 A/M",
+            "Tuner": "ZVTCJAU",
+            "fill": "FFFF0000"
+          },
+          "row": 2531,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.505,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tunerId": "zvtcjau"
+    },
+    {
+      "buildTags": [],
+      "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "id": "nc-e29577e33a",
+      "lapRefs": [
+        {
+          "time": "1:00.4",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 1:00.4 要用重心转移翘后轮才能开快 Hokaze的更翘，Ane3tr的容错更高",
+      "metaRank": 86,
+      "name": "Road Allround Strong (Faster when lifting rear)",
+      "observations": [
+        {
+          "raw": {
+            "Car": "2004 Mitsubishi Lancer Evolution VIII MR",
+            "Comment": "",
+            "Design": "CIVILIGHT ETERNA",
+            "Designer": "T740and88T",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "Road Allround Strong (Faster when lifting rear)",
+            "Tuner": "MSR Hokaze",
+            "fill": "FFFF0000"
+          },
+          "row": 2528,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "role": "allround",
+      "score": 0.554,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-hokaze"
     },
     {
       "buildTags": [
@@ -324,15 +554,15 @@
           "raw": {
             "Car": "2004 Mitsubishi Lancer Evolution VIII MR",
             "Comment": "Purist",
-            "Design": "",
-            "Designer": "",
+            "Design": "HANCOOK CLASSIC",
+            "Designer": "looney tuned",
             "Drivetrain": "AWD",
             "Terrain": "Dirt/CC",
             "Tune": "Purist Dirt",
             "Tuner": "KcnaXii",
             "fill": "FFFF0000"
           },
-          "row": 2516,
+          "row": 2522,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -342,6 +572,39 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "kcnaxii"
+    },
+    {
+      "buildTags": [],
+      "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
+      "categories": [],
+      "class": "B",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-f41fb44d77",
+      "name": "4G63 Road Allround T1.5 Shirakawa 05.8 A/M",
+      "observations": [
+        {
+          "raw": {
+            "Car": "2004 Mitsubishi Lancer Evolution VIII MR",
+            "Comment": "",
+            "Design": "SPARCO EVO 8",
+            "Designer": "K1Z Amemiya",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "4G63 Road Allround T1.5 Shirakawa 05.8 A/M",
+            "Tuner": "ZVTCJAU",
+            "fill": "FFED7D31"
+          },
+          "row": 486,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "zvtcjau"
     },
     {
       "buildTags": [],

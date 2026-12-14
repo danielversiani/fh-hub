@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:55:15.630Z",
+  "generatedAt": "2026-12-14T07:58:23.291Z",
   "items": [
     {
       "buildTags": [],
@@ -97,42 +97,6 @@
       ],
       "class": "B",
       "confidence": 0.8,
-      "drivetrain": "AWD",
-      "id": "nc-59906edb78",
-      "metaRank": 38,
-      "name": "B Dirt",
-      "observations": [
-        {
-          "raw": {
-            "Car": "1962 Lincoln Continental",
-            "Comment": "",
-            "Design": "",
-            "Designer": "",
-            "Drivetrain": "AWD",
-            "Terrain": "Dirt/CC",
-            "Tune": "B Dirt",
-            "Tuner": "KapienPL",
-            "fill": "FFED7D31"
-          },
-          "row": 418,
-          "sourceId": "kleis",
-          "tab": "fh6"
-        }
-      ],
-      "score": 0.505,
-      "surface": "dirt",
-      "tier": "t1",
-      "tierSource": "meta-table",
-      "tunerId": "kapienpl"
-    },
-    {
-      "buildTags": [],
-      "carId": "1962-lincoln-continental",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "B",
-      "confidence": 0.8,
       "credited": true,
       "difficulty": "very-easy",
       "drivetrain": "AWD",
@@ -166,6 +130,42 @@
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "noa-miyako"
+    },
+    {
+      "buildTags": [],
+      "carId": "1962-lincoln-continental",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "drivetrain": "AWD",
+      "id": "nc-ae9fab2b66",
+      "metaRank": 38,
+      "name": "B Dirt 10SPD",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1962 Lincoln Continental",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "B Dirt 10SPD",
+            "Tuner": "KapienPL",
+            "fill": "FFED7D31"
+          },
+          "row": 418,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.505,
+      "surface": "dirt",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tunerId": "kapienpl"
     },
     {
       "buildTags": [],
