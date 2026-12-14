@@ -17,6 +17,7 @@ import {
   CarRole,
   ListEntry,
   MetaRanking,
+  Mirror,
   PlaylistEvent,
   PlaylistSeason,
   ReviewItem,
@@ -50,6 +51,7 @@ const GENERATED: [string, z.ZodType][] = [
 const GENERATED_DIRS: [string, z.ZodType][] = [
   ['tunes/by-car', Tune],
   ['meta', MetaRanking],
+  ['mirrors', Mirror],
   ['lists', ListEntry],
   ['playlist/events', PlaylistEvent],
   ['playlist/suggestions', Suggestion],

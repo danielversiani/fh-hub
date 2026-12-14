@@ -7,6 +7,7 @@ import { loadMeta, maps } from '../lib/data';
 import { CLASS_ORDER } from '../lib/ui';
 import ClassBadge from './ClassBadge.astro';
 import TierBadge from './TierBadge.astro';
+import MetaNav from './MetaNav.astro';
 
 interface Props {
   locale: Locale;
@@ -40,6 +41,7 @@ const anchor = (s: { cls: string; surface: string }) => `${s.cls.toLowerCase()}-
   title={t(locale, 'meta.title')}
   description={t(locale, 'seo.meta')}
 >
+  <MetaNav locale={locale} current="meta" />
   <h1 class="display text-4xl sm:text-5xl">{t(locale, 'meta.title')}</h1>
   <p class="mt-3 max-w-2xl text-muted">{t(locale, 'meta.lead')}</p>
 

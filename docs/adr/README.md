@@ -43,6 +43,7 @@ Eles explicam o *porquê* do projeto ser como é. Ver [ADR-0001](0001-registrar-
 | [0034](0034-vibracao-xbox-pelo-relatorio-do-controle.md) | Vibrar o controle Xbox pelo relatório de vibração, reenviado rápido | Aceita |
 | [0035](0035-ajustes-da-vibracao-xbox-pedidos-pelo-dono.md) | Ajustar a vibração do Xbox: aviso de troca no controle todo, intensidade e frequência em cada efeito | Aceita (detalhes sugeridos aguardam o teste no jogo) |
 | [0036](0036-aba-de-treino-com-avisos-em-audio.md) | Aba de treino com avisos em áudio, dicas da pista e recordes | Aceita em parte (o que o dono não respondeu segue como sugestão) |
+| [0037](0037-espelho-das-tabelas-das-fontes.md) | Espelho traduzido de cada tabela que entra no site | Aceita |
 
 ## Como escrever um novo ADR
 

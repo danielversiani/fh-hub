@@ -1,6 +1,6 @@
 import { cleanText } from '../lib/text';
-import { cell, type Table } from '../lib/table';
-import type { CarRef, EventPickKind, RawEventPick } from './types';
+import { cell, withoutEnglishGloss, type Table } from '../lib/table';
+import type { CarRef, EventPickKind, RawEventPick, RawMirrorRow } from './types';
 
 /** Chinese car makes as Noa Miyako's weekly tab writes them (the class tabs use English). */
 export const ZH_MAKES: Readonly<Record<string, string>> = {
@@ -145,4 +145,150 @@ export function parseNoaSeasonTab(rows: Table, tab: string): RawEventPick[] {
     });
   });
   return out;
+}
+
+// --- Mirror page (ADR-0037) -------------------------------------------------------------------
+
+/**
+ * Names the mirror writes in English: ZH_MAKES plus makes and name parts the weekly tab also
+ * uses. The extra ones are not in ZH_MAKES yet because that would change the event picks (e.g.
+ * "1992 · 155 Q4" would become "1992 Alfa Romeo 155 Q4"); moving them is a separate change.
+ */
+const MIRROR_MAKES: Readonly<Record<string, string>> = {
+  ...ZH_MAKES,
+  '梅赛德斯-AMG': 'Mercedes-AMG',
+  '梅赛德斯-奔驰': 'Mercedes-Benz',
+  '阿尔法·罗密欧': 'Alfa Romeo',
+  达特桑: 'Datsun',
+  赛麟: 'Saleen',
+  里维安: 'Rivian',
+  欧宝: 'Opel',
+  北极星: 'Polaris',
+  蓝旗亚: 'Lancia',
+  名爵: 'MG',
+  五菱: 'Wuling',
+  漂移方程式: 'Formula Drift',
+};
+const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const MAKE_ALTERNATIVES = Object.keys(MIRROR_MAKES)
+  .sort((a, b) => b.length - a.length)
+  .map(escapeRegExp)
+  .join('|');
+/** A Chinese make standing on its own: after a space, a year or "#(" and before a space or Latin. */
+const ZH_MAKE_TOKEN = new RegExp(
+  `(?<=^|[\\s(（#/0-9])(?:${MAKE_ALTERNATIVES})(?=$|[\\s)）/\\-A-Za-z0-9#'"])`,
+  'gu',
+);
+/** "Datsun(达特桑) 510": a Chinese make in brackets right after the English name. */
+const ZH_MAKE_GLOSS = new RegExp(`(?<=[A-Za-z])\\s*[(（](?:${MAKE_ALTERNATIVES})[)）]`, 'gu');
+
+/**
+ * "2018 保时捷 Cayenne Turbo" → "2018 Porsche Cayenne Turbo": writes the Chinese makes of car
+ * names in English, in any cell of the weekly tab (requirements, rewards, sentences such as
+ * "拥有并驾驶 2024 日产 Z Nismo"). Only a make standing on its own is replaced, so event names
+ * that pun on a make ("音速奔驰", "#斯巴鲁游乐") stay as written. "福特 Ford Focus RS" keeps one
+ * "Ford", and "Datsun(达特桑) 510" becomes "Datsun 510".
+ */
+export function englishMakes(text: string): string {
+  if (!/\p{Script=Han}/u.test(text)) return text;
+  const source = text.replace(ZH_MAKE_GLOSS, '');
+  const replaced = source.replace(ZH_MAKE_TOKEN, (zh: string, offset: number) => {
+    const en = MIRROR_MAKES[zh]!;
+    const after = source.slice(offset + zh.length);
+    // The English make is already written next to the Chinese one.
+    if (after.trimStart().toLowerCase().startsWith(en.toLowerCase())) return '';
+    const before = /[0-9]$/.test(source.slice(0, offset)) ? ' ' : '';
+    return `${before}${en}${/^[A-Za-z0-9#]/.test(after) ? ' ' : ''}`;
+  });
+  return cleanText(replaced);
+}
+
+/** Column titles of the weekly tab: its header row starts with this one. */
+const SEASON_HEADER = '活动类型';
+/** Title of the team list ("本调校表编辑与维护人员信息"), beside each week and in the intro. */
+export const NOA_TEAM_TITLE = /维护人员/u;
+const WEEK_TITLE = /系列赛\s*\d+/u;
+/** "系列赛进度奖励" / "季节进度奖励": the cars a week's progress unlocks, at "60分", "120分"… */
+const PROGRESS_REWARD = /进度奖励$/u;
+const POINTS = /^\d[\d,]*\s*分$/u;
+
+/**
+ * The weekly tab as the mirror page shows it (ADR-0037): one table whose columns are the titles
+ * of the header row (活动类型 … 任务奖励). Every week starts with a heading row (title and
+ * dates); its progress rewards become rows with the points under 分数 and the car under 任务奖励;
+ * repeated header rows and the team list on the right are left out. Other cells go to the column
+ * whose title is above them (or to its left), joined with a space when two meet. Chinese makes
+ * are written in English; a row whose requirement names a car the season parser reads
+ * (`parseZhCar`) carries that car.
+ */
+export function mirrorNoaSeason(rows: Table): {
+  columns: string[];
+  carColumn?: number;
+  rows: RawMirrorRow[];
+} {
+  const isTitle = (text: string, title: string) => withoutEnglishGloss(text) === title;
+  const headerIndex = rows.findIndex((row) =>
+    row.some((_, c) => isTitle(cell(row, c), SEASON_HEADER)),
+  );
+  if (headerIndex < 0) throw new Error(`header row (${SEASON_HEADER} …) not found`);
+  const header = rows[headerIndex]!;
+  const titled = header.flatMap((_, c) => (cell(header, c) ? [c] : []));
+  const columns = titled.map((c) => cell(header, c));
+  // Columns after the last title (the reward) hold the team list.
+  const end = titled[titled.length - 1]! + 1;
+  const columnOf = (c: number) => {
+    let i = 0;
+    while (i + 1 < titled.length && titled[i + 1]! <= c) i++;
+    return i;
+  };
+  const columnTitled = (title: string) => columns.findIndex((t) => isTitle(t, title));
+  const pointsColumn = columnTitled('分数');
+  const rewardColumn = columnTitled('任务奖励');
+  const carColumn = columnTitled('车辆/条件/要求');
+
+  const out: RawMirrorRow[] = [];
+  let limit = end;
+  rows.forEach((row, r) => {
+    // Older weeks put the team list closer (from its title's column on), above the header row.
+    const teamAt = row.findIndex((text) => NOA_TEAM_TITLE.test(text ?? ''));
+    if (teamAt >= 0) limit = Math.min(end, teamAt);
+    const cells = row
+      .slice(0, limit)
+      .flatMap((_, c) => (cell(row, c) ? [{ c, text: englishMakes(cell(row, c)) }] : []));
+    if (cells.some(({ text }) => isTitle(text, SEASON_HEADER))) {
+      limit = end;
+      return;
+    }
+    if (!cells.length) return;
+    const at = r + 1;
+    if (cells.some(({ text }) => WEEK_TITLE.test(text))) {
+      out.push({ row: at, cells: cells.map(({ text }) => text), heading: true });
+      return;
+    }
+    const blank = () => columns.map(() => '');
+    if (PROGRESS_REWARD.test(cells[0]!.text) && pointsColumn >= 0 && rewardColumn >= 0) {
+      // "系列赛进度奖励 | 60分 | <car> | 120分 | <car>" → one row per points → car pair.
+      const pairs: string[][] = [];
+      for (const { text } of cells.slice(1)) {
+        const points = POINTS.test(text);
+        if (points || !pairs.length) pairs.push(blank());
+        const pair = pairs[pairs.length - 1]!;
+        const target = points ? pointsColumn : rewardColumn;
+        pair[target] = cleanText(`${pair[target]} ${text}`);
+      }
+      if (!pairs.length) pairs.push(blank());
+      pairs[0]![0] = cells[0]!.text;
+      for (const pair of pairs) out.push({ row: at, cells: pair });
+      return;
+    }
+    const placed = blank();
+    for (const { c, text } of cells) {
+      const i = columnOf(c);
+      placed[i] = cleanText(`${placed[i]} ${text}`);
+    }
+    // The car the season parser reads in the requirement ("拥有并驾驶 2024 日产 Z Nismo").
+    const car = carColumn >= 0 ? parseZhCar(cell(row, titled[carColumn]!)) : undefined;
+    out.push({ row: at, cells: placed, ...(car ? { car } : {}) });
+  });
+  return { columns, ...(carColumn >= 0 ? { carColumn } : {}), rows: out };
 }

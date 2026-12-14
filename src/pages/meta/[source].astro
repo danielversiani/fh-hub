@@ -1,0 +1,15 @@
+---
+import MirrorPage from '../../components/MirrorPage.astro';
+import { loadMirrors } from '../../lib/data';
+
+export function getStaticPaths() {
+  return loadMirrors().map((mirror) => ({
+    params: { source: mirror.sourceId },
+    props: { mirror },
+  }));
+}
+
+const { mirror } = Astro.props;
+---
+
+<MirrorPage locale="pt-br" mirror={mirror} />

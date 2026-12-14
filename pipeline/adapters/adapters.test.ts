@@ -151,6 +151,18 @@ describe('noa-miyako (QQ Docs)', () => {
     expect(meta.every((m) => !/\p{Script=Han}/u.test(m.car.make ?? ''))).toBe(true);
     expect(meta.some((m) => m.tuners.length > 2)).toBe(true);
   });
+  it('reads the news tabs, whose column titles carry English since 2026-12-07', () => {
+    const updates = out_noa_miyako.metaUpdates;
+    expect(new Set(updates.map((u) => u.kind))).toEqual(new Set(['update', 'new-car']));
+    expect(updates.find((u) => u.kind === 'new-car')).toMatchObject({
+      car: { text: '1996 Nissan NISMO 400R', make: 'Nissan' },
+      carClass: 'S1',
+      surface: 'road',
+      tier: 'T1',
+      tuners: ['CaiGou YYY'],
+    });
+    expect(updates.filter((u) => u.kind === 'update').every((u) => u.date)).toBe(true);
+  });
 });
 
 const out_fandom_rarity = await fixtureOutput('fandom-rarity');

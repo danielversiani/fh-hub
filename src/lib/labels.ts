@@ -44,6 +44,7 @@ export function carCardLabels(locale: Locale): CarCardLabels {
     recommendedWhy: t(locale, 'card.recommendedWhy'),
     defaultTier: t(locale, 'card.defaultTier'),
     otherTunes: t(locale, 'card.otherTunes', { n: '{n}' }),
+    alsoRecommended: t(locale, 'card.alsoRecommended'),
     noTunes: t(locale, 'card.noTunes'),
     obtain: t(locale, 'car.obtain'),
     auction: t(locale, 'card.auction'),

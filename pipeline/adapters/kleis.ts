@@ -1,8 +1,10 @@
 import ExcelJS from 'exceljs';
+import { googleTabUrl, mirrorTable } from '../lib/mirror';
 import { cell as tableCell, findHeader, type Table } from '../lib/table';
 import type { CarClass } from '../schema/enums';
 import { parseClassPrefix } from '../normalize/fields';
-import { emptyOutput, requireTab, type Adapter } from './types';
+import { keepLines, shownRows, toTitledWidth } from '../lib/xlsx';
+import { emptyOutput, requireTab, type Adapter, type RawMirrorTab } from './types';
 
 const COLUMNS = [
   'Car',
@@ -40,15 +42,15 @@ function fillKey(cell: ExcelJS.Cell): string | undefined {
   return color.theme === undefined ? undefined : `theme:${color.theme}`;
 }
 
-export async function readWorksheet(
-  bytes: Buffer,
-  sheetName: string,
-  width: number,
-): Promise<{ rows: Table; fills: (string | undefined)[] }> {
+async function loadWorksheet(bytes: Buffer, sheetName: string): Promise<ExcelJS.Worksheet> {
   const workbook = new ExcelJS.Workbook();
   await workbook.xlsx.load(bytes as unknown as ArrayBuffer);
   const sheet = workbook.getWorksheet(sheetName);
   if (!sheet) throw new Error(`worksheet "${sheetName}" not found`);
+  return sheet;
+}
+
+function readRows(sheet: ExcelJS.Worksheet, width: number) {
   const rows: Table = [];
   const fills: (string | undefined)[] = [];
   for (let r = 1; r <= sheet.rowCount; r++) {
@@ -59,14 +61,35 @@ export async function readWorksheet(
   return { rows, fills };
 }
 
+export async function readWorksheet(
+  bytes: Buffer,
+  sheetName: string,
+  width: number,
+): Promise<{ rows: Table; fills: (string | undefined)[] }> {
+  return readRows(await loadWorksheet(bytes, sheetName), width);
+}
+
+// --- Cell text as the sheet shows it, for the mirror pages (ADR-0037) ---------------------------
+// Shared by the .xlsx adapters (kleis, forza-paddock, logikj-playlist).
+
 export const kleis: Adapter = {
   id: 'kleis',
   async parse(input) {
     const out = emptyOutput();
+    const mirror: RawMirrorTab[] = [];
     for (const tab of input.source.tabs) {
       const { bytes } = requireTab(input, tab.id, 'workbook');
-      const { rows, fills } = await readWorksheet(bytes, tab.sheet ?? 'FH6', COLUMNS.length);
+      const sheet = await loadWorksheet(bytes, tab.sheet ?? 'FH6');
+      const { rows, fills } = readRows(sheet, COLUMNS.length);
       const { index, col } = findHeader(rows, COLUMNS, { sourceId: input.source.id, tab: tab.id });
+      const classOf = (r: number) => {
+        const fill = fills[r];
+        return {
+          fill,
+          fromFill: fill ? CLASS_BY_FILL[fill] : undefined,
+          fromName: parseClassPrefix(tableCell(rows[r], col.Tune)),
+        };
+      };
       let unknownFill = 0;
       let conflicts = 0;
 
@@ -77,9 +100,7 @@ export const kleis: Adapter = {
         const name = tableCell(row, col.Tune);
         if (!carText || !tuner || !name) continue;
 
-        const fill = fills[r];
-        const fromFill = fill ? CLASS_BY_FILL[fill] : undefined;
-        const fromName = parseClassPrefix(name);
+        const { fill, fromFill, fromName } = classOf(r);
         if (!fromFill) unknownFill++;
         if (fromFill && fromName && fromFill !== fromName) conflicts++;
 
@@ -102,7 +123,38 @@ export const kleis: Adapter = {
       if (unknownFill) out.warnings.push(`${unknownFill} rows with an unmapped fill colour`);
       if (conflicts)
         out.warnings.push(`${conflicts} rows where fill colour and tune name disagree`);
+
+      // The mirror (ADR-0037): the table from its header row (the rows above are the sheet's
+      // title and links), every titled column. The class is the fill of column A, as above.
+      try {
+        mirror.push(
+          mirrorTable({
+            id: tab.id,
+            name: sheet.name,
+            url: googleTabUrl(input.source, tab.gid),
+            rows: toTitledWidth(shownRows(sheet), index),
+            headerIndex: index,
+            tunerColumns: ['Tuner'],
+            carColumn: 'Car',
+            rowPerTune: true,
+            rowInfo: (_, i) => {
+              const r = index + 1 + i;
+              const carText = tableCell(rows[r], col.Car);
+              const { fromFill, fromName } = classOf(r);
+              const carClass = fromFill ?? fromName;
+              return {
+                ...(carText ? { car: { text: carText } } : {}),
+                ...(carClass ? { carClass } : {}),
+              };
+            },
+            mapCell: (_, c, row) => keepLines(row[c] ?? ''),
+          }),
+        );
+      } catch (error) {
+        out.warnings.push(`mirror: tab "${sheet.name}" skipped (${(error as Error).message})`);
+      }
     }
+    if (mirror.length) out.mirror = { tabs: mirror };
     return out;
   },
 };

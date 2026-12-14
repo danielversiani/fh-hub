@@ -1,0 +1,192 @@
+---
+import type { Mirror } from '../../pipeline/schema/entities';
+import { localePath, t, type Locale } from '../i18n';
+import Base from '../layouts/Base.astro';
+import { loadSourceStatus } from '../lib/data';
+import { cellText, formatDay, isUrl, linkLabel, mirrorLabel } from '../lib/mirrors';
+import ClassBadge from './ClassBadge.astro';
+import MetaNav from './MetaNav.astro';
+
+/**
+ * A source's tables as the original shows them, translated, with credit and links to the
+ * original (ADR-0037). Same tabs, order, columns and rows; nothing to download.
+ */
+interface Props {
+  locale: Locale;
+  mirror: Mirror;
+}
+
+const { locale, mirror } = Astro.props;
+const label = mirrorLabel(locale, mirror);
+const status = loadSourceStatus().find((s) => s.id === mirror.sourceId);
+const readOn = status?.lastReadOn ?? status?.lastChangedAt?.slice(0, 10);
+const stale = status && status.status !== 'healthy';
+const anchor = (id: string) => `tab-${id}`;
+const HAN = /\p{Script=Han}/u;
+---
+
+<Base
+  locale={locale}
+  path={`/meta/${mirror.sourceId}/`}
+  title={t(locale, 'mirror.title', { name: label })}
+  description={t(locale, 'mirror.seo', { name: label })}
+>
+  <MetaNav locale={locale} current={mirror.sourceId} />
+  <p class="eyebrow text-xs text-muted">{t(locale, 'mirror.eyebrow')}</p>
+  <h1 class="display mt-1 text-4xl sm:text-5xl">{t(locale, 'mirror.title', { name: label })}</h1>
+
+  <div class="mt-4 max-w-3xl rounded-xs border border-border bg-surface p-4 text-sm">
+    <p>
+      {mirror.author
+        ? t(locale, 'mirror.creditAuthor', { author: mirror.author, sheet: mirror.name })
+        : t(locale, 'mirror.creditSheet', { sheet: mirror.name })}
+    </p>
+    <p class="mt-2 text-muted">{t(locale, 'mirror.lead')}</p>
+    <p class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
+      <a
+        href={mirror.url}
+        target="_blank"
+        rel="noopener"
+        class="font-semibold text-accent hover:underline"
+      >
+        {t(locale, 'mirror.open')} ↗
+      </a>
+      {readOn && (
+        <span class="text-muted">
+          {t(locale, 'mirror.readOn', { date: formatDay(locale, readOn) })}
+        </span>
+      )}
+    </p>
+    {stale && <p class="mt-2 text-muted">{t(locale, 'mirror.stale')}</p>}
+  </div>
+
+  {mirror.tabs.length > 1 && (
+    <nav
+      aria-label={t(locale, 'mirror.tabs')}
+      class="sticky-filters mt-6 flex gap-2 overflow-x-auto text-sm"
+    >
+      {mirror.tabs.map((tab) => (
+        <a
+          href={`#${anchor(tab.id)}`}
+          class="shrink-0 whitespace-nowrap rounded-xs border border-border bg-surface px-2.5 py-1 hover:border-accent"
+        >
+          {tab.title[locale]}
+        </a>
+      ))}
+    </nav>
+  )}
+
+  {mirror.tabs.map((tab) => {
+    const width = Math.max(tab.columns.length, ...tab.rows.map((r) => r.cells.length), 1);
+    return (
+      <section
+        id={anchor(tab.id)}
+        class="sticky-target mt-10 [contain-intrinsic-size:auto_1000px] [content-visibility:auto]"
+      >
+        <h2 class="text-xl font-semibold">{tab.title[locale]}</h2>
+        <p class="mt-1 flex flex-wrap gap-x-4 text-xs text-muted">
+          {tab.name && tab.title[locale] !== tab.name && (
+            <span lang={HAN.test(tab.name) ? 'zh' : undefined}>{tab.name}</span>
+          )}
+          {tab.url && (
+            <a href={tab.url} target="_blank" rel="noopener" class="hover:underline">
+              {t(locale, 'mirror.openTab')} ↗
+            </a>
+          )}
+          {tab.stale && <span>{t(locale, 'mirror.tabStale')}</span>}
+          {tab.untranslated > 0 && (
+            <span>{t(locale, 'mirror.untranslated', { count: tab.untranslated })}</span>
+          )}
+        </p>
+        {tab.kind === 'text' ? (
+          <div class="mt-3 max-w-3xl space-y-2 rounded-xs border border-border bg-surface p-4 text-sm">
+            {tab.rows.map((row) => {
+              const cells = row.cells.map((c) => cellText(locale, c)).filter((c) => c !== '');
+              return cells.length ? (
+                <p>
+                  {cells.map((c, i) => (
+                    <>
+                      {i > 0 && <span class="text-muted"> · </span>}
+                      {isUrl(c) ? (
+                        <a
+                          href={c}
+                          target="_blank"
+                          rel="noopener nofollow"
+                          class="text-accent hover:underline"
+                        >
+                          {linkLabel(c)} ↗
+                        </a>
+                      ) : (
+                        c
+                      )}
+                    </>
+                  ))}
+                </p>
+              ) : null;
+            })}
+          </div>
+        ) : (
+          <div class="mt-3 overflow-x-auto rounded-xs border border-border bg-surface">
+            <table class="mirror-table w-full text-left text-sm">
+              {tab.columns.some((c) => cellText(locale, c) !== '') && (
+                <thead class="border-b border-border text-muted">
+                  <tr>
+                    {Array.from({ length: width }, (_, c) => (
+                      <th class="px-3 py-2 align-bottom font-medium">
+                        {cellText(locale, tab.columns[c])}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+              )}
+              <tbody>
+                {tab.rows.map((row) =>
+                  row.heading ? (
+                    <tr class="mirror-heading">
+                      <td colspan={width}>
+                        {row.cells
+                          .map((c) => cellText(locale, c))
+                          .filter((c) => c !== '')
+                          .join(' · ')}
+                      </td>
+                    </tr>
+                  ) : (
+                    <tr>
+                      {Array.from({ length: width }, (_, c) => {
+                        const text = cellText(locale, row.cells[c]);
+                        const tuner = row.tunerIds?.[String(c)];
+                        const isCar = c === tab.carColumn && row.carId;
+                        return (
+                          <td>
+                            {c === 0 && row.carClass && (
+                              <span class="mr-1.5">
+                                <ClassBadge value={row.carClass} />
+                              </span>
+                            )}
+                            {isCar ? (
+                              <a href={localePath(locale, `/cars/${row.carId}/`)}>{text}</a>
+                            ) : tuner ? (
+                              <a href={localePath(locale, `/tuners/${tuner}/`)}>{text}</a>
+                            ) : isUrl(text) ? (
+                              <a href={text} target="_blank" rel="noopener nofollow" class="ext">
+                                {linkLabel(text)} ↗
+                              </a>
+                            ) : (
+                              text
+                            )}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  ),
+                )}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    );
+  })}
+
+  <p class="mt-10 max-w-3xl text-xs text-muted">{t(locale, 'mirror.footer')}</p>
+</Base>

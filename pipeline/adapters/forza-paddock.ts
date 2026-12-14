@@ -1,8 +1,10 @@
 import ExcelJS from 'exceljs';
+import { mirrorTable } from '../lib/mirror';
 import { cell, findHeader, type Table } from '../lib/table';
 import { slugify } from '../lib/text';
 import { parseClass } from '../normalize/fields';
-import { emptyOutput, requireTab, type Adapter } from './types';
+import { keepLines, shownRows, toTitledWidth } from '../lib/xlsx';
+import { emptyOutput, requireTab, type Adapter, type CarRef, type RawMirrorTab } from './types';
 
 const COLUMNS = [
   'Manufacturer',
@@ -44,7 +46,9 @@ export function splitYear(model: string): { year?: number; model: string } {
   return { year, model: m[2]! };
 }
 
-async function readTabs(bytes: Buffer): Promise<{ name: string; rows: Table }[]> {
+async function readTabs(
+  bytes: Buffer,
+): Promise<{ name: string; rows: Table; sheet: ExcelJS.Worksheet }[]> {
   const workbook = new ExcelJS.Workbook();
   await workbook.xlsx.load(bytes as unknown as ArrayBuffer);
   return workbook.worksheets
@@ -61,7 +65,7 @@ async function readTabs(bytes: Buffer): Promise<{ name: string; rows: Table }[]>
           }),
         );
       }
-      return { name: sheet.name, rows };
+      return { name: sheet.name, rows, sheet };
     });
 }
 
@@ -76,14 +80,17 @@ export const forzaPaddock: Adapter = {
   id: 'forza-paddock',
   async parse(input) {
     const out = emptyOutput();
+    const mirror: RawMirrorTab[] = [];
     for (const tab of input.source.tabs) {
       const { bytes } = requireTab(input, tab.id, 'workbook');
-      for (const { name: sheet, rows } of await readTabs(bytes)) {
+      for (const { name: sheet, rows, sheet: worksheet } of await readTabs(bytes)) {
         const [, cls, surface] = TAB.exec(sheet)!;
         const { index, col } = findHeader(rows, COLUMNS, {
           sourceId: input.source.id,
           tab: sheet,
         });
+        /** Row index → car of the rows that went live as tunes. */
+        const live = new Map<number, CarRef>();
         rows.slice(index + 1).forEach((row, offset) => {
           const make = cell(row, col.Manufacturer);
           const { year, model } = splitYear(cell(row, col['Model/Car']));
@@ -92,10 +99,12 @@ export const forzaPaddock: Adapter = {
           const createdAt = parseSheetDate(cell(row, col['Date Created']));
           const difficulty = cell(row, col.Difficulty);
           if (!make || !model || !tuner || !name || !createdAt || !difficulty) return;
+          const car: CarRef = { text: `${year ?? ''} ${make} ${model}`.trim(), year, make, model };
+          live.set(index + 1 + offset, car);
           out.tunes.push({
             tab: slugify(sheet),
             row: index + offset + 2,
-            car: { text: `${year ?? ''} ${make} ${model}`.trim(), year, make, model },
+            car,
             tuner,
             name,
             carClass: parseClass(cls) ?? null,
@@ -109,8 +118,35 @@ export const forzaPaddock: Adapter = {
             raw: Object.fromEntries(COLUMNS.map((c) => [c, cell(row, col[c])])),
           });
         });
+
+        // The mirror (ADR-0037): the table from its header row (the rows above are the sheet's
+        // banner), every titled column. Only the rows that went live: the others are unfinished
+        // (no date or difficulty yet, the owner's rule above). Dates as the sheet shows them; the
+        // locale short date is day-first, like the rest of the sheet.
+        try {
+          const shown = toTitledWidth(shownRows(worksheet, { shortDate: 'dd/mm/yyyy' }), index);
+          mirror.push(
+            mirrorTable({
+              id: slugify(sheet),
+              name: sheet,
+              rows: shown.map((row, r) => (r <= index || live.has(r) ? row : [])),
+              headerIndex: index,
+              tunerColumns: ['Tuner'],
+              carColumn: 'Model/Car',
+              rowPerTune: true,
+              rowInfo: (_, i) => {
+                const car = live.get(index + 1 + i);
+                return car ? { car: { ...car } } : undefined;
+              },
+              mapCell: (_, c, row) => keepLines(row[c] ?? ''),
+            }),
+          );
+        } catch (error) {
+          out.warnings.push(`mirror: tab "${sheet}" skipped (${(error as Error).message})`);
+        }
       }
     }
+    if (mirror.length) out.mirror = { tabs: mirror };
     return out;
   },
 };

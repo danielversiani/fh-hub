@@ -1,0 +1,47 @@
+---
+import { localePath, t, type Locale } from '../i18n';
+import { loadMirrors } from '../lib/data';
+import { mirrorLabel } from '../lib/mirrors';
+
+/**
+ * The Meta section's submenu (ADR-0037): the site's ranking by class and surface, then one entry
+ * per source table mirrored on the site.
+ */
+interface Props {
+  locale: Locale;
+  /** `meta` for the ranking page, or the source id of the mirror being shown. */
+  current: string;
+}
+
+const { locale, current } = Astro.props;
+const entries = [
+  { id: 'meta', href: '/meta/', label: t(locale, 'meta.title') },
+  ...loadMirrors()
+    .map((m) => ({ id: m.sourceId, href: `/meta/${m.sourceId}/`, label: mirrorLabel(locale, m) }))
+    .sort((a, b) => a.label.localeCompare(b.label, locale)),
+];
+---
+
+{entries.length > 1 && (
+  <nav aria-label={t(locale, 'mirror.nav')} class="mb-6 text-sm">
+    <p class="eyebrow text-xs text-muted">{t(locale, 'mirror.nav')}</p>
+    <ul class="mt-2 flex gap-2 overflow-x-auto pb-1">
+      {entries.map((e) => (
+        <li class="shrink-0">
+          <a
+            href={localePath(locale, e.href)}
+            aria-current={e.id === current ? 'page' : undefined}
+            class:list={[
+              'block whitespace-nowrap rounded-xs border px-2.5 py-1',
+              e.id === current
+                ? 'border-accent text-text'
+                : 'border-border bg-surface text-muted hover:border-accent hover:text-text',
+            ]}
+          >
+            {e.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}

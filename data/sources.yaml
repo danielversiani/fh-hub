@@ -110,7 +110,9 @@ sources:
     adapter: noa-miyako
     tabs:
       - { id: workbook, role: meta }
-    permission: public
+    # Noa Miyako allowed the use of the table on condition that the source is credited
+    # (reported by the owner on 2026-12-14; date and channel not recorded).
+    permission: granted
     active: true
     weight: 0.9
     notes: 'Sheet 地平线6线上车辆调校推荐. Meta tiers per class × surface. Undocumented QQ API (lib/qq-sheet.ts). No share codes.'
@@ -187,7 +189,10 @@ sources:
     adapter: k1z-gray
     tabs:
       - { id: fh6-tunes, role: tunes, gid: '1914811100' }
-    permission: public
+    # K1Z Gray allowed the use of the sheet some time before 2026-12-14, on Discord, in an open
+    # chat on the Wrong Hand Drive server, together with the other tuners who allowed it (per the
+    # owner, 2026-12-14; no exact date, which he says does not matter).
+    permission: granted
     active: true
     weight: 0.7
 
@@ -250,6 +255,7 @@ sources:
     adapter: attax-johnson
     tabs:
       - { id: horizon-6, role: list, gid: '1371665614' }
+    # Not expressly authorised; the owner believes the author does not mind (2026-12-14).
     permission: public
     active: true
     weight: 0.8
@@ -267,6 +273,7 @@ sources:
       - { id: a700, role: laptimes, gid: '1109128970', carClass: A }
       - { id: s1-800, role: laptimes, gid: '1623307181', carClass: S1 }
       - { id: s2-900, role: laptimes, gid: '630549251', carClass: S2 }
+    # Not expressly authorised; the owner believes the author does not mind (2026-12-14).
     permission: public
     active: true
     weight: 0.8
@@ -281,6 +288,8 @@ sources:
     adapter: whd-url
     tabs:
       - { id: cars-tracks, role: custom-event, gid: '0' }
-    permission: public
+    # Wrong Hand Drive allowed the use of the sheet expressly, by message, before 2026-12-14
+    # (per the owner, 2026-12-14; no exact date given).
+    permission: granted
     active: true
     weight: 0.6

@@ -25,6 +25,7 @@ import { TunerRegistry, type TunerIdentity } from '../normalize/tuners';
 import { magnitude } from './highlights';
 import { placeEventPicks, type ResolvedPick } from './event-picks';
 import { buildBackupWeeks } from './playlist-backups';
+import { buildMirrors } from './mirrors';
 import { CAR_CLASSES, Drivetrain, Rarity, Surface } from '../schema/enums';
 import type {
   BrainAfkRule,
@@ -36,6 +37,7 @@ import type {
   LapTime,
   MetaRanking,
   EventPick,
+  Mirror,
   PlaylistEvent,
   RivalsPick,
   ListEntry,
@@ -86,6 +88,8 @@ export interface Dataset {
   events: PlaylistEvent[];
   /** Community picks per playlist event (LogikJ, Noa Miyako…, ADR-0020). */
   eventPicks: EventPick[];
+  /** Each source's tables as the original shows them, translated (ADR-0037). */
+  mirrors: Mirror[];
   review: ReviewItem[];
 }
 
@@ -755,6 +759,26 @@ export function buildDataset(results: readonly SourceResult[], manual: ManualDat
     }))
     .sort((a, b) => a.id.localeCompare(b.id));
 
+  // --- mirror pages (ADR-0037) ---------------------------------------------------------------
+  // Only tuners with a page (one with tunes) get a link.
+  const tunerIds = new Set(tunerList.filter((t) => t.tuneCount > 0).map((t) => t.id));
+  const mirrors = buildMirrors(ordered, {
+    translations: manual.translations,
+    trackAliases: manual.trackAliases,
+    labels: manual.mirrorLabels,
+    optOut: manual.optOut,
+    tunerAliases: manual.tunerAliases,
+    resolveCar: (car) => {
+      const resolution = resolver.resolve(car);
+      return resolution.ok ? resolution.carId : undefined;
+    },
+    tunerId: (name) => {
+      const id = registry.identify(name)?.id;
+      return id && tunerIds.has(id) ? id : undefined;
+    },
+    untranslated: (sourceId, text) => review.add('untranslated-text', sourceId, text),
+  });
+
   return {
     cars,
     tuners: tunerList,
@@ -772,6 +796,7 @@ export function buildDataset(results: readonly SourceResult[], manual: ManualDat
     seasons,
     events,
     eventPicks,
+    mirrors,
     review: review.list(),
   };
 }

@@ -4,6 +4,23 @@
 > Política de uso: [ADR-0016](adr/0016-fontes-publicas-com-opcao-de-saida.md). Arquitetura de ingestão: [ADR-0005](adr/0005-pipeline-adaptadores.md).
 > Estrutura das colunas observada nesta data. Se uma fonte mudar, atualize esta ficha **no mesmo PR** do adaptador.
 
+## Espelhos das tabelas
+
+Desde 2026-12-14, cada fonte publicável cuja tabela o site lê tem uma página de espelho em `/meta/<id>/`: as abas que o site lê, na ordem do original, com todas as colunas e linhas, traduzidas, com crédito e link para o original ([ADR-0037](adr/0037-espelho-das-tabelas-das-fontes.md)). O adaptador entrega as tabelas em `AdapterOutput.mirror` (ajudantes em `pipeline/lib/mirror.ts`); o build (`pipeline/build/mirrors.ts`) traduz pela memória de tradução, tira os tunadores do opt-out e liga carros e tunadores; o resultado vai para `data/generated/mirrors/<id>.json`. Os títulos de coluna e os nomes de aba ficam em `data/manual/mirror-labels.yaml`. Fora dos espelhos: forza.net, Forza Wiki, `fhstats` e `gbr-ozzy`. Quando o layout de uma aba muda e o adaptador não a reconhece, a aba continua com a última leitura boa (marcada `stale`, com aviso na página) e o resto da fonte segue normal; o resto dos dados da fonte não muda. O opt-out vale em tudo: linhas, células, linhas dentro de células, títulos de coluna, nomes de aba e as contas da equipe na Apresentação de Noa Miyako (as regras estão no ADR-0037, item 8).
+
+O que cada espelho mostra (além das regras gerais):
+- **`noa-miyako`:** as 17 abas da pasta, na ordem dela, cada uma com o link da própria aba no QQ Docs. A única fonte em chinês: as células passam pela memória de tradução (com modelos como `S{n}赛季加强 {text}`); o que ainda não tem tradução fica oculto e a aba diz quantas células faltam. Nomes de marca em chinês viram o nome em inglês (lista própria do espelho, `MIRROR_MAKES` em `noa-season.ts`). Na Apresentação, os botões de atalho para as abas ficam de fora; a lista da equipe fica, com os links de perfil como crédito. Na Temporada, cada semana vira um título; as linhas de recompensa de progresso viram uma linha por par pontos/carro; as imagens de local (canal do QQ) não são copiadas: o texto manda ver no original. As abas de classe guardam as linhas 未知 (ainda sem nota) e as linhas de continuação, como no original.
+- As outras fontes escrevem em inglês e aparecem como escritas (só os títulos de coluna e de aba ganham nome em português); texto em chinês ou japonês nelas é nome (de pintura, de gamertag) e fica como está.
+- **`kleis`:** a aba FH6 a partir do cabeçalho (o título e os links de cima ficam de fora), com a classe de cada linha tirada da cor da coluna A, como nas tunes.
+- **`forza-paddock`:** cada aba "<classe> <PI> - <piso>" da nossa planilha, só com as linhas que já entraram no site (as sem data de criação ou dificuldade ainda não estão prontas, [ADR-0020](adr/0020-recomendacoes-do-forza-paddock.md)). O xlsx não traz o link de cada aba, então o link vai para a planilha.
+- **`logikj-playlist`:** só as abas de semana que LogikJ deixa visíveis (as antigas, escondidas por ele, continuam alimentando a playlist reserva, mas não aparecem no espelho). Células de evento mescladas aparecem uma vez, na primeira linha do bloco; as notas que atravessam a tabela viram títulos.
+- **`logikj`:** a aba "Online Racing Tune Picks", do cabeçalho até a última coluna com título; ficam de fora a frase de abertura, a coluna de link à direita e as linhas-modelo vazias do fim.
+- **`k1z-gray`:** a aba inteira, como está.
+- **`rivals-meta`:** a grade pista × classe de cada aba (asfalto, terra, cross country). Ficam de fora a lista de carros de DLC da coluna Z, a nota "Work in progress", as subtabelas de tunes por classe e o texto "How are the cars selected?", que têm outro layout. Os carros da grade ainda não têm link.
+- **`attax-johnson`:** a aba inteira; uma célula pode listar várias tunes, uma por linha, e as quebras de linha ficam.
+- **`letzelu-shirakawa`:** as três abas de voltas (A, S1, S2), com o tier mesclado só na primeira linha de cada faixa, como no original; `Driver` conta como coluna de tunador para o opt-out.
+- **`whd-url`:** os pacotes de carros (cada pacote vira um título) e a lista de rotas; ficam de fora os links de Discord e Twitch do rodapé.
+
 ## Resumo
 
 | ID | Fonte | Tipo | Conteúdo | Leitura automática | Autorização | No pipeline |
@@ -20,10 +37,10 @@
 | `kleis` | Forza Tune & Design Sheet by kleis | `.xlsx` no Drive | ~3.000 tunes, 562 carros, 194 tunadores, **sem códigos** | ✅ xlsx | granted | ✅ Fase 0 |
 | `forza-paddock` | Forza Paddock Tune Recommendations (planilha do dono) | Google Sheets (.xlsx) | Tunes recomendadas pelo próprio site, por classe × piso, com dificuldade de 6 níveis | ✅ exportação .xlsx | granted | ✅ selo "Recomendada pelo Forza Paddock" |
 | `logikj-playlist` | LogikJ's FH6 Tune Sheet, abas "Series <n> <estação>" | Google Sheets (.xlsx) | Carros e tunes recomendados por evento da Playlist; os eventos da semana servem de reserva ([ADR-0027](adr/0027-reservas-da-playlist.md)) | ✅ exportação .xlsx | granted | ✅ Playlist |
-| `k1z-gray` | My Fh6 Tunes (K1Z Gray) | Google Sheets | 78 tunes S2/S1 com código | ✅ exportação CSV | public | ✅ Fase 0 |
+| `k1z-gray` | My Fh6 Tunes (K1Z Gray) | Google Sheets | 78 tunes S2/S1 com código | ✅ exportação CSV | granted | ✅ Fase 0 |
 | `letzelu-shirakawa` | Letz' Shirakawa Tune & Hotlap Sheet | Google Sheets | Tempos de volta A/S1/S2 com tier | ✅ exportação CSV | public | ✅ Fase 0 |
-| `whd-url` | Underground Racing League (Wrong Hand Drive) | Google Sheets | Série da comunidade: ~60 carros com tune e pintura, mais rotas de evento | ✅ exportação CSV | public | ✅ Fase 0 |
-| `noa-miyako` | Noa Miyako, "地平线6线上车辆调校推荐" | QQ Docs | Tiers de meta por classe × piso (~800 carros) | ⚠️ API interna (protobuf) | public | ✅ Fase 1 |
+| `whd-url` | Underground Racing League (Wrong Hand Drive) | Google Sheets | Série da comunidade: ~60 carros com tune e pintura, mais rotas de evento | ✅ exportação CSV | granted | ✅ Fase 0 |
+| `noa-miyako` | Noa Miyako, "地平线6线上车辆调校推荐" | QQ Docs | Tiers de meta por classe × piso (~800 carros) | ⚠️ API interna (protobuf) | granted (com a condição de citar a fonte) | ✅ Fase 1 |
 | `forza-playlist` | forza.net/fh6playlists | JSON oficial | Festival Playlist completa (604 linhas) | ✅ `_payload.json` | not-required | ✅ Fase 1 |
 | `forza-series` | forza.net/news, artigo da série mais nova | JSON oficial | Nome da série e datas de cada estação, reserva enquanto a tabela da playlist atrasa ([ADR-0027](adr/0027-reservas-da-playlist.md)) | ✅ `_payload.json` | not-required | ✅ Playlist (reserva) |
 | `base-events` | Levantamento próprio | YAML manual | Eventos-base do mapa | Manual | not-required | Fase 2 |
@@ -123,6 +140,7 @@ fhstats não é planilha: a amostra guarda os dados já extraídos da página (`
 - **Planilhas ligadas** (candidatas futuras): Johnson Racing, JSR Chronic, Dumbo's Garage, Fenrir, snosaes, World Records, ZVTCJAU, PTW Club.
 
 ### `attax-johnson`: lista de tunes de aTTaX Johnson
+- **Autorização:** `public` ([ADR-0016](adr/0016-fontes-publicas-com-opcao-de-saida.md)). aTTaX Johnson não autorizou expressamente; o dono entende que ele não se importa (2026-12-14).
 - **URL:** planilha `1F3xqy6yodUmnuua08YU-fet4KDDoIbaoNZRiZ9U8yxk`, aba "Horizon 6" (gid 1371665614).
 - **Colunas:** *CLASS, CAR, MADE FOR, CREATOR, Share Code*. Uma célula pode ter várias tunes, uma por linha; as colunas se correspondem linha a linha.
 - **Adaptador:** `pipeline/adapters/attax-johnson.ts`.
@@ -146,6 +164,8 @@ fhstats não é planilha: a amostra guarda os dados já extraídos da página (`
 
 ### `noa-miyako`: tabela de meta de Noa Miyako
 
+**Autorização:** Noa Miyako autorizou o uso da tabela, com a condição de que a fonte seja citada. Informado pelo dono em 2026-12-14; a data e o canal da autorização não foram registrados. Por isso a fonte é `granted` (antes, `public`), e toda página que mostra dados dela leva o crédito e o link para a planilha ([ADR-0037](adr/0037-espelho-das-tabelas-das-fontes.md), espelhos das tabelas).
+
 **Recomendações por evento (2026-11-14, [ADR-0020](adr/0020-recomendacoes-do-forza-paddock.md)):** a aba "季节赛 每周更新" traz, para cada semana ("系列赛7 城市生活 秋季" = série 7, outono), o carro e a tune recomendados para cada evento: tipo (coluna A), nome em chinês (C), carro com a marca em chinês (E) e "调校师: <tunador> 调校代码: <código>" (I). As marcas são traduzidas por `ZH_MAKES` em `pipeline/adapters/noa-season.ts`; o evento é encontrado pela semana, pelo tipo e pelo carro elegível.
 
 > **Observações em chinês:** aparecem traduzidas pela memória de tradução (`data/manual/translations.yaml`, [ADR-0014](adr/0014-traducao-dos-textos-das-fontes.md)). Os tempos citados ("白川1:04.3") viram selos "1:04.3 · Shirakawa" (`data/manual/track-aliases.yaml`).
@@ -166,6 +186,7 @@ fhstats não é planilha: a amostra guarda os dados já extraídos da página (`
   - lista de abas: mutação 1;
   - células: mutação 18, com dois *pools* de texto e células `{linha, coluna, tipo, índice}`. O tipo 4 usa o *pool* de texto simples; o tipo 6 usa o *pool* de texto formatado, cujos itens são trechos com estilo (cor, negrito), e o texto é a junção dos trechos (decifrado em 2026-11-22).
 - **Colunas** de cada aba de classe × piso: 竞争力 (tier), 制造商 (marca, "Toyota 丰田"), 车辆型号 (modelo com ano), 驱动 (tração), 难度 (dificuldade), 轮胎 (pneus), 定位 (perfil), 调校师 (tunador, em duas colunas), 备注 (notas, em geral um tempo em Shirakawa) e 获取方式 (como obter). Cada carro ocupa uma linha mais linhas de continuação com outros tunadores.
+- **Títulos bilíngues (desde 2026-12-07):** em todas as abas, alguns títulos de coluna ganharam o inglês depois do chinês ("制造商 Manufacturer", "车辆型号 Model", "调校师 Tuner"). O leitor exigia o título exato, não achava o cabeçalho e marcava a fonte como degradada em toda sincronização: de 2026-12-07 a 2026-12-14 o site ficou com a cópia de 2026-12-07 (por isso faltavam, por exemplo, o NISMO 400R e o McLaren Sabre em algumas classes). Desde 2026-12-14, `findHeader` (`pipeline/lib/table.ts`) aceita, com a opção `englishGloss`, um título em chinês seguido de uma tradução em inglês (`withoutEnglishGloss`); o adaptador da Noa liga essa opção. Os títulos só em chinês continuam valendo. A amostra de testes (`pipeline/__fixtures__/noa-miyako/`) foi renovada com os títulos novos e inclui a aba 新车调校速递.
 - **Sem share codes:** a tabela indica *quem* tunou; o jogador busca o gamertag no jogo. No nosso modelo, ela vira `MetaRanking` com `tunerIds`.
 - **Mapeamentos de termos em chinês** (em `normalize/fields.ts`):
   - pneus: 越野胎 off-road, 拉力胎 rally, 半热熔 semi-slick, 全热熔 slick, 赛用热熔 super slick (inferido), 复古白胎 vintage;
@@ -209,17 +230,20 @@ fhstats não é planilha: a amostra guarda os dados já extraídos da página (`
 - **Valor:** é a maior cobertura de carros e uma curadoria ("testados pelos melhores jogadores"), o que conta como sinal de recomendação.
 
 ### `k1z-gray`: My Fh6 Tunes
+- **Autorização:** K1Z Gray autorizou o uso da planilha antes de 2026-12-14, segundo o dono: pelo Discord, num chat aberto do servidor da Wrong Hand Drive, junto com os outros tunadores que autorizaram. Não há data exata, e o dono diz que ela não importa. Por isso a fonte é `granted` (antes, `public`).
 - **URL:** https://docs.google.com/spreadsheets/d/1p3azjYqyL2OMD9Ksja_f4jTAhJD5tdRdF7nIT_umshQ, aba `FH6 Tunes` (gid 1914811100).
 - **Colunas:** *Year, Make, Model, Tune Name, Class, Drivetrain, Engine, Build, Tires, Road Surface, Share Code* (sem espaços). Tabela limpa; a mais fácil.
 - Foi aqui que o problema do gviz apareceu: as colunas *Year* e *Share Code* são numéricas, e o gviz apagava os cabeçalhos delas. A exportação CSV resolve.
 
 ### `letzelu-shirakawa`: Letz' Shirakawa Tune & Hotlap Sheet
+- **Autorização:** `public` ([ADR-0016](adr/0016-fontes-publicas-com-opcao-de-saida.md)). LetzeLU não autorizou expressamente; o dono entende que ele não se importa (2026-12-14).
 - **URL:** https://docs.google.com/spreadsheets/d/12aoTNk0ROKqX3EYMY8PAoa8ZUivMMtI4uI-ndEg9CtY
 - **Abas:** `Table Info` (0), `A700` (1109128970), `S1 800` (1623307181), `S2 900` (630549251).
 - **Colunas:** *Tier* (célula mesclada, ex.: `Meta < 59.5`, `Offmeta < 49.0`; preencher para baixo), *Car* (nomes informais, sem ano), *Laptime, Driver, Tune* (tunador), *Build, Difficulty, Tires, Drivetrain, Engine, Aero, Tune Name, Notes*. Sem share code.
 - **Valor:** dado objetivo de desempenho (tempo de volta em Shirakawa) para a nota.
 
 ### `whd-url`: Underground Racing League Released Cars
+- **Autorização:** a Wrong Hand Drive autorizou expressamente o uso da planilha, por mensagem, antes de 2026-12-14, segundo o dono (sem data exata). Por isso a fonte é `granted` (antes, `public`). Há planos de colaboração (uma seção do site com os eventos personalizados da WHD), ainda não começados.
 - **URL:** https://docs.google.com/spreadsheets/d/1J3rtv_BkLO8WDJqT0S6wJtXwmJANLuOTH1qpqn0MWJI. Abas `Cars/Tracks` (0) e `Introduction` (898987653).
 - **Colunas:** personagem (ex.: `Rachel`, `Eddie`), carro (informal: `BMW M3 '08`), código de tune, código de pintura (às vezes texto, como `Paint Black`), PI, Adj. Aero, tração, tunado por. Usado no módulo M13 (eventos da comunidade).
 - Os carros vêm em "packs". Cada pack começa numa linha com o título do pack e os rótulos *Adj. Aero / Drivetrain / Tuned By*.

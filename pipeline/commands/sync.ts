@@ -1,5 +1,6 @@
 import { getAdapter } from '../adapters';
 import { countRecords, withDefaults, type AdapterOutput, type TabPayload } from '../adapters/types';
+import { withLastGoodTabs } from '../lib/mirror';
 import { appendChangelog, diffDataset } from '../build/changelog';
 import { highlightsFromChanges, mergeHighlights, readChangelog } from '../build/highlights';
 import { buildDataset, datasetStats, type SourceResult } from '../build/dataset';
@@ -143,6 +144,13 @@ export async function sync(options: SyncOptions): Promise<{ ok: boolean }> {
           previous ? withDefaults(previous.output) : undefined,
         ),
       );
+      // A tab whose mirror failed this time keeps its last good read (ADR-0037).
+      const mirror = withLastGoodTabs(
+        output.mirror,
+        previous ? withDefaults(previous.output).mirror : undefined,
+        output.warnings,
+      );
+      if (mirror) output.mirror = mirror;
       const records = countRecords(output);
       if (records === 0) throw new Error(`[${source.id}] adapter returned no records`);
       if (previous && !options.acceptDrop && records < previous.records * DROP_LIMIT) {
@@ -159,6 +167,12 @@ export async function sync(options: SyncOptions): Promise<{ ok: boolean }> {
         records,
         usedSnapshot: false,
         lastChangedAt: changed ? now : (previousStatus?.lastChangedAt ?? now),
+        // Only a real read counts: an offline run reuses files that may be days old.
+        ...(options.mode === 'live'
+          ? { lastReadOn: now.slice(0, 10) }
+          : previousStatus?.lastReadOn
+            ? { lastReadOn: previousStatus.lastReadOn }
+            : {}),
       });
       log(`✓ ${source.id}: ${records} records`);
       for (const w of output.warnings) warn(source.id, w);
@@ -178,6 +192,7 @@ export async function sync(options: SyncOptions): Promise<{ ok: boolean }> {
         usedSnapshot: Boolean(previous),
         error: message,
         lastChangedAt: previousStatus?.lastChangedAt,
+        lastReadOn: previousStatus?.lastReadOn ?? previousStatus?.lastChangedAt?.slice(0, 10),
       });
     }
   }
