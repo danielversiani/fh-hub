@@ -20,6 +20,8 @@ export interface ManualData {
   trackAliases: Record<string, string>;
   /** Source text → its translation (ADR-0014). */
   translations: Record<string, Localized>;
+  /** Column titles and tab names of the mirrored tables → their names on the site (ADR-0037). */
+  mirrorLabels: Record<string, Localized>;
   /** Tuner id → the surface they specialise in, used when a tune gives no surface hint. */
   tunerSurfaces: Record<string, string>;
   /** Festival Playlist challenge text (English) → Portuguese. */
@@ -94,6 +96,9 @@ export function loadManual(dir = paths.manual): ManualData {
       : [],
     translations: fs.existsSync(path.join(dir, 'translations.yaml'))
       ? TranslationFile.parse(readYaml(path.join(dir, 'translations.yaml')))
+      : {},
+    mirrorLabels: fs.existsSync(path.join(dir, 'mirror-labels.yaml'))
+      ? TranslationFile.parse(readYaml(path.join(dir, 'mirror-labels.yaml')))
       : {},
   };
 }

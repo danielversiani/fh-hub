@@ -173,13 +173,14 @@ Se existir enriquecimento da IA válido para a semana (`data/curation/weekly/<se
 - A saída é **determinística** (chaves ordenadas, ordem estável, `generatedAt` só muda quando o conteúdo muda) para que os diffs do Git sejam legíveis e o histórico sirva de auditoria.
 - Sem mudança → sem commit.
 - Com mudança → commit do bot: `chore(data): sync <data> UTC`.
+- **Espelhos das tabelas** (`build/mirrors.ts`, [ADR-0037](adr/0037-espelho-das-tabelas-das-fontes.md)): cada adaptador pode entregar as tabelas como o original as mostra (`AdapterOutput.mirror`, guardadas no snapshot como o resto); o build traduz (memória de tradução, com modelos `{nome}`), tira o opt-out, liga carros e tunadores e grava `mirrors/<fonte>.json`. A data da última leitura boa de cada fonte fica em `sources-status.json` (`lastReadOn`, um dia, para não gerar commits a cada sync).
 - **Changelog de dados** (`build/changelog.ts`): antes de gravar, o sync compara o dataset novo com o que está em disco (tunes adicionados/removidos; meta adicionado/removido/subiu/caiu) e acrescenta as mudanças em `changelog/<AAAA-MM>.json`. Sem dados anteriores, não há base de comparação e nada é registrado.
 
 ## 4. Site
 
 - **Astro** gera HTML estático; interatividade só onde precisa (filtros, busca, botão de copiar) via *islands* em Preact ([ADR-0003](adr/0003-astro-typescript.md)).
 - **Rotas:** PT-BR na raiz (`/carros/...`), EN em `/en/...` ([ADR-0007](adr/0007-i18n.md)).
-- **Páginas geradas por dado:** uma por carro, tunador, evento da playlist e evento-base.
+- **Páginas geradas por dado:** uma por carro, tunador, evento da playlist e evento-base, e um espelho por tabela de fonte (`/meta/<fonte>/`, com o submenu "Tabelas" na Meta).
 - **Busca:** índice JSON enxuto carregado sob demanda para os tunes; Pagefind para o conteúdo editorial.
 - **Conteúdo editorial:** coleções do Astro em `src/content/` com frontmatter validado (título, categoria, `lastVerified`, fontes, status da tradução).
 

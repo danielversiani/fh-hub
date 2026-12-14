@@ -1,17 +1,23 @@
 import ExcelJS from 'exceljs';
-import { cleanText } from '../lib/text';
+import { mirrorTable } from '../lib/mirror';
+import { cleanText, slugify } from '../lib/text';
 import { cell, findHeader, type Table } from '../lib/table';
 import { parseTarget } from '../normalize/requirement';
+import { keepLines, shownRows, toTitledWidth } from '../lib/xlsx';
 import {
   emptyOutput,
   requireTab,
   type Adapter,
+  type CarRef,
   type EventPickKind,
   type RawBackupEvent,
   type RawEventPick,
+  type RawMirrorRow,
+  type RawMirrorTab,
 } from './types';
 
 const COLUMNS = ['Event', 'Year', 'Make', 'Model', 'Tuner', 'Tune Name', 'Share Code'] as const;
+type Column = (typeof COLUMNS)[number];
 
 /**
  * "Series 7 Autumn/Fall", "Series 7 Winter WIP": one tab per playlist week. The .xlsx export
@@ -170,8 +176,74 @@ async function readTabs(bytes: Buffer) {
         const row = sheet.getRow(r);
         rows.push(Array.from({ length: 20 }, (_, i) => cellText(row.getCell(i + 1))));
       }
-      return { name: sheet.name, rows };
+      return { name: sheet.name, rows, sheet };
     });
+}
+
+/** The car of a row (Year, Make, Model), when it names one. */
+function carOf(row: readonly string[], col: Record<Column, number>): CarRef | undefined {
+  const make = cell(row, col.Make);
+  // Chassis codes in brackets ("IMPREZA WRX STI (GR)") are not in the official names.
+  const model = cell(row, col.Model)
+    .replace(/\s*\((?:(?:Mk|Typ)\s*)?(?:[A-Za-z0-9.]{1,6}|'\d{2})\)\s*$/, '')
+    .trim();
+  const year = cell(row, col.Year);
+  if (!make || !model) return undefined;
+  return {
+    text: `${year} ${make} ${model}`.trim(),
+    year: /^\d{4}$/.test(year) ? Number(year) : undefined,
+    make,
+    model,
+  };
+}
+
+/** A row whose only text is one cell merged across the next ones: a note over the table. */
+function spansTable(sheet: ExcelJS.Worksheet, index: number, row: readonly string[]): boolean {
+  const filled = row.flatMap((_, c) => (cell(row, c) ? [c] : []));
+  if (filled.length !== 1) return false;
+  const cells = sheet.getRow(index + 1);
+  return cells.getCell(filled[0]! + 2).isMergedTo(cells.getCell(filled[0]! + 1));
+}
+
+/**
+ * The mirror of a week tab (ADR-0037): the event table from its header row, every titled
+ * column, rows in order. Event and restriction cells are merged down their block, so they show
+ * on the block's first row only, as in the sheet. A note merged across the table, and the title
+ * above it ("WORK IN PROGRESS - NOT FINAL"), are headings.
+ */
+function mirrorWeek(
+  sheet: ExcelJS.Worksheet,
+  id: string,
+  headerIndex: number,
+  cars: ReadonlyMap<number, CarRef>,
+): RawMirrorTab {
+  const shown = toTitledWidth(shownRows(sheet), headerIndex);
+  const tab = mirrorTable({
+    id,
+    // The .xlsx export drops the "/" of "Autumn/Fall" from tab names.
+    name: sheet.name.replace(/AutumnFall/i, 'Autumn/Fall'),
+    rows: shown,
+    headerIndex,
+    tunerColumns: ['Tuner'],
+    carColumn: 'Model',
+    rowPerTune: true,
+    // Event and restrictions are merged over the event's rows and shown on the first one only.
+    blockColumns: ['Event', 'Restrictions / Car Type'],
+    isHeading: (row, i) => spansTable(sheet, headerIndex + 1 + i, row),
+    rowInfo: (row, i) => {
+      // A note merged across the table fills Make and Model too, as the adapter reads it.
+      const car = cars.get(headerIndex + 1 + i);
+      return car && !spansTable(sheet, headerIndex + 1 + i, row) ? { car: { ...car } } : undefined;
+    },
+    mapCell: (_, c, row) => keepLines(row[c] ?? ''),
+  });
+  // A merge copied cell by cell (as in the test fixtures) repeats its text: once is enough.
+  const titles: RawMirrorRow[] = shown.slice(0, headerIndex).flatMap((row, r) => {
+    const text = [...new Set(row.map(keepLines).filter(Boolean))].join(' · ');
+    if (!text) return [];
+    return [{ row: r + 1, cells: tab.columns.map((_, c) => (c === 0 ? text : '')), heading: true }];
+  });
+  return { ...tab, rows: [...titles, ...tab.rows] };
 }
 
 /**
@@ -185,13 +257,15 @@ export const logikjPlaylist: Adapter = {
     // The week's events, for a week the official table does not have yet (ADR-0027). One tab
     // per week: a final tab wins over its "WIP" draft.
     const weeks = new Map<string, { wip: boolean; events: RawBackupEvent[] }>();
+    // Every week tab read, in the workbook's order, for the mirror page (ADR-0037).
+    const mirror: RawMirrorTab[] = [];
     for (const tab of input.source.tabs) {
       const { bytes } = requireTab(input, tab.id, 'workbook');
-      for (const { name: sheet, rows } of await readTabs(bytes)) {
+      for (const { name: sheet, rows, sheet: worksheet } of await readTabs(bytes)) {
         const [, series, seasonText] = TAB.exec(sheet)!;
         const season = SEASONS[seasonText!.toLowerCase()]!;
         // Old weeks used other layouts: skipped with a warning instead of failing the source.
-        let header: { index: number; col: Record<(typeof COLUMNS)[number], number> };
+        let header: { index: number; col: Record<Column, number> };
         try {
           header = findHeader(rows, COLUMNS, { sourceId: input.source.id, tab: sheet });
         } catch {
@@ -207,6 +281,8 @@ export const logikjPlaylist: Adapter = {
         const known = weeks.get(week);
         const keepEvents = !known || (known.wip && !wip);
         const events: RawBackupEvent[] = [];
+        /** Row index → car, for every row that names one. */
+        const cars = new Map<number, CarRef>();
         let event: EventCell | undefined;
         let eventText = '';
         rows.slice(index + 1).forEach((row, offset) => {
@@ -230,13 +306,9 @@ export const logikjPlaylist: Adapter = {
               });
             }
           }
-          const make = cell(row, col.Make);
-          // Chassis codes in brackets ("IMPREZA WRX STI (GR)") are not in the official names.
-          const model = cell(row, col.Model)
-            .replace(/\s*\((?:(?:Mk|Typ)\s*)?(?:[A-Za-z0-9.]{1,6}|'\d{2})\)\s*$/, '')
-            .trim();
-          const year = cell(row, col.Year);
-          if (!event?.kind || !make || !model) return;
+          const car = carOf(row, col);
+          if (car) cars.set(index + 1 + offset, car);
+          if (!event?.kind || !car) return;
           out.eventPicks.push({
             tab: sheet,
             row: index + offset + 2,
@@ -244,21 +316,28 @@ export const logikjPlaylist: Adapter = {
             season,
             kind: event.kind,
             eventName: event.name,
-            car: {
-              text: `${year} ${make} ${model}`.trim(),
-              year: /^\d{4}$/.test(year) ? Number(year) : undefined,
-              make,
-              model,
-            },
+            car,
             tuner: cell(row, col.Tuner) || undefined,
             tuneName: cell(row, col['Tune Name']) || undefined,
             shareCode: cell(row, col['Share Code']).replace(/\D/g, '') || undefined,
           });
         });
         if (keepEvents && events.length) weeks.set(week, { wip, events });
+
+        // Only the tabs the original shows: a tab LogikJ hid (older weeks) stays out of the mirror,
+        // though its events still feed the playlist backup above.
+        if (worksheet.state !== 'visible') continue;
+        try {
+          let id = slugify(sheet);
+          while (mirror.some((t) => t.id === id)) id += '-2';
+          mirror.push(mirrorWeek(worksheet, id, index, cars));
+        } catch (error) {
+          out.warnings.push(`mirror: tab "${sheet}" skipped (${(error as Error).message})`);
+        }
       }
     }
     out.backupEvents = [...weeks.values()].flatMap((w) => w.events);
+    if (mirror.length) out.mirror = { tabs: mirror };
     return out;
   },
 };

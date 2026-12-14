@@ -121,6 +121,7 @@ export function writeDataset(
   );
   writeGroups(path.join(out, 'tunes', 'by-car'), dataset.tunes, (t) => t.carId, now, report);
   writeGroups(path.join(out, 'meta'), dataset.meta, (m) => m.sourceId, now, report);
+  writeGroups(path.join(out, 'mirrors'), dataset.mirrors, (m) => m.sourceId, now, report);
   writeEnvelope(path.join(out, 'playlist', 'seasons.json'), dataset.seasons, now, report);
   writeEnvelope(path.join(out, 'highlights.json'), highlights, now, report);
   writeGroups(path.join(out, 'playlist', 'events'), dataset.events, (e) => e.seasonId, now, report);

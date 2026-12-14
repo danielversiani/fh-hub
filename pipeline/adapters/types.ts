@@ -265,6 +265,72 @@ export interface RawBackupEvent {
   requirement: string;
 }
 
+/**
+ * A row of a source table as the original shows it, for the mirror page (ADR-0037). Cells keep
+ * the source's text, in column order; the build translates, filters opted-out tuners and links.
+ */
+export interface RawMirrorRow {
+  /** Row number in the original (1-based), when it is a sheet row. */
+  row?: number;
+  /** Cells in column order, as written ("" for an empty cell). */
+  cells: string[];
+  /** A heading inside the tab (a week title, a group name): shown across the whole table. */
+  heading?: boolean;
+  /** Class the source shows outside the text (kleis' fill colour of column A). */
+  carClass?: CarClass;
+  /** The car this row is about, as the adapter reads it (links the car column to its page). */
+  car?: CarRef;
+  /**
+   * Rows about one person (a team member's accounts on several platforms): when one of them
+   * names a tuner who opted out, all of them go.
+   */
+  group?: string;
+}
+
+/** One tab of the original, mirrored (ADR-0037). */
+export interface RawMirrorTab {
+  /** Stable id for the page anchor: the tab id in sources.yaml, or the original's own id. */
+  id: string;
+  /** Tab name as written in the original. */
+  name: string;
+  /** Link to this tab in the original, when the source has one per tab (Google gid, QQ tab). */
+  url?: string;
+  /** `text`: a free-text tab (an introduction), shown as paragraphs, not as a grid. */
+  kind?: 'table' | 'text';
+  /** Column titles as written ("" for a column without a title). */
+  columns: string[];
+  /** Columns (0-based) that hold tuner gamertags: linked to tuner pages, opt-out removes them. */
+  tunerColumns?: number[];
+  /** Column (0-based) that holds the car's name: linked to the car page when recognised. */
+  carColumn?: number;
+  /** One tune per row: a row whose tuner opted out is dropped (otherwise the cell is blanked). */
+  rowPerTune?: boolean;
+  /**
+   * Columns that belong to the tune the tuner column names (share code, what it is made for).
+   * When that tuner opted out, their part of these cells goes too (their line, when a cell lists
+   * several tunes one per line), and a row left without any tune is dropped.
+   */
+  tuneColumns?: number[];
+  /**
+   * Columns merged over a block of rows in the original and shown on its first row only (an
+   * event, a tier). When that first row is dropped, the text moves down to the next row.
+   */
+  blockColumns?: number[];
+  /** Set by the sync: the tab could not be read this time, so this is the last good read. */
+  stale?: boolean;
+  rows: RawMirrorRow[];
+}
+
+/** The tables the site reads from a source, as the original shows them (ADR-0037). */
+export interface RawMirror {
+  /**
+   * `zh` when the source writes in Chinese: its cells are translated (ADR-0014). Any other
+   * source is shown as written; Chinese or Japanese text in it is a name (a livery, a gamertag).
+   */
+  language?: 'zh';
+  tabs: RawMirrorTab[];
+}
+
 /** Everything an adapter can extract. This object is also the per-source snapshot. */
 export interface AdapterOutput {
   catalog: CatalogCar[];
@@ -281,6 +347,8 @@ export interface AdapterOutput {
   eventPicks: RawEventPick[];
   playlistSeries: RawPlaylistSeries[];
   backupEvents: RawBackupEvent[];
+  /** The source's tables as the original shows them, for its mirror page (ADR-0037). */
+  mirror?: RawMirror;
   warnings: string[];
 }
 

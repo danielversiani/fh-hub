@@ -525,6 +525,53 @@ export const EventPick = z.object({
 });
 export type EventPick = z.infer<typeof EventPick>;
 
+/**
+ * A cell of a mirrored table (ADR-0037): the text as written, or its translation when the
+ * source writes in another language. An empty string is an empty (or hidden) cell.
+ */
+export const MirrorCell = z.union([z.string(), Localized]);
+export type MirrorCell = z.infer<typeof MirrorCell>;
+
+export const MirrorRow = z.object({
+  /** Row number in the original. */
+  row: z.number().int().positive().optional(),
+  cells: z.array(MirrorCell),
+  heading: z.literal(true).optional(),
+  carClass: CarClass.optional(),
+  /** Car of the row, linked from the car column. */
+  carId: Slug.optional(),
+  /** Column index (as text) → tuner id, linked to the tuner page. */
+  tunerIds: z.record(z.string(), Slug).optional(),
+});
+export type MirrorRow = z.infer<typeof MirrorRow>;
+
+export const MirrorTab = z.object({
+  id: z.string().min(1),
+  /** Name as written in the original, and translated. */
+  name: z.string(),
+  title: Localized,
+  url: z.url().optional(),
+  kind: z.enum(['table', 'text']),
+  columns: z.array(MirrorCell),
+  carColumn: z.number().int().nonnegative().optional(),
+  /** The tab could not be read in the latest sync: this is its last good read. */
+  stale: z.literal(true).optional(),
+  rows: z.array(MirrorRow),
+  /** Cells hidden because their translation is still missing (ADR-0014). */
+  untranslated: z.number().int().nonnegative(),
+});
+export type MirrorTab = z.infer<typeof MirrorTab>;
+
+/** A source's tables as the original shows them, translated, with credit (ADR-0037). */
+export const Mirror = z.object({
+  sourceId: Slug,
+  name: z.string(),
+  author: z.string().optional(),
+  url: z.url(),
+  tabs: z.array(MirrorTab).min(1),
+});
+export type Mirror = z.infer<typeof Mirror>;
+
 export const SourceStatus = z.object({
   id: Slug,
   name: z.string(),
@@ -537,6 +584,8 @@ export const SourceStatus = z.object({
   error: z.string().optional(),
   /** When this source's data last changed (not when it was last checked, to keep commits quiet). */
   lastChangedAt: z.iso.datetime().optional(),
+  /** Day of the last good read (YYYY-MM-DD; a day, not a time, to keep commits quiet). */
+  lastReadOn: z.iso.date().optional(),
 });
 export type SourceStatus = z.infer<typeof SourceStatus>;
 

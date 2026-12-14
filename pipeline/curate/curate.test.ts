@@ -98,6 +98,7 @@ const dataset: Dataset = {
   ],
   events: [event],
   eventPicks: [],
+  mirrors: [],
   review: [],
 };
 

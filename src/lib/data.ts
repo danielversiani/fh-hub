@@ -17,6 +17,7 @@ import type {
   Highlight,
   LapTime,
   MetaRanking,
+  Mirror,
   PlaylistEvent,
   PlaylistSeason,
   EventPick,
@@ -70,6 +71,10 @@ export const loadEventPicks = (seasonId: string) =>
   readItems<EventPick>(`playlist/picks/${seasonId}.json`);
 export const loadMeta = (): MetaRanking[] =>
   listDir('meta').flatMap((f) => readItems<MetaRanking>(`meta/${f}`));
+
+/** Each source's tables as the original shows them, translated (ADR-0037). */
+export const loadMirrors = (): Mirror[] =>
+  listDir('mirrors').flatMap((f) => readItems<Mirror>(`mirrors/${f}`));
 
 /** One community list (fhstats, LogikJ, Attax Johnson…) as used by the ranking. */
 export const loadList = (sourceId: string) => readItems<ListEntry>(`lists/${sourceId}.json`);

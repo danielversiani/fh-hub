@@ -29,6 +29,8 @@ export interface CarCardLabels {
   recommendedWhy: string;
   defaultTier: string;
   otherTunes: string;
+  /** "Também recomendadas pela tabela de meta" */
+  alsoRecommended: string;
   noTunes: string;
   obtain: string;
   auction: string;
@@ -444,8 +446,21 @@ function TuneRow({
   );
 }
 
+/**
+ * The best tune, then every other tune the meta table recommends (always in view: a tuner the
+ * table names must not hide behind the "+N" list, owner 2026-12-14), then the rest, folded.
+ */
+export function splitBuildTunes(tunes: readonly BrowseTune[]) {
+  const [top, ...rest] = tunes;
+  return {
+    top,
+    recommended: rest.filter((t) => t.credited),
+    others: rest.filter((t) => !t.credited),
+  };
+}
+
 function BuildCard({ build, labels, base }: { build: Build; labels: CarCardLabels; base: string }) {
-  const [top, ...others] = build.tunes;
+  const { top, recommended, others } = splitBuildTunes(build.tunes);
   return (
     <div class="build-card flex flex-col gap-3">
       <div class="flex flex-wrap items-center gap-2">
@@ -461,6 +476,16 @@ function BuildCard({ build, labels, base }: { build: Build; labels: CarCardLabel
         <TopTune tune={top} laps={build.laps} labels={labels} base={base} />
       ) : (
         <p class="text-sm text-muted">{labels.noTunes}</p>
+      )}
+      {recommended.length > 0 && (
+        <div class="text-sm">
+          <p class="text-xs text-muted">{labels.alsoRecommended}</p>
+          <ul class="mt-1 divide-y divide-border">
+            {recommended.map((t) => (
+              <TuneRow tune={t} labels={labels} base={base} />
+            ))}
+          </ul>
+        </div>
       )}
       {others.length > 0 && (
         <details class="text-sm">
