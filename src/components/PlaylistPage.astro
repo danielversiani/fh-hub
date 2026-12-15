@@ -16,6 +16,7 @@ import {
 } from '../islands/CarCard';
 import Base from '../layouts/Base.astro';
 import {
+  currentSeason,
   loadEventPicks,
   loadEvents,
   loadRoles,
@@ -41,8 +42,15 @@ interface Props {
   season: PlaylistSeason | undefined;
 }
 
-const { locale, season } = Astro.props;
-const seasons = loadSeasons();
+const { locale } = Astro.props;
+// The week live now (forza.net's own flag can lag behind the game): its page is /playlist/, it
+// gets the countdown and the "●" in the season tabs, whichever route renders it.
+const liveId = currentSeason()?.id;
+const season = Astro.props.season && {
+  ...Astro.props.season,
+  current: liveId ? Astro.props.season.id === liveId : Astro.props.season.current,
+};
+const seasons = loadSeasons().map((s) => (liveId ? { ...s, current: s.id === liveId } : s));
 const { cars, tuners, tuneIndex, sources } = maps();
 // The platform's own tier of each car per class × surface (ADR-0017).
 const tierOf = new Map(loadRoles().map((r) => [`${r.carId}|${r.class}|${r.surface}`, r.tier]));

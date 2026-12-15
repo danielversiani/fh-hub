@@ -1012,6 +1012,79 @@ details > summary::-webkit-details-marker {
 }
 .mirror-table .mirror-code {
   white-space: pre;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.8125rem;
+  padding: 0.0625rem 0.375rem;
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  background: var(--color-bg);
+}
+
+/* Reading aids drawn by the site (owner, 2026-12-15): tune number, tier bar, one shade per car,
+   coloured class, tier, difficulty, surface and drivetrain. The author's text stays as written. */
+.mirror-table thead th {
+  color: var(--color-text);
+  font-weight: 600;
+  background: var(--color-surface-2);
+}
+.mirror-table tbody tr.shaded {
+  background: color-mix(in srgb, var(--color-surface-2) 75%, transparent);
+}
+.mirror-table tbody tr:hover {
+  background: color-mix(in srgb, var(--color-accent) 7%, var(--color-surface));
+}
+.mirror-table tr.banded > td:first-child {
+  box-shadow: inset 3px 0 0 var(--band);
+}
+.mirror-table td,
+.mirror-table th {
+  min-width: 7rem;
+}
+.mirror-table th.wide {
+  min-width: 16rem;
+}
+.mirror-table .mirror-num {
+  min-width: 0;
+  width: 1%;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+.mirror-table a.mirror-car {
+  color: var(--color-text);
+  font-weight: 600;
+}
+.mirror-table a.mirror-tuner {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+.mirror-table .mirror-fill,
+.mirror-table .mirror-line {
+  display: inline-block;
+  border-radius: 2px;
+  padding: 0 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  white-space: nowrap;
+}
+.mirror-table .mirror-fill {
+  background: var(--c);
+  color: #fff;
+}
+.mirror-table .mirror-line {
+  border: 1px solid var(--c);
+  color: var(--c);
+}
+.mirror-table .mirror-text {
+  color: var(--c);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.mirror-table .mirror-mono {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono, ui-monospace, monospace);
 }
 
 /* A source's own label on the home news ("Meta", "Strong"…), neutral next to Noa Miyako's tiers. */

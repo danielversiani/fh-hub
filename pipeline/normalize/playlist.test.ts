@@ -5,6 +5,7 @@ import {
   eventCategory,
   eventId,
   liveSeason,
+  withLiveSeason,
   parseSeasonLabel,
   playlistWatch,
 } from './playlist';
@@ -96,6 +97,14 @@ describe('live season and the turnover watch', () => {
   it('moves to the week whose dates cover now once the named one is over', () => {
     const live = liveSeason([winter, spring, next], at('2026-12-03T15:00:00Z'));
     expect(live).toMatchObject({ id: 's08-summer', current: true });
+  });
+
+  it('writes the live week as current, so the data follows the game', () => {
+    const moved = withLiveSeason([winter, spring, next], at('2026-12-03T15:00:00Z'));
+    expect(moved.filter((s) => s.current).map((s) => s.id)).toEqual(['s08-summer']);
+    const before = withLiveSeason([winter, spring, next], at('2026-12-03T14:00:00Z'));
+    expect(before.filter((s) => s.current).map((s) => s.id)).toEqual(['s07-spring']);
+    expect(before[1]).toBe(spring);
   });
 
   it('keeps the ended season while forza.net has no row for the next week', () => {

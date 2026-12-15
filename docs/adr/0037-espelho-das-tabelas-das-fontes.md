@@ -43,6 +43,13 @@ O dono pediu (2026-12-14), primeiro para a lista de Noa Miyako, uma página que 
    - uma fonte que vira `denied` ou inativa sai dos espelhos no build seguinte, sem passo manual (o arquivo do espelho é apagado junto com os outros dados dela).
 9. **Imagens e links de perfil:** imagens que vivem dentro de uma planilha (as fotos de lugar dos desafios de foto e das caças ao tesouro na Temporada de Noa Miyako) não são copiadas; a linha leva para a aba original. Os links de perfil das equipes (Bilibili, Xiaoheihe), quando a planilha os traz, ficam como crédito aos autores.
 10. **Dados:** cada adaptador entrega as tabelas como estão (`AdapterOutput.mirror`), e elas ficam no snapshot da fonte, como o resto (a última leitura boa vale também para o espelho). O build traduz, filtra e liga, e grava `data/generated/mirrors/<fonte>.json`. Quando uma aba não pode ser lida (o adaptador avisa), o espelho mantém a última leitura boa dela, no mesmo lugar, com o aviso "última leitura boa"; uma aba que o autor apagou ou escondeu sai sem aviso. A data de leitura no topo só muda numa leitura de verdade.
+11. **Ajudas de leitura do site** (dono, 2026-12-15: *"A legibilidade dos espelhos das tabelas não ficou muito boa. Coloca elementos de cores pra ajudar na identificação das coisas, lista as tunes numericamente também"*): por cima do texto do autor, que continua como ele escreveu, o site desenha:
+    - **uma coluna "#"** com o número de cada tune da aba, na ordem do original (uma linha com carro, tunador ou código é uma tune; as linhas extras de tunadores de um carro também). Abas sem tunes (eventos, atualizações, apresentação) não ganham número;
+    - **cores pelo tipo da coluna**, reconhecido pelo título em inglês: classe e tier preenchidos com as cores do resto do site (as faixas de volta de LetzeLU, Meta, Offmeta, Decent, Average e Slow, na mesma escala), dificuldade em texto do verde (fácil) ao vermelho (muito difícil), piso em contorno (azul asfalto, marrom terra, verde cross country) e tração em texto. A cor segue a palavra como aparece na página; um valor que não é da lista fica sem cor;
+    - **uma barra à esquerda** com a cor do tier em que a linha está, **um tom por carro** (o carro e as linhas extras dele juntos), tunadores em verde-limão, carros em negrito e códigos numa caixa;
+    - **colunas mais largas** para textos longos (nomes de tune, observações), com rolagem para o lado em vez de linhas altas, e os títulos de coluna das planilhas em inglês traduzidos (Manufacturer, Power, Weight…).
+
+    Uma legenda no topo de cada espelho explica as cores e o número.
 
 ## Alternativas consideradas
 
