@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T07:58:23.291Z",
+  "generatedAt": "2026-12-15T12:08:24.495Z",
   "items": [
     {
       "buildTags": [],
@@ -74,9 +74,10 @@
       "carId": "2021-mercedes-amg-mercedes-amg-one",
       "categories": [],
       "class": "S1",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-3be4a402a8",
+      "metaRank": 137,
       "name": "S1 Road | RV12 | Stock Look",
       "observations": [
         {
@@ -96,10 +97,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.466,
       "surface": "road",
       "tier": "t3",
-      "tierSource": "default",
+      "tierSource": "meta-table",
       "tunerId": "drx-q3"
     },
     {
@@ -107,9 +108,10 @@
       "carId": "2021-mercedes-amg-mercedes-amg-one",
       "categories": [],
       "class": "S1",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-3d9d0dd00e",
+      "metaRank": 137,
       "name": "S1 road",
       "observations": [
         {
@@ -129,10 +131,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.466,
       "surface": "road",
       "tier": "t3",
-      "tierSource": "default",
+      "tierSource": "meta-table",
       "tunerId": "nalak28"
     },
     {
@@ -239,9 +241,10 @@
       "carId": "2021-mercedes-amg-mercedes-amg-one",
       "categories": [],
       "class": "S1",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-68008c3bf4",
+      "metaRank": 137,
       "name": "S1 Road | AMGV8 | <15.6 Legend Island",
       "observations": [
         {
@@ -261,10 +264,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.466,
       "surface": "road",
       "tier": "t3",
-      "tierSource": "default",
+      "tierSource": "meta-table",
       "tunerId": "drx-q3"
     },
     {
@@ -342,9 +345,10 @@
       "carId": "2021-mercedes-amg-mercedes-amg-one",
       "categories": [],
       "class": "S1",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-d46f781cf5",
+      "metaRank": 137,
       "name": "S1 - Road Race - Handling",
       "observations": [
         {
@@ -364,11 +368,51 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.466,
       "surface": "road",
       "tier": "t3",
-      "tierSource": "default",
+      "tierSource": "meta-table",
       "tunerId": "vnx-ardent"
+    },
+    {
+      "buildTags": [],
+      "carId": "2021-mercedes-amg-mercedes-amg-one",
+      "categories": [],
+      "class": "S1",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-f3848e631d",
+      "lapRefs": [
+        {
+          "time": "56.101",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 56.101 前段还行 中段偏差 后段差 拐 全段不错 适合均衡赛道",
+      "metaNotesI18n": {
+        "en": "Decent low-end acceleration, weak mid-range and poor top end; corners well everywhere. Suits balanced tracks.",
+        "pt-br": "Aceleração razoável em baixa, fraca na média e ruim em alta; faz curva bem em todo tipo de trecho. Bom para pistas equilibradas."
+      },
+      "metaRank": 137,
+      "name": "S1 road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 281,
+          "sourceId": "noa-miyako",
+          "tab": "s1-road"
+        }
+      ],
+      "role": "handling",
+      "score": 0.488,
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-mian"
     },
     {
       "buildTags": [],
@@ -429,11 +473,12 @@
       "carId": "2021-mercedes-amg-mercedes-amg-one",
       "categories": [],
       "class": "S1",
-      "confidence": 0.4,
+      "confidence": 0.85,
       "createdAt": "2026-12-02",
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "sc-143841706",
+      "metaRank": 137,
       "name": "Road Handling V8",
       "observations": [
         {
@@ -470,11 +515,11 @@
         }
       ],
       "recommended": true,
-      "score": 0.729,
+      "score": 0.586,
       "shareCode": "143841706",
       "surface": "road",
       "tier": "t3",
-      "tierSource": "default",
+      "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "letzelu"
     }
