@@ -19,7 +19,13 @@ import {
   parseTier,
   parseTires,
 } from '../normalize/fields';
-import { buildSeasons, eventCategory, eventId, parseSeasonLabel } from '../normalize/playlist';
+import {
+  buildSeasons,
+  eventCategory,
+  eventId,
+  parseSeasonLabel,
+  withLiveSeason,
+} from '../normalize/playlist';
 import { parseRoute, RequirementParser } from '../normalize/requirement';
 import { TunerRegistry, type TunerIdentity } from '../normalize/tuners';
 import { magnitude } from './highlights';
@@ -210,7 +216,15 @@ function absorb(target: Tune, other: Tune): void {
  * code, tunes without a code linked to coded ones by (car, tuner, name). Pure function:
  * same input → same output.
  */
-export function buildDataset(results: readonly SourceResult[], manual: ManualData): Dataset {
+/**
+ * `now`, when given, moves the playlist's `current` flag to the week live at that moment
+ * (`withLiveSeason`); without it the flag stays where forza.net put it (tests, fixtures).
+ */
+export function buildDataset(
+  results: readonly SourceResult[],
+  manual: ManualData,
+  now?: Date,
+): Dataset {
   const ordered = [...results].sort(
     (a, b) => b.source.weight - a.source.weight || a.source.id.localeCompare(b.source.id),
   );
@@ -705,6 +719,7 @@ export function buildDataset(results: readonly SourceResult[], manual: ManualDat
   });
   seasons.push(...backups.seasons);
   events.push(...backups.events);
+  if (now) seasons.splice(0, seasons.length, ...withLiveSeason(seasons, now));
   for (const d of backups.diffs) review.add('backup-diff', d.sourceId, d.raw);
   for (const u of backups.unparsed) review.add('unparsed-requirement', u.sourceId, u.raw);
 

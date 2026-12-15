@@ -127,6 +127,20 @@ export function liveSeason(
   return next ? { ...next, current: true } : flagged;
 }
 
+/**
+ * The seasons with `current` moved to the live one (`liveSeason`). The data then follows the week
+ * in the game, not forza.net's header, which can stay on the old week for days (on 2026-12-15 it
+ * still said "Summer, ends December 10", five days into autumn). Written by every sync, so the
+ * first sync after Thursday's reset changes the data and the site is rebuilt on the new week.
+ */
+export function withLiveSeason(seasons: readonly PlaylistSeason[], now: Date): PlaylistSeason[] {
+  const live = liveSeason(seasons, now);
+  if (!live) return [...seasons];
+  return seasons.map((s) =>
+    s.current === (s.id === live.id) ? s : { ...s, current: s.id === live.id },
+  );
+}
+
 /** The scheduled sync starts checking forza.net for the next week this long before it is due. */
 export const WATCH_BEFORE_MS = 48 * 3_600_000;
 /** It stops after this long without a new week: by then forza.net has probably changed. */

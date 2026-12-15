@@ -36,8 +36,15 @@ const COLUMNS = [
 
 const SURFACES: Record<string, Surface> = { 公路: 'road', 泥地: 'dirt', 越野: 'cross-country' };
 
-/** "Toyota 丰田" → "Toyota" (the make is written in English and Chinese). */
-const makeOf = (text: string): string => cleanText(text.replace(/\p{Script=Han}+/gu, ' '));
+/**
+ * "Toyota 丰田" → "Toyota" (the make is written in English, then in Chinese). The whole Chinese
+ * name goes, with the dash or dot inside it: "Mercedes-Benz 梅赛德斯-奔驰" → "Mercedes-Benz",
+ * "Mercedes-AMG 梅赛德斯-AMG" → "Mercedes-AMG". A make written Chinese first loses only the Chinese.
+ */
+export const makeOf = (text: string): string => {
+  const english = /^[^\p{Script=Han}]*/u.exec(text)?.[0] ?? '';
+  return cleanText(/[A-Za-z]/.test(english) ? english : text.replace(/\p{Script=Han}+/gu, ' '));
+};
 
 /** "S1 800泥地" → { class: S1, surface: dirt }. Other tabs (intro, weekly, changelog) → undefined. */
 export function parseMetaTabName(

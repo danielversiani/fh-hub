@@ -207,7 +207,10 @@ BrainAfkRule  { carId; class?; surface?; tuner?: string; brainAfk: boolean }   /
 ```ts
 PlaylistSeason { id: string /* "s07-summer" */; series: number; seriesName: string /* "City Life" */;
                  season: "spring"|"summer"|"autumn"|"winter"; startsOn?: string; endsOn?: string;
-                 datesDerived: boolean; current: boolean;
+                 datesDerived: boolean;
+                 // A semana ao vivo no momento do sync (liveSeason), não a frase do forza.net,
+                 // que pode ficar dias na semana anterior. Só uma temporada tem current: true.
+                 current: boolean;
                  // Semana que a tabela oficial ainda não tem, montada com fontes de reserva
                  // (ADR-0027): de onde vieram as datas (o artigo da série) e os eventos (a aba de
                  // LogikJ). Some quando o forza.net publica a semana.

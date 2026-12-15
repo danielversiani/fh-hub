@@ -7,7 +7,7 @@ import { deflateSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import type { Table } from '../lib/table';
 import { fixtureOutput } from '../testing';
-import { decodeCellLinks, mirrorNoaIntro, mirrorNoaWorkbook } from './noa-miyako';
+import { decodeCellLinks, makeOf, mirrorNoaIntro, mirrorNoaWorkbook } from './noa-miyako';
 import { englishMakes, mirrorNoaSeason } from './noa-season';
 
 const out = await fixtureOutput('noa-miyako');
@@ -103,6 +103,15 @@ describe('englishMakes', () => {
 
   it('leaves event names that pun on a make alone', () => {
     expect(englishMakes('音速奔驰')).toBe('音速奔驰');
+  });
+
+  it('keeps only the English make when the Chinese one has a dash or a dot', () => {
+    expect(makeOf('Mercedes-Benz 梅赛德斯-奔驰')).toBe('Mercedes-Benz');
+    expect(makeOf('Mercedes-AMG 梅赛德斯-AMG')).toBe('Mercedes-AMG');
+    expect(makeOf('Alfa Romeo 阿尔法·罗密欧')).toBe('Alfa Romeo');
+    expect(makeOf('Austin-Healey 奥斯汀-希利')).toBe('Austin-Healey');
+    expect(makeOf('Toyota 丰田')).toBe('Toyota');
+    expect(makeOf('丰田 Toyota')).toBe('Toyota');
     expect(englishMakes('#斯巴鲁游乐')).toBe('#斯巴鲁游乐');
     expect(englishMakes('Holden Torana')).toBe('Holden Torana');
   });

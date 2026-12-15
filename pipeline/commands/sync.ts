@@ -205,7 +205,10 @@ export async function sync(options: SyncOptions): Promise<{ ok: boolean }> {
   for (const visibility of VISIBILITIES) {
     if (visibility === 'preview' && options.publicOnly) continue;
     const visible = visibility === 'public' ? results.filter((r) => isPublic(r.source)) : results;
-    const base = { ...buildDataset(visible, manual), ...firstSeenOf(visibility, now) };
+    const base = {
+      ...buildDataset(visible, manual, new Date(now)),
+      ...firstSeenOf(visibility, now),
+    };
     const curated = curate(base, curation, sources);
     const dataset = { ...base, tunes: curated.tunes };
     const s = datasetStats(dataset);
