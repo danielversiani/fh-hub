@@ -79,10 +79,7 @@ const HAN = /\p{Script=Han}/u;
   {mirror.tabs.map((tab) => {
     const width = Math.max(tab.columns.length, ...tab.rows.map((r) => r.cells.length), 1);
     return (
-      <section
-        id={anchor(tab.id)}
-        class="sticky-target mt-10 [contain-intrinsic-size:auto_1000px] [content-visibility:auto]"
-      >
+      <section id={anchor(tab.id)} class="sticky-target mt-10">
         <h2 class="text-xl font-semibold">{tab.title[locale]}</h2>
         <p class="mt-1 flex flex-wrap gap-x-4 text-xs text-muted">
           {tab.name && tab.title[locale] !== tab.name && (
