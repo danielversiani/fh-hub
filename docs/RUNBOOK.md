@@ -7,7 +7,7 @@
 
 | Pergunta | Onde |
 |---|---|
-| Alguma fonte está com problema? | Página `/status` do site ou `data/generated/sources-status.json` |
+| Alguma fonte está com problema? | Página `/status` do site ou `data/generated/sources-status.json`. Há mais de 24 h: uma issue aberta com o rótulo `alerta de fonte` (§2) |
 | Por que o sync falhou? | GitHub → Actions → workflow `sync` → última execução |
 | O que mudou nos dados? | `git log -- data/generated/` ou página de mudanças do site |
 | O que está esperando revisão humana? | `data/review/*.json` (fontes públicas) e `.cache/preview/review/*.json` (todas, depois de um `pnpm sync` local). O sync também imprime o resumo |
@@ -47,7 +47,17 @@
 
 ## 2. Alerta: "fonte X falhando"
 
-1. Abra a última execução do workflow `sync` e procure o erro da fonte.
+**Como o alerta chega:** depois de cada passada do sync agendado, `pnpm source-alerts` lê o `sources-status.json` ([ARCHITECTURE §6](ARCHITECTURE.md#6-observabilidade)). Uma fonte `degraded` ou `failing` há mais de 24 h (campo `unhealthySince`) ganha uma issue "Fonte com problema: &lt;nome&gt;", com o rótulo `alerta de fonte` e atribuída ao dono do repositório; o GitHub avisa por e-mail e pelo app. A issue traz desde quando, o que o site está mostrando e o erro.
+- **Enquanto o problema dura,** a mesma issue é editada quando o erro muda, sem aviso novo.
+- **Quando a fonte volta a `healthy`,** o sync comenta e fecha a issue sozinho. Fonte desligada (`active: false`) também tem a issue fechada.
+- **Não feche a issue à mão** com a fonte ainda quebrada: passadas as 24 h, o sync seguinte abre outra. Para calar uma fonte que não vai voltar, desligue-a em `data/sources.yaml`.
+- **Quando chega:** no primeiro sync depois das 24 h; como o sync roda umas 3 vezes por dia, entre 24 h e cerca de 1,5 dia depois do primeiro sync com problema.
+- **Ver o que o alerta faria agora:** `pnpm source-alerts --dry-run` mostra as issues que abriria, editaria ou fecharia, com o texto, e não escreve nada. Com `GH_TOKEN` e `GITHUB_REPOSITORY` (ex.: `danielversiani/fh-hub`) no ambiente, também lê as issues abertas. `--now=<data ISO>` simula outro momento.
+- **Se o passo de alertas falhar** (no log do `sync`: "Could not update the source alert issues"), a execução termina vermelha. Causas prováveis: o workflow perdeu a permissão `issues: write` ou as issues foram desligadas no repositório.
+
+**Para consertar a fonte:**
+
+1. Abra a última execução do workflow `sync` e procure o erro da fonte (ele também está na issue).
 2. Classifique:
 
 | Sintoma | Causa provável | Ação |
@@ -269,6 +279,8 @@ O modo normal mostra fotos do mundo animado (`public/world/<lugar>.webp`, [ADR-0
 O GitHub desativa workflows agendados de repositórios públicos após 60 dias sem atividade.
 Reative em Actions → `sync` → *Enable workflow* e investigue por que não houve commits (fontes paradas? bot sem permissão?).
 
+Os alertas de fonte (§2) saem do próprio sync: com ele parado, nenhuma issue abre. O aviso de sync parado é o `health.yml`, que ainda não existe ⏳.
+
 Horas sem execução não querem dizer que ele parou: o agendamento "de hora em hora" vira umas 3 execuções por dia, às vezes com mais de 20 h entre elas ([ARCHITECTURE §8](ARCHITECTURE.md#8-riscos-técnicos-conhecidos)). Para sincronizar na hora, use Actions → `sync` → *Run workflow*.
 
 ## 12. Segredos
@@ -277,7 +289,7 @@ Horas sem execução não querem dizer que ele parou: o agendamento "de hora em 
 |---|---|---|
 | `CLOUDFLARE_API_TOKEN` | GitHub → Settings → Secrets | Anual ou se vazar. Permissão mínima: Pages Edit |
 | `CLOUDFLARE_ACCOUNT_ID` | Idem | Não é sensível, mas fica junto |
-| `DISCORD_WEBHOOK_URL` | Idem | Se vazar: apagar o webhook no Discord e criar outro |
+| `DISCORD_WEBHOOK_URL` ⏳ (ainda não usado; os alertas de fonte usam o `GITHUB_TOKEN` do workflow) | Idem | Se vazar: apagar o webhook no Discord e criar outro |
 | `COLLAB_ADMIN_KEY` | Só no `.env` do dono. O site tem a impressão digital dela (`COLLAB_ADMIN_KEY_SHA256` no `wrangler.jsonc`) | Se vazar: gerar outra e trocar a impressão digital (RUNBOOK §3e2). Ela convida, cancela e baixa voltas; os códigos dos colaboradores não servem para isso |
 
 Nenhum segredo vai em arquivo do repositório. Se algum for commitado por engano, **revogue primeiro** e limpe o histórico depois.

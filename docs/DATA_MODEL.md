@@ -293,7 +293,7 @@ O mesmo conjunto de arquivos existe em dois lugares: `data/generated/` (público
 | `laptimes.json` | Tempos de volta | Curadoria, páginas de carro | ✅ |
 | `custom-events.json` | Eventos da comunidade | Módulo M13 | ✅ |
 | `highlights.json` | Novidades do início: tunes atualizadas, carros novos e mudanças de tier, com `magnitude` (quanto maior o salto, maior o destaque) | Página inicial | ✅ |
-| `sources-status.json` | Saúde de cada fonte | Página `/status`, alertas | ✅ |
+| `sources-status.json` | Saúde de cada fonte, com `unhealthySince` (desde quando está com problema) | Página `/status`, alertas de fonte (issues, [ARCHITECTURE §6](ARCHITECTURE.md#6-observabilidade)) | ✅ |
 | `meta/<source-id>.json` | Rankings de meta por fonte | Tabela de meta, curadoria | ✅ |
 | `playlist/seasons.json` | Temporadas (ordem, datas, qual está ao vivo) | Página da playlist | ✅ |
 | `playlist/events/<season-id>.json` | Eventos de uma temporada (ou `s07.json` para linhas de série inteira) | Página da playlist | ✅ |

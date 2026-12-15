@@ -1,5 +1,7 @@
 import { updateFixtures } from './commands/fixtures';
 import { checkPlaylistWatch } from './commands/playlist-watch';
+import { readPublicStatuses, runSourceAlerts } from './commands/source-alerts';
+import { gitHubIssues } from './health/github';
 import { sync, type InputMode } from './commands/sync';
 import { validate } from './commands/validate';
 
@@ -18,7 +20,21 @@ const HELP = `Usage: pnpm <command> [options]
                    due or only provisional (ADR-0027), else "idle"; the reason goes to stderr
                    (used by the sync workflow)
     --now=<iso>      pretend it is this time, e.g. --now=2026-12-03T15:00:00Z
+  source-alerts    Open, update or close the GitHub issue of each public source that has been
+                   degraded or failing for more than 24 h (used by the sync workflow; needs
+                   GH_TOKEN and GITHUB_REPOSITORY, which GitHub Actions provides)
+    --dry-run        only print what would change (lists the open issues when a token is set)
+    --now=<iso>      pretend it is this time
 `;
+
+/** Where the issue links point when GITHUB_REPOSITORY is not set (a local dry run). */
+const DEFAULT_REPO = 'danielversiani/fh-hub';
+
+function nowFrom(value: string | undefined): Date {
+  const now = value ? new Date(value) : new Date();
+  if (Number.isNaN(now.getTime())) throw new Error(`--now: not a date: ${value}`);
+  return now;
+}
 
 function parseFlags(args: string[]) {
   const flags = new Map<string, string | true>();
@@ -68,12 +84,29 @@ async function main(): Promise<number> {
       return errors.length ? 1 : 0;
     }
     case 'playlist-watch': {
-      const nowFlag = flags.value('now');
-      const now = nowFlag ? new Date(nowFlag) : new Date();
-      if (Number.isNaN(now.getTime())) throw new Error(`--now: not a date: ${nowFlag}`);
-      const { state, reason } = checkPlaylistWatch(now);
+      const { state, reason } = checkPlaylistWatch(nowFrom(flags.value('now')));
       console.error(`playlist: ${reason}`);
       console.log(state);
+      return 0;
+    }
+    case 'source-alerts': {
+      const dryRun = flags.has('dry-run');
+      const repo = process.env.GITHUB_REPOSITORY;
+      const token = process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN;
+      if (!dryRun && !(repo && token)) {
+        throw new Error('source-alerts needs GH_TOKEN and GITHUB_REPOSITORY (or --dry-run)');
+      }
+      await runSourceAlerts({
+        statuses: readPublicStatuses(),
+        client:
+          repo && token
+            ? gitHubIssues({ repo, token, apiUrl: process.env.GITHUB_API_URL })
+            : undefined,
+        repo: repo ?? DEFAULT_REPO,
+        assignee: process.env.GITHUB_REPOSITORY_OWNER,
+        now: nowFrom(flags.value('now')),
+        dryRun,
+      });
       return 0;
     }
     default:
