@@ -1010,6 +1010,9 @@ details > summary::-webkit-details-marker {
 .mirror-table a.ext {
   color: var(--color-accent);
 }
+.mirror-table .mirror-code {
+  white-space: pre;
+}
 
 /* A source's own label on the home news ("Meta", "Strong"…), neutral next to Noa Miyako's tiers. */
 .news-chip {
