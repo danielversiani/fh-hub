@@ -73,7 +73,7 @@ fh-hub/
 │  └─ preview/                   # generated/, review/ e snapshots/ com TODAS as fontes
 ├─ pipeline/
 │  ├─ cli.ts                     # pnpm sync | fixtures:update | validate
-│  ├─ commands/                  # sync.ts, fixtures.ts, validate.ts
+│  ├─ commands/                  # sync.ts, fixtures.ts, validate.ts, playlist-watch.ts, source-alerts.ts
 │  ├─ fetchers/                  # index.ts (google-csv, google-xlsx, forza-net), qq-docs.ts e fhstats.ts
 │  ├─ adapters/                  # um arquivo por fonte + types.ts (contrato) + index.ts (registro)
 │  ├─ normalize/                 # fields.ts (classe, piso, pneus…), car-resolver.ts, tuners.ts
@@ -82,6 +82,7 @@ fh-hub/
 │  │                             # roles.ts (ranking do Forza Paddock, ADR-0017) e brain-afk.ts (ADR-0018)
 │  ├─ telemetry/                 # pistas pela telemetria (ADR-0021): gravação UDP, leitura dos pacotes, medidas, reconhecimento da rota
 │  ├─ tracks/                    # esboços de pista pelo mapa e traçados calculados (ADR-0023)
+│  ├─ health/                    # alertas de fonte (§6): source-alerts.ts (regras e texto da issue) e github.ts (API de issues)
 │  ├─ collab/                    # voltas de colaboradores: pnpm collab invite | invites | revoke | pull | delete (ADR-0021)
 │  ├─ schema/                    # schemas zod: fonte única de verdade dos tipos
 │  ├─ lib/                       # http, tabelas, markdown, texto, similaridade, JSON estável, protobuf, qq-sheet
@@ -104,7 +105,7 @@ fh-hub/
 │  └─ content/guides/            # guias para iniciantes (ADR-0024): um .md por guia e idioma, cabeçalho validado em lib/guide-header.ts
 └─ .github/
    ├─ workflows/                 # ci.yml, sync.yml, app.yml (⏳ deploy.yml, health.yml)
-   └─ scripts/sync.sh            # o sync agendado: passadas, commit e a vigia da virada da playlist (§5)
+   └─ scripts/sync.sh            # o sync agendado: passadas, commit, alertas de fonte (§6) e a vigia da virada da playlist (§5)
 ```
 
 **Um único pacote** (não monorepo): menos configuração e mais fácil para quem herdar. O pipeline e o site compartilham os schemas de `pipeline/schema/`.
@@ -242,26 +243,34 @@ Se existir enriquecimento da IA válido para a semana (`data/curation/weekly/<se
 
 | Job | Quando | O que faz |
 |---|---|---|
-| `sync.yml` | Pedido de hora em hora, no minuto 17 (fora do pico do minuto 0). **Na prática o GitHub começa só umas 3 execuções por dia:** de 2026-11-08 a 2026-12-03, 8 h entre elas em média, às vezes mais de 20 h | Sync de todas as fontes públicas e commit em `data/` quando algo muda (`.github/scripts/sync.sh`) |
+| `sync.yml` | Pedido de hora em hora, no minuto 17 (fora do pico do minuto 0). **Na prática o GitHub começa só umas 3 execuções por dia:** de 2026-11-08 a 2026-12-03, 8 h entre elas em média, às vezes mais de 20 h | Sync de todas as fontes públicas e commit em `data/` quando algo muda (`.github/scripts/sync.sh`). Depois de cada passada, abre, atualiza ou fecha as issues de alerta das fontes (§6) |
 | `sync.yml`: virada da playlist | De 48 h antes do fim da semana ao vivo até a **tabela oficial** do forza.net ter a semana nova (no máximo 7 dias depois do fim); uma semana provisória não encerra a vigia | A execução não termina depois do sync: lê a playlist do forza.net a cada 30 min (`watch`) e repete o sync completo a cada 2 h. Depois da virada, se a semana nova não saiu (`late`), cada leitura de 30 min também lê as reservas `forza-series` e `logikj-playlist` ([ADR-0027](adr/0027-reservas-da-playlist.md)). Perto do limite de 6 h de um job, ela mesma começa a próxima execução. A virada é às quintas, por volta de 14:30 UTC (`WEEKLY_RESET_UTC`, a confirmar). Todo sync grava como `current` a semana ao vivo naquele momento (`withLiveSeason`), então o primeiro sync de hora em hora depois da virada já muda os dados e publica o site na semana nova, mesmo com o forza.net atrasado. Regra em `playlistWatch` (`pipeline/normalize/playlist.ts`); `pnpm playlist:watch` responde `idle`, `watch` ou `late` |
 | `ci.yml` | A cada PR e push na `main` | Lint, tipos, testes, `validate`, sync sobre fixtures e build |
 | `app.yml` | A cada PR e push na `main` que muda `app/` ou `src/telemetry3d/`, e a cada marca `app-v*` | Testes do app e os dois `.exe` como artefato; com a marca, a release do GitHub ([ADR-0025](adr/0025-app-de-overlays-no-jogo.md)) |
 | Deploy no Cloudflare (Workers Builds, ligado ao repositório) | A cada push na `main`, inclusive os commits de dados do sync | Build do Astro e publicação; o resultado aparece como a verificação "Workers Builds: forzapaddock" do commit. O `deploy.yml` com o limite de 1 deploy de dados a cada 2 h ([ADR-0012](adr/0012-hospedagem-cloudflare-pages.md)) ainda não existe ⏳ |
 | Rotina semanal do Claude | Quinta-feira, depois que a nova season for detectada | Lê as sugestões por regras e abre um PR com o enriquecimento ([ADR-0008](adr/0008-curadoria-regras-e-ia.md)) |
-| `health.yml` | Diário | Resume a saúde das fontes e alerta no Discord |
+| `health.yml` ⏳ (ainda não existe) | Diário | Avisar se o próprio sync parar de rodar e se a rotina semanal do Claude falhar. Os alertas de fonte com problema já saem do `sync.yml` (§6) |
 
 O limite de 1 deploy a cada 2 h existe porque o plano gratuito do Cloudflare Pages limita o número de builds por mês ([ADR-0012](adr/0012-hospedagem-cloudflare-pages.md)).
 
 ## 6. Observabilidade
 
-- `data/generated/sources-status.json`: por fonte, última tentativa, último sucesso, número de linhas, status (`healthy` / `degraded` / `failing`) e erro.
+- `data/generated/sources-status.json`: por fonte, status (`healthy` / `degraded` / `failing`), número de linhas, se o site está com o último dado bom, erro, a última mudança (`lastChangedAt`), o dia da última leitura boa (`lastReadOn`) e, enquanto a fonte está com problema, desde quando (`unhealthySince`: o primeiro sync que a viu `degraded` ou `failing`; some quando ela volta a `healthy`). Esses campos só mudam junto com o status, então não geram commits a mais.
 - Página pública `/status` com esses dados (transparência para a comunidade e os tunadores).
-- **Alertas no Discord** (webhook): fonte falhando por mais de 2 execuções, mudança de formato, queda brusca de linhas, carros não reconhecidos acima de um limite e PR da IA aberto.
+- **Alertas de fonte (issues do GitHub, desde 2026-12-15):** depois de cada passada do sync agendado na `main`, `pnpm source-alerts` (`pipeline/health/`) compara o `sources-status.json` com as issues abertas do rótulo `alerta de fonte`:
+  - uma fonte `degraded` ou `failing` há mais de 24 h ([PRODUCT §9](PRODUCT.md#9-métricas-de-sucesso-indicativas)) ganha uma issue, atribuída ao dono do repositório; o GitHub avisa por e-mail e pelo app;
+  - enquanto o problema dura, a mesma issue é editada quando o texto muda (outro status ou outro erro), o que não gera aviso novo. O texto não tem hora de conferência, então nada muda enquanto o problema é o mesmo;
+  - quando a fonte volta a `healthy`, ou sai do sync (desligada em `sources.yaml`), o sync comenta e fecha a issue, e o comentário avisa o dono;
+  - cada issue leva o id da fonte num comentário HTML escondido (`<!-- fh-hub:source-alert:<id> -->`), que é como o sync a reconhece. O erro vai dentro de um bloco de código, porque é texto da fonte (títulos de coluna) e não pode virar menção nem link;
+  - a issue é em PT-BR, porque é para o dono;
+  - **por que issues e não Discord:** custo zero e nenhum segredo novo (usa o token do próprio workflow, com `issues: write`), e o aviso chega ao celular do dono pelo app do GitHub;
+  - **limites:** o sync roda umas 3 vezes por dia (§5), então a issue abre no primeiro sync depois das 24 h (entre 24 h e cerca de 1,5 dia). Se o sync parar de rodar, os alertas param junto (é o papel do `health.yml` ⏳). Uma falha ao falar com o GitHub deixa a execução vermelha, e o GitHub avisa o dono da falha.
+- ⏳ **Outros alertas planejados:** carros não reconhecidos acima de um limite, PR da IA aberto e sync parado. O plano era um webhook do Discord; sugestão: usar o mesmo caminho das issues, sem segredo novo. A mudança de formato e a queda brusca de linhas já viram alerta de fonte (as duas deixam a fonte `degraded`).
 
 ## 7. Segurança
 
 - Ler as fontes públicas não exige segredo.
-- Segredos do GitHub Actions: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `DISCORD_WEBHOOK_URL`.
+- Segredos do GitHub Actions: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` e, se os alertas forem para o Discord, `DISCORD_WEBHOOK_URL` ⏳. Os alertas de fonte usam o token do próprio workflow (`GITHUB_TOKEN`), sem segredo.
 - A rotina do Claude roda na nuvem com acesso ao repositório para abrir PRs. Nenhuma chave de API fica no repositório.
 - **Todo conteúdo vindo das fontes é texto não confiável:** é escapado na renderização, links só são aceitos com `http(s)` e nada é executado.
 
@@ -273,7 +282,7 @@ O limite de 1 deploy a cada 2 h existe porque o plano gratuito do Cloudflare Pag
 | Tunador reorganiza colunas ou abas | Validação de cabeçalho + fixtures + [RUNBOOK](RUNBOOK.md) |
 | Erro de identificação de carro (tune no carro errado) | Fuzzy só com limiar alto e restrição por marca; o resto vai para revisão humana |
 | Limite de builds do Cloudflare | Deploy limitado a 1 a cada 2 h para mudanças só de dados |
-| GitHub desativa workflows agendados após 60 dias sem atividade (repositórios públicos) | Os commits do bot contam como atividade; `health.yml` alerta se o sync parar |
+| GitHub desativa workflows agendados após 60 dias sem atividade (repositórios públicos) | Os commits do bot contam como atividade; `health.yml` ⏳ alerta se o sync parar |
 | GitHub atrasa ou pula execuções agendadas: o `sync` de hora em hora roda umas 3 vezes por dia | Na virada da playlist, a execução fica de vigia e começa a próxima sozinha (§5). As fontes de tunes seguem com cerca de 8 h de atraso médio. Resolveria um gatilho de fora do GitHub (ex.: um Cron Trigger do Cloudflare chamando o `workflow_dispatch`), mas ele exige um token do GitHub guardado no Cloudflare e um ADR |
 | Crescimento do repositório com commits de dados | Dados gerados têm poucos MB e diffs pequenos; reavaliar armazenamento externo (ex.: R2) se o repositório passar de 1 GB |
 

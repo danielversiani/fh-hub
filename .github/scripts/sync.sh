@@ -9,6 +9,8 @@
 #    30-min passes also read the backups that fill it in provisionally (ADR-0027); the watch
 #    goes on until forza.net's own table has the week.
 # 3. Close to the job's time limit, if the week is still pending, it starts the next run itself.
+# After every pass, `pnpm source-alerts` opens, updates or closes the GitHub issue of each source
+# that has been degraded or failing for more than 24 h (ARCHITECTURE §6, RUNBOOK §2).
 set -euo pipefail
 
 BRANCH="${GITHUB_REF_NAME:-main}"
@@ -47,6 +49,16 @@ sync_once() {
   git push -q origin "HEAD:$BRANCH" || return 1
 }
 
+# The alert issues follow sources-status.json as this pass left it. Only on main: a run on a
+# test branch must not open issues. A failure here also ends the run red, so it is not missed.
+alert() {
+  [ "$BRANCH" = main ] || return 0
+  if ! pnpm -s source-alerts; then
+    echo "::warning::Could not update the source alert issues; the next pass tries again."
+    failed=1
+  fi
+}
+
 # A failed pass (a source down, a push that lost a race) is retried by the next one; the run
 # still ends red so the failure shows in GitHub Actions.
 pass() {
@@ -55,6 +67,7 @@ pass() {
     echo "::warning::Sync of ${1:-all sources} failed; the next pass tries again."
     failed=1
   fi
+  alert
   echo "::endgroup::"
 }
 

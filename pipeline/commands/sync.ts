@@ -9,6 +9,7 @@ import { loadManual, loadSources } from '../config';
 import { loadCurationConfig } from '../curate/config';
 import { curate } from '../curate';
 import { downloadSource, readSavedSource, saveSource, toPayload, type RawTab } from '../fetchers';
+import { unhealthySince } from '../health/source-alerts';
 import { HeaderMismatchError } from '../lib/table';
 import { paths, VISIBILITIES, type Visibility } from '../paths';
 import type { SourceStatus } from '../schema/entities';
@@ -193,6 +194,7 @@ export async function sync(options: SyncOptions): Promise<{ ok: boolean }> {
         error: message,
         lastChangedAt: previousStatus?.lastChangedAt,
         lastReadOn: previousStatus?.lastReadOn ?? previousStatus?.lastChangedAt?.slice(0, 10),
+        unhealthySince: unhealthySince(previousStatus, now),
       });
     }
   }

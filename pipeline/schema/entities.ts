@@ -586,6 +586,12 @@ export const SourceStatus = z.object({
   lastChangedAt: z.iso.datetime().optional(),
   /** Day of the last good read (YYYY-MM-DD; a day, not a time, to keep commits quiet). */
   lastReadOn: z.iso.date().optional(),
+  /**
+   * When the source stopped being healthy: the first sync that saw it `degraded` or `failing`,
+   * kept while it stays so and dropped once it is healthy again (it changes only along with
+   * `status`, so no extra commits). Drives the source alerts (pipeline/health/source-alerts.ts).
+   */
+  unhealthySince: z.iso.datetime().optional(),
 });
 export type SourceStatus = z.infer<typeof SourceStatus>;
 
