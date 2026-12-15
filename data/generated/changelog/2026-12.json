@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T23:56:17.323Z",
+  "generatedAt": "2026-12-15T05:13:00.847Z",
   "items": [
     {
       "at": "2026-12-01T02:10:30.458Z",
@@ -7861,6 +7861,98 @@
       "class": "A",
       "entity": {
         "id": "nc-fec680b509",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "t1.5",
+      "at": "2026-12-15T05:13:00.847Z",
+      "carId": "1995-bmw-850csi",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|1995-bmw-850csi|A|road",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "t1.5",
+      "at": "2026-12-15T05:13:00.847Z",
+      "before": "t2",
+      "carId": "1995-bmw-850csi",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|1995-bmw-850csi|B|road",
+        "type": "meta-ranking"
+      },
+      "kind": "tier-up",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "t1",
+      "at": "2026-12-15T05:13:00.847Z",
+      "carId": "2024-toyota-prius-prime-xse-premium",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|2024-toyota-prius-prime-xse-premium|A|cross-country",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country"
+    },
+    {
+      "after": "A road AWD",
+      "at": "2026-12-15T05:13:00.847Z",
+      "carId": "1995-bmw-850csi",
+      "class": "A",
+      "entity": {
+        "id": "nc-0e26d397ea",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "A cross-country AWD",
+      "at": "2026-12-15T05:13:00.847Z",
+      "carId": "2024-toyota-prius-prime-xse-premium",
+      "class": "A",
+      "entity": {
+        "id": "nc-a41944c2a8",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country"
+    },
+    {
+      "at": "2026-12-15T05:13:00.847Z",
+      "before": "B road AWD",
+      "carId": "1995-bmw-850csi",
+      "class": "B",
+      "entity": {
+        "id": "nc-cda6693a7b",
+        "type": "tune"
+      },
+      "kind": "removed",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2026-12-15T05:13:00.847Z",
+      "carId": "1995-bmw-850csi",
+      "class": "B",
+      "entity": {
+        "id": "nc-e8213a7040",
         "type": "tune"
       },
       "kind": "added",

@@ -1,14 +1,55 @@
 {
-  "generatedAt": "2026-12-14T23:56:17.323Z",
+  "generatedAt": "2026-12-15T05:13:00.847Z",
   "items": [
     {
       "buildTags": [],
       "carId": "1995-bmw-850csi",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-0e26d397ea",
+      "lapRefs": [
+        {
+          "time": "1:01.0",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:01.0 全段操控一般但是加速快",
+      "metaRank": 132,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 269,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.582,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-hokaze"
+    },
+    {
+      "buildTags": [],
+      "carId": "1995-bmw-850csi",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-49fd43c529",
+      "metaRank": 132,
       "name": "A - Road ( Stock brakes )",
       "observations": [
         {
@@ -28,20 +69,23 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "x-r-a-p-7-u-r-3-x"
     },
     {
       "buildTags": [],
       "carId": "1995-bmw-850csi",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-789eeacd3f",
+      "metaRank": 132,
       "name": "Motorboat 1.0",
       "observations": [
         {
@@ -61,53 +105,11 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
-      "tunerId": "ndl-rb38"
-    },
-    {
-      "buildTags": [],
-      "carId": "1995-bmw-850csi",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "B",
-      "confidence": 0.8,
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-cda6693a7b",
-      "lapRefs": [
-        {
-          "time": "1:06.6",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川1:06.6",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 130,
-      "name": "B road AWD",
-      "observations": [
-        {
-          "raw": {},
-          "row": 266,
-          "sourceId": "noa-miyako",
-          "tab": "b-road"
-        }
-      ],
-      "role": "allround",
-      "score": 0.545,
-      "surface": "road",
-      "tier": "t2",
+      "tier": "t1.5",
       "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "noa-miyako"
+      "tunerId": "ndl-rb38"
     },
     {
       "buildTags": [],
@@ -152,7 +154,7 @@
       "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-e66eb4df2a",
-      "metaRank": 130,
+      "metaRank": 95,
       "name": "e92 m3 engine",
       "observations": [
         {
@@ -172,11 +174,49 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.511,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t2",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "myra-driving"
+    },
+    {
+      "buildTags": [],
+      "carId": "1995-bmw-850csi",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-e8213a7040",
+      "lapRefs": [
+        {
+          "time": "1:06.2",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:06.2 全段操控好但是加速慢",
+      "metaRank": 95,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 195,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.582,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-hokaze"
     },
     {
       "buildTags": [
@@ -191,7 +231,7 @@
       "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-eacf5f21fd",
-      "metaRank": 130,
+      "metaRank": 95,
       "name": "purist",
       "observations": [
         {
@@ -211,20 +251,23 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.511,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t2",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "chriszb11"
     },
     {
       "buildTags": [],
       "carId": "1995-bmw-850csi",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-fae5797f40",
+      "metaRank": 132,
       "name": "Kit stock engine",
       "observations": [
         {
@@ -244,10 +287,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "k1z-suimin"
     }
   ],
