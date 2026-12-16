@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T05:13:00.847Z",
+  "generatedAt": "2026-12-16T01:15:37.257Z",
   "items": [
     {
       "buildTags": [],
@@ -51,6 +51,48 @@
       ],
       "class": "A",
       "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-90169071ad",
+      "lapRefs": [
+        {
+          "time": "1:01.3",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:01.3",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 168,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 342,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.545,
+      "surface": "road",
+      "tier": "t2",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-hokaze"
+    },
+    {
+      "buildTags": [],
+      "carId": "2022-bmw-m5-cs",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-f837c027f3",
       "metaRank": 168,
@@ -68,7 +110,7 @@
             "Tuner": "ESV Lawrence",
             "fill": "FFFF0000"
           },
-          "row": 1013,
+          "row": 1014,
           "sourceId": "kleis",
           "tab": "fh6"
         }
