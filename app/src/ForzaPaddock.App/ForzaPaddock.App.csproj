@@ -74,7 +74,8 @@
     <EmbeddedResource Include="Fonts/OFL-Saira.txt" LogicalName="ForzaPaddock.fonts.OFL-Saira.txt" />
     <!--
       The photo DualSense (2026-12-12): the owner's own controller photo and its moving parts, made by him for
-      his HTML overlay. Made by tools/pad-art/convert.ps1 (the photo as a JPEG plus its alpha, about 0.86 MB).
+      his HTML overlay. Made by tools/pad-art/convert.ps1 (the photo as a JPEG plus its alpha, about 0.86 MB); that
+      script stays out of the repository for now, like the pictures.
       Only the owner's build carries them for now (app/README.md): the public and Collaborator builds leave them
       out, and the app then neither offers the look nor picks it (Pad/PadPhotoArt.cs).
     -->
