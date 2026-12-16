@@ -1,15 +1,14 @@
 {
-  "generatedAt": "2026-12-16T01:15:37.257Z",
+  "generatedAt": "2026-12-16T19:03:50.011Z",
   "items": [
     {
       "buildTags": [],
       "carId": "1981-bmw-m1",
       "categories": [],
       "class": "A",
-      "confidence": 0.8,
+      "confidence": 0.35,
       "drivetrain": "RWD",
       "id": "nc-75dc0c7f3f",
-      "metaRank": 185,
       "name": "shoot (firecracker)",
       "observations": [
         {
@@ -29,51 +28,11 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.466,
+      "score": 0.474,
       "surface": "road",
       "tier": "t3",
-      "tierSource": "meta-table",
+      "tierSource": "default",
       "tunerId": "inayamei"
-    },
-    {
-      "buildTags": [],
-      "carId": "1981-bmw-m1",
-      "categories": [],
-      "class": "A",
-      "confidence": 0.8,
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-d92a0ddaac",
-      "lapRefs": [
-        {
-          "time": "1:02.8",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川1:02.8",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 185,
-      "name": "A road AWD",
-      "observations": [
-        {
-          "raw": {},
-          "row": 377,
-          "sourceId": "noa-miyako",
-          "tab": "a-road"
-        }
-      ],
-      "role": "allround",
-      "score": 0.488,
-      "surface": "road",
-      "tier": "t3",
-      "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "msr-sola"
     },
     {
       "buildTags": [

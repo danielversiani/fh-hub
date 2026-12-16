@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T17:02:12.994Z",
+  "generatedAt": "2026-12-16T19:03:50.011Z",
   "items": [
     {
       "at": "2026-12-01T02:10:30.458Z",
@@ -8113,6 +8113,32 @@
         "type": "tune"
       },
       "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "at": "2026-12-16T19:03:50.011Z",
+      "before": "t3",
+      "carId": "1981-bmw-m1",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|1981-bmw-m1|A|road",
+        "type": "meta-ranking"
+      },
+      "kind": "removed",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "at": "2026-12-16T19:03:50.011Z",
+      "before": "A road AWD",
+      "carId": "1981-bmw-m1",
+      "class": "A",
+      "entity": {
+        "id": "nc-d92a0ddaac",
+        "type": "tune"
+      },
+      "kind": "removed",
       "sourceId": "noa-miyako",
       "surface": "road"
     }
