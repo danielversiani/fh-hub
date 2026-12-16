@@ -1049,7 +1049,7 @@ namespace ForzaPaddock.App.Ui
             licenceLinks.Add(new PillButton(T.Get("about.licence.source"), PillKind.Ghost, Theme.Glyph.Open, (s, e) => System.Diagnostics.Process.Start(Licences.RepoUrl)));
 
             var parts = Content.Add(new Card(T.Get("about.thirdparty.eyebrow"), T.Get("about.thirdparty.title"), T.Get("about.thirdparty.description")));
-            foreach (var (name, key) in new[] { ("three.js", "about.thirdparty.three"), ("Microsoft WebView2 SDK", "about.thirdparty.webview2"), ("Barlow", "about.thirdparty.barlow") })
+            foreach (var (name, key) in new[] { ("three.js", "about.thirdparty.three"), ("Microsoft WebView2 SDK", "about.thirdparty.webview2"), ("Barlow", "about.thirdparty.barlow"), ("Rajdhani, Orbitron, Oswald, Saira", "about.thirdparty.boxfonts") })
             {
                 var row = parts.Add(new Row { Ruled = true, Gap = Theme.S(12) });
                 row.Add(new TextBlock(name, Theme.BodySemibold(9.75f)));

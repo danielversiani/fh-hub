@@ -30,6 +30,10 @@ namespace ForzaPaddock.App.Ui
             Section(text, "Microsoft WebView2 SDK — LICENSE.txt", "ForzaPaddock.licenses.webview2.txt");
             Section(text, "Microsoft WebView2 SDK — NOTICE.txt", "ForzaPaddock.licenses.webview2-notice.txt");
             Section(text, "Barlow — SIL Open Font License 1.1", "ForzaPaddock.fonts.OFL.txt");
+            Section(text, "Rajdhani — SIL Open Font License 1.1", "ForzaPaddock.fonts.OFL-Rajdhani.txt");
+            Section(text, "Orbitron — SIL Open Font License 1.1", "ForzaPaddock.fonts.OFL-Orbitron.txt");
+            Section(text, "Oswald — SIL Open Font License 1.1", "ForzaPaddock.fonts.OFL-Oswald.txt");
+            Section(text, "Saira — SIL Open Font License 1.1", "ForzaPaddock.fonts.OFL-Saira.txt");
             return text.ToString();
         }
 

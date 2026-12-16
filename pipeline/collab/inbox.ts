@@ -23,6 +23,8 @@ export interface InboxLap {
     IsLap: boolean;
     Time: number;
     Metres?: number;
+    /** A rewind took the car back during the lap (laps since 2026-12-13; absent in older ones). */
+    Rewound?: boolean;
     Channels: string[];
     Samples: number[][];
   };

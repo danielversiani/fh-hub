@@ -9,7 +9,7 @@ namespace ForzaPaddock.App.Pad
 {
     /// <summary>
     /// The photo DualSense's pictures (2026-12-12): the owner's own controller photo and the six pictures of its
-    /// moving parts, made by him for his HTML overlay, inside the .exe (Pad/Art/, made by tools/pad-art/convert.ps1).
+    /// moving parts, made by him for his HTML overlay, inside the .exe (Pad/Art/, made by tools/pad-art/convert.ps1; both out of the repository for now).
     /// The photo comes as a JPEG for its colours and a grey PNG for its alpha, joined here, with a half and a
     /// quarter copy of it. Loaded once, on a worker thread when the overlay asks ahead (<see cref="Warm"/>) or else
     /// the first time the look is drawn, and kept (about 15 MB) as premultiplied pictures, the fastest for GDI+.
