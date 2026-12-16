@@ -38,6 +38,8 @@ namespace ForzaPaddock.App.Overlay
             var o = Options;
             var v = ghost ? f.GhostPad : f.Pad;
             var look = ghost ? o.ResolveGhostPadLook(f.Pad.Family) : o.ResolvePadLook(f.Pad.Family);
+            // A build without the photo's pictures (app/README.md) draws the DualSense instead, Auto included.
+            if (look == PadLook.DualSensePhoto && !ForzaPaddock.App.Pad.PadPhotoArt.Shipped) look = PadLook.DualSense;
             var caption = v.Source != PadSource.None ? ""
                 : T.Get(ghost ? "padbox.noGhost" : o.PadSource == PadSourceChoice.Game ? "padbox.noGame" : "padbox.noController");
             var area = new RectangleF(0f, 0f, r.Width, r.Height);
@@ -47,9 +49,12 @@ namespace ForzaPaddock.App.Overlay
                 PadMinimal(g, r, v, ghost, caption);
                 return;
             }
+            // The box's background picture (2026-12-14) shows even when the drawing floats over the game.
             if (ghost ? o.ghostPadBackground : o.padBackground) BoxBackground.Paint(g, area, style);
+            else BoxBackground.PaintPicture(g, area, style);
             var colours = new PadColours(PadColour(o.padHighlight), PadColour(o.padFace), o.PadGlow, ghost, caption);
-            if (look == PadLook.DualSense) PadDualSense(g, area, v, colours);
+            if (look == PadLook.DualSensePhoto) PadDualSensePhoto(g, area, v, colours);
+            else if (look == PadLook.DualSense) PadDualSense(g, area, v, colours);
             else PadXbox(g, area, v, colours);
         }
 
@@ -218,9 +223,12 @@ namespace ForzaPaddock.App.Overlay
             while (SuspensionLabelWidth(g, T.Get("padbox.ghost"), tagFont) > tag.Width - height * 0.3f && tagFont.Size > 6.5f)
                 tagFont = FontOf(tagFont.Size - 0.5f, true);
             var shadow = _shadow;
+            var quiet = _quiet;
             _shadow = false;
+            _quiet = true;
             SuspensionLabel(g, T.Get("padbox.ghost"), tagFont, PadInk, tag.Left + tag.Width / 2f, top + (height + tagFont.Size * SuspensionCapHeight) / 2f, 0);
             _shadow = shadow;
+            _quiet = quiet;
             PadArrowChip(g, new RectangleF(tag.Right + gap, top, arrows, height), 0, v.Pressed(PadButtons.East));
             PadArrowChip(g, new RectangleF(tag.Right + gap * 2f + arrows, top, arrows, height), 2, v.Pressed(PadButtons.West));
         }
@@ -344,9 +352,12 @@ namespace ForzaPaddock.App.Overlay
             }
             // The text's own shadow is for the box's surface, not for a lit chip.
             var shadow = _shadow;
+            var quiet = _quiet;
             if (on) _shadow = false;
+            if (on) _quiet = true;
             SuspensionLabel(g, word, fit, ink, left, baseline, -1);
             _shadow = shadow;
+            _quiet = quiet;
         }
 
         /// <summary>A d-pad chip: an arrow (<paramref name="direction"/> 0 up, 1 right, 2 down, 3 left).</summary>
@@ -365,9 +376,12 @@ namespace ForzaPaddock.App.Overlay
             {
                 var letter = button == PadButtons.South ? "A" : button == PadButtons.East ? "B" : button == PadButtons.West ? "X" : "Y";
                 var shadow = _shadow;
+                var quiet = _quiet;
                 if (on) _shadow = false;
+                if (on) _quiet = true;
                 SuspensionLabel(g, letter, font, ink, r.Left + r.Width / 2f, r.Top + (r.Height + font.Size * SuspensionCapHeight) / 2f, 0);
                 _shadow = shadow;
+                _quiet = quiet;
                 return;
             }
             var size = Math.Min(r.Width, r.Height) * 0.5f;

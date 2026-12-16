@@ -28,14 +28,95 @@ namespace ForzaPaddock.App
         public static string Engines => Path.Combine(Root, "engines.json");
         /// <summary>The G-force radar's records per car (its peaks, envelope and driving time).</summary>
         public static string GForce => Path.Combine(Root, "gforce.json");
+        /// <summary>The app's copies of the pictures the player put in the picture boxes (ImageBoxes, 2026-12-14).</summary>
+        public static string Images => Path.Combine(Root, "images");
 
         /// <summary>Machine-local, not roaming: the 3D view's browser data and its loader DLL.</summary>
         public static readonly string Local =
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ForzaPaddock");
 
-        public static void WriteText(string path, string text) => Core.TextFile.Write(path, text);
+        public static void WriteText(string path, string text) => Put(path, text, NextTurn());
 
         public static string? ReadText(string path) => Core.TextFile.Read(path);
+
+        // A write or a deletion can also be asked "soon" (the review of 2026-12-15): it goes to a worker thread, for a moment
+        // that must not wait for the disk (the automatic feel switch as the car leaves the line, a shortcut over the game).
+        // Each one takes its turn when it is asked, and a later one of the same file, now or soon, always wins: an earlier
+        // one still on its way never lands over it.
+
+        /// <summary>Writes <paramref name="text"/> (taken now) on a worker thread; quiet when the file cannot be written.</summary>
+        public static void WriteTextSoon(string path, string text) => Soon(path, text);
+
+        /// <summary>Deletes the file now, in its turn (a write of it still on its way never lands after).</summary>
+        public static void Delete(string path) => Put(path, null, NextTurn());
+
+        /// <summary>Deletes the file on a worker thread; quiet when it cannot be deleted.</summary>
+        public static void DeleteSoon(string path) => Soon(path, null);
+
+        /// <summary>Waits, up to <paramref name="ms"/>, for the writes still on their way (the app closing).</summary>
+        public static void Flush(int ms)
+        {
+            var until = Environment.TickCount + ms;
+            lock (PendingLock)
+                while (_pending > 0)
+                {
+                    var left = until - Environment.TickCount;
+                    if (left <= 0 || !System.Threading.Monitor.Wait(PendingLock, left)) return;
+                }
+        }
+
+        /// <summary>Each file's last turn written, and its lock (a file at a time: other files never wait).</summary>
+        private sealed class FileTurn
+        {
+            public long Last;
+        }
+
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, FileTurn> Turns =
+            new System.Collections.Concurrent.ConcurrentDictionary<string, FileTurn>(StringComparer.OrdinalIgnoreCase);
+
+        private static long _lastTurn;
+        private static readonly object PendingLock = new object();
+        private static int _pending;
+
+        private static long NextTurn() => System.Threading.Interlocked.Increment(ref _lastTurn);
+
+        private static void Soon(string path, string? text)
+        {
+            var turn = NextTurn();
+            lock (PendingLock) _pending++;
+            System.Threading.ThreadPool.QueueUserWorkItem(_ =>
+            {
+                try
+                {
+                    Put(path, text, turn);
+                }
+                catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+                {
+                    // Written again at the next change, as a write that fails now would be.
+                }
+                finally
+                {
+                    lock (PendingLock)
+                    {
+                        _pending--;
+                        System.Threading.Monitor.PulseAll(PendingLock);
+                    }
+                }
+            });
+        }
+
+        /// <summary>Writes (or, with no text, deletes) the file unless a later turn already did.</summary>
+        private static void Put(string path, string? text, long turn)
+        {
+            var file = Turns.GetOrAdd(path, _ => new FileTurn());
+            lock (file)
+            {
+                if (file.Last > turn) return;
+                file.Last = turn;
+                if (text != null) Core.TextFile.Write(path, text);
+                else if (File.Exists(path)) File.Delete(path);
+            }
+        }
     }
 
     [DataContract]
@@ -139,6 +220,77 @@ namespace ForzaPaddock.App
         [DataMember(Order = 44)] public bool LightDefaultsMoved = true;
 
         /// <summary>
+        /// The design each extra speedometer shows (2026-12-13, Core.Speedo.SpeedoSlots), like <see cref="SpeedoDesign"/>
+        /// for the first: "" = the first style. Kept when the speedometer is turned off, so it comes back as it was.
+        /// </summary>
+        [DataMember(Order = 45)] public string SpeedoDesign2 = "";
+        [DataMember(Order = 46)] public string SpeedoDesign3 = "";
+
+        /// <summary>
+        /// The key that goes to the next preset in the list, with the game in front ("" = none; a player's suggestion, passed
+        /// on by the owner on 2026-12-14). Each preset's own key is in its file (Preset.Hotkey).
+        /// </summary>
+        [DataMember(Order = 47)] public string NextPresetHotkey = "";
+
+        /// <summary>
+        /// Where the boxes are on screen now, and the preset they were taken from (2026-12-14, presets as a snapshot): moves,
+        /// sizes and boxes turned on or off change only these, until "Atualizar preset" writes them into the preset. With
+        /// the looks above (DeltaBar, Boxes, BoxOptions, Radar, SpeedoDesign*), the setup on screen. Null in a file from
+        /// before: the preset's own places.
+        /// </summary>
+        [DataMember(Order = 48)] public List<BoxPlacement>? LiveBoxes;
+        [DataMember(Order = 49)] public string LivePreset = "";
+
+        /// <summary>
+        /// The controller shortcut that goes to the next preset in the list, with the game in front ("" = none; the owner,
+        /// 2026-12-14), as Core.Pad.PadShortcut.Text writes it. Each preset's own is in its file (Preset.PadShortcut).
+        /// </summary>
+        [DataMember(Order = 50)] public string NextPresetPadShortcut = "";
+
+        /// <summary>
+        /// The "Tablet (streaming)" output on Controle › Xbox (ADR-0038, 2026-12-14): the Xbox live effects sent to
+        /// the Forza Paddock app on an Android tablet. Off until the player turns it on. The address, port and code
+        /// are kept as typed; Pad/TabletOutput checks them and the page says what is wrong.
+        /// </summary>
+        [DataMember(Order = 51)] public bool TabletOn;
+        /// <summary>The tablet's IPv4 address, as the tablet app shows it ("192.168.0.23").</summary>
+        [DataMember(Order = 52)] public string TabletAddress = "";
+        [DataMember(Order = 53)] public int TabletPort = ForzaPaddock.Core.Pad.TabletLink.DefaultPort;
+        /// <summary>The 6-digit pairing code the tablet app shows ("012 345").</summary>
+        [DataMember(Order = 54)] public string TabletCode = "";
+
+        // The feel presets ("presets de vibração", 2026-12-15; Core.Pad.FeelPreset): each in its own file in feel-presets\,
+        // with its own shortcuts. The feel in use stays in Pad and Xbox above.
+        /// <summary>The feel preset the controllers' feel was taken from ("" in a file from before: the first one).</summary>
+        [DataMember(Order = 55)] public string FeelPreset = "";
+        /// <summary>The key that goes to the next feel preset in the list, with the game in front ("" = none).</summary>
+        [DataMember(Order = 56)] public string NextFeelHotkey = "";
+        /// <summary>The controller shortcut that goes to the next feel preset ("" = none), as Core.Pad.PadShortcut.Text writes it.</summary>
+        [DataMember(Order = 57)] public string NextFeelPadShortcut = "";
+        /// <summary>The automatic switch by race (Core.Pad.FeelAutoMode's name): "Off" until the player turns it on.</summary>
+        [DataMember(Order = 58)] public string FeelAuto = "Off";
+        /// <summary>The automatic switch's feel presets by name ("" = none): every race's, or the fallback, and each category's.</summary>
+        [DataMember(Order = 59)] public string FeelAutoGlobal = "";
+        [DataMember(Order = 60)] public string FeelAutoAsphalt = "";
+        [DataMember(Order = 61)] public string FeelAutoDirt = "";
+        [DataMember(Order = 62)] public string FeelAutoCrossCountry = "";
+
+        /// <summary>
+        /// The edit grid (the owner, 2026-12-15: a grid while the overlays are placed, "Com ímã"): shown, the magnet, and its
+        /// size in pixels (one of Core.Presets.GridSnap.SizeChoices). The same for every preset, like the rest of the app's
+        /// own settings.
+        /// </summary>
+        [DataMember(Order = 65)] public bool EditGrid = true;
+        [DataMember(Order = 66)] public bool EditSnap = true;
+        [DataMember(Order = 67)] public int EditGridSize = ForzaPaddock.Core.Presets.GridSnap.DefaultSize;
+
+        /// <summary>
+        /// The colours picked with "Personalizada…" (2026-12-15), newest first ("#RRGGBB", at most 16): the colour picker's
+        /// own row of custom colours, and what the custom swatch shows before a colour of its own is chosen.
+        /// </summary>
+        [DataMember(Order = 68)] public List<string>? CustomColours = new List<string>();
+
+        /// <summary>
         /// The reader does not run the initialisers above: without this, an older file (without the
         /// speedometer's options) would come back with 0 and empty texts.
         /// </summary>
@@ -175,6 +327,9 @@ namespace ForzaPaddock.App
         }
 
         public void Save() => Paths.WriteText(Paths.Settings, Json.Write(this));
+
+        /// <summary>The settings as they are now, written on a worker thread (<see cref="Paths.WriteTextSoon"/>).</summary>
+        public void SaveSoon() => Paths.WriteTextSoon(Paths.Settings, Json.Write(this));
     }
 
     /// <summary>The lights' sensitivity kept for one car (0–100 each, 50 = the thresholds as measured; the general values' defaults here too).</summary>
@@ -273,6 +428,21 @@ namespace ForzaPaddock.App
             Paths.WriteText(FileOf(preset.Name), Json.Write(preset));
         }
 
+        /// <summary>
+        /// Writes again a preset read without a snapshot, now given one (PresetSnapshot.Migrate). Quiet when the file cannot
+        /// be written: it gets the looks in use again next time.
+        /// </summary>
+        public static void SaveQuietly(Preset preset)
+        {
+            try
+            {
+                Save(preset);
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            {
+            }
+        }
+
         public static void Delete(Preset preset)
         {
             var file = FileOf(preset.Name);
@@ -285,10 +455,63 @@ namespace ForzaPaddock.App
         /// </summary>
         public static bool FileTaken(string name) => File.Exists(FileOf(name));
 
-        private static string FileOf(string name)
+        internal static string FileOf(string name, string? folder = null)
         {
             var safe = new string(name.Select(c => Path.GetInvalidFileNameChars().Contains(c) ? '_' : c).ToArray());
-            return Path.Combine(Paths.Presets, safe + ".json");
+            return Path.Combine(folder ?? Paths.Presets, safe + ".json");
+        }
+    }
+
+    /// <summary>
+    /// The presets' drafts (2026-12-14, presets as a snapshot): the changes not written into a preset when the player
+    /// switched to another, one file each in presets\drafts, named like the preset's own file. Given back when the player
+    /// comes back to the preset, and dropped by "Atualizar preset" or "Descartar alterações". A version of the app from
+    /// before reads only the files right in presets\, so it never takes a draft for a preset.
+    /// </summary>
+    internal static class DraftStore
+    {
+        public static string Folder => Path.Combine(Paths.Presets, "drafts");
+
+        /// <summary>Every draft that can be read (some may be of a preset no longer there: they only keep their pictures).</summary>
+        public static List<Preset> LoadAll()
+        {
+            var list = new List<Preset>();
+            if (!Directory.Exists(Folder)) return list;
+            foreach (var file in Directory.GetFiles(Folder, "*.json").OrderBy(f => f, StringComparer.OrdinalIgnoreCase))
+            {
+                var text = Paths.ReadText(file);
+                var draft = text == null ? null : Json.Read<Preset>(text);
+                if (draft == null || draft.Name.Length == 0 || draft.Looks == null) continue;
+                draft.Looks.Clean();
+                list.Add(draft);
+            }
+            return list;
+        }
+
+        public static void Save(Preset draft)
+        {
+            foreach (var b in draft.Boxes) b.Clamp();
+            try
+            {
+                Paths.WriteText(PresetStore.FileOf(draft.Name, Folder), Json.Write(draft));
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            {
+                // Kept in memory while the app is open: the changes are lost only if the app closes on another preset.
+            }
+        }
+
+        public static void Delete(string name)
+        {
+            try
+            {
+                var file = PresetStore.FileOf(name, Folder);
+                if (File.Exists(file)) File.Delete(file);
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            {
+                // Tried again when the player next leaves the preset; nothing of the setup on screen is lost.
+            }
         }
     }
 

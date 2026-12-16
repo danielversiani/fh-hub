@@ -70,5 +70,63 @@ namespace ForzaPaddock.App.Speedo
             foreach (var family in _fonts.Families)
                 if (family.Name.IndexOf("Medium", StringComparison.OrdinalIgnoreCase) >= 0) _medium = family;
         }
+
+        // The box fonts (Overlay/BoxFonts.cs, the owner's OK of 2026-12-15), all in one collection loaded at the first ask.
+        private static readonly string[] BoxFiles =
+        {
+            "ForzaPaddock.fonts.Rajdhani-SemiBold.ttf", "ForzaPaddock.fonts.Orbitron.ttf",
+            "ForzaPaddock.fonts.Oswald.ttf", "ForzaPaddock.fonts.Saira.ttf",
+        };
+        private static bool _boxLoaded;
+        private static PrivateFontCollection? _boxFonts;
+
+        /// <summary>
+        /// One of the box fonts by the name Windows gives it, e.g. "Oswald Medium" (Orbitron, Oswald and Saira are variable
+        /// fonts: Windows lists each named weight as a family of its own); null when it is not there or would not load.
+        /// </summary>
+        public static FontFamily? Named(string name)
+        {
+            lock (Lock)
+            {
+                if (!_boxLoaded)
+                {
+                    _boxLoaded = true;
+                    try
+                    {
+                        var fonts = new PrivateFontCollection();
+                        foreach (var file in BoxFiles) AddResource(fonts, file);
+                        _boxFonts = fonts;
+                    }
+                    catch (Exception e) when (e is IOException || e is ArgumentException || e is ExternalException || e is OutOfMemoryException)
+                    {
+                        // Without them the picker's bundled names draw the app's own typefaces.
+                    }
+                }
+                if (_boxFonts == null) return null;
+                foreach (var family in _boxFonts.Families)
+                    if (string.Equals(family.Name, name, StringComparison.OrdinalIgnoreCase)) return family;
+                return null;
+            }
+        }
+
+        private static void AddResource(PrivateFontCollection fonts, string name)
+        {
+            using (var stream = typeof(EmbeddedFonts).Assembly.GetManifestResourceStream(name))
+            {
+                if (stream == null) return;
+                var bytes = new byte[stream.Length];
+                var read = 0;
+                while (read < bytes.Length)
+                {
+                    var n = stream.Read(bytes, read, bytes.Length - read);
+                    if (n <= 0) break;
+                    read += n;
+                }
+                // Never freed: the collection draws from it until the app closes.
+                var memory = Marshal.AllocCoTaskMem(read);
+                Marshal.Copy(bytes, 0, memory, read);
+                fonts.AddMemoryFont(memory, read);
+            }
+        }
     }
 }

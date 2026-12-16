@@ -58,6 +58,48 @@ namespace ForzaPaddock.Core.Presets
         [DataMember(Order = 1)] public string Name = "";
         [DataMember(Order = 2)] public List<BoxPlacement> Boxes = new List<BoxPlacement>();
 
+        /// <summary>
+        /// The key that switches to this preset with the game in front ("Delete", "Ctrl+1"; "" = none), as the app's
+        /// Hotkey.Text writes it (a player's suggestion, passed on by the owner on 2026-12-14). In the preset's own
+        /// file, so a rename carries it; a new preset copied from another starts without one.
+        /// </summary>
+        [DataMember(Order = 3)] public string Hotkey = "";
+
+        /// <summary>
+        /// The looks of the preset's snapshot, its "foto" (the owner's decision of 2026-12-14): with <see cref="Boxes"/>,
+        /// everything about the overlays as they were when the player saved or updated the preset. Null in a file from
+        /// before it: the app gives it the looks in use the first time it reads it (<see cref="PresetSnapshot.Migrate"/>).
+        /// </summary>
+        [DataMember(Order = 4)] public PresetLooks? Looks;
+
+        /// <summary>
+        /// The controller button (or held button and pressed button) that switches to this preset with the game in front
+        /// ("LeftFn", "Create+Right"; "" = none), as <see cref="Pad.PadShortcut.Text"/> writes it (the owner, 2026-12-14).
+        /// Like <see cref="Hotkey"/>: in the preset's own file, not part of its snapshot, and a new preset copied from
+        /// another starts without one.
+        /// </summary>
+        [DataMember(Order = 5)] public string PadShortcut = "";
+
+        /// <summary>
+        /// The feel preset (Pad.FeelPreset, by name) the controllers switch to whenever this preset becomes the one in use, by
+        /// the list, its shortcut or the next-preset shortcut; "" = leave the feel as it is (the default). The owner, 2026-12-15,
+        /// on tying the two kinds of presets: "vale ter a opção de ser atrelado e mudar junto ou não". Like the shortcuts: in
+        /// the preset's own file, not part of its snapshot.
+        /// </summary>
+        [DataMember(Order = 6)] public string FeelPreset = "";
+
+        /// <summary>The reader does not run the initialisers: a file from before the keys comes back with none, not null.</summary>
+        [OnDeserializing]
+        private void Defaults(StreamingContext context)
+        {
+            Name = "";
+            Boxes = new List<BoxPlacement>();
+            Hotkey = "";
+            Looks = null;
+            PadShortcut = "";
+            FeelPreset = "";
+        }
+
         /// <summary>The preset a new player starts with: every box, around the edges of the screen.</summary>
         public static Preset Default(string name) => new Preset
         {
@@ -145,6 +187,25 @@ namespace ForzaPaddock.Core.Presets
             // 0.70), under the slip box (to 0.75) and the G-force radar's place (to 0.82); about 5:3 at 16:9.
             if (kind == BoxKind.Pad) return new BoxPlacement(BoxKind.Pad, 0.335, 0.82, 0.16, 0.17);
             if (kind == BoxKind.GhostPad) return new BoxPlacement(BoxKind.GhostPad, 0.505, 0.82, 0.16, 0.17);
+            // Nor the extra speedometers (2026-12-13), their height nominal at 16:9 for a square design (width × 16/9,
+            // like the first's 0.16 and 0.28; the real one follows the design), clear of every box that shows while
+            // driving, of where each goes when turned on, of the HUD preset's, of the races column, which shows with
+            // them before a start, and of the game's list of the cars ("Time Splits", top right: about 0.73–0.975 of
+            // the width and down to 0.265 with six rows at 16:9 in the owner's recording of 2026-12-05), which shows
+            // with them in a race (the agent's suggestion, to be tuned by eye). Both left of the middle, the only room
+            // left that is not on the road ahead: right of the radar's place (to 0.18). The second 12% wide, under the
+            // third, above the inputs box (from 0.80) even at 21:9. The third 10% wide, under the HUD stack (to 0.271)
+            // and above the second (from 0.50) at 21:9 with the default design; a Legacy-shaped one there reaches 0.52
+            // at 21:9.
+            if (kind == BoxKind.Speedometer2) return new BoxPlacement(BoxKind.Speedometer2, 0.19, 0.50, 0.12, 0.21);
+            if (kind == BoxKind.Speedometer3) return new BoxPlacement(BoxKind.Speedometer3, 0.19, 0.28, 0.10, 0.10 * 16.0 / 9.0);
+            // Nor the player's pictures (2026-12-14, ImageBoxes): four small boxes side by side in the bottom-left
+            // corner, where a stream's logo often goes, under the inputs box and the HUD preset's radar (both to 0.90),
+            // left of the controller boxes (from 0.335) and below the extra speedometers, far from the road ahead and
+            // from the game's list of the cars (top right). The agent's suggestion, to be tuned by eye: the player
+            // moves each one where they want it.
+            var image = ImageBoxes.SlotOf(kind);
+            if (image >= 0) return new BoxPlacement(kind, 0.02 + 0.075 * image, 0.905, 0.07, 0.085);
             return Default("").Find(kind) ?? new BoxPlacement(kind, 0.4, 0.4, 0.2, 0.1);
         }
     }

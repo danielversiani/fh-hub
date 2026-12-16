@@ -18,6 +18,10 @@ namespace ForzaPaddock.App.Pad
     /// takes nothing from the game, Steam or DSX. A DualSense read by HID wins: Steam Input or DSX may show
     /// it as an XInput pad too. With a DualSense and another pad both there, the other one is shown only
     /// when it moves while the DualSense rests (<see cref="SwitchMs"/>).
+    /// Since 2026-12-14 the presets' controller shortcuts use it too (<see cref="UseButtons"/>): every DualSense
+    /// report's buttons go to <see cref="ButtonSink"/>, on this thread. With only them using it, XInput is not polled
+    /// and <see cref="TryRead"/> says nothing, so the controller boxes behave as before. The trigger effects
+    /// (DualSenseHid) write through a handle of their own, under their own lock: the two never share one.
     /// </remarks>
     internal sealed class PadReader : IDisposable
     {
@@ -37,6 +41,11 @@ namespace ForzaPaddock.App.Pad
         private readonly object _gate = new object();
         private readonly object _state = new object();
         private int _users;
+        private int _buttonUsers;
+        /// <summary>Some controller box uses the reader (<see cref="_users"/> above 0): XInput is polled and the state is given out.</summary>
+        private volatile bool _boxes;
+        private volatile Action<PadButtons, long, bool>? _buttonSink;
+        private volatile int _sense;
         private Run? _run;
         private PadInputs _latest = PadInputs.Nothing;
         private bool _has;
@@ -54,11 +63,9 @@ namespace ForzaPaddock.App.Pad
         {
             lock (_gate)
             {
-                if (_users++ > 0) return;
-                var run = new Run();
-                run.Thread = new Thread(() => Loop(run)) { IsBackground = true, Name = "Pad reader", Priority = ThreadPriority.Normal };
-                _run = run;
-                run.Thread.Start();
+                _users++;
+                _boxes = true;
+                StartLocked();
             }
         }
 
@@ -68,9 +75,52 @@ namespace ForzaPaddock.App.Pad
             lock (_gate)
             {
                 if (_users == 0 || --_users > 0) return;
-                StopLocked();
+                _boxes = false;
+                lock (_state)
+                {
+                    _latest = PadInputs.Nothing;
+                    _has = false;
+                }
+                if (_buttonUsers == 0) StopLocked();
             }
         }
+
+        /// <summary>
+        /// The presets' controller shortcuts need the DualSense's buttons (2026-12-14): the reader runs while at least one
+        /// such user does, the DualSense only (no XInput poll), and gives each report's buttons to <see cref="ButtonSink"/>.
+        /// </summary>
+        public void UseButtons()
+        {
+            lock (_gate)
+            {
+                _buttonUsers++;
+                StartLocked();
+            }
+        }
+
+        /// <summary>The end of one <see cref="UseButtons"/>.</summary>
+        public void ReleaseButtons()
+        {
+            lock (_gate)
+            {
+                if (_buttonUsers == 0 || --_buttonUsers > 0) return;
+                if (_users == 0) StopLocked();
+            }
+        }
+
+        /// <summary>
+        /// Gets every DualSense report's buttons while the reader runs, on the reader's thread: the buttons, a steady
+        /// clock in milliseconds and whether it is the first report since the controller was opened. It must be quick and
+        /// never throw. Set once by the window.
+        /// </summary>
+        public Action<PadButtons, long, bool>? ButtonSink
+        {
+            get => _buttonSink;
+            set => _buttonSink = value;
+        }
+
+        /// <summary>What the reader knows of the DualSense now (for the shortcut field's hints; any thread).</summary>
+        public SenseStatus Sense => (SenseStatus)_sense;
 
         /// <summary>Someone uses the reader (it may still be looking for a pad).</summary>
         public bool Active
@@ -81,22 +131,23 @@ namespace ForzaPaddock.App.Pad
             }
         }
 
-        /// <summary>The controller's latest state (<see cref="PadSource.Controller"/>); false when none is read now.</summary>
+        /// <summary>The controller's latest state (<see cref="PadSource.Controller"/>); false when none is read now, or no controller box uses the reader.</summary>
         public bool TryRead(out PadInputs pad)
         {
             lock (_state)
             {
-                pad = _has ? _latest : PadInputs.Nothing;
-                return _has;
+                var has = _has && _boxes;
+                pad = has ? _latest : PadInputs.Nothing;
+                return has;
             }
         }
 
-        /// <summary>The controller read now, or <see cref="PadFamily.Unknown"/> when none.</summary>
+        /// <summary>The controller read now, or <see cref="PadFamily.Unknown"/> when none (or no controller box uses the reader).</summary>
         public PadFamily Family
         {
             get
             {
-                lock (_state) return _has ? _latest.Family : PadFamily.Unknown;
+                lock (_state) return _has && _boxes ? _latest.Family : PadFamily.Unknown;
             }
         }
 
@@ -107,9 +158,20 @@ namespace ForzaPaddock.App.Pad
             lock (_gate)
             {
                 _users = 0;
+                _buttonUsers = 0;
+                _boxes = false;
                 stopped = StopLocked();
             }
             stopped?.Thread?.Join(JoinMs);
+        }
+
+        private void StartLocked()
+        {
+            if (_run != null) return;
+            var run = new Run();
+            run.Thread = new Thread(() => Loop(run)) { IsBackground = true, Name = "Pad reader", Priority = ThreadPriority.Normal };
+            _run = run;
+            run.Thread.Start();
         }
 
         private Run? StopLocked()
@@ -125,6 +187,7 @@ namespace ForzaPaddock.App.Pad
                 _latest = PadInputs.Nothing;
                 _has = false;
             }
+            _sense = 0;
             return run;
         }
 
@@ -147,9 +210,10 @@ namespace ForzaPaddock.App.Pad
                 {
                     try
                     {
-                        devices.Step();
+                        devices.Step(_boxes, _buttonSink);
                         var pad = devices.Pick(out var has);
                         Publish(run, pad, has);
+                        if (!run.Stop) _sense = (int)devices.Sense;
                         devices.Wait(run.Wake);
                     }
                     catch (Exception)
@@ -157,6 +221,7 @@ namespace ForzaPaddock.App.Pad
                         // Never take the app down: drop the pads, rest a moment, look for them again.
                         devices.Drop();
                         Publish(run, PadInputs.Nothing, false);
+                        if (!run.Stop) _sense = 0;
                         run.Wake.WaitOne(50);
                     }
                 }
@@ -178,23 +243,55 @@ namespace ForzaPaddock.App.Pad
             private readonly IntPtr[] _handles = new IntPtr[3];
             private SenseInput? _sense;
             private bool _xinput = true;
+            /// <summary>A controller box uses the reader: XInput is polled (only the DualSense for the shortcuts alone).</summary>
+            private bool _wantXInput;
+            /// <summary>The next DualSense report is the first since it was opened.</summary>
+            private bool _senseFresh;
+            private bool _senseFull, _senseReported;
             private int _slot = -1;
             private long _senseScanAt, _slotScanAt, _pollAt;
             private long _senseMoved = Never, _slotMoved = Never;
             private PadInputs _sensePad = PadInputs.Nothing, _slotPad = PadInputs.Nothing;
 
-            /// <summary>Looks for missing pads when due, takes every DualSense report that came and polls XInput when due.</summary>
-            public void Step()
+            /// <summary>What is known of the DualSense now.</summary>
+            public SenseStatus Sense
+            {
+                get
+                {
+                    if (_sense == null) return SenseStatus.None;
+                    var status = SenseStatus.Open;
+                    if (_sense.Edge) status |= SenseStatus.Edge;
+                    if (_sense.Bluetooth) status |= SenseStatus.Bluetooth;
+                    if (_senseReported) status |= SenseStatus.Reported;
+                    if (_senseFull) status |= SenseStatus.Full;
+                    return status;
+                }
+            }
+
+            /// <summary>
+            /// Looks for missing pads when due, takes every DualSense report that came (each one's buttons to
+            /// <paramref name="sink"/>) and polls XInput when due and <paramref name="xinput"/>.
+            /// </summary>
+            public void Step(bool xinput, Action<PadButtons, long, bool>? sink)
             {
                 var now = _clock.ElapsedMilliseconds;
+                _wantXInput = xinput;
+                if (!xinput && _slot >= 0)
+                {
+                    _slot = -1;
+                    _slotPad = PadInputs.Nothing;
+                    _slotMoved = Never;
+                }
                 if (_sense == null && now >= _senseScanAt)
                 {
                     _sense = SenseInput.Open(DualSenseHid.FindForReading());
                     _senseScanAt = now + (_slot >= 0 ? RescanBesideMs : RescanMs);
                     _sensePad = PadInputs.Nothing;
                     _senseMoved = Never;
+                    _senseFresh = true;
+                    _senseFull = _senseReported = false;
                 }
-                if (_xinput && _slot < 0 && now >= _slotScanAt)
+                if (xinput && _xinput && _slot < 0 && now >= _slotScanAt)
                 {
                     _slot = FirstSlot(ref _xinput);
                     _slotScanAt = now + RescanMs;
@@ -212,6 +309,10 @@ namespace ForzaPaddock.App.Pad
                         if (!PadReports.DualSense(_sense.Report, _sense.Count, _sense.Bluetooth, out var pad)) continue;
                         _sensePad = pad;
                         if (!pad.AtRest) _senseMoved = now;
+                        _senseFull = PadReports.DualSenseFull(_sense.Report, _sense.Count, _sense.Bluetooth);
+                        _senseReported = true;
+                        if (sink != null) sink(pad.Buttons, now, _senseFresh);
+                        _senseFresh = false;
                     }
                     if (got < 0)
                     {
@@ -256,7 +357,7 @@ namespace ForzaPaddock.App.Pad
             {
                 var now = _clock.ElapsedMilliseconds;
                 var untilPoll = _slot >= 0 ? _pollAt - now : long.MaxValue;
-                var untilScan = Math.Min(_sense == null ? _senseScanAt - now : long.MaxValue, _xinput && _slot < 0 ? _slotScanAt - now : long.MaxValue);
+                var untilScan = Math.Min(_sense == null ? _senseScanAt - now : long.MaxValue, _wantXInput && _xinput && _slot < 0 ? _slotScanAt - now : long.MaxValue);
                 var ms = Math.Max(0L, Math.Min(1000L, Math.Min(untilPoll, untilScan)));
                 if (ms == 0) return;
                 var count = 0;
@@ -337,11 +438,12 @@ namespace ForzaPaddock.App.Pad
             private readonly int _length;
             private IntPtr _buffer, _overlapped;
 
-            private SenseInput(SafeFileHandle handle, int length, bool bluetooth)
+            private SenseInput(SafeFileHandle handle, int length, bool bluetooth, bool edge)
             {
                 _handle = handle;
                 _length = length;
                 Bluetooth = bluetooth;
+                Edge = edge;
                 Report = new byte[length];
                 _buffer = Marshal.AllocHGlobal(length);
                 _overlapped = Marshal.AllocHGlobal(OverlappedSize);
@@ -349,6 +451,8 @@ namespace ForzaPaddock.App.Pad
             }
 
             public bool Bluetooth { get; }
+            /// <summary>A DualSense Edge (it has the Fn and back buttons).</summary>
+            public bool Edge { get; }
             /// <summary>The last report read, its id first.</summary>
             public byte[] Report { get; }
             /// <summary>How many bytes of <see cref="Report"/> the last read filled.</summary>
@@ -368,7 +472,7 @@ namespace ForzaPaddock.App.Pad
                     handle.Dispose();
                     return null;
                 }
-                var input = new SenseInput(handle, probe.OutputLength, probe.Link == PadLink.Bluetooth);
+                var input = new SenseInput(handle, probe.OutputLength, probe.Link == PadLink.Bluetooth, probe.Edge);
                 if (input.Event != IntPtr.Zero) return input;
                 input.Dispose();
                 return null;
@@ -440,5 +544,21 @@ namespace ForzaPaddock.App.Pad
 
         [DllImport("kernel32.dll", SetLastError = true)]
         private static extern bool ReadFile(SafeFileHandle file, IntPtr buffer, int count, IntPtr read, IntPtr overlapped);
+    }
+
+    /// <summary>What <see cref="PadReader"/> knows of the DualSense it reads (the shortcut field's hints).</summary>
+    [Flags]
+    internal enum SenseStatus
+    {
+        None = 0,
+        /// <summary>A DualSense is open for reading.</summary>
+        Open = 1,
+        /// <summary>It is a DualSense Edge.</summary>
+        Edge = 2,
+        Bluetooth = 4,
+        /// <summary>At least one report came since it was opened.</summary>
+        Reported = 8,
+        /// <summary>The last report was a full one (the mute, Fn and back buttons can be seen).</summary>
+        Full = 16,
     }
 }

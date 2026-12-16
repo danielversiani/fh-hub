@@ -27,6 +27,8 @@ namespace ForzaPaddock.App.Pad
         public PadState State { get; set; }
         public PadLink Link { get; set; }
         public string Model { get; set; } = "";
+        /// <summary>A DualSense Edge (Sony 054C:0DF2), with the Fn and back buttons.</summary>
+        public bool Edge { get; set; }
         public string Path { get; set; } = "";
         public int OutputLength { get; set; }
         public string Error { get; set; } = "";
@@ -75,6 +77,7 @@ namespace ForzaPaddock.App.Pad
                     {
                         Path = path,
                         Model = ModelName(attributes.ProductID),
+                        Edge = attributes.ProductID == DualSenseEdge,
                         Link = IsBluetooth(path) ? PadLink.Bluetooth : PadLink.Usb,
                         OutputLength = length,
                     };
@@ -118,6 +121,7 @@ namespace ForzaPaddock.App.Pad
                         State = PadState.Ready,
                         Path = path,
                         Model = ModelName(attributes.ProductID),
+                        Edge = attributes.ProductID == DualSenseEdge,
                         Link = IsBluetooth(path) ? PadLink.Bluetooth : PadLink.Usb,
                         OutputLength = length,
                     };

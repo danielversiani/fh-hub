@@ -9,7 +9,8 @@ namespace ForzaPaddock.Core.Pad
     /// </summary>
     /// <remarks>
     /// The DualSense's input report layout is a public fact (the same sources as its output report, see
-    /// app/THIRD_PARTY_NOTICES.md); no code is copied. XInput's is Microsoft's documented XINPUT_GAMEPAD.
+    /// app/THIRD_PARTY_NOTICES.md; the mute, Fn and back buttons' bits as SDL reads them, zlib licence); no code is
+    /// copied. XInput's is Microsoft's documented XINPUT_GAMEPAD.
     /// </remarks>
     public static class PadReports
     {
@@ -37,6 +38,7 @@ namespace ForzaPaddock.Core.Pad
             pad = PadInputs.Nothing;
             if (report == null || length < 10 || length > report.Length) return false;
             int sticks, triggers, face, shoulders, system;
+            var full = true;
             if (report[0] == BluetoothReport && bluetooth)
             {
                 if (length < 12) return false;
@@ -59,6 +61,7 @@ namespace ForzaPaddock.Core.Pad
             else if (report[0] == UsbReport)
             {
                 // Bluetooth's short report: the buttons before the triggers.
+                full = false;
                 sticks = 1;
                 face = 5;
                 shoulders = 6;
@@ -92,9 +95,27 @@ namespace ForzaPaddock.Core.Pad
             var y = report[system];
             if ((y & 0x01) != 0) b |= PadButtons.Guide;
             if ((y & 0x02) != 0) b |= PadButtons.Touchpad;
+            // The full report only (in the short one the rest of that byte is a counter): the mute button and the
+            // DualSense Edge's Fn and back buttons (2026-12-14, the presets' controller shortcuts; SDL's layout).
+            if (full)
+            {
+                if ((y & 0x04) != 0) b |= PadButtons.Mute;
+                if ((y & 0x10) != 0) b |= PadButtons.LeftFunction;
+                if ((y & 0x20) != 0) b |= PadButtons.RightFunction;
+                if ((y & 0x40) != 0) b |= PadButtons.LeftPaddle;
+                if ((y & 0x80) != 0) b |= PadButtons.RightPaddle;
+            }
             pad.Buttons = b;
             return true;
         }
+
+        /// <summary>
+        /// Whether a DualSense report read by <see cref="DualSense"/> is a full one, which carries the mute button and the
+        /// DualSense Edge's Fn and back buttons (<see cref="PadShortcuts.FullReportOnly"/>): over USB always; over
+        /// Bluetooth only the report 0x31, which the controller sends once a program asked for it.
+        /// </summary>
+        public static bool DualSenseFull(byte[] report, int length, bool bluetooth) =>
+            report != null && length > 0 && length <= report.Length && (bluetooth ? report[0] == BluetoothReport && length >= 12 : report[0] == UsbReport && length >= 11);
 
         /// <summary>An XInput controller's state (XINPUT_GAMEPAD): triggers 0–255, sticks ±32767 with +Y up.</summary>
         public static PadInputs XInput(ushort buttons, byte leftTrigger, byte rightTrigger, short leftX, short leftY, short rightX, short rightY)

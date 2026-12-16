@@ -22,8 +22,20 @@ namespace ForzaPaddock.Core.Pad
     /// <summary>The physical controller read (only for <see cref="PadSource.Controller"/>).</summary>
     public enum PadFamily { Unknown, DualSense, Xbox }
 
-    /// <summary>A controller box's look: <see cref="Auto"/> follows the controller found (Xbox when not known).</summary>
-    public enum PadLook { Auto, DualSense, Xbox, Minimal }
+    /// <summary>
+    /// A controller box's look: <see cref="Auto"/> follows the controller found (the photo DualSense for a
+    /// DualSense, the Xbox when not known). <see cref="DualSense"/> is the drawn DualSense ("DualSense
+    /// (desenho)" since 2026-12-12) and <see cref="DualSensePhoto"/> the owner's own photo (<see cref="PadPhoto"/>).
+    /// The names are stored in the options: new looks go at the end, none is renamed or renumbered.
+    /// </summary>
+    public enum PadLook { Auto, DualSense, Xbox, Minimal, DualSensePhoto }
+
+    /// <summary>What the looks have in common.</summary>
+    public static class PadLookExtensions
+    {
+        /// <summary>A DualSense look, drawn or photo: its demo acts out a DualSense.</summary>
+        public static bool IsDualSense(this PadLook look) => look == PadLook.DualSense || look == PadLook.DualSensePhoto;
+    }
 
     /// <summary>How a controller box's lit parts glow.</summary>
     public enum PadGlow { Soft, Neon, Bloom }
@@ -34,7 +46,9 @@ namespace ForzaPaddock.Core.Pad
     /// <summary>
     /// A controller's buttons by place, the same on both families: South = A / Cross, East = B / Circle,
     /// West = X / Square, North = Y / Triangle; View = Back / Create; Menu = Start / Options; Guide = the Xbox /
-    /// PS button; Share = the Xbox Series Share button (the DualSense has none; its mute button is ignored).
+    /// PS button; Share = the Xbox Series Share button (the DualSense has none). Since 2026-12-14 the DualSense's
+    /// mute button and the DualSense Edge's two Fn and two back buttons are read too, from the full input report only,
+    /// for the presets' controller shortcuts (<see cref="PadShortcut"/>); the controller boxes do not draw them.
     /// </summary>
     [Flags]
     public enum PadButtons : uint
@@ -57,6 +71,16 @@ namespace ForzaPaddock.Core.Pad
         Guide = 16384,
         Touchpad = 32768,
         Share = 65536,
+        /// <summary>The DualSense's mute button (the full report only).</summary>
+        Mute = 1 << 17,
+        /// <summary>The DualSense Edge's left Fn button, under the left stick (the full report only).</summary>
+        LeftFunction = 1 << 18,
+        /// <summary>The DualSense Edge's right Fn button, under the right stick (the full report only).</summary>
+        RightFunction = 1 << 19,
+        /// <summary>The DualSense Edge's left back button (the full report only).</summary>
+        LeftPaddle = 1 << 20,
+        /// <summary>The DualSense Edge's right back button (the full report only).</summary>
+        RightPaddle = 1 << 21,
     }
 
     /// <summary>

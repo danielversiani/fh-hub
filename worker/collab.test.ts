@@ -158,6 +158,32 @@ describe('sending a lap', () => {
     expect(after.laps).toHaveLength(0);
   });
 
+  it('keeps the rewind mark of the laps that have one', async () => {
+    const e = env();
+    const { code } = await invite(e);
+    const stored = async (body: object) => {
+      const res = await call(e, 'POST', '/api/collab/laps', code, body);
+      expect(res.status).toBe(201);
+      const { id } = (await res.json()) as { id: string };
+      const one = await call(e, 'GET', `/api/collab/laps/${encodeURIComponent(id)}`, ADMIN);
+      return ((await one.json()) as StoredLap).lap;
+    };
+    expect((await stored({ kind: 'benchmark', lap: { ...lap(), Rewound: true } })).Rewound).toBe(
+      true,
+    );
+    expect((await stored({ kind: 'lap', lap: { ...lap(), Rewound: false } })).Rewound).toBe(false);
+    // Laps from before the mark do not have it.
+    expect((await stored({ kind: 'lap', lap: lap() })).Rewound).toBeUndefined();
+    expect(
+      (
+        await call(e, 'POST', '/api/collab/laps', code, {
+          kind: 'lap',
+          lap: { ...lap(), Rewound: 'yes' },
+        })
+      ).status,
+    ).toBe(400);
+  });
+
   it('needs a valid invite', async () => {
     const e = env();
     const body = { kind: 'lap', lap: lap() };

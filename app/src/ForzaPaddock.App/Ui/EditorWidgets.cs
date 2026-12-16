@@ -109,11 +109,14 @@ namespace ForzaPaddock.App.Ui
         protected bool MouseOnHelp => _help.Over(PointToClient(MousePosition));
 
         /// <summary>Draws the "i" right after a label drawn from x over the given width.</summary>
-        protected void PaintHelpAfter(Graphics g, string label, int x, int room)
+        protected void PaintHelpAfter(Graphics g, string label, int x, int room) => PaintHelpAfter(g, label, x, room, 0, Height);
+
+        /// <summary>The same for a label on a line of its own (<paramref name="top"/>, <paramref name="height"/>): the "i" centred on that line.</summary>
+        protected void PaintHelpAfter(Graphics g, string label, int x, int room, int top, int height)
         {
             if (Help.Length == 0) return;
             var w = Math.Min(Math.Max(0, room - HelpTip.Size - Theme.S(6)), TextRenderer.MeasureText(g, label, Font, Size.Empty, TextFormatFlags.NoPadding).Width);
-            _help.Paint(g, x + w + Theme.S(6), 0, Height);
+            _help.Paint(g, x + w + Theme.S(6), top, height);
         }
 
         /// <summary>The room the label has, less the "i".</summary>

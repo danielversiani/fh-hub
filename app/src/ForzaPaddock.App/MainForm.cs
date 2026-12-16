@@ -21,7 +21,7 @@ namespace ForzaPaddock.App
     /// part's tabs floating at the bottom, like a phone app's; and a footer.
     /// It also holds what the pages share: the telemetry, the overlays, the presets and the stores.
     /// </summary>
-    internal sealed class MainForm : Form
+    internal sealed partial class MainForm : Form
     {
         private readonly bool _startHidden;
         /// <summary>Closing for good (the tray's Exit, a restart): the X's trip to the tray does not apply.</summary>
@@ -80,6 +80,10 @@ namespace ForzaPaddock.App
             // The G-force radar's records per car: read in --preview too, never written there.
             Hub = new TelemetryHub(new FileReferenceStore(), Laps, gforce: new FileGForceStore(saves: !preview));
             Hub.SetSpeedoThresholds(Speedo.ThresholdsFor);
+            // The Treino part (ADR-0036, stage 0): its sounds and the lap records list; read in --preview, never written there.
+            TrainingCues = new Training.TrainingStore(saves: !preview);
+            LapRecords = new Training.RecordsStore(Laps, Routes.Matcher,
+                                                   preview && lapsFolder != null ? Laps.Folder + "-records.json" : Training.TrainingStore.RecordsFile, saves: !preview);
             if (Settings.Ghosts == null) Settings.Ghosts = new List<Core.Delta.GhostPick>();
             if (!preview)
             {
@@ -112,6 +116,11 @@ namespace ForzaPaddock.App
             if (Settings.Xbox == null) Settings.Xbox = new Core.Pad.XboxFeel();
             Settings.Xbox.Clean();
             Xbox = new XboxLab(preview) { Feel = Settings.Xbox };
+            // The tablet output (ADR-0038): the same effects and settings, sent to the tablet's app.
+            Tablet = new TabletOutput(preview) { Feel = Settings.Xbox };
+            // The feel presets (2026-12-15, MainForm.Feel.cs): the feel above is the one in use, each preset a copy in feel-presets\.
+            LoadFeelPresets();
+            PadShortcuts = new PresetPadShortcuts(this);
             Overlay = new OverlayManager(Hub, Game, Screens, Catalog, Speedo, DeltaBar)
             {
                 OnlyWithGameInFront = Settings.OnlyWithGameInFront,
@@ -134,11 +143,46 @@ namespace ForzaPaddock.App
             // The box's own button changed an option: kept like any other.
             Overlay.OptionsChanged += (s, e) => SaveSettings();
             ApplyBoxOptions();
-            // Every move, resize or box added or removed is saved at once: no "Save" step to forget.
-            Overlay.Moved += (s, e) => SavePreset();
+            // Presets as a snapshot (the owner's decision of 2026-12-14): a move, a resize or a box added or removed changes
+            // the setup on screen at once and marks the preset changed; the preset keeps its snapshot until "Atualizar
+            // preset" (before, every move was written into the preset at once).
+            Overlay.Moved += (s, e) => LiveBoxesChanged();
             Presets = PresetStore.LoadAll();
+            // A preset from before the snapshots gets the looks in use, once: nothing changes on screen.
+            var inUse = CaptureLive();
+            foreach (var p in Presets)
+                if (PresetSnapshot.Migrate(p, inUse) && !preview) PresetStore.SaveQuietly(p);
             Current = Presets.Find(p => p.Name == Settings.PresetName) ?? Presets[0];
-            if (!preview) Overlay.Preset = Current;
+            foreach (var draft in preview ? new List<Preset>() : DraftStore.LoadAll())
+            {
+                if (Presets.Any(p => p.Name == draft.Name) && !_drafts.ContainsKey(draft.Name)) _drafts[draft.Name] = draft;
+                else _orphanDrafts.Add(draft);
+            }
+            // The setup on screen is the one left when the app closed (settings.json, with the looks). Without it (a file from
+            // before 2026-12-14, written since by an older app, or naming a preset deleted by hand), the whole state of
+            // entering the preset goes on screen, as when the player picks it: its draft's boxes and looks, else its
+            // snapshot's (the review of 2026-12-14: the looks left in settings.json could be another preset's, and the
+            // draft's looks were lost). On a plain update the snapshot was just given the looks in use: nothing changes.
+            _drafts.TryGetValue(Current.Name, out var own);
+            var kept = Settings.LiveBoxes != null && Settings.LivePreset == Current.Name;
+            Setup = new Preset { Name = Current.Name, Boxes = PresetSnapshot.CopyBoxes(kept ? Settings.LiveBoxes! : Current.Boxes) };
+            Settings.LiveBoxes = Setup.Boxes;
+            Settings.LivePreset = Current.Name;
+            if (!kept)
+            {
+                var (boxes, looks) = PresetSnapshot.OnEnter(Current, own, Current.Looks ?? inUse);
+                PutLive(boxes, looks);
+                Settings.PresetName = Current.Name;
+                // Kept before the draft's file goes: its changes are in settings.json now.
+                SaveSettings();
+            }
+            // The preset in use never has a draft: its changes are the setup on screen.
+            if (_drafts.Remove(Current.Name) && !preview) DraftStore.Delete(Current.Name);
+            Speedo.Renamed += SpeedometerRenamed;
+            Speedo.Changed += () => _liveDirty = true;
+            DeltaBar.Changed += () => _liveDirty = true;
+            RefreshModified();
+            if (!preview) Overlay.Preset = Setup;
 
             Text = Edition.Title;
             Icon = LoadIcon();
@@ -147,7 +191,8 @@ namespace ForzaPaddock.App
             Font = Theme.Body();
             AutoScaleMode = AutoScaleMode.None;
             ClientSize = new Size(Theme.S(1080), Theme.S(760));
-            MinimumSize = new Size(Theme.S(760), Theme.S(600));
+            // 620 since the Treino part (2026-12-13): with an eighth part, the menu's last top item met Settings at 600.
+            MinimumSize = new Size(Theme.S(760), Theme.S(620));
             StartPosition = FormStartPosition.CenterScreen;
             DoubleBuffered = true;
 
@@ -195,6 +240,16 @@ namespace ForzaPaddock.App
             _analysis = new AnalysisPage(this);
             AddTab(labs, "analysis", Theme.Glyph.Chart, T.Get("tab.analysis"), _analysis);
             AddTab(labs, "laps", Theme.Glyph.List, T.Get("nav.laps"), new LapsPage(this));
+            // Treino (ADR-0036; the owner, 2026-12-13: "beleza, por enquanto pode ser"), right after LABS: the cues, the
+            // ghost's cues, the track tips, the lap records, the summary and the sectors of ADR-0031. Stage 0 has the
+            // sounds and the records; the other tabs say what comes and when.
+            var training = AddSection("training", Theme.Glyph.Training, T.Get("nav.training"));
+            AddTab(training, "cues", Theme.Glyph.Volume, T.Get("tab.training.cues"), new CuesPage(this, TrainingCues));
+            AddTab(training, "ghostcues", Theme.Glyph.Radar, T.Get("tab.training.ghost"), new SoonPage("ghost"));
+            AddTab(training, "tips", Theme.Glyph.Bulb, T.Get("tab.training.tips"), new SoonPage("tips"));
+            AddTab(training, "records", Theme.Glyph.Star, T.Get("tab.training.records"), new RecordsPage(this, LapRecords));
+            AddTab(training, "summary", Theme.Glyph.List, T.Get("tab.training.summary"), new SoonPage("summary"));
+            AddTab(training, "sectors", Theme.Glyph.Timer, T.Get("tab.training.sectors"), new SoonPage("sectors"));
             var notes = AddSection("notes", Theme.Glyph.Note, T.Get("nav.notes"));
             AddTab(notes, "notes", Theme.Glyph.Note, T.Get("nav.notes"), new NotesPage(this));
             var connection = AddSection("connection", Theme.Glyph.Plug, T.Get("nav.connection"));
@@ -203,8 +258,8 @@ namespace ForzaPaddock.App
             // The tab's key differs from the part's ("pad"): Go takes a part's key as the part, so a tab with
             // the same key opened the part's last tab instead (the owner, 2026-12-12: after Xbox, DualSense
             // could not be chosen again).
-            AddTab(pad, "dualsense", Theme.Glyph.Game, T.Get("tab.dualsense"), new PadPage(Controller, SaveSettings));
-            AddTab(pad, "xbox", Theme.Glyph.Game, T.Get("tab.xbox"), new XboxPage(Xbox, SaveSettings));
+            AddTab(pad, "dualsense", Theme.Glyph.Game, T.Get("tab.dualsense"), new PadPage(this, Controller, SaveFeel));
+            AddTab(pad, "xbox", Theme.Glyph.Game, T.Get("tab.xbox"), new XboxPage(this, Xbox, Tablet, Settings, SaveFeel));
             // Backing the project (the owner, 2026-12-12): who makes the app, his contacts and the donation
             // pages, one page; the header's heart button opens it too.
             var creator = AddSection("creator", Theme.Glyph.Heart, T.Get("nav.creator"));
@@ -228,11 +283,24 @@ namespace ForzaPaddock.App
             {
                 Controller.OnPacket(p, shiftNow);
                 Xbox.OnPacket(p, shiftNow);
+                Tablet.OnPacket(p, shiftNow);
             };
             Xbox.Start();
+            Tablet.Configure(Settings.TabletOn, Settings.TabletAddress, Settings.TabletPort, Settings.TabletCode);
+            // Every finished lap goes to the records list (recorded or not); a rewind across the line takes one back.
+            Hub.LapDone += LapRecords.OnLapDone;
+            Hub.LapTakenBack += LapRecords.OnLapTakenBack;
+            LapRecords.Start();
             Hub.Start(Settings.ListenPort, Settings.RelayPort);
             ApplyObs();
             if (Settings.LoadPresetOnStart || loadPreset) SetLoaded(true);
+            // A key field waiting for keys: the app's own keys are let go until it is done (see ApplyHotkey).
+            HotkeyField.CapturingChanged += ApplyHotkey;
+            // The presets' controller shortcuts (2026-12-14): the field waiting for the controller, a shortcut pressed,
+            // a shortcut taken from the player's hands.
+            PadShortcutField.CapturingChanged += PadCapturingChanged;
+            PadShortcuts.Pressed += PresetFromPad;
+            PadShortcuts.Taken += shortcut => PadShortcutField.Capturing?.Take(shortcut);
             _timer.Tick += (s, e) => Tick();
             _timer.Start();
         }
@@ -251,6 +319,14 @@ namespace ForzaPaddock.App
         public PadLab Controller { get; } = new PadLab();
         /// <summary>The Xbox controller (ADR-0028): its four motors, only when the player tests one or turns the live effects on.</summary>
         public XboxLab Xbox { get; }
+        /// <summary>The Xbox effects sent to the tablet's app while streaming (ADR-0038), only once the player turns it on.</summary>
+        public TabletOutput Tablet { get; }
+        /// <summary>The presets' controller shortcuts (the owner, 2026-12-14): the DualSense read only while one can fire.</summary>
+        public PresetPadShortcuts PadShortcuts { get; }
+        /// <summary>The training cues' settings and sound (Treino › Avisos, ADR-0036).</summary>
+        public Training.TrainingStore TrainingCues { get; }
+        /// <summary>The lap records list (Treino › Recordes, ADR-0036 item 8).</summary>
+        public Training.RecordsStore LapRecords { get; }
 
         /// <summary>
         /// A page's moving preview is worth drawing now: shown, the window not minimized, and the game not
@@ -268,7 +344,34 @@ namespace ForzaPaddock.App
         public SpeedoStore Speedo { get; }
         public DeltaBarStore DeltaBar { get; }
         public List<Preset> Presets { get; private set; }
+
+        /// <summary>The preset in use, as saved: its snapshot (2026-12-14). What is on screen is <see cref="Setup"/>.</summary>
         public Preset Current { get; private set; }
+
+        /// <summary>
+        /// The setup on screen (2026-12-14, presets as a snapshot): the boxes and their places, under the name of the preset
+        /// in use; its looks are the settings' (DeltaBar, Boxes, BoxOptions, Radar, SpeedoDesign*). The boxes and the pages
+        /// show it; "Atualizar preset" writes it into <see cref="Current"/>.
+        /// </summary>
+        public Preset Setup { get; private set; }
+
+        /// <summary>Whether the setup on screen differs from the preset in use's snapshot ("alterado").</summary>
+        public bool CurrentModified { get; private set; }
+
+        /// <summary>What the player is told after a preset was put on screen ("" = nothing): a speedometer's design gone since.</summary>
+        public string PresetNotice { get; private set; } = "";
+
+        /// <summary>The changes left on the other presets when the player switched, by preset name (presets\drafts).</summary>
+        private readonly Dictionary<string, Preset> _drafts = new Dictionary<string, Preset>(StringComparer.Ordinal);
+
+        /// <summary>Drafts of presets no longer there: only their pictures count (a copy is never deleted while one shows it).</summary>
+        private readonly List<Preset> _orphanDrafts = new List<Preset>();
+
+        /// <summary>The setup on screen may have changed: <see cref="CurrentModified"/> is worked out again at the next tick.</summary>
+        private bool _liveDirty;
+
+        /// <summary>A preset was put on screen: the page shown reads its values again once the game is behind.</summary>
+        private bool _pageStale;
 
         /// <summary>Raised after a preset is added, renamed, deleted or chosen.</summary>
         public event Action? PresetsChanged;
@@ -318,6 +421,7 @@ namespace ForzaPaddock.App
             if (!_pages.TryGetValue(tab, out var page)) return;
             if (_page != null && _page != page) _page.Visible = false;
             _page = page;
+            _pageStale = false;
             section.Last = tab;
             page.Visible = true;
             _side.Select(section.Key);
@@ -387,6 +491,21 @@ namespace ForzaPaddock.App
             _footer.NewVersion = newer == null ? "" : T.Format("footer.update", newer);
             Controller.Tick();
             Xbox.Tick(Game.InFront);
+            Tablet.Tick();
+            // The records list reads the stored laps only with the game behind (the first time, hundreds of files).
+            LapRecords.Paused = Game.InFront;
+            // The preset keys follow the game: registered while it is in front, let go when it is not.
+            if (!IsPreview && IsHandleCreated && Game.InFront != _presetKeysFront) ApplyPresetHotkeys();
+            HoldPadReader();
+            if (_liveDirty) RefreshModified();
+            // The feel presets' "alterado" and their automatic switch at a race start (2026-12-15).
+            FeelTick(f);
+            // A preset put on screen by its key: the page behind the game shows its values once the player is back.
+            if (_pageStale && !Game.InFront)
+            {
+                _pageStale = false;
+                _page?.Entered();
+            }
             _page?.Tick();
         }
 
@@ -411,6 +530,12 @@ namespace ForzaPaddock.App
                 return;
             }
 #endif
+            // The presets' keys, both kinds (MainForm.Shortcuts.cs).
+            if (m.Msg == Hotkey.WM_HOTKEY && _presetKeys.ContainsKey(m.WParam.ToInt32()))
+            {
+                PresetFromKey(m.WParam.ToInt32());
+                return;
+            }
             base.WndProc(ref m);
         }
 
@@ -444,16 +569,24 @@ namespace ForzaPaddock.App
                 Overlay.Notice(Hub.RecordingLaps ? T.Get("laps.record.on") : T.Get("laps.record.off"), Hub.RecordingLaps);
         }
 
-        /// <summary>Registers the recording keys from the settings (again after a change).</summary>
+        /// <summary>
+        /// Registers the recording keys from the settings (again after a change), and the preset keys. While a key field
+        /// waits for keys (<see cref="HotkeyField.Capturing"/>), every key of the app is let go, so the keys pressed reach
+        /// the field instead of setting off what they do; the field gives them back when it is done.
+        /// </summary>
         public void ApplyHotkey()
         {
             if (IsPreview || !IsHandleCreated) return;
             if (_hotkeyOn) Hotkey.Unregister(Handle, RecordHotkeyId);
             _hotkeyOn = false;
-            HotkeyError = "";
 #if OWNER
             if (_sheetHotkeyOn) Hotkey.Unregister(Handle, SheetHotkeyId);
             _sheetHotkeyOn = false;
+#endif
+            ApplyPresetHotkeys();
+            if (HotkeyField.Capturing != null) return;
+            HotkeyError = "";
+#if OWNER
             SheetHotkeyError = "";
             if (SheetMode != null && Hotkey.TryParse(Settings.SheetHotkey, out var sheetKeys))
             {
@@ -536,15 +669,27 @@ namespace ForzaPaddock.App
 #if OWNER
             if (_sheetHotkeyOn) Hotkey.Unregister(Handle, SheetHotkeyId);
 #endif
+            HotkeyField.CapturingChanged -= ApplyHotkey;
+            UnregisterPresetKeys();
+            PadShortcutField.CapturingChanged -= PadCapturingChanged;
+            PadShortcuts.Hold(false);
+            PadReader.Shared.ButtonSink = null;
             Overlay.Dispose();
             PadReader.Shared.Dispose();
             ObsServer?.Dispose();
             Screens?.Dispose();
             Hub.Dispose();
+            // After the telemetry: the last lap is in, and the list is written once more.
+            LapRecords.Dispose();
+            TrainingCues.Dispose();
             Controller.Dispose();
             Xbox.Dispose();
+            // After the telemetry: the last "zero now" datagrams go to the tablet, up to 0.3 s.
+            Tablet.Dispose();
             _tray.Visible = false;
             _tray.Dispose();
+            // The files a switch wrote on a worker thread (Paths.WriteTextSoon): up to 2 s for the last of them.
+            Paths.Flush(2000);
             base.OnFormClosed(e);
         }
 
@@ -560,6 +705,8 @@ namespace ForzaPaddock.App
         public void SaveSettings()
         {
             if (!IsPreview) Settings.Save();
+            // Almost every look is changed by a page that then saves: the preset's "alterado" is worked out again.
+            _liveDirty = true;
         }
 
         /// <summary>Puts the boxes' options, the radar's and the slope choice where they are used.</summary>
@@ -587,6 +734,8 @@ namespace ForzaPaddock.App
             Hub.PadSource = options.PadSource;
             // The Xbox's understeer/oversteer grips follow the Slip tab's sensitivity (ADR-0035).
             Xbox.BalanceSensitivity = options.SlipSensitivity;
+            Tablet.BalanceSensitivity = options.SlipSensitivity;
+            _liveDirty = true;
         }
 
         public void ApplyPorts(int listen, int relay)
@@ -598,20 +747,187 @@ namespace ForzaPaddock.App
             Tick();
         }
 
-        public void UsePreset(Preset preset)
+        /// <summary>
+        /// Chooses a preset ("Use" in the window, or its key with the game in front: PresetFromKey) and puts its snapshot on
+        /// screen, boxes, places and looks (the owner's decision of 2026-12-14). The changes not written into the preset
+        /// left are kept as its draft, and the chosen preset's own draft, when it has one, comes back instead of its
+        /// snapshot, still marked changed (the agent's suggestion). No dialog and no window activated on the way: the
+        /// key calls it with the game in front.
+        /// </summary>
+        public void UsePreset(Preset preset) => SwitchTo(preset, keepDraft: true);
+
+        /// <param name="keepDraft">False when the preset left is deleted, or its changes went into a new preset.</param>
+        private void SwitchTo(Preset preset, bool keepDraft)
         {
+            if (keepDraft && preset != Current && Presets.Contains(Current)) KeepDraft();
             Current = preset;
-            if (!IsPreview) Overlay.Preset = preset;
+            _drafts.TryGetValue(preset.Name, out var draft);
+            // Every preset has its snapshot once read (PresetSnapshot.Migrate): the looks on screen are only a fallback.
+            var (boxes, looks) = PresetSnapshot.OnEnter(preset, draft, preset.Looks ?? CaptureLive());
+            PutLive(boxes, looks);
             Settings.PresetName = preset.Name;
             SaveSettings();
+            // Its changes are the setup on screen now (in settings.json): the draft's file goes.
+            if (draft != null) DropDraft(preset.Name);
+            RefreshModified(quiet: true);
+            // Its linked feel preset, if it has one (2026-12-15, Preset.FeelPreset).
+            FollowFeelLink(preset);
             PresetsChanged?.Invoke();
+        }
+
+        /// <summary>The looks on screen now, as a preset's snapshot keeps them (copies).</summary>
+        private PresetLooks CaptureLive() =>
+            PresetLooks.Capture(DeltaBar.Design, Settings.Radar!, Settings.Boxes!, Settings.BoxOptions!, Speedo.SlotNames);
+
+        /// <summary>A speedometer's kept name as the design it shows: a design gone since and the default are the same.</summary>
+        private string SpeedometerShown(string name) => Speedo.Shown(name);
+
+        /// <summary>
+        /// Puts boxes and looks on screen: the looks into the settings' own objects (the pages and the boxes keep them), the
+        /// boxes' places into <see cref="Setup"/>. A speedometer whose design is gone shows the first style, with a notice.
+        /// Written to settings.json by the caller.
+        /// </summary>
+        private void PutLive(List<BoxPlacement> boxes, PresetLooks looks)
+        {
+            var names = looks.ApplyTo(DeltaBar.Design, Settings.Radar!, Settings.Boxes!, Settings.BoxOptions!);
+            var gone = looks.MissingSpeedometers(Speedo.Exists);
+            foreach (var (slot, _) in gone) names[slot] = "";
+            PresetNotice = string.Join(" ", gone.Select(g => T.Format("presets.speedoGone", T.Get("box." + Core.Speedo.SpeedoSlots.KindOf(g.slot)), Current.Name, g.name)));
+            Speedo.SetSlotNames(names);
+            Setup.Name = Current.Name;
+            Setup.Boxes = boxes;
+            Settings.LiveBoxes = boxes;
+            Settings.LivePreset = Current.Name;
+            ApplyBoxOptions();
+            DeltaBar.Touch();
+            if (!IsPreview) Overlay.Preset = Setup;
+            _pageStale = true;
+        }
+
+        /// <summary>
+        /// Leaving the preset in use: its changes not written into it become its draft, or its draft goes when there are
+        /// none. Worked out only when something may have changed.
+        /// </summary>
+        private void KeepDraft()
+        {
+            var draft = !_liveDirty && !CurrentModified ? null : PresetSnapshot.DraftOnLeave(Current, Setup.Boxes, CaptureLive(), SpeedometerShown);
+            if (draft == null)
+            {
+                DropDraft(Current.Name);
+                return;
+            }
+            _drafts[Current.Name] = draft;
+            if (!IsPreview) DraftStore.Save(draft);
+        }
+
+        private void DropDraft(string name)
+        {
+            if (_drafts.Remove(name) && !IsPreview) DraftStore.Delete(name);
+        }
+
+        /// <summary>
+        /// A preset takes a name (new, renamed, the HUD's): a draft of that name is not its. One left by a preset of that name
+        /// deleted outside the app goes too (file names ignore case), and its pictures unless something else shows them.
+        /// </summary>
+        private void ClaimName(string name)
+        {
+            var gone = _orphanDrafts.Where(d => string.Equals(d.Name, name, StringComparison.OrdinalIgnoreCase)).ToList();
+            if (_drafts.TryGetValue(name, out var own)) gone.Add(own);
+            if (gone.Count == 0) return;
+            _orphanDrafts.RemoveAll(d => gone.Contains(d));
+            _drafts.Remove(name);
+            if (!IsPreview) DraftStore.Delete(name);
+            ReleaseImages(gone.SelectMany(d => d.Looks?.Images ?? Enumerable.Empty<string>()));
+        }
+
+        /// <summary>Works out again whether the setup on screen differs from the preset's snapshot; the pages hear of a change.</summary>
+        private void RefreshModified(bool quiet = false)
+        {
+            _liveDirty = false;
+            var modified = PresetSnapshot.Modified(Current, Setup.Boxes, CaptureLive(), SpeedometerShown);
+            if (modified == CurrentModified) return;
+            CurrentModified = modified;
+            if (!quiet) PresetsChanged?.Invoke();
+        }
+
+        /// <summary>Whether a preset has changes not written into it: the one in use on screen, any other in its draft.</summary>
+        public bool IsModified(Preset preset) => preset == Current ? CurrentModified : _drafts.ContainsKey(preset.Name);
+
+        /// <summary>
+        /// "Atualizar preset" (the owner, 2026-12-14: "tem que criar um botão de atualizar o preset"): the setup on screen,
+        /// boxes, places and looks, becomes the preset's snapshot.
+        /// </summary>
+        public void UpdatePreset()
+        {
+            foreach (var b in Setup.Boxes) b.Clamp();
+            var before = Current.Looks?.Images.ToList() ?? new List<string>();
+            Current.Boxes = PresetSnapshot.CopyBoxes(Setup.Boxes);
+            Current.Looks = CaptureLive();
+            if (!IsPreview) PresetStore.Save(Current);
+            DropDraft(Current.Name);
+            PresetNotice = "";
+            SaveSettings();
+            ReleaseImages(before);
+            RefreshModified(quiet: true);
+            PresetsChanged?.Invoke();
+        }
+
+        /// <summary>"Descartar alterações": the preset's snapshot goes back on screen, after the player confirms.</summary>
+        public void DiscardChanges()
+        {
+            if (!Dialogs.Confirm(this, T.Get("presets.discard"), T.Format("presets.discard.confirm", Current.Name), T.Get("presets.discard"), danger: true)) return;
+            var before = LiveImages();
+            DropDraft(Current.Name);
+            var (boxes, looks) = PresetSnapshot.OnEnter(Current, null, Current.Looks ?? CaptureLive());
+            PutLive(boxes, looks);
+            SaveSettings();
+            ReleaseImages(before);
+            RefreshModified(quiet: true);
+            PresetsChanged?.Invoke();
+        }
+
+        /// <summary>A box was moved, resized, added or removed on screen: kept in settings.json, the preset marked changed.</summary>
+        private void LiveBoxesChanged()
+        {
+            Settings.LiveBoxes = Setup.Boxes;
+            Settings.LivePreset = Current.Name;
+            SaveSettings();
+        }
+
+        /// <summary>A design of the library was renamed: every snapshot and draft that showed it follows it.</summary>
+        private void SpeedometerRenamed(string from, string to)
+        {
+            foreach (var preset in Presets)
+                if (preset.Looks != null && preset.Looks.RenameSpeedometer(from, to) && !IsPreview) PresetStore.SaveQuietly(preset);
+            foreach (var draft in _drafts.Values)
+                if (draft.Looks != null && draft.Looks.RenameSpeedometer(from, to) && !IsPreview) DraftStore.Save(draft);
+            _liveDirty = true;
+        }
+
+        /// <summary>The pictures on screen now: the picture boxes' and the boxes' background pictures, the delta bar's included.</summary>
+        private List<string> LiveImages() => PresetLooks.ImagesOf(Settings.BoxOptions, Settings.Boxes, DeltaBar.Design).ToList();
+
+        /// <summary>
+        /// Every picture still shown somewhere: on screen, in a preset's snapshot or in a draft (2026-12-14). A copy is
+        /// deleted only when none of them shows it.
+        /// </summary>
+        public HashSet<string> ImagesInUse() =>
+            PresetSnapshot.ImagesInUse(LiveImages(), Presets.Concat(_drafts.Values).Concat(_orphanDrafts));
+
+        /// <summary>The copies of these pictures that nothing shows any more are deleted (never in --preview).</summary>
+        private void ReleaseImages(IEnumerable<string> before)
+        {
+            if (IsPreview) return;
+            var inUse = ImagesInUse();
+            foreach (var name in before.Distinct(StringComparer.OrdinalIgnoreCase))
+                if (!inUse.Contains(name)) ImageArt.Release(name, inUse);
         }
 
         public void SetBox(BoxKind kind, bool present)
         {
             if (IsPreview) return;
             Overlay.SetBox(kind, present);
-            SavePreset();
+            LiveBoxesChanged();
             PresetsChanged?.Invoke();
         }
 
@@ -648,31 +964,89 @@ namespace ForzaPaddock.App
             Tick();
         }
 
+        /// <summary>
+        /// "Novo preset": the setup on screen, boxes, places and looks, as a new preset. Its changes go into the new one, so
+        /// the preset left keeps its snapshot, without a draft ("salvar como"; the agent's suggestion).
+        /// </summary>
         public void NewPreset()
         {
             var name = Dialogs.Ask(this, T.Get("button.newPreset"), T.Get("prompt.newPreset"))?.Trim();
             if (string.IsNullOrEmpty(name)) return;
-            var copy = Json.Read<Preset>(Json.Write(Current)) ?? Preset.Default(name!);
-            copy.Name = name!;
-            Presets.RemoveAll(p => p.Name == name);
+            // A name already taken (its file, as Windows names files: case ignored) replaces that preset only once the
+            // player says so (the review of 2026-12-14: it was replaced without a word, its snapshot, draft, key and
+            // controller button lost). Its key and controller button go to the new one (the agent's suggestion).
+            var replaced = PresetsNamed(name!);
+            if ((replaced.Count > 0 || (!IsPreview && PresetStore.FileTaken(name!)))
+                && !Dialogs.Confirm(this, T.Get("button.newPreset"), T.Format("presets.replace.confirm", replaced.Count > 0 ? replaced[0].Name : name!), T.Get("presets.replace"), danger: true))
+                return;
+            foreach (var b in Setup.Boxes) b.Clamp();
+            // Otherwise a key and a controller shortcut belong to one preset: the copy starts without them.
+            var copy = new Preset
+            {
+                Name = name!, Boxes = PresetSnapshot.CopyBoxes(Setup.Boxes), Looks = CaptureLive(),
+                Hotkey = replaced.Count > 0 ? replaced[0].Hotkey : "", PadShortcut = replaced.Count > 0 ? replaced[0].PadShortcut : "",
+                FeelPreset = replaced.Count > 0 ? replaced[0].FeelPreset : "",
+            };
+            var images = new List<string>();
+            foreach (var p in replaced)
+            {
+                images.AddRange(p.Looks?.Images ?? Enumerable.Empty<string>());
+                if (_drafts.TryGetValue(p.Name, out var draft)) images.AddRange(draft.Looks?.Images ?? Enumerable.Empty<string>());
+                Presets.Remove(p);
+                DropDraft(p.Name);
+            }
+            ClaimName(name!);
             Presets.Add(copy);
-            PresetStore.Save(copy);
-            UsePreset(copy);
+            if (!IsPreview) PresetStore.Save(copy);
+            SwitchTo(copy, keepDraft: false);
+            ReleaseImages(images);
+            ApplyPresetHotkeys();
+        }
+
+        /// <summary>
+        /// The presets whose file a preset of this name would write over: the same file name as Windows reads it (case
+        /// ignored, the characters a file name cannot have replaced). <paramref name="except"/> is left out.
+        /// </summary>
+        private List<Preset> PresetsNamed(string name, Preset? except = null)
+        {
+            var file = PresetStore.FileOf(name);
+            return Presets.Where(p => p != except && string.Equals(PresetStore.FileOf(p.Name), file, StringComparison.OrdinalIgnoreCase)).ToList();
         }
 
         public void RenamePreset(Preset preset)
         {
             var name = Dialogs.Ask(this, T.Get("button.rename"), T.Get("prompt.renamePreset"), preset.Name)?.Trim();
             if (string.IsNullOrEmpty(name) || name == preset.Name) return;
-            if (Presets.Any(p => p != preset && p.Name == name)) return;
+            // Another preset's file, or a file not loaded, is never written over (the review of 2026-12-14: "a" next to
+            // "A" did); a change of case only keeps the preset's own file.
+            var ownFile = string.Equals(PresetStore.FileOf(name!), PresetStore.FileOf(preset.Name), StringComparison.OrdinalIgnoreCase);
+            if (PresetsNamed(name!, preset).Count > 0 || (!IsPreview && !ownFile && PresetStore.FileTaken(name!)))
+            {
+                Dialogs.Tell(this, T.Get("button.rename"), T.Format("presets.nameTaken", name!));
+                return;
+            }
+            var old = preset.Name;
             PresetStore.Delete(preset);
             preset.Name = name!;
             PresetStore.Save(preset);
+            // Its draft goes with it; a draft left by a preset of the new name before is not its.
+            ClaimName(preset.Name);
+            if (_drafts.TryGetValue(old, out var draft))
+            {
+                DropDraft(old);
+                draft.Name = preset.Name;
+                _drafts[preset.Name] = draft;
+                if (!IsPreview) DraftStore.Save(draft);
+            }
             if (preset == Current)
             {
+                Setup.Name = preset.Name;
                 Settings.PresetName = preset.Name;
+                Settings.LivePreset = preset.Name;
                 SaveSettings();
             }
+            // The key goes with the preset (it is in the preset's file); the reasons given name the presets.
+            ApplyPresetHotkeys();
             PresetsChanged?.Invoke();
         }
 
@@ -680,15 +1054,17 @@ namespace ForzaPaddock.App
         {
             if (Presets.Count <= 1) return;
             if (!Dialogs.Confirm(this, T.Get("button.delete"), T.Format("prompt.delete", preset.Name), T.Get("button.delete"), danger: true)) return;
+            // Its pictures (and, for the one in use, those on screen) go unless another preset, a draft or the screen shows them.
+            var before = (preset.Looks?.Images ?? Enumerable.Empty<string>())
+                .Concat(_drafts.TryGetValue(preset.Name, out var draft) ? draft.Looks?.Images ?? Enumerable.Empty<string>() : Enumerable.Empty<string>())
+                .Concat(preset == Current ? LiveImages() : new List<string>()).ToList();
             PresetStore.Delete(preset);
             Presets.Remove(preset);
-            if (preset == Current) UsePreset(Presets[0]);
+            DropDraft(preset.Name);
+            ApplyPresetHotkeys();
+            if (preset == Current) SwitchTo(Presets[0], keepDraft: false);
             else PresetsChanged?.Invoke();
-        }
-
-        private void SavePreset()
-        {
-            if (!IsPreview) PresetStore.Save(Current);
+            ReleaseImages(before);
         }
 
         /// <summary>
@@ -705,8 +1081,12 @@ namespace ForzaPaddock.App
             for (var n = 2; Presets.Any(p => string.Equals(p.Name, name, StringComparison.OrdinalIgnoreCase)) || (!IsPreview && PresetStore.FileTaken(name)); n++)
                 name = first + " " + n.ToString(System.Globalization.CultureInfo.InvariantCulture);
             var preset = Preset.Hud(name);
+            // Its boxes are the HUD's; its looks, the ones on screen (2026-12-14).
+            preset.Looks = CaptureLive();
+            ClaimName(name);
             Presets.Add(preset);
             if (!IsPreview) PresetStore.Save(preset);
+            ApplyPresetHotkeys();
             UsePreset(preset);
             if (!IsPreview) SetLoaded(true);
             return name;
@@ -1158,6 +1538,25 @@ namespace ForzaPaddock.App
                 Shoot(Path.Combine(folder, name + "-end.png"));
             }
             page.Choose(CommandsPage.Kinds[0]);
+            page.AutoScrollPosition = Point.Empty;
+        }
+
+        /// <summary>
+        /// For --preview: the Speedometer tab with the second speedometer picked (main-speedo-2.png, 2026-12-13), then
+        /// its bench showing Legacy with only its small dials (speedo-slot2-gauges.png); the first picked again after.
+        /// </summary>
+        internal void RenderSpeedoSlots(string folder)
+        {
+            Go("speedo");
+            var page = (Ui.SpeedoPage)_pages["speedo"];
+            page.Choose(BoxKind.Speedometer2);
+            page.AutoScrollPosition = Point.Empty;
+            page.PerformLayout();
+            Application.DoEvents();
+            Shoot(Path.Combine(folder, "main-speedo-2.png"));
+            var gauges = Core.Speedo.SpeedoStyles.Find("Legacy Mostradores");
+            if (gauges != null) RenderSpeedoBench(Path.Combine(folder, "speedo-slot2-gauges.png"), bench => bench.ShowForPicture(gauges, false, null));
+            page.Choose(BoxKind.Speedometer);
             page.AutoScrollPosition = Point.Empty;
         }
 

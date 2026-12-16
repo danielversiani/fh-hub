@@ -35,21 +35,20 @@ namespace ForzaPaddock.App.Overlay
         // one runs at every tick and the boxes are drawn at every second one, about 32 a second.
         private readonly Timer _timer = new Timer { Interval = 15 };
         private int _beat;
-        // The speedometer and the delta bar have their own, faster timer: their needle and numbers move
+        // The speedometers and the delta bar have their own, faster timer: their needle and numbers move
         // at the screen's rate (ADR-0025).
         private readonly Timer _fast = new Timer { Interval = 15 };
-        private readonly SpeedoAnimator _animator = new SpeedoAnimator();
         private readonly System.Diagnostics.Stopwatch _clock = System.Diagnostics.Stopwatch.StartNew();
-        // What the speedometer and the delta bar show on the screen and in OBS now, to draw them only when it changes.
-        private string _speedoDrawn = "", _speedoObs = "";
-        private float _speedoAspect;
+        // Each speedometer, in slot order (2026-12-13: more than one).
+        private readonly SpeedoBox[] _speedos;
+        // What the delta bar shows on the screen and in OBS now, to draw it only when it changes.
         private string _deltaDrawn = "", _deltaObs = "";
         private float _deltaAspect;
         // Counts the ticks that draw the boxes: the slow boxes are drawn at every few (see EveryTicks).
         private int _round;
         // OBS: the pictures drawn for it, and whether a page watches the fast boxes now.
         private readonly Dictionary<BoxKind, Bitmap> _obsPictures = new Dictionary<BoxKind, Bitmap>();
-        private bool _obsSpeedo, _obsDelta;
+        private bool _obsDelta;
         private readonly Dictionary<BoxPlacement, OverlayWindow> _windows = new Dictionary<BoxPlacement, OverlayWindow>();
         private readonly Lazy<Frame> _sample = new Lazy<Frame>(SampleFrame);
         // The controller is read only while a controller box that needs it can be drawn (2026-12-12, PadWanted).
@@ -62,6 +61,9 @@ namespace ForzaPaddock.App.Overlay
         private bool _loaded;
         private bool _editing;
         private int _ticks;
+        // The edit grid (2026-12-15): its window, and the screen it and its magnet use (the boxes' screen, the game's).
+        private readonly EditGrid _grid = new EditGrid();
+        private Rectangle _gridScreen;
 
         public OverlayManager(TelemetryHub hub, GameWindow game, ScreenWatcher? screens = null, CatalogStore? catalog = null, SpeedoStore? speedo = null,
                               DeltaBarStore? deltaBar = null)
@@ -72,6 +74,7 @@ namespace ForzaPaddock.App.Overlay
             _catalog = catalog;
             _speedo = speedo;
             _deltaBar = deltaBar;
+            _speedos = SpeedoSlots.Kinds.Select(k => new SpeedoBox(k, _clock)).ToArray();
             _timer.Tick += (s, e) =>
             {
                 if (++_beat % 2 == 0) Tick();
@@ -79,11 +82,15 @@ namespace ForzaPaddock.App.Overlay
             _timer.Start();
             _fast.Tick += (s, e) =>
             {
-                DrawSpeedometer(force: false);
+                DrawSpeedometers();
                 DrawDeltaBar(force: false);
             };
             _fast.Start();
-            if (speedo != null) speedo.Changed += () => _speedoDrawn = _speedoObs = "";
+            if (speedo != null)
+                speedo.Changed += () =>
+                {
+                    foreach (var s in _speedos) s.Drawn = s.ObsDrawn = "";
+                };
             if (deltaBar != null) deltaBar.Changed += () => _deltaDrawn = _deltaObs = "";
         }
 
@@ -210,6 +217,67 @@ namespace ForzaPaddock.App.Overlay
         /// <summary>The owner's sheet mode is on (ADR-0033): the screen is read in the menus, boxes or not.</summary>
         public bool SheetReading { get; set; }
 
+        /// <summary>The edit grid shows while the boxes are placed (the owner, 2026-12-15).</summary>
+        public bool GridShown { get; private set; } = true;
+
+        /// <summary>The magnet: a box dragged near a line lands on it (Alt held: no magnet).</summary>
+        public bool SnapOn { get; private set; } = true;
+
+        /// <summary>The grid's size in pixels (one of <see cref="GridSnap.SizeChoices"/>).</summary>
+        public int GridSize { get; private set; } = GridSnap.DefaultSize;
+
+        /// <summary>The edit grid's options (the Layout tab, the settings): the grid follows at once while editing.</summary>
+        public void SetGrid(bool shown, bool snap, int size)
+        {
+            GridShown = shown;
+            SnapOn = snap;
+            GridSize = GridSnap.CleanSize(size);
+            if (_editing) Tick();
+        }
+
+        /// <summary>
+        /// Shows, draws again or hides the edit grid: only while editing, with the grid on and a box in the preset, over the
+        /// boxes' screen (the game's: every box is placed on it).
+        /// </summary>
+        /// <returns>Whether the grid was just put on top: the boxes go over it at once.</returns>
+        private bool UpdateGrid()
+        {
+            if (!_editing)
+            {
+                _grid.Hide();
+                return false;
+            }
+            _gridScreen = _game.ScreenBounds;
+            if (!GridShown || _windows.Count == 0)
+            {
+                _grid.Hide();
+                return false;
+            }
+            return _grid.Show(_gridScreen, GridSize);
+        }
+
+        /// <summary>
+        /// The magnet for a box being dragged or resized (<see cref="OverlayWindow.Snap"/>): onto the screen's centre lines
+        /// and edges, the other boxes' edges and centres and, with the grid shown, its lines (<see cref="GridSnap"/>).
+        /// </summary>
+        private Rectangle SnapBox(OverlayWindow moving, Rectangle at, bool resizing)
+        {
+            if (!_editing || !SnapOn) return at;
+            var screen = _gridScreen.Width > 0 ? _gridScreen : _game.ScreenBounds;
+            var others = new List<SnapRect>(_windows.Count);
+            foreach (var w in _windows.Values)
+                if (!ReferenceEquals(w, moving) && w.Visible) others.Add(ToSnap(w.Bounds));
+            var reach = GridSnap.Reach(screen.Height);
+            var box = ToSnap(at);
+            var landed = resizing
+                ? GridSnap.Resize(box, ToSnap(screen), others, GridSize, GridShown, reach, moving.KeepAspect,
+                                  Math.Max(moving.MinWidth, moving.MinimumSize.Width), moving.MinimumSize.Height)
+                : GridSnap.Move(box, ToSnap(screen), others, GridSize, GridShown, reach);
+            return Rectangle.FromLTRB(landed.Left, landed.Top, landed.Right, landed.Bottom);
+        }
+
+        private static SnapRect ToSnap(Rectangle r) => new SnapRect(r.Left, r.Top, r.Right, r.Bottom);
+
         private OverlayWindow? _notice;
         private readonly Timer _noticeTimer = new Timer { Interval = 2500 };
 
@@ -219,8 +287,11 @@ namespace ForzaPaddock.App.Overlay
         /// </summary>
         public void Notice(string text, bool on) => Notice(text, on ? Color.FromArgb(0xff, 0x4d, 0x4d) : Color.FromArgb(0x9a, 0xa1, 0xa9));
 
-        /// <summary>The same notice with a dot of any colour (the owner's sheet mode: lime when it went well, amber when not).</summary>
-        public void Notice(string text, Color dotColour)
+        /// <summary>
+        /// The same notice with a dot of any colour (the owner's sheet mode: lime when it went well, amber when not), for
+        /// <paramref name="milliseconds"/> (a preset chosen by its key: 1.5 s). Never takes the focus from the game.
+        /// </summary>
+        public void Notice(string text, Color dotColour, int milliseconds = 2500)
         {
             if (_notice == null)
             {
@@ -249,6 +320,7 @@ namespace ForzaPaddock.App.Overlay
             if (!_notice.Visible) _notice.Show();
             _notice.KeepOnTop();
             _noticeTimer.Stop();
+            _noticeTimer.Interval = Math.Max(100, milliseconds);
             _noticeTimer.Start();
         }
 
@@ -276,10 +348,13 @@ namespace ForzaPaddock.App.Overlay
                 w.Dispose();
             }
             _windows.Clear();
+            // A speedometer turned off lets go of its kept pictures.
+            foreach (var speedo in _speedos)
+                if (_preset?.Find(speedo.Kind) == null) speedo.Forget();
             if (_preset == null) return;
             foreach (var placement in _preset.Boxes.Where(b => b.KindValue.HasValue))
             {
-                var window = new OverlayWindow { Editing = _editing };
+                var window = new OverlayWindow { Editing = _editing, Snap = SnapBox };
                 var key = placement;
                 window.Placed += (s, e) => Remember(key, window);
                 if (placement.KindValue == BoxKind.Races) window.HotClicked += (s, e) => ToggleOffMeta();
@@ -289,33 +364,45 @@ namespace ForzaPaddock.App.Overlay
             Tick();
         }
 
-        /// <summary>The delta bar is never narrower than this share of the screen: below it, its names would not read.</summary>
-        public const double DeltaMinWidth = 0.3;
-
         /// <summary>A box's width and height in pixels on a canvas of this size (the screen, or OBS's).</summary>
         private Size SizeOn(BoxPlacement b, Size canvas)
         {
             var width = Math.Max(60, (int)Math.Round(b.Width * canvas.Width));
             var height = Math.Max(30, (int)Math.Round(b.Height * canvas.Height));
-            // The speedometer keeps its design's shape: its height follows its width.
-            if (b.KindValue == BoxKind.Speedometer && _speedo != null) height = Math.Max(30, (int)Math.Round(width * _speedo.Current.Aspect));
-            // So does the delta bar, never narrower than its minimum (a preset from before the bar had a small delta box).
+            // A speedometer keeps its design's shape: its height follows its width.
+            if (b.KindValue is BoxKind kind && SpeedoSlots.Is(kind) && _speedo != null) return SpeedoSize(b, canvas, _speedo.DesignOf(SpeedoSlots.SlotOf(kind)).Aspect);
+            // So does the delta bar, never narrower than its own minimum: half its design (DeltaBarPainter.MinWidth). It was
+            // 30% of the screen's width until the owner found that too big for some players (2026-12-13).
             if (b.KindValue == BoxKind.Delta && _deltaBar != null)
             {
-                width = Math.Max(width, (int)Math.Round(canvas.Width * DeltaMinWidth));
+                // The floor is in the screen's pixels; another canvas (OBS) gets the same share of its width, so the bar
+                // looks the same in both.
+                var screenWidth = Math.Max(1, _game.ScreenBounds.Width);
+                width = Math.Max(width, (int)Math.Round(DeltaBarPainter.MinWidth(_deltaBar.Design) * (double)canvas.Width / screenWidth));
                 height = Math.Max(30, (int)Math.Round(width * _deltaBar.Design.Aspect));
             }
             return new Size(width, height);
+        }
+
+        /// <summary>
+        /// A speedometer's width and height in pixels on a canvas of this size, for a design of this shape: its width
+        /// from its place, its height from the width (also for --perf-bench and the previews).
+        /// </summary>
+        internal static Size SpeedoSize(BoxPlacement b, Size canvas, float aspect)
+        {
+            var width = Math.Max(60, (int)Math.Round(b.Width * canvas.Width));
+            return new Size(width, Math.Max(30, (int)Math.Round(width * aspect)));
         }
 
         private void Place(BoxPlacement b, OverlayWindow w)
         {
             var screen = _game.ScreenBounds;
             // The shape the box keeps while the player drags its corner, the same SizeOn gives it.
-            w.KeepAspect = b.KindValue == BoxKind.Speedometer && _speedo != null ? _speedo.Current.Aspect
+            var slot = b.KindValue is BoxKind kind ? SpeedoSlots.SlotOf(kind) : -1;
+            w.KeepAspect = slot >= 0 && _speedo != null ? _speedo.DesignOf(slot).Aspect
                          : b.KindValue == BoxKind.Delta && _deltaBar != null ? _deltaBar.Design.Aspect
                          : (float?)null;
-            w.MinWidth = b.KindValue == BoxKind.Delta && _deltaBar != null ? (int)Math.Round(screen.Width * DeltaMinWidth) : 0;
+            w.MinWidth = b.KindValue == BoxKind.Delta && _deltaBar != null ? DeltaBarPainter.MinWidth(_deltaBar.Design) : 0;
             var size = SizeOn(b, screen.Size);
             var bounds = new Rectangle(
                 screen.Left + (int)Math.Round(b.X * screen.Width),
@@ -379,17 +466,18 @@ namespace ForzaPaddock.App.Overlay
         /// at 21:9), its picture is sent as it is and the OBS page scales it, instead of drawing the box a
         /// second time.
         /// </summary>
-        private void PublishToObs(BoxKind kind, BoxPlacement b, Action<Graphics, Rectangle> paint, OverlayWindow? onScreen = null)
+        /// <returns>Whether a picture went to OBS (none when OBS wants none now), for <see cref="PaintObs"/>.</returns>
+        private bool PublishToObs(BoxKind kind, BoxPlacement b, Action<Graphics, Rectangle> paint, OverlayWindow? onScreen = null)
         {
             var obs = Obs;
             // OBS open but nothing recorded: a picture every half second is enough (ObsServer.Wants).
-            if (obs == null || !obs.Wants(ObsId(kind))) return;
+            if (obs == null || !obs.Wants(ObsId(kind))) return false;
             var size = SizeOn(b, ObsSize);
             var drawn = onScreen != null && onScreen.Visible && !_editing ? onScreen.Picture : null;
             if (drawn != null && PictureFit.CanStandIn(drawn.Width, drawn.Height, size.Width, size.Height))
             {
                 obs.Publish(ObsId(kind), drawn);
-                return;
+                return true;
             }
             if (!_obsPictures.TryGetValue(kind, out var picture) || picture.Size != size)
             {
@@ -405,6 +493,68 @@ namespace ForzaPaddock.App.Overlay
                 paint(g, new Rectangle(Point.Empty, size));
             }
             obs.Publish(ObsId(kind), picture);
+            return true;
+        }
+
+        /// <summary>
+        /// Whether each box's last picture on the screen, and its last one for OBS, drew an animated size of a picture
+        /// (<see cref="ImageArt.AnimatedDraws"/>; the review of 2026-12-14). Only then does the box follow an animation's
+        /// frames (<see cref="ImageArt.Stamp"/>): a box whose own sizes show the first frame only (too big, or no memory
+        /// left) is not drawn again at the GIF's pace because OBS's size or the app's example of the same picture moves.
+        /// A box not drawn there any more is taken out.
+        /// </summary>
+        private readonly Dictionary<BoxKind, bool> _movedOnScreen = new Dictionary<BoxKind, bool>();
+        private readonly Dictionary<BoxKind, bool> _movedInObs = new Dictionary<BoxKind, bool>();
+
+        /// <summary>A box's pictures follow an animation's frames (<see cref="_movedOnScreen"/>).</summary>
+        private bool PictureMoves(BoxKind kind) =>
+            (_movedOnScreen.TryGetValue(kind, out var screen) && screen) || (_movedInObs.TryGetValue(kind, out var obs) && obs);
+
+        /// <summary>Draws a box's picture on its window, noting whether an animated size was drawn.</summary>
+        private void PaintScreen(BoxKind kind, OverlayWindow window, Action<Graphics, Rectangle> paint)
+        {
+            var before = ImageArt.AnimatedDraws;
+            window.Render(paint);
+            _movedOnScreen[kind] = ImageArt.AnimatedDraws != before;
+        }
+
+        /// <summary><see cref="PublishToObs"/>, noting whether an animated size was drawn (not when OBS wanted no picture now).</summary>
+        private void PaintObs(BoxKind kind, BoxPlacement b, Action<Graphics, Rectangle> paint, OverlayWindow? onScreen)
+        {
+            var before = ImageArt.AnimatedDraws;
+            if (PublishToObs(kind, b, paint, onScreen)) _movedInObs[kind] = ImageArt.AnimatedDraws != before;
+        }
+
+        /// <summary>
+        /// Whether a picture box can show (2026-12-14): its picture read, and made at the box's size on the screen and,
+        /// with OBS on, on the OBS canvas. Both are made ahead on a worker thread while the overlays are on
+        /// (<see cref="ImageArt.Warm"/>), so the boxes' first pictures, when the car starts moving, only copy them (the
+        /// review of the same day: up to eight good-quality scalings at once on this thread, which draws every overlay).
+        /// A box already on the screen stays while a new size is made (another OBS canvas). The OBS size is made only
+        /// while a page watches the box and the screen's picture cannot stand in for it (<see cref="PublishToObs"/>): the
+        /// review of 2026-12-14 found it made, and kept for good, at a size never drawn (up to 48 MB a box for a GIF).
+        /// </summary>
+        private bool PictureReady(BoxKind kind, BoxPlacement b, OverlayWindow window, ObsServer? obs, bool gameOk)
+        {
+            var name = Options.ImageOf(kind);
+            if (!ImageArt.Ready(name)) return false;
+            var screen = SizeOn(b, _game.ScreenBounds.Size);
+            var onScreen = !OnScreen || WarmPicture(name, kind, screen);
+            var inObs = true;
+            if (obs != null && obs.Watched(ObsId(kind)))
+            {
+                var canvas = SizeOn(b, ObsSize);
+                var standsIn = OnScreen && gameOk && PictureFit.CanStandIn(screen.Width, screen.Height, canvas.Width, canvas.Height);
+                inObs = standsIn || WarmPicture(name, kind, canvas);
+            }
+            return (onScreen && inObs) || window.Visible;
+        }
+
+        /// <summary>Has a picture made ahead for a box of this size (<see cref="BoxPainter.ImageArea"/>, with the options in <see cref="BoxPainter.Options"/>).</summary>
+        private static bool WarmPicture(string name, BoxKind kind, Size box)
+        {
+            var area = BoxPainter.ImageArea(kind, box);
+            return ImageArt.Warm(name, area.Width, area.Height);
         }
 
         /// <summary>
@@ -437,6 +587,7 @@ namespace ForzaPaddock.App.Overlay
             if (obs != null && _ticks % 15 == 0) obs.SetLayout(ObsLayout());
             if (_windows.Count == 0)
             {
+                UpdateGrid();
                 _padReader.Want(false);
                 if (Races != null) Races.Logging = false;
                 _hub.HudRace = null;
@@ -453,6 +604,10 @@ namespace ForzaPaddock.App.Overlay
             if (_deltaBar != null) BoxPainter.DeltaLook = _deltaBar.Design;
             var gameOk = !OnlyWithGameInFront || _hub.DemoOn || _game.InFront;
             _padReader.Want(PadWanted(frame, gameOk, obs));
+            // The photo DualSense's pictures are read ahead, on a worker thread, once a controller box of the
+            // preset can show it: not at the box's first picture, when the car starts moving (2026-12-12, the review).
+            if (_preset != null && (_preset.Find(BoxKind.Pad) != null || _preset.Find(BoxKind.GhostPad) != null) && PadBoxes.MayShowPhoto(Options))
+                ForzaPaddock.App.Pad.PadPhotoArt.Warm();
             // The championship follows the races even while the box is hidden (ADR-0030), and only with
             // the races box in the layout (item 7: the screen is read only with that box).
             var racesBox = _loaded && Races != null && _preset?.Find(BoxKind.Races) != null;
@@ -500,31 +655,36 @@ namespace ForzaPaddock.App.Overlay
                 var window = pair.Value;
                 // Whether the box has something to show now; then on the screen (it can be off, for OBS
                 // only, and waits for the game in front) and in OBS (whatever window is in front: the
-                // stream shows the game).
-                var wanted = _editing || (_loaded && BoxRules.ShouldShow(kind, frame));
+                // stream shows the game). A picture box (2026-12-14) waits for its picture, read on a worker thread
+                // from the moment the boxes are on, and for that picture at the box's sizes (PictureReady): never an
+                // empty box in the game or in OBS.
+                var hasPicture = !ImageBoxes.Is(kind) || (_editing ? ImageArt.Ready(Options.ImageOf(kind)) : _loaded && PictureReady(kind, pair.Key, window, obs, gameOk));
+                var wanted = _editing || (_loaded && hasPicture && BoxRules.ShouldShow(kind, frame, Options.CarShow));
                 var show = wanted && (_editing || (OnScreen && gameOk));
                 var forObs = obs != null && obs.Watched(ObsId(kind));
+                if (!show) _movedOnScreen.Remove(kind);
+                if (!(forObs && wanted)) _movedInObs.Remove(kind);
                 if (!show && window.Visible) window.Hide();
                 if (forObs && !wanted) obs!.Publish(ObsId(kind), null);
-                if (kind == BoxKind.Speedometer)
+                if (SpeedoSlots.Is(kind))
                 {
-                    _obsSpeedo = forObs && wanted;
+                    var speedo = _speedos[SpeedoSlots.SlotOf(kind)];
+                    speedo.ObsWanted = forObs && wanted;
                     if (!show)
                     {
-                        if (_obsSpeedo) DrawSpeedometer(force: false);
+                        if (speedo.ObsWanted) DrawSpeedometer(speedo, force: false);
                         continue;
                     }
                     // A new design can have another shape: placed again even while editing.
-                    var aspect = _speedo?.Current.Aspect ?? 1f;
-                    if (!_editing || aspect != _speedoAspect) Place(pair.Key, window);
-                    _speedoAspect = aspect;
+                    var aspect = _speedo?.DesignOf(speedo.Slot).Aspect ?? 1f;
+                    if (!_editing || aspect != speedo.Aspect) Place(pair.Key, window);
+                    speedo.Aspect = aspect;
                     if (!window.Visible)
                     {
-                        _speedoDrawn = "";
+                        speedo.Drawn = "";
                         window.Show();
-                        DrawSpeedometer(force: true);
+                        DrawSpeedometer(speedo, force: true);
                     }
-                    if (keepOnTop) window.KeepOnTop();
                     continue;
                 }
                 if (kind == BoxKind.Delta && _deltaBar != null)
@@ -545,14 +705,17 @@ namespace ForzaPaddock.App.Overlay
                         window.Show();
                         DrawDeltaBar(force: true);
                     }
-                    if (keepOnTop) window.KeepOnTop();
                     continue;
                 }
                 if (kind == BoxKind.Races) window.FollowCursor();
                 if (!show && !(forObs && wanted)) continue;
-                // A box that changes little is drawn at every few ticks; one just shown, at once.
-                var due = _editing || (show && !window.Visible) || _round % EveryTicks(kind) == 0 || (kind == BoxKind.Races && _racesDirty);
+                // A box that changes little is drawn at every few ticks; one just shown, at once; one whose pictures changed
+                // (2026-12-14: a picture made at its size, or an animation's next frame), then too.
+                var stamp = PictureStamp(kind);
+                var pictureMoved = stamp != 0 && (!_pictureStamps.TryGetValue(kind, out var drawnStamp) || drawnStamp != stamp);
+                var due = _editing || (show && !window.Visible) || _round % EveryTicks(kind) == 0 || (kind == BoxKind.Races && _racesDirty) || pictureMoved;
                 if (!due) continue;
+                _pictureStamps[kind] = stamp;
                 if (kind == BoxKind.Races) _racesDirty = false;
                 var data = _editing && !frame.Driving ? _sample.Value : frame;
                 if (_editing && (kind == BoxKind.Tunes || kind == BoxKind.CarNotes)) data.Screen = SampleScreen(_catalog?.Catalog);
@@ -566,7 +729,7 @@ namespace ForzaPaddock.App.Overlay
                 {
                     if (!_editing) Place(pair.Key, window);
                     window.Alpha = style.WindowAlphaOf(kind);
-                    window.Render((g, r) =>
+                    PaintScreen(kind, window, (g, r) =>
                     {
                         BoxPainter.Paint(kind, g, r, data, style);
                         if (_editing) BoxPainter.PaintEditing(kind, g, r);
@@ -574,11 +737,51 @@ namespace ForzaPaddock.App.Overlay
                     // Only the races box's button takes the mouse; never while the boxes are placed.
                     if (kind == BoxKind.Races) window.HotArea = _editing ? null : BoxPainter.RacesButton;
                     if (!window.Visible) window.Show();
-                    if (keepOnTop) window.KeepOnTop();
                 }
-                if (forObs && wanted) PublishToObs(kind, pair.Key, (g, r) => BoxPainter.Paint(kind, g, r, data, style), show ? window : null);
+                if (forObs && wanted) PaintObs(kind, pair.Key, (g, r) => BoxPainter.Paint(kind, g, r, data, style), show ? window : null);
             }
+            // The edit grid, then the order of the windows in one go, once every box is drawn (the review of 2026-12-15:
+            // raised one by one after each was drawn, the boxes late in the loop sat under the grid for a few frames).
+            var gridUp = UpdateGrid();
+            if (keepOnTop || gridUp) Stack();
         }
+
+        /// <summary>
+        /// Puts the boxes back over the game, which can take the top spot when it gets focus, and the edit grid right under
+        /// the lowest of them: never over a box, not even for a frame. A few calls to Windows, no drawing.
+        /// </summary>
+        private void Stack()
+        {
+            OverlayWindow? lowest = null;
+            foreach (var window in _windows.Values)
+            {
+                if (!window.Visible) continue;
+                window.KeepOnTop();
+                lowest ??= window;
+            }
+            if (lowest != null) _grid.PutUnder(lowest.Handle);
+            else _grid.KeepOnTop();
+        }
+
+        /// <summary>The picture stamps each box was last drawn with (<see cref="PictureStamp"/>).</summary>
+        private readonly Dictionary<BoxKind, long> _pictureStamps = new Dictionary<BoxKind, long>();
+
+        /// <summary>
+        /// What a box's pictures show now (2026-12-14; <see cref="ImageArt.Stamp"/>): its background picture and, for a
+        /// picture box, its picture. 0 for a box with none. A box with an animated GIF is drawn again at the GIF's pace,
+        /// at most <see cref="PictureMotion.MaxFps"/> times a second; with a still picture, as before.
+        /// </summary>
+        private long PictureStamp(BoxKind kind)
+        {
+            var moving = PictureMoves(kind);
+            var stamp = ImageArt.Stamp(BoxStyle.PictureShown(kind)?.image, moving);
+            if (ImageBoxes.Is(kind)) stamp = stamp * 31 + ImageArt.Stamp(Options.ImageOf(kind), moving);
+            return stamp;
+        }
+
+        /// <summary>A background picture's part of a speedometer's or the delta bar's key: which, how, and its stamp.</summary>
+        private string PictureKey(BoxPicture? picture, BoxKind kind) =>
+            picture == null ? "" : string.Join("|", "", picture.image, picture.fill, picture.Opacity.ToString("R", System.Globalization.CultureInfo.InvariantCulture), ImageArt.Stamp(picture.image, PictureMoves(kind)));
 
         /// <summary>
         /// How many ticks (about 31 ms each) between two pictures of a box. Drawing costs the same whether
@@ -588,7 +791,9 @@ namespace ForzaPaddock.App.Overlay
         /// distance left move slowly), the clocks at 16 a second; the compass turns with the car, at every
         /// tick. Of the car's dynamics (2026-12-11), the drift angle and the G-force dot move fast, at every
         /// tick; the suspension's bars and lines at 16 a second. The controller boxes (2026-12-12) follow the
-        /// fingers, at every tick.
+        /// fingers, at every tick. The player's still pictures (2026-12-14) never move: four times a second is enough for
+        /// another picture or option to show soon, and a box is drawn at once when it shows; an animated GIF, in a picture
+        /// box or as any box's background, has its box drawn at the GIF's own pace besides (<see cref="PictureStamp"/>).
         /// </summary>
         internal static int EveryTicks(BoxKind kind)
         {
@@ -606,6 +811,11 @@ namespace ForzaPaddock.App.Overlay
                 case BoxKind.Times:
                 case BoxKind.Suspension:
                     return 2;
+                case BoxKind.Image:
+                case BoxKind.Image2:
+                case BoxKind.Image3:
+                case BoxKind.Image4:
+                    return 8;
                 default:
                     return 1;
             }
@@ -666,41 +876,95 @@ namespace ForzaPaddock.App.Overlay
         }
 
         /// <summary>
-        /// Draws the speedometer box, at its own rate: the shown needle eases toward the last reading at
-        /// every picture, and a picture is only drawn when something in it changed. Also for OBS.
+        /// One speedometer over the game (2026-12-13: more than one, each with its own design and place): its slot, the
+        /// easing of its needle (each its own, on the clock they share, so their pulses stay in step), what it shows on
+        /// the screen and in OBS now, and its Painel's still parts on shelves of its own, one for the screen and one for
+        /// OBS, each with room for a size change: two speedometers never push each other's out.
         /// </summary>
-        private void DrawSpeedometer(bool force)
+        private sealed class SpeedoBox
+        {
+            public SpeedoBox(BoxKind kind, System.Diagnostics.Stopwatch clock)
+            {
+                Kind = kind;
+                Slot = SpeedoSlots.SlotOf(kind);
+                Animator = new SpeedoAnimator(clock);
+            }
+
+            public BoxKind Kind { get; }
+            public int Slot { get; }
+            public SpeedoAnimator Animator { get; }
+            public KeptLayers<Bitmap> ScreenLayers { get; } = new KeptLayers<Bitmap>(2);
+            public KeptLayers<Bitmap> ObsLayers { get; } = new KeptLayers<Bitmap>(2);
+            public string Drawn = "", ObsDrawn = "";
+            public float Aspect;
+            /// <summary>An OBS page watches it now, and it has something to show.</summary>
+            public bool ObsWanted;
+
+            /// <summary>Lets go of the kept pictures (the box left the preset, or the boxes close).</summary>
+            public void Forget()
+            {
+                lock (ScreenLayers) ScreenLayers.Clear();
+                lock (ObsLayers) ObsLayers.Clear();
+                Drawn = ObsDrawn = "";
+                ObsWanted = false;
+            }
+        }
+
+        /// <summary>Draws every speedometer at the fast timer's rate, reading the telemetry once for all.</summary>
+        private void DrawSpeedometers()
         {
             if (_speedo == null) return;
             _fast.Interval = _speedo.Fps == 30 ? 33 : 15;
-            var window = VisibleWindow(BoxKind.Speedometer);
-            var placement = PlacementOf(BoxKind.Speedometer);
-            var obs = _obsSpeedo && Obs != null && placement != null;
+            Frame? frame = null;
+            foreach (var speedo in _speedos) DrawSpeedometer(speedo, force: false, ref frame);
+        }
+
+        private void DrawSpeedometer(SpeedoBox speedo, bool force)
+        {
+            Frame? frame = null;
+            DrawSpeedometer(speedo, force, ref frame);
+        }
+
+        /// <summary>
+        /// Draws a speedometer box, at its own rate: the shown needle eases toward the last reading at
+        /// every picture, and a picture is only drawn when something in it changed. Also for OBS.
+        /// </summary>
+        /// <param name="frame">The telemetry now, read by the first speedometer that draws.</param>
+        private void DrawSpeedometer(SpeedoBox speedo, bool force, ref Frame? frame)
+        {
+            if (_speedo == null) return;
+            var kind = speedo.Kind;
+            var window = VisibleWindow(kind);
+            var placement = window != null || speedo.ObsWanted ? PlacementOf(kind) : null;
+            var obs = speedo.ObsWanted && Obs != null && placement != null;
             if (window == null && !obs) return;
-            var design = _speedo.Current;
-            var frame = _hub.Snapshot();
-            var target = frame.Driving ? frame.Speedo : _editing ? SpeedoDemo.At(_animator.Time) : frame.Speedo;
-            var shown = _animator.Step(target, design.smoothing);
+            var design = _speedo.DesignOf(speedo.Slot);
+            frame ??= _hub.Snapshot();
+            var animator = speedo.Animator;
+            var target = frame.Driving ? frame.Speedo : _editing ? SpeedoDemo.At(animator.Time) : frame.Speedo;
+            var shown = animator.Step(target, design.smoothing);
             var units = _speedo.Units;
-            var key = Signature(design, shown, _animator.Time, units);
-            var onScreen = window != null && (force || key != _speedoDrawn);
-            var forObs = obs && key != _speedoObs && Obs!.Wants(ObsId(BoxKind.Speedometer));
+            var time = animator.Time;
+            // Its background picture (2026-12-14): another frame of an animation is another picture.
+            var picture = BoxStyle.PictureShown(kind);
+            var key = Signature(design, shown, time, units) + PictureKey(picture, kind);
+            var onScreen = window != null && (force || key != speedo.Drawn);
+            var forObs = obs && key != speedo.ObsDrawn && Obs!.Wants(ObsId(kind));
             if (!onScreen && !forObs) return;
-            var time = _animator.Time;
             if (onScreen)
             {
-                _speedoDrawn = key;
-                window!.Alpha = BoxStyle.WindowAlphaOf(BoxKind.Speedometer);
-                window.Render((g, r) =>
+                speedo.Drawn = key;
+                window!.Alpha = BoxStyle.WindowAlphaOf(kind);
+                PaintScreen(kind, window, (g, r) =>
                 {
-                    SpeedoPainter.Paint(g, r, design, shown, time, units);
-                    if (_editing) BoxPainter.PaintEditing(BoxKind.Speedometer, g, r);
+                    SpeedoPainter.Paint(g, r, design, shown, time, units, layers: speedo.ScreenLayers, picture: picture);
+                    if (_editing) BoxPainter.PaintEditing(kind, g, r);
                 });
             }
             if (forObs)
             {
-                _speedoObs = key;
-                PublishToObs(BoxKind.Speedometer, placement!, (g, r) => SpeedoPainter.Paint(g, r, design, shown, time, units), window);
+                speedo.ObsDrawn = key;
+                PaintObs(kind, placement!, (g, r) => SpeedoPainter.Paint(g, r, design, shown, time, units, layers: speedo.ObsLayers, picture: picture), window);
             }
         }
 
@@ -723,7 +987,9 @@ namespace ForzaPaddock.App.Overlay
             var blinking = (reading.Top != null && Math.Abs(reading.Top.Delta) > design.range) ||
                            (reading.Session != null && Math.Abs(reading.Session.Delta) > design.range);
             var key = string.Join("|", Thousandths(reading.Top?.Delta), Thousandths(reading.Session?.Delta), Thousandths(reading.Estimate),
-                                  reading.EstimateFrom?.ToString() ?? "", blinking ? (int)(time * 30.0) : 0);
+                                  reading.EstimateFrom?.ToString() ?? "", blinking ? (int)(time * 30.0) : 0) +
+                      // Its background picture (2026-12-14): another frame of an animation is another picture.
+                      PictureKey(design.Box.PictureShown(BoxKind.Delta), BoxKind.Delta);
             var onScreen = window != null && (force || key != _deltaDrawn);
             var forObs = obs && key != _deltaObs && Obs!.Wants(ObsId(BoxKind.Delta));
             if (!onScreen && !forObs) return;
@@ -731,7 +997,7 @@ namespace ForzaPaddock.App.Overlay
             {
                 _deltaDrawn = key;
                 window!.Alpha = design.Box.WindowAlpha;
-                window.Render((g, r) =>
+                PaintScreen(BoxKind.Delta, window, (g, r) =>
                 {
                     DeltaBarPainter.Paint(g, r, design, reading, time);
                     if (_editing) BoxPainter.PaintEditing(BoxKind.Delta, g, r);
@@ -740,7 +1006,7 @@ namespace ForzaPaddock.App.Overlay
             if (forObs)
             {
                 _deltaObs = key;
-                PublishToObs(BoxKind.Delta, placement!, (g, r) => DeltaBarPainter.Paint(g, r, design, reading, time), window);
+                PaintObs(BoxKind.Delta, placement!, (g, r) => DeltaBarPainter.Paint(g, r, design, reading, time), window);
             }
         }
 
@@ -757,9 +1023,10 @@ namespace ForzaPaddock.App.Overlay
 
         private static string Signature(SpeedoDesign d, SpeedoReading r, double time, SpeedoUnits u)
         {
-            var moving = r.SinceGearChange < 0.3f || (r.MaxRpm > 0f && r.Rpm >= SpeedoMath.RedFrom(r) * 0.98f);
+            // The flashes and pulses run on the clock; they follow the engine's rpm, not the eased needle (2026-12-15).
+            var moving = r.SinceGearChange < 0.3f || (r.MaxRpm > 0f && r.CueRpm >= SpeedoMath.RedFrom(r) * 0.98f) || SpeedoMath.PastShift(r);
             var clock = d.Clock == SpeedoClock.Real ? DateTime.Now.Minute : d.Clock == SpeedoClock.Off ? 0 : (int)((d.Clock == SpeedoClock.RaceTime ? r.RaceTime : r.LapTime) * 10f);
-            return string.Join("|", (int)(r.Rpm / 4f), (int)(r.Speed * 36f), r.Gear, r.Tc, r.Abs, r.Stab, (int)(r.Throttle * 30f), (int)(r.Brake * 30f),
+            return string.Join("|", (int)(r.Rpm / 4f), (int)(r.CueRpm / 4f), (int)(r.Speed * 36f), r.Gear, r.Tc, r.Abs, r.Stab, (int)(r.Throttle * 30f), (int)(r.Brake * 30f),
                                (int)(r.Power / 2000f), (int)(r.Boost * 10f), (int)(r.RpmRate / 500f), moving ? (int)(time * 60.0) : 0, clock, u.Mph, u.Power,
                                GhostKey(d.showGhost ? r.Ghost : null), SpeedoPainter.GhostColour.ToArgb(), (int)SpeedoMath.RedFrom(r),
                                System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(d));
@@ -869,9 +1136,11 @@ namespace ForzaPaddock.App.Overlay
             _padReader.Want(false);
             _timer.Dispose();
             _fast.Dispose();
+            foreach (var speedo in _speedos) speedo.Forget();
             foreach (var w in _windows.Values) w.Dispose();
             foreach (var picture in _obsPictures.Values) picture.Dispose();
             _noticeTimer.Dispose();
+            _grid.Dispose();
             _notice?.Dispose();
             _obsPictures.Clear();
             _windows.Clear();

@@ -35,21 +35,74 @@ namespace ForzaPaddock.App.Speedo
 
         public IEnumerable<SpeedoDesign> All => SpeedoStyles.BuiltIn.Concat(_mine);
 
-        /// <summary>The design in use (the first style when none was chosen, or the chosen one is gone).</summary>
-        public SpeedoDesign Current =>
-            _mine.FirstOrDefault(d => Same(d.name, _settings.SpeedoDesign)) ?? SpeedoStyles.Find(_settings.SpeedoDesign) ?? SpeedoStyles.BuiltIn[0];
+        /// <summary>The design the first speedometer shows (the first style when none was chosen, or the chosen one is gone).</summary>
+        public SpeedoDesign Current => DesignOf(0);
+
+        /// <summary>
+        /// The design a speedometer shows (2026-12-13, more than one speedometer; slot 0 is the first): the one chosen for
+        /// it, or the first style.
+        /// </summary>
+        public SpeedoDesign DesignOf(int slot) => SpeedoSlots.Resolve(NameOf(slot), _mine);
+
+        /// <summary>The design each speedometer shows, in slot order.</summary>
+        public IReadOnlyList<SpeedoDesign> InSlots
+        {
+            get
+            {
+                var list = new SpeedoDesign[SpeedoSlots.Count];
+                for (var slot = 0; slot < list.Length; slot++) list[slot] = DesignOf(slot);
+                return list;
+            }
+        }
 
         public SpeedoUnits Units => new SpeedoUnits { Mph = _settings.SpeedUnit == "mph", Power = _settings.PowerUnit };
 
         public int Fps => _settings.SpeedoFps == 30 ? 30 : 60;
 
-        public bool IsCurrent(SpeedoDesign d) => ReferenceEquals(d, Current);
+        public bool IsCurrent(SpeedoDesign d) => IsUsed(0, d);
 
-        public void Use(SpeedoDesign d)
+        /// <summary>Whether a speedometer shows this design.</summary>
+        public bool IsUsed(int slot, SpeedoDesign d) => ReferenceEquals(d, DesignOf(slot));
+
+        public void Use(SpeedoDesign d) => Use(0, d);
+
+        /// <summary>Puts a design on a speedometer.</summary>
+        public void Use(int slot, SpeedoDesign d)
         {
-            _settings.SpeedoDesign = d.name;
+            SetNames(Names.Select((n, i) => i == slot ? d.name : n).ToArray());
             SaveSettings();
             Changed?.Invoke();
+        }
+
+        /// <summary>The design name kept for each speedometer, in slot order ("" = the first style).</summary>
+        private string[] Names => new[] { _settings.SpeedoDesign ?? "", _settings.SpeedoDesign2 ?? "", _settings.SpeedoDesign3 ?? "" };
+
+        /// <summary>The design name kept for each speedometer, in slot order ("" = the first style): what a preset's snapshot keeps.</summary>
+        public IReadOnlyList<string> SlotNames => Names;
+
+        /// <summary>
+        /// Puts a preset's design names on the speedometers (2026-12-14, presets as a snapshot) and draws them again. The
+        /// settings are written by the caller, with the rest of the preset.
+        /// </summary>
+        public void SetSlotNames(IReadOnlyList<string?> names)
+        {
+            SetNames(Core.Presets.PresetLooks.Names(names));
+            Changed?.Invoke();
+        }
+
+        /// <summary>Whether a design of this name is there: the player's or a built-in style (names without case).</summary>
+        public bool Exists(string name) => _mine.Any(d => Same(d.name, name)) || SpeedoStyles.Find(name) != null;
+
+        /// <summary>The name of the design a kept name shows: the first style's for "" and for a design that is gone.</summary>
+        public string Shown(string name) => SpeedoSlots.Resolve(name, _mine).name;
+
+        private string NameOf(int slot) => slot == 1 ? _settings.SpeedoDesign2 : slot == 2 ? _settings.SpeedoDesign3 : _settings.SpeedoDesign;
+
+        private void SetNames(IReadOnlyList<string> names)
+        {
+            _settings.SpeedoDesign = names[0];
+            _settings.SpeedoDesign2 = names[1];
+            _settings.SpeedoDesign3 = names[2];
         }
 
         public void SetUnits(string speed, string power, int fps)
@@ -87,6 +140,9 @@ namespace ForzaPaddock.App.Speedo
         /// <summary>A design changed and is not saved yet: the speedometer in the game draws it again now.</summary>
         public void Touch() => Changed?.Invoke();
 
+        /// <summary>Raised after a design of the player's was renamed (old name, new name): the presets' snapshots follow it.</summary>
+        public event Action<string, string>? Renamed;
+
         /// <summary>Renames a design of the player's; false when the name is empty or taken.</summary>
         public bool Rename(SpeedoDesign d, string name)
         {
@@ -94,24 +150,39 @@ namespace ForzaPaddock.App.Speedo
             if (d.BuiltIn || name.Length == 0 || name.Length > 48) return false;
             if (Same(name, d.name)) return true;
             if (All.Any(x => !ReferenceEquals(x, d) && Same(x.name, name))) return false;
-            var inUse = IsCurrent(d);
+            var oldName = d.name;
             var old = FileOf(d.name);
             d.name = name;
             Save(d);
             if (_saves && !Same(old, FileOf(name)) && File.Exists(old)) File.Delete(old);
-            if (inUse) Use(d);
+            // Every speedometer that showed it follows the new name.
+            var names = Names;
+            var renamed = SpeedoSlots.Renamed(names, oldName, name);
+            if (!renamed.SequenceEqual(names))
+            {
+                SetNames(renamed);
+                SaveSettings();
+                Changed?.Invoke();
+            }
+            Renamed?.Invoke(oldName, name);
             return true;
         }
 
         public void Delete(SpeedoDesign d)
         {
             if (d.BuiltIn) return;
-            var inUse = IsCurrent(d);
             _mine.Remove(d);
             var file = FileOf(d.name);
             if (_saves && File.Exists(file)) File.Delete(file);
-            if (inUse) Use(SpeedoStyles.BuiltIn[0]);
-            else Changed?.Invoke();
+            // Every speedometer that showed it goes back to the first style.
+            var names = Names;
+            var left = SpeedoSlots.Deleted(names, d.name);
+            if (!left.SequenceEqual(names))
+            {
+                SetNames(left);
+                SaveSettings();
+            }
+            Changed?.Invoke();
         }
 
         /// <summary>Reads a design from a file the player chose; null when it is not one.</summary>

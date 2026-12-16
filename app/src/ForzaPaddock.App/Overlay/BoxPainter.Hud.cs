@@ -76,11 +76,12 @@ namespace ForzaPaddock.App.Overlay
         private static readonly object FacesLock = new object();
         private static Face? _displayFace, _legacyFace;
 
-        /// <summary>The boxes' numbers: Bahnschrift SemiBold, like <see cref="Display"/>.</summary>
+        /// <summary>The boxes' numbers: Bahnschrift SemiBold, like <see cref="Display"/>; the player's typeface when the box has one (2026-12-15).</summary>
         private static Face DisplayFace
         {
             get
             {
+                if (_ink?.Display is Face look) return look;
                 lock (FacesLock) return _displayFace ??= new Face(FamilyOr("Bahnschrift SemiBold"), FontStyle.Regular, 0f);
             }
         }
@@ -93,6 +94,8 @@ namespace ForzaPaddock.App.Overlay
         {
             get
             {
+                // The player's typeface (2026-12-15): its italic, or leant.
+                if (_ink?.Legacy is Face look) return look;
                 lock (FacesLock)
                 {
                     if (_legacyFace != null) return _legacyFace;
@@ -225,6 +228,34 @@ namespace ForzaPaddock.App.Overlay
             g.TranslateTransform(-x, -y);
         }
 
+        /// <summary>The offsets (in spreads) of a soft shadow's passes under a glyph: the middle, then two rings of eight.</summary>
+        private static readonly PointF[] SoftRings = MakeSoftRings();
+
+        private static PointF[] MakeSoftRings()
+        {
+            var points = new List<PointF> { new PointF(0f, 0f) };
+            foreach (var ring in new[] { 0.5f, 1f })
+                for (var i = 0; i < 8; i++)
+                {
+                    var a = i * Math.PI / 4.0 + (ring < 1f ? Math.PI / 8.0 : 0.0);
+                    points.Add(new PointF((float)Math.Cos(a) * ring, (float)Math.Sin(a) * ring));
+                }
+            return points.ToArray();
+        }
+
+        /// <summary>
+        /// A glyph's soft shadow (2026-12-15): faint copies spread around (x, y), as strong as <paramref name="shadow"/> where
+        /// they all overlap. Drawn once into the glyph's kept picture, so its cost is paid once per sign, size and colour.
+        /// </summary>
+        private static void SoftFill(Graphics g, Glyph glyph, Color shadow, float x, float y, float blur)
+        {
+            var passes = SoftRings.Length;
+            var alpha = 255f * (1f - (float)Math.Pow(1f - shadow.A / 255f, 1.0 / passes));
+            if (alpha < 1f) alpha = 1f;
+            using (var b = new SolidBrush(Color.FromArgb((int)Math.Round(alpha), shadow.R, shadow.G, shadow.B)))
+                foreach (var p in SoftRings) Fill(g, glyph, b, x + p.X * blur, y + p.Y * blur);
+        }
+
         /// <summary>A glyph or a word drawn once, shadow and all, into a picture of its own: where its pen position falls in it.</summary>
         private sealed class Sprite
         {
@@ -242,7 +273,9 @@ namespace ForzaPaddock.App.Overlay
         /// (four pictures per glyph), so figures keep their spacing. Filling letters is slow in GDI+ (about
         /// 20 µs a heavy glyph); copying a small picture is not (about 2 µs).
         /// </summary>
-        private static void Blit(Graphics g, Face face, string text, float em, float weight, float squeeze, Color colour, Color shadow, float shadowOffset, float x, float y)
+        /// <param name="soft">The shadow blurred (the player's soft shadow, 2026-12-15), made once with the glyph's picture.</param>
+        private static void Blit(Graphics g, Face face, string text, float em, float weight, float squeeze, Color colour, Color shadow, float shadowOffset, float x, float y,
+                                 bool soft = false)
         {
             var whole = (int)Math.Floor(x);
             var phase = (int)Math.Round((x - whole) * 4f);
@@ -253,7 +286,7 @@ namespace ForzaPaddock.App.Overlay
             }
             var row = (int)Math.Round(y);
             var key = (face, text, (int)Math.Round(em * 4f), (int)Math.Round(weight * 20f), (int)Math.Round(squeeze * 1000f), colour.ToArgb(),
-                       shadow.A > 0 ? shadow.ToArgb() : 0, shadow.A > 0 ? (int)Math.Round(shadowOffset * 4f) : 0, phase);
+                       shadow.A > 0 ? shadow.ToArgb() : 0, shadow.A > 0 ? (int)Math.Round(shadowOffset * 4f) + (soft ? 1 << 20 : 0) : 0, phase);
             // Drawn under the lock too: a picture is never thrown away while another thread copies it.
             lock (SpritesLock)
             {
@@ -264,7 +297,7 @@ namespace ForzaPaddock.App.Overlay
                         foreach (var old in Sprites.Values) old.Picture?.Dispose();
                         Sprites.Clear();
                     }
-                    sprite = MakeSprite(KeptGlyph(face, text, em, weight, squeeze), phase / 4f, colour, shadow, shadow.A > 0 ? key.Item8 / 4f : 0f);
+                    sprite = MakeSprite(KeptGlyph(face, text, em, weight, squeeze), phase / 4f, colour, shadow, shadow.A > 0 ? (key.Item8 & 0xFFFFF) / 4f : 0f, soft);
                     Sprites[key] = sprite;
                 }
                 var picture = sprite.Picture;
@@ -277,12 +310,13 @@ namespace ForzaPaddock.App.Overlay
             }
         }
 
-        private static Sprite MakeSprite(Glyph glyph, float phase, Color colour, Color shadow, float offset)
+        private static Sprite MakeSprite(Glyph glyph, float phase, Color colour, Color shadow, float offset, bool soft = false)
         {
             var ink = glyph.Fill.GetBounds();
             if (glyph.Line != null) ink = RectangleF.Union(ink, glyph.Line.GetBounds());
             if (ink.Width <= 0f || ink.Height <= 0f) return new Sprite();
-            if (shadow.A > 0) ink = RectangleF.Union(ink, new RectangleF(ink.X + offset, ink.Y + offset, ink.Width, ink.Height));
+            var blur = soft ? SoftBlur(offset) : 0f;
+            if (shadow.A > 0) ink = RectangleF.Union(ink, RectangleF.Inflate(new RectangleF(ink.X + offset, ink.Y + offset, ink.Width, ink.Height), blur, blur));
             var left = (int)Math.Floor(ink.Left + phase) - 2;
             var top = (int)Math.Floor(ink.Top) - 2;
             var width = (int)Math.Ceiling(ink.Right + phase) + 2 - left;
@@ -292,7 +326,8 @@ namespace ForzaPaddock.App.Overlay
             {
                 g.Clear(Color.Transparent);
                 g.SmoothingMode = SmoothingMode.AntiAlias;
-                if (shadow.A > 0)
+                if (shadow.A > 0 && soft) SoftFill(g, glyph, shadow, phase - left + offset, -top + offset, blur);
+                else if (shadow.A > 0)
                     using (var b = new SolidBrush(shadow)) Fill(g, glyph, b, phase - left + offset, -top + offset);
                 using (var b = new SolidBrush(colour)) Fill(g, glyph, b, phase - left, -top);
             }
@@ -315,8 +350,21 @@ namespace ForzaPaddock.App.Overlay
             var width = OutlineWidth(face, text, cap, weight, tabular, squeeze);
             if (right) x -= width;
             var y = bottom - face.Below * em - weight / 2f;
+            // The player's text colour (2026-12-15) on the plain text.
+            colour = InkOf(colour);
+            var ink = _ink;
+            var soft = false;
+            if (ink != null && ink.OwnShadow && shadow.A != 1)
+            {
+                // The player's shadow in place of the app's (and of the game-like look's): none, hard or soft. A shadow given
+                // all but clear (alpha 1) is a caller's way of asking for none, kept.
+                shadow = ink.Shadow == ShadowLook.None ? Color.Empty
+                    : Color.FromArgb(ink.ShadowColour.A * colour.A / 255, ink.ShadowColour.R, ink.ShadowColour.G, ink.ShadowColour.B);
+                shadowOffset = ink.Distance;
+                soft = ink.Shadow == ShadowLook.Soft;
+            }
             // The paddock look's text gets the app's shadow when the box behind is light or missing.
-            if (shadow.A == 0 && _shadow && face == DisplayFace)
+            else if (shadow.A == 0 && _shadow && face == DisplayFace)
             {
                 shadow = Color.FromArgb(190, 0, 0, 0);
                 shadowOffset = Math.Max(1f, cap * 0.06f);
@@ -326,7 +374,7 @@ namespace ForzaPaddock.App.Overlay
             if (plain)
             {
                 // Over the game and in the pictures: each glyph (or the word) from its kept picture.
-                if (!tabular) Blit(g, face, text, em, weight, squeeze, colour, shadow, shadowOffset, x, y);
+                if (!tabular) Blit(g, face, text, em, weight, squeeze, colour, shadow, shadowOffset, x, y, soft);
                 else
                 {
                     var at = x;
@@ -334,7 +382,7 @@ namespace ForzaPaddock.App.Overlay
                     {
                         var own = face.Advance(c);
                         var room = c >= '0' && c <= '9' ? face.Figure : own;
-                        Blit(g, face, Sign(c), em, weight, squeeze, colour, shadow, shadowOffset, at + (room - own) * em * squeeze / 2f, y);
+                        Blit(g, face, Sign(c), em, weight, squeeze, colour, shadow, shadowOffset, at + (room - own) * em * squeeze / 2f, y, soft);
                         at += room * em * squeeze;
                     }
                 }
@@ -351,7 +399,8 @@ namespace ForzaPaddock.App.Overlay
                     var o = pass == 0 ? shadowOffset : 0f;
                     if (!tabular)
                     {
-                        Fill(g, KeptGlyph(face, text, em, weight, squeeze), brush, x + o, y + o);
+                        if (pass == 0 && soft) SoftFill(g, KeptGlyph(face, text, em, weight, squeeze), shadow, x + o, y + o, SoftBlur(o));
+                        else Fill(g, KeptGlyph(face, text, em, weight, squeeze), brush, x + o, y + o);
                         continue;
                     }
                     var at = x;
@@ -359,7 +408,9 @@ namespace ForzaPaddock.App.Overlay
                     {
                         var own = face.Advance(c);
                         var room = c >= '0' && c <= '9' ? face.Figure : own;
-                        Fill(g, KeptGlyph(face, Sign(c), em, weight, squeeze), brush, at + (room - own) * em * squeeze / 2f + o, y + o);
+                        var glyph = KeptGlyph(face, Sign(c), em, weight, squeeze);
+                        if (pass == 0 && soft) SoftFill(g, glyph, shadow, at + (room - own) * em * squeeze / 2f + o, y + o, SoftBlur(o));
+                        else Fill(g, glyph, brush, at + (room - own) * em * squeeze / 2f + o, y + o);
                         at += room * em * squeeze;
                     }
                 }
@@ -431,8 +482,8 @@ namespace ForzaPaddock.App.Overlay
         // ---- Shapes ----
 
         /// <summary>
-        /// The "!" of a lap with a rewind (the game flags it; collisions and Auto Drive cannot be seen in the
-        /// telemetry): a filled square with a dark "!" drawn as a bar and a dot.
+        /// The "!" of a lap with a rewind or a hit (the game flags it; hits are estimated, Auto Drive cannot be seen in
+        /// the telemetry): a filled square with a dark "!" drawn as a bar and a dot.
         /// </summary>
         private static void FlagChip(Graphics g, RectangleF chip, Color fill, Color mark, float lean, float corner)
         {

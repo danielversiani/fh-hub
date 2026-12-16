@@ -24,6 +24,16 @@ namespace ForzaPaddock.App.Overlay
             && (kind == BoxKind.Pad || (kind == BoxKind.GhostPad && options.GhostPadLook == PadLook.Auto && options.PadLook == PadLook.Auto));
 
         /// <summary>
+        /// Whether a controller box can show the photo DualSense with these options: the player's look or the
+        /// ghost's is the photo, or the player's Auto (which the ghost's Auto follows) looks for a controller and
+        /// can find a DualSense. The overlay then reads the photo's pictures ahead (<see cref="PadPhotoArt.Warm"/>).
+        /// </summary>
+        public static bool MayShowPhoto(BoxOptions options) =>
+            PadPhotoArt.Shipped
+            && (options.PadLook == PadLook.DualSensePhoto || options.GhostPadLook == PadLook.DualSensePhoto
+                || (options.PadLook == PadLook.Auto && options.PadSource == PadSourceChoice.Controller));
+
+        /// <summary>
         /// Puts both boxes' values in <paramref name="into"/>: the player's controller when the hub put it in
         /// <paramref name="live"/> (its source is the controller and one is read), the game's and the ghost's
         /// values of <paramref name="live"/> when <paramref name="driving"/>, else the made-up round at
@@ -49,12 +59,13 @@ namespace ForzaPaddock.App.Overlay
 
         /// <summary>
         /// The made-up controller of the player's box: the family read when the reader runs, else the one its
-        /// look names (an Xbox for Auto and the minimal look, like Auto with no controller).
+        /// look names (a DualSense for either DualSense look; an Xbox for Auto and the minimal look, like Auto
+        /// with no controller).
         /// </summary>
         public static PadInputs Demo(BoxOptions options, double seconds)
         {
             var family = PadReader.Shared.Family;
-            if (family == PadFamily.Unknown) family = options.PadLook == PadLook.DualSense ? PadFamily.DualSense : PadFamily.Xbox;
+            if (family == PadFamily.Unknown) family = options.PadLook.IsDualSense() ? PadFamily.DualSense : PadFamily.Xbox;
             return PadDemo.At(seconds, family);
         }
     }

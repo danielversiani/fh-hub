@@ -38,9 +38,13 @@ namespace ForzaPaddock.App
             var settings = AppSettings.Load();
             Preset? preset;
             if (string.Equals(presetFrom, "hud", StringComparison.OrdinalIgnoreCase)) preset = Preset.Hud("HUD");
+            // The boxes on screen (2026-12-14, presets as a snapshot): moves and boxes turned on or off without "Atualizar
+            // preset" are only in settings.json, never in the preset's file (the review of the same day).
+            else if (presetFrom == null && settings.LiveBoxes != null && settings.LivePreset == settings.PresetName)
+                preset = new Preset { Name = settings.PresetName, Boxes = settings.LiveBoxes };
             else
             {
-                var text = Paths.ReadText(presetFrom ?? Path.Combine(Paths.Presets, settings.PresetName + ".json"));
+                var text = Paths.ReadText(presetFrom ?? PresetStore.FileOf(settings.PresetName));
                 preset = text == null ? null : Json.Read<Preset>(text);
             }
             preset ??= Preset.Default("bench");
@@ -69,10 +73,14 @@ namespace ForzaPaddock.App
                 }
                 var width = Math.Max(60, (int)Math.Round(b.Width * screen.Width));
                 var height = Math.Max(30, (int)Math.Round(b.Height * screen.Height));
-                if (kind == BoxKind.Speedometer) height = Math.Max(30, (int)Math.Round(width * speedo.Current.Aspect));
+                // Each speedometer with its own design (2026-12-13) and its own shelf for the Painel's still parts, as over the game.
+                var isSpeedo = Core.Speedo.SpeedoSlots.Is(kind);
+                var design = isSpeedo ? speedo.DesignOf(Core.Speedo.SpeedoSlots.SlotOf(kind)) : speedo.Current;
+                var layers = isSpeedo ? new Core.Speedo.KeptLayers<Bitmap>(2) : null;
+                if (isSpeedo) height = OverlayManager.SpeedoSize(b, screen.Size, design.Aspect).Height;
                 if (kind == BoxKind.Delta)
                 {
-                    width = Math.Max(width, (int)Math.Round(screen.Width * OverlayManager.DeltaMinWidth));
+                    width = Math.Max(width, DeltaBarPainter.MinWidth(deltaBar.Design));
                     height = Math.Max(30, (int)Math.Round(width * deltaBar.Design.Aspect));
                 }
                 using (var window = new OverlayWindow { Bounds = new Rectangle(off, 0, width, height) })
@@ -87,7 +95,7 @@ namespace ForzaPaddock.App
                         var f = frames[w % frames.Count];
                         window.Render((g, r) =>
                         {
-                            if (kind == BoxKind.Speedometer) SpeedoPainter.Paint(g, r, speedo.Current, animator.Step(f.Speedo, speedo.Current.smoothing), 0.0, speedo.Units);
+                            if (isSpeedo) SpeedoPainter.Paint(g, r, design, animator.Step(f.Speedo, design.smoothing), 0.0, speedo.Units, layers: layers);
                             else if (kind == BoxKind.Delta) DeltaBarPainter.Paint(g, r, deltaBar.Design, DeltaBarReading.From(f.Delta, deltaBar.Design.Top), 0.0);
                             else BoxPainter.Paint(kind, g, r, f, style);
                         });
@@ -103,7 +111,7 @@ namespace ForzaPaddock.App
                         window.Render((g, r) =>
                         {
                             inner.Start();
-                            if (kind == BoxKind.Speedometer) SpeedoPainter.Paint(g, r, speedo.Current, animator.Step(f.Speedo, speedo.Current.smoothing), time, speedo.Units);
+                            if (isSpeedo) SpeedoPainter.Paint(g, r, design, animator.Step(f.Speedo, design.smoothing), time, speedo.Units, layers: layers);
                             else if (kind == BoxKind.Delta) DeltaBarPainter.Paint(g, r, deltaBar.Design, DeltaBarReading.From(f.Delta, deltaBar.Design.Top), time);
                             else BoxPainter.Paint(kind, g, r, f, style);
                             inner.Stop();
@@ -129,8 +137,9 @@ namespace ForzaPaddock.App
                         bytes += encoded.Length;
                     }
                     window.Hide();
+                    layers?.Clear();
                     // Pictures a second while driving: the speedometer and the bar at the packets' rate, the others at their ticks.
-                    var rate = kind == BoxKind.Speedometer || kind == BoxKind.Delta ? 60.0 : 32.0 / OverlayManager.EveryTicks(kind);
+                    var rate = isSpeedo || kind == BoxKind.Delta ? 60.0 : 32.0 / OverlayManager.EveryTicks(kind);
                     var screenCost = total / Pictures * rate;
                     var obsCost = (copy + png) / Pictures * rate;
                     if (kind != BoxKind.Tunes && kind != BoxKind.CarNotes && kind != BoxKind.Races)
@@ -195,9 +204,11 @@ namespace ForzaPaddock.App
             var pads = frames.Select(f => (f.Pad, f.GhostPad)).ToList();
             var controls = new (BoxKind kind, string name, Core.Pad.PadFamily family, Action<BoxOptions> set)[]
             {
+                (BoxKind.Pad, "DualSensePhoto", Core.Pad.PadFamily.DualSense, o => o.padLook = nameof(Core.Pad.PadLook.DualSensePhoto)),
                 (BoxKind.Pad, "DualSense", Core.Pad.PadFamily.DualSense, o => o.padLook = nameof(Core.Pad.PadLook.DualSense)),
                 (BoxKind.Pad, "Xbox", Core.Pad.PadFamily.Xbox, o => o.padLook = nameof(Core.Pad.PadLook.Xbox)),
                 (BoxKind.Pad, "Minimal", Core.Pad.PadFamily.Xbox, o => o.padLook = nameof(Core.Pad.PadLook.Minimal)),
+                (BoxKind.GhostPad, "DualSensePhoto", Core.Pad.PadFamily.DualSense, o => o.ghostPadLook = nameof(Core.Pad.PadLook.DualSensePhoto)),
                 (BoxKind.GhostPad, "DualSense", Core.Pad.PadFamily.DualSense, o => o.ghostPadLook = nameof(Core.Pad.PadLook.DualSense)),
                 (BoxKind.GhostPad, "Xbox", Core.Pad.PadFamily.Xbox, o => o.ghostPadLook = nameof(Core.Pad.PadLook.Xbox)),
                 (BoxKind.GhostPad, "Minimal", Core.Pad.PadFamily.Xbox, o => o.ghostPadLook = nameof(Core.Pad.PadLook.Minimal)),
@@ -270,7 +281,8 @@ namespace ForzaPaddock.App
             {
                 var design = deltaBar.Design.Copy();
                 v.set(design);
-                var w = Math.Max((int)Math.Round(screen.Width * OverlayManager.DeltaMinWidth), 60);
+                // 30% of the screen's width: the bar's old minimum, kept so the numbers compare with older runs.
+                var w = Math.Max((int)Math.Round(screen.Width * 0.3), 60);
                 var h = (int)Math.Round(w * design.Aspect);
                 using (var picture = new Bitmap(w, h, PixelFormat.Format32bppPArgb))
                 {
@@ -293,7 +305,7 @@ namespace ForzaPaddock.App
                 var design = deltaBar.Design.Copy();
                 design.model = model.ToString();
                 design.Clean();
-                var w = (int)Math.Round(screen.Width * OverlayManager.DeltaMinWidth * design.CanvasWidth / 760f);
+                var w = (int)Math.Round(screen.Width * 0.3 * design.CanvasWidth / 760f);
                 var h = (int)Math.Round(w * design.Aspect);
                 double whole = 0, kept = 0;
                 long differ = 0;

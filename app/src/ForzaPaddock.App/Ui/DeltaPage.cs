@@ -46,10 +46,12 @@ namespace ForzaPaddock.App.Ui
             _bench.Load();
         }
 
+        public override void Tick() => _bench.Tick();
+
         private void LoadShown()
         {
             _loading = true;
-            _show.SetQuietly(_app.Current.Find(BoxKind.Delta) != null);
+            _show.SetQuietly(_app.Setup.Find(BoxKind.Delta) != null);
             _loading = false;
         }
     }
@@ -64,6 +66,9 @@ namespace ForzaPaddock.App.Ui
         private readonly Toggle _show = new Toggle(T.Get("radar.show"), T.Get("radar.show.description"));
         private readonly RadarBench _radar;
         private readonly OwnOpacityRows _opacity;
+        private readonly PictureRows _backdrop;
+        /// <summary>Its own look (2026-12-15), like every overlay's.</summary>
+        private readonly OwnLookRows _look;
         private bool _loading;
 
         public RadarPage(MainForm app) : base(T.Get("box.Radar"))
@@ -79,6 +84,9 @@ namespace ForzaPaddock.App.Ui
             _radar = look.Add(new RadarBench(app));
             // Its own opacity, or the one all overlays share (2026-12-08: the owner wants the minimap lighter).
             _opacity = new OwnOpacityRows(app, BoxKind.Radar, () => _radar.Invalidate(true), c => look.Add(c));
+            // Its background picture (2026-12-14), kept with the boxes' style like its opacities.
+            _backdrop = new PictureRows(app, () => app.Settings.Boxes ??= BoxStyle.Standard(), BoxKind.Radar, () => _radar.Invalidate(true), c => look.Add(c));
+            _look = new OwnLookRows(app, BoxKind.Radar, text: true, () => _radar.Invalidate(true), c => look.Add(c));
             _app.PresetsChanged += LoadShown;
         }
 
@@ -87,12 +95,16 @@ namespace ForzaPaddock.App.Ui
             LoadShown();
             _radar.Load();
             _opacity.Load();
+            _backdrop.Load();
+            _look.Load();
         }
+
+        public override void Tick() => _backdrop.Tick();
 
         private void LoadShown()
         {
             _loading = true;
-            _show.SetQuietly(_app.Current.Find(BoxKind.Radar) != null);
+            _show.SetQuietly(_app.Setup.Find(BoxKind.Radar) != null);
             _loading = false;
         }
     }
@@ -112,6 +124,8 @@ namespace ForzaPaddock.App.Ui
         private bool _dirty;
         private bool _loading;
         private BoxStyleRows? _box;
+        /// <summary>The bar's background picture (2026-12-14), kept in its own box (<see cref="DeltaBarDesign.Box"/>).</summary>
+        private PictureRows? _backdrop;
 
         public DeltaBench(MainForm app)
         {
@@ -146,9 +160,13 @@ namespace ForzaPaddock.App.Ui
             foreach (var load in _loaders) load(Design);
             foreach (var (row, applies) in _conditional) row.Enabled = applies(Design);
             _box?.Load();
+            _backdrop?.Load();
             _loading = false;
             _preview.Invalidate();
         }
+
+        /// <summary>A few times a second while the tab shows: the background picture's line follows what is read and made of it.</summary>
+        public void Tick() => _backdrop?.Tick();
 
         private void SaveNow()
         {
@@ -249,12 +267,17 @@ namespace ForzaPaddock.App.Ui
 
             var background = Section(T.Get("deltabar.section.background"), open: true);
             _box = new BoxStyleRows(() => Design.Box, () => Edit(d => { }), c => background.Add(c));
+            // Its picture (2026-12-14), in the bar's own box: the bar's design is written with it (Edit), so nothing else keeps it.
+            _backdrop = new PictureRows(_app, () => Design.Box, BoxKind.Delta, () => Edit(d => { }), c => background.Add(c), keep: () => { });
 
             stack.Add(new Row()).Add(new PillButton(T.Get("deltabar.reset"), PillKind.Ghost, null, (s, e) =>
             {
+                // Its background picture goes with the rest: the copy is deleted unless something else shows it.
+                var pictures = Design.Box.Images.ToList();
                 _app.DeltaBar.Reset();
                 _dirty = false;
                 Load();
+                foreach (var name in pictures) ImageArt.Release(name, _app.ImagesInUse());
             }), fill: true);
         }
 
@@ -337,7 +360,7 @@ namespace ForzaPaddock.App.Ui
             var reading = live ? DeltaBarReading.From(frame.Delta, design.Top) : DeltaBarDemo.At(time, design.Top);
             var width = Math.Min(Width - Theme.Sf(32), DeltaBarDesign.Width * 1.25f * Theme.Sf(1));
             var bar = new RectangleF((Width - width) / 2f, Theme.Sf(22), width, width * design.Aspect);
-            BoxBackground.PaintFaded(g, bar, design.Box.boxOpacity, (pg, r) => DeltaBarPainter.Paint(pg, r, design, reading, time));
+            BoxBackground.PaintFaded(g, bar, design.Box.boxOpacity, (pg, r) => DeltaBarPainter.Paint(pg, r, design, reading, time, dropSmallText: false));
             var hint = live ? T.Get("deltabar.preview.live") : T.Get("deltabar.preview.demo");
             TextRenderer.DrawText(g, hint, Theme.Body(8.5f), new Rectangle(Theme.S(12), Height - Theme.S(26), Width - Theme.S(24), Theme.S(20)), Color.FromArgb(220, 255, 255, 255),
                                   TextFormatFlags.Right | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);

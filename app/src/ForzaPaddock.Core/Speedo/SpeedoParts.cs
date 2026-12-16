@@ -30,9 +30,9 @@ namespace ForzaPaddock.Core.Speedo
         Power,
         Boost,
         Clock,
-        /// <summary>Legacy's small dial on the upper left.</summary>
+        /// <summary>The small dial on the upper left (Legacy's; every model's since 2026-12-15).</summary>
         DialTop,
-        /// <summary>Legacy's small dial on the lower left.</summary>
+        /// <summary>The small dial on the lower left.</summary>
         DialBottom,
         /// <summary>Painel's right paddle (shift up).</summary>
         PaddleUp,
@@ -77,19 +77,19 @@ namespace ForzaPaddock.Core.Speedo
         private static readonly SpeedoPart[] Common = { SpeedoPart.Tach, SpeedoPart.Speed, SpeedoPart.Gear, SpeedoPart.ShiftLights, SpeedoPart.Assists, SpeedoPart.Pedals,
                                                         SpeedoPart.Rpm, SpeedoPart.Power, SpeedoPart.Boost, SpeedoPart.Clock };
 
-        /// <summary>The pieces a model has, in the order the tray lists them.</summary>
+        private static readonly SpeedoPart[] Dials = { SpeedoPart.DialTop, SpeedoPart.DialBottom };
+
+        /// <summary>The pieces a model has, in the order the tray lists them. The small dials are every model's since 2026-12-15.</summary>
         public static IReadOnlyList<SpeedoPart> PartsOf(SpeedoLayout layout)
         {
             switch (layout)
             {
                 case SpeedoLayout.Twin:
-                    return new[] { SpeedoPart.Tach, SpeedoPart.SpeedDial }.Concat(Common.Skip(1)).ToArray();
-                case SpeedoLayout.Legacy:
-                    return Common.Concat(new[] { SpeedoPart.DialTop, SpeedoPart.DialBottom }).ToArray();
+                    return new[] { SpeedoPart.Tach, SpeedoPart.SpeedDial }.Concat(Common.Skip(1)).Concat(Dials).ToArray();
                 case SpeedoLayout.Panel:
-                    return Common.Concat(new[] { SpeedoPart.PaddleUp, SpeedoPart.PaddleDown }).ToArray();
+                    return Common.Concat(Dials).Concat(new[] { SpeedoPart.PaddleUp, SpeedoPart.PaddleDown }).ToArray();
                 default:
-                    return Common;
+                    return Common.Concat(Dials).ToArray();
             }
         }
 
@@ -141,8 +141,10 @@ namespace ForzaPaddock.Core.Speedo
                 case SpeedoPart.Speed: return showSpeed;
                 case SpeedoPart.Gear: return showGear;
                 case SpeedoPart.ShiftLights: return showShiftLights;
-                // Legacy's ring: LC and ABS with the ABS light, TC and STAB with the ring's two more pieces.
-                case SpeedoPart.Assists: return Layout == SpeedoLayout.Legacy ? showAbs || ringChips : showTc || showAbs || showStability;
+                // Legacy's ring: LC and ABS with the ABS light; TC and STAB, each with its own light, only with the
+                // ring's two more pieces.
+                case SpeedoPart.Assists:
+                    return Layout == SpeedoLayout.Legacy ? showAbs || ringChips && (showTc || showStability) : showTc || showAbs || showStability;
                 case SpeedoPart.Pedals: return showPedals;
                 case SpeedoPart.Rpm: return showRpm;
                 case SpeedoPart.Power: return showPower;
@@ -172,8 +174,8 @@ namespace ForzaPaddock.Core.Speedo
                 case SpeedoPart.Assists:
                     showTc = on;
                     showAbs = on;
-                    if (Layout == SpeedoLayout.Legacy) { if (!on) ringChips = false; }
-                    else showStability = on;
+                    showStability = on;
+                    if (Layout == SpeedoLayout.Legacy && !on) ringChips = false;
                     break;
                 case SpeedoPart.Pedals: showPedals = on; break;
                 case SpeedoPart.Rpm: showRpm = on; break;
@@ -184,12 +186,12 @@ namespace ForzaPaddock.Core.Speedo
                     else if (Clock == SpeedoClock.Off) Clock = SpeedoClock.Real;
                     break;
                 case SpeedoPart.DialTop:
-                    if (!on) DialTop = SpeedoSatellite.None;
-                    else if (DialTop == SpeedoSatellite.None) DialTop = SpeedoSatellite.Boost;
+                    if (!on) SetDial(part, SpeedoSatellite.None);
+                    else if (DialTop == SpeedoSatellite.None) SetDial(part, SpeedoSatellite.Boost);
                     break;
                 case SpeedoPart.DialBottom:
-                    if (!on) DialBottom = SpeedoSatellite.None;
-                    else if (DialBottom == SpeedoSatellite.None) DialBottom = SpeedoSatellite.GForce;
+                    if (!on) SetDial(part, SpeedoSatellite.None);
+                    else if (DialBottom == SpeedoSatellite.None) SetDial(part, SpeedoSatellite.GForce);
                     break;
                 default:
                     if (on && (part == SpeedoPart.PaddleUp || part == SpeedoPart.PaddleDown)) showShiftArrow = true;
@@ -200,6 +202,28 @@ namespace ForzaPaddock.Core.Speedo
                     }
                     else Entry(part).hidden = true;
                     break;
+            }
+            CleanPlaces();
+        }
+
+        /// <summary>
+        /// Sets the small dial on top (<see cref="SpeedoPart.DialTop"/>) or below (2026-12-15). Beside a model other than
+        /// Legacy, the dials make room by drawing the model smaller in a box whose size is locked; the pieces the player
+        /// moved go with the model, so they stay where they were on it (the dials' own places stay where they are).
+        /// </summary>
+        public void SetDial(SpeedoPart part, SpeedoSatellite kind)
+        {
+            var height = Units * Aspect;
+            var before = ModelFrame(height);
+            if (part == SpeedoPart.DialBottom) DialBottom = kind;
+            else DialTop = kind;
+            if (Layout == SpeedoLayout.Legacy || places.Count == 0 || placesAspect <= 0f) return;
+            var after = ModelFrame(height);
+            foreach (var p in places)
+            {
+                if (!p.moved || p.Part == SpeedoPart.DialTop || p.Part == SpeedoPart.DialBottom) continue;
+                p.x = after.x + (p.x - before.x) / before.scale * after.scale;
+                p.y = after.y + (p.y - before.y) / before.scale * after.scale;
             }
             CleanPlaces();
         }

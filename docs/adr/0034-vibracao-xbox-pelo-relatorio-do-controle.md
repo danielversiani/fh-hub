@@ -50,6 +50,7 @@ Tudo abaixo foi proposto pelo agente e aprovado pelo dono em 2026-12-12 ("Aprovo
    - **`ForzaPaddock.Core`:** monta o relatório, converte as forças para 0 a 100, define a duração, o ritmo de cada ligação e a ordem dos caminhos. Tudo testado sem o controle;
    - **App:** só acha o aparelho, abre e escreve.
 6. **Licenças:** nenhum código de fora. O formato do relatório vem de fatos publicados pelo X1nput (MIT) e pelo SDL (zlib), com crédito no `app/THIRD_PARTY_NOTICES.md` como "só fatos". Nada de código GPL.
+   - *Emendado pelo [ADR-0038](0038-vibracao-no-tablet-durante-o-streaming.md) (item 8), 2026-12-14:* só no app Android do tablet (`app/android/`) entra a biblioteca HiddenApiBypass 6.2 (Apache-2.0). O app do PC continua sem código de fora.
 
 ## Alternativas consideradas
 
@@ -71,3 +72,7 @@ Tudo abaixo foi proposto pelo agente e aprovado pelo dono em 2026-12-12 ("Aprovo
   - o que o dono sentiu foi no programa de teste. Ainda não foi visto no app, com os efeitos de verdade;
   - os controles de outras marcas estão sem teste;
   - o Steam Input ligado não foi testado.
+
+## Atualizações
+
+- **2026-12-14:** o item 6 foi emendado pelo [ADR-0038](0038-vibracao-no-tablet-durante-o-streaming.md) para o app Android do tablet, que escreve o mesmo relatório de 9 bytes no controle pareado com ele. O PC ganhou a saída "Tablet (streaming)", que manda os quatro níveis destes efeitos ao tablet pela rede, com o ritmo do ADR-0038; o ritmo de 1 a 3 ms deste ADR vale só para o controle ligado no PC.

@@ -225,6 +225,14 @@ namespace ForzaPaddock.App.Ui
             public const string Dynamics = "\uE9D9";
             /// <summary>A filled heart ("HeartFill", in both Segoe Fluent Icons and MDL2 Assets): backing the project.</summary>
             public const string Heart = "\uEB52";
+            /// <summary>A mortarboard ("Education", in both fonts): the Treino part (ADR-0036).</summary>
+            public const string Training = "\uE7BE";
+            /// <summary>A speaker ("Volume", in both fonts): the training cues.</summary>
+            public const string Volume = "\uE767";
+            /// <summary>A light bulb ("Lightbulb", in both fonts): the track tips.</summary>
+            public const string Bulb = "\uE82F";
+            /// <summary>Two arrows in a circle ("Refresh", in both fonts).</summary>
+            public const string Refresh = "\uE72C";
         }
 
         /// <summary>The site's corners: 2 px (global.css), chosen by the owner over Wisp's round ones; 6 px when the player picks soft ones.</summary>

@@ -46,6 +46,8 @@ export const RecordedLapSchema = z
     Channels: z.array(z.string().max(24)).min(5).max(40),
     Samples: z.array(z.array(z.number())).min(10).max(20_000),
     Metres: z.number().nonnegative().optional(),
+    /** Whether a rewind took the car back during the lap (laps since 2026-12-13; absent in older ones). */
+    Rewound: z.boolean().optional(),
   })
   .refine((lap) => lap.Samples.every((row) => row.length === lap.Channels.length), {
     message: 'every row needs one value per channel',

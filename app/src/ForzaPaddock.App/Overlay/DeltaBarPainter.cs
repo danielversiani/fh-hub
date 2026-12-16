@@ -41,6 +41,22 @@ namespace ForzaPaddock.App.Overlay
         /// </summary>
         internal static bool KeepStill = true;
 
+        /// <summary>
+        /// The smallest the bar is ever drawn over the game or in OBS, as a share of its own design (the owner, 2026-12-13:
+        /// the old floor, 30% of the screen's width, was too big for some players). At half size the smallest numbers
+        /// are about 7 px tall. An agent suggestion, to confirm with the owner.
+        /// </summary>
+        public const float MinScale = 0.5f;
+
+        /// <summary>
+        /// Below this share of the design the names, the titles and the ruler's seconds (10 to 10.5 units) would be
+        /// under 6.5 px and would not read, so they are left out; the ruler and the numbers stay.
+        /// </summary>
+        public const float SmallTextScale = 0.62f;
+
+        /// <summary>The narrowest box for a design, in pixels: half its width (the Compacta is half as wide as the others).</summary>
+        public static int MinWidth(DeltaBarDesign d) => (int)Math.Ceiling(d.CanvasWidth * MinScale);
+
         private sealed class Still
         {
             public string Key = "";
@@ -49,7 +65,11 @@ namespace ForzaPaddock.App.Overlay
 
         private static readonly Dictionary<long, Still> Stills = new Dictionary<long, Still>();
 
-        public static void Paint(Graphics g, RectangleF area, DeltaBarDesign d, DeltaBarReading r, double time)
+        /// <param name="dropSmallText">
+        /// Leave out the small texts when the bar is too small to read them (over the game and in OBS). The Delta page's
+        /// preview keeps them, so every text option shows what it does.
+        /// </param>
+        public static void Paint(Graphics g, RectangleF area, DeltaBarDesign d, DeltaBarReading r, double time, bool dropSmallText = true)
         {
             var width = d.CanvasWidth;
             var scale = Math.Min(area.Width / width, area.Height / d.Height);
@@ -58,17 +78,38 @@ namespace ForzaPaddock.App.Overlay
             var offsetY = (area.Height - d.Height * scale) / 2f;
             // Kept only on whole pixels with no transform: anything else would blur the kept picture.
             var keep = KeepStill && g.Transform.IsIdentity && area.Left == (float)Math.Floor(area.Left) && area.Top == (float)Math.Floor(area.Top);
-            if (keep) PaintStill(g, area, d, r, time, offsetX, offsetY, scale);
+            // Half a pixel of slack on the height: a box's height is its width times the shape, rounded.
+            var small = dropSmallText && Math.Min(area.Width / width, (area.Height + 0.5f) / d.Height) < SmallTextScale;
+            // With a background picture (2026-12-14) the box is drawn here at every picture, with the picture's frame of the
+            // moment, and the kept layer goes over it without the box: the layer stays kept while an animation moves.
+            var box = d.Box.ForBox(BoxKind.Delta);
+            var pictured = box.Picture != null;
+            if (pictured)
+            {
+                var boxState = g.Save();
+                g.SmoothingMode = SmoothingMode.AntiAlias;
+                g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+                g.TranslateTransform(area.Left + offsetX, area.Top + offsetY);
+                g.ScaleTransform(scale, scale);
+                BoxBackground.Paint(g, BoxArea(d), box);
+                g.Restore(boxState);
+            }
+            if (keep) PaintStill(g, area, d, r, time, offsetX, offsetY, scale, small, pictured);
             var state = g.Save();
             g.SmoothingMode = SmoothingMode.AntiAlias;
             g.PixelOffsetMode = PixelOffsetMode.HighQuality;
             g.TranslateTransform(area.Left + offsetX, area.Top + offsetY);
             g.ScaleTransform(scale, scale);
-            new Canvas(g, d, r, time, keep ? Layer.Moving : Layer.All).Draw();
+            new Canvas(g, d, r, time, keep ? Layer.Moving : Layer.All, small) { BoxDrawn = pictured }.Draw();
             g.Restore(state);
         }
 
-        private static void PaintStill(Graphics g, RectangleF area, DeltaBarDesign d, DeltaBarReading r, double time, float offsetX, float offsetY, float scale)
+        /// <summary>The box behind the bar, in the drawing's units.</summary>
+        private static RectangleF BoxArea(DeltaBarDesign d) => new RectangleF(1f, 1f, d.CanvasWidth - 2f, d.Height - 2f);
+
+        /// <param name="boxDrawn">The box is drawn under the layer at every picture (it has a background picture): left out of it.</param>
+        private static void PaintStill(Graphics g, RectangleF area, DeltaBarDesign d, DeltaBarReading r, double time, float offsetX, float offsetY, float scale, bool small,
+                                       bool boxDrawn)
         {
             var w = (int)Math.Ceiling(area.Width);
             var h = (int)Math.Ceiling(area.Height);
@@ -84,7 +125,7 @@ namespace ForzaPaddock.App.Overlay
                 still = new Still();
                 Stills[size] = still;
             }
-            var key = StillKey(d, r);
+            var key = StillKey(d, r) + (small ? "|small" : "") + (boxDrawn ? "|nobox" : "");
             if (still.Picture == null || still.Key != key)
             {
                 still.Picture?.Dispose();
@@ -97,7 +138,7 @@ namespace ForzaPaddock.App.Overlay
                     sg.TextRenderingHint = g.TextRenderingHint;
                     sg.TranslateTransform(offsetX, offsetY);
                     sg.ScaleTransform(scale, scale);
-                    new Canvas(sg, d, r, time, Layer.Still).Draw();
+                    new Canvas(sg, d, r, time, Layer.Still, small) { BoxDrawn = boxDrawn }.Draw();
                 }
                 still.Key = key;
             }
@@ -236,6 +277,8 @@ namespace ForzaPaddock.App.Overlay
             private readonly DeltaBarReading _r;
             private readonly double _time;
             private readonly Layer _layer;
+            /// <summary>Drawn so small that the names and the seconds would not read: they are left out.</summary>
+            private readonly bool _small;
             private readonly Color _faster, _slower, _scale, _text, _accent;
             private readonly DeltaOutline _outline;
             private readonly FontFamily _numbers, _labels;
@@ -245,13 +288,14 @@ namespace ForzaPaddock.App.Overlay
             private float Mid => (X0 + X1) / 2f;
             private float Half => (X1 - X0) / 2f;
 
-            public Canvas(Graphics g, DeltaBarDesign d, DeltaBarReading r, double time, Layer layer)
+            public Canvas(Graphics g, DeltaBarDesign d, DeltaBarReading r, double time, Layer layer, bool small)
             {
                 _g = g;
                 _d = d;
                 _r = r;
                 _time = time;
                 _layer = layer;
+                _small = small;
                 _faster = SpeedoPainter.ColourOf(d.fasterColour);
                 _slower = SpeedoPainter.ColourOf(d.slowerColour);
                 _scale = SpeedoPainter.ColourOf(d.scaleColour);
@@ -268,6 +312,9 @@ namespace ForzaPaddock.App.Overlay
 
             /// <summary>This canvas draws what stays the same between pictures / what moves.</summary>
             private bool Still => _layer != Layer.Moving;
+
+            /// <summary>The box is drawn apart, under this drawing (a background picture, 2026-12-14).</summary>
+            public bool BoxDrawn { get; set; }
             private bool Moving => _layer != Layer.Still;
 
             private float X(float v) => Mid + Math.Max(-1f, Math.Min(1f, v / Range)) * Half;
@@ -281,7 +328,7 @@ namespace ForzaPaddock.App.Overlay
 
             public void Draw()
             {
-                if (Still) BoxBackground.Paint(_g, new RectangleF(1f, 1f, _w - 2f, _d.Height - 2f), _d.Box);
+                if (Still && !BoxDrawn) BoxBackground.Paint(_g, BoxArea(_d), _d.Box);
                 switch (_d.Model)
                 {
                     case DeltaModel.TwoRulers:
@@ -435,6 +482,12 @@ namespace ForzaPaddock.App.Overlay
                 if (_r.EstimateFrom.HasValue) title += "  ·  " + T.Get("deltabar.from." + _r.EstimateFrom.Value);
                 var value = _r.Estimate.HasValue ? DeltaText.LapTime(_r.Estimate.Value) : "—";
                 var titleWidth = Advance(title, _labels, 10.5f, 0.12f);
+                // On a bar too small for its title, the time alone, centred.
+                if (_small)
+                {
+                    Text(value, _numbers, 19f, x, baseline + 1f, Align.Centre, _accent, 0f);
+                    return;
+                }
                 var valueWidth = Advance(value, _numbers, 19f, 0f);
                 var left = x - (titleWidth + 10f + valueWidth) / 2f;
                 Text(title, _labels, 10.5f, left, baseline, Align.Left, WithAlpha(_text, 0.86f), 0.12f);
@@ -775,6 +828,8 @@ namespace ForzaPaddock.App.Overlay
             private void Text(string text, FontFamily family, float size, float x, float baseline, Align align, Color colour, float tracking,
                               bool glow = false, bool outlined = true)
             {
+                // The small names and the ruler's seconds (10 to 10.5 units; the numbers are 14 and up), on a bar too small to read them.
+                if (_small && size < 12f) return;
                 using (var path = TextPath(text, family, size, tracking, out var width))
                 {
                     var left = align == Align.Left ? x : align == Align.Right ? x - width : x - width / 2f;

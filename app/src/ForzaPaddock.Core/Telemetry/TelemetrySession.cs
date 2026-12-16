@@ -46,6 +46,22 @@ namespace ForzaPaddock.Core.Telemetry
         Pad,
         /// <summary>The ghost's inputs on a controller: the same ghost the delta bar and the ghost marks follow.</summary>
         GhostPad,
+        // More speedometers (the owner, 2026-12-13: "dar a possibilidade da pessoa usar mais de um velocímetro"), each
+        // with its own design and place (SpeedoSlots). Saved by name, so they come last and nothing before them moves.
+        /// <summary>A second speedometer, with a design of its own.</summary>
+        Speedometer2,
+        /// <summary>A third speedometer, with a design of its own.</summary>
+        Speedometer3,
+        // The player's own pictures (a player's suggestion, passed on by the owner on 2026-12-14: a team logo, the
+        // channel's name, a gamertag), one picture per box (ImageBoxes). Saved by name, so they come last too.
+        /// <summary>The first picture box.</summary>
+        Image,
+        /// <summary>The second picture box.</summary>
+        Image2,
+        /// <summary>The third picture box.</summary>
+        Image3,
+        /// <summary>The fourth picture box.</summary>
+        Image4,
     }
 
     /// <summary>Everything the boxes draw, taken at one moment.</summary>
@@ -106,12 +122,21 @@ namespace ForzaPaddock.Core.Telemetry
     }
 
     /// <summary>
+    /// When the car box shows (the owner, 2026-12-15: "Dar a opção do overlay \"carro\" de permanecer visivel na tela,
+    /// exceto em menus e telas de loading"): for a few seconds after a car change and with the car standing (the first
+    /// rule, the default), or all the time while driving. Never in the menus, a pause or a loading screen: the game sends
+    /// no car there (<see cref="Frame.Driving"/>).
+    /// </summary>
+    public enum CarBoxShow { Change, Driving }
+
+    /// <summary>
     /// When each box shows by itself, once a preset is loaded (ADR-0025). These are the first rules
     /// of the prototype, to be adjusted with the owner.
     /// </summary>
     public static class BoxRules
     {
-        public static bool ShouldShow(BoxKind kind, Frame f)
+        /// <param name="carShow">When the car box shows (its option, <see cref="CarBoxShow"/>).</param>
+        public static bool ShouldShow(BoxKind kind, Frame f, CarBoxShow carShow = CarBoxShow.Change)
         {
             // Context boxes follow the screen, not the driving.
             if (kind == BoxKind.Tunes) return f.Screen != null && f.Screen.HasSomethingToShow;
@@ -142,8 +167,11 @@ namespace ForzaPaddock.Core.Telemetry
                 // Around a drift (its option's default), or all the time while driving.
                 case BoxKind.Drift:
                     return f.Drift.Show == DriftShow.Always || f.Drift.Recently;
+                // After a car change and standing (the default), or all the time while driving (its option, 2026-12-15).
                 case BoxKind.Car:
-                    return f.CarJustChanged || f.Packet!.SpeedKmh < 3f;
+                    return carShow == CarBoxShow.Driving || f.CarJustChanged || f.Packet!.SpeedKmh < 3f;
+                // The rest, the player's pictures too (like the compass): all the time while driving. A picture
+                // box with no picture is kept hidden by the overlay manager (ImageBoxes).
                 default:
                     return true;
             }
