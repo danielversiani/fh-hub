@@ -26,7 +26,7 @@ Um mockup de 2026-12-04 mostra a aba, a lista na caixa do minimapa e os setores 
 
 Cada item diz se é **pedido** do dono ou **sugestão** do agente. Tudo aqui espera a aprovação do dono.
 
-1. **Uma aba nova no LABS** (pedido), ao lado de "Análise 3D" e "Voltas", para uma pista de cada vez. **O nome é do dono.** Opções, com o que se usa por aí:
+1. **Uma aba nova no LABS** (pedido), ao lado de "Análise 3D" e "Voltas", para uma pista de cada vez. **O nome é do dono.** Em 2026-12-13 ele decidiu, "por enquanto", que ela entra como **"Setores"** na parte nova **"Treino"** do [ADR-0036](0036-aba-de-treino-com-avisos-em-audio.md), fora do LABS (veja Atualizações). Opções que foram dadas, com o que se usa por aí:
    - **"Treino"** (recomendação): no automobilismo, é a sessão de andar, medir e melhorar (treino livre, treino classificatório). Em português soa mais natural que "Prática" e não se confunde com o modo do jogo;
    - **"Rivais":** é o nome do modo do Forza contra o relógio e contra fantasmas, então o jogador liga ao fantasma na hora. O risco é esperar os rankings online do jogo, que o app não lê;
    - **"Cronometragem":** o nome das telas de tempos por setor nas transmissões (o _timing_). Diz bem a tabela, menos o fantasma;
@@ -70,3 +70,7 @@ Cada item diz se é **pedido** do dono ou **sugestão** do agente. Tudo aqui esp
   - a nota de consistência é uma régua do app; a conta e as cores precisam de ajuste com voltas de verdade;
   - com 6 ou 10 setores, cada setor é curto, e uma pequena diferença de traçado pesa mais.
 - **Riscos:** o clique na caixa pode não funcionar com o jogo em movimento. O atalho cobre esse caso.
+
+## Atualizações
+
+- **2026-12-13, o nome e o lugar:** perguntado se esta aba entraria como "Setores" dentro da parte "Treino" do [ADR-0036](0036-aba-de-treino-com-avisos-em-audio.md) (uma parte nova no menu, com Avisos, Fantasma, Dicas da pista, Recordes e Resumo), o dono respondeu _"beleza, por enquanto pode ser"_. Então a aba sai do LABS e vai para Treino › Setores, por enquanto. O resto deste ADR continua Proposta, esperando a aprovação dele.

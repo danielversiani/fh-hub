@@ -28,7 +28,7 @@ namespace ForzaPaddock.App.Overlay
         /// <summary>The minimap, background included, for the Radar page's preview.</summary>
         public static void PaintMinimapBox(Graphics g, Rectangle r, BoxStyle style, GhostRadarDesign design, DeltaBarDesign look, MinimapReading reading)
         {
-            _shadow = style.TextNeedsShadow;
+            Begin(style);
             BoxBackground.Paint(g, new RectangleF(r.Left, r.Top, r.Width, r.Height), style);
             PaintMinimap(g, r, design, look, reading);
         }

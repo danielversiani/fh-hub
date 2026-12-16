@@ -47,13 +47,35 @@ namespace ForzaPaddock.App
             }
             if (args.Length >= 2 && args[0] == "--preview-speedo")
             {
-                Preview.RenderSpeedo(args[1]);
+                // With more after the folder: the speedometer checks (tiles, compare, the player's designs), never a window.
+                if (args.Length >= 3) Speedo.SpeedoChecks.Run(args[1], args.Skip(2).ToArray());
+                else Preview.RenderSpeedo(args[1]);
                 return;
             }
             // Only pictures, never a window: safe while the game is open.
             if (args.Length >= 2 && args[0] == "--preview-pads")
             {
-                Preview.RenderPads(args[1]);
+                // "looks" after the folder: the boxes' looks (fonts, text colours, shadows, gradients) and what they cost (2026-12-15).
+                if (args.Length >= 3 && args[2] == "looks") Overlay.LookChecks.Run(args[1]);
+                else Preview.RenderPads(args[1]);
+                return;
+            }
+            // The delta bar at its old and new smallest sizes, one picture (the owner, 2026-12-13); never a window.
+            if (args.Length >= 2 && args[0] == "--preview-delta")
+            {
+                Preview.RenderDeltaSizes(args[1]);
+                return;
+            }
+            // The training sounds as WAV files, never played (ADR-0036, stage 0).
+            if (args.Length >= 2 && args[0] == "--preview-sounds")
+            {
+                Training.TrainingChecks.Sounds(args[1]);
+                return;
+            }
+            // The records list built from a copy of the laps, as counts (ADR-0036, item 8).
+            if (args.Length >= 3 && args[0] == "--records-check")
+            {
+                Training.TrainingChecks.Records(args[1], args[2]);
                 return;
             }
             if (args.Length >= 2 && args[0] == "--preview")

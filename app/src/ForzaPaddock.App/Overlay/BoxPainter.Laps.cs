@@ -82,9 +82,35 @@ namespace ForzaPaddock.App.Overlay
             if (bar > 0f) LapsBar(g, new RectangleF(left, r.Bottom - pad * 0.8f - bar, room, bar), hud, counting);
         }
 
+        /// <summary>The bar's colour as last read from its option, so the text is read again only when it changes (one object: never half of each).</summary>
+        private sealed class ReadColour
+        {
+            public ReadColour(string hex, Color colour)
+            {
+                Hex = hex;
+                Colour = colour;
+            }
+
+            public string Hex { get; }
+            public Color Colour { get; }
+        }
+
+        private static ReadColour _lapsBar = new ReadColour("", Accent);
+
+        /// <summary>The bar's colour (its option since 2026-12-15, any "#RRGGBB"): the overlays' lime when it is not one.</summary>
+        private static Color LapsBarColour(string? hex)
+        {
+            hex ??= "";
+            var read = _lapsBar;
+            if (hex == read.Hex) return read.Colour;
+            var colour = Core.Look.AppLook.TryParse(hex, out var rgb) ? Color.FromArgb(255, Color.FromArgb(rgb)) : Accent;
+            _lapsBar = new ReadColour(hex, colour);
+            return colour;
+        }
+
         /// <summary>
         /// The progress bar: one piece per lap when the race's laps are known (the laps done full, this one
-        /// filling), else the lap's (or the sprint's) progress.
+        /// filling), else the lap's (or the sprint's) progress, in the bar's colour (the owner, 2026-12-15).
         /// </summary>
         private static void LapsBar(Graphics g, RectangleF bar, HudReading hud, bool counting)
         {
@@ -93,7 +119,7 @@ namespace ForzaPaddock.App.Overlay
             var total = counting && hud.InEvent ? hud.TotalLaps ?? 0 : 0;
             var gap = Math.Max(2f, bar.Height * 0.8f);
             using (var back = new SolidBrush(track))
-            using (var fill = new SolidBrush(Accent))
+            using (var fill = new SolidBrush(LapsBarColour(Options.lapsBarColour)))
             {
                 if (total >= 2 && (bar.Width - gap * (total - 1)) / total >= 4f)
                 {
@@ -126,9 +152,10 @@ namespace ForzaPaddock.App.Overlay
             using (var format = new StringFormat(StringFormat.GenericTypographic))
             {
                 var at = new PointF(x, baseline - ascent);
-                if (_shadow)
+                // The player's own shadow and text colour (2026-12-15), or the app's.
+                if (!OwnShadow(g, text, font, new RectangleF(at, SizeF.Empty), format) && _shadow)
                     using (var s = new SolidBrush(Color.FromArgb(190, 0, 0, 0))) g.DrawString(text, font, s, new PointF(at.X + 1f, at.Y + 1f), format);
-                using (var b = new SolidBrush(colour)) g.DrawString(text, font, b, at, format);
+                using (var b = new SolidBrush(InkOf(colour))) g.DrawString(text, font, b, at, format);
             }
         }
 
@@ -151,8 +178,10 @@ namespace ForzaPaddock.App.Overlay
             else text = Percent(hud.Progress).ToString(CultureInfo.InvariantCulture) + "%";
             var label = T.Get(counting ? "hud.laps.legacy" : "hud.laps.legacyProgress");
             var face = LegacyFace;
-            // No plate even with the box's background, as in the game; the soft shadow when that is the fill asked.
-            if (style.Fill == BoxFill.Shadow) BoxBackground.Paint(g, new RectangleF(r.Left, r.Top, r.Width, r.Height), style);
+            // No plate even with the box's background, as in the game; the box's background picture (2026-12-14) if it has
+            // one, and the soft shadow over it when that is the fill asked.
+            BoxBackground.PaintPicture(g, new RectangleF(r.Left, r.Top, r.Width, r.Height), style);
+            if (style.Fill == BoxFill.Shadow) BoxBackground.Paint(g, new RectangleF(r.Left, r.Top, r.Width, r.Height), style, picture: false);
 
             // No room on the left (the count's ink starts at the edge); some on the right and below.
             var inset = Math.Max(2f, h * 0.06f);

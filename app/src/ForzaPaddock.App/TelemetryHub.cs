@@ -38,11 +38,39 @@ namespace ForzaPaddock.App
             // Best laps from before the ghost marks get their car values from the same lap's recording, when there is one.
             _session = new TelemetrySession(new FillingReferenceStore(store, laps), engines ?? new FileEngineStore(), gforce ?? new FileGForceStore());
             // Laps are kept for the 3D analysis only while recording (the owner's choice: no pile of laps nobody asked for).
+            // The lap saved last (both events come on the telemetry thread), so a rewind that takes it back marks its file.
+            RecordedLap? saved = null;
             _session.Laps.LapFinished += lap =>
             {
-                if (_recordingLaps) laps.Save(lap);
+                var recording = _recordingLaps;
+                if (recording) laps.Save(lap);
+                saved = recording ? lap : null;
+                // The records list (ADR-0036, item 8) takes every finished lap, recorded or not; the demo's never.
+                if (!_demoOn) LapDone?.Invoke(lap, recording ? lap.FileName() : "");
+            };
+            _session.Laps.LapTakenBack += lap =>
+            {
+                if (!_demoOn) LapTakenBack?.Invoke(lap);
+                // Its file was written before the rewind, unmarked: written again with the mark (the same name), so a
+                // records list built again from the stored laps (the first time, or with records.json gone) never counts
+                // it as clean. The lap given again at the line has its own file.
+                if (ReferenceEquals(lap, saved))
+                {
+                    saved = null;
+                    lap.Rewound = true;
+                    laps.Save(lap);
+                }
             };
         }
+
+        /// <summary>
+        /// A lap or run finished, with its file in the laps folder ("" when laps are not being recorded). Raised on the
+        /// telemetry thread, inside the session's lock: a handler must be quick and must not call back into the hub.
+        /// </summary>
+        public event Action<RecordedLap, string>? LapDone;
+
+        /// <summary>A rewind across the line took back a lap <see cref="LapDone"/> gave (same thread and rules).</summary>
+        public event Action<RecordedLap>? LapTakenBack;
 
         /// <summary>The laps of other players the delta bar and the radar can compare with.</summary>
         public void SetImportedLaps(IEnumerable<LapReference> laps) => _session.Laps.SetImported(laps);

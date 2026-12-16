@@ -10,8 +10,9 @@ namespace ForzaPaddock.App.Overlay
     /// The times box (the owner's request of 2026-12-10): the game's timing rows, each one an option —
     /// the target (the chosen reference's lap), this lap, the last one (the game has no such row), this
     /// event's best and the race clock. A sprint has only the target and the clock, as in the game. A lap
-    /// with a rewind gets a "!" before its time (the game also flags collisions and Auto Drive, which the
-    /// telemetry does not show).
+    /// with a rewind, or since 2026-12-15 with a wall or car hit at least as big as the box's option asks
+    /// (estimated: <see cref="HitJudge"/>), gets one "!" before its time, as the game flags a lap; Auto Drive,
+    /// which the game also flags, does not show in the telemetry.
     /// </summary>
     internal static partial class BoxPainter
     {
@@ -37,7 +38,7 @@ namespace ForzaPaddock.App.Overlay
         private static bool Shows(HudRow row, HudReading hud) =>
             Asked(row) && !(hud.Circuit == false && (row == HudRow.Lap || row == HudRow.Last || row == HudRow.Best));
 
-        /// <summary>A row's time (null: none yet), whether it had a rewind, and whether it is this event's best.</summary>
+        /// <summary>A row's time (null: none yet), whether it is flagged (a rewind or a hit), and whether it is this event's best.</summary>
         private static float? RowValue(HudRow row, HudReading hud, out bool flagged, out bool best)
         {
             flagged = false;
@@ -50,16 +51,16 @@ namespace ForzaPaddock.App.Overlay
                     break;
                 case HudRow.Lap:
                     value = hud.InEvent ? hud.LapTime : (float?)null;
-                    flagged = hud.LapRewound;
+                    flagged = Flagged(hud.LapRewound, hud.LapHit);
                     break;
                 case HudRow.Last:
                     value = hud.LastLap;
-                    flagged = hud.LastRewound;
+                    flagged = Flagged(hud.LastRewound, hud.LastHit);
                     best = hud.LastWasEventBest;
                     break;
                 case HudRow.Best:
                     value = hud.EventBest;
-                    flagged = hud.EventBestRewound;
+                    flagged = Flagged(hud.EventBestRewound, hud.EventBestHit);
                     break;
                 default:
                     value = hud.InEvent ? hud.RaceTime : (float?)null;
@@ -68,6 +69,10 @@ namespace ForzaPaddock.App.Overlay
             flagged = flagged && value.HasValue && Options.timesFlag;
             return value;
         }
+
+        /// <summary>One mark for a lap, like the game's: a rewind, or a hit from the size the box's option asks (when hits count).</summary>
+        private static bool Flagged(bool rewound, HitSize hit) =>
+            rewound || (hit != HitSize.None && Options.timesHits && HitJudge.Flags(hit, Options.TimesHitMin));
 
         private static string RowLabel(HudRow row) => T.Get("hud.times." + (row == HudRow.Total ? "total" : row.ToString().ToLowerInvariant()));
 
@@ -178,13 +183,15 @@ namespace ForzaPaddock.App.Overlay
                 cap = plateH * LegacyCap;
             }
 
-            // The soft shadow, when that is the fill asked, behind the rows shown (a sprint shows fewer).
+            // The box's background picture (2026-12-14) under the whole box; the soft shadow, when that is the fill asked,
+            // behind the rows shown (a sprint shows fewer).
+            BoxBackground.PaintPicture(g, new RectangleF(r.Left, r.Top, r.Width, r.Height), style);
             if (style.Fill == BoxFill.Shadow)
             {
                 var shown = 0;
                 foreach (var row in HudRows)
                     if (Shows(row, hud)) shown++;
-                if (shown > 0) BoxBackground.Paint(g, new RectangleF(r.Left, r.Top, r.Width, Math.Min(r.Height, shown * plateH * (1f + LegacyGap) - plateH * LegacyGap)), style);
+                if (shown > 0) BoxBackground.Paint(g, new RectangleF(r.Left, r.Top, r.Width, Math.Min(r.Height, shown * plateH * (1f + LegacyGap) - plateH * LegacyGap)), style, picture: false);
             }
             var n = 0;
             foreach (var row in HudRows)

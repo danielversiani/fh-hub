@@ -50,7 +50,8 @@ namespace ForzaPaddock.App.Ui
     /// What one overlay's tab holds, its cards one under the other: whether it shows in the preset in use,
     /// the live example and its options. On a tab of its own (<see cref="BoxPage"/>) or as one of the HUD
     /// tab's boxes (<see cref="HudPage"/>), the Dynamics tab's (<see cref="DynamicsPage"/>) or the Inputs
-    /// tab's (<see cref="CommandsPage"/>; the controller boxes' options are in BoxPanel.Pad.cs).
+    /// tab's (<see cref="CommandsPage"/>; the controller boxes' options are in BoxPanel.Pad.cs), or one of the Layout
+    /// tab's picture boxes (<see cref="OverlaysPage"/>; their options are in BoxPanel.Image.cs).
     /// </summary>
     internal sealed partial class BoxPanel : Stack
     {
@@ -59,6 +60,10 @@ namespace ForzaPaddock.App.Ui
         private readonly Toggle _show;
         private readonly BoxLive _live;
         private readonly OwnOpacityRows _opacity;
+        /// <summary>This overlay's background picture (2026-12-14), under its opacity.</summary>
+        private readonly PictureRows _backdrop;
+        /// <summary>This overlay's own look (2026-12-15): typeface, text colour, shadow and background, each following the shared one until set.</summary>
+        private readonly OwnLookRows _look;
         private readonly List<Action<BoxOptions>> _loaders = new List<Action<BoxOptions>>();
         /// <summary>The rows that only do something with some choices, and when they do.</summary>
         private readonly List<(Control row, Func<BoxOptions, bool> applies)> _conditional = new List<(Control row, Func<BoxOptions, bool> applies)>();
@@ -93,6 +98,10 @@ namespace ForzaPaddock.App.Ui
                 case BoxKind.Tyres:
                     Choice(options, "boxopts.tyres.model", Enum.GetNames(typeof(TyresModel)), "boxopts.tyres.", o => o.tyres, (o, v) => o.tyres = v);
                     break;
+                // When it shows (the owner, 2026-12-15): after a car change and standing, or all the time while driving.
+                case BoxKind.Car:
+                    Choice(options, "carbox.show", Enum.GetNames(typeof(CarBoxShow)), "carbox.show.", o => o.carShow, (o, v) => o.carShow = v);
+                    break;
                 case BoxKind.Slip:
                     Choice(options, "boxopts.slip.sensitivity", Enum.GetNames(typeof(SlipSensitivity)), "boxopts.slip.sensitivity.", o => o.slipSensitivity, (o, v) => o.slipSensitivity = v);
                     Check(options, "boxopts.warnSpin", o => o.warnSpin, (o, v) => o.warnSpin = v);
@@ -113,6 +122,9 @@ namespace ForzaPaddock.App.Ui
                 case BoxKind.Laps:
                     Look(options, o => o.lapsLook, (o, v) => o.lapsLook = v);
                     Check(options, "boxopts.lapsBar", o => o.lapsBar, (o, v) => o.lapsBar = v);
+                    // The bar's colour (the owner, 2026-12-15): swatches or any colour; only the app's look has the bar.
+                    var barColour = Swatches(options, "rgb.lapsBar", BoxOptions.LapsBarChoices, o => o.lapsBarColour, (o, v) => o.lapsBarColour = v, "rgb.colour.");
+                    _conditional.Add((barColour, o => o.lapsBar && o.LapsLook == HudLook.Paddock));
                     Check(options, "boxopts.lapsRemaining", o => o.lapsRemaining, (o, v) => o.lapsRemaining = v);
                     break;
                 case BoxKind.Times:
@@ -129,6 +141,11 @@ namespace ForzaPaddock.App.Ui
                            o => o.timesDecimals.ToString(System.Globalization.CultureInfo.InvariantCulture),
                            (o, v) => o.timesDecimals = int.Parse(v, System.Globalization.CultureInfo.InvariantCulture));
                     Check(options, "boxopts.timesFlag", o => o.timesFlag, (o, v) => o.timesFlag = v);
+                    // Wall and car hits flag a lap too (the owner, 2026-12-15), estimated: greyed out while laps are not flagged.
+                    var hits = Check(options, "hudflag.hits", o => o.timesHits, (o, v) => o.timesHits = v);
+                    _conditional.Add((hits, o => o.timesFlag));
+                    var hitMin = Choice(options, "hudflag.hitMin", BoxOptions.HitSizeChoices, "hudflag.hitMin.", o => o.timesHitMin, (o, v) => o.timesHitMin = v);
+                    _conditional.Add((hitMin, o => o.timesFlag && o.timesHits));
                     break;
                 case BoxKind.Position:
                     Look(options, o => o.positionLook, (o, v) => o.positionLook = v);
@@ -193,13 +210,29 @@ namespace ForzaPaddock.App.Ui
                 case BoxKind.GhostPad:
                     PadOptions(options, kind == BoxKind.GhostPad);
                     break;
+                // The player's pictures (2026-12-14), in the Layout tab (BoxPanel.Image.cs).
+                case BoxKind.Image:
+                case BoxKind.Image2:
+                case BoxKind.Image3:
+                case BoxKind.Image4:
+                    ImageOptions(options);
+                    break;
             }
             // This overlay's own opacity, or the one all of them share (2026-12-08).
             _opacity = new OwnOpacityRows(app, kind, () => _live.Invalidate(), c => options.Add(c));
-            // What every overlay shares: the background (in Layout) and where it sits (Edit boxes).
-            options.Add(new TextBlock(T.Get("boxpage.shared"), Theme.Body(9f), Theme.Muted));
-            var go = options.Add(new Row { Gap = Theme.S(10) });
-            go.Add(new PillButton(T.Get("boxpage.toLayout"), PillKind.Secondary, Theme.Glyph.Grid, (s, e) => _app.Go("layout")));
+            // Its background picture (the owner, 2026-12-14: "pode entrar como fundo de um overlay com transparência
+            // configurável"), kept with the boxes' style like its opacities, so the preset's snapshot carries it.
+            _backdrop = new PictureRows(app, () => app.Settings.Boxes ??= BoxStyle.Standard(), kind, () => _live.Invalidate(), c => options.Add(c));
+            // Its own look (the owner's answer of 2026-12-15, "Todas as caixas"): the picture boxes have no text, only the background.
+            _look = new OwnLookRows(app, kind, text: !ImageBoxes.Is(kind), () => _live.Invalidate(), c => options.Add(c));
+            // What every overlay shares: the background (in Layout) and where it sits (Edit boxes). The picture boxes
+            // are on the Layout tab already, under that background.
+            if (!ImageBoxes.Is(kind))
+            {
+                options.Add(new TextBlock(T.Get("boxpage.shared"), Theme.Body(9f), Theme.Muted));
+                var go = options.Add(new Row { Gap = Theme.S(10) });
+                go.Add(new PillButton(T.Get("boxpage.toLayout"), PillKind.Secondary, Theme.Glyph.Grid, (s, e) => _app.Go("layout")));
+            }
 
             _saveTimer.Tick += (s, e) =>
             {
@@ -268,17 +301,24 @@ namespace ForzaPaddock.App.Ui
             Greyed();
             _loading = false;
             _opacity.Load();
+            _backdrop.Load();
+            _look.Load();
             _live.Invalidate();
         }
 
         private void LoadShown()
         {
             _loading = true;
-            _show.SetQuietly(_app.Current.Find(_kind) != null);
+            _show.SetQuietly(_app.Setup.Find(_kind) != null);
             _loading = false;
         }
 
-        public void Tick() => _live.Step();
+        public void Tick()
+        {
+            _live.Step();
+            _backdrop.Tick();
+            PictureTick();
+        }
     }
 
     /// <summary>
@@ -317,6 +357,10 @@ namespace ForzaPaddock.App.Ui
                 case BoxKind.Position:
                 case BoxKind.Compass:
                 case BoxKind.Drift:
+                case BoxKind.Image:
+                case BoxKind.Image2:
+                case BoxKind.Image3:
+                case BoxKind.Image4:
                     return 220;
                 default:
                     return 340;
@@ -326,13 +370,21 @@ namespace ForzaPaddock.App.Ui
         /// <summary>The next moment of the made-up lap (the app's clock ticks ten times a second).</summary>
         public void Step()
         {
-            if (_app.IsPreview || !_app.Animates(this)) return;
+            // A picture box's example has no made-up lap: its panel draws it again when the picture changes or an animated
+            // GIF shows another frame (BoxPanel.Image.cs).
+            if (_app.IsPreview || !_app.Animates(this) || ImageBoxes.Is(_kind)) return;
             _step++;
             Invalidate();
         }
 
         private Frame Moment(out bool live)
         {
+            // A picture shows the same with or without the game.
+            if (ImageBoxes.Is(_kind))
+            {
+                live = false;
+                return new Frame();
+            }
             var f = _app.Live();
             if (_kind == BoxKind.Races)
             {
@@ -400,7 +452,8 @@ namespace ForzaPaddock.App.Ui
 
             // Where the picture comes from.
             var label = live ? T.Get("boxpage.live")
-                : T.Get(_kind == BoxKind.Races ? "boxpage.exampleRaces" : _kind == BoxKind.Tunes || _kind == BoxKind.CarNotes ? "boxpage.exampleScreen" : "boxpage.example");
+                : T.Get(_kind == BoxKind.Races ? "boxpage.exampleRaces" : _kind == BoxKind.Tunes || _kind == BoxKind.CarNotes ? "boxpage.exampleScreen"
+                        : ImageBoxes.Is(_kind) ? "images.example" : "boxpage.example");
             var font = Theme.BodySemibold(8.5f);
             var textSize = TextRenderer.MeasureText(label, font, Size.Empty, TextFormatFlags.NoPadding);
             var tag = new Rectangle(area.Left + Theme.S(12), area.Top + Theme.S(10), textSize.Width + Theme.S(live ? 30 : 18), Theme.S(22));

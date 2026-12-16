@@ -25,7 +25,8 @@ namespace ForzaPaddock.App.Speedo
             /// <para>
             /// The extras (the owner's request of 2026-12-07, from mockups A and B, each piece an option): the
             /// shift lights as a crown over the dial or a straight bar, small dials on the left (boost, power,
-            /// g-force), TC and STAB in the ring, the pedals as two thin arcs inside, chevrons by the gear.
+            /// g-force), TC and STAB in the ring, the pedals as two thin arcs inside, chevrons by the gear. Since
+            /// 2026-12-15 the other models have them too (SpeedoPainter.Extras.cs), drawn by the same code.
             /// </para>
             /// </summary>
             private void DrawLegacy()
@@ -78,7 +79,8 @@ namespace ForzaPaddock.App.Speedo
                 // LC and ABS: two pieces of a ring over the gear. ABS lights with the app's ABS light. LC always
                 // stays dark: what lights it in the game is not known (the owner's choice, 2026-12-04). TC and
                 // STAB, when asked for, are two more pieces on either side. The pieces keep their places: with
-                // the ABS or the TC light off (2026-12-12), its place stays empty.
+                // the ABS or the TC light off (2026-12-12), or the STAB light (2026-12-13, the owner: "Desligar o
+                // STAB light não removeu o item do velocímetro legacy"), its place stays empty.
                 var chipFont = FontFor(wide, 14f, false);
                 var chipReach = (_d.ringChips ? 76.5f : 38.5f) * Rad;
                 var chips = new RectangleF(c.X - R * 0.583f * (float)Math.Sin(chipReach), c.Y - R * 0.583f, R * 1.166f * (float)Math.Sin(chipReach),
@@ -93,7 +95,7 @@ namespace ForzaPaddock.App.Speedo
                     if (_d.ringChips)
                     {
                         if (_d.showTc) LegacyChip(c, R, "TC", -76.5f, -39.4f, _r.Tc, chipFont, Amber);
-                        LegacyChip(c, R, "STAB", 39.4f, 76.5f, _r.Stab > 0, chipFont, _r.Stab == 2 ? _red : Amber);
+                        if (_d.showStability) LegacyChip(c, R, "STAB", 39.4f, 76.5f, _r.Stab > 0, chipFont, _r.Stab == 2 ? _red : Amber);
                     }
                 });
                 if (lights == SpeedoLightShape.Row)
@@ -210,15 +212,17 @@ namespace ForzaPaddock.App.Speedo
             /// sixth, the red zone's colour from <paramref name="redFrom"/>, and thinner where it ends at or
             /// below <paramref name="thinBelow"/> (a boost dial's vacuum). Returns the angle of a value.
             /// </summary>
+            /// <param name="track">The grey of the scale (the design's track colour when null).</param>
             private Func<float, float> LegacyArc(PointF c, float R, float u, float min, float max, float step, float redFrom, float start, float sweep,
-                                                 int minorTicks, float thinBelow, float hookEnd)
+                                                 int minorTicks, float thinBelow, float hookEnd, Color? track = null)
             {
+                var grey = track ?? _track;
                 float Degrees(float v) => start + sweep * Math.Max(0f, Math.Min(1.02f, (v - min) / Math.Max(1e-3f, max - min)));
                 var rect = new RectangleF(c.X - R, c.Y - R, R * 2f, R * 2f);
                 var redAngle = Math.Min(start + sweep, Degrees(redFrom));
                 var bright = sweep * 0.16f;
                 Color ArcColour(float angle) =>
-                    angle >= redAngle ? Red : angle - start < bright ? Lerp(Alpha(_text, 0.95f), _track, (angle - start) / bright) : _track;
+                    angle >= redAngle ? Red : angle - start < bright ? Lerp(Alpha(_text, 0.95f), grey, (angle - start) / bright) : grey;
                 const float gap = 2.5f;
                 var pieces = Math.Max(1, (int)Math.Round((max - min) / step));
                 for (var k = 0; k < pieces; k++)
@@ -250,14 +254,14 @@ namespace ForzaPaddock.App.Speedo
                         for (var m = 1; m <= minorTicks; m++)
                         {
                             var am = Degrees(v + step * m / (minorTicks + 1)) * Math.PI / 180.0;
-                            using (var p = new Pen(_track, 1.2f * u)) _g.DrawLine(p, Point(c, R, am), Point(c, R - 5f * u, am));
+                            using (var p = new Pen(grey, 1.2f * u)) _g.DrawLine(p, Point(c, R, am), Point(c, R - 5f * u, am));
                         }
                     }
                 }
                 if (_d.ticks)
                 {
                     var zero = start * Math.PI / 180.0;
-                    using (var p = new Pen(_track, 1.4f * u)) _g.DrawLine(p, Point(c, R * 0.96f, zero), Point(c, R * 1.01f, zero));
+                    using (var p = new Pen(grey, 1.4f * u)) _g.DrawLine(p, Point(c, R * 0.96f, zero), Point(c, R * 1.01f, zero));
                 }
                 return Degrees;
             }
@@ -395,46 +399,14 @@ namespace ForzaPaddock.App.Speedo
             }
 
             /// <summary>The shift lights as a crown: an arc of lights over the dial, from 10 to 2 o'clock.</summary>
-            private void LegacyCrown(PointF c, float R, float u)
-            {
-                var n = _d.shiftLights;
-                var on = SpeedoMath.ShiftLightsOn(_r, _d.shiftLightsFrom, n);
-                var flash = (_r.AtLimiter || SpeedoMath.PastShift(_r)) && (_t * 10.0) % 1.0 < 0.5;
-                const float from = 218f;
-                const float to = 322f;
-                var gap = n > 12 ? 1.7f : 2.4f;
-                var seg = (to - from - gap * (n - 1)) / n;
-                for (var i = 0; i < n; i++)
-                {
-                    var a0 = from + i * (seg + gap);
-                    var (lit, colour) = LightAt(i, n, on, flash);
-                    using (var piece = RingPiece(c, R * 1.075f, R * 1.14f, a0, seg)) Led(piece, colour, lit, u);
-                }
-            }
+            private void LegacyCrown(PointF c, float R, float u) =>
+                CrownLights(c, R * 1.075f, R * 1.14f, u, 218f, 322f, _d.shiftLights > 12 ? 1.7f : 2.4f);
 
             /// <summary>The shift lights as a straight bar of slanted lights over the dial.</summary>
             private void LegacyStraight(PointF c, float R, float u)
             {
-                var n = _d.shiftLights;
-                var on = SpeedoMath.ShiftLightsOn(_r, _d.shiftLightsFrom, n);
-                var flash = (_r.AtLimiter || SpeedoMath.PastShift(_r)) && (_t * 10.0) % 1.0 < 0.5;
                 var width = R * 1.62f;
-                var h = R * 0.075f;
-                var gap = R * 0.022f;
-                var w = (width - gap * (n - 1)) / n;
-                var top = c.Y - R * 1.24f;
-                // Slanted like the italic figures.
-                var slant = h * (float)Math.Tan(12.0 * Math.PI / 180.0);
-                for (var i = 0; i < n; i++)
-                {
-                    var x = c.X - width / 2f + i * (w + gap);
-                    var (lit, colour) = LightAt(i, n, on, flash);
-                    using (var light = new GraphicsPath())
-                    {
-                        light.AddPolygon(new[] { new PointF(x + slant, top), new PointF(x + w + slant, top), new PointF(x + w, top + h), new PointF(x, top + h) });
-                        Led(light, colour, lit, u);
-                    }
-                }
+                StraightLights(c.X - width / 2f, c.Y - R * 1.24f, width, R * 0.075f, R * 0.022f, u);
             }
 
             /// <summary>A piece of a ring, from <paramref name="start"/> through <paramref name="sweep"/> degrees.</summary>
@@ -482,11 +454,12 @@ namespace ForzaPaddock.App.Speedo
             /// A small dial in Legacy's language (the owner's request of 2026-12-07): the same arc in pieces,
             /// numbers and needle, opening at the lower left, where its value sits, away from the big dial.
             /// </summary>
-            private void LegacySatellite(PointF c, float r, float u, SpeedoSatellite kind)
+            /// <param name="track">The scale's grey (the design's track colour when null).</param>
+            private void LegacySatellite(PointF c, float r, float u, SpeedoSatellite kind, Color? track = null)
             {
                 if (kind == SpeedoSatellite.GForce)
                 {
-                    LegacyG(c, r, u);
+                    LegacyG(c, r, u, track);
                     return;
                 }
                 const float start = 180f;
@@ -530,7 +503,7 @@ namespace ForzaPaddock.App.Speedo
                     unit = _u.PowerLabel.ToUpperInvariant();
                     text = ((int)Math.Round(now)).ToString(CultureInfo.InvariantCulture);
                 }
-                var degrees = LegacyArc(c, r, u, min, max, step, float.PositiveInfinity, start, sweep, 0, thinBelow, 0.93f);
+                var degrees = LegacyArc(c, r, u, min, max, step, float.PositiveInfinity, start, sweep, 0, thinBelow, 0.93f, track);
                 var wide = _d.Font == SpeedoFont.Condensed ? SpeedoFont.Wide : _d.Font;
                 if (_d.tickNumbers)
                 {
@@ -582,9 +555,9 @@ namespace ForzaPaddock.App.Speedo
             /// the car's weight is being thrown (out of the corner, forward under braking, back when speeding
             /// up), with a short trail; its size in g at the lower left.
             /// </summary>
-            private void LegacyG(PointF c, float r, float u)
+            private void LegacyG(PointF c, float r, float u, Color? track = null)
             {
-                LegacyArc(c, r, u, 0f, 4f, 1f, float.PositiveInfinity, 180f, 240f, 0, float.NegativeInfinity, 0.93f);
+                LegacyArc(c, r, u, 0f, 4f, 1f, float.PositiveInfinity, 180f, 240f, 0, float.NegativeInfinity, 0.93f, track);
                 var field = r * 0.78f;
                 const float edge = 2.5f;
                 var k = field / edge;

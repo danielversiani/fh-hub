@@ -45,9 +45,21 @@ namespace ForzaPaddock.App.Speedo
         /// <summary>The ghost's colour: the radar's, one setting for every box (ADR-0029).</summary>
         public static Color GhostColour { get; set; } = ColourOf(ForzaPaddock.Core.Delta.GhostRadarDesign.DefaultGhost);
 
+        /// <summary>The PC's clock for the "Real" clock; the previews fix it, so two runs draw the same pictures.</summary>
+        internal static DateTime? FixedNow { get; set; }
+
         /// <param name="time">Seconds, for the pulses and flashes.</param>
         /// <param name="parts">When given, each piece's box as drawn, in the speedometer's units (for the editor's organizing).</param>
-        public static void Paint(Graphics g, RectangleF area, SpeedoDesign d, SpeedoReading r, double time, SpeedoUnits units, List<SpeedoPartBox>? parts = null)
+        /// <param name="layers">
+        /// Where the Painel keeps its still parts for this speedometer (2026-12-13: one shelf per speedometer over the game,
+        /// so two never push each other's out); null for the shared one (the tab's example, the gallery, the previews).
+        /// </param>
+        /// <param name="picture">
+        /// The speedometer box's background picture (2026-12-14), or null: inside the plate, over its colour and under its
+        /// frame; under the whole Painel.
+        /// </param>
+        public static void Paint(Graphics g, RectangleF area, SpeedoDesign d, SpeedoReading r, double time, SpeedoUnits units, List<SpeedoPartBox>? parts = null,
+                                 KeptLayers<Bitmap>? layers = null, ForzaPaddock.Core.Presets.BoxPicture? picture = null)
         {
             var frame = Frame(area, d);
             if (frame.Width < 4f) return;
@@ -59,7 +71,7 @@ namespace ForzaPaddock.App.Speedo
                 g.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
                 g.TranslateTransform(frame.X, frame.Y);
                 g.ScaleTransform(frame.Width / W, frame.Width / W);
-                var c = new Canvas(g, d, r, time, units, W * d.Aspect, parts);
+                var c = new Canvas(g, d, r, time, units, W * d.Aspect, parts, layers) { _picture = picture };
                 c.Draw();
             }
             finally
@@ -167,8 +179,11 @@ namespace ForzaPaddock.App.Speedo
             private readonly SpeedoReading _r;
             private readonly double _t;
             private readonly SpeedoUnits _u;
-            private readonly float _h;
+            /// <summary>The height drawn in, in the units drawn in now (the model's own while small dials sit beside it).</summary>
+            private float _h;
             private readonly Color _bg, _frame, _track, _low, _high, _red, _needle, _text, _dim, _accent;
+            /// <summary>The box's background picture (2026-12-14), or null.</summary>
+            internal ForzaPaddock.Core.Presets.BoxPicture? _picture;
             private readonly float _share;
             private readonly float _redShare;
             /// <summary>What the ghost did at this place of the track, when the design shows it (ADR-0029).</summary>
@@ -178,9 +193,11 @@ namespace ForzaPaddock.App.Speedo
             private readonly bool _flashOn;
             private readonly float _glow;
 
-            public Canvas(Graphics g, SpeedoDesign d, SpeedoReading r, double t, SpeedoUnits u, float height, List<SpeedoPartBox>? parts = null)
+            public Canvas(Graphics g, SpeedoDesign d, SpeedoReading r, double t, SpeedoUnits u, float height, List<SpeedoPartBox>? parts = null,
+                          KeptLayers<Bitmap>? layers = null)
             {
                 _parts = parts;
+                _layers = layers;
                 _g = g;
                 _d = d;
                 _r = r;
@@ -208,7 +225,8 @@ namespace ForzaPaddock.App.Speedo
                 _glow = d.glow * (d.glowFollowsRpm ? 0.35f + 0.65f * Math.Min(1f, _share) : 1f);
             }
 
-            private bool InRed => _r.MaxRpm > 0f && _share >= _redShare;
+            /// <summary>The engine in the red zone: its rpm, not the needle's (2026-12-15).</summary>
+            private bool InRed => SpeedoMath.InRed(_r);
 
             /// <summary>The red zone's colour, pulsing while the RPM is in it.</summary>
             private Color Red
@@ -230,6 +248,18 @@ namespace ForzaPaddock.App.Speedo
             }
 
             public void Draw()
+            {
+                // Small dials beside a model other than Legacy (2026-12-15): the model drawn smaller, beside them.
+                if (_d.Layout != SpeedoLayout.Legacy && _d.HasSatellites)
+                {
+                    DrawWithDials();
+                    return;
+                }
+                DrawModel();
+            }
+
+            /// <summary>The model itself, filling the units drawn in now.</summary>
+            private void DrawModel()
             {
                 switch (_d.Layout)
                 {
@@ -264,11 +294,15 @@ namespace ForzaPaddock.App.Speedo
 
             private void Plate(RectangleF r, bool circle)
             {
+                // One plate around the model and its small dials, drawn already.
+                if (_outerPlate && !circle) return;
                 var radius = circle ? r.Width / 2f : _d.cornerRadius;
                 using (var path = circle ? Circle(r) : _d.Frame == SpeedoFrame.Angled ? Angled(r, 18f) : RoundRect(r, radius))
                 {
                     if (_d.plate && _bg.A > 0)
                         using (var b = new SolidBrush(_bg)) _g.FillPath(b, path);
+                    // The box's background picture (2026-12-14), with or without the plate's colour.
+                    Overlay.ImageArt.PaintBackground(_g, path, _picture);
                     switch (_d.Frame)
                     {
                         case SpeedoFrame.Plate:
@@ -509,9 +543,10 @@ namespace ForzaPaddock.App.Speedo
             /// on its corner, so they move together and stay inside the speedometer. The same with or without a ghost
             /// on the track, so a moved gear never jumps.
             /// </summary>
-            private RectangleF GearSpan(RectangleF r, bool arrowRight = true)
+            private RectangleF GearSpan(RectangleF r, bool arrowRight = true, bool ring = false)
             {
                 var span = r;
+                if (_d.gearChevrons && ring) span = RectangleF.Union(span, ChevronSpan(r));
                 if (_d.showShiftArrow)
                 {
                     var s = Math.Min(14f, r.Height * 0.32f);
@@ -701,7 +736,7 @@ namespace ForzaPaddock.App.Speedo
                 {
                     switch (_d.Clock)
                     {
-                        case SpeedoClock.Real: return DateTime.Now.ToString("HH:mm", CultureInfo.InvariantCulture);
+                        case SpeedoClock.Real: return (FixedNow ?? DateTime.Now).ToString("HH:mm", CultureInfo.InvariantCulture);
                         case SpeedoClock.RaceTime: return Time(_r.RaceTime);
                         case SpeedoClock.LapTime: return Time(_r.LapTime);
                         default: return null;
@@ -755,6 +790,7 @@ namespace ForzaPaddock.App.Speedo
                 var font = FontFor(_d.Font, r.Height * 0.72f * _d.gearSize * pop, _d.italic);
                 Text(SpeedoMath.GearText(_r.Gear), font, shift ? Green : down ? Blue : _text, r, StringAlignment.Center);
                 GhostGear(r, arrowRight);
+                if (_d.gearChevrons) GearChevrons(r, ring, shift, down);
                 if (!shift && !down) return;
                 // The shift arrow, outside the box: up in green, down in blue.
                 var s = Math.Min(14f, r.Height * 0.32f);
@@ -775,6 +811,12 @@ namespace ForzaPaddock.App.Speedo
                 if (_d.showAbs) chips.Add(("ABS", Amber, _r.Abs));
                 if (_d.showStability) chips.Add(("STAB", _r.Stab == 2 ? _red : Yellow, _r.Stab > 0));
                 if (chips.Count == 0) return;
+                // In Legacy's look: pieces of a ring (2026-12-15).
+                if (_d.ringChips && !vertical)
+                {
+                    RingLights(ChipsRow(r, chips.Count, alignLeft, alignRight), chips);
+                    return;
+                }
                 var gap = 4f;
                 var font = FontFor(SpeedoFont.Condensed, vertical ? Math.Min(12f, r.Width * 0.3f) : Math.Min(12f, r.Height * 0.7f), false);
                 for (var i = 0; i < chips.Count; i++)
@@ -813,9 +855,17 @@ namespace ForzaPaddock.App.Speedo
             /// zone until then): green, then yellow, then red (or the design's colours), from the left or from
             /// both ends; all flash past the shift point and at the limiter.
             /// </summary>
-            private void ShiftLights(RectangleF r)
+            /// <param name="line">How thick the crown or the straight bar is drawn (0: from the box's height).</param>
+            private void ShiftLights(RectangleF r, float line = 0f)
             {
                 if (!_d.showShiftLights) return;
+                // Legacy's crown and straight bar, in every model since 2026-12-15 (Legacy draws its own over its dial).
+                if (_d.Layout != SpeedoLayout.Legacy && _d.LightShape != SpeedoLightShape.Row)
+                {
+                    if (_d.LightShape == SpeedoLightShape.Straight) StraightIn(r, line);
+                    else CrownIn(r, line);
+                    return;
+                }
                 var n = _d.shiftLights;
                 var on = SpeedoMath.ShiftLightsOn(_r, _d.shiftLightsFrom, n);
                 var flash = (_r.AtLimiter || SpeedoMath.PastShift(_r)) && (_t * 10.0) % 1.0 < 0.5;
@@ -931,7 +981,13 @@ namespace ForzaPaddock.App.Speedo
                 });
                 var hasNeedle = _d.Needle != SpeedoNeedle.None;
                 var lights = new RectangleF(100f, centre.Y - 66f, 100f, 8f);
-                Part(SpeedoPart.ShiftLights, lights, () => ShiftLights(lights));
+                if (_d.LightShape == SpeedoLightShape.Crown)
+                {
+                    // Legacy's crown, hugging the band from 10 to 2 o'clock, clear of the ghost's tip (2026-12-15).
+                    var inner = radius + 12f;
+                    Part(SpeedoPart.ShiftLights, ArcBounds(centre, inner, inner + 7f, 218f, 104f), () => CrownAround(centre, inner, inner + 7f));
+                }
+                else Part(SpeedoPart.ShiftLights, lights, () => ShiftLights(lights));
 
                 // With a needle the speed sits below the middle (the needle's cap is in it) and the first two values
                 // above it; without one, the speed is in the middle. The rest, and the clock, in the line at the bottom.
@@ -955,7 +1011,7 @@ namespace ForzaPaddock.App.Speedo
                     // Between the arc's two ends: the small line, then the lights; the gear in a ring on the right.
                     var ring = 44f * Math.Min(1.3f, _d.gearSize);
                     var gear = new RectangleF(244f - ring, _h - 18f - ring, ring, ring);
-                    Part(SpeedoPart.Gear, GearSpan(gear, arrowRight: false), () => Gear(gear, ring: true, arrowRight: false));
+                    Part(SpeedoPart.Gear, GearSpan(gear, arrowRight: false, ring: true), () => Gear(gear, ring: true, arrowRight: false));
                     var pedals = new RectangleF(56f, _h - 60f, 14f, 40f);
                     Part(SpeedoPart.Pedals, pedals, () => Pedals(pedals, upright: true));
                     var chips = new RectangleF(90f, _h - 26f, 110f, 14f);
@@ -1358,7 +1414,7 @@ namespace ForzaPaddock.App.Speedo
     /// </summary>
     internal sealed class SpeedoAnimator
     {
-        private readonly System.Diagnostics.Stopwatch _clock = System.Diagnostics.Stopwatch.StartNew();
+        private readonly System.Diagnostics.Stopwatch _clock;
         private double _last = -1;
         private float _rpm;
         private float _speed;
@@ -1373,11 +1429,22 @@ namespace ForzaPaddock.App.Speedo
         private int _gCount;
         private double _gAt = -1;
 
+        /// <param name="clock">
+        /// A clock shared with other speedometers (2026-12-13), so their pulses, the limiter's flash and the made-up drive
+        /// while placing the boxes stay in step; each keeps its own easing. Null: a clock of its own.
+        /// </param>
+        public SpeedoAnimator(System.Diagnostics.Stopwatch? clock = null)
+        {
+            _clock = clock ?? System.Diagnostics.Stopwatch.StartNew();
+        }
+
         public double Time => _clock.Elapsed.TotalSeconds;
 
-        public SpeedoReading Step(SpeedoReading target, float smoothing)
+        public SpeedoReading Step(SpeedoReading target, float smoothing) => Step(target, smoothing, Time);
+
+        /// <param name="now">Seconds on this animator's clock (the previews pass a made-up one, to play a drive frame by frame).</param>
+        internal SpeedoReading Step(SpeedoReading target, float smoothing, double now)
         {
-            var now = Time;
             var dt = _last < 0 ? 1.0 : Math.Min(0.5, now - _last);
             _last = now;
             if (target.CarOrdinal != _car)
@@ -1395,6 +1462,8 @@ namespace ForzaPaddock.App.Speedo
             _speed += (target.Speed - _speed) * Math.Min(1f, k * 1.4f);
             var shown = target.Clone();
             shown.Rpm = _rpm;
+            // The cues (shift lights, arrows, flashes, red warnings) follow the engine, not the eased needle (2026-12-15).
+            shown.EngineRpm = target.CueRpm;
             shown.Speed = _speed;
             // Where the needle was about 0.1 s ago: the Legacy needle's trail.
             if (float.IsNaN(_trail) || dt >= 0.5) _trail = _rpm;

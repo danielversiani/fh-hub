@@ -182,3 +182,7 @@ O [ADR-0025](0025-app-de-overlays-no-jogo.md) cobre o que o app lê e mostra, ma
   - **Desligada por padrão:** nada chega ao controle sem o jogador ligar a chave.
   - **Na tela:** as frequências já apareciam em hertz. Cada controle ganhou um "i" que explica o que ele faz.
   - **Ainda não testado com o controle.**
+- **2026-12-15, presets de vibração** (pedido do dono; detalhes no [ADR-0025](0025-app-de-overlays-no-jogo.md), Atualizações, e no `app/README.md`): os ajustes dos efeitos ao vivo do DualSense, junto com os do Xbox, ficam em presets com nome, trocados pela lista, por atalho, por um preset de overlays ou sozinhos na largada de uma corrida.
+  - **Fora dos presets** (sugestão do agente): o interruptor "Efeitos ao vivo" e o "Testar ao mudar". Um preset nunca liga nem desliga o app no controle.
+  - **A troca** põe os ajustes no lugar, efeito por efeito, com uma cópia nova de cada um, então um pacote vê os ajustes antigos ou os novos de cada efeito, nunca meio de cada.
+  - **Ainda não testado com o controle.**

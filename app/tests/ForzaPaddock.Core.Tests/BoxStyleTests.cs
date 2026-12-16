@@ -43,6 +43,24 @@ public sealed class BoxStyleTests
     }
 
     [Fact]
+    public void Every_extra_speedometer_is_whole_until_given_its_own_opacity()
+    {
+        // More than one speedometer (2026-12-13): each like the first, and each with its own.
+        var style = new BoxStyle { boxOpacity = 0.6f };
+        Assert.Equal(1f, style.BoxOpacityOf(BoxKind.Speedometer2), 3);
+        Assert.Equal(1f, style.BoxOpacityOf(BoxKind.Speedometer3), 3);
+        style.SetOwnOpacity(BoxKind.Speedometer2, 0.7f);
+        Assert.Equal(0.7f, style.BoxOpacityOf(BoxKind.Speedometer2), 3);
+        Assert.Equal(1f, style.BoxOpacityOf(BoxKind.Speedometer), 3);
+        Assert.Equal(1f, style.BoxOpacityOf(BoxKind.Speedometer3), 3);
+        // Kept when the settings are read again, like any box's; a speedometer this version does not know is dropped.
+        style.ownOpacity!.Add(new OwnOpacity { box = "Speedometer9", opacity = 0.8f });
+        style.Clean();
+        Assert.Equal(new[] { "Speedometer2" }, style.ownOpacity!.Select(o => o.box));
+        Assert.Equal(0.7f, style.BoxOpacityOf(BoxKind.Speedometer2), 3);
+    }
+
+    [Fact]
     public void Own_opacities_are_kept_within_half_and_whole()
     {
         var style = new BoxStyle();

@@ -107,9 +107,10 @@ namespace ForzaPaddock.App.Overlay
                 var width = g.MeasureString(text, font, PointF.Empty, format).Width;
                 var left = align > 0 ? x - width : align == 0 ? x - width / 2f : x;
                 var top = baseline - ascent;
-                if (_shadow)
+                // The player's own shadow and text colour (2026-12-15), or the app's.
+                if (!OwnShadow(g, text, font, new RectangleF(left, top, 0f, 0f), format) && _shadow)
                     using (var dark = new SolidBrush(Color.FromArgb(190, 0, 0, 0))) g.DrawString(text, font, dark, left + 1f, top + 1f, format);
-                using (var b = new SolidBrush(colour)) g.DrawString(text, font, b, left, top, format);
+                using (var b = new SolidBrush(InkOf(colour))) g.DrawString(text, font, b, left, top, format);
                 return width;
             }
         }

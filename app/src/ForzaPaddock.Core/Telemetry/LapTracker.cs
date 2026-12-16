@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Runtime.Serialization;
+using ForzaPaddock.Core.Hud;
 
 namespace ForzaPaddock.Core.Telemetry
 {
@@ -412,6 +413,13 @@ namespace ForzaPaddock.Core.Telemetry
         public bool LapRewound;
         /// <summary>The last finished lap had such a rewind.</summary>
         public bool LastRewound;
+        /// <summary>
+        /// The biggest wall or car hit of this lap so far (<see cref="HitJudge"/>, estimated: the Data Out has no such
+        /// field; since 2026-12-15).
+        /// </summary>
+        public HitSize LapHit;
+        /// <summary>The biggest hit of the last finished lap.</summary>
+        public HitSize LastHit;
 
         /// <summary>
         /// A whole lap (circuit) or a whole run (sprint: one that reached the finish) of this route among
@@ -566,6 +574,10 @@ namespace ForzaPaddock.Core.Telemetry
         private bool _lastWasBest;
         /// <summary>The last finished lap had a rewind (for the HUD's flag on it).</summary>
         private bool _lastRewound;
+        /// <summary>Wall and car hits, from every packet with the car (2026-12-15).</summary>
+        private readonly HitJudge _hits = new HitJudge();
+        /// <summary>The biggest hit of the last finished lap (for the HUD's flag on it).</summary>
+        private HitSize _lastHit;
         private float _freeRoamMetres;
         private int _offPackets;
         /// <summary>A line crossed with the lap clock stopped: the lap it started, and where.</summary>
@@ -605,8 +617,18 @@ namespace ForzaPaddock.Core.Telemetry
         /// <summary>Every finished lap or run, best or not, with all its channels (for the 3D view).</summary>
         public event Action<RecordedLap>? LapFinished;
 
+        /// <summary>
+        /// A rewind across the line took back a lap already given by <see cref="LapFinished"/> (the same object): the
+        /// game throws that finish away, and the lap is given again, with <see cref="RecordedLap.Rewound"/> set, when the
+        /// car crosses the line once more. The records list undoes what that first finish did (ADR-0036, item 8).
+        /// </summary>
+        public event Action<RecordedLap>? LapTakenBack;
+
         public void Update(Packet p)
         {
+            // Weighed a moment after the blow (HitJudge.WindowMs): a hit in the last 0.3 s before a line counts on the
+            // next lap.
+            var hit = _hits.Update(p);
             if (!p.HasCar)
             {
                 // Pause and menus: the lap waits, it does not end. But at the end of a sprint, and at the
@@ -652,7 +674,13 @@ namespace ForzaPaddock.Core.Telemetry
                 {
                     // Rewound across the line: back to the lap before, from where the car is.
                     if (_previous != null && _previous.LapNumber == p.LapNumber && _previous.RewindTo(p))
+                    {
                         _segment = _previous;
+                        // Its first finish no longer stands (the lap is given again at the line, marked as rewound).
+                        var taken = _previous.Emitted;
+                        _previous.Emitted = null;
+                        if (taken != null) LapTakenBack?.Invoke(taken);
+                    }
                     else
                         EndEvent();
                     _previous = null;
@@ -691,12 +719,14 @@ namespace ForzaPaddock.Core.Telemetry
                 _lastLapTime = null;
                 _lastWasBest = false;
                 _lastRewound = false;
+                _lastHit = HitSize.None;
                 _previous = null;
                 // Joined midway (the app started during the lap): no reference from this part.
                 _segment = new Segment(p, complete: clock < RestartClock);
             }
 
             var s = _segment;
+            if (hit > s.Hit) s.Hit = hit;
             if (!s.Complete && s.Locked == null) LockOn(s, p);
             var d = p.DistanceTraveled - s.Anchor;
             s.Add(d, clock, p);
@@ -741,6 +771,8 @@ namespace ForzaPaddock.Core.Telemetry
                 DrivenPath = mapRoute == null ? s.Snapshot() : null,
                 LapRewound = s.Rewound,
                 LastRewound = _lastRewound,
+                LapHit = s.Hit,
+                LastHit = _lastHit,
             };
         }
 
@@ -896,6 +928,7 @@ namespace ForzaPaddock.Core.Telemetry
             _lastWasBest = Finish(seg, lapTime, isLap: true);
             _lastLapTime = lapTime;
             _lastRewound = seg.Rewound;
+            _lastHit = seg.Hit;
             _lapFinishedInEvent = true;
             _previous = seg;
             if (next)
@@ -959,7 +992,7 @@ namespace ForzaPaddock.Core.Telemetry
             if (!isLap && (distance < MinRunDistance || time < MinRunSeconds || RecordedLap.PathMetres(seg.Rows) < MinRunMetres)) return false;
             CountSectors(seg, time, isLap, distance);
             var kept = Keep(seg, time, isLap, distance);
-            LapFinished?.Invoke(new RecordedLap
+            var lap = new RecordedLap
             {
                 RecordedAt = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture),
                 CarOrdinal = seg.CarOrdinal,
@@ -973,7 +1006,13 @@ namespace ForzaPaddock.Core.Telemetry
                 IsBest = kept,
                 Samples = new List<float[]>(seg.Rows),
                 Metres = RecordedLap.PathMetres(seg.Rows),
-            });
+                // Since 2026-12-13 the file says whether a rewind took the car back (ADR-0036, item 8).
+                Rewound = seg.Rewound,
+                // Since 2026-12-15, the biggest wall or car hit the app estimated (HitJudge; 0 = none).
+                Hit = (int)seg.Hit,
+            };
+            seg.Emitted = lap;
+            LapFinished?.Invoke(lap);
             return kept;
         }
 
@@ -1185,6 +1224,10 @@ namespace ForzaPaddock.Core.Telemetry
             public LapReference? Locked { get; private set; }
             /// <summary>A rewind took the car back during this lap (<see cref="RewindTo"/> said so).</summary>
             public bool Rewound;
+            /// <summary>The biggest wall or car hit during this lap (<see cref="HitJudge"/>).</summary>
+            public HitSize Hit;
+            /// <summary>What <see cref="LapFinished"/> gave for this segment, until a rewind across the line takes it back.</summary>
+            public RecordedLap? Emitted;
             /// <summary>Where and when the last packet put the car.</summary>
             public bool HasLast;
             public float LastD, LastT, LastX, LastZ;

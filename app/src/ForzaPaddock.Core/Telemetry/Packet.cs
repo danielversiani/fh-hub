@@ -30,7 +30,9 @@ namespace ForzaPaddock.Core.Telemetry
 
     /// <summary>
     /// One Forza Horizon "Data Out" packet: the 324-byte Horizon "Dash" layout (Forza's published
-    /// Sled + Dash format, with 12 Horizon-only bytes at 232). FH6 quirks measured by FH Companion
+    /// Sled + Dash format, with 12 Horizon-only bytes at 232: <see cref="CarGroup"/>,
+    /// <see cref="SmashableVelDiff"/>, <see cref="SmashableMass"/>). There is no lap-invalid, dirty-lap or
+    /// wall-collision field: a hit is estimated (<see cref="Hud.HitJudge"/>). FH6 quirks measured by FH Companion
     /// (MIT, see THIRD_PARTY_NOTICES): tyre temperatures are in °F; IsRaceOn is 1 in free roam too (0 only
     /// in pause and menus); CurrentLap stays 0 in free roam; DistanceTraveled is not metres (about 5,950
     /// per lap on any circuit, the same at the same place on every lap).
@@ -74,6 +76,19 @@ namespace ForzaPaddock.Core.Telemetry
         /// </summary>
         public WheelSet SuspensionMetres;
         public int CarOrdinal, CarClass, CarPerformanceIndex, DrivetrainType, NumCylinders;
+        /// <summary>
+        /// The car's group (FH6's field list: "CarGroup", bytes 232–235): the same number on every packet of a car in
+        /// the owner's recordings (18, 21, 11…). Not used yet.
+        /// </summary>
+        public int CarGroup;
+        /// <summary>
+        /// Speed lost hitting a smashable object (FH6's field list: "SmashableVelDiff", m/s, bytes 236–239), and that
+        /// object's mass (kg, bytes 240–243). In the owner's recordings both are 0 in 99.95% of the packets and
+        /// non-zero in single-packet episodes that repeat at the same spot lap after lap, not at the six biggest wall
+        /// crashes: breakable scenery, not walls. Not used for the HUD's flag: whether the game flags a lap for them is
+        /// not known (2026-12-15).
+        /// </summary>
+        public float SmashableVelDiff, SmashableMass;
         public float PositionX, PositionY, PositionZ;
         /// <summary>m/s.</summary>
         public float Speed;
@@ -88,6 +103,13 @@ namespace ForzaPaddock.Core.Telemetry
         public int Gear;
         /// <summary>-127 (full left) to 127 (full right).</summary>
         public int Steer;
+        /// <summary>
+        /// How far the car is from the game's driving line (byte 321, -127 to 127; it stays at ±127 far from it). Not used
+        /// yet.
+        /// </summary>
+        public int NormalizedDrivingLine;
+        /// <summary>The game's AI braking compared with the player's (byte 322, -127 to 127). Not used yet; byte 323 is always 0.</summary>
+        public int NormalizedAIBrakeDifference;
 
         public float SpeedKmh => Speed * 3.6f;
         public float Throttle01 => Accel / 255f;
@@ -173,6 +195,9 @@ namespace ForzaPaddock.Core.Telemetry
                 CarPerformanceIndex = I32(data, 220),
                 DrivetrainType = I32(data, 224),
                 NumCylinders = I32(data, 228),
+                CarGroup = I32(data, 232),
+                SmashableVelDiff = F(data, 236),
+                SmashableMass = F(data, 240),
                 PositionX = F(data, 244),
                 PositionY = F(data, 248),
                 PositionZ = F(data, 252),
@@ -195,6 +220,8 @@ namespace ForzaPaddock.Core.Telemetry
                 HandBrake = data[318],
                 Gear = data[319],
                 Steer = unchecked((sbyte)data[320]),
+                NormalizedDrivingLine = unchecked((sbyte)data[321]),
+                NormalizedAIBrakeDifference = unchecked((sbyte)data[322]),
             };
             return p;
         }
@@ -233,6 +260,9 @@ namespace ForzaPaddock.Core.Telemetry
             W(b, 220, CarPerformanceIndex);
             W(b, 224, DrivetrainType);
             W(b, 228, NumCylinders);
+            W(b, 232, CarGroup);
+            W(b, 236, SmashableVelDiff);
+            W(b, 240, SmashableMass);
             W(b, 244, PositionX);
             W(b, 248, PositionY);
             W(b, 252, PositionZ);
@@ -255,6 +285,8 @@ namespace ForzaPaddock.Core.Telemetry
             b[318] = (byte)HandBrake;
             b[319] = (byte)Gear;
             b[320] = unchecked((byte)(sbyte)Steer);
+            b[321] = unchecked((byte)(sbyte)NormalizedDrivingLine);
+            b[322] = unchecked((byte)(sbyte)NormalizedAIBrakeDifference);
             return b;
         }
 

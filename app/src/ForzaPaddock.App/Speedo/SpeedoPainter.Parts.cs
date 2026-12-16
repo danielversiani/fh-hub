@@ -143,6 +143,14 @@ namespace ForzaPaddock.App.Speedo
             {
                 var n = (_d.showTc ? 1 : 0) + (_d.showAbs ? 1 : 0) + (_d.showStability ? 1 : 0);
                 if (n == 0) return r;
+                var row = ChipsRow(r, n, alignLeft, alignRight);
+                // In Legacy's look (2026-12-15): pieces of a ring across the row.
+                return _d.ringChips ? RingSpan(row) : row;
+            }
+
+            /// <summary>The row <paramref name="n"/> chips take in a place, aligned as asked.</summary>
+            private static RectangleF ChipsRow(RectangleF r, int n, bool alignLeft, bool alignRight)
+            {
                 const float gap = 4f;
                 var w = Math.Min(Math.Max(40f, r.Height * 2.6f), (r.Width - gap * (n - 1)) / n);
                 var total = w * n + gap * (n - 1);

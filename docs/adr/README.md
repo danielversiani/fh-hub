@@ -37,13 +37,14 @@ Eles explicam o *porquê* do projeto ser como é. Ver [ADR-0001](0001-registrar-
 | [0028](0028-vibracao-do-controle-xbox.md) | Controlar os quatro motores do controle Xbox pelo app | Aceita (substituída em parte por 0034; item 4 ampliado por 0035) |
 | [0029](0029-fantasma-minimapa-e-setores.md) | O fantasma em todos os overlays, o minimapa e os setores | Aceita |
 | [0030](0030-overlay-de-proximas-corridas.md) | O overlay de próximas corridas | Aceita |
-| [0031](0031-secao-de-setores-e-fantasmas.md) | Uma seção do LABS para setores, consistência e fantasmas | Proposta |
+| [0031](0031-secao-de-setores-e-fantasmas.md) | Uma seção do LABS para setores, consistência e fantasmas | Proposta (o nome e o lugar já decididos: Treino › Setores, pelo ADR-0036) |
 | [0032](0032-licenca-polyform-noncommercial.md) | A licença do projeto: código não comercial, textos e imagens reservados | Aceita |
 | [0033](0033-preencher-a-planilha-pelo-app.md) | Preencher a planilha do Forza Paddock pelo app do dono | Aceita |
 | [0034](0034-vibracao-xbox-pelo-relatorio-do-controle.md) | Vibrar o controle Xbox pelo relatório de vibração, reenviado rápido | Aceita |
 | [0035](0035-ajustes-da-vibracao-xbox-pedidos-pelo-dono.md) | Ajustar a vibração do Xbox: aviso de troca no controle todo, intensidade e frequência em cada efeito | Aceita (detalhes sugeridos aguardam o teste no jogo) |
-| [0036](0036-aba-de-treino-com-avisos-em-audio.md) | Aba de treino com avisos em áudio, dicas da pista e recordes | Aceita em parte (o que o dono não respondeu segue como sugestão) |
+| [0036](0036-aba-de-treino-com-avisos-em-audio.md) | Aba de treino com avisos em áudio, dicas da pista e recordes | Aceita (o que está marcado como sugestão segue como sugestão); etapa 0 construída em 2026-12-13, não vista no jogo |
 | [0037](0037-espelho-das-tabelas-das-fontes.md) | Espelho traduzido de cada tabela que entra no site | Aceita |
+| [0038](0038-vibracao-no-tablet-durante-o-streaming.md) | Vibração completa do controle no tablet durante o streaming, por um app Android pequeno | Aceita (escopo (a), só o app de vibração; o que é sugestão segue como sugestão) |
 
 ## Como escrever um novo ADR
 

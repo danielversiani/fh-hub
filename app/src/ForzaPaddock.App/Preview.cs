@@ -352,6 +352,213 @@ namespace ForzaPaddock.App
             LegacySheet(Path.Combine(folder, "speedo-legacy.png"));
             LegacyExtrasSheet(Path.Combine(folder, "speedo-legacy-extras.png"));
             PanelSheet(Path.Combine(folder, "speedo-panel.png"));
+            TwoSpeedos(folder);
+        }
+
+        /// <summary>
+        /// The delta bar at its old and new smallest sizes (the owner, 2026-12-13: "A regua da barra de delta tem um tamanho mínimo que não me permite diminuir, que pra algumas pessoas pode ser muito grande."): each model
+        /// at the old floor on a 3440 px and a 1920 px screen, where its small texts go, and at its new floor, in
+        /// deltabar-sizes.png. Only pictures, never a window: safe with the game open.
+        /// </summary>
+        public static void RenderDeltaSizes(string folder)
+        {
+            Directory.CreateDirectory(folder);
+            var reading = DeltaBarDemo.At(DeltaBarDemo.Lap * 0.62, DeltaTop.CarBest);
+            var rows = new List<(DeltaBarDesign design, int[] widths)>();
+            foreach (DeltaModel model in Enum.GetValues(typeof(DeltaModel)))
+            {
+                var design = new DeltaBarDesign();
+                design.model = model.ToString();
+                design.Clean();
+                // The old floor was 30% of the screen for every model, the Compacta too.
+                rows.Add((design, new[] { 1032, 576, (int)Math.Ceiling(design.CanvasWidth * DeltaBarPainter.SmallTextScale), DeltaBarPainter.MinWidth(design) }));
+            }
+            string Caption(DeltaBarDesign design, int column, int width) =>
+                column == 0 ? design.Model + ": before, the smallest on a 3440 px screen (" + width + " px)"
+                : column == 1 ? "before, the smallest on a 1920 px screen (" + width + " px)"
+                : column == 2 ? "small texts go below this (" + width + " px)"
+                : "the new smallest (" + width + " px)";
+            const int gap = 24, caption = 26;
+            var sheetWidth = rows.Max(row => row.widths.Sum() + gap * (row.widths.Length + 1));
+            var sheetHeight = gap + rows.Sum(row => (int)Math.Round(row.widths.Max() * row.design.Aspect) + caption + gap);
+            using (var sheet = new Bitmap(sheetWidth, sheetHeight, PixelFormat.Format32bppArgb))
+            using (var g = Graphics.FromImage(sheet))
+            using (var font = new Font("Segoe UI", 11f))
+            {
+                g.Clear(Color.FromArgb(0x0d, 0x0f, 0x10));
+                var y = gap;
+                foreach (var (design, widths) in rows)
+                {
+                    var rowHeight = (int)Math.Round(widths.Max() * design.Aspect);
+                    var x = gap;
+                    for (var i = 0; i < widths.Length; i++)
+                    {
+                        var area = new RectangleF(x, y, widths[i], (int)Math.Round(widths[i] * design.Aspect));
+                        DeltaBarPainter.Scene(g, area, false);
+                        DeltaBarPainter.Paint(g, area, design, reading, 0.0);
+                        g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+                        g.DrawString(Caption(design, i, widths[i]), font, Brushes.White, x, y + rowHeight + 4f);
+                        x += widths[i] + gap;
+                    }
+                    y += rowHeight + caption + gap;
+                }
+                sheet.Save(Path.Combine(folder, "deltabar-sizes.png"), ImageFormat.Png);
+            }
+        }
+
+        /// <summary>
+        /// Two speedometers over the game at once (the owner's request of 2026-12-13: "Se ela quiser mander o legacy (ou
+        /// só algumas partes do legacy como os gauges extras) e usar um outro velocimetro em outro lugar"), each with its
+        /// design at its place, at 1920 × 1080 and 3440 × 1440: Legacy whole with the first style on the second's place
+        /// (speedo-two-legacy-*.png), and the first style with only Legacy's small dials on the third's place
+        /// (speedo-two-gauges-*.png); the small dials alone too (speedo-two-gauges-alone.png). speedo-two.txt: the time
+        /// a paint takes for each box at its size, and the Painel's still parts on one shelf per speedometer against one
+        /// shelf for all.
+        /// </summary>
+        private static void TwoSpeedos(string folder)
+        {
+            var legacy = Core.Speedo.SpeedoStyles.Find("Legacy")!;
+            var gauges = Core.Speedo.SpeedoStyles.Find("Legacy Mostradores")!;
+            var first = Core.Speedo.SpeedoStyles.BuiltIn[0];
+            var reading = Moment(5600f, 118f, 3, 1f, 0f, 9.6f, 0.9f, 0.35f, tc: true);
+            var units = new Speedo.SpeedoUnits();
+            var scenes = new (string name, (BoxKind kind, Core.Speedo.SpeedoDesign design)[] boxes)[]
+            {
+                ("legacy", new[] { (BoxKind.Speedometer, legacy), (BoxKind.Speedometer2, first) }),
+                ("gauges", new[] { (BoxKind.Speedometer, first), (BoxKind.Speedometer3, gauges) }),
+            };
+            var report = new StringBuilder();
+            report.AppendLine("Two speedometers (2026-12-13): ms per paint of each box at its size, average of 30 after 3 to warm up");
+            foreach (var screen in new[] { new Size(1920, 1080), new Size(3440, 1440) })
+                foreach (var (name, boxes) in scenes)
+                    using (var all = new Bitmap(screen.Width, screen.Height, PixelFormat.Format32bppArgb))
+                    using (var g = Graphics.FromImage(all))
+                    {
+                        DeltaBarPainter.Scene(g, new Rectangle(Point.Empty, screen), night: false);
+                        g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                        g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+                        var caption = new List<string>();
+                        foreach (var (kind, design) in boxes)
+                        {
+                            var place = Preset.Placement(kind);
+                            var size = OverlayManager.SpeedoSize(place, screen, design.Aspect);
+                            var area = new RectangleF((float)(place.X * screen.Width), (float)(place.Y * screen.Height), size.Width, size.Height);
+                            var layers = new Core.Speedo.KeptLayers<Bitmap>(2);
+                            Speedo.SpeedoPainter.Paint(g, area, design, reading, 0.0, units, layers: layers);
+                            caption.Add(T.Get("box." + kind) + ": " + Ui.Workbench.Shown(design));
+                            var ms = PaintTime(size, design, reading, layers);
+                            layers.Clear();
+                            report.AppendLine(string.Format(CultureInfo.InvariantCulture, "{0}x{1} {2,-7} {3,-13} {4,-22} {5,4}x{6,-4} ends at y {7:0.000}  {8:0.00} ms",
+                                                            screen.Width, screen.Height, name, kind, design.name, size.Width, size.Height,
+                                                            (area.Bottom) / screen.Height, ms));
+                        }
+                        using (var font = new Font("Segoe UI", screen.Height / 60f, GraphicsUnit.Pixel))
+                        using (var shade = new SolidBrush(Color.FromArgb(160, 0, 0, 0)))
+                        {
+                            var text = string.Join("   ·   ", caption);
+                            var measured = g.MeasureString(text, font);
+                            g.FillRectangle(shade, 0f, screen.Height - measured.Height - 16f, measured.Width + 24f, measured.Height + 16f);
+                            g.DrawString(text, font, Brushes.White, 12f, screen.Height - measured.Height - 8f);
+                        }
+                        all.Save(Path.Combine(folder, "speedo-two-" + name + "-" + screen.Width + "x" + screen.Height + ".png"), ImageFormat.Png);
+                    }
+
+            // Only the small dials, big, to see them fill their box.
+            using (var alone = new Bitmap(640, 340, PixelFormat.Format32bppArgb))
+            using (var g = Graphics.FromImage(alone))
+            {
+                var area = new RectangleF(0f, 0f, alone.Width, alone.Height);
+                Speedo.SpeedoPainter.Backdrop(g, area);
+                Speedo.SpeedoPainter.Paint(g, RectangleF.Inflate(area, -20f, -20f), gauges, reading, 0.0, units);
+                alone.Save(Path.Combine(folder, "speedo-two-gauges-alone.png"), ImageFormat.Png);
+            }
+
+            // The Painel in three speedometers at once, each on the screen and in OBS, and the tab's example: seven pictures
+            // of its still parts. One shelf per speedometer makes each once; one shelf of six for all, every time.
+            var panel = Core.Speedo.SpeedoStyles.BuiltIn.First(s => s.Layout == Core.Speedo.SpeedoLayout.Panel);
+            var screen1440 = new Size(3440, 1440);
+            var obsCanvas = new Size(1920, 1080);
+            var sizes = new[] { 0.30, 0.24, 0.18 }.Select(w => new BoxPlacement(BoxKind.Speedometer, 0.1, 0.1, w, 0.1)).ToArray();
+            var own = sizes.Select(_ => (screen: new Core.Speedo.KeptLayers<Bitmap>(2), obs: new Core.Speedo.KeptLayers<Bitmap>(2))).ToArray();
+            var shared = new Core.Speedo.KeptLayers<Bitmap>(6);
+            var example = new Size(900, (int)Math.Round(900 * panel.Aspect));
+            const int rounds = 8;
+            double ownMs = 0, sharedMs = 0;
+            var clock = new System.Diagnostics.Stopwatch();
+            for (var round = 0; round < rounds; round++)
+                for (var i = 0; i < sizes.Length; i++)
+                {
+                    var onScreen = OverlayManager.SpeedoSize(sizes[i], screen1440, panel.Aspect);
+                    var inObs = OverlayManager.SpeedoSize(sizes[i], obsCanvas, panel.Aspect);
+                    clock.Restart();
+                    PaintOnce(onScreen, panel, reading, own[i].screen);
+                    PaintOnce(inObs, panel, reading, own[i].obs);
+                    ownMs += clock.Elapsed.TotalMilliseconds;
+                    clock.Restart();
+                    PaintOnce(onScreen, panel, reading, shared);
+                    PaintOnce(inObs, panel, reading, shared);
+                    if (i == sizes.Length - 1) PaintOnce(example, panel, reading, shared);
+                    sharedMs += clock.Elapsed.TotalMilliseconds;
+                }
+            report.AppendLine();
+            report.AppendLine(string.Format(CultureInfo.InvariantCulture,
+                "Painel x3 on 3440x1440 + OBS 1920x1080, {0} rounds: own shelves made {1} (expected {2}), {3:0.0} ms a round; one shelf of 6 for all (+ the tab's example) made {4}, {5:0.0} ms a round",
+                rounds, own.Sum(o => o.screen.Made + o.obs.Made), sizes.Length * 2, ownMs / rounds, shared.Made, sharedMs / rounds));
+            report.AppendLine("own shelves, each: " + string.Join(", ", own.Select(o => o.screen.Made + "+" + o.obs.Made)));
+            // The same picture from a speedometer's own shelf and from the shared one.
+            using (var mine = PaintOnce(OverlayManager.SpeedoSize(sizes[0], screen1440, panel.Aspect), panel, reading, own[0].screen))
+            using (var common = PaintOnce(OverlayManager.SpeedoSize(sizes[0], screen1440, panel.Aspect), panel, reading, null))
+                report.AppendLine("own shelf and shared shelf draw the same pixels: " + (SamePixels(mine, common) ? "yes" : "NO"));
+            foreach (var o in own)
+            {
+                o.screen.Clear();
+                o.obs.Clear();
+            }
+            shared.Clear();
+            File.WriteAllText(Path.Combine(folder, "speedo-two.txt"), report.ToString());
+        }
+
+        /// <summary>A speedometer painted once into a picture of its size (the caller disposes it).</summary>
+        private static Bitmap PaintOnce(Size size, Core.Speedo.SpeedoDesign design, Core.Speedo.SpeedoReading reading, Core.Speedo.KeptLayers<Bitmap>? layers)
+        {
+            var picture = new Bitmap(size.Width, size.Height, PixelFormat.Format32bppPArgb);
+            using (var g = Graphics.FromImage(picture))
+            {
+                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+                Speedo.SpeedoPainter.Paint(g, new RectangleF(0f, 0f, size.Width, size.Height), design, reading, 0.0, new Speedo.SpeedoUnits(), layers: layers);
+            }
+            return picture;
+        }
+
+        /// <summary>The average ms a paint of this box takes at its size, on its own shelf (3 to warm up, then 30).</summary>
+        private static double PaintTime(Size size, Core.Speedo.SpeedoDesign design, Core.Speedo.SpeedoReading reading, Core.Speedo.KeptLayers<Bitmap> layers)
+        {
+            for (var i = 0; i < 3; i++) PaintOnce(size, design, reading, layers).Dispose();
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            for (var i = 0; i < 30; i++) PaintOnce(size, design, reading, layers).Dispose();
+            return clock.Elapsed.TotalMilliseconds / 30.0;
+        }
+
+        private static bool SamePixels(Bitmap a, Bitmap b)
+        {
+            if (a.Size != b.Size) return false;
+            var rect = new Rectangle(Point.Empty, a.Size);
+            var da = a.LockBits(rect, ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
+            var db = b.LockBits(rect, ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
+            try
+            {
+                var pa = new byte[da.Stride * da.Height];
+                var pb = new byte[db.Stride * db.Height];
+                System.Runtime.InteropServices.Marshal.Copy(da.Scan0, pa, 0, pa.Length);
+                System.Runtime.InteropServices.Marshal.Copy(db.Scan0, pb, 0, pb.Length);
+                return pa.SequenceEqual(pb);
+            }
+            finally
+            {
+                a.UnlockBits(da);
+                b.UnlockBits(db);
+            }
         }
 
         /// <summary>How one controller look paints (<see cref="RenderPads"/>).</summary>
@@ -363,6 +570,8 @@ namespace ForzaPaddock.App
         /// </summary>
         private static readonly (string name, Core.Pad.PadFamily family, PadPainter paint)[] PadLooks =
         {
+            // The owner's photo (2026-12-12), Auto's look for a DualSense.
+            ("dualsense-photo", Core.Pad.PadFamily.DualSense, BoxPainter.PadDualSensePhoto),
             ("dualsense", Core.Pad.PadFamily.DualSense, BoxPainter.PadDualSense),
             ("xbox", Core.Pad.PadFamily.Xbox, BoxPainter.PadXbox),
         };
@@ -370,16 +579,26 @@ namespace ForzaPaddock.App
         /// <summary>
         /// <c>--preview-pads &lt;folder&gt;</c>: the controller looks drawn straight into pictures, never in a
         /// window (nothing can take the focus from the game). Each look at rest, in a few demo moments, with
-        /// everything pressed in each glow, in lime, as the ghost and with no controller, at 480 × 270 and
-        /// 960 × 540: alone (see-through PNGs) and on sheets over a dark and a bright scene. timing.txt gets
-        /// the average time a paint takes.
+        /// everything pressed in each glow, in lime, as the ghost and with no controller, at 410 × 245 (the
+        /// box's default place on a 1080p screen), 480 × 270 and 960 × 540: alone (see-through PNGs) and on
+        /// sheets over a dark and a bright scene. timing.txt gets the average time a paint takes, the same
+        /// moment painted again and the inputs moving at every paint (the player's and the ghost's demo), also
+        /// at 1920 × 1080 for the two DualSense looks (a box as big as an OBS canvas); for the DualSense looks,
+        /// what a paint at a new size costs (its pictures and kept layer made: a box shown at a size for the first
+        /// time, or each step of a corner dragged, made roughly then); and first, how long the photo's pictures
+        /// take to read (once, on a worker thread in the app).
         /// </summary>
         public static void RenderPads(string folder)
         {
             Directory.CreateDirectory(folder);
             var timing = new StringBuilder();
-            timing.AppendLine("Average ms per paint (after the first, which builds the kept layer), " + Environment.ProcessorCount + " logical processors.");
-            foreach (var size in new[] { new Size(480, 270), new Size(960, 540) })
+            var reading = System.Diagnostics.Stopwatch.StartNew();
+            var art = Pad.PadPhotoArt.Get();
+            timing.AppendLine("Photo pictures read, joined and halved: " + reading.Elapsed.TotalMilliseconds.ToString("0", CultureInfo.InvariantCulture) + " ms"
+                              + (art == null ? " (NOT READ: the photo look draws the drawn DualSense)" : "") + ".");
+            timing.AppendLine("Average ms per paint (after the first, which builds the kept layer), " + Environment.ProcessorCount + " logical processors."
+                              + " new / new-ghost: a paint at a new size; rough / rough-ghost: the same while a corner is dragged.");
+            foreach (var size in new[] { new Size(410, 245), new Size(480, 270), new Size(960, 540) })
                 foreach (var (name, family, paint) in PadLooks)
                 {
                     var moments = PadMoments(family);
@@ -394,8 +613,23 @@ namespace ForzaPaddock.App
                         // demo-1.3: like driving (both triggers part-way, the sticks pushed, one button down).
                         if (moment == "idle" || moment == "demo-1.3" || moment == "all-soft" || moment == "all-bloom" || moment == "ghost-1" || moment == "empty")
                             timing.Append("  ").Append(moment).Append(' ').Append(PadTiming(paint, size, v, c).ToString("0.00", CultureInfo.InvariantCulture)).Append(" ms");
+                    PadTimingMoving(timing, paint, size, family);
+                    if (family == Core.Pad.PadFamily.DualSense) PadTimingNewSizes(timing, paint, size, family);
                     timing.AppendLine();
                 }
+            // Both DualSense looks as big as a 1080p OBS canvas: timing only.
+            var big = new Size(1920, 1080);
+            foreach (var (name, family, paint) in PadLooks)
+            {
+                if (family != Core.Pad.PadFamily.DualSense) continue;
+                timing.Append(name).Append('-').Append(big.Width).Append('x').Append(big.Height).Append(':');
+                foreach (var (moment, v, c) in PadMoments(family))
+                    if (moment == "idle" || moment == "demo-1.3" || moment == "all-soft" || moment == "all-bloom" || moment == "ghost-1" || moment == "empty")
+                        timing.Append("  ").Append(moment).Append(' ').Append(PadTiming(paint, big, v, c).ToString("0.00", CultureInfo.InvariantCulture)).Append(" ms");
+                PadTimingMoving(timing, paint, big, family);
+                PadTimingNewSizes(timing, paint, big, family);
+                timing.AppendLine();
+            }
             PadMinimalPictures(folder, timing);
             File.WriteAllText(Path.Combine(folder, "timing.txt"), timing.ToString());
         }
@@ -535,6 +769,13 @@ namespace ForzaPaddock.App
             all.LeftY = 0.5f;
             all.RightX = 0.6f;
             all.RightY = -0.6f;
+            // Both triggers to the floor and the sticks at their corners, no button.
+            var full = rest;
+            full.LeftTrigger = full.RightTrigger = 1f;
+            full.LeftX = -1f;
+            full.LeftY = 1f;
+            full.RightX = 1f;
+            full.RightY = -1f;
             return new List<(string, Core.Pad.PadInputs, PadColours)>
             {
                 ("idle", rest, Colours(Core.Pad.PadGlow.Soft)),
@@ -546,6 +787,7 @@ namespace ForzaPaddock.App
                 ("all-neon", all, Colours(Core.Pad.PadGlow.Neon)),
                 ("all-bloom", all, Colours(Core.Pad.PadGlow.Bloom)),
                 ("all-lime", all, new PadColours(lime, lime, Core.Pad.PadGlow.Neon, false, "")),
+                ("full", full, Colours(Core.Pad.PadGlow.Soft)),
                 ("ghost-1", Core.Pad.PadDemo.Ghost(1.0), Colours(Core.Pad.PadGlow.Soft, ghost: true)),
                 ("ghost-5.3", Core.Pad.PadDemo.Ghost(5.3), Colours(Core.Pad.PadGlow.Soft, ghost: true)),
                 // The caption is the box's own text in the app; a fixed one is enough for the pictures.
@@ -612,6 +854,73 @@ namespace ForzaPaddock.App
             }
         }
 
+        /// <summary>
+        /// The same with the inputs changing at every paint, like a lap (the demo's fingers and the ghost's, 60 a
+        /// second): what the looks cost while the pedals and sticks move, nothing kept from the paint before.
+        /// </summary>
+        private static void PadTimingMoving(StringBuilder timing, PadPainter paint, Size size, Core.Pad.PadFamily family)
+        {
+            const int paints = 300;
+            using (var picture = new Bitmap(size.Width, size.Height, PixelFormat.Format32bppPArgb))
+            using (var g = Graphics.FromImage(picture))
+            {
+                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+                var r = new RectangleF(0f, 0f, size.Width, size.Height);
+                foreach (var ghost in new[] { false, true })
+                {
+                    var colours = new PadColours(Color.White, Color.White, Core.Pad.PadGlow.Soft, ghost, "");
+                    Core.Pad.PadInputs At(int i) => ghost ? Core.Pad.PadDemo.Ghost(i / 60.0) : Core.Pad.PadDemo.At(i / 60.0, family);
+                    g.Clear(Color.Transparent);
+                    paint(g, r, At(0), colours);
+                    var clock = System.Diagnostics.Stopwatch.StartNew();
+                    for (var i = 1; i <= paints; i++)
+                    {
+                        g.Clear(Color.Transparent);
+                        paint(g, r, At(i), colours);
+                    }
+                    timing.Append("  ").Append(ghost ? "ghost-moving " : "moving ").Append((clock.Elapsed.TotalMilliseconds / paints).ToString("0.00", CultureInfo.InvariantCulture)).Append(" ms");
+                }
+            }
+        }
+
+        /// <summary>
+        /// What a paint at a new size costs: the average of 12 paints, each a little bigger than the last (its
+        /// pictures and kept layer made each time), for the player's box and the ghost's, made properly and
+        /// roughly (as while a box's corner is dragged, <see cref="BoxPainter.Resizing"/>; the drawn looks do not
+        /// change with it).
+        /// </summary>
+        private static void PadTimingNewSizes(StringBuilder timing, PadPainter paint, Size size, Core.Pad.PadFamily family)
+        {
+            const int steps = 12;
+            var round = 0;
+            foreach (var rough in new[] { false, true })
+                foreach (var ghost in new[] { false, true })
+                {
+                    BoxPainter.Resizing = rough;
+                    var colours = new PadColours(Color.White, Color.White, Core.Pad.PadGlow.Soft, ghost, "");
+                    var v = ghost ? Core.Pad.PadDemo.Ghost(1.0) : Core.Pad.PadDemo.At(1.3, family);
+                    var total = 0.0;
+                    for (var i = 1; i <= steps; i++)
+                    {
+                        // Sizes never drawn before: each round 50 × 30 px apart, each step 2 × 1 px.
+                        var at = new Size(size.Width + 50 * round + 2 * i, size.Height + 30 * round + i);
+                        using (var picture = new Bitmap(at.Width, at.Height, PixelFormat.Format32bppPArgb))
+                        using (var g = Graphics.FromImage(picture))
+                        {
+                            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                            g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+                            var clock = System.Diagnostics.Stopwatch.StartNew();
+                            paint(g, new RectangleF(0f, 0f, at.Width, at.Height), v, colours);
+                            total += clock.Elapsed.TotalMilliseconds;
+                        }
+                    }
+                    round++;
+                    timing.Append("  ").Append(rough ? "rough" : "new").Append(ghost ? "-ghost " : " ").Append((total / steps).ToString("0.00", CultureInfo.InvariantCulture)).Append(" ms");
+                }
+            BoxPainter.Resizing = false;
+        }
+
         /// <summary>A moment for the Legacy extras and the Painel: a turbo car that cuts at 8,250 rpm (9,000 for the game), its curve learned.</summary>
         private static Core.Speedo.SpeedoReading Moment(float rpm, float kmh, int gear, float throttle, float brake, float boost, float latG, float longG,
                                                         bool abs = false, bool tc = false, int stab = 0, bool down = false, bool ghost = false)
@@ -661,6 +970,8 @@ namespace ForzaPaddock.App
                 With(plain, "mostradores: potência + G", d => { d.dialTop = "Power"; d.dialBottom = "GForce"; }),
                 With(plain, "só turbo embaixo", d => { d.dialBottom = "Boost"; }),
                 With(plain, "TC e STAB no anel, pedais, setas", d => { d.ringChips = true; d.showPedals = true; d.gearChevrons = true; d.showTc = true; d.showAbs = true; }),
+                // The ring with the STAB light off (the owner, 2026-12-13): its place stays empty.
+                With(plain, "anel com a Luz STAB desligada", d => { d.ringChips = true; d.showTc = true; d.showAbs = true; d.showStability = false; }),
             };
             const int tile = 420;
             var rows = new List<(Core.Speedo.SpeedoDesign design, string name, Core.Speedo.SpeedoReading reading)>();
@@ -1474,6 +1785,8 @@ namespace ForzaPaddock.App
                 // The Inputs tab with each of its three boxes chosen (main-commands-inputs.png, -pad, -ghostpad).
                 form.RenderCommandsBoxes(folder);
                 SpeedoArranging(form, folder);
+                // More than one speedometer (2026-12-13): the tab with the second one picked.
+                form.RenderSpeedoSlots(folder);
                 if (File.Exists(news)) form.RenderNewsOpen(folder);
                 var laps = form.Laps.List();
                 using (var clean = Ui.LapCleanup.Make(laps, form.GhostFiles(), out _)) ShootDialog(clean, Path.Combine(folder, "laps-clean.png"));

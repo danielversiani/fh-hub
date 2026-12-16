@@ -40,16 +40,17 @@ namespace ForzaPaddock.App.Overlay
 
         /// <summary>
         /// The two drawn controllers (the owner, 2026-12-12: "o que eu já uso, do dual-sense ... e vamos fazer um
-        /// igual, pro xbox"): the behaviour of the HTML overlay he used before, his own file (none of it ships) (triggers that tilt back and light
+        /// igual, pro xbox"): the behaviour of the HTML overlay he used before, his own file (the drawn looks use none
+        /// of its pictures; the photo look, BoxPainter.PadPhoto.cs, ships his pictures from it) (triggers that tilt back and light
         /// up with a segmented pressure arc beside each, bumpers pushed in, face buttons with their symbols
         /// glowing, sticks that move, tilt and get a halo, three glow styles, a darkened controller with no
         /// input), on controllers drawn here with paths: no photo, no logo, no brand text. Each look is laid out
         /// in units of a 1000-wide controller. What never moves (shadow, body, buttons at rest, the arcs'
         /// tracks) is kept as one picture per size (<see cref="DrawKept"/>, like the speedometer's Painel); each
         /// frame draws only the triggers, bumpers, sticks and what is lit. Nested so its names stay apart from
-        /// the other boxes'.
+        /// the other boxes'. Partial: the photo DualSense (BoxPainter.PadPhoto.cs) shares its lit parts and glows.
         /// </summary>
-        private static class PadArt
+        private static partial class PadArt
         {
             private const float W = 1000f;
 
@@ -110,6 +111,11 @@ namespace ForzaPaddock.App.Overlay
             {
                 public string Name = "";
                 public bool IsXbox;
+                /// <summary>
+                /// The photo DualSense (BoxPainter.PadPhoto.cs): only its lit parts are paths here, the rest are the
+                /// owner's pictures; the PS button glows with no fill and the lit parts have no dark edge, like his HTML.
+                /// </summary>
+                public bool Photo;
                 /// <summary>What is drawn: the controller, the arcs above it and the shadow under it.</summary>
                 public RectangleF Bounds;
                 public GraphicsPath Body = new GraphicsPath();
@@ -526,7 +532,9 @@ namespace ForzaPaddock.App.Overlay
                     if (part == PartBumperRight) g.MultiplyTransform(Mirror);
                     if (part >= PartBumperLeft) g.TranslateTransform(0f, sh.BumperPress);
                     // On the white DualSense a white press would melt into the body: a thin dark edge keeps the part's shape.
-                    Lit(g, path, colour, 1f, style, s, small, part >= PartBumperLeft ? 0.7f : 0.72f, edge: !sh.IsXbox && part < PartBumperLeft);
+                    // The photo's lit parts sit on its dark buttons, as in the owner's HTML, and its PS button only glows.
+                    var fill = sh.Photo && part == PartGuide ? 0f : part >= PartBumperLeft ? 0.7f : 0.72f;
+                    Lit(g, path, colour, 1f, style, s, small, fill, edge: !sh.IsXbox && !sh.Photo && part < PartBumperLeft);
                     if (part >= PartFace && part < PartTouchpad) Symbol(g, sh, part - PartFace, lit: true, s);
                 }
                 return new Sprite(picture, x, y);
@@ -884,8 +892,14 @@ namespace ForzaPaddock.App.Overlay
             /// <summary>The ghost's marks: a rim in the ghost's colour (the radar's, ADR-0029) and a small ghost tag above.</summary>
             private static void GhostMarks(Graphics g, Shape sh, float s)
             {
+                using (var pen = new Pen(Color.FromArgb(170, GhostColour), Math.Max(3f, 1.4f / s)) { LineJoin = LineJoin.Round }) g.DrawPath(pen, sh.Body);
+                GhostTag(g, sh, s);
+            }
+
+            /// <summary>The small ghost tag above the controller, in the ghost's colour.</summary>
+            private static void GhostTag(Graphics g, Shape sh, float s)
+            {
                 var colour = GhostColour;
-                using (var pen = new Pen(Color.FromArgb(170, colour), Math.Max(3f, 1.4f / s)) { LineJoin = LineJoin.Round }) g.DrawPath(pen, sh.Body);
                 using (var tag = Pill(sh.Tag.X, sh.Tag.Y, 92f, 46f, 0f))
                 {
                     using (var b = new SolidBrush(Color.FromArgb(185, 12, 13, 16))) g.FillPath(b, tag);

@@ -1,8 +1,8 @@
 # 0036. Criar uma aba de treino, com avisos em áudio, dicas da pista e recordes
 
-- **Status:** Aceita em parte (o dono respondeu item a item em 2026-12-12; o que ele não respondeu continua como sugestão)
-- **Data:** 2026-12-12 (a proposta e as respostas do dono, no mesmo dia)
-- **Relacionada a:** [ADR-0025](0025-app-de-overlays-no-jogo.md) (o app, as voltas gravadas, as importadas e o OBS; o item 2 já trazia o "coach por voz" como ideia a polir), [ADR-0029](0029-fantasma-minimapa-e-setores.md) (o fantasma, os setores e as cores reservadas), [ADR-0031](0031-secao-de-setores-e-fantasmas.md) (Proposta; sugere o nome "Treino" para outra aba), [ADR-0026](0026-gatilhos-e-vibracao-do-dualsense.md), [ADR-0028](0028-vibracao-do-controle-xbox.md), [ADR-0034](0034-vibracao-xbox-pelo-relatorio-do-controle.md) e [ADR-0035](0035-ajustes-da-vibracao-xbox-pedidos-pelo-dono.md) (os controles, que já avisam a troca de marcha), [ADR-0030](0030-overlay-de-proximas-corridas.md) (a caixa que sabe a rota e as voltas antes da largada), [ADR-0021](0021-pistas-pela-telemetria.md) (a rota reconhecida pelo formato; o nome dela dá o piso), [ADR-0016](0016-fontes-publicas-com-opcao-de-saida.md) e [ADR-0024](0024-secao-de-guias-para-iniciantes.md) (quem escreve textos, e com que regras).
+- **Status:** Aceita (o dono respondeu item a item em 2026-12-12 e às três perguntas em 2026-12-13; o que está marcado como sugestão continua sugestão)
+- **Data:** 2026-12-12 (a proposta e as respostas do dono, no mesmo dia); 2026-12-13 (as respostas às três perguntas)
+- **Relacionada a:** [ADR-0025](0025-app-de-overlays-no-jogo.md) (o app, as voltas gravadas, as importadas e o OBS; o item 2 já trazia o "coach por voz" como ideia a polir), [ADR-0029](0029-fantasma-minimapa-e-setores.md) (o fantasma, os setores e as cores reservadas), [ADR-0031](0031-secao-de-setores-e-fantasmas.md) (Proposta; a aba de setores dele entra nesta parte como "Setores", decisão do dono de 2026-12-13), [ADR-0026](0026-gatilhos-e-vibracao-do-dualsense.md), [ADR-0028](0028-vibracao-do-controle-xbox.md), [ADR-0034](0034-vibracao-xbox-pelo-relatorio-do-controle.md) e [ADR-0035](0035-ajustes-da-vibracao-xbox-pedidos-pelo-dono.md) (os controles, que já avisam a troca de marcha), [ADR-0030](0030-overlay-de-proximas-corridas.md) (a caixa que sabe a rota e as voltas antes da largada), [ADR-0021](0021-pistas-pela-telemetria.md) (a rota reconhecida pelo formato; o nome dela dá o piso), [ADR-0016](0016-fontes-publicas-com-opcao-de-saida.md) e [ADR-0024](0024-secao-de-guias-para-iniciantes.md) (quem escreve textos, e com que regras).
 
 ## Contexto
 
@@ -123,19 +123,30 @@ O dono respondeu a cada linha da proposta, como ela foi resumida para ele. Cada 
 10. **Pedido novo: a comemoração de recorde.**
     > Um overlay bonitinho com uma animação simples, mas interessante que aparece ao final de uma corrida ou evento quando vc bate um recorde de tempo naquela pista com aquele carro, ou quando bate o tempo daquela pista com qualquer carro, etc.
 
-**O que ele não respondeu:** o nome e o lugar da aba (e o choque com o "Treino" do ADR-0031), se a voz do Windows entra já na primeira etapa, e se a voz curva a curva começa desligada. Isso continua como sugestão; as duas primeiras viraram as perguntas 1 e 2.
+**O que ele não respondeu:** o nome e o lugar da aba (e o choque com o "Treino" do ADR-0031), se a voz do Windows entra já na primeira etapa, e se a voz curva a curva começa desligada. As duas primeiras viraram as perguntas 1 e 2, respondidas em 2026-12-13 (abaixo); a voz curva a curva continua como sugestão.
+
+## Respostas às perguntas (2026-12-13)
+
+O agente fez três perguntas ao dono (as antigas perguntas 1 a 3 deste ADR). As respostas, exatas, ao lado do que cada uma responde:
+
+1. **Nome e lugar.** A pergunta: uma parte nova "Treino" no menu, com as abas Avisos, Fantasma, Dicas da pista, Recordes e Resumo; a ideia é juntar com o [ADR-0031](0031-secao-de-setores-e-fantasmas.md) e pôr os setores dele como mais uma aba ("Setores") dentro de Treino.
+   > beleza, por enquanto pode ser
+2. **A voz do Windows.** A pergunta: a voz entra já na primeira etapa, junto com os bipes, ou só depois, com as dicas da pista (sugestão do agente: depois).
+   > pode ser a voz do windows inicialmente pra testar e depois qq coisa mudamos
+3. **Quais recordes contam e quais comemoram.** A pergunta trazia a contagem nas voltas dele: o recorde do carro na pista caiu 217 vezes em 14 dias (uns 15 por dia jogado), o da pista com qualquer carro 112 vezes (uns 8 por dia); a sugestão do agente era comemorar só o da pista com qualquer carro e o da classe, com o do carro como opção.
+   > Tudo bem, no início vai ter um monte mesmo, depois vai ficando mais estável. A pessoa vai poder ligar e desligar essas comemorações.
 
 ## Decisão
 
 O que vem do dono está marcado com **(dono)**; o resto é sugestão do agente.
 
-1. **Onde fica.** Uma aba de treino **(dono)**, com a lista de recordes dentro dela **(dono)**. O nome e o lugar ainda são do dono (pergunta 1). Sugestão: uma parte nova, **"Treino"**, no menu da esquerda, logo depois de LABS, com cinco abas embaixo:
+1. **Onde fica.** Uma aba de treino **(dono)**, com a lista de recordes dentro dela **(dono)**. **Uma parte nova, "Treino", no menu da esquerda, com cinco abas embaixo (dono, 2026-12-13: _"beleza, por enquanto pode ser"_).** O lugar no menu, logo depois de LABS, é sugestão:
    - **Avisos:** os avisos de pedal e os ajustes gerais;
    - **Fantasma:** os avisos que comparam com o fantasma (o tom do setor e a contagem até a frenagem);
    - **Dicas da pista:** as dicas aprendidas do fantasma e, quando o LABS do site tiver, as de cada pista;
    - **Recordes:** a lista de recordes quebrados (item 8);
    - **Resumo:** o que aconteceu em cada volta.
-   - Se o dono aprovar o [ADR-0031](0031-secao-de-setores-e-fantasmas.md), a aba de setores e consistência dele pode entrar aqui como **"Setores"**, e "Treino" vira o nome da parte inteira. O nome e a junção são do dono.
+   - **A aba de setores e consistência do [ADR-0031](0031-secao-de-setores-e-fantasmas.md) entra aqui como "Setores" (dono, 2026-12-13),** e "Treino" é o nome da parte inteira. Com isso ela sai do LABS, onde o ADR-0031 a punha. O resto do ADR-0031 continua Proposta.
    - O modo treino começa **desligado**. Um atalho de teclado liga e desliga os avisos a qualquer momento, como o ADR-0025 já previa para a narração.
    - A lista de recordes e a caixa de comemoração não dependem do modo treino: a lista se preenche sempre, e a caixa é uma caixa como as outras.
 
@@ -184,7 +195,7 @@ O que vem do dono está marcado com **(dono)**; o resto é sugestão do agente.
    - **"Quanto o app fala":** **Só o essencial** (o padrão: o freio, o acelerador e o tom do setor), **Normal** (os quatro) e **Tudo** (com a segunda leva, quando existir). Mexer num aviso vira "Personalizado".
    - **Antes de ligar no jogo,** o agente passa as 4 gravações do dono pelos avisos, fora do repositório, e conta quantos tocam por minuto. A meta no padrão é **1 por minuto ou menos** para um piloto experiente. Todos os números deste item são pontos de partida, a ajustar com essa contagem e com o teste do dono.
 
-6. **Como os sons tocam.** O dono aprovou o básico **(dono: "beleza")**: os sons que vêm no app são gerados por ele, sem sons de terceiros; o jogador pode escolher um arquivo seu; as dicas podem usar a voz do Windows; o som sai na saída padrão do Windows, que chega ao tablet, com a opção de outro aparelho para deixar os avisos fora da live. Os detalhes abaixo são sugestão; quando a voz entra é a pergunta 2.
+6. **Como os sons tocam.** O dono aprovou o básico **(dono: "beleza")**: os sons que vêm no app são gerados por ele, sem sons de terceiros; o jogador pode escolher um arquivo seu; as dicas podem usar a voz do Windows; o som sai na saída padrão do Windows, que chega ao tablet, com a opção de outro aparelho para deixar os avisos fora da live. **A voz do Windows entra já na etapa 0, para testar (dono, 2026-12-13: _"pode ser a voz do windows inicialmente pra testar e depois qq coisa mudamos"_).** Os detalhes abaixo são sugestão.
    - **Um tocador só para o app.** A mistura e a geração dos sons ficam no núcleo do app, testadas sem placa de som. A saída usa o caminho de áudio do próprio Windows (WASAPI, em modo compartilhado: o som se mistura com o do jogo), com o código que o app já usa no DualSense. Nenhuma biblioteca nova.
    - **A saída padrão é "Saída padrão do Windows" (dono)** e segue as trocas do Windows. É o que chega ao tablet no streaming do dono, e é o que entra numa live que grava o som do PC.
    - **Opção: outro aparelho (dono),** por exemplo um fone, para deixar os avisos fora da live. Se ele sumir, o app volta para a saída padrão e avisa na aba. O texto da aba explica isso sem citar programas, mais ou menos assim: *"Se você transmite ou grava, os avisos podem ir junto com o som do PC. Para deixá-los de fora, escolha outra saída aqui ou capture só o som do jogo no programa de transmissão. Para jogar pelo celular ou tablet, deixe na saída padrão."*
@@ -236,7 +247,8 @@ O que vem do dono está marcado com **(dono)**; o resto é sugestão do agente.
      - **o carro na rota (dono: "por carro/pista").** Sugestão: o carro na mesma classe, como o delta já faz; o mesmo carro na A e na S1 conta separado;
      - **a rota com qualquer carro (dono: "com qualquer carro");**
      - **a classe na rota** (sugestão: é o "etc." do dono);
-     - quais aparecem no padrão é a pergunta 3;
+     - **no padrão, os do carro na rota e da rota com qualquer carro aparecem na lista e na comemoração (dono, 2026-12-13),** mesmo caindo muitas vezes no começo: _"Tudo bem, no início vai ter um monte mesmo, depois vai ficando mais estável."_ O da classe na rota também aparece (sugestão);
+     - **cada tipo de comemoração liga e desliga (dono: _"A pessoa vai poder ligar e desligar essas comemorações."_).** Sugestão: um botão por tipo (Carro, Classe, Qualquer carro) nas opções da caixa de comemoração; a lista mostra sempre os três, com o filtro por tipo;
      - "mesma rota" segue a regra do delta: mesma largada (até 30 m), o mesmo caminho a 1/4, 1/2 e 3/4, e o mesmo tamanho (até 3% de diferença).
    - **Não contam:**
      - **volta ou prova com rewind.** A marca de rewind que o app já tem passa a ir para o arquivo da volta (campo novo). As voltas gravadas antes não têm a marca e contam como estão. Se a referência do delta também deve deixar de aceitar voltas com rewind é outra conversa, fora deste ADR;
@@ -248,7 +260,7 @@ O que vem do dono está marcado com **(dono)**; o resto é sugestão do agente.
      - um arquivo pequeno do app, `records.json`, na pasta do app no PC, escrito quando uma volta ou prova termina, com o tempo anterior (que hoje se perde quando a referência cai);
      - na primeira vez, a lista é montada com as voltas já guardadas, pelos nomes dos arquivos, e a rota sai do formato, como na lista de voltas. Limites: as voltas que o jogador apagou não entram, e as antigas não dizem se tiveram rewind.
 
-9. **Comemoração de recorde (pedido do dono).** Uma caixa sobre o jogo (um overlay *"bonitinho"*, com *"uma animação simples, mas interessante"*), que aparece **no fim da corrida ou do evento** quando um recorde caiu nele **(dono)**: o do carro na rota e o da rota com qualquer carro **(dono)**; o da classe na rota (sugestão, o "etc." do dono; pergunta 3).
+9. **Comemoração de recorde (pedido do dono).** Uma caixa sobre o jogo (um overlay *"bonitinho"*, com *"uma animação simples, mas interessante"*), que aparece **no fim da corrida ou do evento** quando um recorde caiu nele **(dono)**: o do carro na rota e o da rota com qualquer carro **(dono)**; o da classe na rota (sugestão, o "etc." do dono). Cada tipo liga e desliga **(dono, 2026-12-13)**, como no item 8.
    - **O que mostra (sugestão):** o tipo de recorde, a rota, o carro, o tempo novo, o anterior e o ganho. Se mais de um caiu no mesmo evento, uma placa só, com o maior (qualquer carro, depois classe, depois carro), e os outros numa linha pequena embaixo.
    - **O visual:** antes de construir, uma rodada de mockups com o dono, como no velocímetro e na barra de delta (sugestão). Três ideias para essa rodada:
      - **A. Placa com brilho:** a placa entra de lado em 0,2 s, uma faixa de luz passa por ela uma vez, o tempo conta do recorde antigo até o novo em menos de 1 s, e o ganho aparece por último;
@@ -265,7 +277,7 @@ O que vem do dono está marcado com **(dono)**; o resto é sugestão do agente.
    - **Nunca aparece (sugestão):** no mundo aberto (lá não há volta cronometrada); por uma volta com rewind; por uma volta em que o app entrou no meio ou uma prova que não chegou ao fim; na primeira vez de um carro numa rota; por uma volta de outro jogador; e no "Testar sem o jogo", onde só o botão de teste a mostra.
    - **Som (sugestão):** opcional, desligado no começo, pelo mesmo tocador dos avisos (item 6), com o som que o jogador escolher.
    - **Como as outras caixas (sugestão):** fica num preset, muda de lugar e de tamanho, tem "Testar" com tempos inventados e vai para o OBS.
-   - **Quantas vezes apareceria:** nas voltas do dono, a melhor do carro na rota caiu em 217 combinações de dia, carro e rota em 14 dias (uns 15 por dia jogado); a da rota com qualquer carro, 112 vezes. Se isso é demais para uma comemoração entra na pergunta 3.
+   - **Quantas vezes apareceria:** nas voltas do dono, a melhor do carro na rota caiu em 217 combinações de dia, carro e rota em 14 dias (uns 15 por dia jogado); a da rota com qualquer carro, 112 vezes. O dono achou normal (2026-12-13): _"Tudo bem, no início vai ter um monte mesmo, depois vai ficando mais estável."_
 
 10. **Os ajustes da aba Avisos** (sugestão), no estilo da página Controle, com "Testar ao mudar" e um "i" em cada opção:
     - **em cima:**
@@ -366,7 +378,7 @@ O que vem do dono está marcado com **(dono)**; o resto é sugestão do agente.
 
 Cada etapa começa só com o OK do dono e termina com o teste dele no jogo.
 
-0. **Som, aba e recordes, sem risco no jogo:** a saída e o volume, os sons do app, o WAV do jogador e os botões "Testar" (a voz, conforme a pergunta 2); o esqueleto da aba; a lista de recordes, montada das voltas guardadas e, dali em diante, do arquivo de recordes; a marca de rewind nos arquivos das voltas novas. O dono ouve, escolhe os sons, confere se a live e o tablet pegam os sons, se o jogo perde quadros e se a lista bate com o que ele lembra.
+0. **Som, aba e recordes, sem risco no jogo:** a saída e o volume, os sons do app, o WAV do jogador e os botões "Testar", com a voz do Windows já nesta etapa, para testar (dono, 2026-12-13); o esqueleto da aba; a lista de recordes, montada das voltas guardadas e, dali em diante, do arquivo de recordes; a marca de rewind nos arquivos das voltas novas. O dono ouve, escolhe os sons, confere se a live e o tablet pegam os sons, se o jogo perde quadros e se a lista bate com o que ele lembra.
 1. **O aviso do freio,** nos dois modos, com os ajustes, as regras contra a falação e o atalho. Antes, a contagem por minuto nas gravações do dono.
 2. **O aviso do acelerador,** com o limite ajustável.
 3. **A comemoração de recorde,** depois de uma rodada de mockups com o dono para escolher o visual.
@@ -379,8 +391,33 @@ Cada etapa começa só com o OK do dono e termina com o teste dele no jogo.
 
 Em cada etapa, no mesmo PR: `docs/ARCHITECTURE.md` (§4.1), `app/README.md`, `docs/PRODUCT.md` (§5.7, onde hoje está "Um coach por voz é uma ideia a polir"), `CHANGELOG.md` e os textos do app em português e em inglês.
 
+## Atualizações
+
+- **2026-12-13: etapa 0 construída** (pedido do dono: _"E pode também começar a primeira etapa da aba de treino"_). Não foi vista nem ouvida no jogo; o teste do dono fecha a etapa (seção Etapas). Detalhes em `app/README.md`, "Treino".
+  - **O que entrou:**
+    - **a parte Treino no menu,** logo depois de LABS, com as abas Avisos, Fantasma, Dicas da pista, Recordes, Resumo e Setores. Fantasma, Dicas da pista, Resumo e Setores dizem só o que vem em cada uma;
+    - **Avisos:** a saída de som (a padrão do Windows, que acompanha as trocas, ou outro aparelho, com a volta à padrão e o aviso na aba), o volume geral, os nove sons do app com altura e volume, os WAV do jogador, a voz do Windows (dono, 2026-12-13) e um botão de teste em cada um. Nada toca durante a volta ainda;
+    - **Recordes:** a lista do item 8, montada das voltas guardadas na primeira vez e, dali em diante, de cada volta que termina, guardada em `records.json`;
+    - **a marca de rewind** nos arquivos das voltas novas (`Rewound`), que o visualizador 3D lê sem mudança.
+  - **Na cópia das voltas do dono** (1.074 voltas e provas de 2026-11-27 a 2026-12-12, 54 rotas, 48 delas com o nome pelo formato): 361 primeiras vezes, 442 voltas que quebraram recorde (do carro 386, da classe 143, de qualquer carro 112), 278 linhas na lista (132 delas juntando voltas do mesmo evento), todas de voltas sem a marca de rewind. Os números do Contexto (1.058 voltas, 49 rotas, 348 primeiras vezes) foram contados antes e de outro jeito (pelos nomes dos arquivos); a montagem agora acha a rota pelo formato, com a regra do delta. Os três tipos de recorde deram os mesmos números.
+  - **Sugestões do agente nesta etapa, a confirmar com o dono:**
+    - **os sons:** as formas, as alturas (660, 880 e 1.320 Hz como base) e as durações de cada um (bipe 0,09 s, bipe duplo 0,19 s, grave 0,22 s, sobe e desce uma quinta em 0,2 s, até 1,5 vez a altura, clique 0,03 s, sino 0,9 s, arpejo 0,32 s, contagem com meio segundo entre os toques), sugestão do agente, a confirmar com o dono;
+    - **os volumes:** 80% de início (a voz, 90%), com o controle deslizante ao quadrado, para o meio do curso soar como meio volume, sugestão do agente, a confirmar com o dono;
+    - **a mistura:** até 8 sons ao mesmo tempo (o mais velho sai), a voz a 35% durante um bipe e uma frase nova trocando a anterior em 10 ms, sugestão do agente, a confirmar com o dono;
+    - **o mesmo pico para toda frase da voz,** porque as vozes do Windows saem em níveis bem diferentes; e as 16 últimas frases guardadas, sugestão do agente, a confirmar com o dono;
+    - **"Automática"** escolhe a primeira voz na língua do app (pt-BR ou en-US antes das outras variantes); sem ela, toca um bipe e a aba diz como instalar, sugestão do agente, a confirmar com o dono;
+    - **os sons do jogador:** até 8, cortados em 5 s depois de tirar o silêncio do começo, guardados como cópia em `sounds\`, sugestão do agente, a confirmar com o dono;
+    - **o som abre só quando algo toca e fecha 8 s depois,** porque ainda não há modo treino para mantê-lo aberto (item 6), e a saída padrão é conferida a cada 1 s enquanto ele está aberto; se a saída aberta some no meio de um som, o som espera e toca na saída que houver (três vezes seguidas logo ao abrir viram erro), sugestão do agente, a confirmar com o dono;
+    - **um WAV do jogador em float** com amostras que não são número (NaN, infinito) tem essas amostras trocadas por silêncio, e um som acima do máximo é baixado inteiro até o máximo, sugestão do agente, a confirmar com o dono;
+    - **"Testar ao mudar"** ligado de início, sugestão do agente, a confirmar com o dono;
+    - **na lista de recordes:** 30 s entre o fim de uma volta e o começo da outra como o limite de um mesmo evento; as voltas não gravadas também entram; a montagem pelas voltas guardadas para enquanto o jogo está na frente; um `records.json` danificado é guardado ao lado, nunca apagado, e um de uma versão mais nova do app nunca é regravado; se a pasta das voltas não pode ser lida, ou o `records.json` não pode ser lido nem guardado ao lado, a lista segue na tela sem ser gravada naquela sessão, e a aba diz por quê; um `records.json` que sumiu no meio de uma gravação é lido da cópia `records.json.tmp`; os filtros por tipo, rota e carro, sugestão do agente, a confirmar com o dono;
+    - **a primeira volta de um carro numa rota** só marca o tempo do carro: o recorde da classe e o de qualquer carro ainda podem cair nela, quando já há um tempo dessa classe ou de outro carro na rota. Os itens 8 ("Não contam") e 9 ("Nunca aparece") falam só da primeira vez de um carro numa rota, sem essa diferença; esta leitura é sugestão do agente, a confirmar com o dono. A outra leitura (nada cai na primeira volta de um carro numa rota) é uma linha no `RecordBook`;
+    - **os ícones das abas** e a altura mínima da janela (de 600 para 620, para caber a oitava seção do menu), sugestão do agente, a confirmar com o dono.
+  - **Volta desfeita por um rewind para trás da linha:** some da lista na hora. Quando o jogador cruza a linha de novo, a volta é dada outra vez, marcada com rewind, e não conta (não vira linha nem marca tempo). Se ela estava sendo gravada, o arquivo da primeira passagem é gravado de novo com a marca, e o `records.json` guarda que ela já foi lida, para ela não voltar na abertura seguinte do app (corrigido no mesmo dia: antes, uma volta desfeita sem outra volta depois voltava à lista na abertura seguinte, e uma lista montada de novo a contava como limpa). **Limite que sobra:** se o arquivo não puder ser gravado de novo na hora (outro programa com ele aberto), ele fica sem a marca, e só uma lista montada de novo do zero o contaria.
+  - **As voltas dos colaboradores** guardam a marca de rewind no site também (`worker/collab.ts`), depois que o Worker for publicado de novo.
+  - **Não verificado:** nada foi ouvido no jogo, na live ou no tablet; a troca da saída padrão e a volta à padrão não rodaram num aparelho de verdade; a aba não foi vista (o `--preview` abre a janela e não foi rodado); o peso no jogo e o atraso do som não foram medidos. Os sons e as vozes foram conferidos em WAV pelo `--preview-sounds`, sem tocar.
+- **2026-12-15: voltas com batida fora dos recordes** (sugestão do agente, a confirmar com o dono, junto com o "!" das batidas na caixa de tempos, [ADR-0025](0025-app-de-overlays-no-jogo.md), atualização de 2026-12-15). Uma volta ou prova com uma batida Média ou Forte, estimada pela telemetria (o Data Out não tem campo de batida), não conta para os recordes e não marca tempo a bater, como as voltas sujas do jogo e como o rewind do item 8. A régua é sempre a Média, qualquer que seja a opção da caixa de tempos. O arquivo da volta guarda o tamanho (`Hit`, de 0 a 3); as voltas gravadas antes não dizem e contam como estão. Não verificado no jogo.
+
 ## Perguntas para o dono
 
-1. **Nome e lugar:** uma parte nova "Treino" no menu, com as abas Avisos, Fantasma, Dicas da pista, Recordes e Resumo, e a aba de setores do ADR-0031 entrando nela como "Setores"? Ou prefere outro nome para uma das duas, já que o ADR-0031 também sugere "Treino"?
-2. **A voz do Windows:** entra já na etapa 0, junto com os sons, ou só os tons no começo e a voz junto com as dicas?
-3. **Quais recordes contam no padrão:** o carro na rota e a rota com qualquer carro são pedidos seus; a classe na rota é sugestão. Os três entram na lista? E na comemoração? Nas suas voltas, a do carro cairia umas 15 vezes por dia jogado; a da rota com qualquer carro, bem menos.
+Nenhuma em aberto: as três perguntas de 2026-12-12 foram respondidas em 2026-12-13 (veja [Respostas às perguntas](#respostas-às-perguntas-2026-12-13)). Para depois: o visual da comemoração, numa rodada de mockups antes da etapa 3, e o OK do dono para começar cada etapa.

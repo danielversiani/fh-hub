@@ -35,14 +35,17 @@ namespace ForzaPaddock.Core.Speedo
         Panel,
     }
 
-    /// <summary>How the shift lights are laid out. Only Legacy offers the crown and the straight bar.</summary>
+    /// <summary>
+    /// How the shift lights are laid out. Legacy's crown and straight bar were its own until 2026-12-15; since then every
+    /// model offers them (the owner: "Deixar o \"legacy extras\" disponível pra qualquer velocimetro").
+    /// </summary>
     public enum SpeedoLightShape
     {
         /// <summary>A row of round lights inside the gauge.</summary>
         Row,
-        /// <summary>An arc of lights over the dial, centred on 12 o'clock.</summary>
+        /// <summary>An arc of lights over the dial, centred on 12 o'clock (on the models without a round dial, a gentle arc in the lights' place).</summary>
         Crown,
-        /// <summary>A straight bar of slanted lights over the dial.</summary>
+        /// <summary>A straight bar of slanted lights over the dial (on the other models, in the lights' place).</summary>
         Straight,
     }
 
@@ -55,7 +58,7 @@ namespace ForzaPaddock.Core.Speedo
         Design,
     }
 
-    /// <summary>A small dial beside Legacy's (the owner's request of 2026-12-07).</summary>
+    /// <summary>A small dial beside the speedometer (Legacy's, the owner's request of 2026-12-07; every model's since 2026-12-15).</summary>
     public enum SpeedoSatellite
     {
         None,
@@ -216,19 +219,33 @@ namespace ForzaPaddock.Core.Speedo
         [DataMember(Order = 94)] public bool showGhost = true;
 
         // The shift lights' look and Legacy's extras (the owner's request of 2026-12-07: "lightbar" and the
-        // features of the other models, every piece the player's choice).
-        /// <summary>A row inside the gauge; on Legacy also a crown over the dial or a straight bar.</summary>
+        // features of the other models, every piece the player's choice). Legacy's own until 2026-12-15, every
+        // model's since (the owner: "Deixar o \"legacy extras\" disponível pra qualquer velocimetro"); each model
+        // keeps its look until the player turns one on.
+        /// <summary>The model's own lights (a row), a crown of lights or a straight bar of slanted lights.</summary>
         [DataMember(Order = 95)] public string lightShape = nameof(SpeedoLightShape.Row);
         [DataMember(Order = 96)] public string lightColours = nameof(SpeedoLightColours.Classic);
         /// <summary>The lights come on from both ends toward the middle, not from the left.</summary>
         [DataMember(Order = 97)] public bool lightsFromEnds;
-        /// <summary>Legacy: the small dial on the upper left and the one on the lower left.</summary>
+        /// <summary>The small dial on the upper left and the one on the lower left (beside the others on the wide models, over the Column).</summary>
         [DataMember(Order = 98)] public string dialTop = nameof(SpeedoSatellite.None);
         [DataMember(Order = 99)] public string dialBottom = nameof(SpeedoSatellite.None);
-        /// <summary>Legacy: TC and STAB as two more pieces of the ring around LC and ABS.</summary>
+        /// <summary>
+        /// Legacy: TC and STAB as two more pieces of the ring around LC and ABS. The other models: their TC, ABS and STAB
+        /// lights as pieces of a ring, in Legacy's look, where their lights are.
+        /// </summary>
         [DataMember(Order = 100)] public bool ringChips;
-        /// <summary>Legacy: an up and a down chevron by the gear's ring.</summary>
+        /// <summary>An up and a down chevron by the gear (Legacy's ring; inside the other models' gear box, or by their ring).</summary>
         [DataMember(Order = 101)] public bool gearChevrons;
+        /// <summary>
+        /// Written by every save since the extras are every model's (2026-12-15). Before, the editor hid them on the
+        /// other models but kept their values when the model changed, so a design made from a Legacy style and turned
+        /// into another model may carry a crown, small dials or chevrons it never showed: a file without this mark
+        /// drops them on a model other than Legacy, so it looks as it did (<see cref="ExtrasEverywhere"/>). An older
+        /// app skips it.
+        /// </summary>
+        [DataMember(Name = "extrasEverywhere", Order = 107)]
+        private bool _extrasEverywhere = true;
 
         // Where the player put each piece (the owner's request of 2026-12-08, SpeedoParts.cs).
         /// <summary>The pieces moved, resized or hidden; empty = the model's own arrangement.</summary>
@@ -260,18 +277,47 @@ namespace ForzaPaddock.Core.Speedo
                 field.SetValue(this, field.GetValue(fresh));
             // A file without even the old option (hand-written) shows both lights.
             _assistsBeforeSplit = true;
+            // A file without the mark was saved when only Legacy had the extras.
+            _extrasEverywhere = false;
+        }
+
+        /// <summary>
+        /// What an older file needs once read (the reader allows one such step per type): <see cref="SplitAssists"/>
+        /// and <see cref="ExtrasEverywhere"/>.
+        /// </summary>
+        [OnDeserialized]
+        private void AfterReading(StreamingContext context)
+        {
+            SplitAssists();
+            ExtrasEverywhere();
         }
 
         /// <summary>
         /// A design saved before TC and ABS had options of their own has neither: both follow the old one. One saved
         /// since wrote the old one as "either on", so this changes nothing.
         /// </summary>
-        [OnDeserialized]
-        private void SplitAssists(StreamingContext context)
+        private void SplitAssists()
         {
             if (_assistsBeforeSplit) return;
             showTc = false;
             showAbs = false;
+        }
+
+        /// <summary>
+        /// A design saved when only Legacy had the extras: on another model they never showed, so they go (the review of
+        /// 2026-12-15). Legacy keeps them, and every save from now on writes the mark.
+        /// </summary>
+        private void ExtrasEverywhere()
+        {
+            if (!_extrasEverywhere && Layout != SpeedoLayout.Legacy)
+            {
+                lightShape = nameof(SpeedoLightShape.Row);
+                dialTop = nameof(SpeedoSatellite.None);
+                dialBottom = nameof(SpeedoSatellite.None);
+                ringChips = false;
+                gearChevrons = false;
+            }
+            _extrasEverywhere = true;
         }
 
         public SpeedoLayout Layout { get => Parse(layout, SpeedoLayout.Dial); set => layout = value.ToString(); }
@@ -292,8 +338,23 @@ namespace ForzaPaddock.Core.Speedo
         /// </summary>
         public float Aspect => places.Count > 0 && placesAspect > 0f ? placesAspect : NaturalAspect;
 
-        /// <summary>Height over width of each layout as it comes, with what is turned on.</summary>
+        /// <summary>
+        /// Height over width of each layout as it comes, with what is turned on: the small dials beside a model other
+        /// than Legacy make room for themselves (<see cref="Satellites"/>), as Legacy's do.
+        /// </summary>
         public float NaturalAspect
+        {
+            get
+            {
+                var model = ModelAspect;
+                if (Layout == SpeedoLayout.Legacy || !HasSatellites) return model;
+                var room = Satellites;
+                return (Units * model + room.Top + room.Bottom) / (Units + room.Left);
+            }
+        }
+
+        /// <summary>Height over width of the model itself, without the small dials beside it (Legacy: with its extras).</summary>
+        public float ModelAspect
         {
             get
             {
@@ -311,6 +372,79 @@ namespace ForzaPaddock.Core.Speedo
             }
         }
 
+        /// <summary>
+        /// Where the small dials sit beside a model other than Legacy (2026-12-15), in the model's own units (its box is 300
+        /// wide and 300 × <see cref="ModelAspect"/> tall; negative = left of it or above it), and the room they add. The
+        /// agent's suggestion: by the round dials, hugging the rev counter as Legacy's do; on the Column, side by side over
+        /// it; on the others, one over the other on the left, or side by side when the model is too low for that. The
+        /// places stay the same with one dial or two, except side by side, where a dial alone takes the place nearest
+        /// the model.
+        /// </summary>
+        public SatelliteRoom Satellites
+        {
+            get
+            {
+                const float gap = 4f;
+                var height = Units * ModelAspect;
+                switch (Layout)
+                {
+                    case SpeedoLayout.Dial:
+                    case SpeedoLayout.Arc:
+                    {
+                        // Legacy's arrangement around the rev counter: its centre and its band's radius.
+                        var cy = Layout == SpeedoLayout.Arc ? 148f : 150f;
+                        var big = Layout == SpeedoLayout.Arc ? 118f : 120f;
+                        var r = SatelliteRadius * big;
+                        var reach = SatelliteDistance * big;
+                        var x = 150f + reach * (float)Math.Cos(SatelliteTopAngle * Math.PI / 180.0);
+                        var topY = cy + reach * (float)Math.Sin(SatelliteTopAngle * Math.PI / 180.0);
+                        var bottomY = cy + reach * (float)Math.Sin(SatelliteBottomAngle * Math.PI / 180.0);
+                        var left = Math.Max(0f, r * 1.06f - x + 2f);
+                        var top = Math.Max(0f, r * 1.06f - topY + 2f);
+                        var bottom = Math.Max(0f, bottomY + r * 1.06f - height + 2f);
+                        return new SatelliteRoom(x, topY, x, bottomY, r, left, top, bottom);
+                    }
+                    case SpeedoLayout.Column:
+                    {
+                        var size = 130f;
+                        var r = size / 2.12f;
+                        var y = -(size / 2f + gap);
+                        return new SatelliteRoom(150f - size / 2f - gap / 2f, y, 150f + size / 2f + gap / 2f, y, r, 0f, size + 2f * gap, 0f);
+                    }
+                    default:
+                    {
+                        var stacked = (height - 3f * gap) / 2f;
+                        if (stacked >= 60f)
+                        {
+                            var size = Math.Min(130f, stacked);
+                            var x = -(size / 2f + gap);
+                            return new SatelliteRoom(x, gap + size / 2f, x, height - gap - size / 2f, size / 2.12f, size + 2f * gap, 0f, 0f);
+                        }
+                        var side = Math.Max(20f, Math.Min(130f, height - 2f * gap));
+                        var near = -(side / 2f + gap);
+                        var far = -(side * 1.5f + 2f * gap);
+                        var both = DialTop != SpeedoSatellite.None && DialBottom != SpeedoSatellite.None;
+                        return new SatelliteRoom(both ? far : near, height / 2f, near, height / 2f, side / 2.12f, both ? 2f * side + 3f * gap : side + 2f * gap, 0f, 0f);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Where the model sits in a box <see cref="Units"/> wide and <paramref name="boxHeight"/> tall with the small dials
+        /// beside it: its scale and its top left corner, the model and the dials centred together. Without small dials,
+        /// and on Legacy (which makes its own room), it fills the box.
+        /// </summary>
+        public (float scale, float x, float y) ModelFrame(float boxHeight)
+        {
+            if (Layout == SpeedoLayout.Legacy || !HasSatellites) return (1f, 0f, 0f);
+            var room = Satellites;
+            var width = Units + room.Left;
+            var height = Units * ModelAspect + room.Top + room.Bottom;
+            var s = Math.Min(Units / width, boxHeight / height);
+            return (s, (Units - width * s) / 2f + room.Left * s, (boxHeight - height * s) / 2f + room.Top * s);
+        }
+
         /// <summary>The Panel's drawing, in its own units (the mockup's): wide and low, paddles included.</summary>
         public const float PanelWidth = 1820f;
         public const float PanelHeight = 376f;
@@ -323,7 +457,7 @@ namespace ForzaPaddock.Core.Speedo
         public const float SatelliteTopAngle = 203f;
         public const float SatelliteBottomAngle = 157f;
 
-        /// <summary>Whether Legacy has a small dial beside it.</summary>
+        /// <summary>Whether the speedometer has a small dial beside it.</summary>
         public bool HasSatellites => DialTop != SpeedoSatellite.None || DialBottom != SpeedoSatellite.None;
 
         /// <summary>
@@ -438,6 +572,34 @@ namespace ForzaPaddock.Core.Speedo
         public float Bottom { get; }
         public float Width => Left + Right;
         public float Height => Top + Bottom;
+    }
+
+    /// <summary>
+    /// The small dials beside a model other than Legacy: their centres and radius in the model's own units, and the room
+    /// they add to its left, top and bottom (<see cref="SpeedoDesign.Satellites"/>).
+    /// </summary>
+    public readonly struct SatelliteRoom
+    {
+        public SatelliteRoom(float topX, float topY, float bottomX, float bottomY, float radius, float left, float top, float bottom)
+        {
+            TopX = topX;
+            TopY = topY;
+            BottomX = bottomX;
+            BottomY = bottomY;
+            Radius = radius;
+            Left = left;
+            Top = top;
+            Bottom = bottom;
+        }
+
+        public float TopX { get; }
+        public float TopY { get; }
+        public float BottomX { get; }
+        public float BottomY { get; }
+        public float Radius { get; }
+        public float Left { get; }
+        public float Top { get; }
+        public float Bottom { get; }
     }
 
     /// <summary>Colours as "#AARRGGBB" (or "#RRGGBB", opaque), read into 0xAARRGGBB.</summary>
@@ -557,7 +719,7 @@ namespace ForzaPaddock.Core.Speedo
                     highColour = "#FFFFFFFF", redlineColour = "#FFFF1A8C", needleColour = "#FFFFFFFF", textColour = "#FFFFFFFF",
                     dimColour = "#85FFFFFF", accentColour = "#FFFF1A8C", font = "Barlow", italic = true, minorTicks = 0,
                     gradient = false, redlinePulse = false, limiterFlash = false, gearPop = false, smoothing = 0.35f,
-                    showStability = false, cornerRadius = 2f,
+                    cornerRadius = 2f,
                 },
                 // Legacy with extras (the owner's request of 2026-12-07; mockups A and B, every piece an option):
                 // a crown of lights over the dial, the g-force and the boost beside it, the pedals inside it,
@@ -581,8 +743,29 @@ namespace ForzaPaddock.Core.Speedo
                     highColour = "#FFFFFFFF", redlineColour = "#FFFF1A8C", needleColour = "#FFFFFFFF", textColour = "#FFFFFFFF",
                     dimColour = "#85FFFFFF", accentColour = "#FFFF1A8C", font = "Barlow", italic = true, minorTicks = 0,
                     gradient = false, redlinePulse = false, limiterFlash = false, gearPop = false, smoothing = 0.35f,
-                    showStability = false, cornerRadius = 2f, showShiftLights = true, shiftLights = 15, lightShape = "Straight",
+                    cornerRadius = 2f, showShiftLights = true, shiftLights = 15, lightShape = "Straight",
                     lightColours = "Design", lightsFromEnds = true, dialTop = "Power", dialBottom = "Boost", gearChevrons = true, glow = 0.5f, glowFollowsRpm = false,
+                },
+                // Only Legacy's small dials, the turbo and the g-force, side by side in a box twice as wide as tall: for
+                // a second speedometer beside another one (the owner, 2026-12-13: "mander o legacy (ou só algumas partes
+                // do legacy como os gauges extras) e usar um outro velocimetro em outro lugar"). The first built-in style
+                // with pieces placed (the agent's suggestion): the rev counter hidden, each dial 2.4 times its size.
+                new SpeedoDesign
+                {
+                    name = "Legacy Mostradores", layout = "Legacy", frame = "None", plate = false, needle = "Line", startAngle = 120f, sweepAngle = 240f,
+                    background = "#00000000", frameColour = "#FF8C8C8C", trackColour = "#4AF5F5F5", lowColour = "#FFFFFFFF",
+                    highColour = "#FFFFFFFF", redlineColour = "#FFFF1A8C", needleColour = "#FFFFFFFF", textColour = "#FFFFFFFF",
+                    dimColour = "#85FFFFFF", accentColour = "#FFFF1A8C", font = "Barlow", italic = true, minorTicks = 0,
+                    gradient = false, redlinePulse = false, limiterFlash = false, gearPop = false, smoothing = 0.35f, cornerRadius = 2f,
+                    showSpeed = false, showUnit = false, showGear = false, showShiftArrow = false, showTc = false, showAbs = false,
+                    showStability = false, dialTop = "Boost", dialBottom = "GForce",
+                    places = new List<SpeedoPlace>
+                    {
+                        new SpeedoPlace { part = nameof(SpeedoPart.Tach), hidden = true },
+                        new SpeedoPlace { part = nameof(SpeedoPart.DialTop), moved = true, x = 75f, y = 75f, size = 2.4f },
+                        new SpeedoPlace { part = nameof(SpeedoPart.DialBottom), moved = true, x = 225f, y = 75f, size = 2.4f },
+                    },
+                    placesAspect = 0.5f, placesLayout = "Legacy",
                 },
                 // The car's full dash (the owner's pick of 2026-12-04, round 2): a wide oval rev counter under a
                 // hood, shift lights on its brow, boost and power on the left, the lap and the hour on the right,

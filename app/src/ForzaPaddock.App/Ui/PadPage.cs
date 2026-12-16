@@ -15,7 +15,12 @@ namespace ForzaPaddock.App.Ui
     /// </summary>
     internal sealed class PadPage : Page
     {
+        private readonly MainForm _app;
         private readonly PadLab _lab;
+        /// <summary>The feel presets (2026-12-15), the same list as on the Xbox page.</summary>
+        private readonly FeelPresetsPanel _presets;
+        /// <summary>A feel preset put its values in: the rows show them again once the page shows with the game behind.</summary>
+        private bool _reload;
         private readonly Card _status = new Card("DualSense") { Highlight = true };
         private readonly Stat _pad = new Stat(T.Get("pad.stat.pad"));
         private readonly Stat _speaker = new Stat(T.Get("pad.stat.speaker"));
@@ -37,8 +42,9 @@ namespace ForzaPaddock.App.Ui
         private bool _dsx;
         private bool _looking;
 
-        public PadPage(PadLab lab, Action save) : base(T.Get("page.pad"))
+        public PadPage(MainForm app, PadLab lab, Action save) : base(T.Get("page.pad"))
         {
+            _app = app;
             _lab = lab;
             _save = save;
             Content.Add(_status);
@@ -51,6 +57,11 @@ namespace ForzaPaddock.App.Ui
             statusRow.Add(new PillButton(T.Get("pad.look"), PillKind.Secondary, Theme.Glyph.Search, (s, e) => Look()));
             statusRow.Add(new PillButton(T.Get("pad.release"), PillKind.Secondary, Theme.Glyph.Stop, (s, e) => Release()));
             _status.Add(_statusMessage);
+
+            // The feel presets, before the effects they keep (2026-12-15).
+            _presets = new FeelPresetsPanel(app, this);
+            Content.Add(_presets.Card);
+            app.FeelApplied += () => _reload = true;
 
             var live = Content.Add(new Card(T.Get("pad.live.eyebrow"), T.Get("pad.live.title"), T.Get("pad.live.description")));
             live.Add(_live);
@@ -103,6 +114,8 @@ namespace ForzaPaddock.App.Ui
 
         public override void Entered()
         {
+            _presets.Entered();
+            Reload();
             CheckDsx();
             if (!_lab.Looked) Look();
             else ShowStatus();
@@ -110,12 +123,23 @@ namespace ForzaPaddock.App.Ui
 
         public override void Tick()
         {
+            if (_reload && !_app.Game.InFront) Reload();
+            _presets.Tick();
             if (_sinceDsx.ElapsedMilliseconds >= 3000) CheckDsx();
             if (_seen != _lab.Changes) ShowStatus();
             else ShowLive();
         }
 
         private static string Percent(float v) => v.ToString("0", T.Culture) + "%";
+
+        /// <summary>The rows from the feel again, after a feel preset put its values in (nothing is raised).</summary>
+        private void Reload()
+        {
+            if (!_reload) return;
+            _reload = false;
+            _body.SetQuietly(_lab.HapticVolume * 100f);
+            foreach (var rows in _effects) rows.Load();
+        }
 
         /// <summary>"Test on change": plays this effect once the player stops moving its settings.</summary>
         private void TryLater(FeelEffect effect)
@@ -303,6 +327,9 @@ namespace ForzaPaddock.App.Ui
                 _page._save();
                 _page.TryLater(_effect);
             }
+
+            /// <summary>The rows from the settings again (a feel preset put its values in).</summary>
+            public void Load() => Show();
 
             /// <summary>The rows from the settings, without raising their events.</summary>
             private void Show()

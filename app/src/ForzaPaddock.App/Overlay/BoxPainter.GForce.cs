@@ -59,10 +59,16 @@ namespace ForzaPaddock.App.Overlay
             {
                 minimal ? "m" : "c", felt ? "|f|" : "|a|", scale.ToString("R", CultureInfo.InvariantCulture), "|", T.Get("gforce.accel"),
                 "|", style.fill, "|", style.colour, "|", style.opacity.ToString("R", CultureInfo.InvariantCulture), "|", style.border ? style.borderColour : "-",
+                // The gradient (2026-12-15) on the plate.
+                "|", style.gradient, "|", style.Gradient == BoxGradient.Solid ? "" : style.colour2,
                 "|", style.borderWidth.ToString("R", CultureInfo.InvariantCulture), _shadow ? "|s" : "|n",
                 envelope ? "|e" + GForceEnvelopeHash(reading.Envelope).ToString(CultureInfo.InvariantCulture) : "|-",
                 peaks ? "|p" + GForceHundredths(reading.Right) + "," + GForceHundredths(reading.Left) + "," + GForceHundredths(reading.Accel) + "," + GForceHundredths(reading.Brake) : "|-",
+                style.Picture != null ? "|pic" : "|-",
             });
+            // With a background picture (2026-12-14) the plate is drawn here, with the picture's frame of the moment, and the
+            // kept layer goes over it without one: the layer stays kept while an animation moves.
+            if (style.Picture != null) GForcePlate(g, c, size, minimal, style);
             DrawKept(g, "gforce", r, key, kg => GForceStill(kg, c, size, radius, scale, felt, minimal, style, reading, envelope, peaks));
 
             PointF At(float x, float z) => GForceAt(c, radius, scale, felt, x, z);
@@ -162,6 +168,8 @@ namespace ForzaPaddock.App.Overlay
         {
             public float Size;
             public string Separator = "";
+            /// <summary>The player's typeface it was measured in ("" for the app's own, 2026-12-15).</summary>
+            public string Font = "";
             public float Width, UnitWidth, Ascent, UnitAscent;
         }
 
@@ -178,12 +186,14 @@ namespace ForzaPaddock.App.Overlay
             var unit = SpeedoPainter.FontFor(SpeedoFont.Condensed, Math.Max(7f, size * 0.05f), false);
             var separator = T.Culture.NumberFormat.NumberDecimalSeparator;
             var m = _gforceNumber;
-            if (m == null || m.Size != size || m.Separator != separator)
+            var family = _ink?.Family != null ? _ink.FontName : "";
+            if (m == null || m.Size != size || m.Separator != separator || m.Font != family)
             {
                 m = new GForceNumber
                 {
                     Size = size,
                     Separator = separator,
+                    Font = family,
                     Width = g.MeasureString("0" + separator + "00", font, PointF.Empty, StringFormat.GenericTypographic).Width,
                     UnitWidth = g.MeasureString("G", unit, PointF.Empty, StringFormat.GenericTypographic).Width,
                     Ascent = font.FontFamily.GetCellAscent(font.Style) * font.Size / font.FontFamily.GetEmHeight(font.Style),
@@ -212,6 +222,37 @@ namespace ForzaPaddock.App.Overlay
         }
 
         /// <summary>
+        /// The plate: the box's background as a disc, a soft shadow, or nothing; and the box's background picture inside
+        /// the disc (2026-12-14), under the shadow.
+        /// </summary>
+        private static void GForcePlate(Graphics g, PointF c, float size, bool minimal, BoxStyle style)
+        {
+            var outer = size / 2f;
+            var disc = GForceCircle(c, outer);
+            if (style.Fill == BoxFill.Box && style.Gradient != BoxGradient.Solid)
+                using (var round = new GraphicsPath())
+                {
+                    // The gradient (2026-12-15), as the other boxes' background.
+                    round.AddEllipse(disc);
+                    BoxBackground.FillColour(g, round, disc, style, minimal ? 0.62f : 1f);
+                }
+            else if (style.Fill == BoxFill.Box)
+            {
+                var colour = SpeedoPainter.ColourOf(style.colour);
+                var alpha = (int)(colour.A * style.opacity * (minimal ? 0.62f : 1f));
+                using (var b = new SolidBrush(Color.FromArgb(Math.Max(0, Math.Min(255, alpha)), colour.R, colour.G, colour.B)))
+                    g.FillEllipse(b, disc);
+            }
+            if (style.Picture != null)
+                using (var round = new GraphicsPath())
+                {
+                    round.AddEllipse(disc);
+                    ImageArt.PaintBackground(g, round, style.Picture);
+                }
+            if (style.Fill == BoxFill.Shadow) BoxBackground.Paint(g, RectangleF.Inflate(disc, outer * 0.1f, outer * 0.1f), style, picture: false);
+        }
+
+        /// <summary>
         /// The still layer: the plate (the box's background as a disc, a soft shadow, or nothing), the rings and
         /// axes, and in the Classic look the bezel, the records' area, the records' ticks on the axes, the scale
         /// and the direction names with their records. The Minimal look's plate is fainter, and its outer ring
@@ -221,19 +262,7 @@ namespace ForzaPaddock.App.Overlay
                                         GForceReading reading, bool envelope, bool peaks)
         {
             var outer = size / 2f;
-            var disc = GForceCircle(c, outer);
-            switch (style.Fill)
-            {
-                case BoxFill.Box:
-                    var colour = SpeedoPainter.ColourOf(style.colour);
-                    var alpha = (int)(colour.A * style.opacity * (minimal ? 0.62f : 1f));
-                    using (var b = new SolidBrush(Color.FromArgb(Math.Max(0, Math.Min(255, alpha)), colour.R, colour.G, colour.B)))
-                        g.FillEllipse(b, disc);
-                    break;
-                case BoxFill.Shadow:
-                    BoxBackground.Paint(g, RectangleF.Inflate(disc, outer * 0.1f, outer * 0.1f), style);
-                    break;
-            }
+            if (style.Picture == null) GForcePlate(g, c, size, minimal, style);
             if (!minimal) GForceBezel(g, c, outer);
 
             // The rings: dotted every step, the outer one solid at the scale, and the axes. In the Minimal look
@@ -437,11 +466,22 @@ namespace ForzaPaddock.App.Overlay
         private static void GForceWrite(Graphics g, string text, Font font, Color colour, RectangleF area, StringAlignment along, bool top = false, bool halo = false)
         {
             if (text.Length == 0) return;
+            // The player's text colour (2026-12-15) on the plain text.
+            colour = InkOf(colour);
             using (var b = new SolidBrush(colour))
             using (var format = new StringFormat(StringFormat.GenericTypographic) { Alignment = along, LineAlignment = top ? StringAlignment.Near : StringAlignment.Center })
             {
                 format.FormatFlags |= StringFormatFlags.NoWrap | StringFormatFlags.NoClip;
-                if (halo)
+                // The player's own shadow (2026-12-15), the halo kept under it (it keeps the rings off the letters).
+                if (halo && _ink?.OwnShadow == true)
+                {
+                    using (var shade = new SolidBrush(Color.FromArgb(_shadow ? 190 : 150, 0, 0, 0)))
+                        for (var i = 0; i < 4; i++)
+                            g.DrawString(text, font, shade, new RectangleF(area.X + (i == 0 ? 1f : i == 1 ? -1f : 0f), area.Y + (i == 2 ? 1f : i == 3 ? -1f : 0f), area.Width, area.Height), format);
+                    OwnShadow(g, text, font, area, format, colour.A);
+                }
+                else if (OwnShadow(g, text, font, area, format, colour.A)) { }
+                else if (halo)
                     using (var shade = new SolidBrush(Color.FromArgb(_shadow ? 190 : 150, 0, 0, 0)))
                         for (var i = 0; i < 4; i++)
                             g.DrawString(text, font, shade, new RectangleF(area.X + (i == 0 ? 1f : i == 1 ? -1f : 0f), area.Y + (i == 2 ? 1f : i == 3 ? -1f : 0f), area.Width, area.Height), format);

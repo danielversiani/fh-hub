@@ -95,7 +95,7 @@ namespace ForzaPaddock.App.Overlay
             var chip = new RectangleF(right - w, y, w, height);
             var colour = ClassColors.TryGetValue(letter, out var c) ? c : Muted;
             using (var b = new SolidBrush(colour)) g.FillRectangle(b, chip);
-            DrawCentered(g, letter, font, Color.White, chip);
+            DrawCentered(g, letter, font, Color.White, chip, onChip: true);
         }
 
         // ---- B: a list ----
@@ -234,7 +234,7 @@ namespace ForzaPaddock.App.Overlay
             if (twoLines)
             {
                 var nameBox = new RectangleF(box.Left, y, box.Width, nameFont.Height * 2.3f);
-                using (var b = new SolidBrush(nameColour))
+                using (var b = new SolidBrush(InkOf(nameColour)))
                 using (var format = new StringFormat { Trimming = StringTrimming.EllipsisWord })
                 {
                     ShadowOf(g, name, nameFont, nameBox, format);

@@ -27,8 +27,11 @@ namespace ForzaPaddock.App.Overlay
         private const int WS_EX_TOPMOST = 0x8;
         private const int GWL_EXSTYLE = -20;
         private const int WM_NCHITTEST = 0x84;
+        private const int WM_ENTERSIZEMOVE = 0x231;
         private const int WM_EXITSIZEMOVE = 0x232;
         private const int WM_SIZING = 0x214;
+        private const int WM_MOVING = 0x216;
+        private const int VK_MENU = 0x12;
         private const int WM_MOUSEACTIVATE = 0x21;
         private const int MA_NOACTIVATE = 3;
         private const int WM_LBUTTONDOWN = 0x201;
@@ -71,8 +74,18 @@ namespace ForzaPaddock.App.Overlay
         /// </summary>
         public float? KeepAspect { get; set; }
 
-        /// <summary>The narrowest the player can make the box, in pixels (the delta bar's names need room).</summary>
+        /// <summary>The narrowest the player can make the box, in pixels (the delta bar: half its design, DeltaBarPainter.MinWidth).</summary>
         public int MinWidth { get; set; }
+
+        /// <summary>
+        /// The edit grid's magnet (the owner, 2026-12-15, "Com ímã"): while editing, where the box lands for where the drag
+        /// puts it (screen pixels; true while its corner is pulled), or null for no magnet. Asked at every step of the drag,
+        /// so it must be cheap. Holding Alt skips it: the box goes exactly where the mouse takes it.
+        /// </summary>
+        public Func<OverlayWindow, Rectangle, bool, Rectangle>? Snap { get; set; }
+
+        /// <summary>Alt is held now (asked of the keyboard itself: the drag's own loop has the mouse, and maybe not the keys).</summary>
+        private static bool AltHeld => (GetAsyncKeyState(VK_MENU) & 0x8000) != 0;
 
         /// <summary>Where the window is now, asked of Windows itself.</summary>
         public Rectangle ScreenRect
@@ -249,10 +262,28 @@ namespace ForzaPaddock.App.Overlay
                 m.Result = new IntPtr(p.X >= Width - ResizeGrip && p.Y >= Height - ResizeGrip ? HTBOTTOMRIGHT : HTCAPTION);
                 return;
             }
-            // While the corner is dragged, the box keeps its shape and its smallest width.
-            if (m.Msg == WM_SIZING && _editing && (KeepAspect.HasValue || MinWidth > 0))
+            // While the box is dragged, the edit grid's magnet puts it on the nearest line (not with Alt held).
+            if (m.Msg == WM_MOVING && _editing && Snap != null && !AltHeld)
             {
                 var r = Marshal.PtrToStructure<RECT>(m.LParam);
+                var at = Snap(this, Rectangle.FromLTRB(r.left, r.top, r.right, r.bottom), false);
+                r = new RECT { left = at.Left, top = at.Top, right = at.Right, bottom = at.Bottom };
+                Marshal.StructureToPtr(r, m.LParam, false);
+                m.Result = new IntPtr(1);
+                return;
+            }
+            // While the corner is dragged, the magnet puts its edges on the nearest lines (not with Alt held), and the box
+            // keeps its shape and its smallest width.
+            var snapping = m.Msg == WM_SIZING && _editing && Snap != null && !AltHeld;
+            if (m.Msg == WM_SIZING && _editing && (KeepAspect.HasValue || MinWidth > 0 || snapping))
+            {
+                var r = Marshal.PtrToStructure<RECT>(m.LParam);
+                if (snapping)
+                {
+                    var at = Snap!(this, Rectangle.FromLTRB(r.left, r.top, r.right, r.bottom), true);
+                    r.right = at.Right;
+                    r.bottom = at.Bottom;
+                }
                 var width = Math.Max(Math.Max(MinWidth, MinimumSize.Width), r.right - r.left);
                 r.right = r.left + width;
                 if (KeepAspect.HasValue) r.bottom = r.top + Math.Max(MinimumSize.Height, (int)Math.Round(width * KeepAspect.Value));
@@ -260,9 +291,12 @@ namespace ForzaPaddock.App.Overlay
                 m.Result = new IntPtr(1);
                 return;
             }
+            // A drag of the box or of its corner: the boxes drawn from pictures make new sizes roughly until it ends.
+            if (m.Msg == WM_ENTERSIZEMOVE) BoxPainter.Resizing = true;
             base.WndProc(ref m);
             if (m.Msg == WM_EXITSIZEMOVE)
             {
+                BoxPainter.Resizing = false;
                 _shownValid = false;
                 Placed?.Invoke(this, EventArgs.Empty);
             }
@@ -408,5 +442,8 @@ namespace ForzaPaddock.App.Overlay
 
         [DllImport("user32.dll")]
         private static extern bool SetWindowPos(IntPtr hWnd, IntPtr after, int x, int y, int cx, int cy, uint flags);
+
+        [DllImport("user32.dll")]
+        private static extern short GetAsyncKeyState(int key);
     }
 }

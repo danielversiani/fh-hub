@@ -61,6 +61,7 @@ namespace ForzaPaddock.Core.Hud
             public int Number;
             public float Time;
             public bool Rewound;
+            public HitSize Hit;
         }
 
         /// <summary>The laps finished in this event, in order (a rewind across the line takes the last back).</summary>
@@ -78,6 +79,11 @@ namespace ForzaPaddock.Core.Hud
         private int _lapNumber;
         /// <summary>A rewind seen by the race clock during this lap.</summary>
         private bool _rewound;
+        /// <summary>
+        /// The biggest hit of this lap (the lap tracker's, kept here too: a pause through the menus ends the tracker's
+        /// event, not the HUD's race).
+        /// </summary>
+        private HitSize _hit;
         private HudTarget _targetKind = HudTarget.CarBest;
         private float? _target;
         private int _position, _positionChange;
@@ -112,6 +118,7 @@ namespace ForzaPaddock.Core.Hud
                 Laps(p, state, back);
                 Places(p, nowMs, back);
             }
+            if (state.LapHit > _hit) _hit = state.LapHit;
             _raceTime = raceTime;
             _lapClock = p.CurrentLap;
             _lapNumber = p.LapNumber;
@@ -195,6 +202,7 @@ namespace ForzaPaddock.Core.Hud
 
             if (circuit != false) Times(r, p);
             r.LapRewound = state.LapRewound || _rewound;
+            r.LapHit = state.LapHit > _hit ? state.LapHit : _hit;
             r.Target = _target;
             r.Position = p.RacePosition;
             r.PositionChange = _positionChange;
@@ -256,6 +264,7 @@ namespace ForzaPaddock.Core.Hud
             _anchors.Clear();
             _lapUnits = null;
             _rewound = false;
+            _hit = HitSize.None;
             _target = null;
             // The first position is the grid slot: never a change.
             _position = p.RacePosition;
@@ -263,7 +272,7 @@ namespace ForzaPaddock.Core.Hud
             _positionAt = long.MinValue / 2;
         }
 
-        /// <summary>The laps finished, and the rewind flag of the lap being driven.</summary>
+        /// <summary>The laps finished, and the rewind and hit flags of the lap being driven.</summary>
         private void Laps(Packet p, DeltaState state, bool rewind)
         {
             if (p.LapNumber == _lapNumber + 1)
@@ -271,8 +280,12 @@ namespace ForzaPaddock.Core.Hud
                 // The lap tracker's time (the game's LastLap, or its own clock), else the game's.
                 var time = state.LastLapTime ?? (p.LastLap > 0f ? p.LastLap : (float?)null);
                 if (time.HasValue && time.Value > 0f)
-                    _laps.Add(new FinishedLap { Number = _lapNumber, Time = time.Value, Rewound = state.LastRewound || _rewound });
+                {
+                    var hit = state.LastHit > _hit ? state.LastHit : _hit;
+                    _laps.Add(new FinishedLap { Number = _lapNumber, Time = time.Value, Rewound = state.LastRewound || _rewound, Hit = hit });
+                }
                 _rewound = false;
+                _hit = HitSize.None;
                 // Lap 0 begins at the line, where DistanceTraveled is 0; a later one where it was first seen.
                 var began = _lapNumber == 0 ? 0f : _anchors.TryGetValue(_lapNumber, out var a) ? a : (float?)null;
                 if (began.HasValue && p.DistanceTraveled - began.Value > MinLapUnits) _lapUnits = p.DistanceTraveled - began.Value;
@@ -287,17 +300,20 @@ namespace ForzaPaddock.Core.Hud
                     if (k > p.LapNumber) later.Add(k);
                 foreach (var k in later) _anchors.Remove(k);
                 _rewound = false;
+                _hit = HitSize.None;
             }
             else if (p.LapNumber != _lapNumber)
             {
                 // Laps skipped (packets lost): their times are not known.
                 _rewound = false;
+                _hit = HitSize.None;
             }
             else if (!rewind && p.CurrentLap < _lapClock - 0.5f)
             {
                 // The line at a circuit's start: the lap clock starts again, the race clock goes on. What
                 // happened on the grid stretch is not part of the lap.
                 _rewound = false;
+                _hit = HitSize.None;
             }
             if (rewind) _rewound = true;
         }
@@ -331,8 +347,10 @@ namespace ForzaPaddock.Core.Hud
             }
             r.LastLap = last?.Time;
             r.LastRewound = last?.Rewound ?? false;
+            r.LastHit = last?.Hit ?? HitSize.None;
             r.EventBest = best?.Time;
             r.EventBestRewound = best?.Rewound ?? false;
+            r.EventBestHit = best?.Hit ?? HitSize.None;
             if (_partial)
             {
                 // Joined midway (the app started during the race): the laps before come from the game's
@@ -342,6 +360,7 @@ namespace ForzaPaddock.Core.Hud
                 {
                     r.EventBest = p.BestLap;
                     r.EventBestRewound = false;
+                    r.EventBestHit = HitSize.None;
                 }
             }
             r.LastWasEventBest = r.LastLap.HasValue && r.EventBest.HasValue && r.LastLap.Value <= r.EventBest.Value + 0.0005f;

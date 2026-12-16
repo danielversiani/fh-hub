@@ -88,12 +88,21 @@ namespace ForzaPaddock.Core.Hud
         public bool LastWasEventBest;
         /// <summary>The event's best lap had a rewind.</summary>
         public bool EventBestRewound;
+        /// <summary>The biggest wall or car hit of the event's best lap (<see cref="HitJudge"/>).</summary>
+        public HitSize EventBestHit;
         /// <summary>The chosen reference's whole lap or run time (<see cref="HudTarget"/>), or null.</summary>
         public float? Target;
-        /// <summary>A rewind happened during this lap (the game flags such a lap; collisions and Auto Drive cannot be seen).</summary>
+        /// <summary>A rewind happened during this lap (the game flags such a lap; Auto Drive cannot be seen).</summary>
         public bool LapRewound;
         /// <summary>The last finished lap had a rewind.</summary>
         public bool LastRewound;
+        /// <summary>
+        /// The biggest wall or car hit of this lap so far (the game flags a lap for a crash too; the Data Out has no such
+        /// field, so <see cref="HitJudge"/> estimates it). The times box flags it from the size its option asks.
+        /// </summary>
+        public HitSize LapHit;
+        /// <summary>The biggest hit of the last finished lap.</summary>
+        public HitSize LastHit;
         /// <summary>The race position (the game's; 1 in solo events), 0 when not in an event.</summary>
         public int Position;
         /// <summary>Places won (positive) or lost (negative) in the last change of position.</summary>

@@ -72,6 +72,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## LapScope (as batidas da caixa de tempos)
+
+Para marcar as voltas com batida (2026-12-15), o app usou fatos publicados pelo [LapScope](https://github.com/darcane/LapScope) (licença MIT) sobre o Data Out do Forza Horizon 6: o pacote não tem campo de volta inválida, então a volta suja só pode ser estimada; a forma da regra dele para o contato (uma aceleração no plano do chão que chega como um tranco, de repente ou muito forte de uma vez, sem contar as aterrissagens); e o limite que ele mesmo aponta, de toques muito leves no muro passarem sem marca. Os números da regra do app (`ForzaPaddock.Core/Hud/HitJudge.cs`) foram medidos nas gravações do dono, e nenhum código do LapScope foi copiado.
+
 ## DualSense: efeitos de gatilho de John "Nielk1" Klein
 
 O formato dos efeitos dos gatilhos adaptativos (`app/src/ForzaPaddock.Core/Pad/TriggerEffect.cs`) segue o [TriggerEffectGenerator](https://gist.github.com/Nielk1/6d54cc2c00d2201ccb8c2720ad7538db) de John "Nielk1" Klein: os modos Off, Feedback, Weapon e Vibration, as 10 zonas com força de 3 bits e o arredondamento da rampa. O código do Forza Paddock foi reescrito a partir desse formato, com o aviso abaixo.
@@ -120,8 +124,29 @@ O app vibra o controle Xbox com o relatório de saída 0x03 ([ADR-0034](../docs/
 
 O app lê o DualSense pelos relatórios de entrada do HID (2026-12-12): pelo USB, o relatório 0x01 (analógicos, L2 e R2, o direcional com os botões de forma, L1/R1/Create/Options/L3/R3, PS e o clique do touchpad); pelo Bluetooth, o relatório completo 0x31, com os mesmos campos um byte depois, e o relatório curto 0x01, com os botões antes dos gatilhos. Esse layout é um fato público, documentado, entre outros, pelo driver `hid-playstation` do Linux (GPL-2.0). Só esses fatos foram usados; nenhum código foi copiado. Os outros controles são lidos pelo XInput (`XInputGetState`), uma API da Microsoft documentada por ela; nenhum código de terceiros.
 
+## DualSense Edge: o Fn e os botões traseiros (SDL)
+
+Para os botões do controle nos presets (2026-12-14), o app lê também, no relatório de entrada completo do DualSense (o 0x01 pelo USB e o 0x31 pelo Bluetooth), o byte do PS e do touchpad: o botão do microfone (0x04), o Fn esquerdo (0x10), o Fn direito (0x20), o botão traseiro esquerdo (0x40) e o traseiro direito (0x80) do DualSense Edge (Sony 054C:0DF2). No relatório curto do Bluetooth, o resto desse byte é um contador. Também vem do SDL que o relatório curto é o que o DirectInput entende e que o completo, uma vez pedido, vale até o controle ser desligado; por isso o app não o pede. Esses fatos vêm do arquivo `src/joystick/hidapi/SDL_hidapi_ps5.c` do [SDL](https://github.com/libsdl-org/SDL) (Simple DirectMedia Layer, Copyright (C) 1997-2026 Sam Lantinga, licença zlib). Só os fatos foram usados; nenhum código foi copiado.
+
+## HiddenApiBypass (só no app Android do tablet)
+
+O app Android do tablet (`app/android/`, [ADR-0038](../docs/adr/0038-vibracao-no-tablet-durante-o-streaming.md), item 8) usa a biblioteca [HiddenApiBypass](https://github.com/LSPosed/AndroidHiddenApiBypass), do LSPosed, versão 6.2, para chamar a função escondida `BluetoothHidHost.setReport` do Android, que escreve o relatório de vibração no controle pareado com o tablet. Ela vai só dentro do APK (`app/android/libs/hiddenapibypass-6.2.jar`), com o texto completo da licença em `assets/HiddenApiBypass-LICENSE-Apache-2.0.txt` do APK. O app do PC não a usa nem a leva dentro dele; a saída "Tablet (streaming)" do PC só manda os níveis pela rede.
+
+Licença Apache 2.0.
+
 ## Barlow (fonte do velocímetro Legacy)
 
 O velocímetro Legacy desenha na Barlow Medium, normal e itálica (`app/src/ForzaPaddock.App/Fonts/`, embutida no app), a mesma fonte do site. Os arquivos vêm do pacote `@fontsource/barlow` do site, convertidos de WOFF para TTF sem mudar as letras.
 
 Barlow: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow), sob a SIL Open Font License 1.1, sem nome reservado. O texto completo da licença vai junto com as fontes, em `app/src/ForzaPaddock.App/Fonts/OFL.txt`, e também dentro do app.
+
+## Rajdhani, Orbitron, Oswald e Saira (fontes das caixas)
+
+Na escolha de fonte das caixas ("Visual das caixas" e "Visual desta caixa"), o app oferece, além da Barlow Medium, quatro fontes livres que vão dentro dele (`app/src/ForzaPaddock.App/Fonts/`, embutidas no app; OK do dono em 2026-12-15). Os arquivos vêm do repositório do Google Fonts (https://github.com/google/fonts, pasta `ofl/`), sem nenhuma mudança: a Rajdhani SemiBold estática e as versões variáveis da Orbitron, da Oswald e da Saira, das quais o app usa o peso com nome Medium (Orbitron, Oswald) ou SemiBold (Saira).
+
+- Rajdhani: Copyright (c) 2014, Indian Type Foundry. Licença em `Fonts/OFL-Rajdhani.txt`.
+- Orbitron: Copyright 2018 The Orbitron Project Authors (https://github.com/theleagueof/orbitron), com nome reservado "Orbitron" (por isso o arquivo vai como veio, sem mudança). Licença em `Fonts/OFL-Orbitron.txt`.
+- Oswald: Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont). Licença em `Fonts/OFL-Oswald.txt`.
+- Saira: Copyright 2020 The Saira Project Authors (https://github.com/Omnibus-Type/Saira). Licença em `Fonts/OFL-Saira.txt`.
+
+Todas sob a SIL Open Font License 1.1. O texto completo de cada licença vai junto com as fontes e também dentro do app.

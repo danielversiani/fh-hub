@@ -16,7 +16,8 @@ namespace ForzaPaddock.App.Overlay
     /// BoxPainter.Radar.cs; the boxes that stand in for the game's HUD in BoxPainter.Laps.cs, .Times.cs,
     /// .Position.cs and .Compass.cs, with what they share in BoxPainter.Hud.cs; the car's dynamics (drift
     /// angle, G-force radar, suspension) in BoxPainter.Drift.cs, .GForce.cs and .Suspension.cs; the controller
-    /// boxes in BoxPainter.PadMinimal.cs (the look chosen, the minimal look) and .PadLooks.cs (the drawings).
+    /// boxes in BoxPainter.PadMinimal.cs (the look chosen, the minimal look) and .PadLooks.cs (the drawings); the
+    /// player's pictures in BoxPainter.Image.cs.
     /// </summary>
     internal static partial class BoxPainter
     {
@@ -77,7 +78,8 @@ namespace ForzaPaddock.App.Overlay
             }
             // Each box has its own background opacity (2026-12-08); the rest of the look is shared.
             style = (style ?? BoxStyle.Standard()).ForBox(kind);
-            _shadow = style.TextNeedsShadow;
+            // Its text's shadow, and the player's look for it (2026-12-15, BoxPainter.Look.cs).
+            Begin(style);
             // The telemetry model of the inputs box has a round dial at its end: it draws its own background.
             if (kind == BoxKind.Inputs && Options.Inputs == InputsModel.Telemetry)
             {
@@ -111,6 +113,13 @@ namespace ForzaPaddock.App.Overlay
             if (kind == BoxKind.Pad || kind == BoxKind.GhostPad)
             {
                 PadBox(g, r, f, style, kind == BoxKind.GhostPad);
+                return;
+            }
+            // The player's pictures (2026-12-14, BoxPainter.Image.cs): alone over the game unless their option asks
+            // for the background, like the controller boxes.
+            if (ImageBoxes.Is(kind))
+            {
+                ImageBox(g, r, kind, style);
                 return;
             }
             BoxBackground.Paint(g, new RectangleF(0f, 0f, r.Width, r.Height), style);
@@ -172,6 +181,13 @@ namespace ForzaPaddock.App.Overlay
         /// </summary>
         internal static bool KeepStill = true;
 
+        /// <summary>
+        /// A box's corner is being dragged (<see cref="OverlayWindow"/>, from the moment the drag starts to the
+        /// moment it ends): a box drawn from pictures makes each new size roughly in the meantime, and properly
+        /// once it is let go (the photo DualSense, 2026-12-12). UI thread only.
+        /// </summary>
+        internal static bool Resizing;
+
         private sealed class Kept
         {
             public string Key = "";
@@ -201,6 +217,8 @@ namespace ForzaPaddock.App.Overlay
                 return;
             }
             var id = name + "|" + r.Width + "x" + r.Height;
+            // A layer drawn with another text look (2026-12-15) is drawn again.
+            if (_ink != null) key += _ink.Key;
             if (!KeptLayers.TryGetValue(id, out var kept))
             {
                 if (KeptLayers.Count >= MaxKept)
@@ -427,6 +445,8 @@ namespace ForzaPaddock.App.Overlay
         private static Font Display(float pixels)
         {
             var size = Math.Max(6f, pixels);
+            // The player's typeface (2026-12-15), when the box has one.
+            if (LookFont(size, false) is Font look) return look;
             var key = (long)(size * 4);
             if (!DisplayFonts.TryGetValue(key, out var font))
             {
@@ -504,7 +524,7 @@ namespace ForzaPaddock.App.Overlay
             using (var fill = new SolidBrush(color))
             using (var path = Rounded(badge, 4))
                 g.FillPath(fill, path);
-            DrawCentered(g, badgeText, badgeFont, Color.White, badge);
+            DrawCentered(g, badgeText, badgeFont, Color.White, badge, onChip: true);
             var detail = Packet.DrivetrainName(p.DrivetrainType) + "  ·  " + T.Format("car.cylinders", p.NumCylinders);
             DrawText(g, detail, FontOf(h * 0.12f, false), Muted, badge.Right + pad * 0.8f, badge.Top + 1);
 
@@ -551,7 +571,7 @@ namespace ForzaPaddock.App.Overlay
                 var used = Math.Min(width, g.MeasureString(text, font, PointF.Empty, format).Width + 1f);
                 var area = new RectangleF(x, y, used, font.Height * 1.25f);
                 ShadowOf(g, text, font, area, format);
-                using (var b = new SolidBrush(color)) g.DrawString(text, font, b, area, format);
+                using (var b = new SolidBrush(InkOf(color))) g.DrawString(text, font, b, area, format);
                 return used;
             }
         }
@@ -711,7 +731,7 @@ namespace ForzaPaddock.App.Overlay
                 // Whole lines only.
                 height = (float)Math.Floor(height / font.Height) * font.Height;
                 ShadowOf(g, text, font, new RectangleF(x, y, width, height), format);
-                using (var b = new SolidBrush(color))
+                using (var b = new SolidBrush(InkOf(color)))
                     g.DrawString(text, font, b, new RectangleF(x, y, width, height), format);
                 return height;
             }
@@ -728,7 +748,7 @@ namespace ForzaPaddock.App.Overlay
             using (var fill = new SolidBrush(color))
             using (var path = Rounded(badge, 3))
                 g.FillPath(fill, path);
-            DrawCentered(g, cls, small, Color.White, badge);
+            DrawCentered(g, cls, small, Color.White, badge, onChip: true);
             var left = badge.Right + 6;
             // The share code on the right, or a note that the tune has none (search the tuner in game).
             var hasCode = !string.IsNullOrEmpty(tune.code);
@@ -754,7 +774,7 @@ namespace ForzaPaddock.App.Overlay
         private static void Line(Graphics g, string text, Font font, Color color, float x, float y, float width)
         {
             if (width <= 4) return;
-            using (var b = new SolidBrush(color))
+            using (var b = new SolidBrush(InkOf(color)))
             using (var format = new StringFormat(StringFormatFlags.NoWrap) { Trimming = StringTrimming.EllipsisCharacter })
             {
                 ShadowOf(g, text, font, new RectangleF(x, y, width, font.Height * 1.3f), format);
@@ -782,9 +802,13 @@ namespace ForzaPaddock.App.Overlay
             using (var fill = new SolidBrush(color)) g.FillRectangle(fill, r.Left, r.Bottom - h, r.Width, h);
         }
 
-        /// <summary>A dark copy of the text a pixel down and right, when the box behind is light or missing.</summary>
+        /// <summary>
+        /// A dark copy of the text a pixel down and right, when the box behind is light or missing; or the player's own
+        /// shadow (2026-12-15: none, hard or soft, <see cref="OwnShadow"/>).
+        /// </summary>
         private static void ShadowOf(Graphics g, string text, Font font, RectangleF area, StringFormat? format = null)
         {
+            if (OwnShadow(g, text, font, area, format)) return;
             if (!_shadow) return;
             area.Offset(1f, 1f);
             using (var b = new SolidBrush(Color.FromArgb(190, 0, 0, 0)))
@@ -826,6 +850,7 @@ namespace ForzaPaddock.App.Overlay
         private static Font FontOf(float pixels, bool bold)
         {
             var size = Math.Max(6f, pixels);
+            if (LookFont(size, bold) is Font look) return look;
             var key = (long)(size * 4) * 2 + (bold ? 1 : 0);
             Font font;
             if (!Fonts.TryGetValue(key, out font))
@@ -839,7 +864,7 @@ namespace ForzaPaddock.App.Overlay
         private static void DrawText(Graphics g, string text, Font font, Color color, float x, float y)
         {
             ShadowOf(g, text, font, new RectangleF(x, y, 0f, 0f));
-            using (var b = new SolidBrush(color)) g.DrawString(text, font, b, x, y);
+            using (var b = new SolidBrush(InkOf(color))) g.DrawString(text, font, b, x, y);
         }
 
         private static void DrawTextRight(Graphics g, string text, Font font, Color color, float right, float y)
@@ -848,9 +873,10 @@ namespace ForzaPaddock.App.Overlay
             DrawText(g, text, font, color, right - size.Width, y);
         }
 
-        private static void DrawCentered(Graphics g, string text, Font font, Color color, RectangleF area)
+        /// <param name="onChip">White text on a coloured chip (a class's badge): it keeps its colour whatever the player's text colour.</param>
+        private static void DrawCentered(Graphics g, string text, Font font, Color color, RectangleF area, bool onChip = false)
         {
-            using (var b = new SolidBrush(color))
+            using (var b = new SolidBrush(onChip ? color : InkOf(color)))
             using (var format = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
             {
                 ShadowOf(g, text, font, area, format);

@@ -34,7 +34,7 @@ namespace ForzaPaddock.App.Overlay
         /// <summary>The whole box, background included, for the Delta page's preview.</summary>
         public static void PaintRadarBox(Graphics g, Rectangle r, BoxStyle style, GhostRadarDesign design, DeltaBarDesign look, GhostRadarReading reading)
         {
-            _shadow = style.TextNeedsShadow;
+            Begin(style);
             BoxBackground.Paint(g, new RectangleF(r.Left, r.Top, r.Width, r.Height), style);
             PaintRadar(g, r, design, look, reading);
         }

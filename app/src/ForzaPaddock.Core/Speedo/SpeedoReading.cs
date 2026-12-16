@@ -73,8 +73,19 @@ namespace ForzaPaddock.Core.Speedo
 
         public float RpmShare => MaxRpm > 0f ? Math.Max(0f, Math.Min(1.05f, Rpm / MaxRpm)) : 0f;
 
-        /// <summary>At the cut: the learned one, or 98.5% of the max while it is not known.</summary>
-        public bool AtLimiter => MaxRpm > 0f && Rpm >= (LimiterRpm > 0f ? LimiterRpm - 75f : MaxRpm * 0.985f);
+        /// <summary>
+        /// The engine's rpm as the last packet gave it, when <see cref="Rpm"/> is the needle's eased one (the animator sets
+        /// both); NaN when <see cref="Rpm"/> is the engine's own. The shift lights, the shift arrow, the flashes and the red
+        /// warnings follow the engine, never the needle (2026-12-15: with the needle smoothed at 95% they came about 0.3 s
+        /// late, so the lights never filled before the shift).
+        /// </summary>
+        public float EngineRpm = float.NaN;
+
+        /// <summary>The rpm the cues follow: the engine's (<see cref="EngineRpm"/>) when known, else <see cref="Rpm"/>.</summary>
+        public float CueRpm => float.IsNaN(EngineRpm) ? Rpm : EngineRpm;
+
+        /// <summary>At the cut (from the engine's rpm): the learned one, or 98.5% of the max while it is not known.</summary>
+        public bool AtLimiter => MaxRpm > 0f && CueRpm >= (LimiterRpm > 0f ? LimiterRpm - 75f : MaxRpm * 0.985f);
 
         /// <summary>
         /// Where the needle was a moment ago (rpm), for the Legacy needle's trail; NaN when not known (the
@@ -451,17 +462,20 @@ namespace ForzaPaddock.Core.Speedo
             if (r.MaxRpm <= 1000f || r.Gear < 1 || r.Gear > 10 || r.Throttle < 0.8f) return false;
             var target = ShiftTarget(r);
             var ahead = Math.Max(0f, Math.Min(r.MaxRpm * 0.08f, r.RpmRate * 0.2f));
-            return r.Rpm + ahead >= target;
+            return r.CueRpm + ahead >= target;
         }
 
-        /// <summary>Past the shift point: the lights flash.</summary>
-        public static bool PastShift(SpeedoReading r) => r.MaxRpm > 1000f && r.Gear >= 1 && r.Gear <= 10 && r.Rpm >= ShiftTarget(r);
+        /// <summary>Past the shift point (the engine's rpm, not the needle's): the lights flash.</summary>
+        public static bool PastShift(SpeedoReading r) => r.MaxRpm > 1000f && r.Gear >= 1 && r.Gear <= 10 && r.CueRpm >= ShiftTarget(r);
+
+        /// <summary>The engine in the red zone (its rpm, not the needle's): the red warnings (the gear's border, the rpm in red, the pulse).</summary>
+        public static bool InRed(SpeedoReading r) => r.MaxRpm > 0f && Math.Min(1.02f, Math.Max(0f, r.CueRpm / r.MaxRpm)) >= RedShare(r);
 
         /// <summary>
         /// How many shift lights are on. They fill across the gear's ideal zone, from where
         /// <paramref name="fromShare"/> of it has gone (0 = its start) to the shift point: none below it,
         /// all at the shift point. With the slope on, the rpm is taken a reaction time ahead
-        /// (<see cref="SpeedoReading.LeadRpm"/>).
+        /// (<see cref="SpeedoReading.LeadRpm"/>). The engine's rpm, not the needle's (<see cref="SpeedoReading.CueRpm"/>).
         /// </summary>
         public static int ShiftLightsOn(SpeedoReading r, float fromShare, int count)
         {
@@ -470,7 +484,7 @@ namespace ForzaPaddock.Core.Speedo
             var zone = ZoneStart(r);
             var start = zone + (end - zone) * Math.Max(0f, Math.Min(0.95f, fromShare));
             // Looking ahead by the rpm's climb: sooner downhill, later uphill (when the slope is on).
-            var rpm = r.Rpm + Math.Max(0f, r.LeadRpm);
+            var rpm = r.CueRpm + Math.Max(0f, r.LeadRpm);
             if (rpm < start) return 0;
             if (rpm >= end) return count;
             var u = (rpm - start) / Math.Max(1f, end - start);

@@ -69,7 +69,8 @@ namespace ForzaPaddock.App.Overlay
         /// </summary>
         private static float DriftFigures(Graphics g, Face face, string text, float cap, Color colour, float x, float bottom, bool right = false)
         {
-            if (!_shadow) return Figures(g, face, text, cap, colour, x, bottom, right);
+            // The player's own shadow (2026-12-15) in place of the halo and the drop.
+            if (!_shadow || _ink?.OwnShadow == true) return Figures(g, face, text, cap, colour, x, bottom, right);
             // The halo: the same outlines widened. Its shadow is given (and all but clear) so Figures adds none of its own.
             var halo = Math.Max(1f, cap * 0.1f);
             Figures(g, face, text, cap + halo, Color.FromArgb(Math.Min(70, colour.A / 3), 0, 0, 0), x, bottom + halo / 2f, right, weight: halo,
@@ -552,15 +553,15 @@ namespace ForzaPaddock.App.Overlay
             DriftMinimalContent(g, r, d, alpha);
         }
 
-        /// <summary>The box behind (<see cref="BoxBackground.Paint"/>) at a share of its opacity: fill, border and the lime stripe.</summary>
+        /// <summary>The box behind (<see cref="BoxBackground.Paint"/>) at a share of its opacity: fill, background picture, border and the lime stripe.</summary>
         private static void DriftFadedBox(Graphics g, RectangleF r, BoxStyle style, float alpha)
         {
             var faded = style.Copy();
-            faded.opacity *= alpha;
             faded.stripe = false;
             if (SpeedoColour.TryParse(faded.borderColour, out var border))
                 faded.borderColour = SpeedoColour.Text((uint)Math.Round(((border >> 24) & 0xFF) * alpha) << 24 | (border & 0xFFFFFF));
-            BoxBackground.Paint(g, r, faded);
+            // The fade apart from the style's opacity: a gradient's kept picture serves every shade (the review of 2026-12-15).
+            BoxBackground.Paint(g, r, faded, pictureFade: alpha, fade: alpha);
             if (!style.stripe || style.Fill != BoxFill.Box) return;
             // The stripe as the box draws it, faded with it: 3 px on the left, inside the box's shape.
             var inset = (style.border ? style.borderWidth : 0f) / 2f + 0.5f;
@@ -586,11 +587,26 @@ namespace ForzaPaddock.App.Overlay
                 DriftFigures(g, face, text, cap, colour, x, bottom);
                 return;
             }
+            // The player's text colour and shadow (2026-12-15), as at full strength (Figures through DriftFigures): the fade
+            // keeps the look it starts from (the review of the same day).
+            colour = InkOf(colour);
             var em = EmOf(face, cap, 0f);
             var y = bottom - face.Below * em;
+            var ink = _ink;
             using (var b = new SolidBrush(colour))
             {
-                if (_shadow)
+                if (ink != null && ink.OwnShadow)
+                {
+                    // None: nothing. Hard, and soft too: one sharp copy at the shadow's distance, the soft one's middle (its
+                    // passes add up to a hard one's strength there), so a fade draws no blur passes at every shade.
+                    if (ink.Shadow != ShadowLook.None)
+                    {
+                        b.Color = Color.FromArgb((int)Math.Round(ink.ShadowColour.A * colour.A / 255f * DriftClamp(alpha, 0f, 1f)),
+                                                 ink.ShadowColour.R, ink.ShadowColour.G, ink.ShadowColour.B);
+                        DriftGlyphs(g, face, text, em, 0f, b, x + ink.Distance, y + ink.Distance);
+                    }
+                }
+                else if (_shadow)
                 {
                     b.Color = Color.FromArgb((int)(Math.Min(70, colour.A / 3) * alpha), 0, 0, 0);
                     DriftGlyphs(g, face, text, em, Math.Max(1f, cap * 0.1f), b, x, y);

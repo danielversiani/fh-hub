@@ -126,7 +126,9 @@ namespace ForzaPaddock.App.Overlay
         private static void PositionLegacy(Graphics g, Rectangle r, Frame f, BoxStyle style)
         {
             var hud = f.Hud;
-            if (style.Fill == BoxFill.Shadow) BoxBackground.Paint(g, new RectangleF(r.Left, r.Top, r.Width, r.Height), style);
+            // The box's background picture (2026-12-14) under the plate, the soft shadow over it.
+            BoxBackground.PaintPicture(g, new RectangleF(r.Left, r.Top, r.Width, r.Height), style);
+            if (style.Fill == BoxFill.Shadow) BoxBackground.Paint(g, new RectangleF(r.Left, r.Top, r.Width, r.Height), style, picture: false);
             var fill = LegacyPlateOf(style);
             // About as tall as the times box's rows at the HUD preset's sizes: most of the box's height, kept to a fifth of its width.
             // At the top of the box, so it reads as the next row under the times box, as in the game.

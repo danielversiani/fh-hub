@@ -60,6 +60,32 @@
     <EmbeddedResource Include="Fonts/Barlow-Medium.ttf" LogicalName="ForzaPaddock.fonts.Barlow-Medium.ttf" />
     <EmbeddedResource Include="Fonts/Barlow-MediumItalic.ttf" LogicalName="ForzaPaddock.fonts.Barlow-MediumItalic.ttf" />
     <EmbeddedResource Include="Fonts/OFL.txt" LogicalName="ForzaPaddock.fonts.OFL.txt" />
+    <!--
+      The free fonts a box's text can take (the owner's OK, 2026-12-15; Overlay/BoxFonts.cs), straight from Google Fonts'
+      repository, unchanged: each under the SIL Open Font License 1.1, its text beside it (Fonts/OFL-<name>.txt).
+    -->
+    <EmbeddedResource Include="Fonts/Rajdhani-SemiBold.ttf" LogicalName="ForzaPaddock.fonts.Rajdhani-SemiBold.ttf" />
+    <EmbeddedResource Include="Fonts/Orbitron.ttf" LogicalName="ForzaPaddock.fonts.Orbitron.ttf" />
+    <EmbeddedResource Include="Fonts/Oswald.ttf" LogicalName="ForzaPaddock.fonts.Oswald.ttf" />
+    <EmbeddedResource Include="Fonts/Saira.ttf" LogicalName="ForzaPaddock.fonts.Saira.ttf" />
+    <EmbeddedResource Include="Fonts/OFL-Rajdhani.txt" LogicalName="ForzaPaddock.fonts.OFL-Rajdhani.txt" />
+    <EmbeddedResource Include="Fonts/OFL-Orbitron.txt" LogicalName="ForzaPaddock.fonts.OFL-Orbitron.txt" />
+    <EmbeddedResource Include="Fonts/OFL-Oswald.txt" LogicalName="ForzaPaddock.fonts.OFL-Oswald.txt" />
+    <EmbeddedResource Include="Fonts/OFL-Saira.txt" LogicalName="ForzaPaddock.fonts.OFL-Saira.txt" />
+    <!--
+      The photo DualSense (2026-12-12): the owner's own controller photo and its moving parts, made by him for
+      his HTML overlay. Made by tools/pad-art/convert.ps1 (the photo as a JPEG plus its alpha, about 0.86 MB).
+      Only the owner's build carries them for now (app/README.md): the public and Collaborator builds leave them
+      out, and the app then neither offers the look nor picks it (Pad/PadPhotoArt.cs).
+    -->
+    <EmbeddedResource Include="Pad/Art/body.jpg" LogicalName="ForzaPaddock.pad.body.jpg" Condition="'$(Edition)' == 'Owner' And Exists('Pad/Art/body.jpg')" />
+    <EmbeddedResource Include="Pad/Art/body-alpha.png" LogicalName="ForzaPaddock.pad.body-alpha.png" Condition="'$(Edition)' == 'Owner' And Exists('Pad/Art/body.jpg')" />
+    <EmbeddedResource Include="Pad/Art/l2.png" LogicalName="ForzaPaddock.pad.l2.png" Condition="'$(Edition)' == 'Owner' And Exists('Pad/Art/body.jpg')" />
+    <EmbeddedResource Include="Pad/Art/r2.png" LogicalName="ForzaPaddock.pad.r2.png" Condition="'$(Edition)' == 'Owner' And Exists('Pad/Art/body.jpg')" />
+    <EmbeddedResource Include="Pad/Art/l1.png" LogicalName="ForzaPaddock.pad.l1.png" Condition="'$(Edition)' == 'Owner' And Exists('Pad/Art/body.jpg')" />
+    <EmbeddedResource Include="Pad/Art/r1.png" LogicalName="ForzaPaddock.pad.r1.png" Condition="'$(Edition)' == 'Owner' And Exists('Pad/Art/body.jpg')" />
+    <EmbeddedResource Include="Pad/Art/stick-left.png" LogicalName="ForzaPaddock.pad.stick-left.png" Condition="'$(Edition)' == 'Owner' And Exists('Pad/Art/body.jpg')" />
+    <EmbeddedResource Include="Pad/Art/stick-right.png" LogicalName="ForzaPaddock.pad.stick-right.png" Condition="'$(Edition)' == 'Owner' And Exists('Pad/Art/body.jpg')" />
     <Reference Include="System.Runtime.Serialization" />
   </ItemGroup>
   <ItemGroup>

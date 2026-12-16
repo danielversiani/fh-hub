@@ -65,12 +65,13 @@ public class SpeedoDesignTests
         // Lights off: the room over the dial goes away, whatever their shape says.
         d.showShiftLights = false;
         Assert.Equal(150f / 138f, d.LegacyFrame.Top, 4);
-        // Other layouts do not change with Legacy's options.
+        // The other models (every extra theirs too since 2026-12-15): the lights' shape takes no room, a small dial does.
         var dial = SpeedoStyles.BuiltIn.First(x => x.Layout == SpeedoLayout.Dial).Copy();
         var before = dial.Aspect;
         dial.lightShape = nameof(SpeedoLightShape.Straight);
-        dial.dialTop = nameof(SpeedoSatellite.Power);
         Assert.Equal(before, dial.Aspect);
+        dial.dialTop = nameof(SpeedoSatellite.Power);
+        Assert.True(dial.Aspect < before, $"aspect {dial.Aspect}");
         // Names it does not know come back as the defaults; the ones it knows stay.
         var read = SpeedoDesign.FromJson("{\"layout\":\"Legacy\",\"lightShape\":\"Halo\",\"lightColours\":\"Rainbow\",\"dialTop\":\"Oil\",\"dialBottom\":\"GForce\"}")!;
         Assert.Equal(SpeedoLightShape.Row, read.LightShape);
@@ -142,6 +143,40 @@ public class SpeedoDesignTests
         // The built-in styles look as before: "Mínimo" without either, the others with both.
         Assert.False(SpeedoStyles.Find("Mínimo")!.showTc || SpeedoStyles.Find("Mínimo")!.showAbs);
         Assert.True(SpeedoStyles.Find("Forza Paddock")!.showTc && SpeedoStyles.Find("Legacy")!.showAbs);
+    }
+
+    [Fact]
+    public void AnOldDesignKeepsItsLookNowThatEveryModelHasTheExtras()
+    {
+        // Saved before 2026-12-15: a copy of a Legacy style turned into Digital kept the extras it never showed. They go,
+        // so it looks as it did; the colours and the lights from both ends were every model's already and stay.
+        const string extras = "\"lightShape\":\"Crown\",\"lightColours\":\"Design\",\"lightsFromEnds\":true,\"dialTop\":\"Power\"," +
+                              "\"dialBottom\":\"GForce\",\"ringChips\":true,\"gearChevrons\":true";
+        var digital = SpeedoDesign.FromJson("{\"layout\":\"Digital\"," + extras + "}")!;
+        Assert.Equal(SpeedoLightShape.Row, digital.LightShape);
+        Assert.False(digital.HasSatellites);
+        Assert.False(digital.ringChips || digital.gearChevrons);
+        Assert.Equal(SpeedoLightColours.Design, digital.LightColours);
+        Assert.True(digital.lightsFromEnds);
+        // Legacy keeps them all.
+        var legacy = SpeedoDesign.FromJson("{\"layout\":\"Legacy\"," + extras + "}")!;
+        Assert.Equal(SpeedoLightShape.Crown, legacy.LightShape);
+        Assert.Equal(SpeedoSatellite.Power, legacy.DialTop);
+        Assert.True(legacy.ringChips && legacy.gearChevrons);
+        // Saved since, the mark goes with it and the player's extras stay on any model, also through a copy.
+        Assert.Contains("\"extrasEverywhere\": true", digital.ToJson());
+        var mine = SpeedoStyles.BuiltIn.First(x => x.Layout == SpeedoLayout.Digital).Copy();
+        mine.lightShape = nameof(SpeedoLightShape.Straight);
+        mine.dialTop = nameof(SpeedoSatellite.Boost);
+        mine.gearChevrons = true;
+        var back = SpeedoDesign.FromJson(mine.ToJson())!;
+        Assert.Equal(SpeedoLightShape.Straight, back.LightShape);
+        Assert.Equal(SpeedoSatellite.Boost, back.DialTop);
+        Assert.True(back.gearChevrons);
+        Assert.Equal(SpeedoLightShape.Straight, mine.Copy().LightShape);
+        // The mark is found wherever it sits in the file.
+        var late = SpeedoDesign.FromJson("{\"layout\":\"Bar\",\"lightShape\":\"Crown\",\"extrasEverywhere\":true}")!;
+        Assert.Equal(SpeedoLightShape.Crown, late.LightShape);
     }
 
     [Fact]
@@ -334,6 +369,38 @@ public class SpeedoReadingTests
         var session = new TelemetrySession();
         session.Update(Car(), 10);
         Assert.Equal(5000f, session.Snapshot(20).Speedo.Rpm);
+    }
+
+    [Fact]
+    public void TheCuesFollowTheEngineNotTheNeedle()
+    {
+        // The owner's 2026-12-15 report on his race dash (smoothing 95%): the needle eased about 700 rpm behind the
+        // engine, so the lights, the flash and the red came late. Engine like his last learned one: shift at 9,550.
+        var r = new SpeedoReading { MaxRpm = 10000f, LimiterRpm = 9600f, RedRpm = 9133f, ShiftRpm = 9550f, ZoneStartRpm = 7197f, Gear = 3, Throttle = 1f, Rpm = 8770f };
+        Assert.Equal(8770f, r.CueRpm); // Nothing apart: the needle's, as before.
+        var eased = SpeedoMath.ShiftLightsOn(r, 0.4f, 17);
+        Assert.False(SpeedoMath.InRed(r));
+        r.EngineRpm = 9452f;
+        Assert.Equal(9452f, r.CueRpm);
+        Assert.True(SpeedoMath.ShiftLightsOn(r, 0.4f, 17) > eased);
+        Assert.True(SpeedoMath.InRed(r));
+        Assert.False(SpeedoMath.PastShift(r));
+        Assert.False(r.AtLimiter);
+        r.EngineRpm = 9560f;
+        Assert.True(SpeedoMath.PastShift(r));
+        Assert.True(SpeedoMath.ShiftUp(r));
+        Assert.Equal(17, SpeedoMath.ShiftLightsOn(r, 0.4f, 17));
+        Assert.True(r.AtLimiter);
+        // Just after the shift the engine drops at once while the needle is still high: the cues go off with it.
+        r.Rpm = 9300f;
+        r.EngineRpm = 6800f;
+        r.Gear = 4;
+        Assert.Equal(0, SpeedoMath.ShiftLightsOn(r, 0.4f, 17));
+        Assert.False(SpeedoMath.InRed(r));
+        Assert.False(SpeedoMath.PastShift(r));
+        Assert.False(r.AtLimiter);
+        // A copy keeps the engine's rpm.
+        Assert.Equal(6800f, r.Clone().CueRpm);
     }
 
     [Fact]

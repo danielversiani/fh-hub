@@ -54,6 +54,20 @@ namespace ForzaPaddock.Core.Telemetry
         [DataMember(Order = 13)] public List<float[]> Samples = new List<float[]>();
         /// <summary>The length driven, in metres, from the positions.</summary>
         [DataMember(Order = 14)] public float Metres;
+        /// <summary>
+        /// A rewind took the car back during this lap or run (the lap clock went back with the car where the lap was;
+        /// ADR-0036, item 8: such laps never count as records). True or false in every lap recorded since 2026-12-13;
+        /// null in older files, which do not say (the file leaves it out then). <see cref="Version"/> stays 2: older
+        /// apps refuse a newer version when importing, and they simply ignore this field.
+        /// </summary>
+        [DataMember(Order = 15, EmitDefaultValue = false)] public bool? Rewound;
+        /// <summary>
+        /// The biggest wall or car hit the app estimated during this lap or run (<see cref="Hud.HitJudge"/>: the Data Out
+        /// has no such field), as a <see cref="Hud.HitSize"/> number: 0 none, 1 light, 2 medium, 3 strong. Set in every lap
+        /// recorded since 2026-12-15; null in older files (left out then). The records list does not count a lap with a
+        /// medium or strong hit (<see cref="Training.RecordBook"/>). <see cref="Version"/> stays 2, as for <see cref="Rewound"/>.
+        /// </summary>
+        [DataMember(Order = 16, EmitDefaultValue = false)] public int? Hit;
 
         /// <summary>Metres driven along rows of channels (a jump of 50 m or more is not driving).</summary>
         public static float PathMetres(List<float[]> rows)

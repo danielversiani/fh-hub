@@ -11,12 +11,13 @@ namespace ForzaPaddock.App.Ui
     /// when it does not, the slider sets its own, 50–100%. The speedometer never followed the shared one, so
     /// it has the slider alone (100% = as before). Below, the background's own opacity (the owner, the same
     /// day: "a opacidade do background do overlay, configurar individualmente na sua página"), which is no
-    /// longer in Layout; the speedometer's is in its design.
+    /// longer in Layout; the speedometer's is in its design. Every speedometer (2026-12-13) is like the first, and
+    /// the Speedometer tab moves these rows to the one picked (<see cref="Kind"/>).
     /// </summary>
     internal sealed class OwnOpacityRows
     {
         private readonly MainForm _app;
-        private readonly BoxKind _kind;
+        private BoxKind _kind;
         private readonly Action _changed;
         private readonly CheckRow? _own;
         private readonly SliderRow _value;
@@ -31,7 +32,8 @@ namespace ForzaPaddock.App.Ui
             _app = app;
             _kind = kind;
             _changed = changed;
-            var alone = kind == BoxKind.Speedometer;
+            // A speedometer has the slider alone; the rows serve one kind or the other for good.
+            var alone = Core.Speedo.SpeedoSlots.Is(kind);
             if (!alone)
             {
                 _own = new CheckRow(T.Get("boxstyle.own")) { Help = T.Get("boxstyle.own.help") };
@@ -75,6 +77,21 @@ namespace ForzaPaddock.App.Ui
         }
 
         private BoxStyle Style => _app.Settings.Boxes ??= BoxStyle.Standard();
+
+        /// <summary>
+        /// The overlay the rows set. Only from one speedometer to another (the Speedometer tab's pick): the rows of
+        /// the other boxes have the check and the background, which a speedometer has not.
+        /// </summary>
+        public BoxKind Kind
+        {
+            get => _kind;
+            set
+            {
+                if (Core.Speedo.SpeedoSlots.Is(value) != Core.Speedo.SpeedoSlots.Is(_kind)) throw new ArgumentException("Only from one speedometer to another.", nameof(value));
+                _kind = value;
+                Load();
+            }
+        }
 
         /// <summary>Shows the saved values (when the tab opens, and after the check changes).</summary>
         public void Load()

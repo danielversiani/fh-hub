@@ -194,6 +194,25 @@ namespace ForzaPaddock.Core.Presets
         [DataMember(Order = 60)] public bool padBackground;
         /// <summary>The same for the ghost's controller box.</summary>
         [DataMember(Order = 61)] public bool ghostPadBackground;
+        // The picture boxes (a player's suggestion, passed on by the owner on 2026-12-14), one entry per box in the
+        // order of ImageBoxes.Kinds; read them with ImageOf and ImageBackgroundOf, which never fail before Clean.
+        /// <summary>
+        /// Each picture box's picture: the name of the app's copy of it in its images folder, "" for none. Only names
+        /// the app gives are kept (<see cref="ImageBoxes.IsSafeName"/>).
+        /// </summary>
+        [DataMember(Order = 62)] public string[] images = ImageBoxes.CleanNames(null);
+        /// <summary>The boxes' background plate behind each picture: off by default, the picture alone over the game.</summary>
+        [DataMember(Order = 63)] public bool[] imageBackgrounds = ImageBoxes.CleanFlags(null);
+        // The times box's flag for wall and car hits (the owner, 2026-12-15), under timesFlag.
+        /// <summary>A lap with a wall or car hit gets the "!" too (estimated: <see cref="HitJudge"/>).</summary>
+        [DataMember(Order = 64)] public bool timesHits = true;
+        /// <summary>The smallest hit that flags a lap (<see cref="HitSize"/>: Light, Medium or Strong; Medium by default).</summary>
+        [DataMember(Order = 65)] public string timesHitMin = nameof(HitSize.Medium);
+        // The owner's requests of 2026-12-15 (the car box always on, free colours).
+        /// <summary>When the car box shows (<see cref="CarBoxShow"/>): after a car change and standing (the first rule), or all the time while driving.</summary>
+        [DataMember(Order = 67)] public string carShow = nameof(CarBoxShow.Change);
+        /// <summary>The laps box's progress bar ("#RRGGBB"): the app's lime by default, as before 2026-12-15.</summary>
+        [DataMember(Order = 68)] public string lapsBarColour = DefaultLapsBarColour;
 
         [OnDeserializing]
         private void Defaults(StreamingContext context)
@@ -201,6 +220,25 @@ namespace ForzaPaddock.Core.Presets
             var fresh = new BoxOptions();
             foreach (var field in typeof(BoxOptions).GetFields(BindingFlags.Instance | BindingFlags.Public))
                 field.SetValue(this, field.GetValue(fresh));
+        }
+
+        /// <summary>
+        /// The members that stay the app's, whatever the preset (the agent's suggestion, 2026-12-14): every other member
+        /// is part of a preset's snapshot (<see cref="PresetLooks"/>). The slip box's sensitivity, which also sets the Xbox
+        /// controller's understeer and oversteer grips (ADR-0035); the angle a drift needs, which says what a drift is,
+        /// not how its box looks; and the races box's "only off the meta" button, which the player flips on the box itself
+        /// at a sign-up.
+        /// </summary>
+        public static readonly string[] AppWide = { nameof(slipSensitivity), nameof(driftThreshold), nameof(racesOffMeta) };
+
+        /// <summary>Takes the <see cref="AppWide"/> members from <paramref name="from"/>, the rest left as it is.</summary>
+        public void KeepAppWide(BoxOptions from)
+        {
+            foreach (var name in AppWide)
+            {
+                var field = typeof(BoxOptions).GetField(name, BindingFlags.Instance | BindingFlags.Public)!;
+                field.SetValue(this, field.GetValue(from));
+            }
         }
 
         public InputsModel Inputs => Parse(inputs, InputsModel.Telemetry);
@@ -211,6 +249,18 @@ namespace ForzaPaddock.Core.Presets
         public HudLook TimesLook => Parse(timesLook, HudLook.Paddock);
         public HudLook PositionLook => Parse(positionLook, HudLook.Paddock);
         public HudTarget TimesTarget => Parse(timesTarget, HudTarget.CarBest);
+        /// <summary>The smallest hit that flags a lap; never None (that would flag every lap's "no hit").</summary>
+        public HitSize TimesHitMin
+        {
+            get
+            {
+                var size = Parse(timesHitMin, HitSize.Medium);
+                return size == HitSize.None ? HitSize.Medium : size;
+            }
+        }
+
+        /// <summary>The choices for <see cref="timesHitMin"/>, the most sensitive first.</summary>
+        public static readonly string[] HitSizeChoices = { nameof(HitSize.Light), nameof(HitSize.Medium), nameof(HitSize.Strong) };
         public CompassModel Compass => Parse(compassModel, CompassModel.Tape);
         public DriftLook DriftLook => Parse(driftLook, DriftLook.Ruler);
         public DriftShow DriftShow => Parse(driftShow, DriftShow.Drifting);
@@ -223,9 +273,28 @@ namespace ForzaPaddock.Core.Presets
         public Pad.PadLook GhostPadLook => Parse(ghostPadLook, Pad.PadLook.Auto);
         public Pad.PadSourceChoice PadSource => Parse(padSource, Pad.PadSourceChoice.Controller);
         public Pad.PadGlow PadGlow => Parse(padGlow, Pad.PadGlow.Soft);
+        public CarBoxShow CarShow => Parse(carShow, CarBoxShow.Change);
+
+        /// <summary>The laps box's bar by default: the overlays' lime (BoxPainter.Accent), the colour it always had.</summary>
+        public const string DefaultLapsBarColour = "#CAFF02";
+
+        /// <summary>
+        /// The swatches offered for <see cref="lapsBarColour"/> (the agent's suggestion): the overlays' lime, white, blue,
+        /// green, red and amber; any other colour comes from "Personalizada…".
+        /// </summary>
+        public static readonly string[] LapsBarChoices = { DefaultLapsBarColour, "#FFFFFF", "#3B82F6", "#10B981", "#F5455F", "#F59E0B" };
 
         /// <summary>The controller looks' colours by default: white, like the owner's HTML overlay.</summary>
         public const string DefaultPadColour = "#FFFFFF";
+
+        /// <summary>
+        /// The looks in the order the options offer them: Auto, the two DualSense looks (the photo first, the one
+        /// Auto picks), the Xbox and the minimal one. Not the enum's order, which only grows at its end.
+        /// </summary>
+        public static readonly Pad.PadLook[] PadLookChoices =
+        {
+            Pad.PadLook.Auto, Pad.PadLook.DualSensePhoto, Pad.PadLook.DualSense, Pad.PadLook.Xbox, Pad.PadLook.Minimal,
+        };
 
         /// <summary>The colours offered for <see cref="padHighlight"/> (the owner's HTML overlay's): white, lime, blue, green.</summary>
         public static readonly string[] PadHighlightChoices = { "#FFFFFF", "#B8E600", "#3B82F6", "#10B981" };
@@ -246,8 +315,12 @@ namespace ForzaPaddock.Core.Presets
         public Pad.PadLook ResolveGhostPadLook(Pad.PadFamily family) =>
             GhostPadLook == Pad.PadLook.Auto ? ResolvePadLook(family) : GhostPadLook;
 
+        /// <summary>
+        /// Auto: the photo DualSense for a DualSense (since 2026-12-12, the owner's own picture: "Pq não usar a
+        /// foto do meu html?"), the Xbox drawing for anything else or no controller.
+        /// </summary>
         private static Pad.PadLook Resolve(Pad.PadLook look, Pad.PadFamily family) =>
-            look != Pad.PadLook.Auto ? look : family == Pad.PadFamily.DualSense ? Pad.PadLook.DualSense : Pad.PadLook.Xbox;
+            look != Pad.PadLook.Auto ? look : family == Pad.PadFamily.DualSense ? Pad.PadLook.DualSensePhoto : Pad.PadLook.Xbox;
 
         /// <summary>A colour as "#RRGGBB" ("#rgb" and a missing "#" are taken too), or <paramref name="fallback"/> when it is not one.</summary>
         public static string CleanColour(string? text, string fallback = DefaultPadColour) =>
@@ -284,6 +357,7 @@ namespace ForzaPaddock.Core.Presets
             timesTarget = TimesTarget.ToString();
             compassModel = Compass.ToString();
             timesDecimals = Math.Max(MinDecimals, Math.Min(MaxDecimals, timesDecimals));
+            timesHitMin = TimesHitMin.ToString();
             driftLook = DriftLook.ToString();
             if (Array.IndexOf(DriftRangeChoices, driftRange) < 0) driftRange = 60;
             driftThreshold = Math.Max(MinDriftThreshold, Math.Min(MaxDriftThreshold, driftThreshold));
@@ -303,6 +377,43 @@ namespace ForzaPaddock.Core.Presets
             padGlow = PadGlow.ToString();
             padHighlight = CleanColour(padHighlight);
             padFace = CleanColour(padFace);
+            carShow = CarShow.ToString();
+            lapsBarColour = CleanColour(lapsBarColour, DefaultLapsBarColour);
+            images = ImageBoxes.CleanNames(images);
+            imageBackgrounds = ImageBoxes.CleanFlags(imageBackgrounds);
+        }
+
+        /// <summary>A picture box's picture (the name of the app's copy), "" for none, for any other box and for a name the app does not give.</summary>
+        public string ImageOf(BoxKind kind)
+        {
+            var slot = ImageBoxes.SlotOf(kind);
+            var name = slot >= 0 && images != null && slot < images.Length ? images[slot] : null;
+            return name != null && ImageBoxes.IsSafeName(name) ? name : "";
+        }
+
+        /// <summary>Whether a picture box draws the boxes' background plate behind its picture.</summary>
+        public bool ImageBackgroundOf(BoxKind kind)
+        {
+            var slot = ImageBoxes.SlotOf(kind);
+            return slot >= 0 && imageBackgrounds != null && slot < imageBackgrounds.Length && imageBackgrounds[slot];
+        }
+
+        /// <summary>Gives a picture box its picture ("" for none); any other box is left alone.</summary>
+        public void SetImage(BoxKind kind, string name)
+        {
+            var slot = ImageBoxes.SlotOf(kind);
+            if (slot < 0) return;
+            images = ImageBoxes.CleanNames(images);
+            images[slot] = ImageBoxes.IsSafeName(name) ? name : "";
+        }
+
+        /// <summary>Turns a picture box's background plate on or off; any other box is left alone.</summary>
+        public void SetImageBackground(BoxKind kind, bool on)
+        {
+            var slot = ImageBoxes.SlotOf(kind);
+            if (slot < 0) return;
+            imageBackgrounds = ImageBoxes.CleanFlags(imageBackgrounds);
+            imageBackgrounds[slot] = on;
         }
 
         /// <summary>

@@ -12,6 +12,20 @@ namespace ForzaPaddock.Core.Presets
     public enum BoxFill { Box, Shadow, None }
 
     /// <summary>
+    /// The box's colour (the owner, 2026-12-15: "cor sólida (RGB) ou gradiente (com diferentes tipos, vertical, horizontal,
+    /// radial...)"): one colour, or a gradient from <see cref="BoxStyle.colour"/> to <see cref="BoxStyle.colour2"/> from top
+    /// to bottom, left to right, top left to bottom right, or the middle out.
+    /// </summary>
+    public enum BoxGradient { Solid, Vertical, Horizontal, Diagonal, Radial }
+
+    /// <summary>
+    /// The text's shadow (the owner, 2026-12-15: "com ou sem sombra, sombra dura ou macia"): the app's rule (a dark copy a
+    /// pixel away, only over a see-through box or none), none at all, a hard one (a sharp copy, no blur: the site's hard
+    /// shadows) or a soft one (blurred).
+    /// </summary>
+    public enum ShadowLook { Auto, None, Hard, Soft }
+
+    /// <summary>
     /// The background of the boxes over the game (the owner's request of 2026-11-28: with or without a
     /// box, its opacity, a border and its thickness, for every overlay). The standard boxes share one; the
     /// delta bar has its own, with no box by default.
@@ -51,6 +65,58 @@ namespace ForzaPaddock.Core.Presets
         /// value all of them shared until then.
         /// </summary>
         [DataMember(Order = 11)] public List<OwnOpacity>? ownBackground;
+        /// <summary>
+        /// Each box's own background picture (the owner, 2026-12-14: "pode entrar como fundo de um overlay com
+        /// transparência configurável"), with its opacity and how it fills the box. A box not listed has none.
+        /// </summary>
+        [DataMember(Order = 12)] public List<BoxPicture>? ownPicture;
+        /// <summary>
+        /// The typeface of the boxes' text (the owner, 2026-12-15: "Outras opções de fontes"; his answer the same day: "Lista
+        /// + do Windows"): "" for the app's own (Segoe UI for the words, Bahnschrift for the numbers, Barlow for the game-like
+        /// look), else a family's name, one that ships with the app or one installed on the player's PC. A name the PC does
+        /// not have draws the app's own, without a word.
+        /// </summary>
+        [DataMember(Order = 13)] public string font = "";
+        /// <summary>
+        /// The colour of the boxes' plain text, the white and grey of names, numbers and labels (the owner, 2026-12-15: "mudar
+        /// as cores das fontes (RGB)"): "" for the app's own, else "#AARRGGBB". The colours that mean something (better and
+        /// worse, warnings, the classes, the ghost, the lime accent) stay as they are (the agent's suggestion).
+        /// </summary>
+        [DataMember(Order = 14)] public string textColour = "";
+        /// <summary>The text's shadow: a <see cref="ShadowLook"/> name; the app's rule by default.</summary>
+        [DataMember(Order = 15)] public string textShadow = nameof(ShadowLook.Auto);
+        /// <summary>The colour of a hard or soft shadow, "#AARRGGBB" (its alpha is the shadow's strength).</summary>
+        [DataMember(Order = 16)] public string shadowColour = DefaultShadowColour;
+        /// <summary>
+        /// How far a hard or soft shadow falls down and right, in pixels, <see cref="MinShadowDistance"/>–<see cref="MaxShadowDistance"/>
+        /// (0 makes a soft one a glow all round).
+        /// </summary>
+        [DataMember(Order = 17)] public float shadowDistance = DefaultShadowDistance;
+        /// <summary>The box's colour: a <see cref="BoxGradient"/> name, one colour by default.</summary>
+        [DataMember(Order = 18)] public string gradient = nameof(BoxGradient.Solid);
+        /// <summary>A gradient's second colour, "#AARRGGBB", under the same background opacity as <see cref="colour"/>.</summary>
+        [DataMember(Order = 19)] public string colour2 = DefaultColour2;
+        /// <summary>
+        /// Each box's own look (the owner's answer of 2026-12-15, "Todas as caixas": one look for all, and each box may have
+        /// its own, as its opacity and background): every part null follows the shared one. A box not listed follows them all.
+        /// </summary>
+        [DataMember(Order = 20)] public List<BoxLook>? ownLook;
+
+        /// <summary>The app's text shadow, as a colour of its own: black at 190 of 255.</summary>
+        public const string DefaultShadowColour = "#BE000000";
+        /// <summary>Two pixels: a hard shadow that shows, like the site's (the agent's suggestion).</summary>
+        public const float DefaultShadowDistance = 2f;
+        public const float MinShadowDistance = 0f, MaxShadowDistance = 8f;
+        /// <summary>A gradient's second colour until the player picks one: a lighter graphite than the box's (the agent's suggestion).</summary>
+        public const string DefaultColour2 = "#FF2A3037";
+        /// <summary>The longest family name kept (Windows' own are far shorter).</summary>
+        public const int MaxFontName = 100;
+
+        /// <summary>
+        /// The background picture to draw with this style: set by <see cref="ForBox"/> on the light copy a box is drawn
+        /// with, never written to a file.
+        /// </summary>
+        public BoxPicture? Picture { get; private set; }
 
         [OnDeserializing]
         private void Defaults(StreamingContext context)
@@ -71,9 +137,10 @@ namespace ForzaPaddock.Core.Presets
 
         /// <summary>
         /// The whole-box opacity a box is drawn with: its own, or the shared one. The speedometer never
-        /// followed the shared one (it has no box): it is whole unless given its own.
+        /// followed the shared one (it has no box): it is whole unless given its own, and so is every extra
+        /// speedometer (2026-12-13).
         /// </summary>
-        public float BoxOpacityOf(BoxKind kind) => OwnOpacityOf(kind) ?? (kind == BoxKind.Speedometer ? 1f : WholeBox(boxOpacity));
+        public float BoxOpacityOf(BoxKind kind) => OwnOpacityOf(kind) ?? (SpeedoSlots.Is(kind) ? 1f : WholeBox(boxOpacity));
 
         /// <summary><see cref="BoxOpacityOf"/> as the 0–255 a layered window takes.</summary>
         public byte WindowAlphaOf(BoxKind kind) => Alpha(BoxOpacityOf(kind));
@@ -102,17 +169,122 @@ namespace ForzaPaddock.Core.Presets
         }
 
         /// <summary>
-        /// The style one box is drawn with: its own background opacity in place of the shared one. Only
-        /// for drawing (a light copy: it shares the lists with this one).
+        /// The style one box is drawn with: its own background opacity in place of the shared one, and its background
+        /// picture (<see cref="Picture"/>, 2026-12-14). Only for drawing (a light copy: it shares the lists with this one).
         /// </summary>
         public BoxStyle ForBox(BoxKind kind)
         {
             var background = BackgroundOf(kind);
-            if (background == opacity) return this;
+            var picture = PictureShown(kind);
+            // Its own look (2026-12-15): each part it has in place of the shared one.
+            var look = LookOf(kind);
+            if (background == opacity && picture == Picture && look == null) return this;
             var copy = (BoxStyle)MemberwiseClone();
             copy.opacity = background;
+            copy.Picture = picture;
+            if (look != null)
+            {
+                copy.font = look.font ?? font;
+                copy.textColour = look.textColour ?? textColour;
+                copy.textShadow = look.textShadow ?? textShadow;
+                copy.shadowColour = look.shadowColour ?? shadowColour;
+                copy.shadowDistance = look.shadowDistance ?? shadowDistance;
+                copy.gradient = look.gradient ?? gradient;
+                copy.colour = look.colour ?? colour;
+                copy.colour2 = look.colour2 ?? colour2;
+            }
             return copy;
         }
+
+        /// <summary>The box's colour: one colour or a gradient's kind (a broken name is one colour).</summary>
+        public BoxGradient Gradient =>
+            Enum.TryParse(gradient, out BoxGradient v) && Enum.IsDefined(typeof(BoxGradient), v) && v.ToString() == gradient ? v : BoxGradient.Solid;
+
+        /// <summary>The text's shadow (a broken name is the app's rule).</summary>
+        public ShadowLook TextShadow =>
+            Enum.TryParse(textShadow, out ShadowLook v) && Enum.IsDefined(typeof(ShadowLook), v) && v.ToString() == textShadow ? v : ShadowLook.Auto;
+
+        /// <summary>The shadow's distance as drawn: within its range, the default for a broken value.</summary>
+        public float ShadowDistance => Distance(shadowDistance) ?? DefaultShadowDistance;
+
+        /// <summary>
+        /// Whether a box drawn with this style keeps the app's own text in every way (font, colour and shadow): the painters
+        /// then draw exactly as before 2026-12-15.
+        /// </summary>
+        public bool PlainText => font.Length == 0 && textColour.Length == 0 && TextShadow == ShadowLook.Auto;
+
+        /// <summary>A box's own look, or null when it follows the shared one in every part.</summary>
+        public BoxLook? LookOf(BoxKind kind)
+        {
+            if (ownLook == null) return null;
+            var name = kind.ToString();
+            for (var i = ownLook.Count - 1; i >= 0; i--)
+                if (ownLook[i] != null && ownLook[i].box == name) return ownLook[i].Empty ? null : ownLook[i];
+            return null;
+        }
+
+        /// <summary>
+        /// Changes a box's own look: <paramref name="change"/> sets the parts it has (null = follows the shared one). The
+        /// entry goes once it says nothing; the list, once it is empty.
+        /// </summary>
+        public void SetLook(BoxKind kind, Action<BoxLook> change)
+        {
+            var name = kind.ToString();
+            BoxLook? entry = null;
+            if (ownLook != null)
+                for (var i = ownLook.Count - 1; i >= 0 && entry == null; i--)
+                    if (ownLook[i] != null && ownLook[i].box == name) entry = ownLook[i];
+            if (entry == null)
+            {
+                entry = new BoxLook { box = name };
+                (ownLook ??= new List<BoxLook>()).Add(entry);
+            }
+            change(entry);
+            entry.Clean();
+            if (!entry.Empty) return;
+            ownLook!.RemoveAll(l => l == null || l.box == name);
+            if (ownLook.Count == 0) ownLook = null;
+        }
+
+        /// <summary>A box's background picture entry, with or without a picture (its fill and opacity are kept without one), or null.</summary>
+        public BoxPicture? PictureOf(BoxKind kind)
+        {
+            if (ownPicture == null) return null;
+            var name = kind.ToString();
+            for (var i = ownPicture.Count - 1; i >= 0; i--)
+                if (ownPicture[i] != null && ownPicture[i].box == name) return ownPicture[i];
+            return null;
+        }
+
+        /// <summary>A box's background picture when it has one to draw (a name the app gives), or null.</summary>
+        public BoxPicture? PictureShown(BoxKind kind)
+        {
+            var picture = PictureOf(kind);
+            return picture != null && picture.Shows ? picture : null;
+        }
+
+        /// <summary>Gives a box a background picture ("" for none; a name the app does not give counts as none), its fill and opacity kept.</summary>
+        public void SetPicture(BoxKind kind, string image) => Entry(kind).image = ImageBoxes.IsSafeName(image) ? image : "";
+
+        /// <summary>A box's background picture's own opacity, 0–1.</summary>
+        public void SetPictureOpacity(BoxKind kind, float value) => Entry(kind).opacity = Unit(value, BoxPicture.DefaultOpacity);
+
+        /// <summary>How a box's background picture fills it.</summary>
+        public void SetPictureFill(BoxKind kind, PictureFill fill) =>
+            Entry(kind).fill = (Enum.IsDefined(typeof(PictureFill), fill) ? fill : BoxPicture.DefaultFill).ToString();
+
+        private BoxPicture Entry(BoxKind kind)
+        {
+            var found = PictureOf(kind);
+            if (found != null) return found;
+            var made = new BoxPicture { box = kind.ToString() };
+            (ownPicture ??= new List<BoxPicture>()).Add(made);
+            return made;
+        }
+
+        /// <summary>The pictures the boxes' backgrounds show (the names of the app's copies), for keeping them while in use.</summary>
+        public IEnumerable<string> Images =>
+            ownPicture == null ? Enumerable.Empty<string>() : ownPicture.Where(p => p != null && p.Shows).Select(p => p.image).ToList();
 
         private static float WholeBox(float value) => float.IsNaN(value) || float.IsInfinity(value) ? 1f : Math.Max(MinBoxOpacity, Math.Min(1f, value));
 
@@ -134,6 +306,8 @@ namespace ForzaPaddock.Core.Presets
             var copy = (BoxStyle)MemberwiseClone();
             copy.ownOpacity = ownOpacity?.Select(o => new OwnOpacity { box = o.box, opacity = o.opacity }).ToList();
             copy.ownBackground = ownBackground?.Select(o => new OwnOpacity { box = o.box, opacity = o.opacity }).ToList();
+            copy.ownPicture = ownPicture?.Where(p => p != null).Select(p => p.Copy()).ToList();
+            copy.ownLook = ownLook?.Where(l => l != null).Select(l => l.Copy()).ToList();
             return copy;
         }
 
@@ -146,10 +320,48 @@ namespace ForzaPaddock.Core.Presets
             ownOpacity = PerBox(ownOpacity, WholeBox);
             var shared = opacity;
             ownBackground = PerBox(ownBackground, v => Unit(v, shared));
+            ownPicture = Pictures(ownPicture);
             borderWidth = float.IsNaN(borderWidth) ? 1f : Math.Max(0.5f, Math.Min(8f, borderWidth));
             corner = float.IsNaN(corner) ? 2f : Math.Max(0f, Math.Min(12f, corner));
             colour = SpeedoColour.TryParse(colour, out var c) ? SpeedoColour.Text(c) : "#FF0E1012";
             borderColour = SpeedoColour.TryParse(borderColour, out var b) ? SpeedoColour.Text(b) : "#3CFFFFFF";
+            // The look of 2026-12-15: a broken part goes back to the app's own.
+            font = FontName(font) ?? "";
+            textColour = Colour(textColour) ?? "";
+            textShadow = TextShadow.ToString();
+            shadowColour = Colour(shadowColour) ?? DefaultShadowColour;
+            shadowDistance = ShadowDistance;
+            gradient = Gradient.ToString();
+            colour2 = Colour(colour2) ?? DefaultColour2;
+            ownLook = Looks(ownLook);
+        }
+
+        /// <summary>A family's name as kept: trimmed, not too long; null for none ("" or only spaces).</summary>
+        internal static string? FontName(string? name)
+        {
+            var t = name?.Trim();
+            if (string.IsNullOrEmpty(t)) return null;
+            return t!.Length > MaxFontName ? t.Substring(0, MaxFontName) : t;
+        }
+
+        /// <summary>A colour as kept ("#AARRGGBB"), or null for none or a broken one.</summary>
+        internal static string? Colour(string? text) => SpeedoColour.TryParse(text, out var argb) ? SpeedoColour.Text(argb) : null;
+
+        /// <summary>A shadow's distance within its range, or null for a broken one.</summary>
+        internal static float? Distance(float? value) =>
+            value is float v && !float.IsNaN(v) && !float.IsInfinity(v) ? Math.Max(MinShadowDistance, Math.Min(MaxShadowDistance, v)) : (float?)null;
+
+        /// <summary>One look per box, of a box that exists, each part in its range; an entry that says nothing goes.</summary>
+        private static List<BoxLook>? Looks(List<BoxLook>? list)
+        {
+            if (list == null) return null;
+            var clean = list
+                .Where(l => l != null && l.box != null && Enum.TryParse(l.box, out BoxKind k) && Enum.IsDefined(typeof(BoxKind), k) && k.ToString() == l.box)
+                .GroupBy(l => l.box).Select(g => g.Last().Copy())
+                .ToList();
+            foreach (var look in clean) look.Clean();
+            clean = clean.Where(l => !l.Empty).OrderBy(l => l.box, StringComparer.Ordinal).ToList();
+            return clean.Count == 0 ? null : clean;
         }
 
         private static List<OwnOpacity>? PerBox(List<OwnOpacity>? list, Func<float, float> clamp)
@@ -157,7 +369,33 @@ namespace ForzaPaddock.Core.Presets
             if (list == null) return null;
             var clean = list
                 .Where(o => o != null && Enum.TryParse(o.box, out BoxKind k) && Enum.IsDefined(typeof(BoxKind), k) && k.ToString() == o.box)
-                .GroupBy(o => o.box).Select(g => new OwnOpacity { box = g.Key, opacity = clamp(g.Last().opacity) }).ToList();
+                .GroupBy(o => o.box).Select(g => new OwnOpacity { box = g.Key, opacity = clamp(g.Last().opacity) })
+                // In one order whatever the order of the changes (a box's entry is taken out and added again at the end):
+                // a snapshot that looks the same reads the same (PresetLooks.Key; the review of 2026-12-14).
+                .OrderBy(o => o.box, StringComparer.Ordinal).ToList();
+            return clean.Count == 0 ? null : clean;
+        }
+
+        /// <summary>
+        /// One background picture per box, of a box that exists: a name the app gives or "", the opacity 0–1 and a fill
+        /// it knows. An entry with no picture and the default fill and opacity says nothing and goes.
+        /// </summary>
+        private static List<BoxPicture>? Pictures(List<BoxPicture>? list)
+        {
+            if (list == null) return null;
+            var clean = list
+                .Where(p => p != null && p.box != null && Enum.TryParse(p.box, out BoxKind k) && Enum.IsDefined(typeof(BoxKind), k) && k.ToString() == p.box)
+                .GroupBy(p => p.box).Select(g => g.Last())
+                .Select(p => new BoxPicture
+                {
+                    box = p.box,
+                    image = ImageBoxes.IsSafeName(p.image) ? p.image : "",
+                    opacity = Unit(p.opacity, BoxPicture.DefaultOpacity),
+                    fill = p.Fill.ToString(),
+                })
+                .Where(p => p.image.Length > 0 || p.opacity != BoxPicture.DefaultOpacity || p.fill != BoxPicture.DefaultFill.ToString())
+                .OrderBy(p => p.box, StringComparer.Ordinal)
+                .ToList();
             return clean.Count == 0 ? null : clean;
         }
 
@@ -172,5 +410,60 @@ namespace ForzaPaddock.Core.Presets
         [DataMember(Order = 1)] public string box = "";
         /// <summary>0.5–1 for the whole box, 0–1 for a background.</summary>
         [DataMember(Order = 2)] public float opacity = 1f;
+    }
+
+    /// <summary>
+    /// One box's own look (<see cref="BoxStyle.ownLook"/>, 2026-12-15): each part it has in place of the shared one, null
+    /// to follow it. The pages set them in groups (the shadow with its colour and distance, the background with its colours),
+    /// but each part is followed on its own.
+    /// </summary>
+    [DataContract]
+    public sealed class BoxLook
+    {
+        /// <summary>The box's kind, as in the presets ("Tunes", "Times"…).</summary>
+        [DataMember(Order = 1)] public string box = "";
+        /// <summary>The typeface: "" for the app's own, else a family's name (<see cref="BoxStyle.font"/>).</summary>
+        [DataMember(Order = 2, EmitDefaultValue = false)] public string? font;
+        /// <summary>The plain text's colour: "" for the app's own, else "#AARRGGBB" (<see cref="BoxStyle.textColour"/>).</summary>
+        [DataMember(Order = 3, EmitDefaultValue = false)] public string? textColour;
+        /// <summary>A <see cref="ShadowLook"/> name.</summary>
+        [DataMember(Order = 4, EmitDefaultValue = false)] public string? textShadow;
+        [DataMember(Order = 5, EmitDefaultValue = false)] public string? shadowColour;
+        [DataMember(Order = 6, EmitDefaultValue = false)] public float? shadowDistance;
+        /// <summary>A <see cref="BoxGradient"/> name.</summary>
+        [DataMember(Order = 7, EmitDefaultValue = false)] public string? gradient;
+        /// <summary>The box's colour (a gradient's first).</summary>
+        [DataMember(Order = 8, EmitDefaultValue = false)] public string? colour;
+        /// <summary>A gradient's second colour.</summary>
+        [DataMember(Order = 9, EmitDefaultValue = false)] public string? colour2;
+
+        [OnDeserializing]
+        private void Defaults(StreamingContext context)
+        {
+            box = "";
+            font = textColour = textShadow = shadowColour = gradient = colour = colour2 = null;
+            shadowDistance = null;
+        }
+
+        /// <summary>Follows the shared look in every part.</summary>
+        public bool Empty => font == null && textColour == null && textShadow == null && shadowColour == null && shadowDistance == null
+                             && gradient == null && colour == null && colour2 == null;
+
+        public BoxLook Copy() => (BoxLook)MemberwiseClone();
+
+        /// <summary>Every part it has in its range; a broken one follows the shared look again.</summary>
+        public void Clean()
+        {
+            if (font != null) font = BoxStyle.FontName(font) ?? "";
+            if (textColour != null) textColour = textColour.Trim().Length == 0 ? "" : BoxStyle.Colour(textColour);
+            if (textShadow != null)
+                textShadow = Enum.TryParse(textShadow, out ShadowLook s) && Enum.IsDefined(typeof(ShadowLook), s) && s.ToString() == textShadow ? textShadow : null;
+            shadowColour = BoxStyle.Colour(shadowColour);
+            shadowDistance = BoxStyle.Distance(shadowDistance);
+            if (gradient != null)
+                gradient = Enum.TryParse(gradient, out BoxGradient g) && Enum.IsDefined(typeof(BoxGradient), g) && g.ToString() == gradient ? gradient : null;
+            colour = BoxStyle.Colour(colour);
+            colour2 = BoxStyle.Colour(colour2);
+        }
     }
 }

@@ -8,11 +8,14 @@ namespace ForzaPaddock.Core.Tests;
 public class PadBoxesTests
 {
     [Fact]
-    public void TheControllerKindsComeLastAndKeepTheirNames()
+    public void TheControllerKindsKeepTheirPlaceAndTheirNames()
     {
-        // Presets, opacity lists and OBS links ("/box/pad", "/box/ghostpad") keep the names: never rename them.
-        var names = Enum.GetNames(typeof(BoxKind));
-        Assert.Equal(new[] { "Suspension", "Pad", "GhostPad" }, names.Skip(names.Length - 3).ToArray());
+        // Presets, opacity lists and OBS links ("/box/pad", "/box/ghostpad") keep the names: never rename them. Only
+        // kinds added later come after them (the extra speedometers, 2026-12-13, then the picture boxes, ImageBoxesTests).
+        var names = Enum.GetNames(typeof(BoxKind)).ToList();
+        var at = names.IndexOf("Suspension");
+        Assert.Equal(new[] { "Suspension", "Pad", "GhostPad" }, names.Skip(at).Take(3).ToArray());
+        Assert.Equal(new[] { "Speedometer2", "Speedometer3" }, names.Skip(at + 3).Take(2).ToArray());
         Assert.Equal(BoxKind.GhostPad, new BoxPlacement { Kind = "GhostPad" }.KindValue);
     }
 
@@ -90,11 +93,12 @@ public class PadBoxesTests
     public void AutoFollowsTheControllerAndTheGhostFollowsThePlayer()
     {
         var o = new BoxOptions();
-        Assert.Equal(PadLook.DualSense, o.ResolvePadLook(PadFamily.DualSense));
+        // A DualSense: the owner's photo since 2026-12-12 (the drawn one before).
+        Assert.Equal(PadLook.DualSensePhoto, o.ResolvePadLook(PadFamily.DualSense));
         Assert.Equal(PadLook.Xbox, o.ResolvePadLook(PadFamily.Xbox));
         // No controller (the game's values) or one not known: the Xbox drawing.
         Assert.Equal(PadLook.Xbox, o.ResolvePadLook(PadFamily.Unknown));
-        Assert.Equal(PadLook.DualSense, o.ResolveGhostPadLook(PadFamily.DualSense));
+        Assert.Equal(PadLook.DualSensePhoto, o.ResolveGhostPadLook(PadFamily.DualSense));
         Assert.Equal(PadLook.Xbox, o.ResolveGhostPadLook(PadFamily.Unknown));
 
         // A look chosen stays, whatever the controller; the ghost's Auto takes it too.

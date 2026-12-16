@@ -23,8 +23,12 @@ namespace ForzaPaddock.App.Speedo
         private const float PanelT1 = -14f;
 
         private static float[]? _panelTable;
-        /// <summary>The Painel's still parts, drawn once per look and size (DrawPanel).</summary>
-        private static readonly Dictionary<string, Bitmap> PanelLayers = new Dictionary<string, Bitmap>();
+        /// <summary>
+        /// The Painel's still parts, drawn once per look and size (DrawPanel), for the drawings with no shelf of their own:
+        /// the tab's example, the gallery, the previews and the bench. Each speedometer over the game keeps its own
+        /// (2026-12-13). Past six, the one used longest ago goes, not all of them.
+        /// </summary>
+        private static readonly KeptLayers<Bitmap> SharedLayers = new KeptLayers<Bitmap>(6);
         private static TextureBrush? _carbon;
 
         private static readonly StringFormat PanelFormat = new StringFormat(StringFormat.GenericTypographic)
@@ -127,6 +131,9 @@ namespace ForzaPaddock.App.Speedo
 
         private sealed partial class Canvas
         {
+            /// <summary>Where this drawing keeps the Painel's still parts (its speedometer's shelf), or null for the shared one.</summary>
+            private readonly KeptLayers<Bitmap>? _layers;
+
             /// <summary>
             /// Painel: a whole dash for the bottom of the screen (the owner's round-2 mockup, accepted on
             /// 2026-12-04 as the starting point; built 2026-12-07). A low hood with a stitched brow, the shift
@@ -137,15 +144,23 @@ namespace ForzaPaddock.App.Speedo
             /// </summary>
             private void DrawPanel()
             {
+                // The box's background picture (2026-12-14) under the whole dash, in the box's corners: the hood, when the
+                // design draws it, covers it where they meet.
+                if (_picture != null)
+                    using (var box = RoundRect(new RectangleF(0f, 0f, W, _h), _d.cornerRadius))
+                        Overlay.ImageArt.PaintBackground(_g, box, _picture);
                 var state = _g.Save();
+                var outerK = _k;
+                var outerO = _o;
                 try
                 {
                     var k = W / SpeedoDesign.PanelWidth;
                     _g.ScaleTransform(k, k);
                     _g.TranslateTransform(10f, -30f);
-                    // Its units to the speedometer's, for the pieces' places.
-                    _k = k;
-                    _o = new PointF(10f * k, -30f * k);
+                    // Its units to the speedometer's, for the pieces' places (on top of the units drawn in: the Painel
+                    // is drawn smaller with small dials beside it).
+                    _o = new PointF(_o.X + 10f * k * _k, _o.Y - 30f * k * _k);
+                    _k = k * _k;
                     var maxRpm = _r.MaxRpm > 0f ? _r.MaxRpm : 8000f;
                     var max = Math.Max(1, (int)Math.Ceiling(maxRpm / 1000f - 0.001f)) * 1000f;
                     // The parts that do not move come from a picture kept for this look and size (drawing them all
@@ -156,6 +171,8 @@ namespace ForzaPaddock.App.Speedo
                 finally
                 {
                     _g.Restore(state);
+                    _k = outerK;
+                    _o = outerO;
                 }
             }
 
@@ -191,7 +208,12 @@ namespace ForzaPaddock.App.Speedo
                     }
                 }
                 if (_d.plate && still) PanelHood();
-                if (_d.showShiftLights) Part(SpeedoPart.ShiftLights, PanelLightsBox(), () => PanelLights(still), record);
+                if (_d.showShiftLights)
+                {
+                    // Legacy's crown or straight bar (2026-12-15): along the brow, all drawn with the moving parts.
+                    if (_d.LightShape == SpeedoLightShape.Row) Part(SpeedoPart.ShiftLights, PanelLightsBox(), () => PanelLights(still), record);
+                    else if (!still) Part(SpeedoPart.ShiftLights, PanelLightsBox(), () => ShiftLights(PanelLightsBox(), 13f));
+                }
                 Part(SpeedoPart.Tach, RectangleF.FromLTRB(PanelCx - PanelRx - 9f, PanelCy - PanelRy - 9f, PanelCx + PanelRx + 9f, PanelBase), () => PanelDial(max, maxRpm, still), record);
                 PanelReadings(shift, down, still);
                 if (_d.showPedals) Part(SpeedoPart.Pedals, new RectangleF(250f, 258f, 22f, 82f), () => PanelPedals(254f, 262f, still), record);
@@ -242,7 +264,8 @@ namespace ForzaPaddock.App.Speedo
 
             /// <summary>
             /// Draws the still parts from a picture kept for this look, size and engine, making it the first
-            /// time. False when the canvas is turned or mirrored, or too big to keep: then they are drawn as usual.
+            /// time, on this speedometer's shelf (or the shared one). False when the canvas is turned or mirrored, or
+            /// too big to keep: then they are drawn as usual.
             /// </summary>
             private bool PanelFromLayer(float max, float maxRpm)
             {
@@ -259,17 +282,13 @@ namespace ForzaPaddock.App.Speedo
                 if (width < 8 || height < 8 || (long)width * height > 16_000_000L) return false;
                 var key = string.Join("|", PanelLook(), width, height, (left - x).ToString("0.00", CultureInfo.InvariantCulture),
                                       (top - y).ToString("0.00", CultureInfo.InvariantCulture), max, maxRpm * _redShare);
-                lock (PanelLayers)
+                var shelf = _layers ?? SharedLayers;
+                lock (shelf)
                 {
-                    if (!PanelLayers.TryGetValue(key, out var layer))
+                    var layer = shelf.Get(key, () =>
                     {
-                        if (PanelLayers.Count >= 6)
-                        {
-                            foreach (var old in PanelLayers.Values) old.Dispose();
-                            PanelLayers.Clear();
-                        }
-                        layer = new Bitmap(width, height, System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
-                        using (var g = Graphics.FromImage(layer))
+                        var made = new Bitmap(width, height, System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
+                        using (var g = Graphics.FromImage(made))
                         using (var m = new Matrix(e[0], e[1], e[2], e[3], e[4] - x, e[5] - y))
                         {
                             g.SmoothingMode = SmoothingMode.AntiAlias;
@@ -279,8 +298,8 @@ namespace ForzaPaddock.App.Speedo
                             var layerCanvas = new Canvas(g, _d, _r, _t, _u, _h) { _k = _k, _o = _o };
                             layerCanvas.PanelParts(max, maxRpm, still: true);
                         }
-                        PanelLayers[key] = layer;
-                    }
+                        return made;
+                    });
                     var state = _g.Save();
                     _g.ResetTransform();
                     _g.InterpolationMode = InterpolationMode.NearestNeighbor;
@@ -296,7 +315,7 @@ namespace ForzaPaddock.App.Speedo
                 _d.needleColour, _d.textColour, _d.dimColour, _d.accentColour, _d.font, _d.italic, _d.plate, _d.ticks, _d.tickNumbers, _d.showShiftLights,
                 _d.shiftLights, _d.lightColours, _d.lightsFromEnds, _d.showShiftArrow, _d.showRpm, _d.showSpeed, _d.showUnit, _d.showGear, _d.showTc, _d.showAbs,
                 _d.showStability, _d.showBoost, _d.showPower, _d.clock, _d.showPedals, _d.redlinePulse, _d.glow, _u.Mph, _u.Power, T.Get("speedo.panel.gear"),
-                _d.speedSize, PlacesKey());
+                _d.speedSize, PlacesKey(), _d.lightShape, _d.ringChips, _d.gearChevrons);
 
             private float Halo => Math.Min(1f, _glow);
 
@@ -646,7 +665,11 @@ namespace ForzaPaddock.App.Speedo
 
                 var gx = PanelCx + 205f;
                 var frame = new RectangleF(gx - 36f, PanelCy - 86f, 72f, 96f);
-                Part(SpeedoPart.Gear, new RectangleF(frame.X, frame.Y, frame.Width, 122f), () =>
+                // Legacy's chevrons (2026-12-15): over the frame, and under the word under it.
+                var chevronUp = new PointF(gx, frame.Top - 16f);
+                var chevronDown = new PointF(gx, PanelCy + 50f);
+                var gearBox = _d.gearChevrons ? RectangleF.FromLTRB(frame.X, chevronUp.Y - 10f, frame.Right, chevronDown.Y + 10f) : new RectangleF(frame.X, frame.Y, frame.Width, 122f);
+                Part(SpeedoPart.Gear, gearBox, () =>
                 {
                     if (still)
                     {
@@ -665,6 +688,11 @@ namespace ForzaPaddock.App.Speedo
                             PanelGlow(path, shift ? Green : Blue, 1.6f, 14f);
                             using (var p = new Pen(shift ? Green : Blue, 1.6f)) _g.DrawPath(p, path);
                         }
+                    if (_d.gearChevrons)
+                    {
+                        Chevron(chevronUp, 30f, up: true, shift ? Green : Alpha(_text, 0.12f));
+                        Chevron(chevronDown, 30f, up: false, down ? Blue : Alpha(_text, 0.12f));
+                    }
                     var pop = _d.gearPop ? 1f + 0.28f * Math.Max(0f, 1f - _r.SinceGearChange / 0.25f) : 1f;
                     var size = 82f * _d.gearSize * pop;
                     PanelText(SpeedoMath.GearText(_r.Gear), size, false, gx, PanelCy - 10f - (size - 82f) * 0.35f, shift ? Green : down ? Blue : _accent, StringAlignment.Center);
@@ -687,6 +715,13 @@ namespace ForzaPaddock.App.Speedo
                 if (_d.showAbs) chips.Add(("ABS", Amber, _r.Abs));
                 if (_d.showStability) chips.Add(("STAB", _r.Stab == 2 ? _red : Yellow, _r.Stab > 0));
                 if (chips.Count == 0) return;
+                if (_d.ringChips)
+                {
+                    // In Legacy's look (2026-12-15), drawn with the moving parts.
+                    var place = new RectangleF(PanelCx - (chips.Count - 1) * 31f - 25f, PanelCy + 40f, (chips.Count - 1) * 62f + 50f, 24f);
+                    if (!still) Part(SpeedoPart.Assists, RingSpan(place), () => RingLights(place, chips));
+                    return;
+                }
                 Part(SpeedoPart.Assists, new RectangleF(PanelCx - (chips.Count - 1) * 31f - 25f, PanelCy + 44f, (chips.Count - 1) * 62f + 50f, 19f), () =>
                 {
                     for (var i = 0; i < chips.Count; i++)
@@ -756,7 +791,7 @@ namespace ForzaPaddock.App.Speedo
                     right.Add((T.Get(label), clock, ""));
                     // With a lap or race time, the time of day under it, as in the mockup.
                     if (_d.Clock != SpeedoClock.Real)
-                        right.Add((T.Get("speedo.panel.clock"), DateTime.Now.ToString("HH:mm", CultureInfo.InvariantCulture), ""));
+                        right.Add((T.Get("speedo.panel.clock"), (FixedNow ?? DateTime.Now).ToString("HH:mm", CultureInfo.InvariantCulture), ""));
                 }
                 if (right.Count == 0) return;
                 const float rx = 1800f - 282f - WingWidth;
