@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T09:53:36.739Z",
+  "generatedAt": "2026-12-16T17:02:12.994Z",
   "items": [
     {
       "carId": "2011-subaru-wrx-sti",
@@ -910,6 +910,26 @@
       "score": 0.713,
       "seasonId": "s08-winter",
       "tuneId": "nc-cf506335bf"
+    },
+    {
+      "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s08-winter--horizon-life-the-trial--misstle-toe-to-toe-racing",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.62,
+      "seasonId": "s08-winter",
+      "tuneId": "nc-57d0f499d3"
     }
   ],
   "schemaVersion": 1

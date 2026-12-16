@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T01:15:37.257Z",
+  "generatedAt": "2026-12-16T17:02:12.994Z",
   "items": [
     {
       "buildTags": [],
@@ -138,6 +138,48 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "icefrice8724"
+    },
+    {
+      "buildTags": [],
+      "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-57d0f499d3",
+      "lapRefs": [
+        {
+          "time": "1:05.8",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:05.8",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 66,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 136,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "msr-hokaze"
     },
     {
       "buildTags": [
@@ -588,11 +630,14 @@
     {
       "buildTags": [],
       "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-f41fb44d77",
+      "metaRank": 66,
       "name": "4G63 Road Allround T1.5 Shirakawa 05.8 A/M",
       "observations": [
         {
@@ -612,10 +657,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "zvtcjau"
     },
     {

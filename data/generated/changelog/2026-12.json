@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T07:52:09.768Z",
+  "generatedAt": "2026-12-16T17:02:12.994Z",
   "items": [
     {
       "at": "2026-12-01T02:10:30.458Z",
@@ -8076,6 +8076,45 @@
       "kind": "added",
       "sourceId": "noa-miyako",
       "surface": "cross-country"
+    },
+    {
+      "after": "t1",
+      "at": "2026-12-16T17:02:12.994Z",
+      "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|2004-mitsubishi-lancer-evolution-viii-mr|B|road",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2026-12-16T17:02:12.994Z",
+      "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
+      "class": "B",
+      "entity": {
+        "id": "nc-57d0f499d3",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "A road AWD",
+      "at": "2026-12-16T17:02:12.994Z",
+      "carId": "2021-bmw-m4-competition-coupe",
+      "class": "A",
+      "entity": {
+        "id": "nc-f6c8a69e71",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
     }
   ],
   "schemaVersion": 1
