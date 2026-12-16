@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T01:15:37.257Z",
+  "generatedAt": "2026-12-16T07:52:09.768Z",
   "items": [
     {
       "buildTags": [],
@@ -228,6 +228,52 @@
       "tier": "t2",
       "tierSource": "meta-table",
       "tunerId": "drx-q3"
+    },
+    {
+      "buildTags": [],
+      "carId": "1972-chevrolet-k-10-custom",
+      "categories": [
+        "meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-b04ca45b11",
+      "lapRefs": [
+        {
+          "time": "2:34.9",
+          "track": "Takashiro"
+        },
+        {
+          "time": "2:06.2",
+          "track": "Rurikoji"
+        }
+      ],
+      "metaNotes": "高城 2:34.9 瑠璃光寺 2:06.2 前中段加速非常快 阻力极高没有后段 刚性略微欠缺 手感可能有些奇怪 车尾有些甩 有一点驾驶难度",
+      "metaNotesI18n": {
+        "en": "Very strong low and mid-range acceleration, very high drag and no top end; slightly lacking rigidity, the feel can be odd and the rear steps out a little. Somewhat difficult.",
+        "pt-br": "Acelera fortíssimo em baixa e média, arrasto altíssimo e sem fôlego em alta; falta um pouco de rigidez, sensação pode ser estranha e a traseira escapa um pouco. Tem certa dificuldade."
+      },
+      "metaRank": 3,
+      "name": "B cross-country AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 7,
+          "sourceId": "noa-miyako",
+          "tab": "b-cross-country"
+        }
+      ],
+      "role": "allround",
+      "score": 0.685,
+      "surface": "cross-country",
+      "tier": "meta-plus",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "noa-seako"
     },
     {
       "buildTags": [],

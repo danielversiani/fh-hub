@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T01:15:37.257Z",
+  "generatedAt": "2026-12-16T07:52:09.768Z",
   "items": [
     {
       "at": "2026-12-01T02:10:30.458Z",
@@ -8050,6 +8050,32 @@
       "kind": "added",
       "sourceId": "kleis",
       "surface": "dirt"
+    },
+    {
+      "at": "2026-12-16T07:52:09.768Z",
+      "before": "A road AWD",
+      "carId": "2010-lexus-lfa",
+      "class": "A",
+      "entity": {
+        "id": "nc-68d41cd1c8",
+        "type": "tune"
+      },
+      "kind": "removed",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B cross-country AWD",
+      "at": "2026-12-16T07:52:09.768Z",
+      "carId": "1972-chevrolet-k-10-custom",
+      "class": "B",
+      "entity": {
+        "id": "nc-b04ca45b11",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country"
     }
   ],
   "schemaVersion": 1

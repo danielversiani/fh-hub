@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T05:50:40.412Z",
+  "generatedAt": "2026-12-16T07:52:09.768Z",
   "items": [
     {
       "buildTags": [
@@ -37157,42 +37157,6 @@
     },
     {
       "buildTags": [],
-      "carId": "2010-lexus-lfa",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "A",
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-68d41cd1c8",
-      "lapRefs": [
-        {
-          "time": "1:00.3",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川1:00.3",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 81,
-      "name": "A road AWD",
-      "role": "allround",
-      "score": 0.62,
-      "sourceIds": [
-        "noa-miyako"
-      ],
-      "surface": "road",
-      "tier": "t1",
-      "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "k1z-bard"
-    },
-    {
-      "buildTags": [],
       "carId": "2017-mercedes-amg-gt-r",
       "categories": [],
       "class": "S1",
@@ -44881,11 +44845,11 @@
       "id": "nc-7e480abca9",
       "lapRefs": [
         {
-          "time": "1:00.3",
+          "time": "1:00.0",
           "track": "Shirakawa"
         }
       ],
-      "metaNotes": "白川1:00.3",
+      "metaNotes": "白川1:00.0",
       "metaNotesI18n": {
         "en": "",
         "pt-br": ""
@@ -62915,6 +62879,46 @@
       "tunerId": "nomv1"
     },
     {
+      "buildTags": [],
+      "carId": "1972-chevrolet-k-10-custom",
+      "categories": [
+        "meta"
+      ],
+      "class": "B",
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-b04ca45b11",
+      "lapRefs": [
+        {
+          "time": "2:34.9",
+          "track": "Takashiro"
+        },
+        {
+          "time": "2:06.2",
+          "track": "Rurikoji"
+        }
+      ],
+      "metaNotes": "高城 2:34.9 瑠璃光寺 2:06.2 前中段加速非常快 阻力极高没有后段 刚性略微欠缺 手感可能有些奇怪 车尾有些甩 有一点驾驶难度",
+      "metaNotesI18n": {
+        "en": "Very strong low and mid-range acceleration, very high drag and no top end; slightly lacking rigidity, the feel can be odd and the rear steps out a little. Somewhat difficult.",
+        "pt-br": "Acelera fortíssimo em baixa e média, arrasto altíssimo e sem fôlego em alta; falta um pouco de rigidez, sensação pode ser estranha e a traseira escapa um pouco. Tem certa dificuldade."
+      },
+      "metaRank": 3,
+      "name": "B cross-country AWD",
+      "role": "allround",
+      "score": 0.685,
+      "sourceIds": [
+        "noa-miyako"
+      ],
+      "surface": "cross-country",
+      "tier": "meta-plus",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "noa-seako"
+    },
+    {
       "buildTags": [
         "purist"
       ],
@@ -75911,32 +75915,17 @@
         "off-meta"
       ],
       "class": "A",
-      "credited": true,
-      "difficulty": "very-easy",
       "drivetrain": "RWD",
       "id": "nc-d2317623aa",
-      "lapRefs": [
-        {
-          "time": "1:00.3",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川1:00.3",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
       "metaRank": 81,
       "name": "A Road Allround (This car is finally good)",
-      "role": "allround",
-      "score": 0.62,
+      "score": 0.571,
       "sourceIds": [
         "kleis"
       ],
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
-      "tires": "rally",
       "tunerId": "zombiejesus52"
     },
     {
