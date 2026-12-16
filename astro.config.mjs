@@ -84,9 +84,46 @@ const SITE = 'https://forzapaddock.racing';
 const NOT_IN_SITEMAP = /^(en\/)?((status|404|cars)\/?$|guides\/draft\/|app\/colaborar-)/;
 
 /**
+ * Date (YYYY-MM-DD) a page's content last changed, read from the data it is built from; null when
+ * no data file says so (the sitemap then gives no date, which search engines accept). The pipeline
+ * rewrites a data file, and its `generatedAt`, only when its items change (pipeline/build/write.ts),
+ * so these dates move only when the page does (ADR-0022, update of 2026-12-15).
+ * - cars/<id>/: the car's tunes (data/generated/tunes/by-car/<id>.json);
+ * - playlist/<season>/: the season's events and picks (data/generated/playlist/{events,picks});
+ * - meta/<source>/: the mirrored table (data/generated/mirrors/<source>.json).
+ * @param {string} pt page path without the locale prefix, e.g. "cars/2013-toyota-86/"
+ * @returns {string | null}
+ */
+function lastmodOf(pt) {
+  /** @param {string} file */
+  const stamp = (file) => {
+    try {
+      const at = JSON.parse(fs.readFileSync(path.join('data/generated', file), 'utf8')).generatedAt;
+      return typeof at === 'string' && /^\d{4}-\d{2}-\d{2}/.test(at) ? at.slice(0, 10) : null;
+    } catch {
+      return null;
+    }
+  };
+  /** @param {(string | null)[]} dates */
+  const latest = (dates) =>
+    dates.reduce(
+      (a, b) => (b !== null && (a === null || b > a) ? b : a),
+      /** @type {string | null} */ (null),
+    );
+  const m = /^(cars|playlist|meta)\/([a-z0-9-]+)\/$/.exec(pt);
+  if (!m) return null;
+  const [, section, id] = m;
+  if (section === 'cars') return stamp(`tunes/by-car/${id}.json`);
+  if (section === 'playlist')
+    return latest([stamp(`playlist/events/${id}.json`), stamp(`playlist/picks/${id}.json`)]);
+  return stamp(`mirrors/${id}.json`);
+}
+
+/**
  * Writes dist/sitemap.xml after the build: every page, with its PT-BR/EN pair as hreflang
- * alternates (ADR-0022). Endpoints (paths with a file extension) are left out. Sorted, so the
- * file only changes when pages do.
+ * alternates (ADR-0022) and, where the data says when it last changed, a <lastmod> (lastmodOf).
+ * Endpoints (paths with a file extension) are left out. Sorted, so the file only changes when
+ * pages do.
  * @returns {import('astro').AstroIntegration}
  */
 function sitemap() {
@@ -123,7 +160,9 @@ function sitemap() {
                 )
                 .join('')
             : '';
-          return `  <url>\n    <loc>${escape(url(p))}</loc>${links}\n  </url>`;
+          const lastmod = lastmodOf(pt);
+          const date = lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : '';
+          return `  <url>\n    <loc>${escape(url(p))}</loc>${date}${links}\n  </url>`;
         });
         const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join('\n')}\n</urlset>\n`;
         fs.writeFileSync(new URL('sitemap.xml', dir), xml);

@@ -16,7 +16,7 @@ const { locale, tuner } = Astro.props;
 <Base
   locale={locale}
   path={`/tuners/${tuner.id}/`}
-  title={tuner.displayName}
+  title={t(locale, 'seo.tunerTitle', { tuner: tuner.displayName })}
   description={t(locale, 'seo.tuner', { tuner: tuner.displayName, count: tuner.tuneCount })}
 >
   <p class="label">
