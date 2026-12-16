@@ -266,6 +266,9 @@ O modo normal mostra fotos do mundo animado (`public/world/<lugar>.webp`, [ADR-0
   1. Adicione a propriedade de **domínio** `forzapaddock.racing`.
   2. Prove que o domínio é seu com o registro TXT. Como o DNS fica no Cloudflare, aceite a configuração automática ou cole o registro em DNS.
   3. Em **Sitemaps**, envie `https://forzapaddock.racing/sitemap.xml`.
+  4. Site novo: em **Inspeção de URL**, cole o endereço da página inicial e clique em **Solicitar indexação**. Faça o mesmo com `/en/`, `/app/`, `/playlist/`, `/meta/` e alguns carros populares. O Google aceita uns 10 pedidos por dia.
+  5. Em **Indexação › Páginas**, veja por que páginas ficaram de fora. "Descoberta, mas não indexada no momento" é comum em site novo e melhora com links de outros sites.
+- **www para o endereço sem www** (uma vez, painel do Cloudflare, zona `forzapaddock.racing`): **Rules › Redirect Rules › Create rule › Templates › "Redirect from WWW to Root"**, código 301, mantendo o caminho e a consulta; salve e ligue. Teste abrindo `https://www.forzapaddock.racing/playlist/`: ele deve parar em `https://forzapaddock.racing/playlist/`. Não pode ficar no Worker ([ADR-0022](adr/0022-busca-e-assistentes-de-ia.md), atualização de 2026-12-15).
 - **Bing Webmaster Tools** (bing.com/webmasters): importe o site do Search Console. O Bing alimenta o ChatGPT e outros assistentes.
 - **Visitas:** no painel do Cloudflare, ative **Web Analytics** para o domínio, sem cookies. A contagem começa no dia em que for ativada.
 - **Conferir rapidamente:**

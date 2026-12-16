@@ -28,7 +28,9 @@ interface Props {
 }
 
 const { locale, title, description, path, image, noindex = false } = Astro.props;
-const pageTitle = title ? `${title} · ${t(locale, 'site.name')}` : t(locale, 'site.name');
+// Titles say what people search for ("tunes", "Forza Horizon 6"); the home page, which has no
+// title of its own, gets the site's (ADR-0022, update of 2026-12-15).
+const pageTitle = title ? `${title} · ${t(locale, 'site.name')}` : t(locale, 'seo.homeTitle');
 const pageDescription = description ?? t(locale, 'site.tagline');
 // Search engines and AI assistants read these (ADR-0022): absolute addresses only.
 const abs = (p: string) => new URL(p, Astro.site).href;

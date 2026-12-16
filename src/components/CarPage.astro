@@ -14,6 +14,8 @@ interface Props {
 const { locale, car } = Astro.props;
 const data = buildBrowseData();
 const browseCar = data.cars.find((c) => c.id === car.id)!;
+// The title says "tunes" only when the car has some (ADR-0022, update of 2026-12-15).
+const tuneCount = data.tunes.filter((tune) => tune.car === car.id).length;
 const builds = buildsFor(
   data.tunes.filter((tune) => tune.car === car.id),
   data.meta.filter((m) => m.car === car.id),
@@ -25,11 +27,8 @@ const builds = buildsFor(
 <Base
   locale={locale}
   path={`/cars/${car.id}/`}
-  title={car.displayName}
-  description={t(locale, 'seo.car', {
-    car: car.displayName,
-    count: data.tunes.filter((tune) => tune.car === car.id).length,
-  })}
+  title={tuneCount > 0 ? t(locale, 'seo.carTitle', { car: car.displayName }) : car.displayName}
+  description={t(locale, 'seo.car', { car: car.displayName, count: tuneCount })}
   image={browseCar.image}
 >
   {/* The car's photo sits behind the name and fades into the page (owner's request). */}
