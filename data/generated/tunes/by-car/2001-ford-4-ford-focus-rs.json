@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T17:02:12.994Z",
+  "generatedAt": "2026-12-17T08:48:56.797Z",
   "items": [
     {
       "buildTags": [],
@@ -33,6 +33,41 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "ams-carver"
+    },
+    {
+      "buildTags": [
+        "stock-look"
+      ],
+      "carId": "2001-ford-4-ford-focus-rs",
+      "categories": [],
+      "class": "A",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-5f12f65aa2",
+      "name": "A Road | Stock Look | 01.9 Shirakawa",
+      "observations": [
+        {
+          "raw": {
+            "Car": "2001 Ford #4 Ford Focus RS",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "A Road | Stock Look | 01.9 Shirakawa",
+            "Tuner": "DRX Q3",
+            "fill": "FFFF0000"
+          },
+          "row": 1643,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "drx-q3"
     },
     {
       "buildTags": [],

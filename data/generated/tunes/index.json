@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T19:03:50.011Z",
+  "generatedAt": "2026-12-17T08:48:56.797Z",
   "items": [
     {
       "buildTags": [
@@ -28229,6 +28229,23 @@
     },
     {
       "buildTags": [],
+      "carId": "1995-mitsubishi-lancer-evolution-iii-gsr",
+      "categories": [],
+      "class": "A",
+      "drivetrain": "AWD",
+      "id": "nc-4e95ce00d7",
+      "name": "A Dirt Impostor",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "kapienpl"
+    },
+    {
+      "buildTags": [],
       "carId": "1955-chevrolet-150-utility-sedan",
       "categories": [
         "meta"
@@ -29938,6 +29955,27 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "icefrice8724"
+    },
+    {
+      "buildTags": [
+        "purist"
+      ],
+      "carId": "2011-ford-f-150-svt-raptor",
+      "categories": [
+        "purist"
+      ],
+      "class": "A",
+      "drivetrain": "AWD",
+      "id": "nc-52c07e7218",
+      "name": "Road Purist | 01.7 Shirakawa",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "drx-q3"
     },
     {
       "buildTags": [],
@@ -33911,6 +33949,25 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "waste312"
+    },
+    {
+      "buildTags": [
+        "stock-look"
+      ],
+      "carId": "2001-ford-4-ford-focus-rs",
+      "categories": [],
+      "class": "A",
+      "drivetrain": "AWD",
+      "id": "nc-5f12f65aa2",
+      "name": "A Road | Stock Look | 01.9 Shirakawa",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "drx-q3"
     },
     {
       "buildTags": [],
@@ -41215,23 +41272,6 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "zvtcjau"
-    },
-    {
-      "buildTags": [],
-      "carId": "1984-audi-sport-quattro",
-      "categories": [],
-      "class": "A",
-      "drivetrain": "AWD",
-      "id": "nc-73c3bd3f01",
-      "name": "A Dirt Aero+V8+Centri",
-      "score": 0.474,
-      "sourceIds": [
-        "kleis"
-      ],
-      "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
-      "tunerId": "kapienpl"
     },
     {
       "buildTags": [
@@ -59393,6 +59433,25 @@
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "zookiiwi"
+    },
+    {
+      "buildTags": [
+        "full-aero"
+      ],
+      "carId": "1984-audi-sport-quattro",
+      "categories": [],
+      "class": "A",
+      "drivetrain": "AWD",
+      "id": "nc-a62d514d4c",
+      "name": "A Dirt V8 Centri Full Aero Upd8",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "kapienpl"
     },
     {
       "buildTags": [
@@ -78211,7 +78270,7 @@
       "id": "nc-d890f14f98",
       "metaRank": 33,
       "name": "C8 Z06 CC Sprint T1 M/C",
-      "score": 0.505,
+      "score": 0.571,
       "sourceIds": [
         "kleis"
       ],
@@ -78414,6 +78473,23 @@
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
+      "tunerId": "logikj"
+    },
+    {
+      "buildTags": [],
+      "carId": "2011-subaru-wrx-sti",
+      "categories": [],
+      "class": "A",
+      "drivetrain": "AWD",
+      "id": "nc-d9149000ab",
+      "name": "A Dirt Rally Strong",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
       "tunerId": "logikj"
     },
     {
@@ -79892,19 +79968,15 @@
       ],
       "class": "A",
       "credited": true,
-      "difficulty": "medium",
+      "difficulty": "very-easy",
       "drivetrain": "AWD",
       "fromMeta": true,
       "id": "nc-de64f58fe6",
-      "metaNotes": "5.5 V8版本 需要一定控车要求及越野理解 长冲刺劣势 请尽可能稳住高转速以获得动力",
-      "metaNotesI18n": {
-        "en": "5.5 V8 version: needs car control and off-road sense. Weak on long sprints; keep the revs high for power.",
-        "pt-br": "Versão V8 5.5: exige controle do carro e noção de off-road. Perde em sprints longos; mantenha a rotação alta para ter potência."
-      },
+      "metaNotes": "5.5 V8版本 需要一定越野理解 长冲刺劣势 请尽可能维持高转以获得动力",
       "metaRank": 33,
       "name": "A cross-country AWD",
       "role": "allround",
-      "score": 0.554,
+      "score": 0.62,
       "sourceIds": [
         "noa-miyako"
       ],
@@ -80762,6 +80834,23 @@
       "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "keerj"
+    },
+    {
+      "buildTags": [],
+      "carId": "1987-mercedes-benz-amg-hammer-coupe",
+      "categories": [],
+      "class": "A",
+      "drivetrain": "AWD",
+      "id": "nc-e0c9bcdcd0",
+      "name": "dirt 1",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "chiriteer"
     },
     {
       "buildTags": [

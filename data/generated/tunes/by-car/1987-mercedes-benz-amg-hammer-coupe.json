@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T01:15:37.257Z",
+  "generatedAt": "2026-12-17T08:48:56.797Z",
   "items": [
     {
       "buildTags": [],
@@ -26,7 +26,7 @@
             "Tuner": "Chiriteer",
             "fill": "FFFF0000"
           },
-          "row": 2435,
+          "row": 2438,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -104,7 +104,7 @@
             "Tuner": "x R A P 7 U R 3 x",
             "fill": "FFFF0000"
           },
-          "row": 2436,
+          "row": 2439,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -114,6 +114,39 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "x-r-a-p-7-u-r-3-x"
+    },
+    {
+      "buildTags": [],
+      "carId": "1987-mercedes-benz-amg-hammer-coupe",
+      "categories": [],
+      "class": "A",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-e0c9bcdcd0",
+      "name": "dirt 1",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1987 Mercedes-Benz AMG Hammer Coupé",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "dirt 1",
+            "Tuner": "Chiriteer",
+            "fill": "FFFF0000"
+          },
+          "row": 2437,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "chiriteer"
     }
   ],
   "schemaVersion": 1
