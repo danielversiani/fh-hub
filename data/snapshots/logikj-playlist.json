@@ -3416,6 +3416,23 @@
       },
       {
         "car": {
+          "make": "Nissan",
+          "model": "Stagea RS Four V",
+          "text": "1997 Nissan Stagea RS Four V",
+          "year": 1997
+        },
+        "eventName": "Not So Silent Nights",
+        "kind": "championship",
+        "row": 23,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "291181672",
+        "tab": "Series 8 Winter (WIP)",
+        "tuneName": "Road/Street Strong Widebody",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
           "make": "Audi",
           "model": "RS 6",
           "text": "2003 Audi RS 6",
@@ -3423,12 +3440,29 @@
         },
         "eventName": "Not So Silent Nights",
         "kind": "championship",
-        "row": 23,
+        "row": 24,
         "season": "winter",
         "series": 8,
         "shareCode": "844014269",
         "tab": "Series 8 Winter (WIP)",
         "tuneName": "Road/Street Easy",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Mercedes-Benz",
+          "model": "190 E 2.5-16 Evolution II",
+          "text": "1990 Mercedes-Benz 190 E 2.5-16 Evolution II",
+          "year": 1990
+        },
+        "eventName": "Not So Silent Nights",
+        "kind": "championship",
+        "row": 25,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "110088003",
+        "tab": "Series 8 Winter (WIP)",
+        "tuneName": "Road AWD Strong",
         "tuner": "LogikJ"
       },
       {
@@ -18937,14 +18971,43 @@
             },
             {
               "car": {
+                "make": "Nissan",
+                "model": "Stagea RS Four V",
+                "text": "1997 Nissan Stagea RS Four V",
+                "year": 1997
+              },
+              "cells": [
+                "Seasonal Championship (Street) - Not So Silent Nights\nReward: 1968 Alfa Romeo 33 Stradale",
+                "Retro Super Saloons - B Class",
+                "1997",
+                "Nissan",
+                "Stagea RS Four V",
+                "Retro Super Saloons",
+                "B",
+                "AWD",
+                "4.0L V8",
+                "AWD Full Aero Widebody Momo Rims",
+                "Stock",
+                "Road",
+                "Online, Seasonal Retro Super Saloons - Strong awd pace, lots of accel",
+                "LogikJ",
+                "Road/Street Strong Widebody",
+                "16 Dec 26",
+                "291 181 672",
+                ""
+              ],
+              "row": 23
+            },
+            {
+              "car": {
                 "make": "Audi",
                 "model": "RS 6",
                 "text": "2003 Audi RS 6",
                 "year": 2003
               },
               "cells": [
-                "Seasonal Championship (Street) - Not So Silent Nights\nReward: 1968 Alfa Romeo 33 Stradale",
-                "Retro Super Saloons - B Class",
+                "",
+                "",
                 "2003",
                 "Audi",
                 "RS 6 (Typ 4B)",
@@ -18962,50 +19025,33 @@
                 "844 014 269",
                 ""
               ],
-              "row": 23
-            },
-            {
-              "cells": [
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "LogikJ",
-                "",
-                "",
-                "",
-                ""
-              ],
               "row": 24
             },
             {
+              "car": {
+                "make": "Mercedes-Benz",
+                "model": "190 E 2.5-16 Evolution II",
+                "text": "1990 Mercedes-Benz 190 E 2.5-16 Evolution II",
+                "year": 1990
+              },
               "cells": [
                 "",
                 "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
+                "1990",
+                "Mercedes-Benz",
+                "190 E 2.5-16 Evolution II",
+                "Retro Super Saloons",
+                "B",
+                "AWD",
+                "3.2L I6",
+                "AWD Stock Look",
+                "Street",
+                "Road",
+                "Online, Seasonal Retro Super Saloons - Strong allaround AWD, easy to use",
                 "LogikJ",
-                "",
-                "",
-                "",
+                "Road AWD Strong",
+                "16 Dec 26",
+                "110 088 003",
                 ""
               ],
               "row": 25
@@ -20238,7 +20284,7 @@
       "tab \"Series 3 Summer\": other layout, skipped"
     ]
   },
-  "records": 1134,
+  "records": 1136,
   "schemaVersion": 1,
   "sourceId": "logikj-playlist"
 }
