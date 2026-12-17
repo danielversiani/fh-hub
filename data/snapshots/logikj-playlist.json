@@ -3552,6 +3552,57 @@
       },
       {
         "car": {
+          "make": "Dodge",
+          "model": "Charger R/T",
+          "text": "1969 Dodge Charger R/T",
+          "year": 1969
+        },
+        "eventName": "Main Street",
+        "kind": "speed-trap",
+        "row": 34,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "194600604",
+        "tab": "Series 8 Winter (WIP)",
+        "tuneName": "Road/Street Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Dodge",
+          "model": "Charger R/T",
+          "text": "1969 Dodge Charger R/T",
+          "year": 1969
+        },
+        "eventName": "Matsumi Curve",
+        "kind": "speed-zone",
+        "row": 38,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "194600604",
+        "tab": "Series 8 Winter (WIP)",
+        "tuneName": "Road/Street Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Dodge",
+          "model": "Charger R/T",
+          "text": "1969 Dodge Charger R/T",
+          "year": 1969
+        },
+        "eventName": "Seaside Heights",
+        "kind": "danger-sign",
+        "row": 42,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "194600604",
+        "tab": "Series 8 Winter (WIP)",
+        "tuneName": "Road/Street Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
           "make": "Toyota",
           "model": "Celica Sport Specialty II",
           "text": "2003 Toyota Celica Sport Specialty II",
@@ -19242,25 +19293,31 @@
               "row": 32
             },
             {
+              "car": {
+                "make": "Dodge",
+                "model": "Charger R/T",
+                "text": "1969 Dodge Charger R/T",
+                "year": 1969
+              },
               "cells": [
                 "Speed Trap - Main Street\nNotes: approach from the east\nReward: Wheelspin",
                 "Classic Muscle - C Class\n\n105.0 mph",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
+                "1969",
+                "Dodge",
+                "Charger R/T",
+                "Classic Muscle",
+                "C",
+                "AWD",
+                "6.2L V8",
+                "AWD Stock Look",
+                "Stock",
+                "Road",
+                "Online, Seasonal PR Stunts - Strong AWD car in C",
                 "LogikJ",
-                "",
-                "",
-                "",
-                ""
+                "Road/Street Strong",
+                "16 Dec 26",
+                "194 600 604",
+                "135 mph"
               ],
               "row": 34
             },
@@ -19311,25 +19368,31 @@
               "row": 36
             },
             {
+              "car": {
+                "make": "Dodge",
+                "model": "Charger R/T",
+                "text": "1969 Dodge Charger R/T",
+                "year": 1969
+              },
               "cells": [
                 "Speed Zone - Matsumi Curve\nNotes: approach from the\nReward: Wheelspin",
                 "Classic Muscle - C Class\n\n75.0 mph",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
+                "1969",
+                "Dodge",
+                "Charger R/T",
+                "Classic Muscle",
+                "C",
+                "AWD",
+                "6.2L V8",
+                "AWD Stock Look",
+                "Stock",
+                "Road",
+                "Online, Seasonal PR Stunts - Strong AWD car in C",
                 "LogikJ",
-                "",
-                "",
-                "",
-                ""
+                "Road/Street Strong",
+                "16 Dec 26",
+                "194 600 604",
+                "91 mph"
               ],
               "row": 38
             },
@@ -19380,25 +19443,31 @@
               "row": 40
             },
             {
+              "car": {
+                "make": "Dodge",
+                "model": "Charger R/T",
+                "text": "1969 Dodge Charger R/T",
+                "year": 1969
+              },
               "cells": [
                 "Danger Sign - Seaside Heights\nReward: Wheelspin",
                 "Classic Muscle - C Class\n\n394 ft",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
+                "1969",
+                "Dodge",
+                "Charger R/T",
+                "Classic Muscle",
+                "C",
+                "AWD",
+                "6.2L V8",
+                "AWD Stock Look",
+                "Stock",
+                "Road",
+                "Online, Seasonal PR Stunts - Strong AWD car in C",
                 "LogikJ",
-                "",
-                "",
-                "",
-                ""
+                "Road/Street Strong",
+                "16 Dec 26",
+                "194 600 604",
+                "722 ft"
               ],
               "row": 42
             },
@@ -20307,7 +20376,7 @@
       "tab \"Series 3 Summer\": other layout, skipped"
     ]
   },
-  "records": 1137,
+  "records": 1140,
   "schemaVersion": 1,
   "sourceId": "logikj-playlist"
 }
