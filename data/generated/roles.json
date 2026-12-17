@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T08:48:56.797Z",
+  "generatedAt": "2026-12-17T16:37:40.883Z",
   "items": [
     {
       "carId": "1965-shelby-cobra-daytona-coupe",
@@ -1197,6 +1197,24 @@
       "updated": "2026-11-17"
     },
     {
+      "carId": "2025-toyota-4runner-trd-pro",
+      "class": "B",
+      "evidence": [
+        {
+          "label": "T0.5",
+          "sourceId": "noa-miyako"
+        }
+      ],
+      "firstSeen": "2026-12-17",
+      "rank": 10,
+      "role": "alternative",
+      "since": "2026-12-17",
+      "sources": 1,
+      "surface": "cross-country",
+      "tier": "off-meta",
+      "updated": "2026-12-17"
+    },
+    {
       "carId": "2011-bmw-x5-m",
       "class": "B",
       "evidence": [
@@ -1206,7 +1224,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 10,
+      "rank": 11,
       "role": "alternative",
       "sources": 1,
       "surface": "cross-country",
@@ -1222,7 +1240,7 @@
         }
       ],
       "firstSeen": "2026-11-22",
-      "rank": 11,
+      "rank": 12,
       "role": "alternative",
       "sources": 1,
       "surface": "cross-country",
@@ -1238,7 +1256,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 12,
+      "rank": 13,
       "role": "alternative",
       "sources": 1,
       "surface": "cross-country",
@@ -5407,33 +5425,6 @@
       "tier": "other"
     },
     {
-      "carId": "1970-gmc-jimmy",
-      "class": "C",
-      "evidence": [
-        {
-          "label": "T1",
-          "sourceId": "noa-miyako"
-        },
-        {
-          "label": "Dirt Allround",
-          "sourceId": "attax-johnson"
-        },
-        {
-          "label": "Meta",
-          "sourceId": "fhstats"
-        }
-      ],
-      "firstSeen": "2026-05-19",
-      "rank": 1,
-      "role": "alternative",
-      "since": "2026-05-09",
-      "sources": 3,
-      "surface": "dirt",
-      "tier": "off-meta",
-      "updated": "2026-08-23",
-      "wellKnown": true
-    },
-    {
       "carId": "1993-renault-clio-williams",
       "class": "C",
       "evidence": [
@@ -5447,31 +5438,9 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 2,
+      "rank": 1,
       "role": "alternative",
       "since": "2026-05-26",
-      "sources": 2,
-      "surface": "dirt",
-      "tier": "off-meta",
-      "updated": "2026-08-23"
-    },
-    {
-      "carId": "1972-nissan-patrol",
-      "class": "C",
-      "evidence": [
-        {
-          "label": "T1",
-          "sourceId": "noa-miyako"
-        },
-        {
-          "label": "Offmeta",
-          "sourceId": "fhstats"
-        }
-      ],
-      "firstSeen": "2026-05-19",
-      "rank": 3,
-      "role": "alternative",
-      "since": "2026-07-23",
       "sources": 2,
       "surface": "dirt",
       "tier": "off-meta",
@@ -5491,7 +5460,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 4,
+      "rank": 2,
       "role": "alternative",
       "since": "2026-05-24",
       "sources": 2,
@@ -5500,26 +5469,31 @@
       "updated": "2026-08-23"
     },
     {
-      "carId": "2012-jeep-wrangler-rubicon",
+      "carId": "1970-gmc-jimmy",
       "class": "C",
       "evidence": [
         {
-          "label": "T1",
+          "label": "T2",
           "sourceId": "noa-miyako"
         },
         {
-          "label": "Offmeta",
+          "label": "Dirt Allround",
+          "sourceId": "attax-johnson"
+        },
+        {
+          "label": "Meta",
           "sourceId": "fhstats"
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 5,
+      "rank": 3,
       "role": "alternative",
-      "since": "2026-08-01",
-      "sources": 2,
+      "since": "2026-05-09",
+      "sources": 3,
       "surface": "dirt",
       "tier": "off-meta",
-      "updated": "2026-08-23"
+      "updated": "2026-08-23",
+      "wellKnown": true
     },
     {
       "carId": "2003-toyota-celica-sport-specialty-ii",
@@ -5531,7 +5505,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 6,
+      "rank": 4,
       "rivalsTop10": 2,
       "role": "alternative",
       "sources": 2,
@@ -5552,7 +5526,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 7,
+      "rank": 5,
       "role": "alternative",
       "since": "2026-08-23",
       "sources": 2,
@@ -5570,7 +5544,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 8,
+      "rank": 6,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -5586,7 +5560,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 9,
+      "rank": 7,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -5602,7 +5576,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 10,
+      "rank": 8,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -5618,7 +5592,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 11,
+      "rank": 9,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -5634,7 +5608,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 12,
+      "rank": 10,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -5719,6 +5693,50 @@
       "wellKnown": true
     },
     {
+      "carId": "1972-nissan-patrol",
+      "class": "C",
+      "evidence": [
+        {
+          "label": "T2",
+          "sourceId": "noa-miyako"
+        },
+        {
+          "label": "Offmeta",
+          "sourceId": "fhstats"
+        }
+      ],
+      "firstSeen": "2026-05-19",
+      "rank": 1,
+      "role": "other",
+      "since": "2026-07-23",
+      "sources": 2,
+      "surface": "dirt",
+      "tier": "other",
+      "updated": "2026-08-23"
+    },
+    {
+      "carId": "2012-jeep-wrangler-rubicon",
+      "class": "C",
+      "evidence": [
+        {
+          "label": "T2",
+          "sourceId": "noa-miyako"
+        },
+        {
+          "label": "Offmeta",
+          "sourceId": "fhstats"
+        }
+      ],
+      "firstSeen": "2026-05-19",
+      "rank": 2,
+      "role": "other",
+      "since": "2026-08-01",
+      "sources": 2,
+      "surface": "dirt",
+      "tier": "other",
+      "updated": "2026-08-23"
+    },
+    {
       "carId": "1991-honda-beat",
       "class": "C",
       "evidence": [
@@ -5732,7 +5750,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 1,
+      "rank": 3,
       "rivalsTop10": 2,
       "role": "other",
       "since": "2026-07-07",
@@ -5756,7 +5774,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 2,
+      "rank": 4,
       "rivalsTop10": 1,
       "role": "other",
       "since": "2026-06-15",
@@ -13053,24 +13071,25 @@
       "tier": "other"
     },
     {
-      "carId": "1965-shelby-cobra-daytona-coupe",
+      "carId": "2025-toyota-4runner-trd-pro",
       "class": "B",
       "evidence": [
         {
-          "label": "T1",
+          "label": "T2",
           "sourceId": "noa-miyako"
         }
       ],
-      "firstSeen": "2026-05-19",
+      "firstSeen": "2026-12-17",
       "rank": 25,
-      "rivalsTop10": 1,
       "role": "other",
-      "sources": 2,
+      "since": "2026-12-17",
+      "sources": 1,
       "surface": "road",
-      "tier": "other"
+      "tier": "other",
+      "updated": "2026-12-17"
     },
     {
-      "carId": "1970-dodge-coronet-super-bee",
+      "carId": "1965-shelby-cobra-daytona-coupe",
       "class": "B",
       "evidence": [
         {
@@ -13087,7 +13106,7 @@
       "tier": "other"
     },
     {
-      "carId": "1971-plymouth-cuda-426-hemi",
+      "carId": "1970-dodge-coronet-super-bee",
       "class": "B",
       "evidence": [
         {
@@ -13097,6 +13116,23 @@
       ],
       "firstSeen": "2026-05-19",
       "rank": 27,
+      "rivalsTop10": 1,
+      "role": "other",
+      "sources": 2,
+      "surface": "road",
+      "tier": "other"
+    },
+    {
+      "carId": "1971-plymouth-cuda-426-hemi",
+      "class": "B",
+      "evidence": [
+        {
+          "label": "T1",
+          "sourceId": "noa-miyako"
+        }
+      ],
+      "firstSeen": "2026-05-19",
+      "rank": 28,
       "rivalsTop10": 1,
       "rivalsWins": 1,
       "role": "other",
@@ -13114,7 +13150,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 28,
+      "rank": 29,
       "rivalsTop10": 1,
       "role": "other",
       "since": "2026-12-06",
@@ -13137,7 +13173,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 29,
+      "rank": 30,
       "rivalsTop10": 1,
       "role": "other",
       "sources": 3,
@@ -13154,7 +13190,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 30,
+      "rank": 31,
       "role": "other",
       "sources": 1,
       "surface": "road",

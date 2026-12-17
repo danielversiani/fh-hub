@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-12-17T16:37:40.883Z",
+  "items": [
+    {
+      "buildTags": [],
+      "carId": "2025-toyota-4runner-trd-pro",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-393f7a8ffa",
+      "lapRefs": [
+        {
+          "time": "1:07.0",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:07.0",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 155,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 316,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.545,
+      "surface": "road",
+      "tier": "t2",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "k1z-bard"
+    },
+    {
+      "buildTags": [],
+      "carId": "2025-toyota-4runner-trd-pro",
+      "categories": [
+        "meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-a4060d9ecf",
+      "lapRefs": [
+        {
+          "time": "2:36.7",
+          "track": "Takashiro"
+        },
+        {
+          "time": "2:06.3",
+          "track": "Rurikoji"
+        }
+      ],
+      "metaNotes": "高城 2:36.7 瑠璃光寺 2:06.3 加速一般 弯速不错 后段不错 悬挂常态稳定 但是大飞坡落地可能陷地 牺牲了一定推重比减少轮毂尺寸 这使其陷地概率大大减少 整体比较好控",
+      "metaRank": 15,
+      "name": "B cross-country AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 33,
+          "sourceId": "noa-miyako",
+          "tab": "b-cross-country"
+        }
+      ],
+      "role": "allround",
+      "score": 0.676,
+      "surface": "cross-country",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "stock",
+      "tunerId": "caigou-yyy"
+    }
+  ],
+  "schemaVersion": 1
+}

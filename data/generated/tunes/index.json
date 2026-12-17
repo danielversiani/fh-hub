@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T08:48:56.797Z",
+  "generatedAt": "2026-12-17T16:37:40.883Z",
   "items": [
     {
       "buildTags": [
@@ -534,7 +534,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-01195121de",
-      "metaRank": 157,
+      "metaRank": 158,
       "name": "Normal Prius",
       "score": 0.38,
       "sourceIds": [
@@ -1678,7 +1678,7 @@
       "class": "B",
       "drivetrain": "RWD",
       "id": "nc-044389ab39",
-      "metaRank": 155,
+      "metaRank": 156,
       "name": "Road",
       "score": 0.511,
       "sourceIds": [
@@ -4573,7 +4573,7 @@
       "drivetrain": "AWD",
       "fromMeta": true,
       "id": "nc-0cb19c0b9a",
-      "metaRank": 16,
+      "metaRank": 17,
       "name": "B cross-country AWD",
       "role": "power",
       "score": 0.61,
@@ -5637,7 +5637,7 @@
         "en": "Great handling, weak acceleration; feels like the Beat: understeers and rotates at the same time.",
         "pt-br": "Ótimo nas curvas, aceleração fraca; lembra o Beat: sai de frente e ao mesmo tempo gira."
       },
-      "metaRank": 158,
+      "metaRank": 159,
       "name": "B road AWD",
       "role": "handling",
       "score": 0.545,
@@ -8725,7 +8725,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-1898a487ac",
-      "metaRank": 24,
+      "metaRank": 25,
       "name": "Purist CC and you could use it on dirt too i guess if u wanted to",
       "score": 0.505,
       "sourceIds": [
@@ -9104,7 +9104,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-19aee0ee7f",
-      "metaRank": 24,
+      "metaRank": 25,
       "name": "CC",
       "score": 0.505,
       "sourceIds": [
@@ -13486,7 +13486,7 @@
         "en": "Good acceleration and cornering, quite stable suspension; but the long wheelbase is affected by the terrain and the steering angle feels odd.",
         "pt-br": "Bom na aceleração e nas curvas, suspensão bem estável; mas o entre-eixos longo sofre com o terreno e o ângulo de esterço fica estranho."
       },
-      "metaRank": 18,
+      "metaRank": 19,
       "name": "B cross-country AWD",
       "role": "allround",
       "score": 0.61,
@@ -16911,14 +16911,14 @@
       "class": "C",
       "drivetrain": "AWD",
       "id": "nc-2f667eba6a",
-      "metaRank": 12,
+      "metaRank": 13,
       "name": "C Dirt Meta (M/C) Purist",
-      "score": 0.571,
+      "score": 0.511,
       "sourceIds": [
         "kleis"
       ],
       "surface": "dirt",
-      "tier": "t1",
+      "tier": "t2",
       "tierSource": "meta-table",
       "tunerId": "thedannny"
     },
@@ -17133,7 +17133,7 @@
         "en": "Decent acceleration, very fast in corners; loses quite a lot of speed on landings and cannot cross water. Not very versatile, but not slow.",
         "pt-br": "Aceleração razoável, muito rápido nas curvas; perde bastante velocidade nas aterrissagens e não atravessa água. Não é muito versátil, mas não é lento."
       },
-      "metaRank": 27,
+      "metaRank": 28,
       "name": "B cross-country AWD",
       "role": "allround",
       "score": 0.62,
@@ -18096,7 +18096,7 @@
         "en": "Good low and mid-range, average top end; decent cornering.",
         "pt-br": "Bom em baixa e média, mediano em alta; curvas razoáveis."
       },
-      "metaRank": 15,
+      "metaRank": 16,
       "name": "B cross-country AWD",
       "role": "allround",
       "score": 0.676,
@@ -18224,7 +18224,7 @@
       "class": "B",
       "drivetrain": "RWD",
       "id": "nc-3241b0b786",
-      "metaRank": 155,
+      "metaRank": 156,
       "name": "B Road Purist Grip",
       "score": 0.511,
       "sourceIds": [
@@ -20932,6 +20932,42 @@
       "tier": "t3",
       "tierSource": "meta-table",
       "tunerId": "x-r-a-p-7-u-r-3-x"
+    },
+    {
+      "buildTags": [],
+      "carId": "2025-toyota-4runner-trd-pro",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-393f7a8ffa",
+      "lapRefs": [
+        {
+          "time": "1:07.0",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:07.0",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 155,
+      "name": "B road AWD",
+      "role": "allround",
+      "score": 0.545,
+      "sourceIds": [
+        "noa-miyako"
+      ],
+      "surface": "road",
+      "tier": "t2",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "k1z-bard"
     },
     {
       "buildTags": [],
@@ -23663,7 +23699,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-40c618dc72",
-      "metaRank": 24,
+      "metaRank": 25,
       "name": "Handling CC V1",
       "score": 0.505,
       "sourceIds": [
@@ -26089,7 +26125,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-491c653cf3",
-      "metaRank": 157,
+      "metaRank": 158,
       "name": "your Purist daily",
       "score": 0.38,
       "sourceIds": [
@@ -28253,7 +28289,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-4e9c0ede46",
-      "metaRank": 19,
+      "metaRank": 20,
       "name": "B Dirt / CC",
       "score": 0.616,
       "sourceIds": [
@@ -29833,7 +29869,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-5249cf80aa",
-      "metaRank": 159,
+      "metaRank": 160,
       "name": "B Road - INGS Kit",
       "score": 0.466,
       "sourceIds": [
@@ -31836,7 +31872,7 @@
         "en": "A car full of bugs: the rear gets thrown wide and it can bog down on landing; in the air, on full throttle, every upshift lifts the nose (and downshifts drop it). With practice you can correct its attitude; once you understand it, it really is a strong car.",
         "pt-br": "Um carro cheio de bugs: a traseira é jogada para fora e pode atolar ao aterrissar; no ar, acelerando, cada troca de marcha levanta o nariz (e reduzir abaixa). Com prática dá para corrigir a postura; se você entender o comportamento dele, é um carro forte de verdade."
       },
-      "metaRank": 28,
+      "metaRank": 29,
       "name": "B cross-country AWD",
       "role": "allround",
       "score": 0.526,
@@ -33220,7 +33256,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-5cebf7447b",
-      "metaRank": 25,
+      "metaRank": 26,
       "name": "B Dirt/CC Race tire not Stocks",
       "score": 0.505,
       "sourceIds": [
@@ -33413,7 +33449,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-5da1838d32",
-      "metaRank": 155,
+      "metaRank": 156,
       "name": "B class touge",
       "score": 0.511,
       "sourceIds": [
@@ -36914,7 +36950,7 @@
         "en": "Launch advantage in online races.",
         "pt-br": "Vantagem na largada em corridas online."
       },
-      "metaRank": 13,
+      "metaRank": 11,
       "name": "C dirt AWD",
       "role": "power",
       "score": 0.545,
@@ -39050,7 +39086,7 @@
         "en": "Strong acceleration, average top end and cornering; a short wheelbase and terrible mechanical grip, the rear steps out easily: needs technique.",
         "pt-br": "Acelera muito, mediano em alta e nas curvas; entre-eixos curto e aderência mecânica péssima, a traseira escapa com facilidade: exige técnica."
       },
-      "metaRank": 20,
+      "metaRank": 21,
       "name": "B cross-country AWD",
       "role": "power",
       "score": 0.61,
@@ -39325,7 +39361,7 @@
         "en": "Decent acceleration and cornering; an odd feel and the rear gets thrown wide. Not very easy.",
         "pt-br": "Aceleração e curvas razoáveis; sensação estranha e a traseira é jogada para fora. Não é muito fácil."
       },
-      "metaRank": 25,
+      "metaRank": 26,
       "name": "B cross-country AWD",
       "role": "allround",
       "score": 0.554,
@@ -40699,7 +40735,7 @@
         "en": "Good low and mid-range, average top end; decent cornering.",
         "pt-br": "Bom em baixa e média, mediano em alta; curvas razoáveis."
       },
-      "metaRank": 15,
+      "metaRank": 16,
       "name": "B cross-country AWD",
       "role": "allround",
       "score": 0.676,
@@ -44677,7 +44713,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-7dc58767d2",
-      "metaRank": 155,
+      "metaRank": 156,
       "name": "Rocket Bunny Slicks",
       "score": 0.511,
       "sourceIds": [
@@ -48948,7 +48984,7 @@
         "en": "Weak low-end acceleration, decent mid-range and good top end (411 top speed); poor in slow corners, average elsewhere. An out-of-this-world CVT: 400 km/h in 1st gear!",
         "pt-br": "Aceleração fraca em baixa, razoável na média e boa em alta (máxima de 411); fraco nas curvas lentas e mediano nas outras. Um câmbio CVT de outro planeta: 400 km/h em 1ª marcha!"
       },
-      "metaRank": 157,
+      "metaRank": 158,
       "name": "B road FWD",
       "role": "power",
       "score": 0.413,
@@ -50208,7 +50244,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-8caad7c2ed",
-      "metaRank": 159,
+      "metaRank": 160,
       "name": "B Road Purist",
       "score": 0.466,
       "sourceIds": [
@@ -50451,7 +50487,7 @@
       "class": "B",
       "drivetrain": "RWD",
       "id": "nc-8d60317ef7",
-      "metaRank": 157,
+      "metaRank": 158,
       "name": "TOYOTA bZ3 DM-P",
       "score": 0.38,
       "sourceIds": [
@@ -52471,7 +52507,7 @@
       "class": "C",
       "drivetrain": "AWD",
       "id": "nc-9314a819bd",
-      "metaRank": 9,
+      "metaRank": 8,
       "name": "Strong Rally V1",
       "score": 0.571,
       "sourceIds": [
@@ -53005,7 +53041,7 @@
         "en": "1750 hp, but slow lap times; use the off-road tire version.",
         "pt-br": "1750 cv, mas o tempo de volta é lento; prefira a versão com pneus off-road."
       },
-      "metaRank": 33,
+      "metaRank": 34,
       "name": "B cross-country AWD",
       "role": "power",
       "score": 0.423,
@@ -54874,7 +54910,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 155,
+      "metaRank": 156,
       "name": "B road AWD",
       "role": "handling",
       "score": 0.545,
@@ -56129,14 +56165,14 @@
       "class": "C",
       "drivetrain": "AWD",
       "id": "nc-9d2360eaad",
-      "metaRank": 12,
+      "metaRank": 13,
       "name": "Dirt Purist Stock Look | 11.9 Sunflower",
-      "score": 0.571,
+      "score": 0.511,
       "sourceIds": [
         "kleis"
       ],
       "surface": "dirt",
-      "tier": "t1",
+      "tier": "t2",
       "tierSource": "meta-table",
       "tunerId": "drx-q3"
     },
@@ -57071,7 +57107,7 @@
         "en": "No top end at all: fine only where top speed does not matter. On the small stock off-road tires it is not hard. Very short 1st and 2nd gears: mind the upshifts at the start.",
         "pt-br": "Sem nenhum fôlego em alta: vai bem só onde a velocidade final não importa. Com os pneus off-road pequenos de fábrica não é difícil. 1ª e 2ª marchas muito curtas: atenção às trocas na largada."
       },
-      "metaRank": 31,
+      "metaRank": 32,
       "name": "B cross-country AWD",
       "role": "handling",
       "score": 0.545,
@@ -57496,7 +57532,7 @@
       "class": "C",
       "drivetrain": "AWD",
       "id": "nc-a136472401",
-      "metaRank": 9,
+      "metaRank": 8,
       "name": "C Dirt",
       "score": 0.571,
       "sourceIds": [
@@ -58452,7 +58488,7 @@
       "drivetrain": "FWD",
       "fromMeta": true,
       "id": "nc-a3cf4aaa26",
-      "metaRank": 7,
+      "metaRank": 6,
       "name": "C dirt FWD",
       "role": "allround",
       "score": 0.62,
@@ -58518,6 +58554,42 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tires": "offroad",
+      "tunerId": "caigou-yyy"
+    },
+    {
+      "buildTags": [],
+      "carId": "2025-toyota-4runner-trd-pro",
+      "categories": [
+        "meta"
+      ],
+      "class": "B",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-a4060d9ecf",
+      "lapRefs": [
+        {
+          "time": "2:36.7",
+          "track": "Takashiro"
+        },
+        {
+          "time": "2:06.3",
+          "track": "Rurikoji"
+        }
+      ],
+      "metaNotes": "高城 2:36.7 瑠璃光寺 2:06.3 加速一般 弯速不错 后段不错 悬挂常态稳定 但是大飞坡落地可能陷地 牺牲了一定推重比减少轮毂尺寸 这使其陷地概率大大减少 整体比较好控",
+      "metaRank": 15,
+      "name": "B cross-country AWD",
+      "role": "allround",
+      "score": 0.676,
+      "sourceIds": [
+        "noa-miyako"
+      ],
+      "surface": "cross-country",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "stock",
       "tunerId": "caigou-yyy"
     },
     {
@@ -59025,7 +59097,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-a5214e1c10",
-      "metaRank": 17,
+      "metaRank": 18,
       "name": "Cross Country B Class",
       "score": 0.55,
       "sourceIds": [
@@ -59596,7 +59668,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-a7290ecbb0",
-      "metaRank": 15,
+      "metaRank": 16,
       "name": "B Dirt/CC Allround Easy",
       "score": 0.616,
       "sourceIds": [
@@ -60640,7 +60712,7 @@
       "difficulty": "death",
       "drivetrain": "FWD",
       "id": "nc-aacc2b00b1",
-      "metaRank": 156,
+      "metaRank": 157,
       "name": "B Road Grip",
       "role": "power",
       "score": 0.413,
@@ -61973,7 +62045,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-ae170614d8",
-      "metaRank": 28,
+      "metaRank": 29,
       "name": "B CC Sprints",
       "score": 0.477,
       "sourceIds": [
@@ -63351,7 +63423,7 @@
         "en": "Accelerates like a tortoise throughout, good in corners, average top end: 3.1 tonnes and only about 800 hp. Fun, but not very strong. Miyako's tune, capped at 250, is for circuits; CaiGou's, with a 290 top speed, for balanced tracks.",
         "pt-br": "Acelera como tartaruga em toda a faixa, bom nas curvas, mediano em alta: 3,1 toneladas e só uns 800 cv. Divertido, mas não muito forte. A tune de Miyako, limitada a 250, é para circuitos; a de CaiGou, com 290 de máxima, para pistas equilibradas."
       },
-      "metaRank": 30,
+      "metaRank": 31,
       "name": "B cross-country AWD",
       "role": "allround",
       "score": 0.554,
@@ -65010,7 +65082,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-b4e06e96b9",
-      "metaRank": 24,
+      "metaRank": 25,
       "name": "B Cross Country Only Power Sprints",
       "score": 0.505,
       "sourceIds": [
@@ -68410,7 +68482,7 @@
       "class": "C",
       "drivetrain": "AWD",
       "id": "nc-bde5f5c2d6",
-      "metaRank": 9,
+      "metaRank": 8,
       "name": "C Dirt Rally AWD",
       "score": 0.571,
       "sourceIds": [
@@ -68450,7 +68522,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-be2b8c7198",
-      "metaRank": 24,
+      "metaRank": 25,
       "name": "B dirt/CC",
       "score": 0.505,
       "sourceIds": [
@@ -69363,7 +69435,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-c0a8065f06",
-      "metaRank": 157,
+      "metaRank": 158,
       "name": "TRD Purist + Stock Rims",
       "score": 0.38,
       "sourceIds": [
@@ -70640,7 +70712,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-c39372de0e",
-      "metaRank": 24,
+      "metaRank": 25,
       "name": "B Dirt/CC M/C",
       "score": 0.505,
       "sourceIds": [
@@ -70788,7 +70860,7 @@
         "en": "Weak low-end acceleration, decent mid-range and good top end (411 top speed); poor in slow corners, average elsewhere. An out-of-this-world CVT: 400 km/h in 1st gear!",
         "pt-br": "Aceleração fraca em baixa, razoável na média e boa em alta (máxima de 411); fraco nas curvas lentas e mediano nas outras. Um câmbio CVT de outro planeta: 400 km/h em 1ª marcha!"
       },
-      "metaRank": 157,
+      "metaRank": 158,
       "name": "B road FWD",
       "role": "power",
       "score": 0.413,
@@ -73094,7 +73166,7 @@
         "en": "Very fast in corners, average acceleration and very easy to drive; a bit like the Range Rover.",
         "pt-br": "Muito rápido nas curvas, aceleração mediana e muito fácil de pilotar; lembra um pouco o Range Rover."
       },
-      "metaRank": 23,
+      "metaRank": 24,
       "name": "B cross-country AWD",
       "role": "handling",
       "score": 0.62,
@@ -74580,7 +74652,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 159,
+      "metaRank": 160,
       "name": "B road FWD",
       "role": "allround",
       "score": 0.488,
@@ -75170,7 +75242,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-cf940bdddd",
-      "metaRank": 24,
+      "metaRank": 25,
       "name": "B Dirt/CC Allround Easy",
       "score": 0.505,
       "sourceIds": [
@@ -76758,7 +76830,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-d4e68446dc",
-      "metaRank": 159,
+      "metaRank": 160,
       "name": "Purist | Ings kit",
       "score": 0.466,
       "sourceIds": [
@@ -77777,7 +77849,7 @@
       "class": "B",
       "drivetrain": "RWD",
       "id": "nc-d7e0034b00",
-      "metaRank": 155,
+      "metaRank": 156,
       "name": "Supercharger",
       "score": 0.511,
       "sourceIds": [
@@ -80783,14 +80855,14 @@
       "class": "C",
       "drivetrain": "AWD",
       "id": "nc-e0935c4dc9",
-      "metaRank": 12,
+      "metaRank": 13,
       "name": "C Dirt",
-      "score": 0.571,
+      "score": 0.511,
       "sourceIds": [
         "kleis"
       ],
       "surface": "dirt",
-      "tier": "t1",
+      "tier": "t2",
       "tierSource": "meta-table",
       "tunerId": "sr1-rain"
     },
@@ -81097,7 +81169,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-e1c9b773a4",
-      "metaRank": 157,
+      "metaRank": 158,
       "name": "Purist Road w/ Stock rims",
       "score": 0.38,
       "sourceIds": [
@@ -83379,14 +83451,14 @@
       "class": "C",
       "drivetrain": "AWD",
       "id": "nc-e8def0a19a",
-      "metaRank": 12,
+      "metaRank": 13,
       "name": "C dirt purist V3",
-      "score": 0.571,
+      "score": 0.511,
       "sourceIds": [
         "kleis"
       ],
       "surface": "dirt",
-      "tier": "t1",
+      "tier": "t2",
       "tierSource": "meta-table",
       "tunerId": "icefrice8724"
     },
@@ -83994,7 +84066,7 @@
       "difficulty": "death",
       "drivetrain": "FWD",
       "id": "nc-ea41600e4a",
-      "metaRank": 156,
+      "metaRank": 157,
       "name": "B Road Powerbuild",
       "role": "power",
       "score": 0.413,
@@ -84546,7 +84618,7 @@
       "class": "B",
       "drivetrain": "FWD",
       "id": "nc-eb848f82de",
-      "metaRank": 159,
+      "metaRank": 160,
       "name": "Purist Mugen Wing",
       "score": 0.466,
       "sourceIds": [
@@ -87438,7 +87510,7 @@
         "en": "Very comfortable handling, but poor acceleration.",
         "pt-br": "Muito confortável nas curvas, mas acelera mal."
       },
-      "metaRank": 161,
+      "metaRank": 162,
       "name": "B road RWD",
       "role": "allround",
       "score": 0.488,
@@ -93634,7 +93706,7 @@
         "en": "Very strong acceleration throughout, somewhat average cornering; 175 front tire: may understeer in grip corners, a little handbrake helps. Like every muscle car, it cannot cross water and lands badly off jumps.",
         "pt-br": "Aceleração fortíssima em toda a faixa, curvas um pouco medianas; pneu dianteiro de 175: pode sair de frente nas curvas de aderência, ajuda um pouco de freio de mão. Como todo muscle car, não atravessa água e cai mal dos saltos."
       },
-      "metaRank": 19,
+      "metaRank": 20,
       "name": "Good B CC",
       "role": "allround",
       "score": 0.682,
@@ -94540,17 +94612,17 @@
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "sc-133400089",
-      "metaRank": 12,
+      "metaRank": 13,
       "name": "C Dirt Grip",
       "role": "handling",
-      "score": 0.709,
+      "score": 0.638,
       "shareCode": "133400089",
       "sourceIds": [
         "fhstats",
         "kleis"
       ],
       "surface": "dirt",
-      "tier": "t1",
+      "tier": "t2",
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "noa-miyako"
@@ -94784,7 +94856,7 @@
         "en": "Very strange: all straight-line speed, with a terrible feel in corners. Not recommended for beginners.",
         "pt-br": "Muito estranho: só tem reta, com sensação péssima nas curvas. Não recomendado para iniciantes."
       },
-      "metaRank": 29,
+      "metaRank": 30,
       "name": "O M G ? !",
       "role": "power",
       "score": 0.58,
@@ -96462,16 +96534,16 @@
         "en": "On stock tires it is average on slow tracks but very fast on sprints; strong aero, good in fast corners.",
         "pt-br": "Com pneus de fábrica é mediano em pistas lentas, mas muito rápido nos sprints; aerodinâmica forte, bom nas curvas de alta."
       },
-      "metaRank": 10,
+      "metaRank": 12,
       "name": "C Dirt General",
       "role": "handling",
-      "score": 0.566,
+      "score": 0.495,
       "shareCode": "155264287",
       "sourceIds": [
         "fhstats"
       ],
       "surface": "dirt",
-      "tier": "t1",
+      "tier": "t2",
       "tierSource": "meta-table",
       "tires": "stock",
       "tunerId": "caigou-yyy"
@@ -98955,7 +99027,7 @@
         "en": "Strong acceleration throughout, little mechanical grip in slow corners; somewhat difficult.",
         "pt-br": "Aceleração forte em toda a faixa, pouca aderência mecânica nas lentas; tem certa dificuldade."
       },
-      "metaRank": 17,
+      "metaRank": 18,
       "name": "B CC Sprint",
       "role": "power",
       "score": 0.619,
@@ -99478,7 +99550,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 9,
+      "metaRank": 8,
       "name": "C Dirt META",
       "role": "handling",
       "score": 0.62,
@@ -99688,7 +99760,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 8,
+      "metaRank": 7,
       "name": "C Dirt Grip",
       "role": "handling",
       "score": 0.625,
@@ -100228,7 +100300,7 @@
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "sc-309326170",
-      "metaRank": 32,
+      "metaRank": 33,
       "name": "B CC Grip",
       "role": "handling",
       "score": 0.554,
@@ -101658,7 +101730,7 @@
         "en": "Accelerates like a tortoise throughout, good in corners, average top end: 3.1 tonnes and only about 800 hp. Fun, but not very strong. Miyako's tune, capped at 250, is for circuits; CaiGou's, with a 290 top speed, for balanced tracks.",
         "pt-br": "Acelera como tartaruga em toda a faixa, bom nas curvas, mediano em alta: 3,1 toneladas e só uns 800 cv. Divertido, mas não muito forte. A tune de Miyako, limitada a 250, é para circuitos; a de CaiGou, com 290 de máxima, para pistas equilibradas."
       },
-      "metaRank": 30,
+      "metaRank": 31,
       "name": "B CC Grip",
       "role": "allround",
       "score": 0.556,
@@ -102702,7 +102774,7 @@
         "en": "Strong low and mid-range acceleration, decent cornering; high drag and no top end. Without the widebody the rear slides a touch, but the ceiling is higher.",
         "pt-br": "Acelera muito em baixa e média, curvas razoáveis; arrasto alto e sem fôlego em alta. Sem widebody a traseira escapa um pouquinho, mas o teto é mais alto."
       },
-      "metaRank": 24,
+      "metaRank": 25,
       "name": "CC Sprint Strong",
       "role": "allround",
       "score": 0.566,
@@ -103715,7 +103787,7 @@
         "en": "Extremely fast in corners, average acceleration and decent top end: a very easy grip off-roader.",
         "pt-br": "Rapidíssimo nas curvas, aceleração mediana e razoável em alta: um off-road de aderência muito fácil de pilotar."
       },
-      "metaRank": 26,
+      "metaRank": 27,
       "name": "Good B CC Grip",
       "role": "handling",
       "score": 0.629,
@@ -103960,7 +104032,7 @@
       "createdAt": "2026-05-07",
       "drivetrain": "RWD",
       "id": "sc-680790287",
-      "metaRank": 155,
+      "metaRank": 156,
       "name": "Purist/Touge",
       "recommended": true,
       "score": 0.605,
@@ -104452,7 +104524,7 @@
         "en": "Decent acceleration and very good in corners; stock tires, but with great grip.",
         "pt-br": "Aceleração razoável e muito bom nas curvas; pneus de fábrica, mas com ótima aderência."
       },
-      "metaRank": 21,
+      "metaRank": 22,
       "name": "B CC Sprint Strong",
       "role": "power",
       "score": 0.567,
@@ -105362,15 +105434,15 @@
       ],
       "class": "C",
       "id": "sc-810048384",
-      "metaRank": 6,
+      "metaRank": 10,
       "name": "C Dirt Allround",
-      "score": 0.559,
+      "score": 0.499,
       "shareCode": "810048384",
       "sourceIds": [
         "attax-johnson"
       ],
       "surface": "dirt",
-      "tier": "t1",
+      "tier": "t2",
       "tierSource": "meta-table",
       "tunerId": "kapienpl"
     },
@@ -105774,7 +105846,7 @@
         "en": "Good handling, decent top end; slightly slow responses and little power. Drive it on grip.",
         "pt-br": "Boa dirigibilidade, razoável em alta; respostas um pouco lentas e pouca potência. Pilote na aderência."
       },
-      "metaRank": 11,
+      "metaRank": 9,
       "name": "C Dirt Grip",
       "role": "handling",
       "score": 0.622,
@@ -106964,16 +107036,16 @@
         "en": "Balanced and easy to drive.",
         "pt-br": "Equilibrado e fácil de pilotar."
       },
-      "metaRank": 6,
+      "metaRank": 10,
       "name": "C Dirt Grip Meta",
       "role": "allround",
-      "score": 0.618,
+      "score": 0.547,
       "shareCode": "960772865",
       "sourceIds": [
         "fhstats"
       ],
       "surface": "dirt",
-      "tier": "t1",
+      "tier": "t2",
       "tierSource": "meta-table",
       "tires": "stock",
       "tunerId": "noa-miyako"

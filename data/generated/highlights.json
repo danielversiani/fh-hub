@@ -1,11 +1,50 @@
 {
-  "generatedAt": "2026-12-17T08:48:56.797Z",
+  "generatedAt": "2026-12-17T16:37:40.883Z",
   "items": [
+    {
+      "carId": "1970-gmc-jimmy",
+      "class": "C",
+      "date": "2026-12-17",
+      "id": "changelog--noa-miyako|1970-gmc-jimmy|C|dirt--2026-12-17T16:37:40.883Z",
+      "kind": "tier-down",
+      "magnitude": 10,
+      "previousTier": "t1",
+      "sourceId": "noa-miyako",
+      "surface": "dirt",
+      "tier": "t2",
+      "tunerIds": []
+    },
+    {
+      "carId": "1972-nissan-patrol",
+      "class": "C",
+      "date": "2026-12-17",
+      "id": "changelog--noa-miyako|1972-nissan-patrol|C|dirt--2026-12-17T16:37:40.883Z",
+      "kind": "tier-down",
+      "magnitude": 10,
+      "previousTier": "t1",
+      "sourceId": "noa-miyako",
+      "surface": "dirt",
+      "tier": "t2",
+      "tunerIds": []
+    },
+    {
+      "carId": "2012-jeep-wrangler-rubicon",
+      "class": "C",
+      "date": "2026-12-17",
+      "id": "changelog--noa-miyako|2012-jeep-wrangler-rubicon|C|dirt--2026-12-17T16:37:40.883Z",
+      "kind": "tier-down",
+      "magnitude": 10,
+      "previousTier": "t1",
+      "sourceId": "noa-miyako",
+      "surface": "dirt",
+      "tier": "t2",
+      "tunerIds": []
+    },
     {
       "carId": "2011-ford-f-150-svt-raptor",
       "class": "B",
       "date": "2026-12-17",
-      "id": "noa-miyako--new-cars--21",
+      "id": "noa-miyako--new-cars--25",
       "kind": "new-car",
       "magnitude": 8,
       "sourceId": "noa-miyako",
@@ -20,7 +59,7 @@
       "carId": "2011-ford-f-150-svt-raptor",
       "class": "A",
       "date": "2026-12-17",
-      "id": "noa-miyako--new-cars--15",
+      "id": "noa-miyako--new-cars--19",
       "kind": "new-car",
       "magnitude": 6,
       "sourceId": "noa-miyako",
@@ -31,52 +70,50 @@
       ]
     },
     {
-      "carId": "1996-nissan-nismo-400r",
-      "class": "S1",
-      "date": "2026-12-17",
-      "id": "noa-miyako--new-cars--5",
-      "kind": "new-car",
-      "magnitude": 6,
-      "sourceId": "noa-miyako",
-      "surface": "dirt",
-      "tier": "t0.5",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "2011-ford-f-150-svt-raptor",
+      "carId": "2025-toyota-4runner-trd-pro",
       "class": "B",
-      "date": "2026-12-17",
-      "id": "noa-miyako--new-cars--13",
-      "kind": "new-car",
-      "magnitude": 5,
-      "sourceId": "noa-miyako",
-      "surface": "dirt",
-      "tier": "t1",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "1996-nissan-nismo-400r",
-      "class": "S1",
       "date": "2026-12-17",
       "id": "noa-miyako--new-cars--3",
       "kind": "new-car",
-      "magnitude": 5,
+      "magnitude": 6,
       "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t1",
+      "surface": "cross-country",
+      "tier": "t0.5",
       "tunerIds": [
         "caigou-yyy"
       ]
     },
     {
       "carId": "1996-nissan-nismo-400r",
+      "class": "S1",
+      "date": "2026-12-17",
+      "id": "noa-miyako--new-cars--9",
+      "kind": "new-car",
+      "magnitude": 6,
+      "sourceId": "noa-miyako",
+      "surface": "dirt",
+      "tier": "t0.5",
+      "tunerIds": [
+        "caigou-yyy"
+      ]
+    },
+    {
+      "carId": "2025-toyota-4runner-trd-pro",
+      "class": "B",
+      "date": "2026-12-17",
+      "id": "changelog--noa-miyako|2025-toyota-4runner-trd-pro|B|cross-country--2026-12-17T16:37:40.883Z",
+      "kind": "new-entry",
+      "magnitude": 5,
+      "sourceId": "noa-miyako",
+      "surface": "cross-country",
+      "tier": "t0.5",
+      "tunerIds": []
+    },
+    {
+      "carId": "1996-nissan-nismo-400r",
       "class": "A",
       "date": "2026-12-17",
-      "id": "noa-miyako--new-cars--7",
+      "id": "noa-miyako--new-cars--11",
       "kind": "new-car",
       "magnitude": 5,
       "sourceId": "noa-miyako",
@@ -90,7 +127,7 @@
       "carId": "1996-nissan-nismo-400r",
       "class": "A",
       "date": "2026-12-17",
-      "id": "noa-miyako--new-cars--9",
+      "id": "noa-miyako--new-cars--13",
       "kind": "new-car",
       "magnitude": 5,
       "sourceId": "noa-miyako",
@@ -103,10 +140,38 @@
       ]
     },
     {
+      "carId": "2011-ford-f-150-svt-raptor",
+      "class": "B",
+      "date": "2026-12-17",
+      "id": "noa-miyako--new-cars--17",
+      "kind": "new-car",
+      "magnitude": 5,
+      "sourceId": "noa-miyako",
+      "surface": "dirt",
+      "tier": "t1",
+      "tunerIds": [
+        "caigou-yyy"
+      ]
+    },
+    {
+      "carId": "1996-nissan-nismo-400r",
+      "class": "S1",
+      "date": "2026-12-17",
+      "id": "noa-miyako--new-cars--7",
+      "kind": "new-car",
+      "magnitude": 5,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "t1",
+      "tunerIds": [
+        "caigou-yyy"
+      ]
+    },
+    {
       "carId": "1986-mazda-trmnl-racing-rx-7",
       "class": "A",
       "date": "2026-12-17",
-      "id": "noa-miyako--new-cars--23",
+      "id": "noa-miyako--new-cars--27",
       "kind": "new-car",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -134,7 +199,7 @@
       "carId": "1993-mazda-trmnl-racing-rx-7",
       "class": "S1",
       "date": "2026-12-17",
-      "id": "noa-miyako--new-cars--11",
+      "id": "noa-miyako--new-cars--15",
       "kind": "new-car",
       "magnitude": 3,
       "sourceId": "noa-miyako",
@@ -144,6 +209,32 @@
         "k1z-bard",
         "letzelu"
       ]
+    },
+    {
+      "carId": "2025-toyota-4runner-trd-pro",
+      "class": "B",
+      "date": "2026-12-17",
+      "id": "noa-miyako--new-cars--5",
+      "kind": "new-car",
+      "magnitude": 3,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "t2",
+      "tunerIds": [
+        "k1z-bard"
+      ]
+    },
+    {
+      "carId": "2025-toyota-4runner-trd-pro",
+      "class": "B",
+      "date": "2026-12-17",
+      "id": "changelog--noa-miyako|2025-toyota-4runner-trd-pro|B|road--2026-12-17T16:37:40.883Z",
+      "kind": "new-entry",
+      "magnitude": 2,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "t2",
+      "tunerIds": []
     },
     {
       "carId": "1972-chevrolet-k-10-custom",
@@ -1495,94 +1586,6 @@
       "surface": "road",
       "tier": "t1.5",
       "tunerIds": []
-    },
-    {
-      "carId": "1993-porsche-968-turbo-s",
-      "class": "B",
-      "date": "2026-12-06",
-      "id": "changelog--noa-miyako|1993-porsche-968-turbo-s|B|dirt--2026-12-06T17:54:38.279Z",
-      "kind": "new-entry",
-      "magnitude": 5,
-      "sourceId": "noa-miyako",
-      "surface": "dirt",
-      "tier": "t0.5",
-      "tunerIds": []
-    },
-    {
-      "carId": "2005-honda-nsx-r-gt",
-      "class": "A",
-      "date": "2026-12-06",
-      "id": "changelog--noa-miyako|2005-honda-nsx-r-gt|A|dirt--2026-12-06T17:54:38.279Z",
-      "kind": "new-entry",
-      "magnitude": 5,
-      "sourceId": "noa-miyako",
-      "surface": "dirt",
-      "tier": "t0.5",
-      "tunerIds": []
-    },
-    {
-      "carId": "1993-porsche-968-turbo-s",
-      "class": "B",
-      "date": "2026-12-06",
-      "id": "noa-miyako--updates--107",
-      "kind": "tune-update",
-      "magnitude": 5,
-      "sourceId": "noa-miyako",
-      "surface": "dirt",
-      "tier": "t0.5",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "1969-nissan-fairlady-z-432",
-      "class": "B",
-      "date": "2026-12-06",
-      "id": "changelog--noa-miyako|1969-nissan-fairlady-z-432|B|road--2026-12-06T08:54:01.413Z",
-      "kind": "new-entry",
-      "magnitude": 4,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t1",
-      "tunerIds": []
-    },
-    {
-      "carId": "1987-buick-regal-gnx",
-      "class": "B",
-      "date": "2026-12-06",
-      "id": "changelog--noa-miyako|1987-buick-regal-gnx|B|dirt--2026-12-06T17:54:38.279Z",
-      "kind": "new-entry",
-      "magnitude": 4,
-      "sourceId": "noa-miyako",
-      "surface": "dirt",
-      "tier": "t1",
-      "tunerIds": []
-    },
-    {
-      "carId": "2005-honda-nsx-r",
-      "class": "A",
-      "date": "2026-12-06",
-      "id": "changelog--noa-miyako|2005-honda-nsx-r|A|dirt--2026-12-06T17:54:38.279Z",
-      "kind": "new-entry",
-      "magnitude": 4,
-      "sourceId": "noa-miyako",
-      "surface": "dirt",
-      "tier": "t1",
-      "tunerIds": []
-    },
-    {
-      "carId": "1992-honda-nsx-r",
-      "class": "A",
-      "date": "2026-12-06",
-      "id": "noa-miyako--updates--101",
-      "kind": "tune-update",
-      "magnitude": 4,
-      "sourceId": "noa-miyako",
-      "surface": "dirt",
-      "tier": "t1",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
     }
   ],
   "schemaVersion": 1
