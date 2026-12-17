@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T16:37:40.883Z",
+  "generatedAt": "2026-12-17T21:15:38.812Z",
   "items": [
     {
       "buildTags": [
@@ -672,6 +672,42 @@
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "letzelu"
+    },
+    {
+      "buildTags": [],
+      "carId": "2025-toyota-4runner-trd-pro",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-017805f775",
+      "lapRefs": [
+        {
+          "time": "2:27.0",
+          "track": "Takashiro"
+        },
+        {
+          "time": "2:00.0",
+          "track": "Rurikoji"
+        }
+      ],
+      "metaNotes": "高城 2:27.0 瑠璃光寺 2:00.0 加速还行 弯速非常快 悬挂常态稳定 但是大飞坡落地可能陷地 牺牲了一定推重比减少轮毂尺寸 这使其陷地概率大大减少 整体比较好控",
+      "metaRank": 39,
+      "name": "A cross-country AWD",
+      "role": "allround",
+      "score": 0.62,
+      "sourceIds": [
+        "noa-miyako"
+      ],
+      "surface": "cross-country",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
     },
     {
       "buildTags": [],
@@ -4573,7 +4609,7 @@
       "drivetrain": "AWD",
       "fromMeta": true,
       "id": "nc-0cb19c0b9a",
-      "metaRank": 17,
+      "metaRank": 18,
       "name": "B cross-country AWD",
       "role": "power",
       "score": 0.61,
@@ -8725,7 +8761,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-1898a487ac",
-      "metaRank": 25,
+      "metaRank": 26,
       "name": "Purist CC and you could use it on dirt too i guess if u wanted to",
       "score": 0.505,
       "sourceIds": [
@@ -9104,7 +9140,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-19aee0ee7f",
-      "metaRank": 25,
+      "metaRank": 26,
       "name": "CC",
       "score": 0.505,
       "sourceIds": [
@@ -13486,7 +13522,7 @@
         "en": "Good acceleration and cornering, quite stable suspension; but the long wheelbase is affected by the terrain and the steering angle feels odd.",
         "pt-br": "Bom na aceleração e nas curvas, suspensão bem estável; mas o entre-eixos longo sofre com o terreno e o ângulo de esterço fica estranho."
       },
-      "metaRank": 19,
+      "metaRank": 20,
       "name": "B cross-country AWD",
       "role": "allround",
       "score": 0.61,
@@ -14560,7 +14596,7 @@
       "drivetrain": "AWD",
       "fromMeta": true,
       "id": "nc-28ff15baac",
-      "metaRank": 50,
+      "metaRank": 51,
       "name": "A cross-country AWD",
       "role": "power",
       "score": 0.423,
@@ -17133,7 +17169,7 @@
         "en": "Decent acceleration, very fast in corners; loses quite a lot of speed on landings and cannot cross water. Not very versatile, but not slow.",
         "pt-br": "Aceleração razoável, muito rápido nas curvas; perde bastante velocidade nas aterrissagens e não atravessa água. Não é muito versátil, mas não é lento."
       },
-      "metaRank": 28,
+      "metaRank": 29,
       "name": "B cross-country AWD",
       "role": "allround",
       "score": 0.62,
@@ -18096,7 +18132,7 @@
         "en": "Good low and mid-range, average top end; decent cornering.",
         "pt-br": "Bom em baixa e média, mediano em alta; curvas razoáveis."
       },
-      "metaRank": 16,
+      "metaRank": 17,
       "name": "B cross-country AWD",
       "role": "allround",
       "score": 0.676,
@@ -18945,7 +18981,7 @@
         "en": "Sleeps off the line, good in corners and quick at the top end. The suspension lands very well, but travel is short and it takes little impact: it can get launched. It cannot cross water; the usual show-off car.",
         "pt-br": "Dorme na largada, bom nas curvas e rápido em alta. A suspensão aterrissa muito bem, mas o curso é curto e aguenta pouco impacto: pode ser arremessado. Não atravessa água; é o carro diferentão de sempre."
       },
-      "metaRank": 47,
+      "metaRank": 48,
       "name": "A cross-country AWD",
       "role": "handling",
       "score": 0.545,
@@ -23699,7 +23735,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-40c618dc72",
-      "metaRank": 25,
+      "metaRank": 26,
       "name": "Handling CC V1",
       "score": 0.505,
       "sourceIds": [
@@ -27843,14 +27879,14 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-4d888f6613",
-      "metaRank": 43,
+      "metaRank": 44,
       "name": "Purist CC / Dirt",
-      "score": 0.511,
+      "score": 0.541,
       "sourceIds": [
         "kleis"
       ],
       "surface": "cross-country",
-      "tier": "t2",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "drx-q3"
     },
@@ -28289,7 +28325,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-4e9c0ede46",
-      "metaRank": 20,
+      "metaRank": 21,
       "name": "B Dirt / CC",
       "score": 0.616,
       "sourceIds": [
@@ -29012,7 +29048,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-5076d59dec",
-      "metaRank": 40,
+      "metaRank": 41,
       "name": "A Dirt/CC Strong",
       "score": 0.571,
       "sourceIds": [
@@ -31872,7 +31908,7 @@
         "en": "A car full of bugs: the rear gets thrown wide and it can bog down on landing; in the air, on full throttle, every upshift lifts the nose (and downshifts drop it). With practice you can correct its attitude; once you understand it, it really is a strong car.",
         "pt-br": "Um carro cheio de bugs: a traseira é jogada para fora e pode atolar ao aterrissar; no ar, acelerando, cada troca de marcha levanta o nariz (e reduzir abaixa). Com prática dá para corrigir a postura; se você entender o comportamento dele, é um carro forte de verdade."
       },
-      "metaRank": 29,
+      "metaRank": 30,
       "name": "B cross-country AWD",
       "role": "allround",
       "score": 0.526,
@@ -33256,7 +33292,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-5cebf7447b",
-      "metaRank": 26,
+      "metaRank": 27,
       "name": "B Dirt/CC Race tire not Stocks",
       "score": 0.505,
       "sourceIds": [
@@ -36735,7 +36771,7 @@
         "en": "Average low down, but very quick mid and top-end acceleration. The steering is a bit stiff, but cornering is decent; the suspension lands jumps well.",
         "pt-br": "Mediano em baixa, mas acelera muito em média e alta. Direção um pouco dura, mas curvas razoáveis; a suspensão cai bem dos saltos."
       },
-      "metaRank": 40,
+      "metaRank": 41,
       "name": "A cross-country AWD",
       "role": "allround",
       "score": 0.62,
@@ -38111,15 +38147,15 @@
         "en": "Good suspension support; low ride height, cannot cross water and may understeer on rough ground. A show-off off-roader.",
         "pt-br": "Boa sustentação da suspensão; chassi baixo, não atravessa água e pode sair de frente em piso irregular. Um off-road diferentão."
       },
-      "metaRank": 45,
+      "metaRank": 46,
       "name": "A cross-country AWD",
       "role": "handling",
-      "score": 0.545,
+      "score": 0.582,
       "sourceIds": [
         "noa-miyako"
       ],
       "surface": "cross-country",
-      "tier": "t2",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "caigou-yyy"
@@ -39086,7 +39122,7 @@
         "en": "Strong acceleration, average top end and cornering; a short wheelbase and terrible mechanical grip, the rear steps out easily: needs technique.",
         "pt-br": "Acelera muito, mediano em alta e nas curvas; entre-eixos curto e aderência mecânica péssima, a traseira escapa com facilidade: exige técnica."
       },
-      "metaRank": 21,
+      "metaRank": 22,
       "name": "B cross-country AWD",
       "role": "power",
       "score": 0.61,
@@ -39361,7 +39397,7 @@
         "en": "Decent acceleration and cornering; an odd feel and the rear gets thrown wide. Not very easy.",
         "pt-br": "Aceleração e curvas razoáveis; sensação estranha e a traseira é jogada para fora. Não é muito fácil."
       },
-      "metaRank": 26,
+      "metaRank": 27,
       "name": "B cross-country AWD",
       "role": "allround",
       "score": 0.554,
@@ -40735,7 +40771,7 @@
         "en": "Good low and mid-range, average top end; decent cornering.",
         "pt-br": "Bom em baixa e média, mediano em alta; curvas razoáveis."
       },
-      "metaRank": 16,
+      "metaRank": 17,
       "name": "B cross-country AWD",
       "role": "allround",
       "score": 0.676,
@@ -45240,15 +45276,15 @@
         "en": "Decent acceleration, lots of grip in fast corners and easy to pick up.",
         "pt-br": "Aceleração razoável, muita aderência nas curvas de alta e fácil de pegar a mão."
       },
-      "metaRank": 44,
+      "metaRank": 45,
       "name": "A cross-country AWD",
       "role": "allround",
-      "score": 0.545,
+      "score": 0.582,
       "sourceIds": [
         "noa-miyako"
       ],
       "surface": "cross-country",
-      "tier": "t2",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "caigou-yyy"
@@ -53041,7 +53077,7 @@
         "en": "1750 hp, but slow lap times; use the off-road tire version.",
         "pt-br": "1750 cv, mas o tempo de volta é lento; prefira a versão com pneus off-road."
       },
-      "metaRank": 34,
+      "metaRank": 35,
       "name": "B cross-country AWD",
       "role": "power",
       "score": 0.423,
@@ -57107,7 +57143,7 @@
         "en": "No top end at all: fine only where top speed does not matter. On the small stock off-road tires it is not hard. Very short 1st and 2nd gears: mind the upshifts at the start.",
         "pt-br": "Sem nenhum fôlego em alta: vai bem só onde a velocidade final não importa. Com os pneus off-road pequenos de fábrica não é difícil. 1ª e 2ª marchas muito curtas: atenção às trocas na largada."
       },
-      "metaRank": 32,
+      "metaRank": 33,
       "name": "B cross-country AWD",
       "role": "handling",
       "score": 0.545,
@@ -58570,15 +58606,15 @@
       "id": "nc-a4060d9ecf",
       "lapRefs": [
         {
-          "time": "2:36.7",
+          "time": "2:37.0",
           "track": "Takashiro"
         },
         {
-          "time": "2:06.3",
+          "time": "2:05.5",
           "track": "Rurikoji"
         }
       ],
-      "metaNotes": "高城 2:36.7 瑠璃光寺 2:06.3 加速一般 弯速不错 后段不错 悬挂常态稳定 但是大飞坡落地可能陷地 牺牲了一定推重比减少轮毂尺寸 这使其陷地概率大大减少 整体比较好控",
+      "metaNotes": "高城 2:37.0 瑠璃光寺 2:05.5 加速一般 弯速极快 后段不错 悬挂常态稳定 陷地情况基本没有 非常好开的越野胎版本 过弯快 后段也不落下风 同时稳定性不错",
       "metaRank": 15,
       "name": "B cross-country AWD",
       "role": "allround",
@@ -58589,7 +58625,7 @@
       "surface": "cross-country",
       "tier": "t0.5",
       "tierSource": "meta-table",
-      "tires": "stock",
+      "tires": "offroad",
       "tunerId": "caigou-yyy"
     },
     {
@@ -58615,7 +58651,7 @@
         }
       ],
       "metaNotes": "高城 2:23.2 瑠璃光寺 2:01.2 前中段还行 后段很快 弯速不错 平地落地稳定 但是完全吃不住颠簸 容易弹飞 适合后段图开 是个很不错的嘉豪车",
-      "metaRank": 39,
+      "metaRank": 40,
       "name": "A cross-country AWD",
       "role": "allround",
       "score": 0.62,
@@ -59097,7 +59133,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-a5214e1c10",
-      "metaRank": 18,
+      "metaRank": 19,
       "name": "Cross Country B Class",
       "score": 0.55,
       "sourceIds": [
@@ -59668,7 +59704,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-a7290ecbb0",
-      "metaRank": 16,
+      "metaRank": 17,
       "name": "B Dirt/CC Allround Easy",
       "score": 0.616,
       "sourceIds": [
@@ -62045,7 +62081,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-ae170614d8",
-      "metaRank": 29,
+      "metaRank": 30,
       "name": "B CC Sprints",
       "score": 0.477,
       "sourceIds": [
@@ -63423,7 +63459,7 @@
         "en": "Accelerates like a tortoise throughout, good in corners, average top end: 3.1 tonnes and only about 800 hp. Fun, but not very strong. Miyako's tune, capped at 250, is for circuits; CaiGou's, with a 290 top speed, for balanced tracks.",
         "pt-br": "Acelera como tartaruga em toda a faixa, bom nas curvas, mediano em alta: 3,1 toneladas e só uns 800 cv. Divertido, mas não muito forte. A tune de Miyako, limitada a 250, é para circuitos; a de CaiGou, com 290 de máxima, para pistas equilibradas."
       },
-      "metaRank": 31,
+      "metaRank": 32,
       "name": "B cross-country AWD",
       "role": "allround",
       "score": 0.554,
@@ -65082,7 +65118,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-b4e06e96b9",
-      "metaRank": 25,
+      "metaRank": 26,
       "name": "B Cross Country Only Power Sprints",
       "score": 0.505,
       "sourceIds": [
@@ -68522,7 +68558,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-be2b8c7198",
-      "metaRank": 25,
+      "metaRank": 26,
       "name": "B dirt/CC",
       "score": 0.505,
       "sourceIds": [
@@ -70712,7 +70748,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-c39372de0e",
-      "metaRank": 25,
+      "metaRank": 26,
       "name": "B Dirt/CC M/C",
       "score": 0.505,
       "sourceIds": [
@@ -73166,7 +73202,7 @@
         "en": "Very fast in corners, average acceleration and very easy to drive; a bit like the Range Rover.",
         "pt-br": "Muito rápido nas curvas, aceleração mediana e muito fácil de pilotar; lembra um pouco o Range Rover."
       },
-      "metaRank": 24,
+      "metaRank": 25,
       "name": "B cross-country AWD",
       "role": "handling",
       "score": 0.62,
@@ -74073,7 +74109,7 @@
         "en": "A Bentley that is weaker at everything.",
         "pt-br": "Um Bentley mais fraco em tudo."
       },
-      "metaRank": 46,
+      "metaRank": 47,
       "name": "A cross-country AWD",
       "role": "allround",
       "score": 0.545,
@@ -75242,7 +75278,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-cf940bdddd",
-      "metaRank": 25,
+      "metaRank": 26,
       "name": "B Dirt/CC Allround Easy",
       "score": 0.505,
       "sourceIds": [
@@ -76914,7 +76950,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-d5754a2336",
-      "metaRank": 49,
+      "metaRank": 50,
       "name": "Purist cc / dirt",
       "score": 0.511,
       "sourceIds": [
@@ -89653,6 +89689,36 @@
     },
     {
       "buildTags": [],
+      "carId": "2025-toyota-4runner-trd-pro",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "C",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-f94b3b007f",
+      "metaNotes": "均衡好开",
+      "metaNotesI18n": {
+        "en": "Balanced and easy to drive.",
+        "pt-br": "Equilibrado e fácil de pilotar."
+      },
+      "metaRank": 14,
+      "name": "C dirt AWD",
+      "role": "allround",
+      "score": 0.545,
+      "sourceIds": [
+        "noa-miyako"
+      ],
+      "surface": "dirt",
+      "tier": "t2",
+      "tierSource": "meta-table",
+      "tires": "stock",
+      "tunerId": "noa-miyako"
+    },
+    {
+      "buildTags": [],
       "carId": "2002-ferrari-enzo-ferrari",
       "categories": [
         "off-meta"
@@ -89759,7 +89825,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-f99c5b8f7b",
-      "metaRank": 39,
+      "metaRank": 40,
       "name": "A Dirt/CC",
       "score": 0.571,
       "sourceIds": [
@@ -92515,16 +92581,16 @@
         "en": "Good in corners, a little slow at the top end; very good suspension.",
         "pt-br": "Bom nas curvas, um pouco lento em alta; suspensão muito boa."
       },
-      "metaRank": 43,
+      "metaRank": 44,
       "name": "A CC OK",
       "role": "allround",
-      "score": 0.557,
+      "score": 0.592,
       "shareCode": "108713071",
       "sourceIds": [
         "fhstats"
       ],
       "surface": "cross-country",
-      "tier": "t2",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "caigou-yyy"
@@ -93706,7 +93772,7 @@
         "en": "Very strong acceleration throughout, somewhat average cornering; 175 front tire: may understeer in grip corners, a little handbrake helps. Like every muscle car, it cannot cross water and lands badly off jumps.",
         "pt-br": "Aceleração fortíssima em toda a faixa, curvas um pouco medianas; pneu dianteiro de 175: pode sair de frente nas curvas de aderência, ajuda um pouco de freio de mão. Como todo muscle car, não atravessa água e cai mal dos saltos."
       },
-      "metaRank": 20,
+      "metaRank": 21,
       "name": "Good B CC",
       "role": "allround",
       "score": 0.682,
@@ -94856,7 +94922,7 @@
         "en": "Very strange: all straight-line speed, with a terrible feel in corners. Not recommended for beginners.",
         "pt-br": "Muito estranho: só tem reta, com sensação péssima nas curvas. Não recomendado para iniciantes."
       },
-      "metaRank": 30,
+      "metaRank": 31,
       "name": "O M G ? !",
       "role": "power",
       "score": 0.58,
@@ -95100,7 +95166,7 @@
         "en": "Very fast in corners, great handling and easy to pick up; low ride height, worse over obstacles and sometimes bouncy.",
         "pt-br": "Muito rápido nas curvas, ótimo de pilotar e fácil de pegar a mão; chassi baixo, passa pior nos obstáculos e às vezes balança."
       },
-      "metaRank": 52,
+      "metaRank": 53,
       "name": "A cross-country",
       "role": "handling",
       "score": 0.488,
@@ -95393,16 +95459,16 @@
         "en": "Decent acceleration, lots of grip in fast corners and easy to pick up.",
         "pt-br": "Aceleração razoável, muita aderência nas curvas de alta e fácil de pegar a mão."
       },
-      "metaRank": 44,
+      "metaRank": 45,
       "name": "CC T1 1.1",
       "role": "allround",
-      "score": 0.549,
+      "score": 0.584,
       "shareCode": "143574926",
       "sourceIds": [
         "fhstats"
       ],
       "surface": "cross-country",
-      "tier": "t2",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "lphanhan"
@@ -97023,7 +97089,7 @@
         "en": "Fast in corners, good acceleration; low ride height and a little bouncy.",
         "pt-br": "Rápido nas curvas, boa aceleração; chassi baixo e um pouco saltitante."
       },
-      "metaRank": 49,
+      "metaRank": 50,
       "name": "A CC Grip",
       "role": "allround",
       "score": 0.557,
@@ -99027,7 +99093,7 @@
         "en": "Strong acceleration throughout, little mechanical grip in slow corners; somewhat difficult.",
         "pt-br": "Aceleração forte em toda a faixa, pouca aderência mecânica nas lentas; tem certa dificuldade."
       },
-      "metaRank": 18,
+      "metaRank": 19,
       "name": "B CC Sprint",
       "role": "power",
       "score": 0.619,
@@ -99285,7 +99351,7 @@
       "class": "A",
       "createdAt": "2026-05-22",
       "id": "sc-198914491",
-      "metaRank": 41,
+      "metaRank": 42,
       "name": "CC T1 1.0",
       "score": 0.512,
       "shareCode": "198914491",
@@ -99417,7 +99483,7 @@
         "en": "Good in fast corners, but 295 tires cannot hold 2.5 tonnes: the rear steps out and the car is easily thrown wide. Somewhat difficult.",
         "pt-br": "Bom nas curvas de alta, mas pneus de 295 não seguram as 2,5 toneladas: a traseira escapa e o carro é jogado para fora com facilidade. Tem certa dificuldade."
       },
-      "metaRank": 54,
+      "metaRank": 55,
       "name": "A CC OK",
       "role": "allround",
       "score": 0.442,
@@ -100300,7 +100366,7 @@
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "sc-309326170",
-      "metaRank": 33,
+      "metaRank": 34,
       "name": "B CC Grip",
       "role": "handling",
       "score": 0.554,
@@ -100421,7 +100487,7 @@
         "en": "Strong acceleration and not slow in corners; a short wheelbase and unstable suspension make it hard. Very fast on sprints.",
         "pt-br": "Acelera muito e não é lento nas curvas; entre-eixos curto e suspensão instável deixam difícil. Muito rápido nos sprints."
       },
-      "metaRank": 42,
+      "metaRank": 43,
       "name": "A CC Sprint",
       "role": "power",
       "score": 0.566,
@@ -100813,7 +100879,7 @@
         "en": "Good in corners, average acceleration; very low ride height, poor over obstacles and loses a lot of speed on landings.",
         "pt-br": "Bom nas curvas, aceleração mediana; chassi muito baixo, passa mal nos obstáculos e perde muita velocidade nas aterrissagens."
       },
-      "metaRank": 51,
+      "metaRank": 52,
       "name": "A CC Grip",
       "role": "allround",
       "score": 0.503,
@@ -101240,7 +101306,7 @@
         "en": "Strong acceleration throughout and very fast in high-speed corners; short wheelbase, needs control.",
         "pt-br": "Aceleração forte em toda a faixa e muito rápido nas curvas de alta; entre-eixos curto, exige controle."
       },
-      "metaRank": 41,
+      "metaRank": 42,
       "name": "A CC Sprint",
       "role": "power",
       "score": 0.566,
@@ -101730,7 +101796,7 @@
         "en": "Accelerates like a tortoise throughout, good in corners, average top end: 3.1 tonnes and only about 800 hp. Fun, but not very strong. Miyako's tune, capped at 250, is for circuits; CaiGou's, with a 290 top speed, for balanced tracks.",
         "pt-br": "Acelera como tartaruga em toda a faixa, bom nas curvas, mediano em alta: 3,1 toneladas e só uns 800 cv. Divertido, mas não muito forte. A tune de Miyako, limitada a 250, é para circuitos; a de CaiGou, com 290 de máxima, para pistas equilibradas."
       },
-      "metaRank": 31,
+      "metaRank": 32,
       "name": "B CC Grip",
       "role": "allround",
       "score": 0.556,
@@ -102774,7 +102840,7 @@
         "en": "Strong low and mid-range acceleration, decent cornering; high drag and no top end. Without the widebody the rear slides a touch, but the ceiling is higher.",
         "pt-br": "Acelera muito em baixa e média, curvas razoáveis; arrasto alto e sem fôlego em alta. Sem widebody a traseira escapa um pouquinho, mas o teto é mais alto."
       },
-      "metaRank": 25,
+      "metaRank": 26,
       "name": "CC Sprint Strong",
       "role": "allround",
       "score": 0.566,
@@ -103154,7 +103220,7 @@
         "en": "Strong low and mid-range acceleration, average top end; huge power.",
         "pt-br": "Acelera muito em baixa e média, mediano em alta; potência enorme."
       },
-      "metaRank": 53,
+      "metaRank": 54,
       "name": "A CC Sprint",
       "role": "power",
       "score": 0.442,
@@ -103787,7 +103853,7 @@
         "en": "Extremely fast in corners, average acceleration and decent top end: a very easy grip off-roader.",
         "pt-br": "Rapidíssimo nas curvas, aceleração mediana e razoável em alta: um off-road de aderência muito fácil de pilotar."
       },
-      "metaRank": 27,
+      "metaRank": 28,
       "name": "Good B CC Grip",
       "role": "handling",
       "score": 0.629,
@@ -103898,7 +103964,7 @@
         "en": "A circuit car leaning slightly towards power, quite versatile, but with little mechanical grip.",
         "pt-br": "Carro de circuito puxando um pouco para potência, bem versátil, mas com pouca aderência mecânica."
       },
-      "metaRank": 55,
+      "metaRank": 56,
       "name": "CC Circuit Power T1.5 1.0",
       "role": "allround",
       "score": 0.438,
@@ -104524,7 +104590,7 @@
         "en": "Decent acceleration and very good in corners; stock tires, but with great grip.",
         "pt-br": "Aceleração razoável e muito bom nas curvas; pneus de fábrica, mas com ótima aderência."
       },
-      "metaRank": 22,
+      "metaRank": 23,
       "name": "B CC Sprint Strong",
       "role": "power",
       "score": 0.567,
@@ -104931,7 +104997,7 @@
         "en": "Fast in corners, decent acceleration; as usual, low ride height and bouncy.",
         "pt-br": "Rápido nas curvas, aceleração razoável; como sempre, chassi baixo e saltitante."
       },
-      "metaRank": 48,
+      "metaRank": 49,
       "name": "A CC Grip",
       "role": "handling",
       "score": 0.557,

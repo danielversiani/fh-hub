@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T16:37:40.883Z",
+  "generatedAt": "2026-12-17T21:15:38.812Z",
   "items": [
     {
       "carId": "1986-honda-civic-si",
@@ -325,6 +325,28 @@
       "tab": "c-dirt",
       "tier": "t2",
       "tires": "offroad",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
+      "carId": "2025-toyota-4runner-trd-pro",
+      "class": "C",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "notes": "均衡好开",
+      "notesI18n": {
+        "en": "Balanced and easy to drive.",
+        "pt-br": "Equilibrado e fácil de pilotar."
+      },
+      "rank": 14,
+      "role": "allround",
+      "row": 32,
+      "sourceId": "noa-miyako",
+      "surface": "dirt",
+      "tab": "c-dirt",
+      "tier": "t2",
+      "tires": "stock",
       "tunerIds": [
         "noa-miyako"
       ]
@@ -1869,6 +1891,34 @@
       "drivetrain": "AWD",
       "lapRefs": [
         {
+          "time": "2:37.0",
+          "track": "Takashiro"
+        },
+        {
+          "time": "2:05.5",
+          "track": "Rurikoji"
+        }
+      ],
+      "notes": "高城 2:37.0 瑠璃光寺 2:05.5 加速一般 弯速极快 后段不错 悬挂常态稳定 陷地情况基本没有 非常好开的越野胎版本 过弯快 后段也不落下风 同时稳定性不错",
+      "rank": 15,
+      "role": "allround",
+      "row": 33,
+      "sourceId": "noa-miyako",
+      "surface": "cross-country",
+      "tab": "b-cross-country",
+      "tier": "t0.5",
+      "tires": "offroad",
+      "tunerIds": [
+        "caigou-yyy"
+      ]
+    },
+    {
+      "carId": "2025-toyota-4runner-trd-pro",
+      "class": "B",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
           "time": "2:36.7",
           "track": "Takashiro"
         },
@@ -1878,9 +1928,9 @@
         }
       ],
       "notes": "高城 2:36.7 瑠璃光寺 2:06.3 加速一般 弯速不错 后段不错 悬挂常态稳定 但是大飞坡落地可能陷地 牺牲了一定推重比减少轮毂尺寸 这使其陷地概率大大减少 整体比较好控",
-      "rank": 15,
+      "rank": 16,
       "role": "allround",
-      "row": 33,
+      "row": 35,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "b-cross-country",
@@ -1914,9 +1964,9 @@
         "en": "Good low and mid-range, average top end; decent cornering.",
         "pt-br": "Bom em baixa e média, mediano em alta; curvas razoáveis."
       },
-      "rank": 16,
+      "rank": 17,
       "role": "allround",
-      "row": 35,
+      "row": 37,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "b-cross-country",
@@ -1932,9 +1982,9 @@
       "class": "B",
       "difficulty": "medium",
       "drivetrain": "AWD",
-      "rank": 17,
+      "rank": 18,
       "role": "power",
-      "row": 37,
+      "row": 39,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "b-cross-country",
@@ -1964,9 +2014,9 @@
         "en": "Strong acceleration throughout, little mechanical grip in slow corners; somewhat difficult.",
         "pt-br": "Aceleração forte em toda a faixa, pouca aderência mecânica nas lentas; tem certa dificuldade."
       },
-      "rank": 18,
+      "rank": 19,
       "role": "power",
-      "row": 39,
+      "row": 41,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "b-cross-country",
@@ -1996,9 +2046,9 @@
         "en": "Good acceleration and cornering, quite stable suspension; but the long wheelbase is affected by the terrain and the steering angle feels odd.",
         "pt-br": "Bom na aceleração e nas curvas, suspensão bem estável; mas o entre-eixos longo sofre com o terreno e o ângulo de esterço fica estranho."
       },
-      "rank": 19,
+      "rank": 20,
       "role": "allround",
-      "row": 41,
+      "row": 43,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "b-cross-country",
@@ -2028,9 +2078,9 @@
         "en": "Very strong acceleration throughout, somewhat average cornering; 175 front tire: may understeer in grip corners, a little handbrake helps. Like every muscle car, it cannot cross water and lands badly off jumps.",
         "pt-br": "Aceleração fortíssima em toda a faixa, curvas um pouco medianas; pneu dianteiro de 175: pode sair de frente nas curvas de aderência, ajuda um pouco de freio de mão. Como todo muscle car, não atravessa água e cai mal dos saltos."
       },
-      "rank": 20,
+      "rank": 21,
       "role": "allround",
-      "row": 43,
+      "row": 45,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "b-cross-country",
@@ -2060,9 +2110,9 @@
         "en": "Strong acceleration, average top end and cornering; a short wheelbase and terrible mechanical grip, the rear steps out easily: needs technique.",
         "pt-br": "Acelera muito, mediano em alta e nas curvas; entre-eixos curto e aderência mecânica péssima, a traseira escapa com facilidade: exige técnica."
       },
-      "rank": 21,
+      "rank": 22,
       "role": "power",
-      "row": 45,
+      "row": 47,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "b-cross-country",
@@ -2092,9 +2142,9 @@
         "en": "Decent acceleration and very good in corners; stock tires, but with great grip.",
         "pt-br": "Aceleração razoável e muito bom nas curvas; pneus de fábrica, mas com ótima aderência."
       },
-      "rank": 22,
+      "rank": 23,
       "role": "power",
-      "row": 48,
+      "row": 50,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "b-cross-country",
@@ -2124,9 +2174,9 @@
         "en": "Very fast in corners, average acceleration and very easy to drive; a bit like the Range Rover.",
         "pt-br": "Muito rápido nas curvas, aceleração mediana e muito fácil de pilotar; lembra um pouco o Range Rover."
       },
-      "rank": 24,
+      "rank": 25,
       "role": "handling",
-      "row": 52,
+      "row": 54,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "b-cross-country",
@@ -2156,9 +2206,9 @@
         "en": "Strong low and mid-range acceleration, decent cornering; high drag and no top end. Without the widebody the rear slides a touch, but the ceiling is higher.",
         "pt-br": "Acelera muito em baixa e média, curvas razoáveis; arrasto alto e sem fôlego em alta. Sem widebody a traseira escapa um pouquinho, mas o teto é mais alto."
       },
-      "rank": 25,
+      "rank": 26,
       "role": "allround",
-      "row": 54,
+      "row": 56,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "b-cross-country",
@@ -2188,9 +2238,9 @@
         "en": "Decent acceleration and cornering; an odd feel and the rear gets thrown wide. Not very easy.",
         "pt-br": "Aceleração e curvas razoáveis; sensação estranha e a traseira é jogada para fora. Não é muito fácil."
       },
-      "rank": 26,
+      "rank": 27,
       "role": "allround",
-      "row": 56,
+      "row": 58,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "b-cross-country",
@@ -2220,9 +2270,9 @@
         "en": "Extremely fast in corners, average acceleration and decent top end: a very easy grip off-roader.",
         "pt-br": "Rapidíssimo nas curvas, aceleração mediana e razoável em alta: um off-road de aderência muito fácil de pilotar."
       },
-      "rank": 27,
+      "rank": 28,
       "role": "handling",
-      "row": 58,
+      "row": 60,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "b-cross-country",
@@ -2252,9 +2302,9 @@
         "en": "Decent acceleration, very fast in corners; loses quite a lot of speed on landings and cannot cross water. Not very versatile, but not slow.",
         "pt-br": "Aceleração razoável, muito rápido nas curvas; perde bastante velocidade nas aterrissagens e não atravessa água. Não é muito versátil, mas não é lento."
       },
-      "rank": 28,
+      "rank": 29,
       "role": "allround",
-      "row": 60,
+      "row": 62,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "b-cross-country",
@@ -2284,9 +2334,9 @@
         "en": "A car full of bugs: the rear gets thrown wide and it can bog down on landing; in the air, on full throttle, every upshift lifts the nose (and downshifts drop it). With practice you can correct its attitude; once you understand it, it really is a strong car.",
         "pt-br": "Um carro cheio de bugs: a traseira é jogada para fora e pode atolar ao aterrissar; no ar, acelerando, cada troca de marcha levanta o nariz (e reduzir abaixa). Com prática dá para corrigir a postura; se você entender o comportamento dele, é um carro forte de verdade."
       },
-      "rank": 29,
+      "rank": 30,
       "role": "allround",
-      "row": 62,
+      "row": 64,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "b-cross-country",
@@ -2312,9 +2362,9 @@
         "en": "Very strange: all straight-line speed, with a terrible feel in corners. Not recommended for beginners.",
         "pt-br": "Muito estranho: só tem reta, com sensação péssima nas curvas. Não recomendado para iniciantes."
       },
-      "rank": 30,
+      "rank": 31,
       "role": "power",
-      "row": 64,
+      "row": 66,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "b-cross-country",
@@ -2344,9 +2394,9 @@
         "en": "Accelerates like a tortoise throughout, good in corners, average top end: 3.1 tonnes and only about 800 hp. Fun, but not very strong. Miyako's tune, capped at 250, is for circuits; CaiGou's, with a 290 top speed, for balanced tracks.",
         "pt-br": "Acelera como tartaruga em toda a faixa, bom nas curvas, mediano em alta: 3,1 toneladas e só uns 800 cv. Divertido, mas não muito forte. A tune de Miyako, limitada a 250, é para circuitos; a de CaiGou, com 290 de máxima, para pistas equilibradas."
       },
-      "rank": 31,
+      "rank": 32,
       "role": "allround",
-      "row": 66,
+      "row": 68,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "b-cross-country",
@@ -2377,9 +2427,9 @@
         "en": "No top end at all: fine only where top speed does not matter. On the small stock off-road tires it is not hard. Very short 1st and 2nd gears: mind the upshifts at the start.",
         "pt-br": "Sem nenhum fôlego em alta: vai bem só onde a velocidade final não importa. Com os pneus off-road pequenos de fábrica não é difícil. 1ª e 2ª marchas muito curtas: atenção às trocas na largada."
       },
-      "rank": 32,
+      "rank": 33,
       "role": "handling",
-      "row": 69,
+      "row": 71,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "b-cross-country",
@@ -2394,9 +2444,9 @@
       "class": "B",
       "difficulty": "very-easy",
       "drivetrain": "AWD",
-      "rank": 33,
+      "rank": 34,
       "role": "handling",
-      "row": 71,
+      "row": 73,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "b-cross-country",
@@ -2416,9 +2466,9 @@
         "en": "1750 hp, but slow lap times; use the off-road tire version.",
         "pt-br": "1750 cv, mas o tempo de volta é lento; prefira a versão com pneus off-road."
       },
-      "rank": 34,
+      "rank": 35,
       "role": "power",
-      "row": 74,
+      "row": 76,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "b-cross-country",
@@ -10116,6 +10166,34 @@
       ]
     },
     {
+      "carId": "2025-toyota-4runner-trd-pro",
+      "class": "A",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "2:27.0",
+          "track": "Takashiro"
+        },
+        {
+          "time": "2:00.0",
+          "track": "Rurikoji"
+        }
+      ],
+      "notes": "高城 2:27.0 瑠璃光寺 2:00.0 加速还行 弯速非常快 悬挂常态稳定 但是大飞坡落地可能陷地 牺牲了一定推重比减少轮毂尺寸 这使其陷地概率大大减少 整体比较好控",
+      "rank": 39,
+      "role": "allround",
+      "row": 82,
+      "sourceId": "noa-miyako",
+      "surface": "cross-country",
+      "tab": "a-cross-country",
+      "tier": "t1",
+      "tires": "offroad",
+      "tunerIds": [
+        "caigou-yyy"
+      ]
+    },
+    {
       "carId": "2024-toyota-prius-prime-xse-premium",
       "class": "A",
       "difficulty": "very-easy",
@@ -10131,9 +10209,9 @@
         }
       ],
       "notes": "高城 2:23.2 瑠璃光寺 2:01.2 前中段还行 后段很快 弯速不错 平地落地稳定 但是完全吃不住颠簸 容易弹飞 适合后段图开 是个很不错的嘉豪车",
-      "rank": 39,
+      "rank": 40,
       "role": "allround",
-      "row": 82,
+      "row": 84,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -10163,9 +10241,9 @@
         "en": "Average low down, but very quick mid and top-end acceleration. The steering is a bit stiff, but cornering is decent; the suspension lands jumps well.",
         "pt-br": "Mediano em baixa, mas acelera muito em média e alta. Direção um pouco dura, mas curvas razoáveis; a suspensão cai bem dos saltos."
       },
-      "rank": 40,
+      "rank": 41,
       "role": "allround",
-      "row": 84,
+      "row": 86,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -10195,9 +10273,9 @@
         "en": "Strong acceleration throughout and very fast in high-speed corners; short wheelbase, needs control.",
         "pt-br": "Aceleração forte em toda a faixa e muito rápido nas curvas de alta; entre-eixos curto, exige controle."
       },
-      "rank": 41,
+      "rank": 42,
       "role": "power",
-      "row": 86,
+      "row": 88,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -10227,9 +10305,9 @@
         "en": "Strong acceleration and not slow in corners; a short wheelbase and unstable suspension make it hard. Very fast on sprints.",
         "pt-br": "Acelera muito e não é lento nas curvas; entre-eixos curto e suspensão instável deixam difícil. Muito rápido nos sprints."
       },
-      "rank": 42,
+      "rank": 43,
       "role": "power",
-      "row": 88,
+      "row": 90,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -10259,13 +10337,13 @@
         "en": "Good in corners, a little slow at the top end; very good suspension.",
         "pt-br": "Bom nas curvas, um pouco lento em alta; suspensão muito boa."
       },
-      "rank": 43,
+      "rank": 44,
       "role": "allround",
-      "row": 91,
+      "row": 93,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
-      "tier": "t2",
+      "tier": "t1.5",
       "tires": "offroad",
       "tunerIds": [
         "caigou-yyy"
@@ -10291,13 +10369,13 @@
         "en": "Decent acceleration, lots of grip in fast corners and easy to pick up.",
         "pt-br": "Aceleração razoável, muita aderência nas curvas de alta e fácil de pegar a mão."
       },
-      "rank": 44,
+      "rank": 45,
       "role": "allround",
-      "row": 93,
+      "row": 95,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
-      "tier": "t2",
+      "tier": "t1.5",
       "tires": "offroad",
       "tunerIds": [
         "lphanhan",
@@ -10324,13 +10402,13 @@
         "en": "Good suspension support; low ride height, cannot cross water and may understeer on rough ground. A show-off off-roader.",
         "pt-br": "Boa sustentação da suspensão; chassi baixo, não atravessa água e pode sair de frente em piso irregular. Um off-road diferentão."
       },
-      "rank": 45,
+      "rank": 46,
       "role": "handling",
-      "row": 95,
+      "row": 97,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
-      "tier": "t2",
+      "tier": "t1.5",
       "tires": "offroad",
       "tunerIds": [
         "caigou-yyy"
@@ -10346,9 +10424,9 @@
         "en": "A Bentley that is weaker at everything.",
         "pt-br": "Um Bentley mais fraco em tudo."
       },
-      "rank": 46,
+      "rank": 47,
       "role": "allround",
-      "row": 97,
+      "row": 100,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -10378,9 +10456,9 @@
         "en": "Sleeps off the line, good in corners and quick at the top end. The suspension lands very well, but travel is short and it takes little impact: it can get launched. It cannot cross water; the usual show-off car.",
         "pt-br": "Dorme na largada, bom nas curvas e rápido em alta. A suspensão aterrissa muito bem, mas o curso é curto e aguenta pouco impacto: pode ser arremessado. Não atravessa água; é o carro diferentão de sempre."
       },
-      "rank": 47,
+      "rank": 48,
       "role": "handling",
-      "row": 99,
+      "row": 102,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -10410,9 +10488,9 @@
         "en": "Fast in corners, decent acceleration; as usual, low ride height and bouncy.",
         "pt-br": "Rápido nas curvas, aceleração razoável; como sempre, chassi baixo e saltitante."
       },
-      "rank": 48,
+      "rank": 49,
       "role": "handling",
-      "row": 101,
+      "row": 104,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -10442,9 +10520,9 @@
         "en": "Fast in corners, good acceleration; low ride height and a little bouncy.",
         "pt-br": "Rápido nas curvas, boa aceleração; chassi baixo e um pouco saltitante."
       },
-      "rank": 49,
+      "rank": 50,
       "role": "allround",
-      "row": 103,
+      "row": 106,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -10459,9 +10537,9 @@
       "class": "A",
       "difficulty": "medium",
       "drivetrain": "AWD",
-      "rank": 50,
+      "rank": 51,
       "role": "power",
-      "row": 106,
+      "row": 109,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -10491,9 +10569,9 @@
         "en": "Good in corners, average acceleration; very low ride height, poor over obstacles and loses a lot of speed on landings.",
         "pt-br": "Bom nas curvas, aceleração mediana; chassi muito baixo, passa mal nos obstáculos e perde muita velocidade nas aterrissagens."
       },
-      "rank": 51,
+      "rank": 52,
       "role": "allround",
-      "row": 108,
+      "row": 111,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -10523,9 +10601,9 @@
         "en": "Very fast in corners, great handling and easy to pick up; low ride height, worse over obstacles and sometimes bouncy.",
         "pt-br": "Muito rápido nas curvas, ótimo de pilotar e fácil de pegar a mão; chassi baixo, passa pior nos obstáculos e às vezes balança."
       },
-      "rank": 52,
+      "rank": 53,
       "role": "handling",
-      "row": 110,
+      "row": 113,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -10555,9 +10633,9 @@
         "en": "Strong low and mid-range acceleration, average top end; huge power.",
         "pt-br": "Acelera muito em baixa e média, mediano em alta; potência enorme."
       },
-      "rank": 53,
+      "rank": 54,
       "role": "power",
-      "row": 112,
+      "row": 115,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -10587,9 +10665,9 @@
         "en": "Good in fast corners, but 295 tires cannot hold 2.5 tonnes: the rear steps out and the car is easily thrown wide. Somewhat difficult.",
         "pt-br": "Bom nas curvas de alta, mas pneus de 295 não seguram as 2,5 toneladas: a traseira escapa e o carro é jogado para fora com facilidade. Tem certa dificuldade."
       },
-      "rank": 54,
+      "rank": 55,
       "role": "allround",
-      "row": 114,
+      "row": 117,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -10615,9 +10693,9 @@
         "en": "A circuit car leaning slightly towards power, quite versatile, but with little mechanical grip.",
         "pt-br": "Carro de circuito puxando um pouco para potência, bem versátil, mas com pouca aderência mecânica."
       },
-      "rank": 55,
+      "rank": 56,
       "role": "allround",
-      "row": 116,
+      "row": 119,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",

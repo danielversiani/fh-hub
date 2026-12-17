@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T16:37:40.883Z",
+  "generatedAt": "2026-12-17T21:15:38.812Z",
   "items": [
     {
       "at": "2026-12-01T02:10:30.458Z",
@@ -8326,6 +8326,100 @@
       "kind": "added",
       "sourceId": "noa-miyako",
       "surface": "cross-country"
+    },
+    {
+      "after": "t1.5",
+      "at": "2026-12-17T21:15:38.812Z",
+      "before": "t2",
+      "carId": "2013-mercedes-benz-g-65-amg",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|2013-mercedes-benz-g-65-amg|A|cross-country",
+        "type": "meta-ranking"
+      },
+      "kind": "tier-up",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country"
+    },
+    {
+      "after": "t1.5",
+      "at": "2026-12-17T21:15:38.812Z",
+      "before": "t2",
+      "carId": "2020-chevrolet-corvette-stingray-coupe",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|2020-chevrolet-corvette-stingray-coupe|A|cross-country",
+        "type": "meta-ranking"
+      },
+      "kind": "tier-up",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country"
+    },
+    {
+      "after": "t1.5",
+      "at": "2026-12-17T21:15:38.812Z",
+      "before": "t2",
+      "carId": "2023-ford-f-150-raptor-r",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|2023-ford-f-150-raptor-r|A|cross-country",
+        "type": "meta-ranking"
+      },
+      "kind": "tier-up",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country"
+    },
+    {
+      "after": "t1",
+      "at": "2026-12-17T21:15:38.812Z",
+      "carId": "2025-toyota-4runner-trd-pro",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|2025-toyota-4runner-trd-pro|A|cross-country",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country"
+    },
+    {
+      "after": "t2",
+      "at": "2026-12-17T21:15:38.812Z",
+      "carId": "2025-toyota-4runner-trd-pro",
+      "class": "C",
+      "entity": {
+        "id": "noa-miyako|2025-toyota-4runner-trd-pro|C|dirt",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "A cross-country AWD",
+      "at": "2026-12-17T21:15:38.812Z",
+      "carId": "2025-toyota-4runner-trd-pro",
+      "class": "A",
+      "entity": {
+        "id": "nc-017805f775",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country"
+    },
+    {
+      "after": "C dirt AWD",
+      "at": "2026-12-17T21:15:38.812Z",
+      "carId": "2025-toyota-4runner-trd-pro",
+      "class": "C",
+      "entity": {
+        "id": "nc-f94b3b007f",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
     }
   ],
   "schemaVersion": 1
