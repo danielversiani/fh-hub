@@ -3467,6 +3467,23 @@
       },
       {
         "car": {
+          "make": "BMW",
+          "model": "M3",
+          "text": "2008 BMW M3",
+          "year": 2008
+        },
+        "eventName": "Not So Silent Nights",
+        "kind": "championship",
+        "row": 27,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "140637520",
+        "tab": "Series 8 Winter (WIP)",
+        "tuneName": "Road Purist",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
           "make": "Ford",
           "model": "Focus RS",
           "text": "2009 Ford Focus RS",
@@ -19080,24 +19097,30 @@
               "row": 26
             },
             {
+              "car": {
+                "make": "BMW",
+                "model": "M3",
+                "text": "2008 BMW M3",
+                "year": 2008
+              },
               "cells": [
                 "",
                 "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
+                "2008",
+                "BMW",
+                "M3 (E92)",
+                "Modern Super Saloons, High Performance Dailies",
+                "B",
+                "RWD",
+                "Stock",
+                "Purist",
+                "Stock",
+                "Road",
+                "Online, Seasonal Retro Super Saloon - Easy to use purist, good top end",
                 "LogikJ",
-                "",
-                "",
-                "",
+                "Road Purist",
+                "16 Dec 26",
+                "140 637 520",
                 ""
               ],
               "row": 27
@@ -20284,7 +20307,7 @@
       "tab \"Series 3 Summer\": other layout, skipped"
     ]
   },
-  "records": 1136,
+  "records": 1137,
   "schemaVersion": 1,
   "sourceId": "logikj-playlist"
 }
