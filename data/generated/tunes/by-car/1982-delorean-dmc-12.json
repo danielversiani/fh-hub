@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T13:55:49.464Z",
+  "generatedAt": "2026-12-18T18:57:16.711Z",
   "items": [
     {
       "buildTags": [],
@@ -243,12 +243,14 @@
       ],
       "carId": "1982-delorean-dmc-12",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-717b9540ef",
+      "metaRank": 43,
       "name": "Purist",
       "observations": [
         {
@@ -268,10 +270,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "neposha"
     },
     {
@@ -436,12 +438,14 @@
       ],
       "carId": "1982-delorean-dmc-12",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-cb1ad93aa7",
+      "metaRank": 43,
       "name": "Road Purist",
       "observations": [
         {
@@ -461,11 +465,49 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.571,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1",
+      "tierSource": "meta-table",
       "tunerId": "logikj"
+    },
+    {
+      "buildTags": [],
+      "carId": "1982-delorean-dmc-12",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-d1312e5c07",
+      "lapRefs": [
+        {
+          "time": "1:05.7",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 1:05.7 高速弯有点坐牢",
+      "metaRank": 43,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 90,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "msr-hokaze"
     },
     {
       "buildTags": [],

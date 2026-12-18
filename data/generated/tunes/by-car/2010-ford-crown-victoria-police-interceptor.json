@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T13:55:49.464Z",
+  "generatedAt": "2026-12-18T18:57:16.711Z",
   "items": [
     {
       "buildTags": [],
@@ -33,6 +33,44 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "eojz7294"
+    },
+    {
+      "buildTags": [],
+      "carId": "2010-ford-crown-victoria-police-interceptor",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-468eb0d8aa",
+      "lapRefs": [
+        {
+          "time": "1:06.3",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 1:06.3 在玩具里属于猛货了",
+      "metaRank": 106,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 217,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.582,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "msr-hokaze"
     },
     {
       "buildTags": [],
@@ -157,7 +195,7 @@
             "Tuner": "GreetedDust8",
             "fill": "FFFF0000"
           },
-          "row": 1329,
+          "row": 1330,
           "sourceId": "kleis",
           "tab": "fh6"
         }

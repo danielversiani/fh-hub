@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T13:55:49.464Z",
+  "generatedAt": "2026-12-18T18:57:16.711Z",
   "items": [
     {
       "at": "2026-12-01T02:10:30.458Z",
@@ -8771,6 +8771,71 @@
       "kind": "added",
       "sourceId": "kleis",
       "surface": "dirt"
+    },
+    {
+      "after": "t1",
+      "at": "2026-12-18T18:57:16.711Z",
+      "carId": "1982-delorean-dmc-12",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|1982-delorean-dmc-12|B|road",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "t1.5",
+      "at": "2026-12-18T18:57:16.711Z",
+      "carId": "2010-ford-crown-victoria-police-interceptor",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|2010-ford-crown-victoria-police-interceptor|B|road",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2026-12-18T18:57:16.711Z",
+      "carId": "2010-ford-crown-victoria-police-interceptor",
+      "class": "B",
+      "entity": {
+        "id": "nc-468eb0d8aa",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2026-12-18T18:57:16.711Z",
+      "carId": "1982-delorean-dmc-12",
+      "class": "B",
+      "entity": {
+        "id": "nc-d1312e5c07",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "59.8 A Road Meta - idk how",
+      "at": "2026-12-18T18:57:16.711Z",
+      "carId": "1967-ferrari-24-ferrari-spa-330-p4",
+      "class": "A",
+      "entity": {
+        "id": "nc-f2c4de504a",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "road"
     }
   ],
   "schemaVersion": 1

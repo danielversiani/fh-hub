@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T13:55:49.464Z",
+  "generatedAt": "2026-12-18T18:57:16.711Z",
   "items": [
     {
       "buildTags": [
@@ -29,7 +29,7 @@
             "Tuner": "SilvaSUPERBEE",
             "fill": "FFFF0000"
           },
-          "row": 1224,
+          "row": 1225,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -103,7 +103,7 @@
             "Tuner": "DRX Q3",
             "fill": "FFFF0000"
           },
-          "row": 1223,
+          "row": 1224,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -351,6 +351,42 @@
       "tier": "meta",
       "tierSource": "meta-table",
       "tunerId": "thedannny"
+    },
+    {
+      "buildTags": [],
+      "carId": "1967-ferrari-24-ferrari-spa-330-p4",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "drivetrain": "AWD",
+      "id": "nc-f2c4de504a",
+      "metaRank": 66,
+      "name": "59.8 A Road Meta - idk how",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1967 Ferrari #24 Ferrari Spa 330 P4",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "59.8 A Road Meta - idk how",
+            "Tuner": "Nomv1",
+            "fill": "FFFF0000"
+          },
+          "row": 1223,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.571,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tunerId": "nomv1"
     },
     {
       "buildTags": [],
