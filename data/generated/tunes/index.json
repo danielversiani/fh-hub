@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T06:38:20.669Z",
+  "generatedAt": "2026-12-18T13:55:49.464Z",
   "items": [
     {
       "buildTags": [
@@ -2065,6 +2065,23 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "nalak28"
+    },
+    {
+      "buildTags": [],
+      "carId": "1962-ferrari-250-gt-berlinetta-lusso",
+      "categories": [],
+      "class": "A",
+      "drivetrain": "AWD",
+      "id": "nc-05548a8209",
+      "name": "A Dirt - Strong w/458 engine (Takashiro Trail 2.01.1)",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "falken-jp"
     },
     {
       "buildTags": [],
@@ -5816,6 +5833,23 @@
     },
     {
       "buildTags": [],
+      "carId": "1962-ferrari-250-gt-berlinetta-lusso",
+      "categories": [],
+      "class": "S1",
+      "drivetrain": "AWD",
+      "id": "nc-10a0758e09",
+      "name": "S1 Cross Country - Strong",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "cross-country",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "falken-jp"
+    },
+    {
+      "buildTags": [],
       "carId": "2011-lamborghini-sesto-elemento",
       "categories": [
         "meta"
@@ -9317,7 +9351,7 @@
       "sourceIds": [
         "kleis"
       ],
-      "surface": "road",
+      "surface": null,
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "giron228"
@@ -10701,6 +10735,43 @@
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "lphanhan"
+    },
+    {
+      "buildTags": [
+        "stock-look"
+      ],
+      "carId": "2025-toyota-4runner-trd-pro",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "id": "nc-1e02048fae",
+      "lapRefs": [
+        {
+          "time": "1:07.0",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:07.0",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 155,
+      "name": "Surprisingly Very Good B Road - Stock Look",
+      "role": "allround",
+      "score": 0.545,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t2",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "k1z-bard"
     },
     {
       "buildTags": [
@@ -18849,6 +18920,23 @@
     },
     {
       "buildTags": [],
+      "carId": "2025-toyota-4runner-trd-pro",
+      "categories": [],
+      "class": "B",
+      "drivetrain": "AWD",
+      "id": "nc-3480e07adf",
+      "name": "VQ37 Stock Dirt Allround T1.5 Sunflower 04.3 A/M",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "zvtcjau"
+    },
+    {
+      "buildTags": [],
       "carId": "2019-toyota-tacoma-trd-pro-forza-edition",
       "categories": [],
       "class": "R",
@@ -20545,6 +20633,26 @@
     },
     {
       "buildTags": [],
+      "carId": "2025-toyota-4runner-trd-pro",
+      "categories": [
+        "meta"
+      ],
+      "class": "B",
+      "drivetrain": "AWD",
+      "id": "nc-383b86693e",
+      "metaRank": 15,
+      "name": "Dirt/CC Strong",
+      "score": 0.616,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "cross-country",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tunerId": "logikj"
+    },
+    {
+      "buildTags": [],
       "carId": "1991-peugeot-205-rallye",
       "categories": [
         "meta"
@@ -20948,42 +21056,6 @@
       "tier": "t3",
       "tierSource": "meta-table",
       "tunerId": "x-r-a-p-7-u-r-3-x"
-    },
-    {
-      "buildTags": [],
-      "carId": "2025-toyota-4runner-trd-pro",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "B",
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-393f7a8ffa",
-      "lapRefs": [
-        {
-          "time": "1:07.0",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川1:07.0",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 155,
-      "name": "B road AWD",
-      "role": "allround",
-      "score": 0.545,
-      "sourceIds": [
-        "noa-miyako"
-      ],
-      "surface": "road",
-      "tier": "t2",
-      "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "k1z-bard"
     },
     {
       "buildTags": [],
@@ -23188,6 +23260,23 @@
       "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "drx-q3"
+    },
+    {
+      "buildTags": [],
+      "carId": "2005-tvr-sagaris",
+      "categories": [],
+      "class": "S1",
+      "drivetrain": "AWD",
+      "id": "nc-3f33102dab",
+      "name": "S1 Cross Country - Very strong",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "cross-country",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "falken-jp"
     },
     {
       "buildTags": [],
@@ -35523,6 +35612,23 @@
     },
     {
       "buildTags": [],
+      "carId": "2011-ford-f-150-svt-raptor",
+      "categories": [],
+      "class": "A",
+      "drivetrain": "AWD",
+      "id": "nc-648244c49d",
+      "name": "A CC Sprint v1.1",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "cross-country",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "thedannny"
+    },
+    {
+      "buildTags": [],
       "carId": "2020-ford-super-duty-f-450-drw-platinum-forza-edition",
       "categories": [
         "meta"
@@ -43895,6 +44001,28 @@
       "tunerId": "zvtcjau"
     },
     {
+      "buildTags": [
+        "stock-look"
+      ],
+      "carId": "2019-porsche-70-porsche-motorsport-935",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "S1",
+      "drivetrain": "AWD",
+      "id": "nc-7b941ea7a5",
+      "metaRank": 89,
+      "name": "S1 Stock Look | F6 | 15.4 Legend Island",
+      "score": 0.541,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tunerId": "drx-q3"
+    },
+    {
       "buildTags": [],
       "carId": "1954-mercedes-benz-300-sl-coupe",
       "categories": [
@@ -49033,6 +49161,32 @@
       "tunerId": "msr-mian"
     },
     {
+      "buildTags": [],
+      "carId": "2017-ford-25-brocky-ultra4-bronco-rtr",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "S1",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-898da9453c",
+      "metaNotes": "敏感肌 落地都挺稳的",
+      "metaRank": 10,
+      "name": "S1 cross-country AWD",
+      "role": "allround",
+      "score": 0.545,
+      "sourceIds": [
+        "noa-miyako"
+      ],
+      "surface": "cross-country",
+      "tier": "t2",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "noa-seako"
+    },
+    {
       "brainAfk": "auto",
       "buildTags": [],
       "carId": "1991-mazda-55-mazda-787b",
@@ -49326,6 +49480,28 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "ndl-ardno"
+    },
+    {
+      "buildTags": [
+        "stock-look"
+      ],
+      "carId": "2019-porsche-911-carrera-s",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "drivetrain": "AWD",
+      "id": "nc-8a370d306f",
+      "metaRank": 108,
+      "name": "A Road | Stock Look | 02.1 Shirakawa (Will 01)",
+      "score": 0.571,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tunerId": "drx-q3"
     },
     {
       "buildTags": [],
@@ -57264,6 +57440,26 @@
     },
     {
       "buildTags": [],
+      "carId": "1986-honda-civic-si",
+      "categories": [
+        "meta"
+      ],
+      "class": "C",
+      "drivetrain": "AWD",
+      "id": "nc-a02064a502",
+      "metaRank": 1,
+      "name": "C Dirt - Gauntlet WR",
+      "score": 0.676,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "dirt",
+      "tier": "meta-plus",
+      "tierSource": "meta-table",
+      "tunerId": "falken-jp"
+    },
+    {
+      "buildTags": [],
       "carId": "1990-honda-19-101-motorsport-crx-wtac",
       "categories": [
         "meta"
@@ -60057,6 +60253,23 @@
     },
     {
       "buildTags": [],
+      "carId": "1995-nissan-nismo-gt-r-lm",
+      "categories": [],
+      "class": "B",
+      "drivetrain": "AWD",
+      "id": "nc-a85c913d10",
+      "name": "B Dirt - Strong allaround",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "falken-jp"
+    },
+    {
+      "buildTags": [],
       "carId": "1993-autozam-az-1",
       "categories": [],
       "class": "B",
@@ -60523,6 +60736,26 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "cast-haste"
+    },
+    {
+      "buildTags": [],
+      "carId": "2025-toyota-land-cruiser",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "drivetrain": "AWD",
+      "id": "nc-a9dcca5ad6",
+      "metaRank": 36,
+      "name": "LFA CC Allround T1 Legend 33.0 Nangan 58.1 A/M",
+      "score": 0.505,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "cross-country",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tunerId": "zvtcjau"
     },
     {
       "buildTags": [],
@@ -61305,6 +61538,23 @@
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "msr-hokaze"
+    },
+    {
+      "buildTags": [],
+      "carId": "2025-toyota-4runner-trd-pro",
+      "categories": [],
+      "class": "C",
+      "drivetrain": "AWD",
+      "id": "nc-ac507950ac",
+      "name": "Dirt/CC Strong",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "cross-country",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "logikj"
     },
     {
       "buildTags": [],
@@ -75289,6 +75539,23 @@
       "tunerId": "logikj"
     },
     {
+      "buildTags": [],
+      "carId": "2020-ford-super-duty-f-450-drw-platinum",
+      "categories": [],
+      "class": "C",
+      "drivetrain": "AWD",
+      "id": "nc-cf941dd357",
+      "name": "C Cross Country Meta - Multiple WRs",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "cross-country",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "falken-jp"
+    },
+    {
       "buildTags": [
         "purist"
       ],
@@ -75981,29 +76248,6 @@
       "tierSource": "meta-table",
       "tires": "vintage",
       "tunerId": "noa-miyako"
-    },
-    {
-      "buildTags": [
-        "purist"
-      ],
-      "carId": "2010-lexus-lfa",
-      "categories": [
-        "off-meta",
-        "purist"
-      ],
-      "class": "A",
-      "drivetrain": "RWD",
-      "id": "nc-d1b3d04ff6",
-      "metaRank": 81,
-      "name": "1:02.897 Shirakawa | Rallies Purist",
-      "score": 0.571,
-      "sourceIds": [
-        "kleis"
-      ],
-      "surface": "road",
-      "tier": "t1",
-      "tierSource": "meta-table",
-      "tunerId": "f1r-kilian"
     },
     {
       "buildTags": [],
@@ -78116,6 +78360,23 @@
       "tunerId": "quasarpole"
     },
     {
+      "buildTags": [],
+      "carId": "1970-gmc-jimmy",
+      "categories": [],
+      "class": "S1",
+      "drivetrain": "AWD",
+      "id": "nc-d835016117",
+      "name": "S1 Cross Country - Hidden meta, very strong",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "cross-country",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "falken-jp"
+    },
+    {
       "buildTags": [
         "engine-swap"
       ],
@@ -79028,6 +79289,23 @@
       "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "k1z-bard"
+    },
+    {
+      "buildTags": [],
+      "carId": "1994-mazda-mx-5-miata-forza-edition",
+      "categories": [],
+      "class": "R",
+      "drivetrain": "AWD",
+      "id": "nc-daa44159c5",
+      "name": "R Dirt/CC - Yahikoyama WR",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "cross-country",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "falken-jp"
     },
     {
       "buildTags": [
@@ -87023,6 +87301,26 @@
       "tunerId": "greeteddust8"
     },
     {
+      "buildTags": [],
+      "carId": "2021-mclaren-765lt-coupe",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "S1",
+      "drivetrain": "AWD",
+      "id": "nc-f19a8bbf02",
+      "metaRank": 58,
+      "name": "Hail Britannia, Another Zoomin McLaren (54.9 Shirakawa Circuit)",
+      "score": 0.537,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tunerId": "vnx-ardent"
+    },
+    {
       "buildTags": [
         "purist"
       ],
@@ -89688,36 +89986,6 @@
     },
     {
       "buildTags": [],
-      "carId": "2025-toyota-4runner-trd-pro",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "C",
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-f94b3b007f",
-      "metaNotes": "均衡好开",
-      "metaNotesI18n": {
-        "en": "Balanced and easy to drive.",
-        "pt-br": "Equilibrado e fácil de pilotar."
-      },
-      "metaRank": 14,
-      "name": "C dirt AWD",
-      "role": "allround",
-      "score": 0.545,
-      "sourceIds": [
-        "noa-miyako"
-      ],
-      "surface": "dirt",
-      "tier": "t2",
-      "tierSource": "meta-table",
-      "tires": "stock",
-      "tunerId": "noa-miyako"
-    },
-    {
-      "buildTags": [],
       "carId": "2002-ferrari-enzo-ferrari",
       "categories": [
         "off-meta"
@@ -89949,6 +90217,35 @@
       "tier": "meta",
       "tierSource": "meta-table",
       "tunerId": "aeroplane7616"
+    },
+    {
+      "buildTags": [],
+      "carId": "2025-toyota-4runner-trd-pro",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "C",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "id": "nc-fa705d4e7b",
+      "metaNotes": "均衡好开",
+      "metaNotesI18n": {
+        "en": "Balanced and easy to drive.",
+        "pt-br": "Equilibrado e fácil de pilotar."
+      },
+      "metaRank": 14,
+      "name": "C Dirt Allround",
+      "role": "allround",
+      "score": 0.545,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "dirt",
+      "tier": "t2",
+      "tierSource": "meta-table",
+      "tires": "stock",
+      "tunerId": "noa-miyako"
     },
     {
       "buildTags": [],
@@ -107145,13 +107442,15 @@
       ],
       "class": "B",
       "createdAt": "2026-08-27",
+      "drivetrain": "AWD",
       "id": "sc-962723347",
       "metaRank": 5,
       "name": "B Dirt - Gauntlet WR (11:10)",
-      "score": 0.593,
+      "score": 0.676,
       "shareCode": "962723347",
       "sourceIds": [
-        "fhstats"
+        "fhstats",
+        "kleis"
       ],
       "surface": "dirt",
       "tier": "meta",

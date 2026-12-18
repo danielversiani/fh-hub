@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T08:48:56.797Z",
+  "generatedAt": "2026-12-18T13:55:49.464Z",
   "items": [
     {
       "buildTags": [],
@@ -26,7 +26,7 @@
             "Tuner": "DRX Q3",
             "fill": "FFFF0000"
           },
-          "row": 2850,
+          "row": 2865,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -62,7 +62,7 @@
             "Tuner": "Inayamei",
             "fill": "FFFF0000"
           },
-          "row": 2851,
+          "row": 2867,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -72,6 +72,44 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "inayamei"
+    },
+    {
+      "buildTags": [
+        "stock-look"
+      ],
+      "carId": "2019-porsche-911-carrera-s",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "drivetrain": "AWD",
+      "id": "nc-8a370d306f",
+      "metaRank": 108,
+      "name": "A Road | Stock Look | 02.1 Shirakawa (Will 01)",
+      "observations": [
+        {
+          "raw": {
+            "Car": "2019 Porsche 911 Carrera S",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "A Road | Stock Look | 02.1 Shirakawa (Will 01)",
+            "Tuner": "DRX Q3",
+            "fill": "FFFF0000"
+          },
+          "row": 2866,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.571,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tunerId": "drx-q3"
     },
     {
       "buildTags": [],
@@ -142,7 +180,7 @@
             "Tuner": "DarkZ704",
             "fill": "FFFF0000"
           },
-          "row": 2849,
+          "row": 2864,
           "sourceId": "kleis",
           "tab": "fh6"
         }

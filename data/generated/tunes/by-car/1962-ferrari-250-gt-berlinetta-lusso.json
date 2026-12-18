@@ -1,6 +1,72 @@
 {
-  "generatedAt": "2026-12-07T22:55:15.630Z",
+  "generatedAt": "2026-12-18T13:55:49.464Z",
   "items": [
+    {
+      "buildTags": [],
+      "carId": "1962-ferrari-250-gt-berlinetta-lusso",
+      "categories": [],
+      "class": "A",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-05548a8209",
+      "name": "A Dirt - Strong w/458 engine (Takashiro Trail 2.01.1)",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1962 Ferrari 250 GT Berlinetta Russo",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "A Dirt - Strong w/458 engine (Takashiro Trail 2.01.1)",
+            "Tuner": "Falken JP",
+            "fill": "FFFF0000"
+          },
+          "row": 1205,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "falken-jp"
+    },
+    {
+      "buildTags": [],
+      "carId": "1962-ferrari-250-gt-berlinetta-lusso",
+      "categories": [],
+      "class": "S1",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-10a0758e09",
+      "name": "S1 Cross Country - Strong",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1962 Ferrari 250 GT Berlinetta Russo",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "S1 Cross Country - Strong",
+            "Tuner": "Falken JP",
+            "fill": "FF7030A0"
+          },
+          "row": 1926,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "cross-country",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "falken-jp"
+    },
     {
       "buildTags": [
         "purist"
@@ -27,7 +93,7 @@
             "Tuner": "Dumbo GT49",
             "fill": "FFED7D31"
           },
-          "row": 287,
+          "row": 292,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -64,7 +130,7 @@
             "Tuner": "DRX Q3",
             "fill": "FFED7D31"
           },
-          "row": 286,
+          "row": 291,
           "sourceId": "kleis",
           "tab": "fh6"
         }

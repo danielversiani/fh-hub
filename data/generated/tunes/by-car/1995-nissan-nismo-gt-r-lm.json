@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T08:48:56.797Z",
+  "generatedAt": "2026-12-18T13:55:49.464Z",
   "items": [
     {
       "buildTags": [],
@@ -68,7 +68,7 @@
             "Tuner": "Dumbo GT49",
             "fill": "FFFF0000"
           },
-          "row": 2648,
+          "row": 2663,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -78,6 +78,39 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "dumbo-gt49"
+    },
+    {
+      "buildTags": [],
+      "carId": "1995-nissan-nismo-gt-r-lm",
+      "categories": [],
+      "class": "B",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-a85c913d10",
+      "name": "B Dirt - Strong allaround",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1995 Nissan Nismo GT-R LM",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "B Dirt - Strong allaround",
+            "Tuner": "Falken JP",
+            "fill": "FFED7D31"
+          },
+          "row": 534,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "falken-jp"
     },
     {
       "buildTags": [],
@@ -104,7 +137,7 @@
             "Tuner": "NDL RB38",
             "fill": "FFFF0000"
           },
-          "row": 2647,
+          "row": 2662,
           "sourceId": "kleis",
           "tab": "fh6"
         }

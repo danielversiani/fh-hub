@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T08:48:56.797Z",
+  "generatedAt": "2026-12-18T13:55:49.464Z",
   "items": [
     {
       "buildTags": [],
@@ -39,7 +39,7 @@
             "Tuner": "LetzeLU",
             "fill": "FF7030A0"
           },
-          "row": 2387,
+          "row": 2401,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -119,7 +119,7 @@
             "Tuner": "TheDannny",
             "fill": "FF7030A0"
           },
-          "row": 2388,
+          "row": 2402,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -224,7 +224,7 @@
             "Tuner": "K1Z Howzer",
             "fill": "FF7030A0"
           },
-          "row": 2386,
+          "row": 2400,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -259,7 +259,7 @@
             "Tuner": "SR1 Rain",
             "fill": "FF7030A0"
           },
-          "row": 2385,
+          "row": 2399,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -269,6 +269,42 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "sr1-rain"
+    },
+    {
+      "buildTags": [],
+      "carId": "2021-mclaren-765lt-coupe",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "S1",
+      "confidence": 0.95,
+      "drivetrain": "AWD",
+      "id": "nc-f19a8bbf02",
+      "metaRank": 58,
+      "name": "Hail Britannia, Another Zoomin McLaren (54.9 Shirakawa Circuit)",
+      "observations": [
+        {
+          "raw": {
+            "Car": "2021 McLaren 765LT Coupé",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "Hail Britannia, Another Zoomin McLaren (54.9 Shirakawa Circuit)",
+            "Tuner": "VNX Ardent",
+            "fill": "FF7030A0"
+          },
+          "row": 2403,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.537,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tunerId": "vnx-ardent"
     },
     {
       "buildTags": [],

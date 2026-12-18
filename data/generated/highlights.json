@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T06:38:20.669Z",
+  "generatedAt": "2026-12-18T13:55:49.464Z",
   "items": [
     {
       "carId": "2011-ford-f-150-svt-raptor",
@@ -185,6 +185,32 @@
       "tier": "t2",
       "tunerIds": [
         "k1z-bard"
+      ]
+    },
+    {
+      "carId": "2017-ford-25-brocky-ultra4-bronco-rtr",
+      "class": "S1",
+      "date": "2026-12-18",
+      "id": "changelog--noa-miyako|2017-ford-25-brocky-ultra4-bronco-rtr|S1|cross-country--2026-12-18T13:55:49.464Z",
+      "kind": "new-entry",
+      "magnitude": 2,
+      "sourceId": "noa-miyako",
+      "surface": "cross-country",
+      "tier": "t2",
+      "tunerIds": []
+    },
+    {
+      "carId": "2017-ford-25-brocky-ultra4-bronco-rtr",
+      "class": "S1",
+      "date": "2026-12-18",
+      "id": "noa-miyako--updates--3",
+      "kind": "tune-update",
+      "magnitude": 2,
+      "sourceId": "noa-miyako",
+      "surface": "cross-country",
+      "tier": "t2",
+      "tunerIds": [
+        "noa-seako"
       ]
     },
     {
@@ -1551,35 +1577,6 @@
       "tier": "t1.5",
       "tunerIds": [
         "k1z-bard"
-      ]
-    },
-    {
-      "carId": "2018-porsche-718-cayman-gts",
-      "class": "A",
-      "date": "2026-12-07",
-      "id": "noa-miyako--updates--79",
-      "kind": "tune-update",
-      "magnitude": 3,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t1.5",
-      "tunerIds": [
-        "msr-hokaze",
-        "k1z-bard"
-      ]
-    },
-    {
-      "carId": "1994-mazda-mx-5-miata",
-      "class": "B",
-      "date": "2026-12-07",
-      "id": "noa-miyako--updates--89",
-      "kind": "tune-update",
-      "magnitude": 3,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t1.5",
-      "tunerIds": [
-        "noa-miyako"
       ]
     }
   ],

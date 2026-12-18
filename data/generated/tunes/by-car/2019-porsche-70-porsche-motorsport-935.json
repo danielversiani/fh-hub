@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T08:48:56.797Z",
+  "generatedAt": "2026-12-18T13:55:49.464Z",
   "items": [
     {
       "buildTags": [],
@@ -44,6 +44,44 @@
       "tunerId": "caigou-yyy"
     },
     {
+      "buildTags": [
+        "stock-look"
+      ],
+      "carId": "2019-porsche-70-porsche-motorsport-935",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "S1",
+      "confidence": 0.8,
+      "drivetrain": "AWD",
+      "id": "nc-7b941ea7a5",
+      "metaRank": 89,
+      "name": "S1 Stock Look | F6 | 15.4 Legend Island",
+      "observations": [
+        {
+          "raw": {
+            "Car": "2019 Porsche #70 Porsche Motorsports 935",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "S1 Stock Look | F6 | 15.4 Legend Island",
+            "Tuner": "DRX Q3",
+            "fill": "FF7030A0"
+          },
+          "row": 2870,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.541,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tunerId": "drx-q3"
+    },
+    {
       "buildTags": [],
       "carId": "2019-porsche-70-porsche-motorsport-935",
       "categories": [
@@ -68,7 +106,7 @@
             "Tuner": "DRX Q3",
             "fill": "FF7030A0"
           },
-          "row": 2853,
+          "row": 2869,
           "sourceId": "kleis",
           "tab": "fh6"
         }
