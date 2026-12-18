@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T13:55:49.464Z",
+  "generatedAt": "2026-12-18T22:49:55.807Z",
   "items": [
     {
       "buildTags": [],
@@ -110,7 +110,7 @@
             "Tuner": "Inayamei",
             "fill": "FFFF0000"
           },
-          "row": 2807,
+          "row": 2809,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -120,6 +120,44 @@
       "tier": "t2",
       "tierSource": "meta-table",
       "tunerId": "inayamei"
+    },
+    {
+      "buildTags": [
+        "stock-look"
+      ],
+      "carId": "1982-porsche-911-turbo-3-3",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "drivetrain": "RWD",
+      "id": "nc-d9f5dbeefb",
+      "metaRank": 179,
+      "name": "Stock Look Road | 01.9 Shirakawa",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1982 Porsche 911 Turbo 3.3",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "RWD",
+            "Terrain": "Road",
+            "Tune": "Stock Look Road | 01.9 Shirakawa",
+            "Tuner": "DRX Q3",
+            "fill": "FFFF0000"
+          },
+          "row": 2808,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.511,
+      "surface": "road",
+      "tier": "t2",
+      "tierSource": "meta-table",
+      "tunerId": "drx-q3"
     }
   ],
   "schemaVersion": 1

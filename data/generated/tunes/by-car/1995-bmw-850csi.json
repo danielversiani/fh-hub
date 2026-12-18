@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T18:57:16.711Z",
+  "generatedAt": "2026-12-18T22:49:55.807Z",
   "items": [
     {
       "buildTags": [],
@@ -38,6 +38,45 @@
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "msr-hokaze"
+    },
+    {
+      "buildTags": [
+        "purist"
+      ],
+      "carId": "1995-bmw-850csi",
+      "categories": [
+        "off-meta",
+        "purist"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "drivetrain": "RWD",
+      "id": "nc-34b2d1480d",
+      "metaRank": 132,
+      "name": "Purist A800 Road Circuit 3 Roll Cage BMW Bodyparts Restomod",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1995 BMW 850CSI",
+            "Comment": "Purist, widebody kit",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "RWD",
+            "Terrain": "Road",
+            "Tune": "Purist A800 Road Circuit 3 Roll Cage BMW Bodyparts Restomod",
+            "Tuner": "MonaTofuP5R",
+            "fill": "FFFF0000"
+          },
+          "row": 957,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.541,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tunerId": "monatofup5r"
     },
     {
       "buildTags": [],
