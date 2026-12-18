@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T08:48:56.797Z",
+  "generatedAt": "2026-12-18T00:45:32.673Z",
   "items": [
     {
       "buildTags": [],
@@ -69,42 +69,6 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "aeroplane7616"
-    },
-    {
-      "buildTags": [],
-      "carId": "2005-subaru-impreza-wrx-sti",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "B",
-      "confidence": 0.8,
-      "drivetrain": "AWD",
-      "id": "nc-30cbf882ed",
-      "metaRank": 66,
-      "name": "B Dirt Rally (Updated - Race Gearbox)",
-      "observations": [
-        {
-          "raw": {
-            "Car": "2005 Subaru Impreza WRX STI",
-            "Comment": "",
-            "Design": "FORZA LIVERY",
-            "Designer": "hanage007",
-            "Drivetrain": "AWD",
-            "Terrain": "Dirt/CC",
-            "Tune": "B Dirt Rally (Updated - Race Gearbox)",
-            "Tuner": "LogikJ",
-            "fill": "FFED7D31"
-          },
-          "row": 595,
-          "sourceId": "kleis",
-          "tab": "fh6"
-        }
-      ],
-      "score": 0.541,
-      "surface": "dirt",
-      "tier": "t1.5",
-      "tierSource": "meta-table",
-      "tunerId": "logikj"
     },
     {
       "buildTags": [],
@@ -298,6 +262,50 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "attax-johnson"
+    },
+    {
+      "buildTags": [],
+      "carId": "2005-subaru-impreza-wrx-sti",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "drivetrain": "AWD",
+      "id": "sc-138055519",
+      "metaRank": 66,
+      "name": "B Dirt Rally (Updated - Race Gearbox)",
+      "notes": "Online, Seasonal - Probably fastest modern rally car, much nicer with updated 10 speed race box",
+      "observations": [
+        {
+          "raw": {
+            "Car": "2005 Subaru Impreza WRX STI",
+            "Comment": "",
+            "Design": "FORZA LIVERY",
+            "Designer": "hanage007",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "B Dirt Rally (Updated - Race Gearbox)",
+            "Tuner": "LogikJ",
+            "fill": "FFED7D31"
+          },
+          "row": 595,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        },
+        {
+          "raw": {},
+          "row": 17,
+          "sourceId": "logikj",
+          "tab": "online-picks"
+        }
+      ],
+      "score": 0.62,
+      "shareCode": "138055519",
+      "surface": "dirt",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tunerId": "logikj"
     },
     {
       "buildTags": [],

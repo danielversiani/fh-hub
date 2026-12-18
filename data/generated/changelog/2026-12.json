@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T21:15:38.812Z",
+  "generatedAt": "2026-12-18T00:45:32.673Z",
   "items": [
     {
       "at": "2026-12-01T02:10:30.458Z",
@@ -8419,6 +8419,58 @@
       },
       "kind": "added",
       "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "Pick",
+      "at": "2026-12-18T00:45:32.673Z",
+      "carId": "2005-subaru-impreza-wrx-sti",
+      "class": "B",
+      "entity": {
+        "id": "logikj|2005-subaru-impreza-wrx-sti|B|dirt",
+        "type": "list-entry"
+      },
+      "kind": "added",
+      "sourceId": "logikj",
+      "surface": "dirt"
+    },
+    {
+      "after": "Meta",
+      "at": "2026-12-18T00:45:32.673Z",
+      "carId": "2020-ford-super-duty-f-450-drw-platinum",
+      "class": "B",
+      "entity": {
+        "id": "logikj|2020-ford-super-duty-f-450-drw-platinum|B|dirt",
+        "type": "list-entry"
+      },
+      "kind": "added",
+      "sourceId": "logikj",
+      "surface": "dirt"
+    },
+    {
+      "at": "2026-12-18T00:45:32.673Z",
+      "before": "Pick",
+      "carId": "2022-subaru-wrx",
+      "class": "B",
+      "entity": {
+        "id": "logikj|2022-subaru-wrx|B|dirt",
+        "type": "list-entry"
+      },
+      "kind": "removed",
+      "sourceId": "logikj",
+      "surface": "dirt"
+    },
+    {
+      "after": "B Dirt/CC Meta Stock Look",
+      "at": "2026-12-18T00:45:32.673Z",
+      "carId": "2020-ford-super-duty-f-450-drw-platinum",
+      "class": "B",
+      "entity": {
+        "id": "sc-260362006",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "logikj",
       "surface": "dirt"
     }
   ],
