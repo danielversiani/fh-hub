@@ -212,12 +212,22 @@ export function PlatformChip({ tier, label }: { tier: PlatformTier; label: strin
   );
 }
 
-/** "Cérebro desligado": a tune so strong and easy it needs no thinking (ADR-0018). */
+/**
+ * "Cérebro desligado": a tune so strong and easy it needs no thinking (ADR-0018). The explanation
+ * used to live only in the hover title; now a native disclosure opens it by tap, click, Enter or
+ * Space and screen readers announce the state (UX pass 2026-12-18, S14). A <details> rather than a
+ * button with state because the chip is also rendered without hydration (home news, playlist),
+ * where a Preact handler never runs. `.brain-afk` makes the summary inline-block, which drops the
+ * disclosure triangle; the -webkit pseudo-element covers older Safari. The hover title stays.
+ */
 export function BrainAfkChip({ label, help }: { label: string; help: string }) {
   return (
-    <span class="brain-afk" title={help}>
-      {label}
-    </span>
+    <details class="open:w-full">
+      <summary class="brain-afk [&::-webkit-details-marker]:hidden" title={help}>
+        {label}
+      </summary>
+      <span class="mt-1 block max-w-prose text-xs text-muted">{help}</span>
+    </details>
   );
 }
 
@@ -262,7 +272,8 @@ function CodeBox({ tune, labels }: { tune: BrowseTune; labels: CarCardLabels }) 
 
 /** The meta table's columns for a tune: drivetrain, tires, style, difficulty. */
 function Specs({ tune, labels }: { tune: BrowseTune; labels: CarCardLabels }) {
-  const specs: [string, preact.ComponentChildren][] = [];
+  /** Label, value and, optionally, classes for the cell. */
+  const specs: [string, preact.ComponentChildren, string?][] = [];
   if (tune.drivetrain) specs.push([labels.spec.drivetrain, tune.drivetrain]);
   if (tune.tires) specs.push([labels.spec.tires, labels.tires[tune.tires] ?? tune.tires]);
   if (tune.role) specs.push([labels.spec.style, labels.roles[tune.role] ?? tune.role]);
@@ -270,6 +281,8 @@ function Specs({ tune, labels }: { tune: BrowseTune; labels: CarCardLabels }) {
     specs.push([
       labels.spec.difficulty,
       <BrainAfkChip label={labels.brainAfk} help={labels.brainAfkHelp} />,
+      // The open explanation takes the whole row instead of one narrow column.
+      'has-open:col-span-full',
     ]);
   else if (tune.difficulty)
     specs.push([
@@ -285,8 +298,8 @@ function Specs({ tune, labels }: { tune: BrowseTune; labels: CarCardLabels }) {
   if (specs.length === 0) return null;
   return (
     <dl class="specs">
-      {specs.map(([label, value]) => (
-        <div>
+      {specs.map(([label, value, cellClass]) => (
+        <div class={cellClass}>
           <dt class="label">{label}</dt>
           <dd>{value}</dd>
         </div>
@@ -318,6 +331,13 @@ function LapChips({
         <li class="lap-chip" title={l.tuner ? `${l.driver} · ${l.tuner}` : l.driver}>
           <span class="tabular-nums">{l.time}</span> · {l.track}
           <span class="ml-1 text-muted">{labels.lapBy.replace('{driver}', l.driver)}</span>
+          {/* The tune's author in text, not only in the hover title (S14, 2026-12-18); most
+              drivers lap their own tunes, so it shows only when the names differ. */}
+          {l.tuner && !sameName(l.tuner, l.driver) && (
+            <span class="ml-1 text-muted">
+              · <span class="lowercase">{labels.tuneBy}</span> {l.tuner}
+            </span>
+          )}
         </li>
       ))}
     </ul>
@@ -335,6 +355,10 @@ function Notes({ tune, labels }: { tune: BrowseTune; labels: CarCardLabels }) {
     </p>
   );
 }
+
+/** Same gamertag apart from case and spacing (the sheets and tuners.json spell them freely). */
+const sameName = (a: string, b: string) =>
+  a.replace(/\s+/g, '').toLowerCase() === b.replace(/\s+/g, '').toLowerCase();
 
 /** "19 ago 2026" in the site's language. */
 export const formatDay = (iso: string, lang: string) =>
@@ -412,8 +436,12 @@ function TuneRow({
 }) {
   return (
     <li class="flex flex-col gap-1.5 py-2.5">
+      {/* py + negative my: a ≥ 24 px hit area without moving the line (S3, 2026-12-18). */}
       <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-        <a href={`${base}/tuners/${t.tuner}/`} class="font-semibold hover:text-accent">
+        <a
+          href={`${base}/tuners/${t.tuner}/`}
+          class="-my-1 inline-block py-1 font-semibold hover:text-accent"
+        >
           {t.tunerName}
         </a>
         {!t.fromMeta && <span class="text-xs text-muted">{tuneName(t, labels)}</span>}
@@ -429,7 +457,7 @@ function TuneRow({
               data-copy={t.code}
               data-copied-label={labels.copied}
               title={labels.copy}
-              class="rounded-xs border border-border px-2 py-0.5 font-mono text-xs tabular-nums hover:border-accent"
+              class="-my-0.5 rounded-xs border border-border px-2 py-1 font-mono text-xs tabular-nums hover:border-accent"
             >
               {formatShareCode(t.code)}
             </button>
@@ -560,7 +588,7 @@ export function NewsTunes({
       {updated.length === 0 && others.length === 0 && (
         <p class="text-sm text-muted">{newsLabels.none.replace('{cls}', cls ?? '')}</p>
       )}
-      <a href={href} class="self-end text-sm text-accent hover:underline">
+      <a href={href} class="-my-1 inline-block self-end py-1 text-sm text-accent hover:underline">
         {labels.openPage} →
       </a>
     </div>
@@ -626,7 +654,7 @@ export default function CarCard({ car, builds, labels, base, href }: Props) {
           </span>
         )}
         {href && (
-          <a href={href} class="ml-auto text-accent hover:underline">
+          <a href={href} class="-my-1 ml-auto inline-block py-1 text-accent hover:underline">
             {labels.openPage} →
           </a>
         )}
