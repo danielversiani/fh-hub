@@ -28,11 +28,24 @@ const dateFmt = new Intl.DateTimeFormat(htmlLang(locale), {
   timeZone: 'UTC',
 });
 const fmt = (iso: string) => dateFmt.format(new Date(iso));
-const blocks = buildNews(today).map((b) => ({
-  ...b,
-  items: b.items.map((n) => ({ ...n, date: fmt(n.date) })),
-  history: b.history.map((n) => ({ ...n, date: fmt(n.date) })),
-}));
+/**
+ * Cards shown before a "show more" button (2026-12-18 UX pass, S8): the first 30 of the page,
+ * source by source, and at least the big card of every source, so no list opens empty (so a few
+ * more than 30 when the first source alone fills the budget). The rest get the `hidden` attribute
+ * and their photos wait (loading="lazy") until shown.
+ */
+const VISIBLE_CARDS = 30;
+let budget = VISIBLE_CARDS;
+const blocks = buildNews(today).map((b) => {
+  const visible = Math.max(1, Math.min(b.items.length, budget));
+  budget = Math.max(0, budget - visible);
+  return {
+    ...b,
+    visible,
+    items: b.items.map((n) => ({ ...n, date: fmt(n.date) })),
+    history: b.history.map((n) => ({ ...n, date: fmt(n.date) })),
+  };
+});
 
 const season = currentSeason();
 const tiles = season
@@ -73,6 +86,7 @@ const tiles = season
           checked={b.checkedAt ? fmt(b.checkedAt) : undefined}
           items={b.items}
           history={b.history}
+          visible={b.visible}
         />
       ))
     )}
@@ -107,7 +121,7 @@ const tiles = season
           />
           <a
             href={localePath(locale, '/playlist/')}
-            class="eyebrow text-sm text-accent hover:underline"
+            class="eyebrow inline-block py-1 -my-1 text-sm text-accent hover:underline"
           >
             {t(locale, 'common.viewAll')} →
           </a>

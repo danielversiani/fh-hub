@@ -66,6 +66,9 @@ const current = Astro.url.pathname;
 const season = currentSeason()?.season;
 const stats = loadStats();
 
+// <html data-newtab> carries the "(opens in a new tab)" note that the inline script in <head>
+// appends, for screen readers, to every external link (2026-12-18).
+
 // Page changes slide along the diagonal (track mode); normal mode turns them off in CSS.
 const diagonal = {
   forwards: {
@@ -80,7 +83,7 @@ const diagonal = {
 ---
 
 <!doctype html>
-<html lang={htmlLang(locale)} data-season={season}>
+<html lang={htmlLang(locale)} data-season={season} data-newtab={t(locale, 'common.newTab')}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -119,12 +122,97 @@ const diagonal = {
             /* storage blocked: use the default */
           }
           if (mode !== 'track' && mode !== 'normal') {
-            mode = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'normal' : 'track';
+            // No saved choice: the animated world (581 KB of three.js) starts only where it is
+            // cheap. Normal mode for people who ask for less motion, on phones and tablets
+            // (coarse pointer), on data-saver connections and on devices with 4 GB or less
+            // (ADR-0019, note of 2026-12-18). The menu button still switches, and a saved
+            // choice always wins.
+            const n = navigator;
+            const light =
+              matchMedia('(prefers-reduced-motion: reduce)').matches ||
+              matchMedia('(pointer: coarse)').matches ||
+              n.connection?.saveData === true ||
+              (n.deviceMemory ?? 8) <= 4;
+            mode = light ? 'normal' : 'track';
           }
           document.documentElement.dataset.mode = mode;
         };
         apply();
         document.addEventListener('astro:after-swap', apply);
+      })();
+    </script>
+    {/* Accessibility helpers, on the first load and after every client-side navigation: external
+        links get "(opens in a new tab)" for screen readers, and rows that scroll sideways get
+        data-scroll so the CSS can fade the edge with more content (styles/global.css). */}
+    <script is:inline>
+      (() => {
+        if (window.fpA11yReady) return;
+        window.fpA11yReady = true;
+        const markExternal = () => {
+          const note = document.documentElement.dataset.newtab;
+          if (!note) return;
+          for (const a of document.querySelectorAll('a[target="_blank"]:not([data-newtab-done])')) {
+            a.dataset.newtabDone = '';
+            const span = document.createElement('span');
+            span.className = 'sr-only';
+            span.textContent = ` (${note})`;
+            a.append(span);
+          }
+        };
+        const SCROLLERS = '.scroll-x, .filter-row';
+        const update = (el) => {
+          const max = el.scrollWidth - el.clientWidth;
+          let state = 'none';
+          if (max > 1) {
+            if (el.scrollLeft <= 1) state = 'start';
+            else if (el.scrollLeft >= max - 1) state = 'end';
+            else state = 'middle';
+          }
+          if (el.dataset.scroll !== state) el.dataset.scroll = state;
+        };
+        const updateAll = () => document.querySelectorAll(SCROLLERS).forEach(update);
+        // One listener for every scroller, present now or added later (an island, "show more"):
+        // scroll events do not bubble, but they can be caught on the way down.
+        document.addEventListener(
+          'scroll',
+          (event) => {
+            const el = event.target;
+            if (el instanceof Element && el.matches(SCROLLERS)) update(el);
+          },
+          { capture: true, passive: true },
+        );
+        // A scroller that changes size (the window, a filter row that wraps) is measured again.
+        const sizes =
+          'ResizeObserver' in window
+            ? new ResizeObserver((entries) => entries.forEach((entry) => update(entry.target)))
+            : null;
+        const watch = () => {
+          for (const el of document.querySelectorAll(SCROLLERS)) {
+            if (sizes && !('scrollBound' in el.dataset)) {
+              el.dataset.scrollBound = '';
+              sizes.observe(el);
+            }
+            update(el);
+          }
+        };
+        // Scrollers that arrive after the page (an island's rows, a mirror table): measured on the next frame.
+        let queued = 0;
+        const later = () => {
+          if (queued) return;
+          queued = requestAnimationFrame(() => {
+            queued = 0;
+            markExternal();
+            watch();
+          });
+        };
+        window.addEventListener('resize', updateAll, { passive: true });
+        // Widths change once the web fonts arrive.
+        if (document.fonts) document.fonts.ready.then(updateAll);
+        document.addEventListener('astro:page-load', () => {
+          markExternal();
+          watch();
+          new MutationObserver(later).observe(document.body, { childList: true, subtree: true });
+        });
       })();
     </script>
     <ClientRouter />
@@ -138,20 +226,33 @@ const diagonal = {
       data-site-header
       transition:animate="none"
     >
-      <nav class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3 sm:py-4">
-        <a href={localePath(locale, '/')} class="display text-2xl text-accent">
+      {/* Links and buttons are 44 px tall (.nav-link / .mode-toggle in global.css), so the menu's
+          vertical padding is small: phones have the logo row, then the 44 px sections row flush
+          with the bottom edge; wider screens centre everything in one 44 px row. */}
+      <nav class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 pt-3 pb-0 sm:py-2">
+        <a
+          href={localePath(locale, '/')}
+          aria-current={
+            current.replace(/\/+$/, '') === localePath(locale, '/').replace(/\/+$/, '')
+              ? 'page'
+              : undefined
+          }
+          class="display text-2xl text-accent"
+        >
           {t(locale, 'site.name')}
         </a>
-        {/* Phone: the sections get a row of their own, below the logo; wider: inline. */}
-        <div class="order-last -mx-4 flex w-[calc(100%+2rem)] gap-6 overflow-x-auto border-t border-border/70 px-4 pt-3 sm:order-none sm:mx-0 sm:w-auto sm:border-0 sm:p-0">
+        {/* Phone: the sections get a row of their own, below the logo, scrolling sideways with a
+            fade where more sections hide (.scroll-x); wider: inline. */}
+        <div class="scroll-x order-last -mx-4 flex w-[calc(100%+2rem)] gap-6 border-t border-border/70 px-4 sm:order-none sm:mx-0 sm:w-auto sm:border-0 sm:px-0">
           {nav.map(([key, href, also = []]) => {
             const target = localePath(locale, href);
             const active = [href, ...also].some((p) => current.startsWith(localePath(locale, p)));
             return (
               <a
                 href={target}
+                aria-current={active ? 'page' : undefined}
                 class:list={[
-                  'eyebrow whitespace-nowrap text-sm hover:text-text',
+                  'nav-link eyebrow whitespace-nowrap hover:text-text',
                   active ? 'text-season' : 'text-muted',
                 ]}
               >
@@ -163,7 +264,7 @@ const diagonal = {
           <button
             type="button"
             data-mode-toggle
-            class="mode-toggle eyebrow ml-auto shrink-0 text-sm sm:hidden"
+            class="mode-toggle eyebrow ml-auto inline-flex shrink-0 sm:hidden"
             title={t(locale, 'mode.help')}
           >
             <span class="mode-when-track">{t(locale, 'mode.toNormalShort')}</span>
@@ -173,7 +274,7 @@ const diagonal = {
         <button
           type="button"
           data-mode-toggle
-          class="mode-toggle eyebrow ml-auto hidden text-sm sm:inline-block"
+          class="mode-toggle eyebrow ml-auto hidden sm:inline-flex"
           title={t(locale, 'mode.help')}
         >
           <span class="mode-when-track">
@@ -185,16 +286,18 @@ const diagonal = {
             <span class="lg:hidden">{t(locale, 'mode.toTrackShort')}</span>
           </span>
         </button>
+        {/* On phones these two share the logo's row: the negative margin keeps that row at the
+            logo's height while the hit area stays 44 px. */}
         <a
           href={localePath(locale, '/apoie/')}
-          class="eyebrow ml-auto text-sm text-accent hover:text-text sm:ml-0"
+          class="nav-link eyebrow -my-1.5 ml-auto text-accent hover:text-text sm:ml-0"
         >
           ♥ {t(locale, 'nav.donate')}
         </a>
         <a
           href={localePath(other, path)}
           hreflang={htmlLang(other)}
-          class="eyebrow text-sm text-muted hover:text-text"
+          class="nav-link eyebrow -my-1.5 text-muted hover:text-text"
         >
           {t(locale, 'nav.language')}
         </a>

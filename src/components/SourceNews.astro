@@ -5,6 +5,7 @@ import { buildBrowseData, type BrowseTune } from '../lib/browse';
 import { maps } from '../lib/data';
 import { carCardLabels } from '../lib/labels';
 import type { NewsItem } from '../lib/news';
+import { thumbUrl } from '../lib/thumb';
 
 interface Props {
   locale: Locale;
@@ -16,6 +17,11 @@ interface Props {
   items: NewsItem[];
   /** Earlier changes of the same car × class × surface, newest first (thin rows). */
   history?: NewsItem[];
+  /**
+   * How many cards show at first; the rest get the `hidden` attribute and a "show more" button
+   * (2026-12-18 UX pass, S8: the home sent every car photo on the first load). Default: all.
+   */
+  visible?: number;
 }
 
 /**
@@ -25,9 +31,21 @@ interface Props {
  * (owner, 2026-11-14; only this source's tunes since 2026-11-22: the car page has them all), so
  * the reader can keep going through the updates.
  */
-const { locale, id, title, url, checked, items, history = [] } = Astro.props;
+const {
+  locale,
+  id,
+  title,
+  url,
+  checked,
+  items,
+  history = [],
+  visible = items.length,
+} = Astro.props;
 const { cars } = maps();
-const [feature, ...rest] = items;
+const [feature] = items;
+/** Cards shown at first (the big one always) and cards behind the "show more" button. */
+const shown = Math.min(items.length, Math.max(1, visible));
+const hiddenCount = items.length - shown;
 const kindLabel = (kind: string) => t(locale, `home.news.${kind}` as MessageKey);
 const labels = carCardLabels(locale);
 const base = locale === 'en' ? '/en' : '';
@@ -74,7 +92,12 @@ const tunesOf = (n: NewsItem) => {
       <h3 class="display text-2xl">{title}</h3>
       <p class="text-xs text-muted">
         {checked && `${t(locale, 'home.listChecked', { date: checked })} · `}
-        <a href={url} class="underline hover:text-accent" rel="noopener" target="_blank">
+        <a
+          href={url}
+          class="no-ext inline-block py-1 -my-1 underline hover:text-accent"
+          rel="noopener"
+          target="_blank"
+        >
           {t(locale, 'home.openList')} ↗
         </a>
       </p>
@@ -88,10 +111,11 @@ const tunesOf = (n: NewsItem) => {
           <div
             data-stop={big ? 'feature' : 'card'}
             data-news
+            hidden={i >= shown}
             class:list={[
               'card news-card group relative overflow-hidden',
-              big && rest.length > 0 && 'lg:col-span-2 lg:row-span-2',
-              big && rest.length === 0 && 'lg:col-span-3',
+              big && shown > 1 && 'lg:col-span-2 lg:row-span-2',
+              big && shown === 1 && 'lg:col-span-3',
             ]}
           >
             <button
@@ -103,9 +127,11 @@ const tunesOf = (n: NewsItem) => {
               aria-expanded="false"
               data-news-toggle
             >
+              {/* Hidden cards hold their photo's address in data-src until shown: no download. */}
               {car?.image && (
                 <img
-                  src={car.image}
+                  src={i < shown ? thumbUrl(car.image, big ? 480 : 320) : undefined}
+                  data-src={i >= shown ? thumbUrl(car.image, 320) : undefined}
                   alt=""
                   class={big ? 'feature-photo' : 'news-photo'}
                   loading={big ? undefined : 'lazy'}
@@ -182,6 +208,13 @@ const tunesOf = (n: NewsItem) => {
         );
       })}
     </div>
+    {hiddenCount > 0 && (
+      <p class="mt-4" data-news-more-row>
+        <button type="button" class="pill news-more" data-news-more>
+          {t(locale, 'home.showMore')} ({hiddenCount}) ▾
+        </button>
+      </p>
+    )}
     {history.length > 0 && (
       <div class="mt-3" data-stop="list">
         <p class="label">{t(locale, 'home.history')}</p>
@@ -189,7 +222,10 @@ const tunesOf = (n: NewsItem) => {
           {history.map((n) => (
             <li class="flex flex-wrap items-center gap-x-2 py-1">
               <span>{n.date}</span>
-              <a href={localePath(locale, `/cars/${n.carId}/`)} class="text-text hover:text-accent">
+              <a
+                href={localePath(locale, `/cars/${n.carId}/`)}
+                class="inline-block py-1 -my-1 text-text hover:text-accent"
+              >
                 {cars.get(n.carId)?.model ?? n.carId}
               </a>
               <ClassChip cls={n.cls as never} />
@@ -208,11 +244,51 @@ const tunesOf = (n: NewsItem) => {
   </div>
 )}
 
+<style>
+  /* "Show more": the pill look, tall enough for a thumb (≥ 44 px) and full width on phones. */
+  .news-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    width: 100%;
+    min-height: 2.75rem;
+    font-size: 0.9rem;
+    color: var(--color-text);
+  }
+  @media (width >= 40rem) {
+    .news-more {
+      width: auto;
+      padding-inline: 1.25rem;
+    }
+  }
+</style>
+
 <script>
-  // Open or close an update's tunes in place. In track mode the tower re-measures its list
-  // (src/world/route.ts listens for fp:relayout).
+  // One listener on the document for the whole visit (the client router keeps the page alive
+  // between pages), so it also serves cards swapped in by a view transition.
   document.addEventListener('click', (event) => {
-    const button = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-news-toggle]');
+    const target = event.target as HTMLElement | null;
+    // "Show more": reveal this source's hidden cards and move the focus to the first of them.
+    const more = target?.closest<HTMLElement>('[data-news-more]');
+    if (more) {
+      const block = more.closest<HTMLElement>('[data-source]');
+      const cards = [...(block?.querySelectorAll<HTMLElement>('[data-news][hidden]') ?? [])];
+      for (const card of cards) {
+        for (const img of card.querySelectorAll<HTMLImageElement>('img[data-src]')) {
+          img.src = img.dataset.src ?? '';
+          delete img.dataset.src;
+        }
+        card.hidden = false;
+      }
+      (more.closest<HTMLElement>('[data-news-more-row]') ?? more).remove();
+      cards[0]?.querySelector<HTMLElement>('[data-news-toggle]')?.focus({ preventScroll: true });
+      window.dispatchEvent(new CustomEvent('fp:relayout'));
+      return;
+    }
+    // Open or close an update's tunes in place. In track mode the tower re-measures its list
+    // (src/world/route.ts listens for fp:relayout).
+    const button = target?.closest<HTMLElement>('[data-news-toggle]');
     if (!button) return;
     const card = button.closest<HTMLElement>('[data-news]');
     const panel = card?.querySelector<HTMLElement>('.news-tunes');

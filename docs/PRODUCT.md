@@ -107,7 +107,7 @@ e os guias que o próprio jogo não oferece.
 - **Novidades por fonte** na página inicial:
   - cada fonte tem o seu bloco, só quando há atualização detectada;
   - **todas as fontes têm o mesmo visual** (2026-11-09): o maior destaque num card grande com a foto do carro e os outros em cards menores, também com foto;
-  - **as mesmas regras de ordem para todas:** últimos 14 dias da fonte; **toda atualização entra, para melhor ou para pior** (subiu, caiu, entrou, saiu, tune nova ou removida); maiores mudanças primeiro (mudança de nível > entrada ou saída da lista > tune atualizada > tune nova ou removida); um card por carro × classe × piso, com a mudança mais recente; as anteriores do mesmo carro ficam num **histórico** em linhas finas, embaixo dos cards da fonte; **sem limite por fonte** (a página inicial pode ficar longa); as fontes vêm da atualização mais recente para a mais antiga;
+  - **as mesmas regras de ordem para todas:** últimos 14 dias da fonte; **toda atualização entra, para melhor ou para pior** (subiu, caiu, entrou, saiu, tune nova ou removida); maiores mudanças primeiro (mudança de nível > entrada ou saída da lista > tune atualizada > tune nova ou removida); um card por carro × classe × piso, com a mudança mais recente; as anteriores do mesmo carro ficam num **histórico** em linhas finas, embaixo dos cards da fonte; **sem limite por fonte**, mas a página mostra só as 30 primeiras novidades e a capa de cada fonte; as outras ficam atrás de um botão "Mostrar mais novidades" por fonte (2026-12-18, sugestão do agente); as fontes vêm da atualização mais recente para a mais antiga;
   - as mudanças usam a escala e as palavras da própria fonte (tier de Noa Miyako colorido; nível ou nome da tune das outras fontes num selo neutro);
   - **clicar numa novidade abre as tunes ali mesmo** (2026-11-14), em vez de ir para a página do carro: primeiro a tune da atualização, depois as outras tunes **daquela mesma lista** para o mesmo carro e classe (o mesmo piso primeiro). Assim dá para seguir pelas novidades sem recomeçar. O link para a página do carro fica no fim.
     - **só as tunes da lista** (dono, 2026-11-22): a novidade da planilha da Noa mostra só as tunes que a Noa lista; a do kleis, só as do kleis; e assim por diante. As tunes de outras fontes aparecem na página do carro e no catálogo. Como a tabela da Noa cita tunadores e não tunes, as tunes dela são as que ela credita, mesmo quando o código vem de outra fonte.
@@ -120,7 +120,7 @@ Ver [ADR-0019](adr/0019-mundo-animado-e-modo-pista.md).
 - **Mundo de blocos ao fundo:** um paddock e um circuito animados atrás de todo o site.
 - **Página inicial:** dá uma volta no circuito ao rolar, com as novidades e a playlist numa torre de cronometragem. A torre ocupa quase metade da tela (até 720 px) e cada novidade mostra a foto do carro, o nome grande, marca e ano, e a classe e a mudança em selos maiores (2026-11-14).
 - **Outras páginas:** a câmera estaciona num lugar próprio e voa até ele quando se troca de página.
-- **"Modo normal" no menu:** o mesmo site sobre uma imagem parada.
+- **"Modo normal" no menu:** o mesmo site sobre uma imagem parada. Desde 2026-12-18 é o padrão também em telas de toque, com economia de dados ou 4 GB ou menos de memória (nota no ADR-0019); a escolha de quem troca de modo continua valendo.
 
 ### 5.6 Paddock Lab (2026-11-14)
 
