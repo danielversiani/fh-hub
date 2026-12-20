@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T13:22:13.681Z",
+  "generatedAt": "2026-12-20T22:26:00.764Z",
   "items": [
     {
       "at": "2026-12-01T02:10:30.458Z",
@@ -9123,6 +9123,71 @@
       "kind": "added",
       "sourceId": "noa-miyako",
       "surface": "road"
+    },
+    {
+      "after": "S1 Dirt (50.2 Sekibe)",
+      "at": "2026-12-20T22:26:00.764Z",
+      "carId": "1993-mclaren-f1",
+      "class": "S1",
+      "entity": {
+        "id": "nc-03df855c30",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "dirt"
+    },
+    {
+      "after": "S1 Dirt Handling 10SPD Update",
+      "at": "2026-12-20T22:26:00.764Z",
+      "carId": "1998-mercedes-benz-amg-clk-gtr",
+      "class": "S1",
+      "entity": {
+        "id": "nc-093612e074",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "dirt"
+    },
+    {
+      "after": "S1 Dirt Meta+++ | 更新版 ：超級無敵頂尖梯隊",
+      "at": "2026-12-20T22:26:00.764Z",
+      "carId": "1994-mazda-mx-5-miata-forza-edition",
+      "class": "S1",
+      "entity": {
+        "id": "nc-b3f3076adb",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "kleis",
+      "surface": "dirt"
+    },
+    {
+      "at": "2026-12-20T22:26:00.764Z",
+      "before": "S1 Handling Dirt Meta",
+      "carId": "1998-mercedes-benz-amg-clk-gtr",
+      "class": "S1",
+      "entity": {
+        "id": "nc-b64107729f",
+        "type": "tune"
+      },
+      "kind": "removed",
+      "sourceId": "kleis",
+      "surface": "dirt"
+    },
+    {
+      "at": "2026-12-20T22:26:00.764Z",
+      "before": "S1 Dirt",
+      "carId": "1993-mclaren-f1",
+      "class": "S1",
+      "entity": {
+        "id": "nc-edbdb611f6",
+        "type": "tune"
+      },
+      "kind": "removed",
+      "sourceId": "kleis",
+      "surface": "dirt"
     }
   ],
   "schemaVersion": 1

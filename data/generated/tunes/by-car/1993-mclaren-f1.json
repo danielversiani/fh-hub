@@ -1,6 +1,39 @@
 {
-  "generatedAt": "2026-12-20T06:23:26.534Z",
+  "generatedAt": "2026-12-20T22:26:00.764Z",
   "items": [
+    {
+      "buildTags": [],
+      "carId": "1993-mclaren-f1",
+      "categories": [],
+      "class": "S1",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-03df855c30",
+      "name": "S1 Dirt (50.2 Sekibe)",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1993 McLaren F1",
+            "Comment": "",
+            "Design": "96 GTR",
+            "Designer": "McJanglez",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "S1 Dirt (50.2 Sekibe)",
+            "Tuner": "SR1 Rain",
+            "fill": "FF7030A0"
+          },
+          "row": 2706,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "sr1-rain"
+    },
     {
       "buildTags": [],
       "carId": "1993-mclaren-f1",
@@ -26,7 +59,7 @@
             "Tuner": "Nomv1",
             "fill": "FF7030A0"
           },
-          "row": 2711,
+          "row": 2712,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -62,7 +95,7 @@
             "Tuner": "Nomv1",
             "fill": "FF7030A0"
           },
-          "row": 2708,
+          "row": 2709,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -111,7 +144,7 @@
             "Tuner": "Noa Miyako",
             "fill": "FF7030A0"
           },
-          "row": 2707,
+          "row": 2708,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -149,7 +182,7 @@
             "Tuner": "VNX Ardent",
             "fill": "FF7030A0"
           },
-          "row": 2709,
+          "row": 2710,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -188,7 +221,7 @@
             "Tuner": "LogikJ",
             "fill": "FF7030A0"
           },
-          "row": 2710,
+          "row": 2711,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -198,39 +231,6 @@
       "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "logikj"
-    },
-    {
-      "buildTags": [],
-      "carId": "1993-mclaren-f1",
-      "categories": [],
-      "class": "S1",
-      "confidence": 0.35,
-      "drivetrain": "AWD",
-      "id": "nc-edbdb611f6",
-      "name": "S1 Dirt",
-      "observations": [
-        {
-          "raw": {
-            "Car": "1993 McLaren F1",
-            "Comment": "",
-            "Design": "96 GTR",
-            "Designer": "McJanglez",
-            "Drivetrain": "AWD",
-            "Terrain": "Dirt/CC",
-            "Tune": "S1 Dirt",
-            "Tuner": "SR1 Rain",
-            "fill": "FF7030A0"
-          },
-          "row": 2705,
-          "sourceId": "kleis",
-          "tab": "fh6"
-        }
-      ],
-      "score": 0.474,
-      "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
-      "tunerId": "sr1-rain"
     },
     {
       "buildTags": [],
@@ -257,7 +257,7 @@
             "Tuner": "Air Jerden",
             "fill": "FF7030A0"
           },
-          "row": 2706,
+          "row": 2707,
           "sourceId": "kleis",
           "tab": "fh6"
         }

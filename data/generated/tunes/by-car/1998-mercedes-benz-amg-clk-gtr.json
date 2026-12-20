@@ -1,6 +1,42 @@
 {
-  "generatedAt": "2026-12-20T06:23:26.534Z",
+  "generatedAt": "2026-12-20T22:26:00.764Z",
   "items": [
+    {
+      "buildTags": [],
+      "carId": "1998-mercedes-benz-amg-clk-gtr",
+      "categories": [
+        "meta"
+      ],
+      "class": "S1",
+      "confidence": 0.8,
+      "drivetrain": "AWD",
+      "id": "nc-093612e074",
+      "metaRank": 5,
+      "name": "S1 Dirt Handling 10SPD Update",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1998 Mercedes-Benz AMG CLK GTR",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "S1 Dirt Handling 10SPD Update",
+            "Tuner": "KapienPL",
+            "fill": "FF7030A0"
+          },
+          "row": 2779,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.646,
+      "surface": "dirt",
+      "tier": "meta",
+      "tierSource": "meta-table",
+      "tunerId": "kapienpl"
+    },
     {
       "buildTags": [],
       "carId": "1998-mercedes-benz-amg-clk-gtr",
@@ -68,7 +104,7 @@
             "Tuner": "TheDannny",
             "fill": "FF7030A0"
           },
-          "row": 2781,
+          "row": 2782,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -107,7 +143,7 @@
             "Tuner": "DRX Q3",
             "fill": "FF7030A0"
           },
-          "row": 2783,
+          "row": 2784,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -177,7 +213,7 @@
             "Tuner": "LogikJ",
             "fill": "FF0070C0"
           },
-          "row": 3119,
+          "row": 3120,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -248,7 +284,7 @@
             "Tuner": "DRX Q3",
             "fill": "FF7030A0"
           },
-          "row": 2782,
+          "row": 2783,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -293,42 +329,6 @@
       "class": "S1",
       "confidence": 0.8,
       "drivetrain": "AWD",
-      "id": "nc-b64107729f",
-      "metaRank": 5,
-      "name": "S1 Handling Dirt Meta",
-      "observations": [
-        {
-          "raw": {
-            "Car": "1998 Mercedes-Benz AMG CLK GTR",
-            "Comment": "",
-            "Design": "",
-            "Designer": "",
-            "Drivetrain": "AWD",
-            "Terrain": "Dirt/CC",
-            "Tune": "S1 Handling Dirt Meta",
-            "Tuner": "KapienPL",
-            "fill": "FF7030A0"
-          },
-          "row": 2778,
-          "sourceId": "kleis",
-          "tab": "fh6"
-        }
-      ],
-      "score": 0.646,
-      "surface": "dirt",
-      "tier": "meta",
-      "tierSource": "meta-table",
-      "tunerId": "kapienpl"
-    },
-    {
-      "buildTags": [],
-      "carId": "1998-mercedes-benz-amg-clk-gtr",
-      "categories": [
-        "meta"
-      ],
-      "class": "S1",
-      "confidence": 0.8,
-      "drivetrain": "AWD",
       "id": "nc-d5b74fe7f3",
       "metaRank": 5,
       "name": "S1 Dirt Handling Meta",
@@ -345,7 +345,7 @@
             "Tuner": "Rocklxd",
             "fill": "FF7030A0"
           },
-          "row": 2779,
+          "row": 2780,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -380,7 +380,7 @@
             "Tuner": "GReddy295",
             "fill": "FF0070C0"
           },
-          "row": 3120,
+          "row": 3121,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -449,7 +449,7 @@
             "Tuner": "SR1 Rain",
             "fill": "FF7030A0"
           },
-          "row": 2780,
+          "row": 2781,
           "sourceId": "kleis",
           "tab": "fh6"
         }
