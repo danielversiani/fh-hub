@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T06:23:26.534Z",
+  "generatedAt": "2026-12-20T13:22:13.681Z",
   "items": [
     {
       "carId": "2011-ford-f-150-svt-raptor",
@@ -15,6 +15,19 @@
         "caigou-yyy",
         "noa-seako"
       ]
+    },
+    {
+      "carId": "2021-audi-rs-7-sportback",
+      "class": "A",
+      "date": "2026-12-20",
+      "id": "changelog--noa-miyako|2021-audi-rs-7-sportback|A|road--2026-12-20T13:22:13.681Z",
+      "kind": "tier-up",
+      "magnitude": 6,
+      "previousTier": "t2",
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "t1.5",
+      "tunerIds": []
     },
     {
       "carId": "1996-nissan-nismo-400r",
@@ -131,6 +144,30 @@
       ]
     },
     {
+      "carId": "1987-nissan-skyline-gts-r",
+      "class": "A",
+      "date": "2026-12-20",
+      "id": "changelog--noa-miyako|1987-nissan-skyline-gts-r|A|dirt--2026-12-20T13:22:13.681Z",
+      "kind": "new-entry",
+      "magnitude": 4,
+      "sourceId": "noa-miyako",
+      "surface": "dirt",
+      "tier": "t1",
+      "tunerIds": []
+    },
+    {
+      "carId": "1987-nissan-skyline-gts-r",
+      "class": "A",
+      "date": "2026-12-20",
+      "id": "changelog--noa-miyako|1987-nissan-skyline-gts-r|A|road--2026-12-20T13:22:13.681Z",
+      "kind": "new-entry",
+      "magnitude": 4,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "t1",
+      "tunerIds": []
+    },
+    {
       "carId": "2017-ford-gt",
       "class": "S1",
       "date": "2026-12-20",
@@ -160,7 +197,7 @@
       "carId": "2017-ford-gt",
       "class": "S1",
       "date": "2026-12-20",
-      "id": "noa-miyako--updates--3",
+      "id": "noa-miyako--updates--13",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -169,6 +206,46 @@
       "tunerIds": [
         "letzelu"
       ]
+    },
+    {
+      "carId": "1987-nissan-skyline-gts-r",
+      "class": "A",
+      "date": "2026-12-20",
+      "id": "noa-miyako--updates--3",
+      "kind": "tune-update",
+      "magnitude": 4,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "t1",
+      "tunerIds": [
+        "msr-hokaze"
+      ]
+    },
+    {
+      "carId": "1987-nissan-skyline-gts-r",
+      "class": "A",
+      "date": "2026-12-20",
+      "id": "noa-miyako--updates--5",
+      "kind": "tune-update",
+      "magnitude": 4,
+      "sourceId": "noa-miyako",
+      "surface": "dirt",
+      "tier": "t1",
+      "tunerIds": [
+        "caigou-yyy"
+      ]
+    },
+    {
+      "carId": "2021-audi-rs-6-avant",
+      "class": "A",
+      "date": "2026-12-20",
+      "id": "changelog--noa-miyako|2021-audi-rs-6-avant|A|road--2026-12-20T13:22:13.681Z",
+      "kind": "new-entry",
+      "magnitude": 3,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "t1.5",
+      "tunerIds": []
     },
     {
       "carId": "2025-toyota-4runner-trd-pro",
@@ -214,6 +291,60 @@
       ]
     },
     {
+      "carId": "2021-audi-rs-7-sportback",
+      "class": "A",
+      "date": "2026-12-20",
+      "id": "noa-miyako--updates--11",
+      "kind": "tune-update",
+      "magnitude": 3,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "t1.5",
+      "tunerIds": [
+        "msr-hokaze"
+      ]
+    },
+    {
+      "carId": "2021-audi-rs-6-avant",
+      "class": "A",
+      "date": "2026-12-20",
+      "id": "noa-miyako--updates--9",
+      "kind": "tune-update",
+      "magnitude": 3,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "t1.5",
+      "tunerIds": [
+        "msr-hokaze"
+      ]
+    },
+    {
+      "carId": "2001-audi-rs-4-avant",
+      "class": "B",
+      "date": "2026-12-20",
+      "id": "changelog--noa-miyako|2001-audi-rs-4-avant|B|road--2026-12-20T13:22:13.681Z",
+      "kind": "new-entry",
+      "magnitude": 2,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "t2",
+      "tunerIds": []
+    },
+    {
+      "carId": "2001-audi-rs-4-avant",
+      "class": "B",
+      "date": "2026-12-20",
+      "id": "noa-miyako--updates--7",
+      "kind": "tune-update",
+      "magnitude": 2,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "t2",
+      "tunerIds": [
+        "msr-hokaze"
+      ]
+    },
+    {
       "carId": "1998-subaru-impreza-22b-sti-version",
       "class": "S1",
       "date": "2026-12-19",
@@ -226,24 +357,10 @@
       "tunerIds": []
     },
     {
-      "carId": "1982-delorean-dmc-12",
-      "class": "B",
-      "date": "2026-12-19",
-      "id": "noa-miyako--updates--11",
-      "kind": "tune-update",
-      "magnitude": 4,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t1",
-      "tunerIds": [
-        "msr-hokaze"
-      ]
-    },
-    {
       "carId": "1998-subaru-impreza-22b-sti-version",
       "class": "S1",
       "date": "2026-12-19",
-      "id": "noa-miyako--updates--5",
+      "id": "noa-miyako--updates--15",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -257,7 +374,21 @@
       "carId": "1967-ferrari-24-ferrari-spa-330-p4",
       "class": "A",
       "date": "2026-12-19",
-      "id": "noa-miyako--updates--7",
+      "id": "noa-miyako--updates--17",
+      "kind": "tune-update",
+      "magnitude": 4,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "t1",
+      "tunerIds": [
+        "msr-hokaze"
+      ]
+    },
+    {
+      "carId": "1982-delorean-dmc-12",
+      "class": "B",
+      "date": "2026-12-19",
+      "id": "noa-miyako--updates--21",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -271,7 +402,7 @@
       "carId": "2010-ford-crown-victoria-police-interceptor",
       "class": "B",
       "date": "2026-12-19",
-      "id": "noa-miyako--updates--9",
+      "id": "noa-miyako--updates--19",
       "kind": "tune-update",
       "magnitude": 3,
       "sourceId": "noa-miyako",
@@ -321,7 +452,7 @@
       "carId": "2017-ford-25-brocky-ultra4-bronco-rtr",
       "class": "S1",
       "date": "2026-12-18",
-      "id": "noa-miyako--updates--13",
+      "id": "noa-miyako--updates--23",
       "kind": "tune-update",
       "magnitude": 2,
       "sourceId": "noa-miyako",
@@ -437,7 +568,7 @@
       "carId": "1972-chevrolet-k-10-custom",
       "class": "A",
       "date": "2026-12-17",
-      "id": "noa-miyako--updates--15",
+      "id": "noa-miyako--updates--25",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -475,7 +606,7 @@
       "carId": "1972-chevrolet-k-10-custom",
       "class": "B",
       "date": "2026-12-16",
-      "id": "noa-miyako--updates--21",
+      "id": "noa-miyako--updates--31",
       "kind": "tune-update",
       "magnitude": 7,
       "sourceId": "noa-miyako",
@@ -501,7 +632,7 @@
       "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
       "class": "B",
       "date": "2026-12-16",
-      "id": "noa-miyako--updates--17",
+      "id": "noa-miyako--updates--27",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -515,7 +646,7 @@
       "carId": "2010-lexus-lfa",
       "class": "A",
       "date": "2026-12-16",
-      "id": "noa-miyako--updates--19",
+      "id": "noa-miyako--updates--29",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -567,7 +698,7 @@
       "carId": "2005-bmw-m3",
       "class": "A",
       "date": "2026-12-15",
-      "id": "noa-miyako--updates--23",
+      "id": "noa-miyako--updates--33",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -581,7 +712,7 @@
       "carId": "2024-toyota-prius-prime-xse-premium",
       "class": "A",
       "date": "2026-12-15",
-      "id": "noa-miyako--updates--25",
+      "id": "noa-miyako--updates--35",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -607,7 +738,7 @@
       "carId": "1995-bmw-850csi",
       "class": "A",
       "date": "2026-12-15",
-      "id": "noa-miyako--updates--27",
+      "id": "noa-miyako--updates--37",
       "kind": "tune-update",
       "magnitude": 3,
       "sourceId": "noa-miyako",
@@ -621,7 +752,7 @@
       "carId": "1995-bmw-850csi",
       "class": "B",
       "date": "2026-12-15",
-      "id": "noa-miyako--updates--29",
+      "id": "noa-miyako--updates--39",
       "kind": "tune-update",
       "magnitude": 3,
       "sourceId": "noa-miyako",
@@ -1037,7 +1168,7 @@
       "carId": "2022-mazda-mx-5-miata-rf",
       "class": "A",
       "date": "2026-12-14",
-      "id": "noa-miyako--updates--35",
+      "id": "noa-miyako--updates--45",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -1135,7 +1266,7 @@
       "carId": "2021-mclaren-sabre",
       "class": "A",
       "date": "2026-12-14",
-      "id": "noa-miyako--updates--37",
+      "id": "noa-miyako--updates--47",
       "kind": "tune-update",
       "magnitude": 3,
       "sourceId": "noa-miyako",
@@ -1197,7 +1328,7 @@
       "carId": "2022-bmw-m5-cs",
       "class": "A",
       "date": "2026-12-14",
-      "id": "noa-miyako--updates--33",
+      "id": "noa-miyako--updates--43",
       "kind": "tune-update",
       "magnitude": 2,
       "sourceId": "noa-miyako",
@@ -1224,7 +1355,7 @@
       "carId": "2020-bmw-m8-competition-coupe",
       "class": "A",
       "date": "2026-12-13",
-      "id": "noa-miyako--updates--49",
+      "id": "noa-miyako--updates--59",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -1239,7 +1370,7 @@
       "carId": "2016-bmw-m4-gts",
       "class": "A",
       "date": "2026-12-13",
-      "id": "noa-miyako--updates--31",
+      "id": "noa-miyako--updates--41",
       "kind": "tune-update",
       "magnitude": 3,
       "sourceId": "noa-miyako",
@@ -1253,7 +1384,7 @@
       "carId": "2017-ford-focus-rs",
       "class": "A",
       "date": "2026-12-13",
-      "id": "noa-miyako--updates--39",
+      "id": "noa-miyako--updates--49",
       "kind": "tune-update",
       "magnitude": 3,
       "sourceId": "noa-miyako",
@@ -1268,7 +1399,7 @@
       "carId": "2019-bmw-z4-roadster",
       "class": "A",
       "date": "2026-12-13",
-      "id": "noa-miyako--updates--43",
+      "id": "noa-miyako--updates--53",
       "kind": "tune-update",
       "magnitude": 3,
       "sourceId": "noa-miyako",
@@ -1283,7 +1414,7 @@
       "carId": "2020-bmw-m2-competition-coupe",
       "class": "A",
       "date": "2026-12-13",
-      "id": "noa-miyako--updates--45",
+      "id": "noa-miyako--updates--55",
       "kind": "tune-update",
       "magnitude": 3,
       "sourceId": "noa-miyako",
@@ -1298,7 +1429,7 @@
       "carId": "2023-bmw-m2",
       "class": "A",
       "date": "2026-12-13",
-      "id": "noa-miyako--updates--47",
+      "id": "noa-miyako--updates--57",
       "kind": "tune-update",
       "magnitude": 3,
       "sourceId": "noa-miyako",
@@ -1313,7 +1444,7 @@
       "carId": "1995-bmw-m5",
       "class": "B",
       "date": "2026-12-13",
-      "id": "noa-miyako--updates--41",
+      "id": "noa-miyako--updates--51",
       "kind": "tune-update",
       "magnitude": 2,
       "sourceId": "noa-miyako",
@@ -1327,7 +1458,7 @@
       "carId": "1982-delorean-dmc-12",
       "class": "B",
       "date": "2026-12-12",
-      "id": "noa-miyako--updates--51",
+      "id": "noa-miyako--updates--61",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -1341,7 +1472,7 @@
       "carId": "1982-delorean-dmc-12",
       "class": "A",
       "date": "2026-12-12",
-      "id": "noa-miyako--updates--53",
+      "id": "noa-miyako--updates--63",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -1355,7 +1486,7 @@
       "carId": "1997-bmw-m3",
       "class": "A",
       "date": "2026-12-12",
-      "id": "noa-miyako--updates--55",
+      "id": "noa-miyako--updates--65",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -1369,7 +1500,7 @@
       "carId": "1983-volvo-242-turbo-evolution",
       "class": "B",
       "date": "2026-12-10",
-      "id": "noa-miyako--updates--57",
+      "id": "noa-miyako--updates--67",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -1383,7 +1514,7 @@
       "carId": "1995-mitsubishi-eclipse-gsx",
       "class": "B",
       "date": "2026-12-10",
-      "id": "noa-miyako--updates--59",
+      "id": "noa-miyako--updates--69",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -1397,7 +1528,7 @@
       "carId": "1990-mercedes-benz-190-e-2-5-16-evolution-ii",
       "class": "B",
       "date": "2026-12-09",
-      "id": "noa-miyako--updates--63",
+      "id": "noa-miyako--updates--73",
       "kind": "tune-update",
       "magnitude": 5,
       "sourceId": "noa-miyako",
@@ -1411,7 +1542,7 @@
       "carId": "1998-nissan-silvia-ks-aero",
       "class": "B",
       "date": "2026-12-09",
-      "id": "noa-miyako--updates--61",
+      "id": "noa-miyako--updates--71",
       "kind": "tune-update",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -1425,151 +1556,7 @@
       "carId": "1954-mercedes-benz-300-sl-coupe",
       "class": "B",
       "date": "2026-12-08",
-      "id": "noa-miyako--updates--65",
-      "kind": "tune-update",
-      "magnitude": 5,
-      "sourceId": "noa-miyako",
-      "surface": "dirt",
-      "tier": "t0.5",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "1964-jaguar-lightweight-e-type",
-      "class": "A",
-      "date": "2026-12-08",
-      "id": "noa-miyako--updates--67",
-      "kind": "tune-update",
-      "magnitude": 4,
-      "sourceId": "noa-miyako",
-      "surface": "dirt",
-      "tier": "t1",
-      "tunerIds": [
-        "caigou-yyy",
-        "sr1-rain"
-      ]
-    },
-    {
-      "carId": "1961-jaguar-e-type",
-      "class": "B",
-      "date": "2026-12-08",
-      "id": "noa-miyako--updates--69",
-      "kind": "tune-update",
-      "magnitude": 4,
-      "sourceId": "noa-miyako",
-      "surface": "dirt",
-      "tier": "t1",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "1932-ford-de-luxe-five-window-coupe",
-      "class": "A",
-      "date": "2026-12-08",
-      "id": "noa-miyako--updates--71",
-      "kind": "tune-update",
-      "magnitude": 4,
-      "sourceId": "noa-miyako",
-      "surface": "dirt",
-      "tier": "t1",
-      "tunerIds": [
-        "sr1-rain",
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "1992-ford-escort-rs-cosworth",
-      "class": "B",
-      "date": "2026-12-08",
-      "id": "noa-miyako--updates--73",
-      "kind": "tune-update",
-      "magnitude": 4,
-      "sourceId": "noa-miyako",
-      "surface": "dirt",
-      "tier": "t1",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "1993-nissan-240sx",
-      "class": "A",
-      "date": "2026-12-08",
       "id": "noa-miyako--updates--75",
-      "kind": "tune-update",
-      "magnitude": 4,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t1",
-      "tunerIds": [
-        "msr-ane3tr",
-        "msr-hokaze"
-      ]
-    },
-    {
-      "carId": "2002-nissan-silvia-spec-r",
-      "class": "A",
-      "date": "2026-12-08",
-      "id": "noa-miyako--updates--77",
-      "kind": "tune-update",
-      "magnitude": 4,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t1",
-      "tunerIds": [
-        "msr-hokaze",
-        "k1z-bard"
-      ]
-    },
-    {
-      "carId": "2023-ford-fiesta-st",
-      "class": "B",
-      "date": "2026-12-08",
-      "id": "noa-miyako--updates--79",
-      "kind": "tune-update",
-      "magnitude": 3,
-      "sourceId": "noa-miyako",
-      "surface": "dirt",
-      "tier": "t1.5",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "2023-toyota-gr-corolla",
-      "class": "B",
-      "date": "2026-12-08",
-      "id": "noa-miyako--updates--81",
-      "kind": "tune-update",
-      "magnitude": 3,
-      "sourceId": "noa-miyako",
-      "surface": "dirt",
-      "tier": "t1.5",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "2005-honda-nsx-r-gt",
-      "class": "A",
-      "date": "2026-12-07",
-      "id": "noa-miyako--updates--111",
-      "kind": "tune-update",
-      "magnitude": 5,
-      "sourceId": "noa-miyako",
-      "surface": "dirt",
-      "tier": "t0.5",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "1969-datsun-2000-roadster",
-      "class": "B",
-      "date": "2026-12-07",
-      "id": "noa-miyako--updates--85",
       "kind": "tune-update",
       "magnitude": 5,
       "sourceId": "noa-miyako",

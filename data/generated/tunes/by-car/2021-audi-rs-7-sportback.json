@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T13:55:49.464Z",
+  "generatedAt": "2026-12-20T13:22:13.681Z",
   "items": [
     {
       "buildTags": [],
@@ -11,7 +11,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-269e2344e9",
-      "metaRank": 167,
+      "metaRank": 127,
       "name": "A Road",
       "observations": [
         {
@@ -31,9 +31,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.511,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t2",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "k1z-bard"
     },
@@ -49,35 +49,35 @@
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "fromMeta": true,
-      "id": "nc-89706fd521",
+      "id": "nc-749d8da2a4",
       "lapRefs": [
         {
-          "time": "1:01.9",
+          "time": "1:00.9",
           "track": "Shirakawa"
         }
       ],
-      "metaNotes": "白川 1:01.9 加，全段差 拐，全段还行 （无空力）",
+      "metaNotes": "白川 1:00.9",
       "metaNotesI18n": {
-        "en": "Weak acceleration throughout, decent handling (no aero).",
-        "pt-br": "Aceleração fraca em toda a faixa, curvas razoáveis (sem aero)."
+        "en": "",
+        "pt-br": ""
       },
-      "metaRank": 167,
+      "metaRank": 127,
       "name": "A road AWD",
       "observations": [
         {
           "raw": {},
-          "row": 340,
+          "row": 259,
           "sourceId": "noa-miyako",
           "tab": "a-road"
         }
       ],
       "role": "allround",
-      "score": 0.545,
+      "score": 0.582,
       "surface": "road",
-      "tier": "t2",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tires": "rally",
-      "tunerId": "msr-mian"
+      "tunerId": "msr-hokaze"
     },
     {
       "buildTags": [
@@ -124,7 +124,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-e70aecb084",
-      "metaRank": 167,
+      "metaRank": 127,
       "name": "A road BigBoi",
       "observations": [
         {
@@ -144,9 +144,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.511,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t2",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "esv-lawrence"
     },
@@ -159,7 +159,7 @@
       "class": "A",
       "confidence": 0.8,
       "id": "sc-127473360",
-      "metaRank": 167,
+      "metaRank": 127,
       "name": "A Allround",
       "observations": [
         {
@@ -169,10 +169,10 @@
           "tab": "horizon-6"
         }
       ],
-      "score": 0.499,
+      "score": 0.529,
       "shareCode": "127473360",
       "surface": "road",
-      "tier": "t2",
+      "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "k1z-bard"
     }

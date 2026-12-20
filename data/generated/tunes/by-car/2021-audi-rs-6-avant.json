@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T13:55:49.464Z",
+  "generatedAt": "2026-12-20T13:22:13.681Z",
   "items": [
     {
       "buildTags": [
@@ -7,12 +7,14 @@
       ],
       "carId": "2021-audi-rs-6-avant",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-215ed6ccf8",
+      "metaRank": 128,
       "name": "A Road",
       "observations": [
         {
@@ -32,20 +34,23 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "k1z-bard"
     },
     {
       "buildTags": [],
       "carId": "2021-audi-rs-6-avant",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-75817ef57b",
+      "metaRank": 128,
       "name": "47.7 Narai / Stock Lok",
       "observations": [
         {
@@ -65,11 +70,53 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "ver-polaksz"
+    },
+    {
+      "buildTags": [],
+      "carId": "2021-audi-rs-6-avant",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-ab09155185",
+      "lapRefs": [
+        {
+          "time": "1:01.1",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 1:01.1",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 128,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 261,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.582,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-hokaze"
     }
   ],
   "schemaVersion": 1

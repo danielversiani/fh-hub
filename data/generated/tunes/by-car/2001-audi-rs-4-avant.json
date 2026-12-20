@@ -1,14 +1,17 @@
 {
-  "generatedAt": "2026-12-18T13:55:49.464Z",
+  "generatedAt": "2026-12-20T13:22:13.681Z",
   "items": [
     {
       "buildTags": [],
       "carId": "2001-audi-rs-4-avant",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-158a1ac175",
+      "metaRank": 134,
       "name": "B road / dirt",
       "observations": [
         {
@@ -28,10 +31,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.511,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t2",
+      "tierSource": "meta-table",
       "tunerId": "icefrice8724"
     },
     {
@@ -72,17 +75,61 @@
       "tunerId": "k1z-bala"
     },
     {
+      "buildTags": [],
+      "carId": "2001-audi-rs-4-avant",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-1dd0baca10",
+      "lapRefs": [
+        {
+          "time": "1:06.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 1:06.6",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 134,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 274,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.545,
+      "surface": "road",
+      "tier": "t2",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "msr-hokaze"
+    },
+    {
       "buildTags": [
         "purist"
       ],
       "carId": "2001-audi-rs-4-avant",
       "categories": [
+        "off-meta",
         "purist"
       ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-d8ee4cbb1f",
+      "metaRank": 134,
       "name": "Purist",
       "observations": [
         {
@@ -102,20 +149,23 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.511,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t2",
+      "tierSource": "meta-table",
       "tunerId": "drx-q3"
     },
     {
       "buildTags": [],
       "carId": "2001-audi-rs-4-avant",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-f94577f252",
+      "metaRank": 134,
       "name": "different rims for K1Z's signature meathole",
       "observations": [
         {
@@ -135,10 +185,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.511,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t2",
+      "tierSource": "meta-table",
       "tunerId": "myra-driving"
     }
   ],
