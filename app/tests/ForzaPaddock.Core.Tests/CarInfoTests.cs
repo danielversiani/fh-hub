@@ -37,6 +37,7 @@ public class CarInfoTests
         var saved = new[] { Saved(2177, "Old Road Tune", "Other", 60), Saved(2177, "Rally Dirt Build", "Some Tuner", 5), Saved(999, "Elsewhere", "X", 1) };
         var info = CarInfo.Build(2177, View(saved), Catalog());
         Assert.Equal("1987 FIAT Panda", info.Name);
+        Assert.Equal(CarLinkSource.Manual, info.Source);
         Assert.Equal("Rally Dirt Build", info.TuneName);
         Assert.Equal("Some Tuner", info.TuneCreator);
         Assert.True(info.TuneListed);

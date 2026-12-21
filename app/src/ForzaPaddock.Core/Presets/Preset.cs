@@ -169,6 +169,8 @@ namespace ForzaPaddock.Core.Presets
             if (kind == BoxKind.Laps) return new BoxPlacement(BoxKind.Laps, 0.225, 0.035, 0.12, 0.065);
             if (kind == BoxKind.Times) return new BoxPlacement(BoxKind.Times, 0.225, 0.105, 0.12, 0.125);
             if (kind == BoxKind.Position) return new BoxPlacement(BoxKind.Position, 0.225, 0.235, 0.12, 0.036);
+            // The one-strip HUD (2026-12-19) instead of the stack of three: the demo's 514 × 118 at 1440p, in the stack's place.
+            if (kind == BoxKind.HudStrip) return new BoxPlacement(BoxKind.HudStrip, 0.02, 0.035, 0.20, 0.082);
             // The compass right under the radar's own place (0.44–0.74), above the inputs box (from 0.80).
             if (kind == BoxKind.Compass) return new BoxPlacement(BoxKind.Compass, 0.03, 0.75, 0.15, 0.04);
             // Nor the car's dynamics (2026-12-11), placed clear of the default boxes, of where the radar, the
@@ -207,6 +209,20 @@ namespace ForzaPaddock.Core.Presets
             var image = ImageBoxes.SlotOf(kind);
             if (image >= 0) return new BoxPlacement(kind, 0.02 + 0.075 * image, 0.905, 0.07, 0.085);
             return Default("").Find(kind) ?? new BoxPlacement(kind, 0.4, 0.4, 0.2, 0.1);
+        }
+
+        /// <summary>
+        /// <see cref="Placement(BoxKind)"/> on a screen of this shape (its width over its height). The round G-force radar
+        /// gets a square box on any screen (2026-12-21: its "width × 16/9" height is square only at 16:9, and at 21:9 the
+        /// radar sat small in the middle of a wide box): the same height and middle, narrower on a wider screen, so it is as
+        /// big as on a 16:9 screen as tall. Every other box, or no shape known, is as <see cref="Placement(BoxKind)"/>.
+        /// </summary>
+        public static BoxPlacement PlacementOn(BoxKind kind, double screenAspect)
+        {
+            var b = Placement(kind);
+            if (kind != BoxKind.GForce || double.IsNaN(screenAspect) || screenAspect <= 0) return b;
+            var width = b.Height / screenAspect;
+            return new BoxPlacement(kind, b.X + (b.Width - width) / 2.0, b.Y, width, b.Height);
         }
     }
 

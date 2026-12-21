@@ -18,9 +18,9 @@ namespace ForzaPaddock.App.Ui
         private readonly Field _search = new Field();
         private readonly FlatList _cars = new FlatList();
         private readonly Card _detail = new Card(T.Get("notes.detail.eyebrow"));
-        private readonly TextBlock _carLabel = new TextBlock(T.Get("notes.car"), Theme.BodySemibold(9.25f), Theme.Muted);
+        private readonly TextBlock _carLabel = Parts.Label(T.Get("notes.car"));
         private readonly Field _carNote = new Field(lines: 6);
-        private readonly TextBlock _tuneLabel = new TextBlock(T.Get("notes.tune"), Theme.BodySemibold(9.25f), Theme.Muted);
+        private readonly TextBlock _tuneLabel = Parts.Label(T.Get("notes.tune"));
         private readonly FlatList _tunes = new FlatList();
         private readonly Field _tuneNote = new Field(lines: 4);
         private readonly TextBlock _status = new TextBlock("", Theme.Body(9f), Theme.Muted);

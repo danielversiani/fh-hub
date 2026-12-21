@@ -7,8 +7,10 @@ using System.Linq;
 using System.Windows.Forms;
 using ForzaPaddock.App.Overlay;
 using ForzaPaddock.App.Speedo;
+using ForzaPaddock.App.Speedo.Light;
 using ForzaPaddock.Core.Presets;
 using ForzaPaddock.Core.Speedo;
+using ForzaPaddock.Core.Speedo.Light;
 using ForzaPaddock.Core.Telemetry;
 
 namespace ForzaPaddock.App.Ui
@@ -24,12 +26,12 @@ namespace ForzaPaddock.App.Ui
     internal sealed class SpeedoPage : Page
     {
         private readonly MainForm _app;
+        // Taken off in Dispose: the store outlives the window (built again on a DPI or text-size change).
+        private readonly Action _onSpeedo;
         private readonly Segmented _pick;
         private BoxKind _kind = BoxKind.Speedometer;
         private readonly Card _game = new Card(T.Get("speedo.game.eyebrow"));
         private readonly Toggle _show = new Toggle(T.Get("speedo.show"), T.Get("speedo.show.description"));
-        private readonly Segmented _speedUnit = new Segmented(new[] { ("kmh", "km/h"), ("mph", "mph") });
-        private readonly Segmented _powerUnit = new Segmented(new[] { ("cv", SpeedoUnits.LabelOf("cv")), ("hp", "hp"), ("kw", "kW") });
         private readonly Segmented _fps = new Segmented(new[] { ("60", "60"), ("30", "30") });
         private readonly SliderRow _tc = new SliderRow(T.Get("speedo.lights.tc"), 0, 100);
         private readonly SliderRow _abs = new SliderRow(T.Get("speedo.lights.abs"), 0, 100);
@@ -57,7 +59,7 @@ namespace ForzaPaddock.App.Ui
 
             // Which speedometer the page sets (2026-12-13), like the HUD tab's chips.
             var pick = Content.Add(new Row { Gap = Theme.S(12) });
-            pick.Add(new TextBlock(T.Get("speedo.pick"), Theme.BodySemibold(9.5f), Theme.Muted) { SingleLine = true });
+            pick.Add(Parts.Label(T.Get("speedo.pick")));
             _pick = pick.Add(new Segmented(SpeedoSlots.Kinds.Select(k => (k.ToString(), Number(k)))));
             _pick.SetQuietly(_kind.ToString());
             _pick.ValueChanged += (s, e) =>
@@ -65,6 +67,11 @@ namespace ForzaPaddock.App.Ui
                 foreach (var kind in SpeedoSlots.Kinds)
                     if (kind.ToString() == _pick.Value) Choose(kind);
             };
+
+            // First the designs: the stage over the page, then the pictures to pick from and the settings (2026-12-20, the mock-up's
+            // way, which the owner found much better).
+            _bench = Content.Add(new Workbench(app));
+            Pin(_bench.Head, _bench.Head.HeightIn);
 
             // In the game: shown or not, the units and the frame rate.
             Content.Add(_game);
@@ -74,20 +81,20 @@ namespace ForzaPaddock.App.Ui
             {
                 if (!_loading) _app.SetBox(_kind, _show.Checked);
             };
-            var units = _game.Add(new Row { Gap = Theme.S(10), Wrap = true, GroupGap = Theme.S(9) }); // in the narrow window the frame rate goes to a line of its own
-            units.Add(new TextBlock(T.Get("speedo.unit.speed"), Theme.Body(9f), Theme.Muted) { SingleLine = true });
-            units.Add(_speedUnit);
-            units.Group(); units.Add(new TextBlock(T.Get("speedo.unit.power"), Theme.Body(9f), Theme.Muted) { SingleLine = true });
-            units.Add(_powerUnit);
-            units.Group(); units.Add(new TextBlock(T.Get("speedo.unit.fps"), Theme.Body(9f), Theme.Muted) { SingleLine = true });
+            var units = _game.Add(new Row { Gap = Theme.S(10), Wrap = true, GroupGap = Theme.S(9) });
+            units.Add(new TextBlock(T.Get("speedo.unit.fps"), Theme.Body(9f), Theme.Muted) { SingleLine = true });
             units.Add(_fps);
-            foreach (var s in new[] { _speedUnit, _powerUnit, _fps }) s.ValueChanged += (o, e) => SaveUnits();
+            _fps.ValueChanged += (o, e) => SaveUnits();
+            // The units moved to Settings › Geral › Unidades (the owner, 2026-12-21: one place that every overlay reads).
+            var unitsLink = _game.Add(new Row { Gap = Theme.S(10), Wrap = true });
+            unitsLink.Add(new TextBlock(T.Get("units.speedo.moved"), Theme.Body(9f), Theme.Muted));
+            unitsLink.Add(new PillButton(T.Get("units.open"), PillKind.Secondary, Theme.Glyph.Settings, (s, e) => _app.Go("general")));
             _game.Add(new TextBlock(T.Get("speedo.shared"), Theme.Body(9f), Theme.Muted));
             // The whole speedometer more see-through (2026-12-08: each overlay its own opacity).
-            _opacity = new OwnOpacityRows(app, BoxKind.Speedometer, () => _bench?.Invalidate(true), c => _game.Add(c));
+            _opacity = new OwnOpacityRows(app, BoxKind.Speedometer, () => _bench?.Head.Stage.Invalidate(), c => _game.Add(c));
             // Its background picture (the owner, 2026-12-14: "pode entrar como fundo de um overlay"), inside its plate: each
             // speedometer's own, kept with the boxes' style like its opacity, so the preset's snapshot carries it.
-            _backdrop = new PictureRows(app, () => app.Settings.Boxes ??= BoxStyle.Standard(), BoxKind.Speedometer, () => _bench?.Invalidate(true), c => _game.Add(c));
+            _backdrop = new PictureRows(app, () => app.Settings.Boxes ??= BoxStyle.Standard(), BoxKind.Speedometer, () => _bench?.Head.Stage.Invalidate(), c => _game.Add(c));
 
             // The lights.
             var lights = Content.Add(new Card(T.Get("speedo.lights.eyebrow"), T.Get("speedo.lights.title"), T.Get("speedo.lights.description")));
@@ -117,15 +124,19 @@ namespace ForzaPaddock.App.Ui
             };
             _forgetEngine = engine.Add(new Row()).Add(new PillButton(T.Get("speedo.engine.forget"), PillKind.Ghost, null, (s, e) => ForgetEngine()));
 
-            // The designs.
-            var designs = Content.Add(new Card(T.Get("speedo.designs.eyebrow"), T.Get("speedo.designs.title"), T.Get("speedo.designs.description")));
-            _bench = designs.Add(new Workbench(app));
             _app.PresetsChanged += LoadShown;
-            _app.Speedo.Changed += () => _game.Refresh(GameTitle());
+            _onSpeedo = () => _game.Refresh(GameTitle());
+            _app.Speedo.Changed += _onSpeedo;
         }
 
         /// <summary>The designs' bench (for the pictures of --preview).</summary>
         internal Workbench Bench => _bench;
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing) _app.Speedo.Changed -= _onSpeedo;
+            base.Dispose(disposing);
+        }
 
         /// <summary>A speedometer's number on its chip (the first is 1).</summary>
         private static string Number(BoxKind kind) => (SpeedoSlots.SlotOf(kind) + 1).ToString(CultureInfo.InvariantCulture);
@@ -169,9 +180,6 @@ namespace ForzaPaddock.App.Ui
         {
             _loading = true;
             _show.SetQuietly(_app.Setup.Find(_kind) != null);
-            var u = _app.Speedo.Units;
-            _speedUnit.SetQuietly(u.Mph ? "mph" : "kmh");
-            _powerUnit.SetQuietly(u.Power);
             _fps.SetQuietly(_app.Speedo.Fps.ToString(CultureInfo.InvariantCulture));
             _slope.SetQuietly(_app.Settings.SlopeAware);
             _game.Refresh(GameTitle(), T.Get("speedo.game.description"));
@@ -191,7 +199,6 @@ namespace ForzaPaddock.App.Ui
             _tc.Note = f.Driving ? T.Format("speedo.lights.now", Share(r.SpinNow, t.Spin)) : "";
             _abs.Note = f.Driving ? T.Format("speedo.lights.now", Share(r.LockNow, t.Lock)) : "";
             _stab.Note = f.Driving ? T.Format("speedo.lights.now", Share(r.StabNow, t.StabWarn)) : "";
-            foreach (var s in new[] { _tc, _abs, _stab }) s.Invalidate();
             // The slope now, so the player can see what the cues take in.
             var slope = !f.Driving ? "" : !_app.Settings.SlopeAware ? T.Get("speedo.slope.off")
                 : T.Format(r.Grade >= 0.01f ? "speedo.slope.up" : r.Grade <= -0.01f ? "speedo.slope.down" : "speedo.slope.flat",
@@ -203,6 +210,9 @@ namespace ForzaPaddock.App.Ui
             }
         }
 
+        /// <summary>What the chart shows, to draw it again only when it is another.</summary>
+        private object? _charted;
+
         /// <summary>The curve of the last car driven (a made-up one in --preview), with the gear and rpm now.</summary>
         private void LoadEngine()
         {
@@ -210,40 +220,48 @@ namespace ForzaPaddock.App.Ui
             var f = _app.Live();
             var driving = f.Driving && f.Packet != null && !_app.IsPreview;
             _chart.Curve = curve;
-            _chart.PowerUnit = _app.Speedo.Units.Power;
+            var units = _app.Speedo.Units;
+            _chart.PowerUnit = units.Power;
+            _chart.TorqueUnit = units.Choice.torque;
             _chart.Gear = _app.IsPreview ? 3 : driving ? f.Packet!.Gear : 0;
             _chart.Rpm = _app.IsPreview ? 5600f : driving ? f.Packet!.CurrentEngineRpm : 0f;
-            _chart.Invalidate();
+            // Parked, the curve stays as it is: nothing to draw five times a second.
+            var charted = (_chart.Gear, _chart.Rpm, _chart.PowerUnit + "|" + _chart.TorqueUnit, curve?.CarOrdinal, curve?.Coverage, (curve?.PeakPower, curve?.PeakTorque, curve?.Limiter, curve?.RedLine, curve?.LowRpm, curve?.TopRpm));
+            if (!charted.Equals(_charted)) _chart.Invalidate();
+            _charted = charted;
             _forgetEngine.Enabled = curve != null && !_app.IsPreview;
+            // Each text is built whole before it is given: every change of a text lays the card out again.
             if (curve == null)
             {
-                _engineStatus.Text = T.Get("speedo.engine.none");
-                _engineShifts.Text = "";
-                _game.Parent?.PerformLayout();
+                Tell(T.Get("speedo.engine.none"), "");
                 return;
             }
             var name = _app.IsPreview ? T.Get("speedo.engine.demo") : _app.CarName(curve.CarOrdinal);
             if (name.Length == 0) name = T.Format("car.number", curve.CarOrdinal);
             name += " · PI " + curve.PerformanceIndex.ToString(CultureInfo.InvariantCulture);
             var n0 = T.Culture;
-            if (!curve.Ready)
-            {
-                _engineStatus.Text = T.Format("speedo.engine.learning", name, ((int)Math.Round(curve.Coverage * 100f)).ToString(n0));
-                _engineShifts.Text = "";
-            }
+            if (!curve.Ready) Tell(T.Format("speedo.engine.learning", name, ((int)Math.Round(curve.Coverage * 100f)).ToString(n0)), "");
             else
             {
-                var unit = _app.Speedo.Units.Power;
-                _engineStatus.Text = T.Format("speedo.engine.ready", name,
+                var unit = units.Power;
+                var status = T.Format("speedo.engine.ready", name,
                     SpeedoMath.PowerIn(curve.PeakPower, unit).ToString("N0", n0) + " " + SpeedoUnits.LabelOf(unit), curve.PeakPowerRpm.ToString("N0", n0),
-                    curve.PeakTorque.ToString("N0", n0), curve.PeakTorqueRpm.ToString("N0", n0));
+                    ForzaPaddock.Core.Measure.UnitText.TorqueNumber(curve.PeakTorque, units.Choice.torque, n0) + " " + ForzaPaddock.Core.Measure.UnitText.TorqueLabel(units.Choice.torque),
+                    curve.PeakTorqueRpm.ToString("N0", n0));
                 if (curve.Limiter > 0f)
-                    _engineStatus.Text += " " + T.Format("speedo.engine.cut", curve.Limiter.ToString("N0", n0), curve.RedLine.ToString("N0", n0));
+                    status += " " + T.Format("speedo.engine.cut", curve.Limiter.ToString("N0", n0), curve.RedLine.ToString("N0", n0));
                 var shifts = new List<string>();
                 for (var gear = 1; gear < EngineCurve.MaxGears; gear++)
                     if (curve.KnowsGear(gear)) shifts.Add(gear.ToString(CultureInfo.InvariantCulture) + "›" + (gear + 1).ToString(CultureInfo.InvariantCulture) + " " + curve.ShiftPoint(gear).ToString("N0", n0));
-                _engineShifts.Text = shifts.Count == 0 ? T.Get("speedo.engine.noGears") : T.Format("speedo.engine.shifts", string.Join("  ·  ", shifts));
+                Tell(status, shifts.Count == 0 ? T.Get("speedo.engine.noGears") : T.Format("speedo.engine.shifts", string.Join("  ·  ", shifts)));
             }
+        }
+
+        private void Tell(string status, string shifts)
+        {
+            if (_engineStatus.Text == status && _engineShifts.Text == shifts) return;
+            _engineStatus.Text = status;
+            _engineShifts.Text = shifts;
             _game.Parent?.PerformLayout();
         }
 
@@ -299,59 +317,83 @@ namespace ForzaPaddock.App.Ui
         private void SaveUnits()
         {
             if (_loading) return;
-            _app.Speedo.SetUnits(_speedUnit.Value, _powerUnit.Value, _fps.Value == "30" ? 30 : 60);
+            _app.Speedo.SetFps(_fps.Value == "30" ? 30 : 60);
             _bench.Redraw();
         }
     }
 
-    /// <summary>The gallery, the preview and the editor, side by side.</summary>
-    internal sealed class Workbench : Control, IMeasure
+    /// <summary>
+    /// The designs: the pictures to pick from and the settings of the one shown, under the stage that shows it
+    /// (<see cref="SpeedoHead"/>, which the page pins over itself).
+    /// </summary>
+    internal sealed class Workbench : Stack
     {
         private readonly MainForm _app;
-        private readonly ScrollStack _gallery = new ScrollStack();
-        /// <summary>The styles as pictures, in a box floating over the preview's left side (the owner's mockup, 2026-12-03).</summary>
-        private readonly FloatBox _galleryBox;
-        private readonly ScrollStack _props = new ScrollStack();
-        private readonly TextBlock _title = new TextBlock("", Theme.Display(17f), Theme.Text) { SingleLine = true };
-        private readonly TextBlock _status = new TextBlock("", Theme.Body(8.75f), Theme.Muted) { SingleLine = true };
-        private readonly Row _actions = new Row();
+        // Taken off in Dispose: the store outlives the window.
+        private readonly Action _onSpeedo;
+        private readonly Card _models = new Card(T.Get("speedo.designs.eyebrow"), T.Get("speedo.designs.title"), T.Get("speedo.designs.description"));
+        /// <summary>The pictures, made again when a design comes or goes.</summary>
+        private readonly Stack _gallery = new Stack { Gap = Theme.S(10) };
+        private readonly TextBlock _status = new TextBlock("", Theme.Body(9f), Theme.Muted);
         private readonly PillButton _use;
-        private readonly PillButton _copy;
         private readonly PillButton _delete;
         private readonly PillButton _arrange;
         private readonly PillButton _reset;
         private readonly SpeedoPreview _preview;
+        private readonly CardColumns _props = new CardColumns();
+        private readonly CardColumns _lightProps = new CardColumns { MinWidth = Theme.S(300) };
+        private readonly LightCards _light;
         private readonly List<DesignTile> _tiles = new List<DesignTile>();
         private readonly List<Action<SpeedoDesign>> _loaders = new List<Action<SpeedoDesign>>();
+        /// <summary>The sliders whose end depends on the layout.</summary>
+        private readonly List<Action<SpeedoDesign>> _ends = new List<Action<SpeedoDesign>>();
         private readonly List<(Control row, Func<SpeedoDesign, bool> applies)> _conditional = new List<(Control, Func<SpeedoDesign, bool>)>();
-        private readonly Field _name = new Field();
+        private readonly Field _name = new Field(width: 240);
         // A slider sends many changes a second: the file is written once they stop.
         private readonly Timer _saveTimer = new Timer { Interval = 400 };
         private SpeedoDesign? _unsaved;
         private SpeedoDesign _shown;
         private bool _loading;
         private int _slot;
+        /// <summary>The player opened the other styles' pictures (they also show when the design shown is one of them).</summary>
+        private bool _othersOpen;
+        private SectionHeader? _others;
+        /// <summary>The design the speedometer had when the bench last looked: another preset changes it.</summary>
+        private SpeedoDesign? _slotDesign;
 
         public Workbench(MainForm app)
         {
-            SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint, true);
             _app = app;
+            Gap = Theme.S(16);
             _shown = app.Speedo.Current;
+            _slotDesign = _shown;
             // In --preview the made-up drive stops at one moment, so the picture is the same every time.
             _preview = new SpeedoPreview(app) { Design = _shown, FixedTime = app.IsPreview ? 6.8 : (double?)null };
-            _galleryBox = new FloatBox(_gallery);
-            Controls.Add(_title);
-            Controls.Add(_status);
-            Controls.Add(_actions);
-            Controls.Add(_preview);
-            Controls.Add(_props);
-            // Inside the preview, over its left side (a child, so it is always drawn on top of it).
-            _preview.Controls.Add(_galleryBox);
-            _use = _actions.Add(new PillButton(T.Get("speedo.use"), PillKind.Primary, Theme.Glyph.Check, (s, e) => Use()));
-            _copy = _actions.Add(new PillButton(T.Get("speedo.copy"), PillKind.Secondary, Theme.Glyph.Add, (s, e) => Select(_app.Speedo.CopyAsMine(_shown), rebuild: true)));
-            _delete = _actions.Add(new PillButton(T.Get("button.delete"), PillKind.Danger, Theme.Glyph.Delete, (s, e) => Delete()));
+            _use = new PillButton(T.Get("speedo.use"), PillKind.Primary, Theme.Glyph.Check, (s, e) => Use());
+            Head = new SpeedoHead(_preview, _use);
+            Add(_models);
+            _models.Add(_gallery);
+            _models.Add(_status);
+            var actions = _models.Add(new Row { Wrap = true });
+            actions.Add(_name);
+            actions.Group();
+            actions.Add(new PillButton(T.Get("speedo.copy"), PillKind.Secondary, Theme.Glyph.Add, (s, e) => Select(_app.Speedo.CopyAsMine(_shown), rebuild: true)));
+            actions.Group();
+            _delete = actions.Add(new PillButton(T.Get("button.delete"), PillKind.Danger, Theme.Glyph.Delete, (s, e) => Delete()));
+            actions.Group();
+            actions.Add(new PillButton(T.Get("speedo.import"), PillKind.Secondary, Theme.Glyph.Folder, (s, e) => Import()));
+            actions.Group();
+            actions.Add(new PillButton(T.Get("speedo.export"), PillKind.Secondary, Theme.Glyph.Open, (s, e) => Export()));
+            _name.Box.AccessibleName = T.Get("speedo.name");
+            _name.Box.Leave += (s, e) => Rename();
+            _name.Box.KeyDown += (s, e) =>
+            {
+                if (e.KeyCode != Keys.Enter) return;
+                e.SuppressKeyPress = true;
+                Rename();
+            };
             // Arranging the pieces inside the box (the owner's request of 2026-12-08): over the preview's top right,
-            // by what they change.
+            // by what they change. Not for those made of light, whose pieces go in fields.
             _arrange = new PillButton(T.Get("speedo.arrange"), PillKind.Secondary, Theme.Glyph.Grid, (s, e) =>
             {
                 _preview.Arranging = !_preview.Arranging;
@@ -364,22 +406,43 @@ namespace ForzaPaddock.App.Ui
                 b.BackColor = Color.FromArgb(0x3A, 0x44, 0x4E);
                 _preview.Controls.Add(b);
             }
+            _preview.SizeChanged += (s, e) => PlaceButtons();
             _preview.Change = (change, reload) =>
             {
                 Edit(change);
                 if (reload) Reload();
             };
+            Add(_lightProps);
+            Add(_props);
+            _light = new LightCards(_lightProps, _preview, change => Edit(d =>
+            {
+                if (d.light != null) change(d.light);
+            }), PlaceAsMeant);
             BuildEditor();
             BuildGallery();
             Load(_shown);
-            _app.Speedo.Changed += () =>
+            _onSpeedo = () =>
             {
                 RefreshInUse();
                 RefreshStatus(keepMessage: true);
             };
+            _app.Speedo.Changed += _onSpeedo;
             // Another speedometer turned on or off (Overlays › Layout, another preset): the note follows.
             _app.PresetsChanged += () => RefreshStatus(keepMessage: true);
             _saveTimer.Tick += (s, e) => SaveNow();
+        }
+
+        /// <summary>The stage and its controls, which the page pins over itself.</summary>
+        public SpeedoHead Head { get; }
+
+        /// <summary>Puts this speedometer's box where the model shown was drawn to be (the middle or a side of the screen).</summary>
+        private void PlaceAsMeant()
+        {
+            if (_shown.light == null || !SkiaHost.Ready) return;
+            if (!_app.Speedo.IsUsed(_slot, _shown)) Use();
+            var place = LightModel.Of(_shown.light.model).Place;
+            _app.PlaceBox(_preview.Kind, _shown.light.For(_preview.Mode).mirror ? 1 - place.x : place.x, place.y, place.w);
+            ShowMessage(T.Get("light.placed"));
         }
 
         private void SaveNow()
@@ -394,6 +457,7 @@ namespace ForzaPaddock.App.Ui
         {
             if (disposing)
             {
+                _app.Speedo.Changed -= _onSpeedo;
                 SaveNow();
                 _saveTimer.Dispose();
             }
@@ -401,15 +465,13 @@ namespace ForzaPaddock.App.Ui
         }
 
         /// <summary>How a design's name shows: the built-in styles in the app's language.</summary>
-        public static string Shown(SpeedoDesign d)
+        public new static string Shown(SpeedoDesign d)
         {
             if (!d.BuiltIn) return d.name;
             var key = "style." + d.name;
             var text = T.Get(key);
             return text == key ? d.name : text;
         }
-
-        public int HeightFor(int width) => Theme.S(700);
 
         /// <summary>
         /// The speedometer the bench sets (2026-12-13; 0 is the first): "Use this" puts the design on it, the gallery
@@ -423,7 +485,8 @@ namespace ForzaPaddock.App.Ui
                 if (value == _slot) return;
                 _slot = value;
                 _preview.Kind = SpeedoSlots.KindOf(value);
-                Select(_app.Speedo.DesignOf(value), rebuild: false);
+                _slotDesign = _app.Speedo.DesignOf(value);
+                Select(_slotDesign, rebuild: false);
             }
         }
 
@@ -432,6 +495,13 @@ namespace ForzaPaddock.App.Ui
 
         public void Entered()
         {
+            // Another preset may have put another design on this speedometer: the settings follow it.
+            var now = _app.Speedo.DesignOf(_slot);
+            if (!ReferenceEquals(now, _slotDesign))
+            {
+                _slotDesign = now;
+                if (!ReferenceEquals(now, _shown)) Select(now, rebuild: false);
+            }
             RefreshInUse();
             // A speedometer may have been turned on or off elsewhere meanwhile.
             RefreshStatus(keepMessage: false);
@@ -444,30 +514,15 @@ namespace ForzaPaddock.App.Ui
             _preview.Invalidate();
         }
 
-        protected override void OnLayout(LayoutEventArgs levent)
+        /// <summary>The arranging buttons, over the preview's top right; the speedometer is drawn under them.</summary>
+        private void PlaceButtons()
         {
-            var gap = Theme.S(14);
-            var galleryWidth = Theme.S(196);
-            var propsWidth = Theme.S(320);
-            var h = Height;
-            _props.SetBounds(Width - propsWidth, 0, propsWidth, h);
-            var w = Math.Max(Theme.S(120), Width - propsWidth - gap);
-            _title.SetBounds(0, 0, w, Theme.S(28));
-            _status.SetBounds(0, Theme.S(28), w, Theme.S(18));
-            var actionsHeight = _actions.HeightFor(w);
-            _actions.SetBounds(0, Theme.S(52), w, actionsHeight);
-            var top = Theme.S(52) + actionsHeight + Theme.S(10);
-            _preview.SetBounds(0, top, w, h - top);
-            // The styles float inside the preview, on its left; the speedometer is drawn beside them.
             var inset = Theme.S(12);
-            _galleryBox.SetBounds(inset, inset, galleryWidth, Math.Max(Theme.S(120), h - top - inset * 2));
-            _preview.LeftInset = galleryWidth + inset;
-            // Arranging, over the preview's top right; the speedometer is drawn under the buttons.
-            var right = w - inset;
+            var right = _preview.Width - inset;
             var tallest = 0;
             foreach (var b in new[] { _arrange, _reset })
             {
-                if (b == _reset && _resetShown != true) continue;
+                if (b == _reset ? _resetShown != true : _shown.light != null) continue;
                 var bw = Sizing.WidthOf(b);
                 var bh = Sizing.HeightFor(b, bw);
                 right -= bw;
@@ -475,20 +530,8 @@ namespace ForzaPaddock.App.Ui
                 right -= Theme.S(8);
                 tallest = Math.Max(tallest, bh);
             }
-            _preview.TopInset = Math.Max(0, inset + tallest - Theme.S(12));
-        }
-
-        protected override void OnBackColorChanged(EventArgs e)
-        {
-            base.OnBackColorChanged(e);
-            foreach (Control c in Controls)
-                if (!(c is SpeedoPreview) && !(c is FloatBox)) c.BackColor = BackColor;
-            _props.BackColor = BackColor;
-        }
-
-        protected override void OnPaint(PaintEventArgs e)
-        {
-            using (var b = new SolidBrush(BackColor)) e.Graphics.FillRectangle(b, ClientRectangle);
+            // Only while arranging: a piece under a button could not be taken.
+            _preview.TopInset = _preview.Arranging ? Math.Max(0, inset + tallest - Theme.S(12)) : 0;
         }
 
         // ---- The gallery ----
@@ -496,24 +539,40 @@ namespace ForzaPaddock.App.Ui
         private void BuildGallery()
         {
             _tiles.Clear();
-            _gallery.Content.Clear();
-            _gallery.Content.Gap = Theme.S(10);
-            _gallery.Content.Padding = new Padding(0, 0, Theme.S(8), Theme.S(8));
-            _gallery.Content.Add(new TextBlock(T.Get("speedo.gallery.styles").ToUpper(T.Culture), Theme.Eyebrow, Theme.Muted));
-            foreach (var d in SpeedoStyles.BuiltIn) AddTile(d);
-            _gallery.Content.Add(new TextBlock(T.Get("speedo.gallery.mine").ToUpper(T.Culture), Theme.Eyebrow, Theme.Muted));
-            if (_app.Speedo.Mine.Count == 0) _gallery.Content.Add(new TextBlock(T.Get("speedo.gallery.none"), Theme.Body(8.75f), Theme.Faint));
-            foreach (var d in _app.Speedo.Mine) AddTile(d);
-            // Files: a design from someone else in, the one shown out.
-            _gallery.Content.Add(new Row()).Add(new PillButton(T.Get("speedo.import"), PillKind.Secondary, Theme.Glyph.Folder, (s, e) => Import()), fill: true);
-            _gallery.Content.Add(new Row()).Add(new PillButton(T.Get("speedo.export"), PillKind.Secondary, Theme.Glyph.Open, (s, e) => Export()), fill: true);
-            _gallery.PerformLayout();
+            var wasOpen = _others?.Open == true;
+            _gallery.Clear();
+            // Those of light only where they can be drawn, and in the owner's edition only (Edition.LightSpeedos).
+            // Since beta 6 (2026-12-21) the other editions offer model 2 among them (Edition.LightModel).
+            if (SkiaHost.Ready && SpeedoStyles.BuiltIn.Any(d => d.light != null && Speedo.SpeedoStore.Offered(d)))
+                AddTiles(T.Get("speedo.gallery.light"), SpeedoStyles.BuiltIn.Where(d => d.light != null && Speedo.SpeedoStore.Offered(d)));
+            if (_app.Speedo.Mine.Count > 0) AddTiles(T.Get("speedo.gallery.mine"), _app.Speedo.Mine);
+            var others = SpeedoStyles.BuiltIn.Where(d => d.light == null).ToList();
+            var open = wasOpen || _othersOpen || others.Contains(_shown) || !SkiaHost.Ready;
+            var header = _gallery.Add(new SectionHeader(_gallery, T.Format("speedo.gallery.others", others.Count.ToString(CultureInfo.InvariantCulture)), open));
+            _others = header;
+            var grid = new CardGrid { MinWidth = Theme.S(140), Gap = Theme.S(12) };
+            foreach (var d in others) AddTile(grid, d);
+            header.Add(grid);
+            header.Toggled += (s, e) =>
+            {
+                _othersOpen = header.Open;
+                Sizing.Relayout(_gallery);
+            };
+            Sizing.Relayout(_gallery);
             RefreshInUse();
         }
 
-        private void AddTile(SpeedoDesign d)
+        private void AddTiles(string title, IEnumerable<SpeedoDesign> designs)
         {
-            var tile = _gallery.Content.Add(new DesignTile(d, _app.Speedo));
+            _gallery.Add(Parts.Label(title));
+            var grid = new CardGrid { MinWidth = Theme.S(140), Gap = Theme.S(12) };
+            foreach (var d in designs) AddTile(grid, d);
+            _gallery.Add(grid);
+        }
+
+        private void AddTile(CardGrid grid, SpeedoDesign d)
+        {
+            var tile = grid.Add(new DesignTile(d, _app.Speedo));
             tile.Click += (s, e) => Select(d, rebuild: false);
             _tiles.Add(tile);
         }
@@ -538,8 +597,6 @@ namespace ForzaPaddock.App.Ui
             if (rebuild) BuildGallery();
             Load(d);
             RefreshInUse();
-            var tile = _tiles.Find(t => ReferenceEquals(t.Design, d));
-            if (tile != null) _gallery.ScrollControlIntoView(tile);
         }
 
         private void Use()
@@ -599,17 +656,33 @@ namespace ForzaPaddock.App.Ui
         {
             _loading = true;
             _preview.Design = d;
-            _title.Text = Shown(d);
+            _models.Refresh(Shown(d));
             RefreshStatus(keepMessage: false);
             _name.Box.Text = Shown(d);
             _name.Box.ReadOnly = d.BuiltIn;
             foreach (var load in _loaders) load(d);
             foreach (var (row, applies) in _conditional) row.Enabled = applies(d);
+            ShowSettings(d);
             _delete.Enabled = !d.BuiltIn;
             _loading = false;
             _preview.Forget();
             RefreshArrange();
             _preview.Invalidate();
+        }
+
+        /// <summary>The settings that go with the design: those of light have their own.</summary>
+        private void ShowSettings(SpeedoDesign d)
+        {
+            if (d.light != null)
+            {
+                _preview.Arranging = false;
+                if (SkiaHost.Ready) _light.Load(d.light);
+            }
+            Show(_lightProps, d.light != null && SkiaHost.Ready);
+            Show(_props, d.light == null);
+            _arrange.Visible = d.light == null;
+            PlaceButtons();
+            Sizing.Relayout(this);
         }
 
         /// <summary>
@@ -645,7 +718,7 @@ namespace ForzaPaddock.App.Ui
             _arrangeLook = arranging;
             _resetShown = show;
             _reset.Visible = show;
-            PerformLayout();
+            PlaceButtons();
             _preview.Invalidate();
         }
 
@@ -713,9 +786,12 @@ namespace ForzaPaddock.App.Ui
                 d = _app.Speedo.CopyAsMine(d);
                 if (useHere) _app.Speedo.Use(_slot, d);
                 _shown = d;
+                // The pictures grow by the copy's: the setting under the hand stays where it is.
+                var above = _gallery.Height;
                 BuildGallery();
+                Keep(_gallery.Height - above);
                 _loading = true;
-                _title.Text = d.name;
+                _models.Refresh(d.name);
                 _name.Box.Text = d.name;
                 _name.Box.ReadOnly = false;
                 _delete.Enabled = true;
@@ -725,7 +801,10 @@ namespace ForzaPaddock.App.Ui
             }
             change(d);
             d.Clean();
+            // The settings go on with the copy; after the change, which they had to tell first.
+            if (copy && d.light != null && SkiaHost.Ready) _light.Load(d.light);
             foreach (var (row, applies) in _conditional) row.Enabled = applies(d);
+            foreach (var end in _ends) end(d);
             if (_unsaved != null && !ReferenceEquals(_unsaved, d)) SaveNow();
             _unsaved = d;
             _saveTimer.Stop();
@@ -736,22 +815,22 @@ namespace ForzaPaddock.App.Ui
             _preview.Invalidate();
         }
 
+        /// <summary>Scrolls the page by what came in above the setting being changed.</summary>
+        private void Keep(int more)
+        {
+            if (more == 0) return;
+            for (Control? c = Parent; c != null; c = c.Parent)
+                if (c is Page page)
+                {
+                    var at = -page.AutoScrollPosition.Y;
+                    if (at > 0) page.AutoScrollPosition = new Point(0, Math.Max(0, at + more));
+                    return;
+                }
+        }
+
         private void BuildEditor()
         {
-            var stack = _props.Content;
-            stack.Padding = new Padding(0, 0, Theme.S(10), Theme.S(12));
-            stack.Gap = Theme.S(2);
-
-            var general = Section(T.Get("speedo.section.general"), open: true);
-            general.Add(new TextBlock(T.Get("speedo.name"), Theme.Body(9f), Theme.Text));
-            general.Add(_name);
-            _name.Box.Leave += (s, e) => Rename();
-            _name.Box.KeyDown += (s, e) =>
-            {
-                if (e.KeyCode != Keys.Enter) return;
-                e.SuppressKeyPress = true;
-                Rename();
-            };
+            var general = Section(T.Get("speedo.section.general"));
             var themes = general.Add(new ChoiceRow(T.Get("speedo.theme"), SpeedoTheme.All.Select(t => (t.Name, ThemeName(t.Name))), T.Get("speedo.theme.pick")));
             themes.ValueChanged += (s, e) =>
             {
@@ -761,21 +840,21 @@ namespace ForzaPaddock.App.Ui
                 Reload();
                 themes.SetQuietly("");
             };
-            Choice(general, "speedo.layout", Options<SpeedoLayout>("layout"), d => d.layout, (d, v) => d.layout = v);
+            Choice(general, "speedo.layout", Options<SpeedoLayout>("layout").Where(o => o.Item1 != nameof(SpeedoLayout.Light)), d => d.layout, (d, v) => d.layout = v);
 
-            var gauge = Section(T.Get("speedo.section.gauge"), open: false);
+            var gauge = Section(T.Get("speedo.section.gauge"));
             Choice(gauge, "speedo.fill", Options<SpeedoFill>("fill"), d => d.fill, (d, v) => d.fill = v);
             Slider(gauge, "speedo.segments", 4, 120, 1, d => d.segments, (d, v) => d.segments = (int)v, Whole, d => d.Fill != SpeedoFill.Smooth);
             Slider(gauge, "speedo.thickness", 1, 60, 1, d => d.thickness, (d, v) => d.thickness = v, Whole);
-            Slider(gauge, "speedo.start", 0, 359, 1, d => d.startAngle, (d, v) => d.startAngle = v, Degrees, d => d.IsRound);
-            Slider(gauge, "speedo.sweep", 60, 340, 1, d => d.sweepAngle, (d, v) => d.sweepAngle = v, Degrees, d => d.IsRound);
+            Slider(gauge, "speedo.start", 0, 359, 1, d => d.startAngle, (d, v) => d.startAngle = v, Degrees, d => d.HasArc);
+            Slider(gauge, "speedo.sweep", 60, 340, 1, d => d.sweepAngle, (d, v) => d.sweepAngle = v, Degrees, d => d.HasArc);
             Choice(gauge, "speedo.needle", Options<SpeedoNeedle>("needle"), d => d.needle, (d, v) => d.needle = v, d => d.HasDial);
             Check(gauge, "speedo.ticks", d => d.ticks, (d, v) => d.ticks = v, d => d.HasDial);
-            Check(gauge, "speedo.tickNumbers", d => d.tickNumbers, (d, v) => d.tickNumbers = v, d => d.HasDial);
+            Check(gauge, "speedo.tickNumbers", d => d.tickNumbers, (d, v) => d.tickNumbers = v, d => d.HasScaleNumbers);
             Slider(gauge, "speedo.minorTicks", 0, 9, 1, d => d.minorTicks, (d, v) => d.minorTicks = (int)v, Whole, d => d.IsRound && d.ticks);
             Check(gauge, "speedo.gradient", d => d.gradient, (d, v) => d.gradient = v);
 
-            var colours = Section(T.Get("speedo.section.colours"), open: false);
+            var colours = Section(T.Get("speedo.section.colours"));
             Colour(colours, "speedo.colour.background", d => d.background, (d, v) => d.background = SpeedoColour.WithAlpha(v, SpeedoColour.Alpha(d.background)));
             Slider(colours, "speedo.colour.opacity", 0, 100, 1, d => SpeedoColour.Alpha(d.background) / 2.55f, (d, v) => d.background = SpeedoColour.WithAlpha(d.background, (int)Math.Round(v * 2.55f)), Percent);
             Colour(colours, "speedo.colour.frame", d => d.frameColour, (d, v) => d.frameColour = v);
@@ -788,7 +867,7 @@ namespace ForzaPaddock.App.Ui
             Colour(colours, "speedo.colour.dim", d => d.dimColour, (d, v) => d.dimColour = v);
             Colour(colours, "speedo.colour.accent", d => d.accentColour, (d, v) => d.accentColour = v);
 
-            var motion = Section(T.Get("speedo.section.motion"), open: false);
+            var motion = Section(T.Get("speedo.section.motion"));
             Slider(motion, "speedo.glow", 0, 100, 1, d => d.glow * 100f, (d, v) => d.glow = v / 100f, Percent);
             Check(motion, "speedo.glowFollowsRpm", d => d.glowFollowsRpm, (d, v) => d.glowFollowsRpm = v, d => d.glow > 0f);
             Check(motion, "speedo.redlinePulse", d => d.redlinePulse, (d, v) => d.redlinePulse = v);
@@ -796,16 +875,16 @@ namespace ForzaPaddock.App.Ui
             Check(motion, "speedo.gearPop", d => d.gearPop, (d, v) => d.gearPop = v);
             Slider(motion, "speedo.smoothing", 0, 95, 1, d => d.smoothing * 100f, (d, v) => d.smoothing = v / 100f, Percent);
 
-            var frame = Section(T.Get("speedo.section.frame"), open: false);
+            var frame = Section(T.Get("speedo.section.frame"));
             Choice(frame, "speedo.frame", Options<SpeedoFrame>("frame"), d => d.frame, (d, v) => d.frame = v);
             Check(frame, "speedo.plate", d => d.plate, (d, v) => d.plate = v);
             Slider(frame, "speedo.corners", 0, 40, 1, d => d.cornerRadius, (d, v) => d.cornerRadius = v, Whole);
             Choice(frame, "speedo.font", Options<SpeedoFont>("font"), d => d.font, (d, v) => d.font = v);
             Check(frame, "speedo.italic", d => d.italic, (d, v) => d.italic = v);
-            Slider(frame, "speedo.speedSize", 40, 250, 5, d => d.speedSize * 100f, (d, v) => d.speedSize = v / 100f, Percent);
-            Slider(frame, "speedo.gearSize", 40, 250, 5, d => d.gearSize * 100f, (d, v) => d.gearSize = v / 100f, Percent);
+            Slider(frame, "speedo.speedSize", 40, 250, 5, d => d.speedSize * 100f, (d, v) => d.speedSize = v / 100f, Percent, to: d => d.SpeedSizeTo * 100f);
+            Slider(frame, "speedo.gearSize", 40, 250, 5, d => d.gearSize * 100f, (d, v) => d.gearSize = v / 100f, Percent, to: d => d.GearSizeTo * 100f);
 
-            var shows = Section(T.Get("speedo.section.shows"), open: true);
+            var shows = Section(T.Get("speedo.section.shows"));
             Check(shows, "speedo.showSpeed", d => d.showSpeed, (d, v) => d.showSpeed = v);
             Check(shows, "speedo.showUnit", d => d.showUnit, (d, v) => d.showUnit = v, d => d.showSpeed);
             Check(shows, "speedo.showGear", d => d.showGear, (d, v) => d.showGear = v);
@@ -828,7 +907,7 @@ namespace ForzaPaddock.App.Ui
 
             // Legacy's extras (the owner's request of 2026-12-07): each piece on its own; for every model since 2026-12-15 (the
             // owner: "Deixar o \"legacy extras\" disponível pra qualquer velocimetro").
-            var legacy = Section(T.Get("speedo.section.legacy"), open: false);
+            var legacy = Section(T.Get("speedo.section.legacy"));
             Choice(legacy, "speedo.lightShape", Options<SpeedoLightShape>("lightShape"), d => d.lightShape, (d, v) => d.lightShape = v, d => d.showShiftLights);
             // Through SetDial: the pieces the player moved go with the model as it makes room for the dials.
             Choice(legacy, "speedo.dialTop", Options<SpeedoSatellite>("dial"), d => d.dialTop, (d, v) => d.SetDial(SpeedoPart.DialTop, Dial(v)));
@@ -856,28 +935,34 @@ namespace ForzaPaddock.App.Ui
                 _name.Box.Text = _shown.name;
                 return;
             }
-            _title.Text = _shown.name;
+            _models.Refresh(_shown.name);
             RefreshStatus(keepMessage: false);
             _tiles.Find(t => ReferenceEquals(t.Design, _shown))?.Stale();
         }
 
-        private SectionHeader Section(string title, bool open)
-        {
-            var header = _props.Content.Add(new SectionHeader(_props.Content, title, open));
-            header.Toggled += (s, e) => _props.PerformLayout();
-            return header;
-        }
+        private Card Section(string title) => _props.Add(new Card("", title) { Gap = Theme.S(2) });
 
-        private void Slider(SectionHeader section, string key, float min, float max, float step, Func<SpeedoDesign, float> get, Action<SpeedoDesign, float> set,
-                            Func<float, string> format, Func<SpeedoDesign, bool>? applies = null)
+        private void Slider(Card section, string key, float min, float max, float step, Func<SpeedoDesign, float> get, Action<SpeedoDesign, float> set,
+                            Func<float, string> format, Func<SpeedoDesign, bool>? applies = null, Func<SpeedoDesign, float>? to = null)
         {
             var row = section.Add(new SliderRow(T.Get(key), min, max, step, format) { Help = T.Help(key) });
             row.ValueChanged += (s, e) => Edit(d => set(d, row.Value));
-            _loaders.Add(d => row.SetQuietly(get(d)));
+            if (to != null)
+            {
+                // Where the layout stops drawing it bigger. The design keeps a larger size, for another layout.
+                void End(SpeedoDesign d)
+                {
+                    row.SetMax(to(d));
+                    row.SetQuietly(get(d));
+                }
+                _loaders.Add(End);
+                _ends.Add(End);
+            }
+            else _loaders.Add(d => row.SetQuietly(get(d)));
             if (applies != null) _conditional.Add((row, applies));
         }
 
-        private void Check(SectionHeader section, string key, Func<SpeedoDesign, bool> get, Action<SpeedoDesign, bool> set, Func<SpeedoDesign, bool>? applies = null)
+        private void Check(Card section, string key, Func<SpeedoDesign, bool> get, Action<SpeedoDesign, bool> set, Func<SpeedoDesign, bool>? applies = null)
         {
             var row = section.Add(new CheckRow(T.Get(key)) { Help = T.Help(key) });
             row.CheckedChanged += (s, e) => Edit(d => set(d, row.Checked));
@@ -885,7 +970,7 @@ namespace ForzaPaddock.App.Ui
             if (applies != null) _conditional.Add((row, applies));
         }
 
-        private void Choice(SectionHeader section, string key, IEnumerable<(string, string)> options, Func<SpeedoDesign, string> get, Action<SpeedoDesign, string> set,
+        private void Choice(Card section, string key, IEnumerable<(string, string)> options, Func<SpeedoDesign, string> get, Action<SpeedoDesign, string> set,
                             Func<SpeedoDesign, bool>? applies = null)
         {
             var row = section.Add(new ChoiceRow(T.Get(key), options) { Help = T.Help(key) });
@@ -899,7 +984,7 @@ namespace ForzaPaddock.App.Ui
             if (applies != null) _conditional.Add((row, applies));
         }
 
-        private void Colour(SectionHeader section, string key, Func<SpeedoDesign, string> get, Action<SpeedoDesign, string> set)
+        private void Colour(Card section, string key, Func<SpeedoDesign, string> get, Action<SpeedoDesign, string> set)
         {
             var row = section.Add(new ColourRow(T.Get(key)) { Help = T.Help(key) });
             row.ColourChanged += (s, e) => Edit(d => set(d, SpeedoColour.Text(unchecked((uint)row.Colour.ToArgb()))));
@@ -1000,25 +1085,30 @@ namespace ForzaPaddock.App.Ui
         {
             var g = e.Graphics;
             Theme.Smooth(g);
-            using (var b = new SolidBrush(BackColor)) g.FillRectangle(b, ClientRectangle);
+            CardGround.Paint(g, this);
             var pictureHeight = (int)(Width * 0.72f);
+            var frame = new RectangleF(1f, 1f, Width - 2f, pictureHeight - 2f);
             if (_picture == null && Width > 4 && pictureHeight > 4)
-            {
-                _picture = new Bitmap(Width, pictureHeight);
-                using (var pg = Graphics.FromImage(_picture))
+                using (var whole = new Bitmap(Width, pictureHeight, System.Drawing.Imaging.PixelFormat.Format32bppPArgb))
                 {
-                    var area = new RectangleF(0, 0, Width, pictureHeight);
-                    SpeedoPainter.Backdrop(pg, area);
-                    SpeedoPainter.Paint(pg, RectangleF.Inflate(area, -Theme.Sf(8), -Theme.Sf(8)), Design, SpeedoDemo.Still(), 0.0, _store.Units);
+                    using (var pg = Graphics.FromImage(whole))
+                    {
+                        var area = new RectangleF(0, 0, Width, pictureHeight);
+                        // Those of light on a road at night, which shows what they are.
+                        var road = pictureHeight * 2.2f * StageLayout.ScreenShape;
+                        if (Design.light == null || !LightPainter.Scene(pg, new Rectangle(0, 0, Width, pictureHeight), new RectangleF((Width - road) / 2f, -pictureHeight * 0.9f, road, pictureHeight * 2.2f), "noite"))
+                            SpeedoPainter.Backdrop(pg, area);
+                        SpeedoPainter.Paint(pg, RectangleF.Inflate(area, -Theme.Sf(8), -Theme.Sf(8)), Design, SpeedoDemo.Still(), 0.0, _store.Units,
+                                            light: Design.light == null ? null : LightDemo.Snap("subindo"));
+                    }
+                    _picture = Theme.Rounded(whole, frame, Theme.FieldCorner);
                 }
-            }
-            if (_picture != null) g.DrawImage(_picture, 0, 0);
-            var border = _selected ? Theme.Accent : _hover ? Theme.Muted : Theme.Border;
-            using (var p = new Pen(border, _selected ? Theme.Sf(2) : 1f)) g.DrawRectangle(p, 0.5f + (_selected ? 0.5f : 0f), 0.5f + (_selected ? 0.5f : 0f), Width - 1.5f - (_selected ? 1f : 0f), pictureHeight - 1.5f);
+            if (_picture != null) Theme.Copy(g, _picture, 0, 0);
+            Theme.Line(g, frame, Theme.FieldCorner, _selected ? Theme.Accent : _hover ? Theme.Muted : Theme.Border, _selected ? Theme.Sf(2) : 1f);
             if (_inUse)
             {
                 var chip = new Rectangle(Theme.S(6), Theme.S(6), Theme.S(54), Theme.S(18));
-                using (var b = new SolidBrush(Theme.Accent)) g.FillRectangle(b, chip);
+                Theme.Fill(g, chip, Theme.PillCorner, Theme.Accent);
                 TextRenderer.DrawText(g, T.Get("speedo.inUseShort").ToUpper(T.Culture), Theme.Eyebrow, chip, Theme.OnAccent, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
             }
             TextRenderer.DrawText(g, Workbench.Shown(Design), Theme.Body(9f), new Rectangle(0, pictureHeight + Theme.S(4), Width, Theme.S(20)),
@@ -1085,8 +1175,94 @@ namespace ForzaPaddock.App.Ui
         /// <summary>The speedometer whose opacity the preview shows (2026-12-13: more than one).</summary>
         public BoxKind Kind { get; set; } = BoxKind.Speedometer;
 
-        /// <summary>Pixels on the left covered by the floating styles box: the speedometer is drawn right of them.</summary>
-        public int LeftInset { get; set; }
+        private const int LeftInset = 0;
+
+        // The same main delta as the boxes over the game (DeltaMainRule, 2026-12-21 sweep T1/T8).
+        private readonly LightFeed _feed = new LightFeed { Main = s => ForzaPaddock.Core.Delta.DeltaMainRule.Of(BoxPainter.DeltaLook).Pick(s)?.Gap };
+        private readonly LightShelf _shelf = new LightShelf();
+        private LightDemo.Drive? _drive;
+        private LightState? _last;
+        private double _demo;
+        private double _clock = double.NaN;
+        private bool _paused;
+        private float _held = float.NaN;
+        private int _told;
+        private bool _inGame;
+        private LightMode _mode = LightMode.Road;
+        private string _car = LightDemo.Cars[0].Key;
+        private string _scene = "noite";
+        private Bitmap? _road;
+        private (Size, RectangleF, string) _roadOf;
+
+        /// <summary>Seen where it is on the game's screen, and not near.</summary>
+        public bool InGame
+        {
+            get => _inGame;
+            set
+            {
+                _inGame = value;
+                Invalidate();
+            }
+        }
+
+        /// <summary>The situation whose look shows (free roam, road race, dirt race).</summary>
+        public LightMode Mode
+        {
+            get => _mode;
+            set
+            {
+                _mode = value;
+                if (_drive != null) _drive.Mode = value;
+                _last = null;
+                Invalidate();
+            }
+        }
+
+        /// <summary>The made-up car (a key of <see cref="LightDemo.Cars"/>).</summary>
+        public string Car
+        {
+            get => _car;
+            set
+            {
+                _car = value;
+                _drive = null;
+                _last = null;
+                Invalidate();
+            }
+        }
+
+        /// <summary>The road behind it (a key of the scenes).</summary>
+        public string Scene
+        {
+            get => _scene;
+            set
+            {
+                _scene = value;
+                Invalidate();
+            }
+        }
+
+        /// <summary>Stopped at a moment of the made-up drive, also when the game is being played.</summary>
+        public bool Paused
+        {
+            get => _paused;
+            set
+            {
+                _paused = value;
+                _held = float.NaN;
+                Invalidate();
+            }
+        }
+
+        /// <summary>The engine held at a share of its scale, while paused.</summary>
+        public void Hold(float share)
+        {
+            _held = share;
+            Invalidate();
+        }
+
+        /// <summary>The engine's speed now as a share of its scale, some times a second while it moves by itself.</summary>
+        public event Action<float>? RpmShown;
 
         /// <summary>Pixels at the top kept for the buttons over the preview.</summary>
         public int TopInset { get; set; }
@@ -1160,29 +1336,108 @@ namespace ForzaPaddock.App.Ui
             _boxes.Clear();
             _tray.Clear();
             if (Design == null) return;
+            var light = Design.light != null && SkiaHost.Ready;
             var frame = _app.Live();
-            var time = FixedTime ?? _animator.Time;
-            var target = frame.Driving && !_app.IsPreview ? frame.Speedo : SpeedoDemo.At(time);
+            var live = frame.Driving && !_app.IsPreview && !_paused;
+            var now = _animator.Time;
+            var dt = double.IsNaN(_clock) ? 0 : Math.Min(0.1, now - _clock);
+            _clock = now;
+            if (!_paused) _demo += dt;
+            var time = FixedTime ?? _demo;
+            var target = live ? frame.Speedo : SpeedoDemo.At(time);
+            if (!live && !float.IsNaN(_held))
+            {
+                target = target.Clone();
+                var rpm = _held * target.MaxRpm;
+                target.Speed *= rpm / Math.Max(1f, target.Rpm);
+                target.Rpm = rpm;
+                target.EngineRpm = float.NaN;
+            }
             var shown = FixedTime.HasValue ? target : _animator.Step(target, Design.smoothing);
+            LightState? state = null;
+            if (light)
+            {
+                if (live) state = _feed.Read(frame, shown, now, _app.Speedo.Units.ForLight, _app.Hub.GhostKind);
+                else if (FixedTime.HasValue) state = LightDemo.Snap("subindo", _car, _mode);
+                else
+                {
+                    _drive ??= new LightDemo.Drive(_car, _mode);
+                    if (!_paused || _last == null) _last = _drive.Step(dt).Clone();
+                    state = float.IsNaN(_held) ? _last : _drive.Held(_last, _held);
+                }
+                // Each situation set apart: the one being set shows, whatever the car is doing.
+                if (live && Design.light!.separate) state.Mode = _mode;
+            }
+            if (!_paused && ++_told % 6 == 0) RpmShown?.Invoke(state != null ? (float)(state.Rpm / state.MaxRpm) : shown.RpmShare);
             // The hint along the bottom (on more lines when narrow), and while arranging the tray over it.
-            var hint = _arranging ? T.Get("speedo.arrange.hint") : frame.Driving && !_app.IsPreview ? T.Get("speedo.preview.live") : T.Get("speedo.preview.demo");
+            var hint = _arranging ? T.Get("speedo.arrange.hint") : live ? T.Get("speedo.preview.live") : T.Get("speedo.preview.demo");
             var hintFont = Theme.Body(8.5f);
             const TextFormatFlags hintFlags = TextFormatFlags.Right | TextFormatFlags.WordBreak | TextFormatFlags.NoPadding;
             var hintWidth = Math.Max(Theme.S(60), Width - LeftInset - Theme.S(24));
             var hintHeight = Math.Max(Theme.S(20), TextRenderer.MeasureText(hint, hintFont, new Size(hintWidth, int.MaxValue), hintFlags).Height);
             var hintBox = new Rectangle(LeftInset + Theme.S(12), Height - Theme.S(6) - hintHeight, hintWidth, hintHeight);
             var bottom = _arranging ? LayTray(hintBox.Top - Theme.S(8)) : Height;
-            var room = new RectangleF(LeftInset, TopInset, Math.Max(Theme.Sf(120), Width - LeftInset), Math.Max(Theme.Sf(80), bottom - TopInset));
-            var inner = RectangleF.Inflate(room, -Theme.Sf(24), -Theme.Sf(24));
+            RectangleF inner;
+            if (_arranging)
+            {
+                var room = new RectangleF(LeftInset, TopInset, Math.Max(Theme.Sf(120), Width - LeftInset), Math.Max(Theme.Sf(80), bottom - TopInset));
+                inner = RectangleF.Inflate(room, -Theme.Sf(24), -Theme.Sf(24));
+            }
+            else
+            {
+                var (centre, share) = Place(light);
+                RectangleF whole;
+                (inner, whole) = StageLayout.Of(new SizeF(Width, Height), centre, share, Design.Aspect, _inGame, 0f);
+                // To the pixel, as over the game.
+                inner = new RectangleF((float)Math.Round(inner.X), (float)Math.Round(inner.Y), (float)Math.Round(inner.Width), (float)Math.Round(inner.Height));
+                PaintRoad(g, whole);
+            }
             // At the speedometer's own opacity, with its background picture (2026-12-14); neither while arranging: the
             // pieces must read clearly.
             var style = _app.Settings.Boxes ?? BoxStyle.Standard();
             var opacity = _arranging ? 1f : style.BoxOpacityOf(Kind);
             var picture = _arranging ? null : style.PictureShown(Kind);
-            BoxBackground.PaintFaded(g, inner, opacity, (pg, r) => SpeedoPainter.Paint(pg, r, Design, shown, time, _app.Speedo.Units, _arranging ? _boxes : null, picture: picture));
+            BoxBackground.PaintFaded(g, inner, opacity, (pg, r) => SpeedoPainter.Paint(pg, r, Design, shown, time, _app.Speedo.Units, _arranging ? _boxes : null, picture: picture, light: state, shelf: _shelf));
             _frame = SpeedoPainter.Frame(inner, Design);
             if (_arranging) PaintArranging(g);
-            TextRenderer.DrawText(g, hint, hintFont, hintBox, Color.FromArgb(200, 255, 255, 255), hintFlags);
+            // On any sky or snow, the hint keeps its own shade behind it.
+            var ink = TextRenderer.MeasureText(hint, hintFont, new Size(hintWidth, int.MaxValue), hintFlags);
+            Theme.Smooth(g);
+            Theme.Fill(g, new RectangleF(hintBox.Right - ink.Width - Theme.Sf(8), hintBox.Top - Theme.Sf(2), ink.Width + Theme.Sf(16), hintBox.Height + Theme.Sf(4)), Theme.Sf(8), Color.FromArgb(120, 0, 0, 0));
+            TextRenderer.DrawText(g, hint, hintFont, hintBox, Color.FromArgb(235, 235, 235), hintFlags);
+            // The corners, as the cards'.
+            using (var corners = Theme.Round(new RectangleF(0f, 0f, Width, Height), Theme.CardCorner))
+            {
+                corners.AddRectangle(new RectangleF(-1f, -1f, Width + 2f, Height + 2f));
+                using (var b = new SolidBrush(Parent?.BackColor ?? Theme.Bg)) g.FillPath(b, corners);
+            }
+        }
+
+        /// <summary>Where the speedometer is on the game's screen: its box's place in the setup, else where its model goes.</summary>
+        private (PointF centre, float width) Place(bool light)
+        {
+            var aspect = Design!.Aspect * StageLayout.ScreenShape;
+            var box = _app.Setup.Find(Kind);
+            if (box != null && !_app.IsPreview) return (new PointF((float)(box.X + box.Width / 2), (float)(box.Y + box.Width * aspect / 2)), (float)box.Width);
+            if (!light || !SkiaHost.Ready) return (new PointF(0.86f, 0.76f), 0.2f);
+            var p = LightModel.Of(Design.light!.model).Place;
+            return (new PointF((float)(Design.light.For(_mode).mirror ? 1 - p.x : p.x), (float)p.y), (float)p.w);
+        }
+
+        /// <summary>The road behind it, kept: drawn again only for another size, place or scenery.</summary>
+        private void PaintRoad(Graphics g, RectangleF whole)
+        {
+            var key = (Size, whole, _scene);
+            if (_road == null || !key.Equals(_roadOf))
+            {
+                var picture = new Bitmap(Math.Max(1, Width), Math.Max(1, Height), System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
+                using (var rg = Graphics.FromImage(picture))
+                    if (!LightPainter.Scene(rg, new Rectangle(0, 0, picture.Width, picture.Height), whole, _scene)) SpeedoPainter.Backdrop(rg, new RectangleF(0f, 0f, picture.Width, picture.Height));
+                _road?.Dispose();
+                _road = picture;
+                _roadOf = key;
+            }
+            Theme.Copy(g, _road, 0, 0);
         }
 
         /// <summary>
@@ -1573,53 +1828,13 @@ namespace ForzaPaddock.App.Ui
 
         protected override void Dispose(bool disposing)
         {
-            if (disposing) _timer.Dispose();
+            if (disposing)
+            {
+                _timer.Dispose();
+                _shelf.Dispose();
+                _road?.Dispose();
+            }
             base.Dispose(disposing);
-        }
-    }
-    /// <summary>
-    /// A box with rounded corners floating over another control (the speedometer's styles over its
-    /// preview): it holds a scrolling list with a margin, on the app's raised surface with a thin border.
-    /// </summary>
-    internal sealed class FloatBox : Control
-    {
-        private readonly ScrollStack _inner;
-
-        public FloatBox(ScrollStack inner)
-        {
-            SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
-            _inner = inner;
-            BackColor = Theme.Surface;
-            _inner.BackColor = Theme.Surface;
-            Controls.Add(_inner);
-        }
-
-        private int Radius => Theme.S(10);
-
-        protected override void OnLayout(LayoutEventArgs levent)
-        {
-            var pad = Theme.S(10);
-            _inner.SetBounds(pad, pad, Math.Max(1, Width - pad - Theme.S(4)), Math.Max(1, Height - pad * 2));
-            base.OnLayout(levent);
-        }
-
-        protected override void OnSizeChanged(EventArgs e)
-        {
-            base.OnSizeChanged(e);
-            // The corners are cut off, so the preview shows around them.
-            var old = Region;
-            using (var path = Theme.Round(new RectangleF(0, 0, Width, Height), Radius)) Region = new Region(path);
-            old?.Dispose();
-        }
-
-        protected override void OnPaint(PaintEventArgs e)
-        {
-            var g = e.Graphics;
-            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-            using (var b = new SolidBrush(BackColor)) g.FillRectangle(b, ClientRectangle);
-            using (var path = Theme.Round(new RectangleF(0.5f, 0.5f, Width - 1.5f, Height - 1.5f), Radius - 0.5f))
-            using (var pen = new Pen(Theme.BorderStrong, 1f))
-                g.DrawPath(pen, path);
         }
     }
 }

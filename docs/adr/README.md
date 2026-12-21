@@ -45,6 +45,8 @@ Eles explicam o *porquê* do projeto ser como é. Ver [ADR-0001](0001-registrar-
 | [0036](0036-aba-de-treino-com-avisos-em-audio.md) | Aba de treino com avisos em áudio, dicas da pista e recordes | Aceita (o que está marcado como sugestão segue como sugestão); etapa 0 construída em 2026-12-13, não vista no jogo |
 | [0037](0037-espelho-das-tabelas-das-fontes.md) | Espelho traduzido de cada tabela que entra no site | Aceita |
 | [0038](0038-vibracao-no-tablet-durante-o-streaming.md) | Vibração completa do controle no tablet durante o streaming, por um app Android pequeno | Aceita (escopo (a), só o app de vibração; o que é sugestão segue como sugestão) |
+| [0039](0039-escorregamento-aviso-e-perda.md) | Separar o aviso da perda nas vibrações de escorregamento do Xbox e do tablet | Proposta (em teste desde 2026-12-17; o DualSense não muda; perguntas E1 a E6 em aberto) |
+| [0040](0040-velocimetros-de-luz-com-skia.md) | Velocímetros de luz desenhados com a Skia | Aceita |
 
 ## Como escrever um novo ADR
 

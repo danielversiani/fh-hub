@@ -31,9 +31,16 @@ namespace ForzaPaddock.App.Speedo
         /// <summary>Raised when the design in use, a design or the units change.</summary>
         public event Action? Changed;
 
-        public IReadOnlyList<SpeedoDesign> Mine => _mine;
+        /// <summary>
+        /// The player's designs this app offers: without the speedometers of light (<see cref="Edition.LightSpeedos"/>) those
+        /// made of light are left out, but their files stay as they are.
+        /// </summary>
+        public IReadOnlyList<SpeedoDesign> Mine => Edition.LightSpeedos ? _mine : _mine.Where(Offered).ToList();
 
-        public IEnumerable<SpeedoDesign> All => SpeedoStyles.BuiltIn.Concat(_mine);
+        public IEnumerable<SpeedoDesign> All => SpeedoStyles.BuiltIn.Concat(_mine).Where(Offered);
+
+        /// <summary>Whether this app offers a design: every one, but those made of light only where they are (<see cref="Edition.LightSpeedos"/>).</summary>
+        public static bool Offered(SpeedoDesign d) => !SpeedoSlots.IsLight(d) || Edition.LightModel(SpeedoSlots.LightModel(d));
 
         /// <summary>The design the first speedometer shows (the first style when none was chosen, or the chosen one is gone).</summary>
         public SpeedoDesign Current => DesignOf(0);
@@ -42,7 +49,7 @@ namespace ForzaPaddock.App.Speedo
         /// The design a speedometer shows (2026-12-13, more than one speedometer; slot 0 is the first): the one chosen for
         /// it, or the first style.
         /// </summary>
-        public SpeedoDesign DesignOf(int slot) => SpeedoSlots.Resolve(NameOf(slot), _mine);
+        public SpeedoDesign DesignOf(int slot) => SpeedoSlots.Resolve(NameOf(slot), _mine, Offered);
 
         /// <summary>The design each speedometer shows, in slot order.</summary>
         public IReadOnlyList<SpeedoDesign> InSlots
@@ -55,7 +62,8 @@ namespace ForzaPaddock.App.Speedo
             }
         }
 
-        public SpeedoUnits Units => new SpeedoUnits { Mph = _settings.SpeedUnit == "mph", Power = _settings.PowerUnit };
+        /// <summary>The app's units (Settings › Unidades), for the speedometers and every box: a fresh copy each time.</summary>
+        public SpeedoUnits Units => new SpeedoUnits(_settings.Units ?? ForzaPaddock.Core.Measure.UnitChoice.FromSpeedometer(_settings.SpeedUnit, _settings.PowerUnit));
 
         public int Fps => _settings.SpeedoFps == 30 ? 30 : 60;
 
@@ -94,7 +102,7 @@ namespace ForzaPaddock.App.Speedo
         public bool Exists(string name) => _mine.Any(d => Same(d.name, name)) || SpeedoStyles.Find(name) != null;
 
         /// <summary>The name of the design a kept name shows: the first style's for "" and for a design that is gone.</summary>
-        public string Shown(string name) => SpeedoSlots.Resolve(name, _mine).name;
+        public string Shown(string name) => SpeedoSlots.Resolve(name, _mine, Offered).name;
 
         private string NameOf(int slot) => slot == 1 ? _settings.SpeedoDesign2 : slot == 2 ? _settings.SpeedoDesign3 : _settings.SpeedoDesign;
 
@@ -105,11 +113,23 @@ namespace ForzaPaddock.App.Speedo
             _settings.SpeedoDesign3 = names[2];
         }
 
-        public void SetUnits(string speed, string power, int fps)
+        public void SetFps(int fps)
         {
-            _settings.SpeedUnit = speed == "mph" ? "mph" : "kmh";
-            _settings.PowerUnit = power == "hp" || power == "kw" ? power : "cv";
             _settings.SpeedoFps = fps == 30 ? 30 : 60;
+            SaveSettings();
+            Changed?.Invoke();
+        }
+
+        /// <summary>
+        /// The app's units (Settings › Unidades, 2026-12-21): kept, copied into the old speed and power fields (an older
+        /// version reading the file shows the same), and every speedometer drawn again; the boxes read them on their next tick.
+        /// </summary>
+        public void SetUnits(ForzaPaddock.Core.Measure.UnitChoice units)
+        {
+            var u = units.Normalised();
+            _settings.Units = u;
+            _settings.SpeedUnit = u.speed;
+            _settings.PowerUnit = u.power;
             SaveSettings();
             Changed?.Invoke();
         }
@@ -200,7 +220,8 @@ namespace ForzaPaddock.App.Speedo
                 return null;
             }
             var d = SpeedoDesign.FromJson(text);
-            if (d == null) return null;
+            // A design made of light is not one this app can show (Edition.LightSpeedos).
+            if (d == null || !Offered(d)) return null;
             // A file with no name gets Core's default, which is Portuguese: the English app names it in English.
             if (!T.Portuguese && d.name == new SpeedoDesign().name) d.name = T.Get("speedo.defaultName");
             if (All.Any(x => Same(x.name, d.name))) d.name = SpeedoStyles.FreeName(d.name, All.Select(x => x.name), CopyWord);

@@ -39,7 +39,7 @@ namespace ForzaPaddock.App.Ui
 
             // The three boxes: one at a time, with its tab's content under the chips.
             var pick = Content.Add(new Row { Gap = Theme.S(12) });
-            pick.Add(new TextBlock(T.Get("dynamics.page.pick"), Theme.BodySemibold(9.5f), Theme.Muted) { SingleLine = true });
+            pick.Add(Parts.Label(T.Get("dynamics.page.pick")));
             _chips = pick.Add(new Segmented(Kinds.Select(k => (k.ToString(), T.Get("box." + k)))));
             _chips.SetQuietly(_shown.ToString());
             _chips.ValueChanged += (s, e) =>

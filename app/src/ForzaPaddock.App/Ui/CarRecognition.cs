@@ -120,7 +120,7 @@ namespace ForzaPaddock.App.Ui
             }
             if (link != null)
             {
-                _source.ForeColor = link.Confirmed ? Theme.Ok : Theme.Warn;
+                _source.ForeColor = link.Confirmed ? Theme.Accent : Theme.Warn;
                 _source.Text = (link.Confirmed ? "✓ " : "? ") + SourceText(link.Source);
             }
             _hint.Text = ordinal != null && link == null ? T.Get("carlink.source.none") : "";

@@ -122,6 +122,15 @@ namespace ForzaPaddock.Core.Presets
         [DataMember(Order = 30)] public string compassModel = nameof(CompassModel.Tape);
         /// <summary>The heading in degrees on the compass ("247°").</summary>
         [DataMember(Order = 31)] public bool compassDegrees = true;
+        // The one-strip HUD's cells besides the lap and the time now, which are always there (2026-12-19, Hud/HudStrip.cs).
+        /// <summary>This event's best lap (a sprint: the target of <see cref="timesTarget"/>).</summary>
+        [DataMember(Order = 80)] public bool stripBest = true;
+        /// <summary>The gap to the delta bar's reference, in its colours.</summary>
+        [DataMember(Order = 81)] public bool stripDelta = true;
+        /// <summary>The race clock (a sprint's is its time now already).</summary>
+        [DataMember(Order = 82)] public bool stripTotal;
+        /// <summary>The distance left to the finish.</summary>
+        [DataMember(Order = 83)] public bool stripLeft;
         // The car's dynamics (2026-12-11).
         /// <summary>The drift angle box's look (<see cref="Presets.DriftLook"/>).</summary>
         [DataMember(Order = 32)] public string driftLook = nameof(DriftLook.Ruler);
@@ -213,6 +222,21 @@ namespace ForzaPaddock.Core.Presets
         [DataMember(Order = 67)] public string carShow = nameof(CarBoxShow.Change);
         /// <summary>The laps box's progress bar ("#RRGGBB"): the app's lime by default, as before 2026-12-15.</summary>
         [DataMember(Order = 68)] public string lapsBarColour = DefaultLapsBarColour;
+        // The colours of the meanings every box shares (2026-12-18, item A7 of the UX pass: a ready palette for colour-blind
+        // players, Look/ColourBlindPalette.cs). The overlays' own by default; BoxPainter reads them at each picture.
+        /// <summary>Good: grip to spare, a place won, the throttle, a lap that is the best ("#RRGGBB"): the overlays' green by default.</summary>
+        [DataMember(Order = 69)] public string goodColour = DefaultGoodColour;
+        /// <summary>Bad: past the limit, a place lost, the brake, a hot tyre, the bump stop ("#RRGGBB"): the overlays' red by default.</summary>
+        [DataMember(Order = 70)] public string badColour = DefaultBadColour;
+        /// <summary>A warning: near the limit, a warm tyre, a flagged lap ("#RRGGBB"): the overlays' amber by default.</summary>
+        [DataMember(Order = 71)] public string warnColour = DefaultWarnColour;
+        /// <summary>Cold: a cold tyre, a wheel hanging ("#RRGGBB"): the overlays' blue by default.</summary>
+        [DataMember(Order = 72)] public string coldColour = DefaultColdColour;
+        // The upcoming races (the owner, 2026-12-19: "tem que ter opção de ver o desenho da pista", and the season and weather).
+        /// <summary>The upcoming races' track drawings; off leaves their room to the texts.</summary>
+        [DataMember(Order = 90)] public bool racesTrack = true;
+        /// <summary>Each race's season, weather and time of day, when the sign-up said them.</summary>
+        [DataMember(Order = 91)] public bool racesConditions = true;
 
         [OnDeserializing]
         private void Defaults(StreamingContext context)
@@ -284,16 +308,24 @@ namespace ForzaPaddock.Core.Presets
         /// </summary>
         public static readonly string[] LapsBarChoices = { DefaultLapsBarColour, "#FFFFFF", "#3B82F6", "#10B981", "#F5455F", "#F59E0B" };
 
+        /// <summary>The meanings' colours by default: the green, red, amber and blue the overlays always had (BoxPainter's).</summary>
+        public const string DefaultGoodColour = "#3DDC84";
+        public const string DefaultBadColour = "#FF5A5A";
+        public const string DefaultWarnColour = "#FFB020";
+        public const string DefaultColdColour = "#4AA3FF";
+
         /// <summary>The controller looks' colours by default: white, like the owner's HTML overlay.</summary>
         public const string DefaultPadColour = "#FFFFFF";
 
         /// <summary>
         /// The looks in the order the options offer them: Auto, the two DualSense looks (the photo first, the one
-        /// Auto picks), the Xbox and the minimal one. Not the enum's order, which only grows at its end.
+        /// Auto picks), the three Xbox looks (the black photo first, the one Auto picks since 2026-12-15, then the
+        /// white photo and the drawing) and the minimal one. Not the enum's order, which only grows at its end.
         /// </summary>
         public static readonly Pad.PadLook[] PadLookChoices =
         {
-            Pad.PadLook.Auto, Pad.PadLook.DualSensePhoto, Pad.PadLook.DualSense, Pad.PadLook.Xbox, Pad.PadLook.Minimal,
+            Pad.PadLook.Auto, Pad.PadLook.DualSensePhoto, Pad.PadLook.DualSense,
+            Pad.PadLook.XboxPhotoBlack, Pad.PadLook.XboxPhotoWhite, Pad.PadLook.Xbox, Pad.PadLook.Minimal,
         };
 
         /// <summary>The colours offered for <see cref="padHighlight"/> (the owner's HTML overlay's): white, lime, blue, green.</summary>
@@ -303,8 +335,8 @@ namespace ForzaPaddock.Core.Presets
         public static readonly string[] PadFaceChoices = { "#FFFFFF", "#B8E600", "#3B82F6", "#F5455F" };
 
         /// <summary>
-        /// The look the player's controller box draws: its choice, or for Auto the controller read (an Xbox
-        /// drawing when it is not a DualSense or not known).
+        /// The look the player's controller box draws: its choice, or for Auto the controller read (the photo
+        /// DualSense for a DualSense, the black photo Xbox for anything else or none).
         /// </summary>
         public Pad.PadLook ResolvePadLook(Pad.PadFamily family) => Resolve(PadLook, family);
 
@@ -317,10 +349,13 @@ namespace ForzaPaddock.Core.Presets
 
         /// <summary>
         /// Auto: the photo DualSense for a DualSense (since 2026-12-12, the owner's own picture: "Pq não usar a
-        /// foto do meu html?"), the Xbox drawing for anything else or no controller.
+        /// foto do meu html?"), and since 2026-12-15 the black photo Xbox wherever it drew the Xbox: an Xbox
+        /// controller, another one or none (the game's values, the ghost's), so the Inputs tab's example, which
+        /// acts out an Xbox with no controller found, shows what the overlay shows (the agent's suggestion when the
+        /// owner asked for the photo Xbox). A build without a photo's pictures draws its drawing instead (the app).
         /// </summary>
         private static Pad.PadLook Resolve(Pad.PadLook look, Pad.PadFamily family) =>
-            look != Pad.PadLook.Auto ? look : family == Pad.PadFamily.DualSense ? Pad.PadLook.DualSensePhoto : Pad.PadLook.Xbox;
+            look != Pad.PadLook.Auto ? look : family == Pad.PadFamily.DualSense ? Pad.PadLook.DualSensePhoto : Pad.PadLook.XboxPhotoBlack;
 
         /// <summary>A colour as "#RRGGBB" ("#rgb" and a missing "#" are taken too), or <paramref name="fallback"/> when it is not one.</summary>
         public static string CleanColour(string? text, string fallback = DefaultPadColour) =>
@@ -379,6 +414,10 @@ namespace ForzaPaddock.Core.Presets
             padFace = CleanColour(padFace);
             carShow = CarShow.ToString();
             lapsBarColour = CleanColour(lapsBarColour, DefaultLapsBarColour);
+            goodColour = CleanColour(goodColour, DefaultGoodColour);
+            badColour = CleanColour(badColour, DefaultBadColour);
+            warnColour = CleanColour(warnColour, DefaultWarnColour);
+            coldColour = CleanColour(coldColour, DefaultColdColour);
             images = ImageBoxes.CleanNames(images);
             imageBackgrounds = ImageBoxes.CleanFlags(imageBackgrounds);
         }

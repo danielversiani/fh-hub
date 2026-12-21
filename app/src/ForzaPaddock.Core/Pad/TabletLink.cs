@@ -418,12 +418,12 @@ namespace ForzaPaddock.Core.Pad
         /// One packet of the Data Out. True when a datagram became due at once (wake the sender). The levels
         /// of a test playing wait for its end.
         /// </summary>
-        public bool OnPacket(Packet p, XboxFeel feel, bool shiftNow, SlipSensitivity sensitivity)
+        public bool OnPacket(Packet p, XboxFeel feel, bool shiftNow)
         {
             if (!Running) return false;
             var now = _clock();
             _lastPacket = now;
-            _fromCar = _live.Update(p, feel, now, shiftNow, sensitivity);
+            _fromCar = _live.Update(p, feel, now, shiftNow);
             return !Testing && _pacer!.Want(_fromCar);
         }
 

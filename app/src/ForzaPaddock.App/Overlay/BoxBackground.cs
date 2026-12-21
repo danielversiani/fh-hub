@@ -10,11 +10,20 @@ namespace ForzaPaddock.App.Overlay
     /// What sits behind a box over the game, from a <see cref="BoxStyle"/>: a box (colour, opacity,
     /// border and its thickness, the site's lime bar, the corners), a soft shadow, or nothing; and since
     /// 2026-12-14 the box's background picture, if it has one (<see cref="BoxStyle.Picture"/>, set by
-    /// <see cref="BoxStyle.ForBox"/>): inside the box's shape, over its colour, under the lime bar and the border.
+    /// <see cref="BoxStyle.ForBox"/>): inside the box's shape, over its colour, under the lime bar and the border. Since
+    /// 2026-12-19 a box in the cards' look (<see cref="BoxStyle.IsCards"/>) gets the card's frame instead (<see cref="PaintCard"/>).
     /// </summary>
     internal static class BoxBackground
     {
         private static readonly Color Lime = Color.FromArgb(0xca, 0xff, 0x02);
+        /// <summary>
+        /// The cards' face (the demo the owner approved on 2026-12-19): near-black, a little lighter at the top (#161514 down
+        /// to #0a0a0a). The card's own colours, not the player's: a card never reads the style's colour or gradient.
+        /// </summary>
+        internal static readonly Color CardTop = Color.FromArgb(0xff, 0x16, 0x15, 0x14);
+        internal static readonly Color CardBottom = Color.FromArgb(0xff, 0x0a, 0x0a, 0x0a);
+        /// <summary>The soft light along the inside of a card's top edge: white at 60 of 255, times the background's opacity.</summary>
+        private const int CardLightAlpha = 60;
 
         /// <param name="scale">Pixels per style pixel: 1 for the boxes, the drawing's scale for the delta bar.</param>
         /// <param name="picture">False for a painter that draws the background picture itself (<see cref="PaintPicture"/>).</param>
@@ -46,6 +55,11 @@ namespace ForzaPaddock.App.Overlay
                     }
                     break;
                 case BoxFill.Box:
+                    if (s.IsCards)
+                    {
+                        PaintCard(g, r, s, scale, picture, pictureFade, fade);
+                        break;
+                    }
                     var border = s.border ? s.borderWidth * scale : 0f;
                     var rect = RectangleF.Inflate(r, -border / 2f - 0.5f, -border / 2f - 0.5f);
                     var colour = SpeedoPainter.ColourOf(s.colour);
@@ -73,6 +87,49 @@ namespace ForzaPaddock.App.Overlay
         }
 
         /// <summary>
+        /// The cards' frame (the owner, 2026-12-19, of the demo's look: "uma opção a mais"): a rounded card
+        /// (<see cref="BoxStyle.CardCorner"/>) in the card's own near-black, a little lighter at the top, with a soft light
+        /// along the inside of its top edge. No border and no bar, whatever the style says of them, and the style's colour,
+        /// gradient and corner are not read; the background's opacity, a fade and the box's picture apply as in the classic box.
+        /// </summary>
+        private static void PaintCard(Graphics g, RectangleF r, BoxStyle s, float scale, bool picture, float pictureFade, float fade)
+        {
+            var rect = RectangleF.Inflate(r, -0.5f, -0.5f);
+            var corner = BoxStyle.CardCorner * scale;
+            using (var path = RoundRect(rect, corner))
+            {
+                FillCard(g, path, rect, s.opacity, fade);
+                if (picture) ImageArt.PaintBackground(g, path, s.Picture, pictureFade);
+            }
+            using (var inner = RoundRect(RectangleF.Inflate(rect, -1f, -1f), Math.Max(0f, corner - 1f)))
+                CardLight(g, rect, s.opacity * fade, pen => g.DrawPath(pen, inner));
+        }
+
+        /// <summary>
+        /// The soft light along the inside of a card's top edge (the demo's inset highlight): the card's outline a pixel in,
+        /// stroked by <paramref name="stroke"/> in faint white that dies out down the sides over the top third of the card.
+        /// One stroke under a clip: cheap (the agent's choice over a line and two arcs, which read the same).
+        /// </summary>
+        /// <param name="bounds">The card's bounds.</param>
+        /// <param name="opacity">The background's opacity (times a fade).</param>
+        /// <param name="stroke">Draws the card's shape a pixel in with the pen given.</param>
+        private static void CardLight(Graphics g, RectangleF bounds, float opacity, Action<Pen> stroke)
+        {
+            var alpha = (int)Math.Round(CardLightAlpha * Math.Max(0f, Math.Min(1f, opacity)));
+            if (alpha <= 0 || bounds.Width < 4f || bounds.Height < 4f) return;
+            var band = new RectangleF(bounds.Left - 1f, bounds.Top - 1f, bounds.Width + 2f, Math.Max(3f, bounds.Height / 3f));
+            var state = g.Save();
+            g.SetClip(band, CombineMode.Intersect);
+            // The light at the top to nothing at the band's foot; a pixel past the band each way, so its edge never takes the
+            // other end's colour (the brush repeats past its rectangle: below the band it would come back, hence the clip).
+            using (var light = new LinearGradientBrush(RectangleF.Inflate(band, 1f, 1f), Color.FromArgb(alpha, 255, 255, 255), Color.FromArgb(0, 255, 255, 255),
+                                                       LinearGradientMode.Vertical) { WrapMode = WrapMode.TileFlipXY })
+            using (var pen = new Pen(light, 1f))
+                stroke(pen);
+            g.Restore(state);
+        }
+
+        /// <summary>
         /// Fills a shape with the box's colour, or its gradient (the owner, 2026-12-15: "cor sólida (RGB) ou gradiente (com
         /// diferentes tipos, vertical, horizontal, radial...)") across <paramref name="bounds"/>: from <see cref="BoxStyle.colour"/>
         /// at the top, the left, the top left or the middle to <see cref="BoxStyle.colour2"/> at the other end; both under the
@@ -82,15 +139,26 @@ namespace ForzaPaddock.App.Overlay
         /// </summary>
         public static void FillColour(Graphics g, GraphicsPath path, RectangleF bounds, BoxStyle s, float share = 1f, float fade = 1f)
         {
-            var first = SpeedoPainter.ColourOf(s.colour);
             var gradient = s.Gradient;
+            FillColour(g, path, bounds, gradient, SpeedoPainter.ColourOf(s.colour), gradient == BoxGradient.Solid ? Color.Empty : SpeedoPainter.ColourOf(s.colour2),
+                       s.opacity * share, fade);
+        }
+
+        /// <summary>
+        /// <see cref="FillColour(Graphics, GraphicsPath, RectangleF, BoxStyle, float, float)"/> with the colours given: for the
+        /// cards' face (2026-12-19), whose colours are not the style's, without a style made up at every paint. The kept
+        /// pictures are shared with the styles' gradients (the key is the colours as drawn).
+        /// </summary>
+        /// <param name="opacity">The fill's opacity: the background's, times a painter's own share.</param>
+        public static void FillColour(Graphics g, GraphicsPath path, RectangleF bounds, BoxGradient gradient, Color first, Color second, float opacity, float fade = 1f)
+        {
             if (gradient == BoxGradient.Solid || bounds.Width < 1f || bounds.Height < 1f)
             {
-                using (var fill = new SolidBrush(Faded(first, s.opacity * share * fade))) g.FillPath(fill, path);
+                using (var fill = new SolidBrush(Faded(first, opacity * fade))) g.FillPath(fill, path);
                 return;
             }
-            var a = Faded(first, s.opacity * share);
-            var b = Faded(SpeedoPainter.ColourOf(s.colour2), s.opacity * share);
+            var a = Faded(first, opacity);
+            var b = Faded(second, opacity);
             fade = Math.Max(0f, Math.Min(1f, fade));
             var key = (gradient, bounds.X, bounds.Y, bounds.Width, bounds.Height, a.ToArgb(), b.ToArgb());
             // Kept pictures are used under the lock: a box may be drawn for the screen and for OBS on other threads.
@@ -126,6 +194,63 @@ namespace ForzaPaddock.App.Overlay
                         g.FillPath(brush, path);
                     }
                 }
+            }
+        }
+
+        /// <summary>
+        /// The card's face: its vertical two-colour gradient, which never changes along the width, laid on from a narrow
+        /// strip of the shape's height, tiled sideways. The strips are a few KB each and kept apart from the boxes'
+        /// gradients (the review of 2026-12-19: through that cache, every card took a box-sized picture per size it was
+        /// drawn at, and a preset of 13 cards drawn for the screen and for OBS at another shape pushed the 24 kept pictures
+        /// out at every tick). Only the height, the opacity and a fade tell the strips apart.
+        /// </summary>
+        public static void FillCard(Graphics g, GraphicsPath path, RectangleF bounds, float opacity, float fade)
+        {
+            if (bounds.Width < 1f || bounds.Height < 1f) return;
+            fade = Math.Max(0f, Math.Min(1f, fade));
+            var alpha = Math.Max(0f, Math.Min(1f, opacity)) * fade;
+            var h = Math.Max(1, (int)Math.Ceiling(bounds.Height));
+            var key = (h, (int)Math.Round(alpha * 1000f));
+            lock (CardStrips)
+            {
+                if (!CardStrips.TryGetValue(key, out var strip))
+                {
+                    if (CardStrips.Count >= MaxStrips) CardStrips.Clear();
+                    strip = MakeCardStrip(h, alpha);
+                    CardStrips[key] = strip;
+                }
+                // The strip starts a row above the shape, so the tile's wrap never shows at the anti-aliased top edge. On whole
+                // pixels always: half a pixel off, GDI+ works every pixel out between its neighbours (measured 2026-12-19 for
+                // the tunes box at 1440p: 25 ms a fill against 1 ms).
+                strip.ResetTransform();
+                strip.TranslateTransform(0f, (float)Math.Floor(bounds.Y) - 1f);
+                g.FillPath(strip, path);
+            }
+        }
+
+        /// <summary>The kept card strips: height and alpha to the brush. Dropped all at once past the limit (cheap to remake).</summary>
+        private static readonly System.Collections.Generic.Dictionary<(int, int), TextureBrush> CardStrips =
+            new System.Collections.Generic.Dictionary<(int, int), TextureBrush>();
+
+        private const int MaxStrips = 96;
+
+        /// <summary>A strip of the card's gradient: a few pixels wide, the height plus a row of the end colour at each end.</summary>
+        private static TextureBrush MakeCardStrip(int height, float alpha)
+        {
+            var top = Faded(CardTop, alpha);
+            var bottom = Faded(CardBottom, alpha);
+            const int width = 16;
+            using (var picture = new Bitmap(width, height + 2, System.Drawing.Imaging.PixelFormat.Format32bppPArgb))
+            {
+                using (var pg = Graphics.FromImage(picture))
+                {
+                    using (var brush = new LinearGradientBrush(new RectangleF(0f, 1f, width, height), top, bottom, LinearGradientMode.Vertical) { WrapMode = WrapMode.TileFlipXY })
+                        pg.FillRectangle(brush, 0f, 1f, width, height);
+                    using (var edge = new SolidBrush(top)) pg.FillRectangle(edge, 0f, 0f, width, 1f);
+                    using (var edge = new SolidBrush(bottom)) pg.FillRectangle(edge, 0f, height + 1f, width, 1f);
+                }
+                // The brush keeps its own copy of the picture.
+                return new TextureBrush(picture, WrapMode.Tile);
             }
         }
 
@@ -233,12 +358,13 @@ namespace ForzaPaddock.App.Overlay
         /// <summary>
         /// The box's background picture alone (2026-12-14), inside the box's corners: for a box with no colour or with a
         /// shadow, and for the painters that draw their own plate (the HUD looks, the picture and controller boxes
-        /// floating over the game). Nothing when the box has no picture.
+        /// floating over the game). Nothing when the box has no picture. A card's picture takes the card's corners.
         /// </summary>
         public static void PaintPicture(Graphics g, RectangleF r, BoxStyle s, float scale = 1f, float fade = 1f)
         {
             if (s.Picture == null) return;
-            using (var path = RoundRect(RectangleF.Inflate(r, -0.5f, -0.5f), s.corner * scale)) ImageArt.PaintBackground(g, path, s.Picture, fade);
+            var corner = s.IsCards ? BoxStyle.CardCorner : s.corner;
+            using (var path = RoundRect(RectangleF.Inflate(r, -0.5f, -0.5f), corner * scale)) ImageArt.PaintBackground(g, path, s.Picture, fade);
         }
 
         /// <summary>
@@ -256,6 +382,40 @@ namespace ForzaPaddock.App.Overlay
             if (s.Fill != BoxFill.Box)
             {
                 PaintPicture(g, RectangleF.Union(box, disc), s, scale);
+                return;
+            }
+            if (s.IsCards)
+            {
+                // The card (2026-12-19) and its dial as one shape: the card's face across both, the light along the top of each
+                // outline without the part inside the other shape (as the classic border), no border, no bar.
+                const float cardInset = 0.5f;
+                var corner = BoxStyle.CardCorner * scale;
+                var union = RectangleF.Union(box, disc);
+                var body = new RectangleF(box.Left + cardInset, box.Top + cardInset, centre.X - box.Left - cardInset, box.Height - cardInset * 2f);
+                using (var rect = RoundRect(body, corner))
+                using (var round = new GraphicsPath())
+                using (var both = new GraphicsPath(FillMode.Winding))
+                using (var innerRect = RoundRect(RectangleF.Inflate(body, -1f, -1f), Math.Max(0f, corner - 1f)))
+                using (var innerRound = new GraphicsPath())
+                {
+                    round.AddEllipse(RectangleF.Inflate(disc, -cardInset, -cardInset));
+                    innerRound.AddEllipse(RectangleF.Inflate(disc, -cardInset - 1f, -cardInset - 1f));
+                    both.AddPath(rect, false);
+                    both.AddPath(round, false);
+                    FillCard(g, both, union, s.opacity, 1f);
+                    ImageArt.PaintBackground(g, both, s.Picture);
+                    CardLight(g, union, s.opacity, pen =>
+                    {
+                        var state = g.Save();
+                        g.SetClip(innerRound, CombineMode.Exclude);
+                        g.DrawPath(pen, innerRect);
+                        g.Restore(state);
+                        state = g.Save();
+                        g.SetClip(innerRect, CombineMode.Exclude);
+                        g.DrawPath(pen, innerRound);
+                        g.Restore(state);
+                    });
+                }
                 return;
             }
             var border = s.border ? s.borderWidth * scale : 0f;
@@ -338,7 +498,7 @@ namespace ForzaPaddock.App.Overlay
             }
         }
 
-        private static GraphicsPath RoundRect(RectangleF r, float radius)
+        public static GraphicsPath RoundRect(RectangleF r, float radius)
         {
             var path = new GraphicsPath();
             var d = Math.Min(radius * 2f, Math.Min(r.Width, r.Height));

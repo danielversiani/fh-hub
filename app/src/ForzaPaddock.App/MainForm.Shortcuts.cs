@@ -36,6 +36,7 @@ namespace ForzaPaddock.App
         // The owners of a shortcut that are not a preset (presets are their own owners).
         private static readonly object RecordOwner = new object();
         private static readonly object SheetOwner = new object();
+        private static readonly object EditOwner = new object();
         private static readonly object NextOverlayOwner = new object();
         private static readonly object NextFeelOwner = new object();
 
@@ -67,6 +68,8 @@ namespace ForzaPaddock.App
             var list = new List<(ShortcutClaim claim, object owner)>
             {
                 (new ShortcutClaim(Hotkey.Canonical(Settings.RecordHotkey), ShortcutSide.App), RecordOwner),
+                // The edit mode's key (A5 of the 2026-12-21 sweep): the app's own, never shared.
+                (new ShortcutClaim(Hotkey.Canonical(Settings.EditHotkey), ShortcutSide.App), EditOwner),
             };
 #if OWNER
             if (SheetMode != null) list.Add((new ShortcutClaim(Hotkey.Canonical(Settings.SheetHotkey), ShortcutSide.App), SheetOwner));
@@ -83,6 +86,7 @@ namespace ForzaPaddock.App
         {
             if (owner == RecordOwner) return T.Get("presets.hotkey.usedBy.record");
             if (owner == SheetOwner) return T.Get("presets.hotkey.usedBy.sheet");
+            if (owner == EditOwner) return T.Get("presets.hotkey.usedBy.edit");
             if (owner is Preset preset) return T.Format(pad ? "presets.pad.usedBy.preset" : "presets.hotkey.usedBy.preset", preset.Name);
             if (owner == NextOverlayOwner) return T.Get(pad ? "presets.pad.usedBy.next" : "presets.hotkey.usedBy.next");
             if (owner is FeelPreset feel) return T.Format(pad ? "feelpreset.pad.usedBy.preset" : "feelpreset.usedBy.preset", feel.Name);

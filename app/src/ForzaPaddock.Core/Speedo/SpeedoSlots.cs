@@ -46,8 +46,33 @@ namespace ForzaPaddock.Core.Speedo
         /// The design a slot shows from the name kept for it: the player's design of that name, else the built-in style
         /// of that name, else the first style (no name chosen yet, or the design is gone). Names compare without case.
         /// </summary>
-        public static SpeedoDesign Resolve(string? name, IEnumerable<SpeedoDesign> mine) =>
-            mine.FirstOrDefault(d => Same(d.name, name)) ?? SpeedoStyles.Find(name) ?? SpeedoStyles.BuiltIn[0];
+        public static SpeedoDesign Resolve(string? name, IEnumerable<SpeedoDesign> mine) => Resolve(name, mine, true);
+
+        /// <summary>
+        /// The same, for an app that may not offer the speedometers of light (2026-12-21: the owner's edition only, for now; a
+        /// paid version may come later): with <paramref name="light"/> false a design made of light, the player's or built in,
+        /// counts as gone, so the slot shows the first style (never a light one) and nothing breaks or stays empty.
+        /// </summary>
+        public static SpeedoDesign Resolve(string? name, IEnumerable<SpeedoDesign> mine, bool light) =>
+            Resolve(name, mine, d => light || !IsLight(d));
+
+        /// <summary>
+        /// The same with the designs an app offers told one by one (2026-12-21: the betas offer one model of light, the owner's
+        /// edition all of them): a design not <paramref name="offered"/> counts as gone.
+        /// </summary>
+        public static SpeedoDesign Resolve(string? name, IEnumerable<SpeedoDesign> mine, Func<SpeedoDesign, bool> offered)
+        {
+            bool Allowed(SpeedoDesign d) => offered(d);
+            var found = mine.FirstOrDefault(d => Same(d.name, name) && Allowed(d)) ?? SpeedoStyles.Find(name);
+            if (found != null && Allowed(found)) return found;
+            return SpeedoStyles.BuiltIn.First(Allowed);
+        }
+
+        /// <summary>A design made of light (<see cref="SpeedoLayout.Light"/>), whatever its file says of its model.</summary>
+        public static bool IsLight(SpeedoDesign d) => d.Layout == SpeedoLayout.Light || d.light != null;
+
+        /// <summary>The model of a design made of light (1, 2, …), 0 for any other.</summary>
+        public static int LightModel(SpeedoDesign d) => IsLight(d) ? d.light?.model ?? 0 : 0;
 
         /// <summary>
         /// What the bench of a slot does at the first change to the design it shows: <c>copy</c> makes a copy of the

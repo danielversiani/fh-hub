@@ -467,7 +467,45 @@ namespace ForzaPaddock.App.Speedo
                 var labels = new List<(float value, string text)>();
                 float min, max, step, value, before, mark, thinBelow;
                 string title, unit, text;
-                if (kind == SpeedoSatellite.Boost)
+                if (kind == SpeedoSatellite.Boost && _u.Choice.boost == ForzaPaddock.Core.Measure.UnitChoice.Kpa)
+                {
+                    // In kPa (Settings › Unidades, 2026-12-21, sugestão do agente): from 100 kPa of vacuum to the next 50 over the
+                    // most boost seen, in whole numbers; the vacuum thinner.
+                    var kpa = _u.BoostIn(1f);
+                    min = -100f;
+                    step = 50f;
+                    max = Math.Max(100f, (float)Math.Ceiling((Math.Max(_r.MaxBoost, _r.Boost) * kpa + 5f) / 50f) * 50f);
+                    var every = max > 200f ? 100f : 50f;
+                    labels.Add((-100f, "-100"));
+                    for (var v = 0f; v <= max + 0.01f; v += every) labels.Add((v, v.ToString("0", CultureInfo.InvariantCulture)));
+                    value = _r.Boost * kpa;
+                    before = _r.TrailBoost * kpa;
+                    mark = _r.MaxBoost > 0.5f ? _r.MaxBoost * kpa : float.NaN;
+                    thinBelow = 0f;
+                    title = T.Get("speedo.dial.title.Boost");
+                    unit = "KPA";
+                    text = value.ToString("0", T.Culture);
+                }
+                else if (kind == SpeedoSatellite.Boost && _u.Choice.boost == ForzaPaddock.Core.Measure.UnitChoice.Bar)
+                {
+                    // In bar with km/h, as every other speedometer (C3 of the 2026-12-21 sweep, sugestão do agente): from a whole
+                    // bar of vacuum to the next half bar over the most boost seen; the vacuum thinner.
+                    var bar = _u.BoostIn(1f);
+                    min = -1f;
+                    step = 0.5f;
+                    max = Math.Max(1f, (float)Math.Ceiling((Math.Max(_r.MaxBoost, _r.Boost) * bar + 0.05f) / 0.5f) * 0.5f);
+                    var every = max > 2f ? 1f : 0.5f;
+                    labels.Add((-1f, "-1"));
+                    for (var v = 0f; v <= max + 0.01f; v += every) labels.Add((v, v.ToString("0.#", T.Culture)));
+                    value = _r.Boost * bar;
+                    before = _r.TrailBoost * bar;
+                    mark = _r.MaxBoost > 0.5f ? _r.MaxBoost * bar : float.NaN;
+                    thinBelow = 0f;
+                    title = T.Get("speedo.dial.title.Boost");
+                    unit = "BAR";
+                    text = value.ToString("0.0", T.Culture);
+                }
+                else if (kind == SpeedoSatellite.Boost)
                 {
                     // From 10 psi of vacuum to the next 5 over the most boost seen; the vacuum thinner.
                     min = -10f;
@@ -596,7 +634,7 @@ namespace ForzaPaddock.App.Speedo
                 var d = r * 0.075f;
                 using (var b = new SolidBrush(_accent)) _g.FillEllipse(b, dot.X - d, dot.Y - d, d * 2f, d * 2f);
                 var size = (float)Math.Sqrt(_r.LatG * _r.LatG + _r.LongG * _r.LongG);
-                SatelliteTexts(c, r, "", "G", size.ToString("0.0", T.Culture));
+                SatelliteTexts(c, r, "", "G", size.ToString("0.00", T.Culture)); // two decimals, as the G-force box (C11)
             }
 
             /// <summary>How much narrower Legacy's speed and gear are drawn than Barlow Medium Italic (the game's face is narrower).</summary>

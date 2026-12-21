@@ -63,9 +63,15 @@ const REQUIRED = ['d', 't', 'x', 'y', 'z'] as const;
 
 export interface Lap {
   raw: RecordedLap;
-  length: number;
+  readonly length: number;
   /** A column by channel name; zeros for a channel this lap does not have. */
   col(name: string): Float32Array;
+  /**
+   * Only for the lap being driven (LABS live, live.ts): rows are still being added, and `end` is the length the
+   * whole lap will have (its ghost's), so a point of it is matched to another lap at the same distance.
+   */
+  live?: boolean;
+  end?: number;
 }
 
 export function toLap(input: unknown): Lap {
@@ -121,9 +127,13 @@ function interpolate(lap: Lap, key: 'd' | 't', name: string, at: number): number
   return v[lo]! + (v[hi]! - v[lo]!) * f;
 }
 
-/** Last distance of a lap (the game's count, `d`). */
+/**
+ * Last distance of a lap (the game's count, `d`). A lap still being driven has no last distance
+ * yet: it borrows its ghost's (`end`), so the share of the lap is the same distance in both.
+ */
 export function lapEnd(lap: Lap): number {
-  return lap.col('d')[lap.length - 1] || 1;
+  const last = lap.col('d')[lap.length - 1] ?? 0;
+  return Math.max(lap.end ?? 0, last) || 1;
 }
 
 /** Duration of a lap in seconds, from its own clock. */

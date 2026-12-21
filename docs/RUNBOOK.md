@@ -159,6 +159,7 @@ O modo normal mostra fotos do mundo animado (`public/world/<lugar>.webp`, [ADR-0
 4. **Aviso no app:** o deploy do site que vem do commit na `main` também atualiza o `/data/app.json`, e os apps abertos (da 0.1.1-beta.2 em diante) mostram o aviso de versão nova em até 6 horas. Envie a marca logo depois do merge: até a release ficar pronta, uns minutos depois, o botão do aviso ainda baixa a versão anterior.
 5. Confira os dois downloads pelos botões das páginas e o `https://forzapaddock.racing/data/app.json`.
 6. Quem está numa versão sem o aviso (a 0.1.0-beta.1) precisa ser avisado por fora, por exemplo os colaboradores, pela mensagem do convite.
+7. **Prazo dos betas** (desde a 0.1.1-beta.6, decisão do dono em 2026-12-21): cada beta funciona por 45 dias a partir do dia em que o `app.yml` o montou, avisa na última semana e depois para. Publique o beta seguinte antes disso. Para **aposentar um beta antes do prazo** (um que vazou ou tem um problema sério), suba `OldestBeta` em `app/Directory.Build.props` para a versão mais antiga ainda aceita e faça o deploy do site: o `/data/app.json` passa a levar `oldestBeta`, e os betas mais antigos param assim que o leem (na abertura ou em até 6 horas). Uma versão final (sem `VersionSuffix`) não tem prazo, e as betas até a 0.1.1-beta.5 não têm esse código.
 
 ## 3f. Esboço de uma pista ainda não gravada ([ADR-0023](adr/0023-esbocos-de-pista-pelo-mapa.md))
 

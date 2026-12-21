@@ -115,7 +115,7 @@ namespace ForzaPaddock.Core.Presets
             var names = new List<string>();
             if (options != null) names.AddRange(ImageBoxes.CleanNames(options.images).Where(n => n.Length > 0));
             if (boxes != null) names.AddRange(boxes.Images);
-            if (deltaBar?.box != null) names.AddRange(deltaBar.box.Images);
+            if (deltaBar != null) names.AddRange(deltaBar.Images);
             return names;
         }
 

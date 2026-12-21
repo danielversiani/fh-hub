@@ -17,6 +17,8 @@ export interface StripData {
   lang: 'pt-br' | 'en';
   /** How many seconds the strips show. */
   window: number;
+  /** Lap B's colour: the ghost's in live (LABS "Ao vivo"), orange otherwise. */
+  bColor?: string;
 }
 
 export interface StripLook {
@@ -74,7 +76,9 @@ export function mountStrip(canvas: HTMLCanvasElement, pick: (time: number) => vo
   /** Each reading's bottom and top: its own, or the lowest and highest of the laps shown. */
   function rangeOf(def: Channel2D): readonly [number, number] {
     if (!data) return [0, 1];
-    const key = `${data.a.raw.RecordedAt}|${data.b?.raw.RecordedAt ?? ''}`;
+    // A lap being driven (live) grows: its own range is looked at again every 100 rows.
+    const growing = data.a.live ? `|${Math.floor(data.a.length / 100)}` : '';
+    const key = `${data.a.raw.RecordedAt}|${data.b?.raw.RecordedAt ?? ''}${growing}`;
     if (key !== rangesFor) {
       ranges = new Map();
       rangesFor = key;
@@ -182,7 +186,7 @@ export function mountStrip(canvas: HTMLCanvasElement, pick: (time: number) => vo
       g.clip();
       // Lap B first, so A is on top.
       if (b && nearB && recorded(def, b)) {
-        g.strokeStyle = LAP_B_COLOR;
+        g.strokeStyle = data!.bColor ?? LAP_B_COLOR;
         g.lineWidth = 1.5 * ratio;
         g.setLineDash([5 * ratio, 4 * ratio]);
         g.beginPath();
@@ -224,7 +228,7 @@ export function mountStrip(canvas: HTMLCanvasElement, pick: (time: number) => vo
       const xA = textB && !stacked ? x - g.measureText(textB).width - 8 * ratio : x;
       g.fillText(textA, xA, stacked ? mid - 8 * ratio : mid);
       if (textB) {
-        g.fillStyle = LAP_B_COLOR;
+        g.fillStyle = data!.bColor ?? LAP_B_COLOR;
         g.fillText(textB, x, stacked ? mid + 9 * ratio : mid);
       }
     });

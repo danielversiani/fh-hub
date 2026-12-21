@@ -24,6 +24,22 @@ namespace ForzaPaddock.App
         public static readonly bool Owner = false;
 #endif
 
+        /// <summary>
+        /// The speedometers of light (ADR-0040, models 1 to 10): the owner's edition only for now (the owner, 2026-12-21: "só no
+        /// meu por enquanto", a paid version may come later). Elsewhere they are offered nowhere, and a saved design or preset
+        /// that names one shows the first style instead (SpeedoStore, SpeedoPainter).
+        /// </summary>
+        public static bool LightSpeedos => Owner;
+
+        /// <summary>
+        /// The models of light every edition offers (the owner, 2026-12-21, for beta 6: "Dos velocímetros novos coloca só o que
+        /// eu usei no último vídeo"): model 2, "Barra dobrada". The others stay in the owner's edition.
+        /// </summary>
+        private static readonly int[] SharedLightModels = { 2 };
+
+        /// <summary>Whether this app offers a model of light.</summary>
+        public static bool LightModel(int model) => LightSpeedos || System.Array.IndexOf(SharedLightModels, model) >= 0;
+
         /// <summary>The app's name in the window and the tray.</summary>
         public static string Title => Owner ? "Forza Paddock " + T.Get("edition.owner") : Collaborator ? "Forza Paddock " + T.Get("edition.collab") : "Forza Paddock";
 

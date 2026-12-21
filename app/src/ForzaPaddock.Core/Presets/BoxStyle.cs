@@ -26,6 +26,14 @@ namespace ForzaPaddock.Core.Presets
     public enum ShadowLook { Auto, None, Hard, Soft }
 
     /// <summary>
+    /// The boxes' visual language (the owner, 2026-12-19, after the demo in the look of the pixel-art cards he liked: "dá pra
+    /// ter esses que vc criou como uma opção a mais, mas manter os outros estilos"): the site's look (graphite box, square
+    /// corners, the box's own colours), or the cards (a black rounded card with a soft top light, a numbered small label,
+    /// dotted meters). One more option beside the others; the classic stays the default.
+    /// </summary>
+    public enum BoxLookStyle { Classic, Cards }
+
+    /// <summary>
     /// The background of the boxes over the game (the owner's request of 2026-11-28: with or without a
     /// box, its opacity, a border and its thickness, for every overlay). The standard boxes share one; the
     /// delta bar has its own, with no box by default.
@@ -101,6 +109,12 @@ namespace ForzaPaddock.Core.Presets
         /// its own, as its opacity and background): every part null follows the shared one. A box not listed follows them all.
         /// </summary>
         [DataMember(Order = 20)] public List<BoxLook>? ownLook;
+        /// <summary>
+        /// The visual language (2026-12-19): a <see cref="BoxLookStyle"/> name, the classic by default. The cards draw their
+        /// own frame (rounded <see cref="CardCorner"/>, their own dark gradient, no border, no bar): the colour, gradient,
+        /// border, bar and corner options do not apply to them, the opacities and the picture do.
+        /// </summary>
+        [DataMember(Order = 21)] public string look = nameof(BoxLookStyle.Classic);
 
         /// <summary>The app's text shadow, as a colour of its own: black at 190 of 255.</summary>
         public const string DefaultShadowColour = "#BE000000";
@@ -111,6 +125,35 @@ namespace ForzaPaddock.Core.Presets
         public const string DefaultColour2 = "#FF2A3037";
         /// <summary>The longest family name kept (Windows' own are far shorter).</summary>
         public const int MaxFontName = 100;
+        /// <summary>The cards' corner radius in pixels at 1080p (the demo's 14 px), above the classic corner's range.</summary>
+        public const float CardCorner = 14f;
+
+        /// <summary>
+        /// The range of a box's text size (<see cref="BoxLook.textSize"/>; the owner, 2026-12-20: "O que precisa ser possível é a
+        /// pessoa controlar o tamanho das letras ali na hora de editar o layout"), as a share of the app's own size, and its
+        /// step: 60% to 180% in steps of 10% (the agent's suggestion: under 60% nothing reads, past 180% the texts leave their box).
+        /// </summary>
+        public const float MinTextSize = 0.6f, MaxTextSize = 1.8f, TextSizeStep = 0.1f;
+
+        /// <summary>
+        /// The range of a box's title size (<see cref="BoxLook.titleSize"/>; the owner, 2026-12-21: "o título está gigante enquanto
+        /// o texto de dentro da caixa ficou bom ... dar esse controle pro usuário"), on top of its text size: 40% to 160% in steps
+        /// of 10% (the agent's suggestion: the titles were the ones too big, so the range goes further down than up).
+        /// </summary>
+        public const float MinTitleSize = 0.4f, MaxTitleSize = 1.6f;
+
+        /// <summary>
+        /// The box's text size as drawn, 1 for the app's own: set by <see cref="ForBox"/> on the copy a box is drawn with (from
+        /// its own look), never written to a file.
+        /// </summary>
+        public float TextScale => _textScale ?? 1f;
+
+        private float? _textScale;
+
+        /// <summary>The box's title size as drawn, on top of <see cref="TextScale"/>; 1 for the app's own. Set like it.</summary>
+        public float TitleScale => _titleScale ?? 1f;
+
+        private float? _titleScale;
 
         /// <summary>
         /// The background picture to draw with this style: set by <see cref="ForBox"/> on the light copy a box is drawn
@@ -178,10 +221,13 @@ namespace ForzaPaddock.Core.Presets
             var picture = PictureShown(kind);
             // Its own look (2026-12-15): each part it has in place of the shared one.
             var look = LookOf(kind);
-            if (background == opacity && picture == Picture && look == null) return this;
+            if (background == opacity && picture == Picture && look == null && _textScale == null) return this;
             var copy = (BoxStyle)MemberwiseClone();
             copy.opacity = background;
             copy.Picture = picture;
+            // Its text size (2026-12-20): only a box's own, there is no shared one.
+            copy._textScale = look?.textSize;
+            copy._titleScale = look?.titleSize;
             if (look != null)
             {
                 copy.font = look.font ?? font;
@@ -192,9 +238,17 @@ namespace ForzaPaddock.Core.Presets
                 copy.gradient = look.gradient ?? gradient;
                 copy.colour = look.colour ?? colour;
                 copy.colour2 = look.colour2 ?? colour2;
+                copy.look = look.look ?? this.look;
             }
             return copy;
         }
+
+        /// <summary>The visual language (a broken name is the classic).</summary>
+        public BoxLookStyle LookStyle =>
+            Enum.TryParse(look, out BoxLookStyle v) && Enum.IsDefined(typeof(BoxLookStyle), v) && v.ToString() == look ? v : BoxLookStyle.Classic;
+
+        /// <summary>The box is drawn as a card (2026-12-19).</summary>
+        public bool IsCards => LookStyle == BoxLookStyle.Cards;
 
         /// <summary>The box's colour: one colour or a gradient's kind (a broken name is one colour).</summary>
         public BoxGradient Gradient =>
@@ -212,6 +266,44 @@ namespace ForzaPaddock.Core.Presets
         /// then draw exactly as before 2026-12-15.
         /// </summary>
         public bool PlainText => font.Length == 0 && textColour.Length == 0 && TextShadow == ShadowLook.Auto;
+
+        /// <summary>A box's text size (2026-12-20), 1 for the app's own.</summary>
+        public float TextSizeOf(BoxKind kind) => LookOf(kind)?.textSize ?? 1f;
+
+        /// <summary>Gives a box a text size (kept in its range and step; 1, or null, for the app's own).</summary>
+        public void SetTextSize(BoxKind kind, float? size) => SetLook(kind, l => l.textSize = size);
+
+        /// <summary>A box's title size (2026-12-21), 1 for the app's own.</summary>
+        public float TitleSizeOf(BoxKind kind) => LookOf(kind)?.titleSize ?? 1f;
+
+        /// <summary>Gives a box a title size (kept in its range and step; 1, or null, for the app's own).</summary>
+        public void SetTitleSize(BoxKind kind, float? size) => SetLook(kind, l => l.titleSize = size);
+
+        /// <summary>The title size one step away from <paramref name="current"/>, like <see cref="NextTextSize"/>.</summary>
+        public static float NextTitleSize(float current, int steps) =>
+            steps == 0 ? 1f : TitleSize(current + steps * TextSizeStep) ?? 1f;
+
+        /// <summary>A title size as kept: within its range, on the text size's step; null for none, a broken one, or 1.</summary>
+        internal static float? TitleSize(float? value) => Stepped(value, MinTitleSize, MaxTitleSize);
+
+        /// <summary>
+        /// The text size one step away from <paramref name="current"/>: <paramref name="steps"/> of <see cref="TextSizeStep"/>
+        /// up or down, within the range; 0 steps is back to the app's own (1).
+        /// </summary>
+        public static float NextTextSize(float current, int steps) =>
+            steps == 0 ? 1f : TextSize(current + steps * TextSizeStep) ?? 1f;
+
+        /// <summary>A text size as kept: within its range, on its step; null for none, a broken one, or the app's own (1).</summary>
+        internal static float? TextSize(float? value) => Stepped(value, MinTextSize, MaxTextSize);
+
+        private static float? Stepped(float? value, float min, float max)
+        {
+            if (!(value is float v) || float.IsNaN(v) || float.IsInfinity(v)) return null;
+            v = Math.Max(min, Math.Min(max, v));
+            var steps = (float)Math.Round(v / TextSizeStep, MidpointRounding.AwayFromZero);
+            var kept = (float)Math.Round(steps * TextSizeStep, 2);
+            return Math.Abs(kept - 1f) < 0.001f ? (float?)null : kept;
+        }
 
         /// <summary>A box's own look, or null when it follows the shared one in every part.</summary>
         public BoxLook? LookOf(BoxKind kind)
@@ -333,6 +425,7 @@ namespace ForzaPaddock.Core.Presets
             shadowDistance = ShadowDistance;
             gradient = Gradient.ToString();
             colour2 = Colour(colour2) ?? DefaultColour2;
+            look = LookStyle.ToString();
             ownLook = Looks(ownLook);
         }
 
@@ -436,18 +529,32 @@ namespace ForzaPaddock.Core.Presets
         [DataMember(Order = 8, EmitDefaultValue = false)] public string? colour;
         /// <summary>A gradient's second colour.</summary>
         [DataMember(Order = 9, EmitDefaultValue = false)] public string? colour2;
+        /// <summary>A <see cref="BoxLookStyle"/> name (2026-12-19): this box as a card, or classic, whatever the shared look.</summary>
+        [DataMember(Order = 10, EmitDefaultValue = false)] public string? look;
+        /// <summary>
+        /// The size of the box's text, as a share of the app's own (the owner, 2026-12-20: "Um botão em cada caixa com aumentar
+        /// e diminuir fonte"): <see cref="BoxStyle.MinTextSize"/>–<see cref="BoxStyle.MaxTextSize"/> in steps of
+        /// <see cref="BoxStyle.TextSizeStep"/>; null for the app's own (100%). Only a box's own: there is no shared one.
+        /// </summary>
+        [DataMember(Order = 11, EmitDefaultValue = false)] public float? textSize;
+        /// <summary>
+        /// The size of the box's title (its label in a card) on top of <see cref="textSize"/> (the owner, 2026-12-21: "o título
+        /// está gigante enquanto o texto de dentro da caixa ficou bom"): <see cref="BoxStyle.MinTitleSize"/>–<see
+        /// cref="BoxStyle.MaxTitleSize"/>; null for the app's own (100%).
+        /// </summary>
+        [DataMember(Order = 12, EmitDefaultValue = false)] public float? titleSize;
 
         [OnDeserializing]
         private void Defaults(StreamingContext context)
         {
             box = "";
-            font = textColour = textShadow = shadowColour = gradient = colour = colour2 = null;
-            shadowDistance = null;
+            font = textColour = textShadow = shadowColour = gradient = colour = colour2 = look = null;
+            shadowDistance = textSize = titleSize = null;
         }
 
         /// <summary>Follows the shared look in every part.</summary>
         public bool Empty => font == null && textColour == null && textShadow == null && shadowColour == null && shadowDistance == null
-                             && gradient == null && colour == null && colour2 == null;
+                             && gradient == null && colour == null && colour2 == null && look == null && textSize == null && titleSize == null;
 
         public BoxLook Copy() => (BoxLook)MemberwiseClone();
 
@@ -464,6 +571,10 @@ namespace ForzaPaddock.Core.Presets
                 gradient = Enum.TryParse(gradient, out BoxGradient g) && Enum.IsDefined(typeof(BoxGradient), g) && g.ToString() == gradient ? gradient : null;
             colour = BoxStyle.Colour(colour);
             colour2 = BoxStyle.Colour(colour2);
+            if (look != null)
+                look = Enum.TryParse(look, out BoxLookStyle l) && Enum.IsDefined(typeof(BoxLookStyle), l) && l.ToString() == look ? look : null;
+            textSize = BoxStyle.TextSize(textSize);
+            titleSize = BoxStyle.TitleSize(titleSize);
         }
     }
 }

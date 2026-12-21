@@ -72,6 +72,9 @@ namespace ForzaPaddock.Core.Dynamics
             set => _threshold = float.IsNaN(value) ? DefaultThreshold : Math.Max(MinThreshold, Math.Min(MaxThreshold, value));
         }
 
+        /// <summary>The angle now (degrees, smoothed, signed as <see cref="DriftReading.Angle"/>); 0 when it means nothing.</summary>
+        public float Angle => _valid ? _angle : 0f;
+
         /// <summary>When the box shows (the box's option); carried in the reading for <see cref="BoxRules"/>.</summary>
         public DriftShow Show { get; set; } = DriftShow.Drifting;
 

@@ -95,11 +95,12 @@ public class PadBoxesTests
         var o = new BoxOptions();
         // A DualSense: the owner's photo since 2026-12-12 (the drawn one before).
         Assert.Equal(PadLook.DualSensePhoto, o.ResolvePadLook(PadFamily.DualSense));
-        Assert.Equal(PadLook.Xbox, o.ResolvePadLook(PadFamily.Xbox));
-        // No controller (the game's values) or one not known: the Xbox drawing.
-        Assert.Equal(PadLook.Xbox, o.ResolvePadLook(PadFamily.Unknown));
+        // An Xbox: the black photo since 2026-12-15 (the drawing before).
+        Assert.Equal(PadLook.XboxPhotoBlack, o.ResolvePadLook(PadFamily.Xbox));
+        // No controller (the game's values) or one not known: the same black photo (the drawing before 2026-12-15).
+        Assert.Equal(PadLook.XboxPhotoBlack, o.ResolvePadLook(PadFamily.Unknown));
         Assert.Equal(PadLook.DualSensePhoto, o.ResolveGhostPadLook(PadFamily.DualSense));
-        Assert.Equal(PadLook.Xbox, o.ResolveGhostPadLook(PadFamily.Unknown));
+        Assert.Equal(PadLook.XboxPhotoBlack, o.ResolveGhostPadLook(PadFamily.Unknown));
 
         // A look chosen stays, whatever the controller; the ghost's Auto takes it too.
         o.padLook = nameof(PadLook.Minimal);

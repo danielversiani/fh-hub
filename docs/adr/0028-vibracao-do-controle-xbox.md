@@ -1,6 +1,7 @@
 # 0028. Controlar os quatro motores do controle Xbox pelo app
 
 - **Status:** Aceita (o dono aprovou em 2026-12-04, depois do teste principal: o app vibrando com o jogo na frente). Os itens 2, 5, 7 e 8 da decisão foram substituídos pelo [ADR-0034](0034-vibracao-xbox-pelo-relatorio-do-controle.md) em 2026-12-12. O item 4 foi ampliado pelo [ADR-0035](0035-ajustes-da-vibracao-xbox-pedidos-pelo-dono.md) em 2026-12-12.
+- **Em teste:** o [ADR-0039](0039-escorregamento-aviso-e-perda.md) (Proposta, em teste desde 2026-12-17) mudaria o item 4 nos quatro escorregamentos (freio, tração, saindo de frente e de traseira): duas fases, aviso e "perdeu", com ritmo fixo em cada uma, sem seguir mais as regras do DualSense.
 - **Data:** 2026-12-04
 - **Relacionada a:** [ADR-0026](0026-gatilhos-e-vibracao-do-dualsense.md) (o mesmo trabalho para o DualSense) e [ADR-0025](0025-app-de-overlays-no-jogo.md) (o app para Windows).
 

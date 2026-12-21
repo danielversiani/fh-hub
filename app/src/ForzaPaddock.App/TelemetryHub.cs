@@ -78,6 +78,21 @@ namespace ForzaPaddock.App
         /// <summary>The ghosts the player chose in LABS › Voltas (ADR-0029, stage 3), in their order.</summary>
         public void SetChosenGhosts(IEnumerable<LapReference> laps) => _session.Laps.SetChosen(laps);
 
+        /// <summary>The rows of the lap being driven that LABS's live 3D view has not had yet (<see cref="LapTracker.Live"/>).</summary>
+        public LiveRows ReadLive(LiveCursor seen)
+        {
+            lock (_lock) return _session.Laps.Live(seen);
+        }
+
+        /// <summary>
+        /// The ghost the overlays follow now (the first one chosen for the track, else the reference the delta bar picks),
+        /// or null outside an event or with none: the live 3D view shows its recording as the ghost when there is one.
+        /// </summary>
+        public LapReference? CurrentGhost()
+        {
+            lock (_lock) return Core.Delta.Ghosts.First(_session.Laps.State, _session.GhostKind)?.Source;
+        }
+
         public int ListenPort { get; private set; }
         public int RelayPort { get; private set; }
         /// <summary>Set when the port could not be opened.</summary>

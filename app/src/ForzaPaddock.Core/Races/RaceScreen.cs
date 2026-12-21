@@ -25,6 +25,10 @@ namespace ForzaPaddock.Core.Races
         public double? Km;
         /// <summary>The number of laps; null on a sprint, or when not read.</summary>
         public int? Laps;
+        /// <summary>The season, time of day and weather on the row's line at the sign-up (2026-12-19); blank where not read.</summary>
+        public RaceConditions Conditions;
+        /// <summary>Sign-up: where the season's coloured square is, for <see cref="RaceReader.ReadSeasons"/>.</summary>
+        internal Box? Square;
     }
 
     /// <summary>What the sign-up or the screen before the start says about a championship.</summary>
@@ -57,12 +61,13 @@ namespace ForzaPaddock.Core.Races
         /// </summary>
         public bool Whole => Rows.Count > 0 && Rows.All(r => r.Route != null) && (Kind == RaceScreenKind.Lobby || (Header != null && !Partial));
 
-        /// <summary>One line for the races log: route ids and numbers only.</summary>
+        /// <summary>One line for the races log: route ids, numbers and the app's own words for the conditions only.</summary>
         public string Describe()
         {
             string Row(RaceRow r) => (r.Route?.id ?? "?")
                 + (r.Km.HasValue ? " " + r.Km.Value.ToString("0.0", CultureInfo.InvariantCulture) + " km" : "")
-                + (r.Laps.HasValue ? " " + r.Laps.Value + " laps" : "");
+                + (r.Laps.HasValue ? " " + r.Laps.Value + " laps" : "")
+                + (r.Conditions.Any ? " " + r.Conditions : "");
             var what = Kind == RaceScreenKind.SignUp
                 ? "sign-up " + Number + "/" + Total + " [" + string.Join(", ", Rows.Select(Row)) + "]"
                   + (Header == null ? " (no fraction" + (Dropped != null ? ": " + Dropped : "") + ")" : "") + (Partial ? " (rows missing)" : "")
@@ -110,6 +115,11 @@ namespace ForzaPaddock.Core.Races
         private const float RowSlack = 0.03f;
         /// <summary>The fraction's line starts at most this far left of the routes (0.11 on the prints).</summary>
         private const float HeaderLeft = 0.16f;
+        /// <summary>
+        /// The conditions' line under a row's length ("Summer / Late Afternoon / Clear"; prints 78 and 83: 37 pixels of 1,124
+        /// under it, starting 121 left of the route's name): between these, its pieces starting no further right than that.
+        /// </summary>
+        private const float ConditionsFrom = 0.02f, ConditionsTo = 0.052f, ConditionsRight = 0.25f;
 
         public static RaceScreen? Read(IReadOnlyList<OcrLine> lines, int width, int height, RouteNames routes)
         {
@@ -183,6 +193,16 @@ namespace ForzaPaddock.Core.Races
             var left = matched.Select(r => r.name.Box.X).OrderBy(x => x).ElementAt(matched.Count / 2);
             var column = rows.Where(r => Math.Abs(r.name.Box.X - left) <= h * SameLeft).OrderBy(r => r.name.Box.Y).ToList();
 
+            foreach (var r in column)
+            {
+                r.row.Conditions = RaceConditions.Read(string.Join(" / ", lines
+                    .Where(l => l.Box.Y - r.detail.Box.Y >= h * ConditionsFrom && l.Box.Y - r.detail.Box.Y <= h * ConditionsTo
+                        && l.Box.X >= left - h * HeaderLeft && l.Box.X <= left + h * ConditionsRight)
+                    .OrderBy(l => l.Box.X)
+                    .Select(l => l.Text)));
+                r.row.Square = SeasonSquare.Beside(r.name.Box, h);
+            }
+
             var first = column[0].name;
             // The nearest fraction above, starting just left of the routes (prints 78 and 83: 0.11 of
             // the height) and saying at most two races more than were read; a row not read at the top
@@ -236,6 +256,14 @@ namespace ForzaPaddock.Core.Races
                 Partial = partial,
                 Dropped = dropped,
             };
+        }
+
+        /// <summary>The seasons the OCR did not read, from the colour of their squares (<see cref="SeasonSquare"/>); the picture is the one the lines came from.</summary>
+        public static void ReadSeasons(RaceScreen screen, byte[] bgra, int width, int height, int stride)
+        {
+            foreach (var row in screen.Rows)
+                if (row.Conditions.Season == null && row.Square.HasValue)
+                    row.Conditions.Season = SeasonSquare.Find(bgra, width, height, stride, row.Square.Value);
         }
 
         /// <summary>Each route name's place (from 0) under the fraction, or null when one is not near a place.</summary>

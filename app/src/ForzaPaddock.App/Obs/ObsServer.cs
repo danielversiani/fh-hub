@@ -53,6 +53,12 @@ namespace ForzaPaddock.App.Obs
             public byte[]? Png;
             public int PngVersion = -1;
             public bool PngVisible;
+            /// <summary>
+            /// When the app drew the picture (ms since 1970, UTC, so an app closed and opened again keeps counting up),
+            /// and the one of the newest PNG: the page shows each picture a fixed short time after it was drawn, at
+            /// OBS's own pace (2026-12-16).
+            /// </summary>
+            public double Stamp, PngStamp;
             public bool Encoding;
             /// <summary>PNGs made so far (for the pictures-a-second the app shows).</summary>
             public int Made;
@@ -80,6 +86,8 @@ namespace ForzaPaddock.App.Obs
         private readonly object _signal = new object();
         private int _stamp;
         private readonly Stopwatch _clock = Stopwatch.StartNew();
+        /// <summary>When <see cref="_clock"/> started, in ms since 1970 (UTC).</summary>
+        private readonly double _born = (DateTime.UtcNow - new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc)).TotalMilliseconds;
         private readonly object _layoutGate = new object();
         private List<Place> _layout = new List<Place>();
         private TcpListener? _listener;
@@ -140,6 +148,15 @@ namespace ForzaPaddock.App.Obs
                 return now - feed.LiveAt < 5000 || now - feed.PublishedAt >= IdleMs;
             }
         }
+
+        /// <summary>When a page from before 2026-12-16 (no <c>v=</c>) last watched (ms on <see cref="_clock"/>).</summary>
+        private long _oldPageAt = -100_000;
+
+        /// <summary>
+        /// A page from an earlier version of the app watches now: it can never load itself again, so the app's OBS
+        /// card asks the player to refresh the source in OBS (2026-12-16).
+        /// </summary>
+        public bool OldPage() => _clock.ElapsedMilliseconds - Interlocked.Read(ref _oldPageAt) < 5000;
 
         /// <summary>Some page watches at full speed (OBS records or streams, or a browser), for the app's OBS card.</summary>
         public bool AnyLive()
@@ -227,6 +244,7 @@ namespace ForzaPaddock.App.Obs
                     feed.Visible = true;
                     feed.PublishedAt = _clock.ElapsedMilliseconds;
                 }
+                feed.Stamp = _born + _clock.Elapsed.TotalMilliseconds;
                 feed.Version++;
                 if (!feed.Encoding)
                 {
@@ -249,11 +267,13 @@ namespace ForzaPaddock.App.Obs
             {
                 int version, width, height, stride;
                 bool visible, premultiplied;
+                double stamp;
                 lock (feed.Gate)
                 {
                     while (feed.Version == done && _running) Monitor.Wait(feed.Gate, 1000);
                     if (!_running) break;
                     version = feed.Version;
+                    stamp = feed.Stamp;
                     visible = feed.Visible && feed.Width > 0;
                     width = feed.Width;
                     height = feed.Height;
@@ -271,6 +291,7 @@ namespace ForzaPaddock.App.Obs
                 {
                     feed.Png = png;
                     feed.PngVersion = version;
+                    feed.PngStamp = stamp;
                     feed.PngVisible = visible;
                     if (visible) feed.Made++;
                 }
@@ -330,8 +351,12 @@ namespace ForzaPaddock.App.Obs
                     if (path == "/" || path == "/index.html") Send(stream, "text/html; charset=utf-8", Encoding.UTF8.GetBytes(ObsPages.Index(this, Layout())));
                     else if (path == "/layout" || path.StartsWith("/box/", StringComparison.Ordinal)) Send(stream, "text/html; charset=utf-8", Encoding.UTF8.GetBytes(ObsPages.Viewer));
                     else if (path == "/layout.json") Send(stream, "application/json", Encoding.UTF8.GetBytes(LayoutJson()));
-                    else if (path == "/events") Stream(stream, Ids(query >= 0 ? full.Substring(query + 1) : ""), Idle(query >= 0 ? full.Substring(query + 1) : ""));
-                    else if (path.StartsWith("/stream/", StringComparison.Ordinal)) Stream(stream, new[] { Uri.UnescapeDataString(path.Substring(8)) }, idle: false);
+                    else if (path == "/events")
+                    {
+                        var asked = query >= 0 ? full.Substring(query + 1) : "";
+                        Stream(stream, Ids(asked), Idle(asked), PageOf(asked));
+                    }
+                    else if (path.StartsWith("/stream/", StringComparison.Ordinal)) Stream(stream, new[] { Uri.UnescapeDataString(path.Substring(8)) }, idle: false, page: 0);
                     else Send(stream, "text/plain", Encoding.UTF8.GetBytes("Not found"), "404 Not Found");
                 }
                 catch (Exception e) when (e is IOException || e is SocketException || e is ObjectDisposedException)
@@ -379,13 +404,29 @@ namespace ForzaPaddock.App.Obs
         /// <summary>The page watches idle (<c>idle=1</c>): OBS is open but records nothing.</summary>
         private static bool Idle(string query) => query.Split('&').Contains("idle=1");
 
-        /// <summary>
-        /// Boxes' pictures, pushed as Server-Sent Events over one connection: "frame" with the box's name
-        /// and a PNG (base64) when its picture changes, "hide" with the name when the box should not show,
-        /// and a comment every 2 s to keep the line open. Idle, at most a picture of each box every half second.
-        /// </summary>
-        private void Stream(NetworkStream stream, string[] ids, bool idle)
+        /// <summary>The page's version (<c>v=3</c>); 0 for a page from before 2026-12-16, which has none.</summary>
+        private static int PageOf(string query)
         {
+            foreach (var part in query.Split('&'))
+                if (part.StartsWith("v=", StringComparison.Ordinal) && int.TryParse(part.Substring(2), NumberStyles.Integer, CultureInfo.InvariantCulture, out var page))
+                    return page;
+            return 0;
+        }
+
+        /// <summary>
+        /// Boxes' pictures, pushed as Server-Sent Events over one connection: "frame" with the box's name, when
+        /// the app drew the picture (ms since 1970) and a PNG (base64) when its picture changes, "hide" with the
+        /// name and the time when the box should not show, and a comment every 2 s to keep the line open. Idle,
+        /// at most a picture of each box every half second.
+        /// </summary>
+        /// <remarks>
+        /// A page from before 2026-12-16 (no <c>v=</c>) gets "frame" with only the name and the PNG, and "hide"
+        /// with only the name: OBS keeps a page open for days, and that page, still open after the app was
+        /// updated, could not read the new pictures and showed nothing (owner, 2026-12-16).
+        /// </remarks>
+        private void Stream(NetworkStream stream, string[] ids, bool idle, int page)
+        {
+            var stamped = page >= 3;
             var head = Encoding.ASCII.GetBytes("HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nCache-Control: no-store\r\nConnection: keep-alive\r\n\r\n");
             stream.Write(head, 0, head.Length);
             var feeds = ids.Select(FeedOf).ToArray();
@@ -397,11 +438,13 @@ namespace ForzaPaddock.App.Obs
                 lock (_signal) stamp = _stamp;
                 text.Clear();
                 var now = _clock.ElapsedMilliseconds;
+                if (!stamped) Interlocked.Exchange(ref _oldPageAt, now);
                 for (var i = 0; i < feeds.Length; i++)
                 {
                     var feed = feeds[i];
                     byte[]? png;
                     bool visible;
+                    double drawn;
                     lock (feed.Gate)
                     {
                         feed.WatchedAt = now;
@@ -409,10 +452,13 @@ namespace ForzaPaddock.App.Obs
                         if (feed.PngVersion == sent[i]) continue;
                         sent[i] = feed.PngVersion;
                         png = feed.Png;
+                        drawn = feed.PngStamp;
                         visible = feed.PngVisible && png != null;
                     }
-                    if (visible) text.Append("event: frame\ndata: ").Append(ids[i]).Append(' ').Append(Convert.ToBase64String(png!)).Append("\n\n");
-                    else text.Append("event: hide\ndata: ").Append(ids[i]).Append("\n\n");
+                    text.Append(visible ? "event: frame\ndata: " : "event: hide\ndata: ").Append(ids[i]);
+                    if (stamped) text.Append(' ').Append(drawn.ToString("0.0", CultureInfo.InvariantCulture));
+                    if (visible) text.Append(' ').Append(Convert.ToBase64String(png!));
+                    text.Append("\n\n");
                 }
                 if (text.Length == 0)
                 {
@@ -439,7 +485,8 @@ namespace ForzaPaddock.App.Obs
         {
             var parts = Layout().Select(p => string.Format(CultureInfo.InvariantCulture, "{{\"id\":\"{0}\",\"x\":{1:0.#####},\"y\":{2:0.#####},\"w\":{3:0.#####},\"h\":{4:0.#####},\"o\":{5:0.###}}}", p.Id, p.X, p.Y, p.W, p.H,
                                                                      p.Opacity > 0 ? p.Opacity : 1.0));
-            return "{\"boxes\":[" + string.Join(",", parts) + "]}";
+            // "page": the viewer's version; a page of another version loads itself again (2026-12-16).
+            return "{\"page\":" + ObsPages.Version.ToString(CultureInfo.InvariantCulture) + ",\"boxes\":[" + string.Join(",", parts) + "]}";
         }
 
         private static string LocalAddress()

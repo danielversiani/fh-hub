@@ -112,6 +112,8 @@ namespace ForzaPaddock.App.Ui
                     break;
                 case BoxKind.Races:
                     Choice(options, "boxopts.races.model", Enum.GetNames(typeof(RacesModel)), "boxopts.races.", o => o.races, (o, v) => o.races = v);
+                    Check(options, "boxopts.racesTrack", o => o.racesTrack, (o, v) => o.racesTrack = v);
+                    Check(options, "boxopts.racesConditions", o => o.racesConditions, (o, v) => o.racesConditions = v);
                     Check(options, "boxopts.racesCarPick", o => o.racesCarPick, (o, v) => o.racesCarPick = v);
                     Check(options, "boxopts.racesOffMeta", o => o.racesOffMeta, (o, v) => o.racesOffMeta = v);
                     Choice(options, "boxopts.racesHide", BoxOptions.RacesHideChoices.Select(s => s.ToString(System.Globalization.CultureInfo.InvariantCulture)).ToArray(), "boxopts.racesHide.",
@@ -154,6 +156,13 @@ namespace ForzaPaddock.App.Ui
                 case BoxKind.Compass:
                     Choice(options, "boxopts.compassModel", Enum.GetNames(typeof(CompassModel)), "boxopts.compassModel.", o => o.compassModel, (o, v) => o.compassModel = v);
                     Check(options, "boxopts.compassDegrees", o => o.compassDegrees, (o, v) => o.compassDegrees = v);
+                    break;
+                // The one-strip HUD (2026-12-19): the cells beside the lap and the time now.
+                case BoxKind.HudStrip:
+                    Check(options, "boxopts.stripBest", o => o.stripBest, (o, v) => o.stripBest = v);
+                    Check(options, "boxopts.stripDelta", o => o.stripDelta, (o, v) => o.stripDelta = v);
+                    Check(options, "boxopts.stripTotal", o => o.stripTotal, (o, v) => o.stripTotal = v);
+                    Check(options, "boxopts.stripLeft", o => o.stripLeft, (o, v) => o.stripLeft = v);
                     break;
                 // The car's dynamics (2026-12-11), in the Dynamics tab.
                 case BoxKind.Drift:
@@ -224,7 +233,16 @@ namespace ForzaPaddock.App.Ui
             // configurável"), kept with the boxes' style like its opacities, so the preset's snapshot carries it.
             _backdrop = new PictureRows(app, () => app.Settings.Boxes ??= BoxStyle.Standard(), kind, () => _live.Invalidate(), c => options.Add(c));
             // Its own look (the owner's answer of 2026-12-15, "Todas as caixas"): the picture boxes have no text, only the background.
-            _look = new OwnLookRows(app, kind, text: !ImageBoxes.Is(kind), () => _live.Invalidate(), c => options.Add(c));
+            _look = new OwnLookRows(app, kind, text: !ImageBoxes.Is(kind), () => _live.Invalidate(), c => options.Add(c))
+            {
+                // The rows that change nothing while the box draws no background (A2, A3 of the 2026-12-21 sweep) are greyed
+                // as the options' own rows are. The typeface, text colour and shadow still apply in the HUD's Legacy look.
+                Background = BackgroundDrawn,
+            };
+            // The Legacy HUD boxes still draw the soft shadow with "Fundo: Sombra suave", which the background opacity sets.
+            _opacity.Background = () => BackgroundDrawn() || (Legacy() && (app.Settings.Boxes ?? BoxStyle.Standard()).Fill == BoxFill.Shadow);
+            // Back to the shared look and opacities (A10 of the 2026-12-21 sweep), asked first.
+            options.Add(new Row()).Add(new PillButton(T.Get("look.reset"), PillKind.Ghost, Theme.Glyph.Undo, (s, e) => ResetLook()));
             // What every overlay shares: the background (in Layout) and where it sits (Edit boxes). The picture boxes
             // are on the Layout tab already, under that background.
             if (!ImageBoxes.Is(kind))
@@ -240,6 +258,59 @@ namespace ForzaPaddock.App.Ui
                 _app.SaveSettings();
             };
             _app.PresetsChanged += LoadShown;
+        }
+
+        /// <summary>
+        /// Whether the box draws its background now (A2, A3 of the 2026-12-21 sweep): not the HUD boxes in the game's Legacy
+        /// look (no plate, as in the game), not a picture box or a drawn controller with "Fundo atrás…" off (the Minimal
+        /// controller always has it).
+        /// </summary>
+        private bool BackgroundDrawn()
+        {
+            var o = _app.Settings.BoxOptions;
+            if (o == null) return true;
+            switch (_kind)
+            {
+                case BoxKind.Laps:
+                case BoxKind.Times:
+                case BoxKind.Position:
+                    return !Legacy();
+                case BoxKind.Pad:
+                    return o.ResolvePadLook(ForzaPaddock.Core.Pad.PadFamily.Unknown) == ForzaPaddock.Core.Pad.PadLook.Minimal || o.padBackground;
+                case BoxKind.GhostPad:
+                    return o.ResolveGhostPadLook(ForzaPaddock.Core.Pad.PadFamily.Unknown) == ForzaPaddock.Core.Pad.PadLook.Minimal || o.ghostPadBackground;
+                default:
+                    return !ImageBoxes.Is(_kind) || o.ImageBackgroundOf(_kind);
+            }
+        }
+
+        /// <summary>A HUD box in the game's Legacy look: no plate, as in the game, whatever the background (A2).</summary>
+        private bool Legacy()
+        {
+            var o = _app.Settings.BoxOptions;
+            if (o == null) return false;
+            switch (_kind)
+            {
+                case BoxKind.Laps: return o.LapsLook == HudLook.Legacy;
+                case BoxKind.Times: return o.TimesLook == HudLook.Legacy;
+                case BoxKind.Position: return o.PositionLook == HudLook.Legacy;
+                default: return false;
+            }
+        }
+
+        /// <summary>
+        /// "Voltar ao padrão" (A10 of the 2026-12-21 sweep): after a question, this box's own look and opacities follow the
+        /// shared ones again (<see cref="OwnLookRows.ForgetOwn"/>). Its options above and its background picture stay.
+        /// </summary>
+        private void ResetLook()
+        {
+            if (!Dialogs.Confirm(FindForm(), T.Get("look.reset"), T.Format("look.reset.box.question", T.Get("box." + _kind)), T.Get("look.reset.yes"))) return;
+            OwnLookRows.ForgetOwn(_app.Settings.Boxes ??= BoxStyle.Standard(), _kind);
+            _opacity.Load();
+            _look.Load();
+            _app.ApplyBoxOptions();
+            _app.SaveSettings();
+            _live.Invalidate();
         }
 
         /// <summary>The laps, times and position boxes' look: the app's own or like the game's (one help for the three).</summary>
@@ -280,6 +351,9 @@ namespace ForzaPaddock.App.Ui
             if (_loading) return;
             change(_app.Settings.BoxOptions!);
             Greyed();
+            // The look rows follow the options too: a Legacy look or a "Fundo atrás…" check greys or lights them (A2, A3).
+            _look.Load();
+            _opacity.Load();
             _app.ApplyBoxOptions();
             _live.Invalidate();
             _saveTimer.Stop();
@@ -322,8 +396,9 @@ namespace ForzaPaddock.App.Ui
     }
 
     /// <summary>
-    /// An overlay drawing itself at the size it has over a 1080p game: the game's telemetry while the
-    /// player drives, else a lap the app makes up (the slip warnings take turns, so each can be seen).
+    /// An overlay drawing itself at the size it has over the game (its place in the preset in use, on the game's screen;
+    /// 2026-12-21), scaled down to fit: the game's telemetry while the player drives, else a lap the app makes up (the slip
+    /// warnings take turns, so each can be seen).
     /// </summary>
     internal sealed class BoxLive : Control, IMeasure
     {
@@ -356,6 +431,7 @@ namespace ForzaPaddock.App.Ui
                 case BoxKind.Laps:
                 case BoxKind.Position:
                 case BoxKind.Compass:
+                case BoxKind.HudStrip:
                 case BoxKind.Drift:
                 case BoxKind.Image:
                 case BoxKind.Image2:
@@ -424,7 +500,7 @@ namespace ForzaPaddock.App.Ui
         {
             var g = e.Graphics;
             Theme.Smooth(g);
-            using (var b = new SolidBrush(Parent?.BackColor ?? Theme.Bg)) g.FillRectangle(b, ClientRectangle);
+            CardGround.Paint(g, this);
             var area = new Rectangle(0, 0, Width - 1, Height - 1);
             // A sky over a road, like the pictures of the boxes: the overlay reads over the game, not over the app.
             using (var path = Theme.Round(area, Theme.Corner))
@@ -432,8 +508,14 @@ namespace ForzaPaddock.App.Ui
                 g.FillPath(sky, path);
 
             var frame = Moment(out var live);
-            var placement = Preset.Placement(_kind);
-            var size = new Size(Math.Max(1, (int)Math.Round(placement.Width * 1920)), Math.Max(1, (int)Math.Round(placement.Height * 1080)));
+            // The box as the player has it (2026-12-21): its place in the preset in use, on the screen the game is on, so its
+            // words look as big next to the rest as they will over the game (it was always the default place over a 1080p
+            // game, and a big box on a 1440p screen read much better here than in the game). The default place when the
+            // preset has none, and always in --preview (the same picture every time).
+            var placement = (_app.IsPreview ? null : _app.Current.Find(_kind)) ?? Preset.Placement(_kind);
+            var screen = _app.IsPreview ? new Size(1920, 1080) : _app.Game.ScreenBounds.Size;
+            if (screen.Width <= 0 || screen.Height <= 0) screen = new Size(1920, 1080);
+            var size = new Size(Math.Max(1, (int)Math.Round(placement.Width * screen.Width)), Math.Max(1, (int)Math.Round(placement.Height * screen.Height)));
             var room = new Size(area.Width - Theme.S(40), area.Height - Theme.S(64));
             var scale = Math.Min(Theme.K * 1.1f, Math.Min(room.Width / (float)size.Width, room.Height / (float)size.Height));
             var shown = new Size((int)(size.Width * scale), (int)(size.Height * scale));
@@ -462,8 +544,8 @@ namespace ForzaPaddock.App.Ui
             if (live)
             {
                 var dot = new PointF(tag.Left + Theme.S(12), tag.Top + tag.Height / 2f);
-                Theme.GlowDot(g, dot, Theme.Sf(3.5f), Theme.Ok);
-                using (var b = new SolidBrush(Theme.Ok)) g.FillEllipse(b, dot.X - Theme.Sf(3.5f), dot.Y - Theme.Sf(3.5f), Theme.Sf(7), Theme.Sf(7));
+                Theme.GlowDot(g, dot, Theme.Sf(3.5f), Theme.Accent);
+                using (var b = new SolidBrush(Theme.Accent)) g.FillEllipse(b, dot.X - Theme.Sf(3.5f), dot.Y - Theme.Sf(3.5f), Theme.Sf(7), Theme.Sf(7));
                 textLeft = tag.Left + Theme.S(21);
             }
             TextRenderer.DrawText(g, label, font, new Rectangle(textLeft, tag.Top, tag.Right - textLeft, tag.Height), Theme.Text, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
@@ -488,12 +570,13 @@ namespace ForzaPaddock.App.Ui
         /// <summary>The slip warnings take turns every 2.5 s, so the player sees each one and what it cost.</summary>
         public static void SlipTurn(Frame f, int step)
         {
+            // The wheels, the angle and the side G are what the box's card draws (2026-12-19).
             var states = new[]
             {
-                new SlipState { Balance = Balance.Understeer, SpeedLost = 4.4f },
-                new SlipState { Balance = Balance.Oversteer, SpeedLost = 1.8f },
-                new SlipState { WheelSpin = true },
-                new SlipState { Lockup = true },
+                new SlipState { Balance = Balance.Understeer, SpeedLost = 4.4f, Angle = 3f, SideG = 1.1f, Grip = new WheelSet(1.5f, 1.3f, 0.6f, 0.5f) },
+                new SlipState { Balance = Balance.Oversteer, SpeedLost = 1.8f, Angle = -12f, SideG = -1.4f, Grip = new WheelSet(0.4f, 0.5f, 1.25f, 1.45f) },
+                new SlipState { WheelSpin = true, Angle = 1f, Ratio = new WheelSet(0f, 0f, 1.6f, 2.4f), Grip = new WheelSet(0.3f, 0.3f, 1.2f, 1.9f) },
+                new SlipState { Lockup = true, Ratio = new WheelSet(-3.4f, -0.4f, 0f, 0f), Grip = new WheelSet(1.6f, 0.9f, 0.4f, 0.4f) },
             };
             var s = states[(step / 25) % states.Length];
             f.SlipAlert = s;

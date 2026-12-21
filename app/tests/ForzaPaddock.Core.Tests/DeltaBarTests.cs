@@ -116,7 +116,8 @@ public class DeltaBarTests
         Assert.Equal("−0.73", DeltaText.Gap(-0.734f, 2));
         Assert.Equal("+1.060", DeltaText.Gap(1.06f, 3));
         Assert.Equal("0.00", DeltaText.Gap(-0.004f, 2));
-        Assert.Equal("—", DeltaText.Gap(null, 2));
+        Assert.Equal("–", DeltaText.Gap(null, 2));
+        Assert.Equal(DeltaText.None, DeltaText.Gap(float.NaN, 2));
         Assert.True(DeltaText.IsZero(0.0004f, 3));
         Assert.Equal("1:43.120", DeltaText.LapTime(103.12f));
         Assert.Equal("1:00.000", DeltaText.LapTime(59.9998f));
@@ -133,10 +134,61 @@ public class DeltaBarTests
         Assert.Equal("−0,73", DeltaText.Gap(-0.734f, 2, pt));
         Assert.Equal("−0.73", DeltaText.Gap(-0.734f, 2, en));
         Assert.Equal("0,00", DeltaText.Gap(0.001f, 2, pt));
-        Assert.Equal("—", DeltaText.Gap(null, 2, pt));
+        Assert.Equal("–", DeltaText.Gap(null, 2, pt));
         Assert.Equal("+0,5", DeltaText.Mark(0.5f, pt));
         Assert.Equal("−2", DeltaText.Mark(-2f, pt));
         Assert.Equal("+0.5", DeltaText.Mark(0.5f, en));
+        // Every decimal takes the language's sign, lap times included (2026-12-21 sweep).
+        Assert.Equal("1:43,120", DeltaText.LapTime(103.12f, pt));
+        Assert.Equal("1:43.120", DeltaText.LapTime(103.12f, en));
+        Assert.Equal("0:42,09", DeltaText.Clock(42.094f, 2, pt));
+        Assert.Equal("00:42.094", DeltaText.Clock(42.094f, 3, en, twoFigureMinutes: true));
+        Assert.Equal("-:--,--", DeltaText.Dashes(2, pt));
+        Assert.Equal("--:--.---", DeltaText.Dashes(3, en, twoFigureMinutes: true));
+        Assert.Equal("23,45", DeltaText.Seconds(23.449f, 2, pt));
+        Assert.Equal(",", DeltaText.DecimalSign(pt));
+        Assert.Equal(".", DeltaText.DecimalSign(null));
+    }
+
+    [Theory]
+    [InlineData(171.532f, 3, "2:51.532")]
+    [InlineData(42.099f, 2, "0:42.09")]
+    [InlineData(42.099f, 1, "0:42.0")]
+    [InlineData(59.9999f, 3, "1:00.000")]
+    [InlineData(-1f, 3, "0:00.000")]
+    public void TheClockRoundsToTheMillisecondThenCuts(float seconds, int decimals, string text) =>
+        Assert.Equal(text, DeltaText.Clock(seconds, decimals));
+
+    [Fact]
+    public void TheMainDeltaIsTheNumberTheBarDrawsBiggest()
+    {
+        var state = new DeltaState
+        {
+            InEvent = true,
+            Session = new RefGap { Delta = 0.4f, Time = 90f, IsLap = true },
+            CarBest = new RefGap { Delta = -0.2f, Time = 89f, IsLap = true },
+        };
+        var ruler = new DeltaBarDesign();
+        Assert.False(DeltaMainRule.Of(ruler).UpperFirst);
+        Assert.Equal(DeltaRef.Session, DeltaMainRule.Of(ruler).Pick(state)!.Reference);
+        var card = new DeltaBarDesign { model = nameof(DeltaModel.Card) };
+        Assert.Equal(DeltaRef.CarBest, DeltaMainRule.Of(card).Pick(state)!.Reference);
+        Assert.Equal(-0.2f, DeltaMainRule.Of(card).Pick(state)!.Delta);
+        // A bar that follows the boxes' Cards look is a card; one whose model he picked stays his.
+        var cards = new BoxStyle { look = nameof(BoxLookStyle.Cards) };
+        Assert.True(DeltaMainRule.Of(ruler, cards).UpperFirst);
+        Assert.False(DeltaMainRule.Of(new DeltaBarDesign { modelPicked = true }, cards).UpperFirst);
+        Assert.False(DeltaMainRule.Of(ruler, null).UpperFirst);
+        // Without a session lap, the upper reference; without both, nothing.
+        state.Session = null;
+        Assert.Equal(DeltaRef.CarBest, DeltaMainRule.Of(ruler).Pick(state)!.Reference);
+        Assert.Null(DeltaMainRule.Of(ruler).Pick(new DeltaState { InEvent = true }));
+        // The upper choice "None": always the session best.
+        var none = new DeltaMainRule(DeltaTop.None, upperFirst: true, decimals: 3);
+        Assert.Equal(DeltaRef.Session, none.Pick(new DeltaState { Session = new RefGap { Delta = 1f } })!.Reference);
+        Assert.Equal(3, none.Decimals);
+        Assert.Equal(3, new DeltaMainRule(DeltaTop.CarBest, false, 9).Decimals);
+        Assert.Equal("delta.tag.AnyCar", DeltaMainRule.TagKey(DeltaRef.AnyCar));
     }
 
     [Fact]
@@ -158,5 +210,21 @@ public class DeltaBarTests
         Assert.Equal(DeltaBarDemo.Still(DeltaTop.CarBest).Session!.Delta, DeltaBarDemo.Still(DeltaTop.CarBest).Session!.Delta);
         Assert.Null(DeltaBarDemo.At(3, DeltaTop.None).Top);
         Assert.Null(DeltaBarDemo.At(3, DeltaTop.CarBest, firstLap: true).Session);
+    }
+
+    [Fact]
+    public void TheModelAloneSaysCardOrRuler()
+    {
+        // A4 of the 2026-12-21 sweep: a frame saved with the old "Estilo" row (a card's frame on a ruler, a classic box on a
+        // card) goes back to its family's look when the design is cleaned.
+        var d = new DeltaBarDesign();
+        d.box = BoxStyle.Bare();
+        d.box.look = nameof(BoxLookStyle.Cards);
+        d.cardBox = DeltaBarDesign.CardFrame();
+        d.cardBox.look = nameof(BoxLookStyle.Classic);
+        d.Clean();
+        Assert.False(d.Box.IsCards);
+        d.model = nameof(DeltaModel.Card);
+        Assert.True(d.Box.IsCards);
     }
 }

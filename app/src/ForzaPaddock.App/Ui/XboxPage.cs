@@ -94,8 +94,11 @@ namespace ForzaPaddock.App.Ui
             motors.Add(_gameMessage);
 
             // The tablet output (ADR-0038): for a PC streamed to an Android tablet with the controller paired to
-            // it. Here, before the effects, which it uses too (the agent's placement, to confirm with the owner).
-            var tabletCard = Content.Add(new Card(T.Get("xbox.tablet.eyebrow"), T.Get("xbox.tablet.title"), T.Get("xbox.tablet.description")));
+            // it. Here, before the effects, which it uses too (the agent's placement, to confirm with the owner). Shown only in the
+            // owner's edition (the owner, 2026-12-15: "É algo bem nichado que faz sentido pra mim só"); the others build it
+            // and never show it.
+            var tabletCard = new Card(T.Get("xbox.tablet.eyebrow"), T.Get("xbox.tablet.title"), T.Get("xbox.tablet.description"));
+            if (Edition.Owner) Content.Add(tabletCard);
             _tabletOn = tabletCard.Add(new Toggle(T.Get("xbox.tablet.on"), T.Get("xbox.tablet.on.description"), settings.TabletOn));
             _tabletOn.CheckedChanged += (s, e) => TabletApply();
             var where = tabletCard.Add(new Row { Gap = Theme.S(10) });
@@ -113,11 +116,11 @@ namespace ForzaPaddock.App.Ui
             tabletCard.Add(_tabletStatus);
             tabletCard.Add(_tabletMessage);
             for (var i = 1; i <= 4; i++)
-                tabletCard.Add(new TextBlock(i.ToString(CultureInfo.InvariantCulture) + ".  " + T.Get("xbox.tablet.step" + i), Theme.Body(9.5f), Theme.Muted));
+                tabletCard.Add(Parts.Step(i, T.Get("xbox.tablet.step" + i)));
 
             var live = Content.Add(new Card(T.Get("xbox.live.eyebrow"), T.Get("xbox.live.title"), T.Get("xbox.live.description")));
             _liveCard = live;
-            live.Add(new TextBlock(T.Get("xbox.live.game"), Theme.BodySemibold(9.5f), Theme.Text));
+            live.Add(new TextBlock(T.Get("xbox.live.game"), Theme.Body(9.5f), Theme.Text));
             live.Add(_live);
             _live.SetQuietly(_lab.Feel.live);
             _live.CheckedChanged += (s, e) =>
@@ -142,10 +145,10 @@ namespace ForzaPaddock.App.Ui
                 _save();
             };
             var all = Enum.GetValues(typeof(XboxEffect)).Cast<XboxEffect>().ToArray();
-            live.Add(new TextBlock(T.Get("xbox.group.triggers"), Theme.BodySemibold(9.5f), Theme.Text));
+            live.Add(Parts.Heading(T.Get("xbox.group.triggers")));
             foreach (var effect in all.Where(XboxFeel.OnTrigger)) _effects.Add(new EffectRows(this, live, effect));
             AddTests(live, all.Where(XboxFeel.OnTrigger).Select(e => (e, 0)));
-            live.Add(new TextBlock(T.Get("xbox.group.grips"), Theme.BodySemibold(9.5f), Theme.Text));
+            live.Add(Parts.Heading(T.Get("xbox.group.grips")));
             foreach (var effect in all.Where(e => !XboxFeel.OnTrigger(e))) _effects.Add(new EffectRows(this, live, effect));
             AddTests(live, new[] { (XboxEffect.Understeer, 0), (XboxEffect.Oversteer, 0), (XboxEffect.Kerbs, -1), (XboxEffect.Kerbs, 1), (XboxEffect.Impacts, 0), (XboxEffect.Engine, 0) });
             live.Add(_testMessage);
@@ -155,7 +158,7 @@ namespace ForzaPaddock.App.Ui
 
             var steps = Content.Add(new Card(T.Get("pad.steps.eyebrow"), T.Get("pad.steps.title")));
             for (var i = 1; i <= 4; i++)
-                steps.Add(new TextBlock(i.ToString(CultureInfo.InvariantCulture) + ".  " + T.Get("xbox.steps." + i), Theme.Body(9.5f)));
+                steps.Add(Parts.Step(i, T.Get("xbox.steps." + i)));
             ShowStatus();
         }
 
@@ -188,7 +191,7 @@ namespace ForzaPaddock.App.Ui
             var code = _tabletCode.Box.Text.Trim();
             if (TabletLink.TryCode(code, out var digits) && TabletLink.CodeText(digits) != code) _tabletCode.Box.Text = code = TabletLink.CodeText(digits);
             _settings.TabletCode = code;
-            _tablet.Configure(_settings.TabletOn, _settings.TabletAddress, _settings.TabletPort, _settings.TabletCode);
+            _tablet.Configure(Edition.Owner && _settings.TabletOn, _settings.TabletAddress, _settings.TabletPort, _settings.TabletCode);
             _save();
             Say(_tabletMessage, "", Theme.Muted);
             ShowTablet();
@@ -222,11 +225,14 @@ namespace ForzaPaddock.App.Ui
             }
             if (text == _tabletShown) return;
             _tabletShown = text;
-            var colour = state == TabletState.Off ? Theme.Muted : state == TabletState.Sending ? Theme.Ok : Theme.Bad;
+            var colour = state == TabletState.Off ? Theme.Muted : state == TabletState.Sending ? Theme.Accent : Theme.Bad;
             Say(_tabletStatus, text, colour);
         }
 
         private static string Percent(float v) => v.ToString("0", T.Culture) + "%";
+
+        /// <summary>Seconds with at most one decimal, in the app's language ("3 s", "3,5 s").</summary>
+        private static string Seconds(float v) => T.Format("xbox.seconds", v.ToString("0.#", T.Culture));
 
         /// <summary>The rows from the feel again, after a feel preset put its values in (nothing is raised).</summary>
         private void Reload()
@@ -266,7 +272,7 @@ namespace ForzaPaddock.App.Ui
         private void Stop()
         {
             var stopped = _lab.Stop();
-            Say(_statusMessage, stopped ? T.Get("xbox.stopped") : T.Get("xbox.none"), stopped ? Theme.Ok : Theme.Bad);
+            Say(_statusMessage, stopped ? T.Get("xbox.stopped") : T.Get("xbox.none"), stopped ? Theme.Accent : Theme.Bad);
             ShowStatus();
         }
 
@@ -308,32 +314,41 @@ namespace ForzaPaddock.App.Ui
             Say(_gameMessage, text, step == XboxLab.GameTestDone ? Theme.Text : Theme.Accent);
         }
 
-        /// <summary>A row of buttons that try effects with the settings above, away from the road.</summary>
+        /// <summary>
+        /// A row of buttons that try effects with the settings above, away from the road: four to a row, each a group of
+        /// its own so a narrow window breaks the row instead of cutting a button ("Roda patinando (acelerador)" is long).
+        /// </summary>
         private void AddTests(Card card, IEnumerable<(XboxEffect effect, int side)> tests)
         {
             Row? row = null;
             var n = 0;
             foreach (var (effect, side) in tests)
             {
-                if (n++ % 4 == 0) row = card.Add(new Row { Gap = Theme.S(8) });
+                if (n++ % 4 == 0) row = card.Add(new Row { Gap = Theme.S(8), Wrap = true });
                 var key = side < 0 ? "pad.test.KerbLeft" : side > 0 ? "pad.test.KerbRight" : "xbox.test." + effect;
-                row!.Add(new PillButton(T.Get(key), PillKind.Secondary, Theme.Glyph.Play, (s, e) => Test(effect, side)));
+                row!.Group();
+                row.Add(new PillButton(T.Get(key), PillKind.Secondary, Theme.Glyph.Play, (s, e) => Test(effect, side)));
             }
         }
 
         private void Test(XboxEffect effect, int side)
         {
             var played = _lab.TestEffect(effect, side == 0 ? -1 : side);
-            Say(_testMessage, played ? "" : T.Get("xbox.none"), Theme.Bad);
+            // With the tablet output sending (the owner's edition), the controller is on the tablet: these tests reach
+            // only one on the PC, so say that rather than "no controller".
+            var why = _tablet.State == TabletState.Sending ? "xbox.test.notTablet" : "xbox.none";
+            Say(_testMessage, played ? "" : T.Get(why), Theme.Bad);
             ShowStatus();
         }
 
-        /// <summary>Every effect back to how it came, with the cue's place and the kerbs' speed (the switch and the overall strength stay).</summary>
+        /// <summary>Every effect back to how it came, with the cue's place and the kerbs' speed and fade (the switch and the overall strength stay).</summary>
         private void Defaults()
         {
             var fresh = new XboxFeel();
             _lab.Feel.cuePlace = fresh.cuePlace;
             _lab.Feel.kerbsFollowSpeed = fresh.kerbsFollowSpeed;
+            _lab.Feel.kerbsFade = fresh.kerbsFade;
+            _lab.Feel.kerbsFadeAfterMs = fresh.kerbsFadeAfterMs;
             foreach (var rows in _effects) rows.Reset();
             _save();
         }
@@ -380,15 +395,15 @@ namespace ForzaPaddock.App.Ui
             }
             if (_status.Title != title || _status.Description != description) _status.Refresh(title, description);
             _pad.Value = pads.Count > 0 ? pads[0].Name : "—";
-            _pad.ValueColor = pads.Count > 0 ? Theme.Ok : Theme.Text;
+            _pad.ValueColor = pads.Count > 0 ? Theme.Accent : Theme.Text;
             _link.Value = LinkText(_lab.Link, pads);
             _path.Value = path == null ? "—" : T.Get("xbox.path." + path.Value);
-            _path.ValueColor = path == XboxPath.Report || path == XboxPath.HidReport ? Theme.Ok : path == XboxPath.None ? Theme.Bad : Theme.Text;
+            _path.ValueColor = path == XboxPath.Report || path == XboxPath.HidReport ? Theme.Accent : path == XboxPath.None ? Theme.Bad : Theme.Text;
             _motors.Value = _lab.Sent.IsOff ? T.Get("xbox.motors.still") : T.Get("xbox.motors.moving");
             var feel = _lab.Feel;
             _liveStat.Value = !feel.live ? T.Get("pad.live.state.off")
                 : _lab.LiveDriving ? T.Get("pad.live.state.driving") : T.Get("pad.live.state.waiting");
-            _liveStat.ValueColor = feel.live && _lab.LiveDriving ? Theme.Ok : Theme.Text;
+            _liveStat.ValueColor = feel.live && _lab.LiveDriving ? Theme.Accent : Theme.Text;
             foreach (var stat in new[] { _pad, _link, _path, _motors, _liveStat }) stat.Invalidate();
             var fold = path == XboxPath.XInput;
             if (_foldShown != fold)
@@ -417,26 +432,29 @@ namespace ForzaPaddock.App.Ui
         }
 
         /// <summary>
-        /// One live effect's rows (ADR-0035): on or off; its intensity and its frequency (the pulse's rhythm),
-        /// each with a start and a top for the effects that grow with the slip; then its own extras: where
-        /// the slip starts and peaks and the pedal it needs, where the shift cue is felt, whether the kerbs
-        /// follow the speed. Greyed while it is off.
+        /// One live effect's rows (ADR-0035): on or off and its intensity; then, for the four slip effects (two stages
+        /// since the test build of 2026-12-17, ADR-0039 proposal), their sensitivity with its words and, on the
+        /// triggers, the pedal they need; for the others their frequency (the pulse's rhythm); then each one's own
+        /// extras: where the shift cue is felt, whether the kerbs follow the speed and fade on a surface that stays
+        /// rough. Greyed while it is off. The slip effects' old start and top numbers are no longer shown (nor read),
+        /// only kept in the file.
         /// </summary>
         private sealed class EffectRows
         {
             private readonly XboxPage _page;
             private readonly XboxEffect _effect;
             private readonly CheckRow _check;
-            private readonly SliderRow? _strengthStart;
             private readonly SliderRow _strength;
-            private readonly SliderRow _rate;
-            private readonly SliderRow? _rateTop;
-            private readonly SliderRow? _slipStart;
-            private readonly SliderRow? _slipStartRear;
-            private readonly SliderRow? _slipFull;
+            /// <summary>The rhythm: every effect but the four slip ones, whose taps quicken by themselves near "perdeu".</summary>
+            private readonly SliderRow? _rate;
+            private readonly SliderRow? _sens;
+            /// <summary>The sensitivity in words, under its slider (too long for the slider's own value).</summary>
+            private readonly TextBlock? _sensWords;
             private readonly SliderRow? _pedal;
             private readonly ChoiceRow? _place;
             private readonly CheckRow? _follow;
+            private readonly CheckRow? _fade;
+            private readonly SliderRow? _fadeAfter;
 
             public EffectRows(XboxPage page, Card card, XboxEffect effect)
             {
@@ -444,38 +462,26 @@ namespace ForzaPaddock.App.Ui
                 _effect = effect;
                 var feel = page._lab.Feel;
                 _check = card.Add(new CheckRow(T.Get("xbox.live." + effect)) { Help = T.Help("xbox.live." + effect) });
-                var grows = XboxFeel.Grows(effect);
-                if (grows)
+                var staged = XboxFeel.Staged(effect);
+                _strength = card.Add(new SliderRow(T.Get("xbox.strength"), 0, 100, 5, Percent) { Help = T.Get(staged ? "xbox.strength.slip.help" : "xbox.strength.help") });
+                if (staged)
                 {
-                    _strengthStart = card.Add(new SliderRow(T.Get("xbox.strength.start"), 5, 100, 5, Percent) { Help = T.Get("xbox.strength.start.help") });
-                    _strengthStart.ValueChanged += (s, e) => Changed(() =>
-                    {
-                        // The top follows the start up, as the frequency's does.
-                        var setting = feel[effect];
-                        setting.strengthStart = _strengthStart.Value / 100f;
-                        if (setting.strength < setting.strengthStart) setting.strength = setting.strengthStart;
-                    });
+                    _sens = card.Add(new SliderRow(T.Get("xbox.sens"), 0, 100, 5) { Help = T.Get("xbox.sens.help") });
+                    _sens.ValueChanged += (s, e) => Changed(() => feel[effect].sens = _sens.Value / 100f);
+                    _sensWords = card.Add(new TextBlock("", Theme.Body(9f), Theme.Muted));
                 }
-                var strengthKey = grows ? "xbox.strength.top" : "xbox.strength";
-                _strength = card.Add(new SliderRow(T.Get(strengthKey), 0, 100, 5, Percent) { Help = T.Get(strengthKey + ".help") });
-                var range = XboxFeel.RateRange(effect);
-                var rateHelp = effect == XboxEffect.Kerbs ? "xbox.frequency.kerbs.help" : effect == XboxEffect.Impacts ? "xbox.frequency.impacts.help" : "xbox.frequency.help";
-                _rate = card.Add(new SliderRow(T.Get(grows ? "xbox.frequency.start" : "xbox.frequency"), range.min, range.max, 1, Rate) { Help = T.Get(rateHelp) });
-                _rate.ValueChanged += (s, e) => Changed(() => feel[effect].hz = _rate.Value);
-                if (grows)
+                else
                 {
-                    _rateTop = card.Add(new SliderRow(T.Get("xbox.frequency.top"), range.min, range.max, 1, Rate) { Help = T.Get("xbox.frequency.help") });
-                    _rateTop.ValueChanged += (s, e) => Changed(() => feel[effect].hzTop = _rateTop.Value);
+                    var range = XboxFeel.RateRange(effect);
+                    var rateHelp = effect == XboxEffect.Kerbs ? "xbox.frequency.kerbs.help" : effect == XboxEffect.Impacts ? "xbox.frequency.impacts.help" : "xbox.frequency.help";
+                    _rate = card.Add(new SliderRow(T.Get("xbox.frequency"), range.min, range.max, 1, Rate) { Help = T.Get(rateHelp) });
+                    _rate.ValueChanged += (s, e) => Changed(() => feel[effect].hz = _rate.Value);
                 }
                 if (XboxFeel.FollowsSlip(effect))
                 {
-                    _slipStart = card.Add(new SliderRow(T.Get("pad.slip.start"), PadFeel.SlipMin * 100f, PadFeel.SlipMax * 100f, 5, Percent) { Help = T.Get("pad.slip.start.help") });
-                    _slipStart.ValueChanged += (s, e) => Changed(() => feel[effect].slipStart = _slipStart.Value / 100f);
-                    _slipStartRear = card.Add(new SliderRow(T.Get("pad.slip.startRear"), PadFeel.SlipMin * 100f, PadFeel.SlipMax * 100f, 5, Percent) { Help = T.Get("pad.slip.start.help") });
-                    _slipStartRear.ValueChanged += (s, e) => Changed(() => feel[effect].slipStartRear = _slipStartRear.Value / 100f);
-                    _slipFull = card.Add(new SliderRow(T.Get("xbox.slip.full"), 25, PadFeel.SlipFullMax * 100f, 5, Percent) { Help = T.Get("xbox.slip.full.help") });
-                    _slipFull.ValueChanged += (s, e) => Changed(() => feel[effect].slipFull = _slipFull.Value / 100f);
-                    _pedal = card.Add(new SliderRow(T.Get("pad.pedal"), 0, 50, 1, Percent) { Help = T.Get("pad.pedal.help") });
+                    // The whole pedal since the two stages (it was up to half): the brake's comes at half, the owner's decision.
+                    var pedalKey = effect == XboxEffect.BrakeLock ? "xbox.pedal.brake" : "xbox.pedal.throttle";
+                    _pedal = card.Add(new SliderRow(T.Get(pedalKey), 0, 100, 5, Percent) { Help = T.Get(pedalKey + ".help") });
                     _pedal.ValueChanged += (s, e) => Changed(() => feel[effect].pedal = _pedal.Value / 100f);
                 }
                 if (effect == XboxEffect.ShiftCue)
@@ -489,6 +495,12 @@ namespace ForzaPaddock.App.Ui
                 {
                     _follow = card.Add(new CheckRow(T.Get("xbox.kerbs.follow")) { Help = T.Get("xbox.kerbs.follow.help") });
                     _follow.CheckedChanged += (s, e) => Changed(() => feel.kerbsFollowSpeed = _follow.Checked);
+                    // The fade on dirt or grass (the owner liked the idea, 2026-12-17): on, after 3 s, by default.
+                    _fade = card.Add(new CheckRow(T.Get("xbox.kerbs.fade")) { Help = T.Get("xbox.kerbs.fade.help") });
+                    _fade.CheckedChanged += (s, e) => Changed(() => feel.kerbsFade = _fade.Checked);
+                    _fadeAfter = card.Add(new SliderRow(T.Get("xbox.kerbs.fadeAfter"), XboxFeel.KerbFadeMinMs / 1000f, XboxFeel.KerbFadeMaxMs / 1000f,
+                        XboxFeel.KerbFadeStepMs / 1000f, Seconds) { Help = T.Get("xbox.kerbs.fadeAfter.help") });
+                    _fadeAfter.ValueChanged += (s, e) => Changed(() => feel.kerbsFadeAfterMs = (int)Math.Round(_fadeAfter.Value * 1000f));
                 }
                 _check.CheckedChanged += (s, e) => Changed(() => feel[effect].on = _check.Checked);
                 _strength.ValueChanged += (s, e) => Changed(() => feel[effect].strength = _strength.Value / 100f);
@@ -498,7 +510,7 @@ namespace ForzaPaddock.App.Ui
             private void Changed(Action change)
             {
                 change();
-                // The tops stay at or above the starts: the rows show where the numbers landed.
+                // Clean pulls the numbers into range: the rows show where they landed.
                 _page._lab.Feel.Clean();
                 Show();
                 _page._save();
@@ -513,25 +525,44 @@ namespace ForzaPaddock.App.Ui
                 var feel = _page._lab.Feel;
                 var setting = feel[_effect];
                 _check.SetQuietly(setting.on);
-                _strengthStart?.SetQuietly(setting.strengthStart * 100f);
                 _strength.SetQuietly(setting.strength * 100f);
-                _rate.SetQuietly(setting.hz);
-                _rateTop?.SetQuietly(setting.hzTop);
-                _slipStart?.SetQuietly(setting.slipStart * 100f);
-                _slipStartRear?.SetQuietly(setting.slipStartRear * 100f);
-                _slipFull?.SetQuietly(setting.slipFull * 100f);
+                _rate?.SetQuietly(setting.hz);
+                _sens?.SetQuietly(SlipScale.Rounded(SlipScale.SensOf(setting)));
                 _pedal?.SetQuietly(setting.pedal * 100f);
                 _place?.SetQuietly(feel.Cue.ToString());
                 _follow?.SetQuietly(feel.kerbsFollowSpeed);
+                _fade?.SetQuietly(feel.kerbsFade);
+                _fadeAfter?.SetQuietly(feel.KerbsFadeAfter / 1000f);
                 var on = setting.on;
-                _strength.Enabled = on;
-                _rate.Enabled = on;
-                foreach (var row in new[] { _strengthStart, _rateTop, _slipStart, _slipStartRear, _slipFull, _pedal })
+                foreach (var row in new[] { _strength, _rate, _sens, _pedal })
                     if (row != null) row.Enabled = on;
                 if (_place != null) _place.Enabled = on;
                 if (_follow != null) _follow.Enabled = on;
+                if (_fade != null) _fade.Enabled = on;
+                if (_fadeAfter != null) _fadeAfter.Enabled = on && feel.kerbsFade;
+                if (_sensWords != null) ShowWords(_sensWords, SlipScale.SensOf(setting), on);
             }
 
+            /// <summary>
+            /// The sensitivity in words: the two low bands name what the effect waits for (a lock, a spin, the front or
+            /// the rear letting go), the cut points depend on the effect, and understeer and oversteer from 10 up add
+            /// about how much of the grip is in use.
+            /// </summary>
+            private void ShowWords(TextBlock block, float sens, bool on)
+            {
+                var band = SlipScale.Band(_effect, sens);
+                var key = "xbox.sens." + band;
+                var text = band == SlipBand.OnlyWhenLost || band == SlipBand.RightBefore ? T.Get(key + "." + _effect) : T.Get(key);
+                var grip = _effect == XboxEffect.Understeer || _effect == XboxEffect.Oversteer ? SlipScale.GripPercent(sens) : null;
+                if (grip.HasValue) text += T.Format("xbox.sens.grip", grip.Value.ToString(T.Culture));
+                var colour = on ? Theme.Muted : Theme.Faint;
+                if (block.Text == text && block.ForeColor == colour) return;
+                block.Text = text;
+                block.ForeColor = colour;
+                block.Invalidate();
+            }
+
+            /// <summary>The effect back to how it came: every number, the ones kept only in the file included.</summary>
             public void Reset()
             {
                 var fresh = XboxFeel.Default(_effect);
@@ -545,6 +576,7 @@ namespace ForzaPaddock.App.Ui
                 setting.slipStartRear = fresh.slipStartRear;
                 setting.slipFull = fresh.slipFull;
                 setting.pedal = fresh.pedal;
+                setting.sens = fresh.sens;
                 Show();
             }
         }

@@ -29,10 +29,17 @@ namespace ForzaPaddock.App.Overlay
         {
             RacesButton = null;
             var board = f.Races;
+            // The cards' own layout (2026-12-19, BoxPainter.CardRaces.cs).
+            if (_cards)
+            {
+                CardRaces(g, r, board);
+                return;
+            }
             var pad = Pad(r);
             Title(g, r, T.Get("races.title"));
-            var titleSize = Math.Max(7.5f, Math.Min(12f, r.Height * 0.12f));
-            var u = Math.Max(9.5f, Math.Min(17f, Math.Min(r.Width / 21f, r.Height / 28f)));
+            var titleSize = TitleSize(r);
+            // The box's unit follows its size (2026-12-21: no 17 px ceiling, SoftCap), with its small words (0.8 of it) from 10 px.
+            var u = Math.Max(MinWords / 0.8f, SoftCap(Math.Min(r.Width / 21f, r.Height / 28f), 17f));
             if (board == null) return;
 
             // Beside the title: how far the championship is, and its class.
@@ -51,7 +58,7 @@ namespace ForzaPaddock.App.Overlay
             }
             if (board.View.Class != null) ClassChip(g, board.View.Class, right, headY, titleSize * 1.35f);
 
-            var top = headY + titleSize * 1.75f;
+            var top = headY + titleSize * TextScale * 1.75f;
             var picksHeight = 0f;
             if (board.ShowPicks)
             {
@@ -72,10 +79,10 @@ namespace ForzaPaddock.App.Overlay
                 switch (Options.Races)
                 {
                     case RacesModel.SideBySide:
-                        RacesSideBySide(g, area, board.Tiles, u);
+                        used = RacesSideBySide(g, area, board.Tiles, u);
                         break;
                     case RacesModel.Focus:
-                        RacesFocus(g, area, board.Tiles, u);
+                        used = RacesFocus(g, area, board.Tiles, u);
                         break;
                     default:
                         used = RacesList(g, area, board.Tiles, u);
@@ -105,7 +112,7 @@ namespace ForzaPaddock.App.Overlay
         {
             var gap = u * 0.45f;
             // The rows fill the box, up to a size where the line and the texts still go together.
-            var rowHeight = Math.Min((area.Height - gap * (tiles.Count - 1)) / tiles.Count, u * 9.5f);
+            var rowHeight = Math.Min((area.Height - gap * (tiles.Count - 1)) / tiles.Count, Options.racesTrack ? u * 9.5f : TextsHeight(tiles, u, compact: false) + u * 0.6f);
             for (var i = 0; i < tiles.Count; i++)
             {
                 var row = new RectangleF(area.Left, area.Top + i * (rowHeight + gap), area.Width, rowHeight);
@@ -114,8 +121,8 @@ namespace ForzaPaddock.App.Overlay
                 var inset = Math.Max(3f, u * 0.3f);
                 var side = Math.Min(row.Height - 2 * inset, row.Width * 0.36f);
                 var picture = new RectangleF(row.Left + inset, row.Top + (row.Height - side) / 2f, side, side);
-                RouteLine(g, picture, tile, u);
-                var textLeft = picture.Right + u * 0.6f;
+                if (Options.racesTrack) RouteLine(g, picture, tile, u);
+                var textLeft = Options.racesTrack ? picture.Right + u * 0.6f : row.Left + u * 0.5f;
                 TileTexts(g, new RectangleF(textLeft, row.Top + inset, row.Right - inset - textLeft, row.Height - 2 * inset), tile, u, compact: false, narrow: true);
             }
             return area.Top + tiles.Count * (rowHeight + gap) - gap;
@@ -123,48 +130,55 @@ namespace ForzaPaddock.App.Overlay
 
         // ---- A: side by side ----
 
-        private static void RacesSideBySide(Graphics g, RectangleF area, List<RaceTile> tiles, float u)
+        /// <summary>Returns where the columns end.</summary>
+        private static float RacesSideBySide(Graphics g, RectangleF area, List<RaceTile> tiles, float u)
         {
             var gap = u * 0.6f;
             var width = (area.Width - gap * (tiles.Count - 1)) / tiles.Count;
-            var textHeight = TextsHeight(u, compact: false);
+            var textHeight = TextsHeight(tiles, u, compact: false);
+            if (!Options.racesTrack) area.Height = Math.Min(area.Height, textHeight + u * 0.7f);
             for (var i = 0; i < tiles.Count; i++)
             {
                 var column = new RectangleF(area.Left + i * (width + gap), area.Top, width, area.Height);
                 var tile = tiles[i];
                 TileFrame(g, column, tile.Slot.State);
                 var inset = Math.Max(3f, u * 0.35f);
-                var side = Math.Max(0f, Math.Min(width - 2 * inset, column.Height - textHeight - 3 * inset));
+                var side = !Options.racesTrack ? 0f : Math.Max(0f, Math.Min(width - 2 * inset, column.Height - textHeight - 3 * inset));
                 var picture = new RectangleF(column.Left + (width - side) / 2f, column.Top + inset, side, side);
                 if (side > u * 2f) RouteLine(g, picture, tile, u);
                 var textTop = side > u * 2f ? picture.Bottom + inset : column.Top + inset;
                 TileTexts(g, new RectangleF(column.Left + inset, textTop, width - 2 * inset, column.Bottom - inset - textTop), tile, u, compact: false);
             }
+            return area.Bottom;
         }
 
         // ---- C: the race on now large, the one before and the next small ----
 
-        private static void RacesFocus(Graphics g, RectangleF area, List<RaceTile> tiles, float u)
+        /// <summary>Returns where the tiles end.</summary>
+        private static float RacesFocus(Graphics g, RectangleF area, List<RaceTile> tiles, float u)
         {
             var focus = tiles.FindIndex(t => t.Slot.State == RaceState.Now);
             if (focus < 0) focus = tiles.Count - 1;
+            if (!Options.racesTrack) area.Height = Math.Min(area.Height, TextsHeight(tiles, u, compact: false) + u * 0.7f);
             var gap = u * 0.6f;
             var sideWidth = (area.Width - 2 * gap) * 0.25f;
             var middle = new RectangleF(area.Left + sideWidth + gap, area.Top, area.Width - 2 * (sideWidth + gap), area.Height);
-            FocusTile(g, middle, tiles[focus], u, large: true);
+            FocusTile(g, middle, tiles, focus, u, large: true);
             var small = u * 0.88f;
-            var sideHeight = Math.Min(area.Height, sideWidth + TextsHeight(small, compact: true) + small);
+            var sideHeight = Math.Min(area.Height, (Options.racesTrack ? sideWidth : 0f) + TextsHeight(tiles, small, compact: true) + small);
             var sideTop = area.Top + (area.Height - sideHeight) / 2f;
-            if (focus > 0) FocusTile(g, new RectangleF(area.Left, sideTop, sideWidth, sideHeight), tiles[focus - 1], small, large: false);
-            if (focus + 1 < tiles.Count) FocusTile(g, new RectangleF(middle.Right + gap, sideTop, sideWidth, sideHeight), tiles[focus + 1], small, large: false);
+            if (focus > 0) FocusTile(g, new RectangleF(area.Left, sideTop, sideWidth, sideHeight), tiles, focus - 1, small, large: false);
+            if (focus + 1 < tiles.Count) FocusTile(g, new RectangleF(middle.Right + gap, sideTop, sideWidth, sideHeight), tiles, focus + 1, small, large: false);
+            return area.Bottom;
         }
 
-        private static void FocusTile(Graphics g, RectangleF box, RaceTile tile, float u, bool large)
+        private static void FocusTile(Graphics g, RectangleF box, List<RaceTile> tiles, int index, float u, bool large)
         {
+            var tile = tiles[index];
             TileFrame(g, box, tile.Slot.State);
             var inset = Math.Max(3f, u * 0.35f);
-            var textHeight = TextsHeight(u, compact: !large);
-            var side = Math.Max(0f, Math.Min(box.Width - 2 * inset, box.Height - textHeight - 3 * inset));
+            var textHeight = TextsHeight(tiles, u, compact: !large);
+            var side = !Options.racesTrack ? 0f : Math.Max(0f, Math.Min(box.Width - 2 * inset, box.Height - textHeight - 3 * inset));
             var picture = new RectangleF(box.Left + (box.Width - side) / 2f, box.Top + inset, side, side);
             if (side > u * 2f) RouteLine(g, picture, tile, u);
             var textTop = side > u * 2f ? picture.Bottom + inset : box.Top + inset;
@@ -192,7 +206,14 @@ namespace ForzaPaddock.App.Overlay
             }
         }
 
-        private static float TextsHeight(float u, bool compact) => compact ? u * 3.9f : u * 5.2f;
+        /// <summary>The room for a tile's texts: a line more when a race's conditions were read (2026-12-19).</summary>
+        private static float TextsHeight(List<RaceTile> tiles, float u, bool compact)
+        {
+            var height = compact ? u * 3.9f : u * 5.2f;
+            foreach (var tile in tiles)
+                if (Options.racesConditions && tile.Slot.Conditions.Any) return height + u * 1.15f;
+            return height;
+        }
 
         /// <summary>
         /// The state, the name, the kind with laps and length, and the player's best. Narrow (the list):
@@ -253,21 +274,41 @@ namespace ForzaPaddock.App.Overlay
             var parts = new List<string>();
             if ((slot.Route != null || slot.Laps.HasValue) && !(narrow && slot.Laps.HasValue)) parts.Add(T.Get(slot.IsCircuit ? "races.circuit" : "races.sprint"));
             if (slot.Laps.HasValue) parts.Add(slot.Laps == 1 ? T.Get("races.oneLap") : T.Format("races.laps", slot.Laps.Value));
-            // The length in the speedometer's unit, as the HUD boxes write distances.
-            if (slot.Km.HasValue)
-                parts.Add(Mph ? T.Format("races.mi", (slot.Km.Value / 1.609344).ToString("0.0", T.Culture))
-                              : T.Format("races.km", slot.Km.Value.ToString("0.0", T.Culture)));
-            if (parts.Count > 0)
+            // The length in the app's distance unit (Settings › Unidades), as the HUD boxes write distances.
+            if (slot.Km.HasValue) parts.Add(RaceLength(slot.Km.Value));
+            var conditions = Options.racesConditions && slot.Conditions.Any;
+            // In a list row with no room for their own line and the player's best, only their icons, beside the laps and the
+            // length (the review of 2026-12-19: the conditions pushed the best time out under a name of two lines).
+            if (conditions && narrow && parts.Count > 0 && slot.Route != null && y + small.Height * 2.24f + u * 0.9f > box.Bottom + u * 0.2f)
+            {
+                conditions = false;
+                var text = string.Join(" · ", parts);
+                var icons = ConditionsIconsWidth(g, slot.Conditions, small);
+                var used = Math.Min(box.Width - icons - u * 0.5f, g.MeasureString(text, small).Width);
+                Line(g, text, small, Muted, box.Left, y, used + 1f);
+                ConditionsIcons(g, slot.Conditions, box.Left + used + u * 0.4f, y, small, faded);
+                y += small.Height * 1.12f;
+            }
+            else if (parts.Count > 0)
             {
                 Line(g, string.Join(" · ", parts), small, Muted, box.Left, y, box.Width);
                 y += small.Height * 1.12f;
             }
-            if (y + u * 0.9f > box.Bottom + u * 0.2f || slot.Route == null) return;
+            if (y + u * 0.9f > box.Bottom + u * 0.2f) return;
+
+            // The season, the weather and the time of day, when the sign-up said them (2026-12-19).
+            if (conditions)
+            {
+                ConditionsLine(g, slot.Conditions, box.Left + u * 0.14f, y, box.Width - u * 0.14f, small, faded ? Muted : Text, faded);
+                y += small.Height * 1.12f;
+                if (y + u * 0.9f > box.Bottom + u * 0.2f) return;
+            }
+            if (slot.Route == null) return;
 
             // The player's best here with the car driven last.
             var shortText = compact || narrow;
             var best = tile.Best.HasValue
-                ? T.Format(shortText ? "races.bestShort" : "races.best", Clock((float)tile.Best.Value))
+                ? T.Format(shortText ? "races.bestShort" : "races.best", LapTime((float)tile.Best.Value, 3))
                 : T.Get(shortText ? "races.noBestShort" : "races.noBest");
             Line(g, best, small, tile.Best.HasValue && !faded ? Text : Muted, box.Left, y, box.Width);
         }

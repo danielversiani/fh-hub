@@ -159,6 +159,56 @@ public class SpeedoSlotsTests
     }
 
     [Fact]
+    public void WithoutTheLightModelsALightDesignFallsBackToTheFirstStyle()
+    {
+        // 2026-12-21: the speedometers of light are the owner's edition's only; elsewhere a saved one must never break the box.
+        var light = SpeedoStyles.Find("Clássico moderno")!;
+        var mine = light.Copy();
+        mine.name = "Clássico (meu)";
+        var plain = new SpeedoDesign { name = "Meu painel" };
+        var list = new List<SpeedoDesign> { mine, plain };
+        Assert.Same(mine, SpeedoSlots.Resolve("Clássico (meu)", list, true));
+        Assert.Same(light, SpeedoSlots.Resolve("Clássico moderno", list, true));
+        Assert.Same(SpeedoStyles.BuiltIn[0], SpeedoSlots.Resolve("Clássico (meu)", list, false));
+        Assert.Same(SpeedoStyles.BuiltIn[0], SpeedoSlots.Resolve("Clássico moderno", list, false));
+        Assert.Same(plain, SpeedoSlots.Resolve("Meu painel", list, false));
+        Assert.False(SpeedoSlots.IsLight(SpeedoSlots.Resolve("", list, false)));
+        // A player's light design named like a plain built-in style gives way to the built-in one, never to nothing.
+        var shadow = light.Copy();
+        shadow.name = "Rali";
+        Assert.Same(SpeedoStyles.Find("Rali"), SpeedoSlots.Resolve("Rali", new[] { shadow }, false));
+        Assert.True(SpeedoSlots.IsLight(light));
+        Assert.False(SpeedoSlots.IsLight(plain));
+    }
+
+    [Fact]
+    public void ABetaOffersOnlyTheLightModelsItNames()
+    {
+        // 2026-12-21, beta 6: model 2 ("Barra dobrada") in every edition, the others in the owner's only.
+        bool Offered(SpeedoDesign d) => !SpeedoSlots.IsLight(d) || SpeedoSlots.LightModel(d) == 2;
+        var bar = SpeedoStyles.Find("Barra dobrada")!;
+        Assert.Equal(2, SpeedoSlots.LightModel(bar));
+        var mine = bar.Copy();
+        mine.name = "Minha barra";
+        Assert.Same(mine, SpeedoSlots.Resolve("Minha barra", new[] { mine }, Offered));
+        Assert.Same(bar, SpeedoSlots.Resolve("Barra dobrada", new SpeedoDesign[0], Offered));
+        Assert.Same(SpeedoStyles.BuiltIn[0], SpeedoSlots.Resolve("Turbina", new SpeedoDesign[0], Offered));
+        Assert.Equal(0, SpeedoSlots.LightModel(SpeedoStyles.BuiltIn[0]));
+    }
+
+    [Fact]
+    public void TheRoundFourLightModelsAreBuiltInWithTheirShapes()
+    {
+        foreach (var (name, model, aspect) in new[] { ("Clássico moderno", 7, 620f / 600f), ("Turbina", 9, 620f / 720f), ("Hexágono aberto", 10, 470f / 1200f) })
+        {
+            var d = SpeedoStyles.Find(name)!;
+            Assert.Equal(SpeedoLayout.Light, d.Layout);
+            Assert.Equal(model, d.light!.model);
+            Assert.Equal(aspect, d.Aspect, 3);
+        }
+    }
+
+    [Fact]
     public void TheBenchCopiesADesignThatAnotherSpeedometerShows()
     {
         var builtIn = SpeedoStyles.Find("Legacy")!;

@@ -103,6 +103,80 @@ public class SpeedoDesignTests
     }
 
     [Fact]
+    public void ThePainelLargoIsTheCardsDashWithBarsByDefaultAndDotsAsAnOption()
+    {
+        // The owner, 2026-12-19: the rev counter up under the shift lights, bars rather than dots, both as options.
+        var d = SpeedoStyles.Find("Painel largo")!;
+        Assert.Equal(SpeedoLayout.Wide, d.Layout);
+        Assert.False(d.IsRound);
+        Assert.False(d.HasDial);
+        Assert.Equal(SpeedoFill.Segments, d.Fill);
+        Assert.Equal(SpeedoFont.Dots, d.Font);
+        Assert.True(d.showShiftLights && d.showRpm && d.showUnit && d.plate);
+        Assert.Equal(SpeedoClock.Off, d.Clock);
+        // The demo's card, 420 × 246.
+        Assert.InRange(d.Aspect, 0.5f, 0.65f);
+        Assert.Equal(d.ToJson(), d.Copy().Clean().ToJson());
+        Assert.Equal(SpeedoLayout.Wide, SpeedoDesign.FromJson(d.Copy().ToJson())!.Layout);
+        // A file written by hand picks the dots for both the band and the digits.
+        var hand = SpeedoDesign.FromJson("{\"layout\":\"Wide\",\"fill\":\"Dots\",\"font\":\"Dots\"}")!;
+        Assert.Equal(SpeedoLayout.Wide, hand.Layout);
+        Assert.Equal(SpeedoFill.Dots, hand.Fill);
+        Assert.Equal(SpeedoFont.Dots, hand.Font);
+        Assert.Equal(d.ModelAspect, hand.ModelAspect, 4);
+        // Its pieces are the common ones with the small dials: no paddles, no second gauge.
+        var parts = SpeedoDesign.PartsOf(SpeedoLayout.Wide);
+        Assert.DoesNotContain(SpeedoPart.PaddleUp, parts);
+        Assert.DoesNotContain(SpeedoPart.SpeedDial, parts);
+        Assert.Contains(SpeedoPart.Tach, parts);
+        Assert.Contains(SpeedoPart.ShiftLights, parts);
+    }
+
+    [Fact]
+    public void TheCompactoIsTheDemosSmallCardWithBarsByDefaultAndDotsAsAnOption()
+    {
+        var d = SpeedoStyles.Find("Compacto")!;
+        Assert.Equal(SpeedoLayout.Compact, d.Layout);
+        Assert.Equal(SpeedoFill.Segments, d.Fill);
+        Assert.Equal(SpeedoFont.Dots, d.Font);
+        Assert.True(d.showShiftLights && d.showRpm && d.showUnit && d.showGear && d.plate);
+        // The demo's card, 260 × 300, and its arc: from 140 degrees, 260 of sweep.
+        Assert.Equal(300f / 260f, d.Aspect, 2);
+        Assert.Equal(140f, d.startAngle);
+        Assert.Equal(260f, d.sweepAngle);
+        // Its RPM runs along an arc and can carry its numbers, but it has no dial: no needle, no tick marks.
+        Assert.True(d.HasArc && d.HasScaleNumbers);
+        Assert.False(d.IsRound || d.HasDial);
+        // The same colours as the wide dash.
+        var wide = SpeedoStyles.Find("Painel largo")!;
+        Assert.Equal(wide.background, d.background);
+        Assert.Equal(wide.redlineColour, d.redlineColour);
+        Assert.Equal(wide.accentColour, d.accentColour);
+        // It survives a copy and a file, with the dots too.
+        Assert.Equal(d.ToJson(), d.Copy().Clean().ToJson());
+        var copy = d.Copy();
+        copy.fill = nameof(SpeedoFill.Dots);
+        var back = SpeedoDesign.FromJson(copy.ToJson())!;
+        Assert.Equal(SpeedoLayout.Compact, back.Layout);
+        Assert.Equal(SpeedoFill.Dots, back.Fill);
+        var parts = SpeedoDesign.PartsOf(SpeedoLayout.Compact);
+        Assert.DoesNotContain(SpeedoPart.PaddleUp, parts);
+        Assert.DoesNotContain(SpeedoPart.SpeedDial, parts);
+        Assert.Contains(SpeedoPart.Tach, parts);
+    }
+
+    [Fact]
+    public void OnlyTheLayoutsWithAnArcTakeItsAngles()
+    {
+        foreach (SpeedoLayout layout in Enum.GetValues(typeof(SpeedoLayout)))
+        {
+            var d = new SpeedoDesign { layout = layout.ToString() };
+            Assert.Equal(d.IsRound || layout == SpeedoLayout.Compact, d.HasArc);
+            Assert.Equal(d.HasDial || layout == SpeedoLayout.Compact, d.HasScaleNumbers);
+        }
+    }
+
+    [Fact]
     public void AFileWrittenByHandComesBackInRange()
     {
         // "redline" was the red zone's slider until 2026-12-07: old files still carry it and still load.

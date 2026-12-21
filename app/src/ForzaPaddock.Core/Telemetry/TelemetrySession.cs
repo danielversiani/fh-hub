@@ -52,6 +52,10 @@ namespace ForzaPaddock.Core.Telemetry
         Speedometer2,
         /// <summary>A third speedometer, with a design of its own.</summary>
         Speedometer3,
+        // The race's numbers in one strip (the owner, 2026-12-19, from the cards' demo: "todos os overlays novos que foram
+        // desenhados"). Saved by name, so its place here is free.
+        /// <summary>The lap, the time now, the best and the delta side by side in one thin box.</summary>
+        HudStrip,
         // The player's own pictures (a player's suggestion, passed on by the owner on 2026-12-14: a team logo, the
         // channel's name, a gamertag), one picture per box (ImageBoxes). Saved by name, so they come last too.
         /// <summary>The first picture box.</summary>
@@ -108,7 +112,14 @@ namespace ForzaPaddock.Core.Telemetry
         /// <summary>The ghost's controller box: what the ghost of the marks did at the player's place (ADR-0029).</summary>
         public Pad.PadInputs GhostPad = Core.Pad.PadInputs.Nothing;
 
-        public bool Driving => Fresh && Packet != null && Packet.HasCar;
+        /// <summary>
+        /// The game keeps sending a car whose world stands still: the loading screens before an event (the owner's print of
+        /// 2026-12-21, the speedometer and the car box over "Total Ultimate Skills"). The car's place, speeds, forces and
+        /// engine have not moved for <see cref="TelemetrySession.FrozenMs"/>: not driving, so the driving boxes hide.
+        /// </summary>
+        public bool Frozen;
+
+        public bool Driving => Fresh && Packet != null && Packet.HasCar && !Frozen;
 
         /// <summary>Below this (km/h) the car stands.</summary>
         public const float StandingKmh = 5f;
@@ -158,6 +169,7 @@ namespace ForzaPaddock.Core.Telemetry
                 // (HudTracker.HoldMs): these boxes stand in for the game's and must not blink as the lap changes.
                 case BoxKind.Laps:
                 case BoxKind.Times:
+                case BoxKind.HudStrip:
                     return f.Hud.InEvent;
                 // 0 outside events; 1 all through Rivals and solo events (the game sends no field count).
                 case BoxKind.Position:
@@ -185,6 +197,11 @@ namespace ForzaPaddock.Core.Telemetry
         public const long FreshMs = 1000;
         public const long SlipHoldMs = 2000;
         public const long CarShowMs = 8000;
+        /// <summary>
+        /// The car's physics this long without a single change is a frozen world (a loading screen), not a car standing:
+        /// a standing car still shakes a little in the numbers, and revving at the start changes the engine.
+        /// </summary>
+        public const long FrozenMs = 700;
 
         private readonly LapTracker _laps;
         private readonly InputTrace _trace = new InputTrace();
@@ -203,10 +220,11 @@ namespace ForzaPaddock.Core.Telemetry
         private long _lastAt;
         private SlipState _slip = new SlipState();
         private SlipState _alert = new SlipState();
-        private SlipState _lastSlip = new SlipState();
+        private readonly SlipHold _slipHold = new SlipHold();
         private long _slipAt = long.MinValue / 2;
         private long _carChangedAt = long.MinValue / 2;
         private int _carOrdinal;
+        private long? _stillSince;
 
         /// <param name="engines">Where the speedometer keeps the learned engine curves (none in the tests).</param>
         /// <param name="gforce">Where the G-force radar keeps each car's records (none in the tests and the samples).</param>
@@ -261,6 +279,8 @@ namespace ForzaPaddock.Core.Telemetry
 
         public void Update(Packet p, long nowMs)
         {
+            if (_last != null && p.HasCar && SamePhysics(_last, p)) _stillSince ??= _lastAt;
+            else _stillSince = null;
             _last = p;
             _lastAt = nowMs;
             _arrivals.Enqueue(nowMs);
@@ -283,11 +303,11 @@ namespace ForzaPaddock.Core.Telemetry
             _speedo.Reading.Ghost = ghost;
             _slip = SlipAnalyzer.Analyze(p);
             _alert = _judge.Update(p, nowMs, _slip);
-            if (_alert.Any)
-            {
-                _slipAt = nowMs;
-                _lastSlip = _alert;
-            }
+            _alert.Angle = _drift.Angle;
+            _alert.SideG = p.AccelerationX / GForceTracker.G;
+            _alert.Ratio = p.TireSlipRatio;
+            _slipHold.Step(_alert);
+            if (_alert.Any) _slipAt = nowMs;
             if (p.HasCar) LastCar = p;
             if (p.HasCar && p.CarOrdinal != _carOrdinal)
             {
@@ -305,12 +325,13 @@ namespace ForzaPaddock.Core.Telemetry
             {
                 Packet = _last,
                 Fresh = fresh,
+                Frozen = fresh && _stillSince.HasValue && nowMs - _stillSince.Value >= FrozenMs,
                 PacketsPerSecond = _arrivals.Count,
                 Delta = delta,
                 Trace = _trace.Window(TraceWindowMs),
                 Slip = _slip,
                 SlipAlert = _alert,
-                LastSlip = _lastSlip,
+                LastSlip = _slipHold.Last,
                 SlipRecently = nowMs - _slipAt <= SlipHoldMs,
                 CarJustChanged = nowMs - _carChangedAt <= CarShowMs,
                 Speedo = _speedo.Reading.Clone(),
@@ -323,6 +344,14 @@ namespace ForzaPaddock.Core.Telemetry
                 GhostPad = delta.InEvent && _ghost.HasValue ? Pad.PadInputs.FromGhost(_ghost.Value, _ghostFlash, nowMs) : Pad.PadInputs.Nothing,
             };
         }
+
+        /// <summary>Whether two packets carry the very same physics: the car's place, speeds, turning, forces and engine.</summary>
+        private static bool SamePhysics(Packet a, Packet b) =>
+            a.PositionX == b.PositionX && a.PositionY == b.PositionY && a.PositionZ == b.PositionZ
+            && a.VelocityX == b.VelocityX && a.VelocityY == b.VelocityY && a.VelocityZ == b.VelocityZ
+            && a.AngularVelocityX == b.AngularVelocityX && a.AngularVelocityY == b.AngularVelocityY && a.AngularVelocityZ == b.AngularVelocityZ
+            && a.AccelerationX == b.AccelerationX && a.AccelerationY == b.AccelerationY && a.AccelerationZ == b.AccelerationZ
+            && a.CurrentEngineRpm == b.CurrentEngineRpm;
 
         /// <summary>The drift reading, with the box's options as they are now (they may change between packets).</summary>
         private DriftReading DriftOf(bool fresh, long nowMs)

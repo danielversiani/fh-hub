@@ -140,8 +140,8 @@ namespace ForzaPaddock.App.Overlay
         {
             var h = (float)r.Height;
             var pad = Pad(r);
-            var titleSize = Math.Max(7.5f, Math.Min(12f, h * 0.12f));
-            var top = r.Top + pad * 0.6f + titleSize * 1.7f;
+            var titleSize = TitleSize(r);
+            var top = r.Top + pad * 0.6f + titleSize * TextScale * 1.7f;
             var body = new RectangleF(r.Left + pad, top, r.Width - pad * 2f, r.Bottom - pad * 0.75f - top);
 
             // The car: slim, as tall as the body; the bars at its four corners, mostly outside it.
@@ -149,7 +149,7 @@ namespace ForzaPaddock.App.Overlay
             var carW = Math.Min(body.Width * 0.2f, carH * 0.26f);
             var car = new RectangleF(body.Left + (body.Width - carW) / 2f, body.Top, carW, carH);
             var barH = carH * 0.43f;
-            var barW = Math.Max(4f, Math.Min(Math.Min(carW * 0.34f, barH * 0.2f), body.Width * 0.075f));
+            var barW = Math.Max(4f, Math.Min(Math.Min(carW * 0.34f, barH * 0.2f), body.Width * 0.075f)) * (_cards ? 1.3f : 1f);
             var bars = new RectangleF[4];
             for (var i = 0; i < 4; i++)
             {
@@ -167,12 +167,13 @@ namespace ForzaPaddock.App.Overlay
             // Too small to draw anything but the title.
             var small = body.Width < 60f || body.Height < 36f || textW < 14f;
             var mm = SuspensionInMm(s);
-            var valueCap = Math.Max(7f, Math.Min(barH * 0.3f, 34f));
+            // Its words and figures follow the box (2026-12-21: no hard ceilings, SoftCap; the names and hits from 10 px).
+            var valueCap = Math.Max(7f, SoftCap(barH * 0.3f, 34f));
             var widest = SuspensionValueWidth(valueCap, mm);
             if (widest > textW) valueCap = Math.Max(6f, valueCap * textW / widest);
-            var labelFont = FontOf(Math.Max(7f, Math.Min(12f, Math.Min(barH * 0.17f, valueCap * 0.62f))), true);
-            var countPixels = Math.Min(11f, Math.Min(barH * 0.15f, valueCap * 0.56f));
-            var countFont = FontOf(Math.Max(7f, countPixels), false);
+            var labelFont = FontOf(Math.Max(MinWords, SoftCap(Math.Min(barH * 0.17f, valueCap * 0.62f), 12f)), true);
+            var countPixels = SoftCap(Math.Min(barH * 0.15f, valueCap * 0.56f), 11f);
+            var countFont = FontOf(Math.Max(MinWords, countPixels), false);
             var labelCap = labelFont.Size * SuspensionCapHeight;
             var countCap = countFont.Size * SuspensionCapHeight;
             var gap1 = valueCap * 0.42f;
@@ -201,11 +202,22 @@ namespace ForzaPaddock.App.Overlay
             {
                 Title(kg, r, T.Get("suspension.title"));
                 if (small) return;
-                SuspensionCar(kg, car);
+                if (_cards) SuspensionFrame(kg, car, bars);
+                else SuspensionCar(kg, car);
                 for (var i = 0; i < 4; i++)
                 {
                     var bar = bars[i];
                     var right = i % 2 == 0;
+                    if (_cards)
+                    {
+                        // The dots are drawn with the travel; here the names and the hits.
+                        // The fonts' sizes already carry the box's text size (2026-12-20): taken out before they are asked again.
+                        CardMono(kg, T.Get(SuspensionWheelKeys[i]), labelFont.Size / TextScale * 0.95f, CardMuted, anchors[i], labelLines[i], right ? 1 : -1, textW);
+                        if (counting)
+                            CardSay(kg, T.Format("suspension.hits", s.Wheels[i].BottomOuts), countFont.Size / TextScale, s.Wheels[i].BottomOuts > 0 ? Warn : CardMuted,
+                                    anchors[i], valueLines[i] + gap2 + countCap, right ? 1 : -1, textW);
+                        continue;
+                    }
                     using (var track = new SolidBrush(_shadow ? Color.FromArgb(130, 0, 0, 0) : Color.FromArgb(26, 255, 255, 255)))
                         kg.FillRectangle(track, bar);
                     var zone = Math.Max(2f, (float)Math.Round(bar.Height * SuspensionBumpZone));
@@ -219,7 +231,7 @@ namespace ForzaPaddock.App.Overlay
                         var text = T.Format("suspension.hits", hits);
                         var font = countFont;
                         var width = SuspensionLabelWidth(kg, text, font);
-                        if (width > textW) font = FontOf(Math.Max(6f, font.Size * textW / width), false);
+                        if (width > textW) font = FontOf(Math.Max(6f, font.Size / TextScale * textW / width), false);
                         SuspensionLabel(kg, text, font, hits > 0 ? Warn : SuspensionDim, anchors[i], valueLines[i] + gap2 + countCap, right ? 1 : -1);
                     }
                 }
@@ -238,13 +250,18 @@ namespace ForzaPaddock.App.Overlay
                     var w = s.Valid ? s.Wheels[i] : default;
                     var bottomOut = s.Valid && alert && w.BottomOut;
                     var topOut = s.Valid && alert && w.TopOut && !bottomOut;
-                    if (topOut)
+                    if (_cards)
+                    {
+                        var used = s.Valid ? Math.Max(0f, Math.Min(1f, w.Travel01)) : 0f;
+                        CardColumn(g, RectangleF.Inflate(bar, -1f, -1f), 2, used, bottomOut ? Bad : topOut ? Cold : used >= 0.9f ? Warn : CardText, Color.FromArgb(150, Bad));
+                    }
+                    if (topOut && !_cards)
                         using (var tint = new SolidBrush(Color.FromArgb(70, Cold))) g.FillRectangle(tint, bar);
 
                     // The travel used, with a lighter edge where it ends.
                     var travel = s.Valid ? Math.Max(0f, Math.Min(1f, w.Travel01)) : 0f;
                     var filled = bar.Height * travel;
-                    if (filled >= 0.5f)
+                    if (filled >= 0.5f && !_cards)
                     {
                         var colour = bottomOut ? Bad : travel >= 0.9f ? Warn : Accent;
                         using (var b = new SolidBrush(colour)) g.FillRectangle(b, bar.Left, bar.Bottom - filled, bar.Width, filled);
@@ -252,7 +269,7 @@ namespace ForzaPaddock.App.Overlay
                             g.FillRectangle(lit, bar.Left, bar.Bottom - filled, bar.Width, Math.Min(filled, thin));
                     }
                     // Notches every 25% across the bar, over the fill.
-                    for (var q = 1; q < 4; q++)
+                    for (var q = 1; q < 4 && !_cards; q++)
                     {
                         var y = (float)Math.Round(bar.Bottom - bar.Height * q / 4f) + 0.5f;
                         g.DrawLine(notch, bar.Left, y, bar.Right, y);
@@ -276,7 +293,13 @@ namespace ForzaPaddock.App.Overlay
                     }
 
                     // The alert: the outline red at the bump stop, blue with the wheel hanging.
-                    if (bottomOut || topOut)
+                    if ((bottomOut || topOut) && _cards)
+                    {
+                        using (var shape = Corners(RectangleF.Inflate(bar, barW * 0.16f, barW * 0.16f), barW * 0.35f))
+                        using (var pen = new Pen(bottomOut ? Bad : Cold, Math.Max(1.5f, barW * 0.12f)))
+                            g.DrawPath(pen, shape);
+                    }
+                    else if (bottomOut || topOut)
                     {
                         var edge = bottomOut ? Bad : Cold;
                         var width = Math.Max(1.5f, barW * 0.16f);
@@ -319,6 +342,28 @@ namespace ForzaPaddock.App.Overlay
                 });
         }
 
+        /// <summary>The car in a card (2026-12-19): a hairline body with its windscreen and the two axles to the wheels.</summary>
+        private static void SuspensionFrame(Graphics g, RectangleF car, RectangleF[] bars)
+        {
+            var body = RectangleF.Inflate(car, -car.Width * 0.24f, 0f);
+            using (var pen = new Pen(Color.FromArgb(_shadow ? 150 : 80, CardText), Math.Max(1f, car.Width * 0.025f)) { LineJoin = LineJoin.Round })
+            {
+                for (var axle = 0; axle < 2; axle++)
+                {
+                    var y = (float)Math.Round(bars[axle * 2].Top + bars[axle * 2].Height / 2f) + 0.5f;
+                    g.DrawLine(pen, bars[axle * 2].Right + 3f, y, body.Left, y);
+                    g.DrawLine(pen, body.Right, y, bars[axle * 2 + 1].Left - 3f, y);
+                }
+                using (var path = Corners(body, body.Width * 0.3f)) g.DrawPath(pen, path);
+                var top = car.Top + car.Height * 0.3f;
+                g.DrawLines(pen, new[]
+                {
+                    new PointF(body.Left + body.Width * 0.14f, top + body.Width * 0.22f), new PointF(body.Left + body.Width * 0.24f, top),
+                    new PointF(body.Right - body.Width * 0.24f, top), new PointF(body.Right - body.Width * 0.14f, top + body.Width * 0.22f),
+                });
+            }
+        }
+
         /// <summary>The names' and hits' grey: lighter when the box behind is light or missing, to read over a bright sky.</summary>
         private static Color SuspensionDim => _shadow ? Color.FromArgb(0xC9, 0xCE, 0xD3) : Muted;
 
@@ -337,7 +382,7 @@ namespace ForzaPaddock.App.Overlay
         {
             var h = (float)r.Height;
             var pad = Pad(r);
-            var titleSize = Math.Max(7.5f, Math.Min(12f, h * 0.12f));
+            var titleSize = TitleSize(r);
             var titleY = r.Top + pad * 0.6f;
             var seconds = Math.Max(BoxOptions.MinTraceSeconds, Math.Min(BoxOptions.MaxTraceSeconds, Options.suspensionTraceSeconds));
             var mm = SuspensionInMm(s);
@@ -348,7 +393,8 @@ namespace ForzaPaddock.App.Overlay
             var width = r.Width - pad * 2f;
             var columnGap = Math.Max(4f, width * 0.035f);
             var column = (width - columnGap * 3f) / 4f;
-            var target = Math.Max(7f, Math.Min(18f, h * 0.066f));
+            // The legend follows the box (2026-12-21: no hard ceilings, SoftCap; its names from 10 px).
+            var target = Math.Max(7f, SoftCap(h * 0.066f, 18f));
             var names = new string[4];
             var letters = 0;
             for (var i = 0; i < 4; i++)
@@ -357,9 +403,11 @@ namespace ForzaPaddock.App.Overlay
                 letters = Math.Max(letters, names[i].Length);
             }
             // About a capital's width per letter in Segoe UI Bold (the names are two capitals): no measuring each picture.
-            var oneLineFont = FontOf(Math.Max(7f, Math.Min(12f, target * 0.8f)), true);
+            var oneLineSize = Math.Max(MinWords, SoftCap(target * 0.8f, 12f));
+            var oneLineFont = _cards ? CardLabelFont(oneLineSize) : FontOf(oneLineSize, true);
             var oneLine = letters * oneLineFont.Size * 0.72f + target * 0.45f + SuspensionValueWidth(target, mm) <= column;
-            var labelFont = oneLine ? oneLineFont : FontOf(Math.Max(7f, Math.Min(11f, target * 0.68f)), true);
+            var twoLineSize = Math.Max(MinWords, SoftCap(target * 0.68f, 11f));
+            var labelFont = oneLine ? oneLineFont : _cards ? CardLabelFont(twoLineSize) : FontOf(twoLineSize, true);
             var valueCap = oneLine ? target : Math.Max(6f, Math.Min(target, target * column / SuspensionValueWidth(target, mm)));
             var labelCap = labelFont.Size * SuspensionCapHeight;
             var strip = Math.Max(2f, (float)Math.Round(target * 0.2f));
@@ -367,7 +415,7 @@ namespace ForzaPaddock.App.Overlay
             var labelLine = oneLine ? valueLine : valueLine - valueCap - target * 0.42f;
             var stripTop = (float)Math.Round((oneLine ? valueLine - valueCap : labelLine - labelCap) - target * 0.42f - strip);
 
-            var plotTop = titleY + titleSize * 1.75f;
+            var plotTop = titleY + titleSize * TextScale * 1.75f;
             var plot = new RectangleF(left, plotTop, width, stripTop - target * 0.65f - plotTop);
             var small = plot.Width < 30f || plot.Height < 16f;
 
@@ -378,11 +426,14 @@ namespace ForzaPaddock.App.Overlay
                 Title(kg, r, T.Get("suspension.title"));
                 // The window, at the title's right: "5 s".
                 var window = FontOf(Math.Max(7f, titleSize * 0.92f), false);
-                SuspensionLabel(kg, SuspensionFigureOf(seconds) + " s", window, SuspensionDim, r.Right - pad, titleY + titleSize * 1.05f, 1);
+                if (_cards) CardMono(kg, SuspensionFigureOf(seconds) + " s", CardLabelSize(r), CardMuted, r.Right - pad, CardLabelBase(r), 1, plot.Width * 0.3f);
+                else SuspensionLabel(kg, SuspensionFigureOf(seconds) + " s", window, SuspensionDim, r.Right - pad, titleY + titleSize * 1.05f, 1);
                 if (small) return;
 
-                using (var plate = new SolidBrush(Color.FromArgb(_shadow ? 120 : 46, 0, 0, 0))) kg.FillRectangle(plate, plot);
-                using (var faint = new Pen(Color.FromArgb(_shadow ? 40 : 20, 255, 255, 255), 1f))
+                // A card needs no plate but over the game, and its lines are dots (2026-12-19).
+                if (!_cards || _shadow)
+                    using (var plate = new SolidBrush(Color.FromArgb(_shadow ? 120 : 46, 0, 0, 0))) kg.FillRectangle(plate, plot);
+                using (var faint = _cards ? DottedPen(Color.FromArgb(_shadow ? 90 : 55, 255, 255, 255), 1f) : new Pen(Color.FromArgb(_shadow ? 40 : 20, 255, 255, 255), 1f))
                 {
                     for (var q = 1; q < 4; q++)
                     {
@@ -409,7 +460,10 @@ namespace ForzaPaddock.App.Overlay
                 for (var i = 0; i < 4; i++)
                 {
                     var x = left + i * (column + columnGap);
-                    using (var b = new SolidBrush(SuspensionColours[i])) kg.FillRectangle(b, x, stripTop, column, strip);
+                    if (_cards)
+                        using (var dots = DottedPen(SuspensionColours[i], strip)) kg.DrawLine(dots, x + strip / 2f, stripTop + strip / 2f, x + column - strip / 2f, stripTop + strip / 2f);
+                    else
+                        using (var b = new SolidBrush(SuspensionColours[i])) kg.FillRectangle(b, x, stripTop, column, strip);
                     if (oneLine) SuspensionLabel(kg, names[i], labelFont, SuspensionColours[i], x, labelLine, -1);
                     else SuspensionLabel(kg, names[i], labelFont, SuspensionColours[i], x + column / 2f, labelLine, 0);
                 }

@@ -149,7 +149,7 @@ namespace ForzaPaddock.App.Ui
         private void AddAuto(Card card)
         {
             card.Add(new Divider());
-            card.Add(new TextBlock(T.Get("feelpreset.auto.title"), Theme.BodySemibold(9.5f), Theme.Text));
+            card.Add(Parts.Heading(T.Get("feelpreset.auto.title")));
             var settings = _app.Settings;
             var names = _app.FeelPresets.Select(p => (p.Name, p.Name)).ToList();
             var modes = Enum.GetValues(typeof(FeelAutoMode)).Cast<FeelAutoMode>().Select(m => (m.ToString(), T.Get("feelpreset.auto." + m)));

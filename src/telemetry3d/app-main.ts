@@ -18,6 +18,14 @@ import {
   type LapMeta,
   type Track,
 } from './lap';
+import {
+  ghostCandidates,
+  ghostFile,
+  makeLiveLap,
+  samePath,
+  type GhostWanted,
+  type LiveLap,
+} from './live';
 import { mountStrip } from './strip';
 import { HIT_COLOR, LAP_A_COLOR, LAP_B_COLOR, mountTelemetry3D, nearestIndex } from './view';
 import { z } from 'zod';
@@ -105,7 +113,29 @@ const TEXT = {
     solid: 'cheio',
     outline: 'contorno',
     resize: 'Arraste para mudar o tamanho da vista 3D e da telemetria 2D',
-    hint: 'Arraste para mover · botão direito para girar · roda para aproximar · 1 a 8 ligam e desligam canais · espaço: tocar/pausar · S: lado a lado · G: telemetria 2D · H: batidas',
+    hint: 'Arraste para mover · botão direito para girar · roda para aproximar · 1 a 8 ligam e desligam canais · espaço: tocar/pausar · S: lado a lado · G: telemetria 2D · H: batidas · L: ao vivo',
+    live: 'Ao vivo',
+    liveHelp:
+      'A volta que você está correndo agora, montada enquanto você dirige (bom numa segunda tela). Com uma volta gravada desta pista, ela vira o fantasma e a pista aparece inteira; sem, a pista cresce conforme você anda.',
+    liveNow: 'AO VIVO',
+    liveWait:
+      'Esperando uma volta. Ela aparece aqui quando o relógio de uma corrida começar a contar (num passeio livre não há volta).',
+    liveEnded: 'volta encerrada; a próxima aparece quando começar',
+    liveStopped: 'parado',
+    livePaused:
+      'Atualiza só com esta aba à mostra e a janela fora de trás do jogo, para não pesar no jogo.',
+    ghost: 'Fantasma',
+    ghostAuto: 'Automático',
+    ghostAutoHelp:
+      'O mesmo fantasma dos overlays, se aquela volta estiver gravada; senão, a melhor volta gravada desta pista (deste carro, depois da classe, depois de qualquer carro).',
+    ghostNone: 'sem fantasma',
+    ghostMissing: 'nenhuma volta gravada desta pista',
+    now: 'Agora',
+    ghostAhead: 'Fantasma à frente',
+    ghostBehind: 'Fantasma atrás',
+    follow: 'Seguir o carro',
+    liveHint:
+      'Ao vivo · arraste para mover (deixa de seguir o carro) · botão direito para girar · roda para aproximar · F: seguir o carro · 1 a 8: canais · G: telemetria 2D · H: batidas · L: sair do ao vivo',
   },
   en: {
     lapA: 'Lap A',
@@ -159,7 +189,29 @@ const TEXT = {
     solid: 'solid',
     outline: 'outline',
     resize: 'Drag to change the size of the 3D view and the 2D telemetry',
-    hint: 'Drag to move · right button to rotate · wheel to zoom · 1 to 8 turn channels on and off · space: play/pause · S: side by side · G: 2D telemetry · H: hits',
+    hint: 'Drag to move · right button to rotate · wheel to zoom · 1 to 8 turn channels on and off · space: play/pause · S: side by side · G: 2D telemetry · H: hits · L: live',
+    live: 'Live',
+    liveHelp:
+      'The lap you are driving now, built as you drive (good on a second screen). With a recorded lap of this track, it becomes the ghost and the whole track shows; without one, the track grows as you go.',
+    liveNow: 'LIVE',
+    liveWait:
+      'Waiting for a lap. It shows here once a race clock starts counting (free roam has no lap).',
+    liveEnded: 'lap over; the next one shows when it starts',
+    liveStopped: 'stopped',
+    livePaused:
+      'It updates only with this tab showing and the window not behind the game, so it does not weigh on the game.',
+    ghost: 'Ghost',
+    ghostAuto: 'Automatic',
+    ghostAutoHelp:
+      "The overlays' ghost, when that lap is recorded; otherwise the best recorded lap of this track (this car, then this class, then any car).",
+    ghostNone: 'no ghost',
+    ghostMissing: 'no recorded lap of this track',
+    now: 'Now',
+    ghostAhead: 'Ghost ahead',
+    ghostBehind: 'Ghost behind',
+    follow: 'Follow the car',
+    liveHint:
+      'Live · drag to move (stops following the car) · right button to rotate · wheel to zoom · F: follow the car · 1 to 8: channels · G: 2D telemetry · H: hits · L: leave live',
   },
 } as const;
 
@@ -187,9 +239,32 @@ const inbound = z.discriminatedUnion('type', [
     glow: z.boolean(),
     soft: z.boolean(),
     shadows: z.boolean(),
+    /** The ghost's colour on the overlays (purple unless the player chose another; ADR-0029). */
+    ghost: z.string().default('#a970ff'),
   }),
   // The player's choices of last time, kept by the app (this page has no storage of its own).
   z.object({ type: z.literal('prefs'), text: z.string() }),
+  // LABS live: the lap being driven, a few times a second (LapTracker.Live.cs; AnalysisView.LiveTick).
+  z.object({
+    type: z.literal('live'),
+    /** A lap is being driven; false between events (the page keeps the last one). */
+    inLap: z.boolean(),
+    /** The rows start again (another lap, or a rewind): drop the old ones. */
+    reset: z.boolean().default(false),
+    id: z.number().default(0),
+    /** The columns, with every reset. */
+    channels: z.array(z.string()).optional(),
+    car: z.number().int().default(0),
+    cls: z.number().int().default(0),
+    carName: z.string().optional(),
+    lapNumber: z.number().int().default(0),
+    rows: z.array(z.array(z.number())).default([]),
+    /** The ghost the overlays follow now, to find its recording; null = none. */
+    ghost: z
+      .object({ car: z.number(), cls: z.number(), isLap: z.boolean(), time: z.number() })
+      .nullable()
+      .default(null),
+  }),
 ]);
 
 /** What the player chose last time. Every field has a default, so older choices still read. */
@@ -206,6 +281,9 @@ const prefsSchema = z.object({
   limits: z.record(z.string(), z.number()).catch({}),
   /** The wall hits on the map and the timeline. */
   hits: z.boolean().catch(true),
+  /** LABS live (2026-12-20): the lap being driven, and the camera going with the car. */
+  live: z.boolean().catch(false),
+  follow: z.boolean().catch(true),
   /** Before 2026-12-04 only slip had a limit: read into `limits.slip`. */
   slipLimit: z.number().optional().catch(undefined),
 });
@@ -327,6 +405,26 @@ const STYLE = `
   .pop .chip { padding: 5px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: transparent; color: #c9ced2; cursor: pointer; font-size: 13px; }
   .pop .chip:hover { border-color: var(--muted); }
   .pop .chip.on { background: color-mix(in srgb, var(--accent) 16%, #16191b); border-color: color-mix(in srgb, var(--accent) 50%, #16191b); color: #f2f4f5; }
+  .tab.view .rec { width: 8px; height: 8px; border-radius: 50%; background: #ff4d4d; opacity: .5; }
+  .tab.view.on .rec { opacity: 1; box-shadow: 0 0 0 2px rgba(0,0,0,.35); }
+  .pick.live { cursor: default; }
+  .pick.live:hover { border-color: var(--line); }
+  .pick .ghosty { width: 14px; height: 14px; flex: none; }
+  .liveinfo { display: none; align-items: center; gap: 16px; flex: 1; min-width: 0; min-height: 34px; }
+  .app.live .timeline > :not(.liveinfo) { display: none; }
+  .app.live .liveinfo { display: flex; }
+  .liveinfo .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 11px; border-radius: var(--radius); background: #2a1517; color: #ff6b6b;
+                     font: 600 13px "Bahnschrift SemiBold", "Segoe UI", sans-serif; letter-spacing: .1em; }
+  .liveinfo .badge i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .liveinfo.on .badge i { animation: livepulse 1.4s ease-in-out infinite; }
+  .liveinfo.idle .badge { background: #1e2225; color: var(--muted); }
+  @keyframes livepulse { 50% { opacity: .25; } }
+  @media (prefers-reduced-motion: reduce) { .liveinfo.on .badge i { animation: none; } }
+  .liveinfo .clock { font: 600 20px "Bahnschrift SemiBold", "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; }
+  .liveinfo .lapno { color: var(--muted); font: 600 13px "Bahnschrift SemiBold", "Segoe UI", sans-serif; letter-spacing: .04em; white-space: nowrap; }
+  .liveinfo .gap { font: 600 16px "Bahnschrift SemiBold", "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .liveinfo .state { margin-left: auto; color: var(--muted); font-size: 12px; text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .app.wait .stage > :not(.empty), .app.wait .bottom, .app.wait .handle { display: none; }
 `;
 
 function el<K extends keyof HTMLElementTagNameMap>(
@@ -470,6 +568,33 @@ function start() {
   /** The box open on top (a lap picker or the 2D channels), and what opened it. */
   let pop: { box: HTMLElement; owner: HTMLElement } | undefined;
 
+  // ---- LABS live (the owner, 2026-12-20): the lap being driven, sent by the app a few times a second ----
+  let liveOn = false;
+  let liveLap: LiveLap | undefined;
+  /** A lap is being driven now (false between events: the last one stays on screen). */
+  let liveIn = false;
+  let liveCar = '';
+  /** The ghost the overlays follow now (the app says), to show its recording. */
+  let liveWanted: GhostWanted | null = null;
+  let liveWantedKey = '';
+  /** The player's pick of ghost in live: '' = automatic, NO_GHOST = none, else a lap file. */
+  let ghostPick = '';
+  const NO_GHOST = '-';
+  /** Lap files found to run elsewhere than the live lap (another route from the same start). */
+  const rejected = new Set<string>();
+  /** Where the live lap started, and for which lap it was taken. */
+  let liveStart: { x: number; z: number } | undefined;
+  let liveStartOf = -1;
+  /** When rows last came (a pause, a menu or the car standing: no rows). */
+  let lastRowAt = 0;
+  let liveHitsAt = -1;
+  let liveGap: number | undefined;
+  let lastInfo = 0;
+  /** Lap files asked of the app, so each is asked once. */
+  const asked = new Set<string>();
+  /** The ghost's colour on the overlays (the app's look). */
+  let ghostColor = '#a970ff';
+
   const pickA = el('button', { className: 'pick a', type: 'button', 'aria-haspopup': 'dialog' });
   const pickB = el('button', { className: 'pick b', type: 'button', 'aria-haspopup': 'dialog' });
   const slotA = el('div', { className: 'slot' });
@@ -494,6 +619,22 @@ function start() {
   const side = el('button', { className: 'tab view', type: 'button' });
   const flat = el('button', { className: 'tab view', type: 'button' });
   const more2d = el('button', { className: 'tab view', type: 'button', 'aria-haspopup': 'dialog' });
+  const liveTab = el('button', { className: 'tab view', type: 'button' });
+  const followTab = el('button', { className: 'tab view', type: 'button' });
+  const liveBadge = el('span', { className: 'badge' });
+  const liveClock = el('span', { className: 'clock' });
+  const liveLapNo = el('span', { className: 'lapno' });
+  const liveGapText = el('span', { className: 'gap' });
+  const liveState = el('span', { className: 'state' });
+  const liveInfo = el(
+    'div',
+    { className: 'liveinfo', role: 'status' },
+    liveBadge,
+    liveClock,
+    liveLapNo,
+    liveGapText,
+    liveState,
+  );
   // Above: the laps, and how the page is laid out. Below them: the channels of the 3D view.
   top.append(
     el(
@@ -502,7 +643,7 @@ function start() {
       slotA,
       slotB,
       el('div', { className: 'spacer' }),
-      el('div', { className: 'views' }, side, flat, more2d),
+      el('div', { className: 'views' }, liveTab, followTab, side, flat, more2d),
     ),
     bar,
   );
@@ -513,6 +654,16 @@ function start() {
   pickA.addEventListener('click', () => (pop?.owner === pickA ? closePop() : openPicker('a')));
   pickB.addEventListener('click', () => (pop?.owner === pickB ? closePop() : openPicker('b')));
   hitsTab.addEventListener('click', () => toggleHits());
+  liveTab.addEventListener('click', () => setLiveMode(!liveOn));
+  followTab.addEventListener('click', () => toggleFollow());
+  // Dragging the map in live: the camera stays where the player put it.
+  view.onPan(() => {
+    if (!liveOn || !prefs.follow) return;
+    prefs.follow = false;
+    view.setFollow(false);
+    keep();
+    renderBar();
+  });
 
   function limitControl(id: ChannelId) {
     const made = limitControls.get(id);
@@ -550,9 +701,11 @@ function start() {
   // The wall hits over the timeline: a click goes to the moment.
   const marks = el('div', { className: 'marks' });
   const rail = el('div', { className: 'rail' }, slider, marks);
-  timeline.append(playButton, speedSelect, timeText, rail);
+  timeline.append(playButton, speedSelect, timeText, rail, liveInfo);
 
   const strip = mountStrip(stripCanvas, (t) => {
+    // Live has no moment to go back to: the strips always end now.
+    if (liveOn) return;
     // A moment picked on the strips: lap A there.
     playing = false;
     time = t;
@@ -618,9 +771,18 @@ function start() {
       });
     bar.replaceChildren(...tabs, hitsTab, ...limits);
     renderMarks();
-    side.className = 'tab view' + (prefs.split && lapB ? ' on' : '');
+    // Live: the lap being driven, with its ghost on the same curtains (side by side waits for recorded laps).
+    liveTab.className = 'tab view' + (liveOn ? ' on' : '');
+    liveTab.title = text.liveHelp;
+    liveTab.setAttribute('aria-pressed', String(liveOn));
+    liveTab.replaceChildren(el('span', { className: 'rec' }), text.live, el('small', {}, 'L'));
+    followTab.style.display = liveOn ? '' : 'none';
+    followTab.className = 'tab view' + (prefs.follow ? ' on' : '');
+    followTab.setAttribute('aria-pressed', String(prefs.follow));
+    followTab.replaceChildren(text.follow, el('small', {}, 'F'));
+    side.className = 'tab view' + (prefs.split && lapB && !liveOn ? ' on' : '');
     side.replaceChildren(text.side, el('small', {}, 'S'));
-    if (lapB) side.removeAttribute('disabled');
+    if (lapB && !liveOn) side.removeAttribute('disabled');
     else side.setAttribute('disabled', '');
     flat.className = 'tab view' + (prefs.charts ? ' on' : '');
     flat.replaceChildren(text.charts, el('small', {}, 'G'));
@@ -637,7 +799,7 @@ function start() {
       svg.setAttribute('class', 'key');
       return svg;
     };
-    const overlaid = !!lapB && !prefs.split;
+    const overlaid = !!lapB && (!prefs.split || liveOn);
     const hitCount =
       prefs.hits && hitsA.length + hitsB.length > 0
         ? [
@@ -664,9 +826,9 @@ function start() {
       }),
       ...hitCount,
     );
-    hint.textContent = text.hint;
+    hint.textContent = liveOn ? text.liveHint : text.hint;
     handle.title = text.resize;
-    const sideBySide = prefs.split && !!lapB;
+    const sideBySide = prefs.split && !!lapB && !liveOn;
     tagA.style.display = tagB.style.display = sideBySide ? '' : 'none';
     tagA.textContent = text.lapA;
     tagB.textContent = text.lapB;
@@ -727,7 +889,7 @@ function start() {
   }
 
   function toggleSplit() {
-    if (!lapB) return;
+    if (!lapB || liveOn) return;
     prefs.split = !prefs.split;
     view.setSplit(prefs.split);
     keep();
@@ -745,7 +907,14 @@ function start() {
   function refreshStrip() {
     strip.setData(
       prefs.charts && lapA
-        ? { a: lapA, b: lapB, ids: prefs.channels2d, lang, window: prefs.window }
+        ? {
+            a: lapA,
+            b: lapB,
+            ids: prefs.channels2d,
+            lang,
+            window: prefs.window,
+            bColor: liveOn ? ghostColor : undefined,
+          }
         : null,
     );
     strip.setTime(time);
@@ -833,6 +1002,11 @@ function start() {
 
   /** A lap picker: A from every track, B from A's track; picking closes it. */
   function openPicker(which: 'a' | 'b') {
+    // Live: A is the lap being driven; B is its ghost, picked from this track's recorded laps.
+    if (liveOn) {
+      if (which === 'b') openGhostPicker();
+      return;
+    }
     const text = TEXT[lang];
     const owner = which === 'a' ? pickA : pickB;
     const box = el('div', { 'aria-label': which === 'a' ? text.lapA : text.lapB });
@@ -1110,6 +1284,12 @@ function start() {
   }
 
   function renderLaps() {
+    if (liveOn) {
+      // The list changed while live (a lap recorded, say): the ghost may now have its file.
+      app.classList.remove('none');
+      showLive(false);
+      return;
+    }
     app.classList.toggle('none', metas.length === 0);
     if (metas.length === 0) {
       empty.textContent = TEXT[lang].empty;
@@ -1129,6 +1309,12 @@ function start() {
   }
 
   function renderSlots() {
+    if (liveOn) {
+      renderLiveSlots();
+      return;
+    }
+    pickA.classList.remove('live');
+    pickA.removeAttribute('aria-disabled');
     slot(slotA, pickA, TEXT[lang].lapA, LAP_A_COLOR, fileA);
     slot(slotB, pickB, TEXT[lang].lapB, LAP_B_COLOR, fileB);
   }
@@ -1141,6 +1327,11 @@ function start() {
   }
 
   function show() {
+    if (liveOn) {
+      // A lap file came: the ghost of the live lap.
+      showLive(false);
+      return;
+    }
     const a = cache.get(fileA);
     if (!a) return;
     const b = fileB ? cache.get(fileB) : undefined;
@@ -1172,6 +1363,8 @@ function start() {
     const a = lapA;
     if (!a) return;
     const duration = lapDuration(a);
+    // Live: always the newest moment of the lap being driven.
+    if (liveOn) time = duration;
     time = Math.max(0, Math.min(duration, time));
     const spotA = spotAtTime(a, time);
     const b = lapB;
@@ -1187,13 +1380,19 @@ function start() {
     // The readings at lap A's point, for both laps.
     const i = nearestIndex(a)(spotA.d);
     const j = b ? nearestIndex(b)((spotA.d / endA) * lapEnd(b)) : 0;
+    const text = TEXT[lang];
+    const bColor = liveOn ? ghostColor : LAP_B_COLOR;
     const cells: (Node | string)[] = [
       el('span', { className: 'head name' }, ''),
-      el('span', { className: 'head', style: `color:${LAP_A_COLOR};text-align:right` }, 'A'),
       el(
         'span',
-        { className: 'head', style: `color:${LAP_B_COLOR};text-align:right` },
-        b ? 'B' : '',
+        { className: 'head', style: `color:${LAP_A_COLOR};text-align:right` },
+        liveOn ? text.now : 'A',
+      ),
+      el(
+        'span',
+        { className: 'head', style: `color:${bColor};text-align:right` },
+        b ? (liveOn ? text.ghost : 'B') : '',
       ),
     ];
     for (const id of prefs.channels) {
@@ -1205,8 +1404,10 @@ function start() {
       );
     }
     const rows: Node[] = [el('div', { className: 'grid' }, ...cells)];
+    liveGap = undefined;
     if (b && spotB) {
       const gap = gapAt(a, b, spotA.d);
+      liveGap = gap;
       // How far apart the cars are along the track, in metres when the laps know their length.
       const metres = a.raw.Metres ?? 0;
       const apart =
@@ -1219,16 +1420,22 @@ function start() {
           'div',
           { className: 'foot' },
           el('span', {}, TEXT[lang].delta),
-          el(
-            'strong',
-            { style: `color:${gap > 0 ? '#ff5a5a' : '#3ddc84'}` },
-            `${gap >= 0 ? '+' : '−'}${Math.abs(gap).toFixed(2)} s`,
-          ),
+          el('strong', { style: `color:${gapColor(gap)}` }, gapText(gap)),
         ),
         el(
           'div',
           { className: 'foot', style: 'border-top:0;margin-top:0;padding-top:0' },
-          el('span', {}, apart >= 0 ? TEXT[lang].ahead : TEXT[lang].behind),
+          el(
+            'span',
+            {},
+            liveOn
+              ? apart >= 0
+                ? text.ghostAhead
+                : text.ghostBehind
+              : apart >= 0
+                ? text.ahead
+                : text.behind,
+          ),
           el('strong', {}, `${Math.abs(apart).toFixed(0)} m`),
         ),
       );
@@ -1248,13 +1455,298 @@ function start() {
           );
       }
     }
-    rows.push(el('div', { className: 'note' }, TEXT[lang].atPoint));
+    if (!liveOn) rows.push(el('div', { className: 'note' }, TEXT[lang].atPoint));
     values.replaceChildren(...rows);
+    if (liveOn) renderLiveInfo();
+  }
+
+  /** A time gap, with its sign and the language's decimal mark (PT: comma). */
+  function gapText(gap: number): string {
+    const digits = Math.abs(gap).toFixed(2);
+    return `${gap >= 0 ? '+' : '−'}${lang === 'pt-br' ? digits.replace('.', ',') : digits} s`;
+  }
+
+  function gapColor(gap: number): string {
+    return gap > 0 ? '#ff5a5a' : '#3ddc84';
+  }
+
+  // ---- LABS live ----
+  /** Live on or off: the app starts or stops sending the lap being driven. */
+  function setLiveMode(on: boolean) {
+    if (on === liveOn) return;
+    liveOn = on;
+    prefs.live = on;
+    keep();
+    host?.postMessage({ type: 'live', on });
+    app.classList.toggle('live', on);
+    closePop();
+    playing = false;
+    view.setLive(on);
+    view.setGhostLook(on ? ghostColor : null);
+    liveLap = undefined;
+    liveIn = false;
+    liveWanted = null;
+    liveWantedKey = '';
+    liveGap = undefined;
+    // So the next laps shown (live or recorded) are built afresh.
+    lapA = lapB = undefined;
+    if (on) {
+      view.setFollow(prefs.follow);
+      showLive(true);
+      renderBar();
+    } else {
+      app.classList.remove('wait');
+      empty.remove();
+      renderBar();
+      renderLaps();
+    }
+  }
+
+  function toggleFollow() {
+    if (!liveOn) return;
+    prefs.follow = !prefs.follow;
+    view.setFollow(prefs.follow);
+    keep();
+    renderBar();
+  }
+
+  /** A batch of the lap being driven (see the 'live' message). */
+  function receiveLive(m: Extract<z.infer<typeof inbound>, { type: 'live' }>) {
+    if (!liveOn) return;
+    const key = m.ghost ? `${m.ghost.car}/${m.ghost.cls}/${m.ghost.isLap}/${m.ghost.time}` : '';
+    const ghostChanged = key !== liveWantedKey;
+    liveWanted = m.ghost;
+    liveWantedKey = key;
+    if (!m.inLap) {
+      // Between events: the last lap stays, marked as over.
+      if (liveIn) {
+        liveIn = false;
+        renderLiveInfo();
+      }
+      return;
+    }
+    liveIn = true;
+    let reset = false;
+    if (m.reset || !liveLap || liveLap.id !== m.id) {
+      // A reset always carries the columns; without them the batch cannot be read.
+      if (!m.channels) return;
+      liveLap = makeLiveLap(m.id, m.channels, {
+        ordinal: m.car,
+        carClass: m.cls,
+        lapNumber: m.lapNumber,
+      });
+      reset = true;
+      if (m.carName !== undefined) liveCar = m.carName;
+    }
+    if (m.rows.length > 0) {
+      liveLap.push(m.rows);
+      lastRowAt = performance.now();
+    }
+    if (liveLap.length > 0 && liveStartOf !== liveLap.id) {
+      const start = { x: liveLap.col('x')[0]!, z: liveLap.col('z')[0]! };
+      // Another track: the ghost goes back to automatic, and laps found on another path count again.
+      if (!liveStart || Math.hypot(start.x - liveStart.x, start.z - liveStart.z) > 200) {
+        rejected.clear();
+        ghostPick = '';
+      }
+      liveStart = start;
+      liveStartOf = liveLap.id;
+    }
+    if (reset || m.rows.length > 0 || ghostChanged) showLive(reset);
+  }
+
+  /**
+   * The ghost of the live lap: the player's pick, else the overlays' ghost when its lap is recorded, else the best
+   * recorded lap of this track that runs where the live lap ran.
+   */
+  function liveGhostFile(): { file: string; checked: boolean } {
+    const a = liveLap;
+    if (!a || ghostPick === NO_GHOST) return { file: '', checked: true };
+    if (ghostPick && metas.some((m) => m.file === ghostPick))
+      return { file: ghostPick, checked: true };
+    const wanted = ghostFile(metas, liveWanted);
+    if (wanted) return { file: wanted, checked: true };
+    if (!liveStart) return { file: '', checked: true };
+    const car = { ordinal: a.raw.CarOrdinal, carClass: a.raw.CarClass, lapNumber: a.lapNumber };
+    return {
+      file: ghostCandidates(metas, liveStart, car, rejected)[0]?.file ?? '',
+      checked: false,
+    };
+  }
+
+  /** Shows the lap being driven: all again after a reset (or a new ghost), else only its new part. */
+  function showLive(reset: boolean) {
+    const a = liveLap;
+    const waiting = !a || a.length < 2;
+    app.classList.toggle('wait', waiting);
+    app.classList.remove('none');
+    slotA.style.display = slotB.style.display = '';
+    if (waiting) {
+      empty.textContent = TEXT[lang].liveWait;
+      stage.append(empty);
+      renderSlots();
+      renderLiveInfo();
+      return;
+    }
+    empty.remove();
+    readout.style.display = '';
+    // A lap picked by itself that turns out to run elsewhere is dropped for the next one.
+    let ghost = liveGhostFile();
+    for (;;) {
+      const lap = ghost.file ? cache.get(ghost.file) : undefined;
+      if (ghost.checked || !lap || samePath(a, lap) !== false) break;
+      rejected.add(ghost.file);
+      ghost = liveGhostFile();
+    }
+    const file = ghost.file;
+    if (file && !cache.has(file) && !asked.has(file)) {
+      asked.add(file);
+      host?.postMessage({ type: 'load', file });
+    }
+    const b = file ? cache.get(file) : undefined;
+    // The live lap meets its ghost at the same distance into the lap.
+    a.end = b ? lapEnd(b) : undefined;
+    if (reset || a !== lapA || b !== lapB) {
+      lapA = a;
+      lapB = b;
+      hitsA = findHits(a);
+      hitsB = b ? findHits(b) : [];
+      liveHitsAt = Math.floor(a.length / 100);
+      view.setLaps(a, b);
+      renderBar();
+      refreshStrip();
+      renderSlots();
+    } else {
+      view.grow();
+      // The hits are counted again every 100 rows.
+      const at = Math.floor(a.length / 100);
+      if (at !== liveHitsAt) {
+        liveHitsAt = at;
+        const before = hitsA.length;
+        hitsA = findHits(a);
+        if (hitsA.length !== before) renderBar();
+      }
+    }
+    update();
+  }
+
+  /** A: "Ao vivo" with the track and the car; B: the ghost, which the player can pick. */
+  function renderLiveSlots() {
+    const text = TEXT[lang];
+    const a = liveLap;
+    const file = a ? liveGhostFile().file : '';
+    const ghost = metas.find((m) => m.file === file);
+    const track = ghost
+      ? groupTracks(metas).find((t) => t.laps.some((m) => m.file === file))
+      : undefined;
+    const name = track ? trackLabel(track).name : '';
+    const car = a
+      ? `${liveCar || `${text.car} ${a.raw.CarOrdinal}`} ${className(a.raw.CarClass)}`
+      : '';
+    pickA.classList.add('live');
+    pickA.setAttribute('aria-disabled', 'true');
+    pickA.replaceChildren(
+      el('b', { style: `color:${LAP_A_COLOR}` }, text.live),
+      el('span', {}, [name, car].filter((s) => s).join(' · ')),
+    );
+    pickA.title = text.liveHelp;
+    slotA.replaceChildren(pickA);
+    pickB.replaceChildren(
+      el('b', { style: `color:${ghostColor}` }, text.ghost),
+      el(
+        'span',
+        {},
+        ghost
+          ? `${formatTime(ghost.time)} · ${carName(ghost)}${ghost.by ? ` · ${text.by} ${ghost.by}` : ''}`
+          : ghostPick === NO_GHOST
+            ? text.ghostNone
+            : a
+              ? text.ghostMissing
+              : text.ghostAuto,
+      ),
+      icon('down'),
+    );
+    pickB.title = text.ghostAutoHelp;
+    slotB.replaceChildren(pickB);
+  }
+
+  /** The ghost's picker in live: automatic, none, or one of the recorded laps that start where the live lap did. */
+  function openGhostPicker() {
+    const text = TEXT[lang];
+    const box = el('div', { 'aria-label': text.ghost });
+    const row = (label: string, on: boolean, pick: string, extra = '', title = '') => {
+      const b = el(
+        'button',
+        { className: 'lap' + (on ? ' on' : ''), type: 'button' },
+        el('span', {}, label),
+        el('span', { className: 'car' }, extra),
+      );
+      if (title) b.title = title;
+      b.addEventListener('click', () => {
+        ghostPick = pick;
+        closePop();
+        if (liveLap) showLive(true);
+        else renderSlots();
+      });
+      return b;
+    };
+    box.append(
+      row(text.ghostAuto, ghostPick === '', '', '', text.ghostAutoHelp),
+      row(text.ghostNone, ghostPick === NO_GHOST, NO_GHOST),
+    );
+    const a = liveLap;
+    if (a && liveStart) {
+      const car = { ordinal: a.raw.CarOrdinal, carClass: a.raw.CarClass, lapNumber: a.lapNumber };
+      for (const m of ghostCandidates(metas, liveStart, car)) {
+        box.append(row(describe(m, isBest(m)), ghostPick === m.file, m.file, carName(m)));
+      }
+    }
+    openPop(pickB, box);
+  }
+
+  /** The timeline in live: the badge, the lap clock, the lap, the gap to the ghost and what is going on. */
+  function renderLiveInfo() {
+    lastInfo = performance.now();
+    const text = TEXT[lang];
+    const a = liveLap;
+    const fresh = liveIn && lastInfo - lastRowAt < 1500;
+    liveInfo.classList.toggle('on', fresh);
+    liveInfo.classList.toggle('idle', !fresh);
+    liveBadge.replaceChildren(el('i'), text.liveNow);
+    liveClock.textContent = a && a.length > 0 ? formatTime(lapDuration(a)) : '–:––.–––';
+    // The kind: a lap number past 0 is a circuit; else the ghost's kind, when known.
+    const circuit = a ? a.lapNumber > 0 || liveWanted?.isLap === true || !!lapB?.raw.IsLap : false;
+    const sprint = !!a && !circuit && (liveWanted?.isLap === false || lapB?.raw.IsLap === false);
+    liveLapNo.textContent = !a
+      ? ''
+      : circuit
+        ? `${text.lap} ${a.lapNumber + 1}`
+        : sprint
+          ? text.run
+          : '';
+    const gap = liveGap;
+    liveGapText.textContent = gap === undefined ? '' : gapText(gap);
+    liveGapText.style.color = gap === undefined ? '' : gapColor(gap);
+    liveState.textContent =
+      a && !liveIn
+        ? text.liveEnded
+        : a && !fresh
+          ? text.liveStopped
+          : !a
+            ? ''
+            : lapB
+              ? ''
+              : ghostPick === NO_GHOST
+                ? ''
+                : text.ghostMissing;
+    liveState.title = text.livePaused;
   }
 
   function frame(now: number) {
     const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
     last = now;
+    // Live: "stopped" shows when rows stop coming (a pause, a menu, the car standing).
+    if (liveOn && now - lastInfo > 250) renderLiveInfo();
     if (playing && lapA) {
       time += dt * prefs.speed;
       // In a loop until the player pauses.
@@ -1266,6 +1758,7 @@ function start() {
   requestAnimationFrame(frame);
 
   function setPlaying(value: boolean) {
+    if (liveOn) return;
     playing = value;
     update();
   }
@@ -1301,12 +1794,18 @@ function start() {
     const n = Number(e.key);
     const c = CHANNELS[n - 1];
     if (c) toggle(c.id);
-    else if (e.key === ' ') {
+    else if (e.key === 'l' || e.key === 'L') setLiveMode(!liveOn);
+    else if ((e.key === 'f' || e.key === 'F') && liveOn) toggleFollow();
+    // 2D telemetry and hits work in live too (its hint says so).
+    else if (e.key === 'g' || e.key === 'G') toggleCharts();
+    else if (e.key === 'h' || e.key === 'H') toggleHits();
+    else if (liveOn) {
+      // Live has no playing or moving through the lap.
+      if (e.key === ' ') e.preventDefault();
+    } else if (e.key === ' ') {
       e.preventDefault();
       setPlaying(!playing);
     } else if (e.key === 's' || e.key === 'S') toggleSplit();
-    else if (e.key === 'g' || e.key === 'G') toggleCharts();
-    else if (e.key === 'h' || e.key === 'H') toggleHits();
     else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && e.target !== slider && lapA) {
       playing = false;
       time += e.key === 'ArrowLeft' ? -0.5 : 0.5;
@@ -1329,7 +1828,11 @@ function start() {
       renderBar();
       renderLaps();
       refreshStrip();
+    } else if (message.type === 'live') {
+      receiveLive(message);
     } else if (message.type === 'select') {
+      // A lap opened from the app's lists: out of live, to show it.
+      setLiveMode(false);
       const a = metas.find((m) => m.file === fileA);
       const picked = metas.find((m) => m.file === message.file);
       if (message.slot === 'b' && a && picked && sameTrack(a, picked)) {
@@ -1356,10 +1859,23 @@ function start() {
       app.classList.toggle('glass', message.glass);
       app.classList.toggle('glow', message.glow);
       strip.setLook({ accent, glow });
+      if (message.ghost !== ghostColor) {
+        ghostColor = message.ghost;
+        if (liveOn) {
+          view.setGhostLook(ghostColor);
+          renderSlots();
+          refreshStrip();
+          update();
+        }
+      }
     } else if (message.type === 'prefs') {
+      const wantLive = readPrefs(message.text).live;
       prefs = readPrefs(message.text);
+      // Live is switched by setLiveMode, which also tells the app.
+      prefs.live = liveOn;
       applyPrefs();
       update();
+      setLiveMode(wantLive);
     } else {
       try {
         cache.set(message.file, toLap(message.data));

@@ -93,11 +93,11 @@ namespace ForzaPaddock.App.Ui
                 _save();
             };
             live.Add(new TextBlock(T.Get("pad.live.game"), Theme.Body(9f), Theme.Text));
-            live.Add(new TextBlock(T.Get("pad.live.group.triggers"), Theme.BodySemibold(9.5f), Theme.Text));
+            live.Add(Parts.Heading(T.Get("pad.live.group.triggers")));
             var all = Enum.GetValues(typeof(FeelEffect)).Cast<FeelEffect>().ToArray();
             foreach (var effect in all.Where(PadFeel.OnTrigger)) _effects.Add(new EffectRows(this, live, effect));
             AddTests(live, all.Where(PadFeel.OnTrigger).Select(e => (e, 0)));
-            live.Add(new TextBlock(T.Get("pad.live.group.body"), Theme.BodySemibold(9.5f), Theme.Text));
+            live.Add(Parts.Heading(T.Get("pad.live.group.body")));
             foreach (var effect in all.Where(e => !PadFeel.OnTrigger(e))) _effects.Add(new EffectRows(this, live, effect));
             AddTests(live, new[] { (FeelEffect.Kerbs, -1), (FeelEffect.Kerbs, 1), (FeelEffect.Puddles, 0), (FeelEffect.Impacts, 0), (FeelEffect.Shifts, 0), (FeelEffect.Engine, 0) });
             live.Add(_testMessage);
@@ -108,7 +108,7 @@ namespace ForzaPaddock.App.Ui
 
             var steps = Content.Add(new Card(T.Get("pad.steps.eyebrow"), T.Get("pad.steps.title")));
             for (var i = 1; i <= 5; i++)
-                steps.Add(new TextBlock(i.ToString(CultureInfo.InvariantCulture) + ".  " + T.Get("pad.steps." + i), Theme.Body(9.5f)));
+                steps.Add(Parts.Step(i, T.Get("pad.steps." + i)));
             ShowStatus();
         }
 
@@ -226,7 +226,7 @@ namespace ForzaPaddock.App.Ui
             var feel = _lab.Feel;
             var value = !feel.live ? T.Get("pad.live.state.off")
                 : _lab.LiveDriving ? T.Get("pad.live.state.driving") : T.Get("pad.live.state.waiting");
-            var colour = feel.live && _lab.LiveDriving ? Theme.Ok : Theme.Text;
+            var colour = feel.live && _lab.LiveDriving ? Theme.Accent : Theme.Text;
             if (_liveStat.ValueColor != colour)
             {
                 _liveStat.ValueColor = colour;
@@ -399,7 +399,7 @@ namespace ForzaPaddock.App.Ui
         private void Release()
         {
             var released = _lab.Release();
-            Say(_statusMessage, released ? T.Get("pad.released") : T.Get("pad.notSent"), released ? Theme.Ok : Theme.Bad);
+            Say(_statusMessage, released ? T.Get("pad.released") : T.Get("pad.notSent"), released ? Theme.Accent : Theme.Bad);
             ShowStatus();
         }
 
@@ -436,12 +436,12 @@ namespace ForzaPaddock.App.Ui
             }
             if (_status.Title != title || _status.Description != description) _status.Refresh(title, description);
             _pad.Value = hid.State == PadState.Ready ? hid.Model + " · " + (hid.Link == PadLink.Usb ? "USB" : "Bluetooth") : "—";
-            _pad.ValueColor = hid.State == PadState.Ready ? Theme.Ok : Theme.Text;
+            _pad.ValueColor = hid.State == PadState.Ready ? Theme.Accent : Theme.Text;
             var speaker = _lab.Speaker;
             _speaker.Value = speaker.HasActuators ? T.Format("pad.speaker.ok", speaker.Channels, speaker.Rate / 1000)
                 : speaker.Found ? T.Format("pad.speaker.few", speaker.Channels)
                 : speaker.Disabled ? T.Get("pad.speaker.off") : "—";
-            _speaker.ValueColor = speaker.HasActuators ? Theme.Ok : speaker.Found || speaker.Disabled ? Theme.Bad : Theme.Text;
+            _speaker.ValueColor = speaker.HasActuators ? Theme.Accent : speaker.Found || speaker.Disabled ? Theme.Bad : Theme.Text;
             if (speaker.Disabled && _testMessage.Text.Length == 0) Say(_testMessage, T.Format("pad.speaker.disabled", speaker.Name), Theme.Bad);
             _triggers.Value = _lab.TriggersHeld ? T.Get("pad.triggers.held") : T.Get("pad.triggers.free");
             _seen = _lab.Changes;

@@ -235,8 +235,9 @@ namespace ForzaPaddock.App
                 var race = Core.Races.RaceReader.Read(lines, width, height, names);
                 if (race != null && race.Kind == Core.Races.RaceScreenKind.SignUp && race.Header.HasValue)
                     race.Class = Core.Races.ClassBadge.Find(pixels, width, height, width * 4, race.Header.Value);
+                if (race != null) Core.Races.RaceReader.ReadSeasons(race, pixels, width, height, width * 4);
                 report.AppendLine("  races: " + (race == null ? "-" : race.Kind + " " + race.Number + "/" + race.Total + " · class " + (race.Class ?? "-") + (race.Pi.HasValue ? " " + race.Pi : "") + " · "
-                    + string.Join(" | ", race.Rows.Select(r => (r.Route?.name ?? "?") + " " + (r.Km?.ToString("0.0", CultureInfo.InvariantCulture) ?? "-") + " km" + (r.Laps.HasValue ? " " + r.Laps + " laps" : "")))));
+                    + string.Join(" | ", race.Rows.Select(r => (r.Route?.name ?? "?") + " " + (r.Km?.ToString("0.0", CultureInfo.InvariantCulture) ?? "-") + " km" + (r.Laps.HasValue ? " " + r.Laps + " laps" : "") + (r.Conditions.Any ? " " + r.Conditions : "")))));
                 if (race != null)
                 {
                     var tracker = new Core.Races.ChampionshipTracker();
@@ -367,6 +368,8 @@ namespace ForzaPaddock.App
             var rows = new List<(DeltaBarDesign design, int[] widths)>();
             foreach (DeltaModel model in Enum.GetValues(typeof(DeltaModel)))
             {
+                // The cards came later and never had the old floor: their sizes are in DeltaCardChecks.
+                if (DeltaBarDesign.IsCardModel(model)) continue;
                 var design = new DeltaBarDesign();
                 design.model = model.ToString();
                 design.Clean();
@@ -573,8 +576,14 @@ namespace ForzaPaddock.App
             // The owner's photo (2026-12-12), Auto's look for a DualSense.
             ("dualsense-photo", Core.Pad.PadFamily.DualSense, BoxPainter.PadDualSensePhoto),
             ("dualsense", Core.Pad.PadFamily.DualSense, BoxPainter.PadDualSense),
+            // The Elite Series 2 photos (2026-12-15), the black one Auto's look for anything but a DualSense.
+            ("xbox-photo-black", Core.Pad.PadFamily.Xbox, BoxPainter.PadXboxPhotoBlack),
+            ("xbox-photo-white", Core.Pad.PadFamily.Xbox, BoxPainter.PadXboxPhotoWhite),
             ("xbox", Core.Pad.PadFamily.Xbox, BoxPainter.PadXbox),
         };
+
+        /// <summary>The looks that keep pictures per size (the DualSense ones and the photo Xbox): timed at new sizes and as big as an OBS canvas too.</summary>
+        private static bool Sized(string name, Core.Pad.PadFamily family) => family == Core.Pad.PadFamily.DualSense || name.StartsWith("xbox-photo", StringComparison.Ordinal);
 
         /// <summary>
         /// <c>--preview-pads &lt;folder&gt;</c>: the controller looks drawn straight into pictures, never in a
@@ -596,6 +605,7 @@ namespace ForzaPaddock.App
             var art = Pad.PadPhotoArt.Get();
             timing.AppendLine("Photo pictures read, joined and halved: " + reading.Elapsed.TotalMilliseconds.ToString("0", CultureInfo.InvariantCulture) + " ms"
                               + (art == null ? " (NOT READ: the photo look draws the drawn DualSense)" : "") + ".");
+            XboxReading(timing);
             timing.AppendLine("Average ms per paint (after the first, which builds the kept layer), " + Environment.ProcessorCount + " logical processors."
                               + " new / new-ghost: a paint at a new size; rough / rough-ghost: the same while a corner is dragged.");
             foreach (var size in new[] { new Size(410, 245), new Size(480, 270), new Size(960, 540) })
@@ -614,14 +624,14 @@ namespace ForzaPaddock.App
                         if (moment == "idle" || moment == "demo-1.3" || moment == "all-soft" || moment == "all-bloom" || moment == "ghost-1" || moment == "empty")
                             timing.Append("  ").Append(moment).Append(' ').Append(PadTiming(paint, size, v, c).ToString("0.00", CultureInfo.InvariantCulture)).Append(" ms");
                     PadTimingMoving(timing, paint, size, family);
-                    if (family == Core.Pad.PadFamily.DualSense) PadTimingNewSizes(timing, paint, size, family);
+                    if (Sized(name, family)) PadTimingNewSizes(timing, paint, size, family);
                     timing.AppendLine();
                 }
-            // Both DualSense looks as big as a 1080p OBS canvas: timing only.
+            // The looks kept per size as big as a 1080p OBS canvas: timing only.
             var big = new Size(1920, 1080);
             foreach (var (name, family, paint) in PadLooks)
             {
-                if (family != Core.Pad.PadFamily.DualSense) continue;
+                if (!Sized(name, family)) continue;
                 timing.Append(name).Append('-').Append(big.Width).Append('x').Append(big.Height).Append(':');
                 foreach (var (moment, v, c) in PadMoments(family))
                     if (moment == "idle" || moment == "demo-1.3" || moment == "all-soft" || moment == "all-bloom" || moment == "ghost-1" || moment == "empty")
@@ -632,6 +642,197 @@ namespace ForzaPaddock.App
             }
             PadMinimalPictures(folder, timing);
             File.WriteAllText(Path.Combine(folder, "timing.txt"), timing.ToString());
+        }
+
+        /// <summary>How long each photo Xbox's pictures take to read, join and halve (once per colour, on a worker thread in the app).</summary>
+        private static void XboxReading(StringBuilder timing)
+        {
+            foreach (var white in new[] { false, true })
+            {
+                var reading = System.Diagnostics.Stopwatch.StartNew();
+                var art = Pad.XboxPhotoArt.Get(white);
+                timing.AppendLine("Xbox photo (" + (white ? "white" : "black") + ") read, joined and halved: "
+                                  + reading.Elapsed.TotalMilliseconds.ToString("0", CultureInfo.InvariantCulture) + " ms"
+                                  + (art == null ? " (NOT READ: the look draws the drawn Xbox)" : ", " + art.Body.Width + " x " + art.Body.Height) + ".");
+            }
+        }
+
+        /// <summary>
+        /// <c>--preview-pads &lt;folder&gt; xbox</c> (2026-12-15): the photo Xbox looks, black and white, drawn straight
+        /// into pictures (never a window) in the moments that show what the owner asked: at rest; both triggers at 0,
+        /// 25, 50, 75 and 100% (they fill from the bottom, the arcs round them segment by segment); the sticks pushed
+        /// (also all the way up and right, and inside the dead zone, where they stay still) and clicked; A, B, X and Y; the bumpers; the d-pad; View, Menu, the Xbox button and Share; everything
+        /// pressed in each glow, in lime and in a colour of the player's own; the game's values; the ghost; no
+        /// controller. At 410 × 245 (the box's default place on a 1080p screen), 200 × 120 (small) and 960 × 540:
+        /// alone (see-through PNGs) and on sheets over a dark and a bright scene. calibration-black.png and
+        /// calibration-white.png: each photo at its own size with the measured places drawn over it. timing.txt: the
+        /// pictures' reading and what each paint costs (as for --preview-pads).
+        /// </summary>
+        public static void RenderXboxPhotos(string folder)
+        {
+            Directory.CreateDirectory(folder);
+            var timing = new StringBuilder();
+            XboxReading(timing);
+            timing.AppendLine("Average ms per paint (after the first, which builds the kept layer), " + Environment.ProcessorCount + " logical processors."
+                              + " new / new-ghost: a paint at a new size; rough / rough-ghost: the same while a corner is dragged.");
+            var looks = new (string name, PadPainter paint)[]
+            {
+                ("xbox-photo-black", BoxPainter.PadXboxPhotoBlack),
+                ("xbox-photo-white", BoxPainter.PadXboxPhotoWhite),
+            };
+            var moments = XboxMoments();
+            foreach (var size in new[] { new Size(410, 245), new Size(200, 120), new Size(960, 540) })
+                foreach (var (name, paint) in looks)
+                {
+                    var tag = name + "-" + size.Width + "x" + size.Height;
+                    foreach (var (moment, v, c) in moments)
+                        using (var one = PadPicture(paint, size, v, c, null))
+                            one.Save(Path.Combine(folder, tag + "-" + moment + ".png"), ImageFormat.Png);
+                    foreach (var night in new[] { true, false })
+                        PadSheet(Path.Combine(folder, "sheet-" + tag + (night ? "-dark" : "-bright") + ".png"), paint, size, moments, night);
+                    timing.Append(tag).Append(':');
+                    foreach (var (moment, v, c) in moments)
+                        if (moment == "idle" || moment == "triggers-50" || moment == "demo-1.3" || moment == "all-soft" || moment == "all-bloom" || moment == "ghost-1" || moment == "empty")
+                            timing.Append("  ").Append(moment).Append(' ').Append(PadTiming(paint, size, v, c).ToString("0.00", CultureInfo.InvariantCulture)).Append(" ms");
+                    PadTimingMoving(timing, paint, size, Core.Pad.PadFamily.Xbox);
+                    PadTimingNewSizes(timing, paint, size, Core.Pad.PadFamily.Xbox);
+                    timing.AppendLine();
+                }
+            var big = new Size(1920, 1080);
+            foreach (var (name, paint) in looks)
+            {
+                timing.Append(name).Append('-').Append(big.Width).Append('x').Append(big.Height).Append(':');
+                foreach (var (moment, v, c) in moments)
+                    if (moment == "idle" || moment == "demo-1.3" || moment == "all-soft" || moment == "ghost-1")
+                        timing.Append("  ").Append(moment).Append(' ').Append(PadTiming(paint, big, v, c).ToString("0.00", CultureInfo.InvariantCulture)).Append(" ms");
+                PadTimingMoving(timing, paint, big, Core.Pad.PadFamily.Xbox);
+                PadTimingNewSizes(timing, paint, big, Core.Pad.PadFamily.Xbox);
+                timing.AppendLine();
+            }
+            foreach (var white in new[] { false, true }) XboxCalibration(folder, white);
+            File.WriteAllText(Path.Combine(folder, "timing.txt"), timing.ToString());
+        }
+
+        /// <summary>The photo Xbox's moments (<see cref="RenderXboxPhotos"/>).</summary>
+        private static List<(string name, Core.Pad.PadInputs v, PadColours c)> XboxMoments()
+        {
+            var white = Color.White;
+            var lime = Color.FromArgb(0xb8, 0xe6, 0x00);
+            // A colour of the player's own (the RGB field since 2026-12-15).
+            var own = Color.FromArgb(0xff, 0x3c, 0x8c);
+            PadColours Colours(Core.Pad.PadGlow glow = Core.Pad.PadGlow.Soft, bool ghost = false, string caption = "") => new PadColours(white, white, glow, ghost, caption);
+            var rest = Core.Pad.PadInputs.Nothing;
+            rest.Source = Core.Pad.PadSource.Controller;
+            rest.Family = Core.Pad.PadFamily.Xbox;
+            rest.HasSticks = rest.HasRightStick = rest.HasButtons = true;
+            Core.Pad.PadInputs With(Core.Pad.PadButtons buttons)
+            {
+                var v = rest;
+                v.Buttons = buttons;
+                return v;
+            }
+            var list = new List<(string, Core.Pad.PadInputs, PadColours)> { ("idle", rest, Colours()) };
+            foreach (var percent in new[] { 0, 25, 50, 75, 100 })
+            {
+                var v = rest;
+                v.LeftTrigger = v.RightTrigger = percent / 100f;
+                list.Add(("triggers-" + percent, v, Colours()));
+            }
+            var lt = rest;
+            lt.LeftTrigger = 0.6f;
+            lt.RightTrigger = 0.15f;
+            list.Add(("triggers-60-15", lt, Colours()));
+            var sticks = rest;
+            sticks.LeftX = -0.8f;
+            sticks.LeftY = 0.6f;
+            sticks.RightX = 0.7f;
+            sticks.RightY = -0.7f;
+            list.Add(("sticks", sticks, Colours()));
+            var clicked = sticks;
+            clicked.Buttons = Core.Pad.PadButtons.LeftStick | Core.Pad.PadButtons.RightStick;
+            list.Add(("sticks-clicked", clicked, Colours()));
+            // gamepadviewer.com's stick (2026-12-16): all the way on each axis, and a push inside its dead zone (still).
+            var full = rest;
+            full.LeftY = 1f;
+            full.RightX = 1f;
+            list.Add(("sticks-up-right-full", full, Colours()));
+            var small = rest;
+            small.LeftX = 0.2f;
+            small.RightY = -0.15f;
+            list.Add(("sticks-dead-zone", small, Colours()));
+            list.Add(("abxy", With(Core.Pad.PadButtons.South | Core.Pad.PadButtons.East | Core.Pad.PadButtons.West | Core.Pad.PadButtons.North), Colours()));
+            list.Add(("bumpers", With(Core.Pad.PadButtons.LeftBumper | Core.Pad.PadButtons.RightBumper), Colours()));
+            list.Add(("dpad-up-right", With(Core.Pad.PadButtons.Up | Core.Pad.PadButtons.Right), Colours()));
+            list.Add(("dpad-down-left", With(Core.Pad.PadButtons.Down | Core.Pad.PadButtons.Left), Colours()));
+            list.Add(("view-menu-xbox-share", With(Core.Pad.PadButtons.View | Core.Pad.PadButtons.Menu | Core.Pad.PadButtons.Guide | Core.Pad.PadButtons.Share), Colours()));
+            var all = sticks;
+            all.Buttons = (Core.Pad.PadButtons)0x1FFFF;
+            all.LeftTrigger = 0.7f;
+            all.RightTrigger = 0.35f;
+            list.Add(("all-soft", all, Colours()));
+            list.Add(("all-neon", all, Colours(Core.Pad.PadGlow.Neon)));
+            list.Add(("all-bloom", all, Colours(Core.Pad.PadGlow.Bloom)));
+            list.Add(("all-lime", all, new PadColours(lime, lime, Core.Pad.PadGlow.Neon, false, "")));
+            list.Add(("all-own-colour", all, new PadColours(own, own, Core.Pad.PadGlow.Soft, false, "")));
+            list.Add(("demo-1.3", Core.Pad.PadDemo.At(1.3, Core.Pad.PadFamily.Xbox), Colours()));
+            list.Add(("game", Core.Pad.PadInputs.FromGame(0.82f, 0.3f, -0.35f, 1f, 1f, 3, true, true, false, Core.Pad.PadSource.Game), Colours()));
+            list.Add(("ghost-1", Core.Pad.PadDemo.Ghost(1.0), Colours(ghost: true)));
+            list.Add(("ghost-5.3", Core.Pad.PadDemo.Ghost(5.3), Colours(ghost: true)));
+            list.Add(("empty", Core.Pad.PadInputs.Nothing, Colours(caption: "SEM CONTROLE")));
+            return list;
+        }
+
+        /// <summary>
+        /// A photo Xbox at its own size over grey, with the places measured on it (Core/Pad/XboxPhoto.cs) drawn
+        /// over: the caps and the d-pad's disc and arms in green, A, B, X, Y, View, Menu, Xbox and Share in cyan, the
+        /// bumpers in magenta, the triggers' outlines in yellow, the arcs in orange, the controller's middle and the bounds'
+        /// top in red. To check the calibration by eye.
+        /// </summary>
+        private static void XboxCalibration(string folder, bool white)
+        {
+            var art = Pad.XboxPhotoArt.Get(white);
+            if (art == null) return;
+            var l = art.Layout;
+            var top = (int)Math.Ceiling(-l.Top) + 20;
+            using (var picture = new Bitmap(l.Width + 40, l.Height + top + 20, PixelFormat.Format32bppArgb))
+            using (var g = Graphics.FromImage(picture))
+            {
+                g.Clear(Color.FromArgb(128, 128, 128));
+                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                g.TranslateTransform(20f, top);
+                g.DrawImage(art.Body, 0, 0, l.Width, l.Height);
+                var w = Math.Max(1.5f, l.Width / 700f);
+                void Circle(Pen pen, float x, float y, float r) => g.DrawEllipse(pen, x - r, y - r, 2f * r, 2f * r);
+                using (var green = new Pen(Color.FromArgb(220, 0, 255, 90), w))
+                using (var cyan = new Pen(Color.FromArgb(220, 0, 230, 255), w))
+                using (var magenta = new Pen(Color.FromArgb(220, 255, 0, 200), w))
+                using (var yellow = new Pen(Color.FromArgb(220, 255, 230, 0), w))
+                using (var orange = new Pen(Color.FromArgb(200, 255, 140, 0), w))
+                using (var red = new Pen(Color.FromArgb(220, 255, 40, 40), w))
+                {
+                    Circle(green, l.LeftCap.X, l.LeftCap.Y, l.LeftCap.Radius);
+                    Circle(green, l.RightCap.X, l.RightCap.Y, l.RightCap.Radius);
+                    Circle(green, l.Dpad.X, l.Dpad.Y, l.Dpad.Radius);
+                    g.DrawRectangle(green, l.Dpad.X - l.DpadArm, l.Dpad.Y - l.Dpad.Radius, 2f * l.DpadArm, 2f * l.Dpad.Radius);
+                    g.DrawRectangle(green, l.Dpad.X - l.Dpad.Radius, l.Dpad.Y - l.DpadArm, 2f * l.Dpad.Radius, 2f * l.DpadArm);
+                    foreach (var c in new[] { l.A, l.B, l.X, l.Y, l.View, l.Menu, l.Guide }) Circle(cyan, c.X, c.Y, c.Radius);
+                    g.DrawRectangle(cyan, l.Share.X - l.Share.Width / 2f, l.Share.Y - l.Share.Height / 2f, l.Share.Width, l.Share.Height);
+                    foreach (var bumper in new[] { l.LeftBumper, l.RightBumper })
+                        g.DrawPolygon(magenta, bumper.Select(p => new PointF(p.X, p.Y)).ToArray());
+                    foreach (var trigger in new[] { l.LeftTrigger, l.RightTrigger })
+                        g.DrawBeziers(yellow, trigger.Select(p => new PointF(p.X, p.Y)).ToArray());
+                    foreach (var arc in new[] { l.LeftArc, l.RightArc })
+                    {
+                        var r = arc.Radius;
+                        orange.Width = arc.Thickness;
+                        orange.Color = Color.FromArgb(110, 255, 140, 0);
+                        g.DrawArc(orange, arc.CentreX - r, arc.CentreY - r, 2f * r, 2f * r, arc.Start, arc.Sweep);
+                    }
+                    g.DrawLine(red, l.Axis, l.Top, l.Axis, l.Height);
+                    g.DrawLine(red, 0f, l.Top, l.Width, l.Top);
+                }
+                picture.Save(Path.Combine(folder, "calibration-" + (white ? "white" : "black") + ".png"), ImageFormat.Png);
+            }
         }
 
         /// <summary>
@@ -1477,15 +1678,17 @@ namespace ForzaPaddock.App
                     report.AppendLine("viewer page: " + page.Length + " chars, has EventSource: " + page.Contains("EventSource"));
                     // A page watches the stream; the picture is published while it waits.
                     string? data = null;
-                    var reader = new System.Threading.Thread(() => data = FirstFrame(8939, "/events?ids=delta"));
+                    var reader = new System.Threading.Thread(() => data = FirstFrame(8939, "/events?ids=delta&v=" + Obs.ObsPages.Version.ToString(CultureInfo.InvariantCulture)));
                     reader.Start();
                     System.Threading.Thread.Sleep(300);
                     report.AppendLine("watched: " + server.Watched("delta"));
                     server.Publish("delta", picture);
                     reader.Join(5000);
-                    if (data != null && data.StartsWith("delta ", StringComparison.Ordinal))
+                    // "delta <drawn at> <PNG>" (the time since 2026-12-16).
+                    var parts = data?.Split(' ') ?? new string[0];
+                    if (parts.Length == 3 && parts[0] == "delta" && double.TryParse(parts[1], NumberStyles.Float, CultureInfo.InvariantCulture, out _))
                     {
-                        var png = Convert.FromBase64String(data.Substring(6));
+                        var png = Convert.FromBase64String(parts[2]);
                         File.WriteAllBytes(Path.Combine(folder, "obs-frame.png"), png);
                         using (var back = new Bitmap(new MemoryStream(png)))
                         {
@@ -1501,6 +1704,21 @@ namespace ForzaPaddock.App
                     {
                         report.AppendLine("frame: none (" + (data ?? "null") + ")");
                     }
+                    // A page from before 2026-12-16 (no v=) must still get "delta <PNG>": OBS keeps pages open for days.
+                    var old = FirstFrame(8939, "/events?ids=delta");
+                    var oldParts = old?.Split(' ') ?? new string[0];
+                    var oldOk = false;
+                    if (oldParts.Length == 2 && oldParts[0] == "delta")
+                        try
+                        {
+                            using (var back = new Bitmap(new MemoryStream(Convert.FromBase64String(oldParts[1]))))
+                                oldOk = back.Width == picture.Width && back.Height == picture.Height;
+                        }
+                        catch (Exception e) when (e is FormatException || e is ArgumentException)
+                        {
+                            // Not a PNG: reported below.
+                        }
+                    report.AppendLine("old page format: " + (oldOk ? "ok" : "WRONG (" + (old == null ? "null" : old.Substring(0, Math.Min(40, old.Length))) + ")") + ", old page noticed: " + server.OldPage());
                 }
 
                 // Speed: a PNG from GDI+ against FastPng, for the delta bar and a speedometer at 1080p sizes.
@@ -1921,6 +2139,125 @@ namespace ForzaPaddock.App
             Mouse("OnMouseUp", MouseButtons.Left, Point.Empty);
             report.AppendLine("its chip clicked: " + Place(tach) + ", entries " + held.ShownDesign.places.Count);
             File.WriteAllText(Path.Combine(folder, "speedo-arrange.txt"), report.ToString());
+        }
+
+        /// <summary>The app's window alone (Program.cs, <c>--preview-window</c>): the pages asked, in the look asked.</summary>
+        public static void RenderWindow(string folder, string[] options)
+        {
+            Directory.CreateDirectory(folder);
+            string? Value(string name) => options.Where(o => o.StartsWith(name + "=", StringComparison.Ordinal)).Select(o => o.Substring(name.Length + 1)).FirstOrDefault();
+            using (var form = new MainForm(startHidden: false, preview: true, lapsFolder: Value("laps")))
+            {
+                var look = form.Look;
+                if (Value("ground") is string ground) look.ground = ground;
+                if (Value("accent") is string accent) look.UseCustom(accent, Value("accent2") ?? "");
+                if (Value("text") is string text) look.textSize = int.Parse(text, CultureInfo.InvariantCulture);
+                look.menuNames = options.Contains("names");
+                look.dots = !options.Contains("plain");
+                Ui.HomePage.StepsInPictures = options.Contains("steps");
+                var news = Path.Combine(folder, "news.json");
+                if (File.Exists(news)) form.News.Use(Screens.NewsStore.Parse(File.ReadAllText(news)));
+                if (Value("laps") != null) form.FillRoutesNow();
+                form.StartPosition = FormStartPosition.Manual;
+                form.Location = new Point(-9000, -9000);
+                form.ShowInTaskbar = false;
+                form.Show();
+                // "dpi=144": as on a monitor at 150%.
+                if (Value("dpi") is string dpi) Ui.Theme.SetDpi(int.Parse(dpi, CultureInfo.InvariantCulture));
+                form.ApplyLook();
+                form.RebuildUi();
+                var size = (Value("size") ?? "1280x860").Split('x').Select(n => int.Parse(n, CultureInfo.InvariantCulture)).ToArray();
+                form.ClientSize = new Size(Ui.Theme.S(size[0]), Ui.Theme.S(size[1]));
+                Application.DoEvents();
+                if (Value("clicks") is string part)
+                {
+                    WindowClicks.Run(form, folder, part);
+                    return;
+                }
+                // "design=Monocelha": the speedometer's page with this one shown; "game": where it goes on the game's screen.
+                if (Value("design") is string named) form.ShowDesign(named, options.Contains("game"), Value("scene"));
+                form.RenderPages(folder, "", Value("pages")?.Split(','));
+                if (Value("search") is string sought) form.RenderSearch(folder, sought);
+                if (!options.Contains("parts")) return;
+                form.RenderSearch(folder, "delta");
+                RenderParts(folder);
+                using (var dialog = Ui.Dialogs.TextWindow("Licença", string.Join("\n", Enumerable.Repeat("Um texto para ler e copiar.", 40))))
+                    ShootAlone(dialog.Controls[0], dialog.ClientSize, Path.Combine(folder, "dialog.png"));
+            }
+        }
+
+        /// <summary>A window that never comes to the front.</summary>
+        private sealed class QuietForm : Form
+        {
+            protected override bool ShowWithoutActivation => true;
+        }
+
+        /// <summary>Photographs a control alone, off the screen.</summary>
+        private static void ShootAlone(Control control, Size size, string path)
+        {
+            using (var form = new QuietForm { FormBorderStyle = FormBorderStyle.None, StartPosition = FormStartPosition.Manual, Location = new Point(-9000, -9000), ShowInTaskbar = false, AutoScaleMode = AutoScaleMode.None, ClientSize = size })
+            {
+                form.Controls.Add(control);
+                form.Show();
+                Application.DoEvents();
+                using (var shot = new Bitmap(size.Width, size.Height))
+                {
+                    control.DrawToBitmap(shot, new Rectangle(Point.Empty, size));
+                    shot.Save(path, ImageFormat.Png);
+                }
+            }
+        }
+
+        /// <summary>Every piece of the window's cards on one page (2026-12-19), for who builds a page: parts.png.</summary>
+        private static void RenderParts(string folder)
+        {
+            var page = new Ui.Page("Peças") { Dock = DockStyle.Fill };
+            var chips = page.Content.Add(new Ui.Row());
+            chips.Add(new Ui.TextBlock("Na página", Ui.Theme.Body(), Ui.Theme.Muted));
+            chips.Add(new Ui.Segmented(new[] { ("a", "Pontos"), ("b", "Contínuo") }) { Value = "a" });
+            chips.Add(new Ui.StatusPill("Recebendo · 60/s", Ui.Theme.Accent));
+            chips.Add(new Ui.PillButton("Ligar overlays", Ui.PillKind.Primary, Ui.Theme.Glyph.Play));
+            chips.Add(new Ui.PillButton("Ajustar", Ui.PillKind.Secondary));
+            var grid = page.Content.Add(new Ui.CardGrid());
+            Ui.Card Card(string eyebrow, string title, string description, int span = 1) => grid.Add(new Ui.Card(eyebrow, title, description) { PinLast = true }, span);
+
+            var overlays = Card("Overlays", "Preset em uso", "");
+            overlays.Add(new Ui.BigNumber("13", "caixas que aparecem e somem sozinhas"));
+            var dots = overlays.Add(new Ui.DotCount());
+            dots.Set(Enumerable.Range(0, 13).Select(i => i < 11).ToArray());
+            overlays.Add(new Ui.Row()).Add(new Ui.PillButton("Ajustar", Ui.PillKind.Secondary));
+
+            var data = Card("Data Out", "", "");
+            data.Add(new Ui.BigNumber("5300", "porta · telemetria do jogo"));
+            data.Add(new Ui.DotPulse());
+            data.Add(new Ui.StatusPill("60 pacotes por segundo", Ui.Theme.Accent) { AlignLeft = true });
+
+            var lap = Card("Última volta", "", "");
+            lap.Add(Ui.Parts.Number("1:42.318", points: 30f));
+            lap.Add(Ui.Parts.Label("Circuito · 5,2 km"));
+            lap.Add(new Ui.DotProgress(0.62f));
+            lap.Add(new Ui.CodeBox("http://127.0.0.1:5310/obs/velocimetro"));
+
+            var steps = Card("Primeiros passos", "", "", 2);
+            var track = steps.Add(new Ui.StepTrack("Data Out", "Telemetria", "Preset", "Na pista"));
+            track.Set(0, true);
+            track.Set(1, true);
+            steps.Add(new Ui.DotProgress(track.Share));
+
+            var look = Card("Aparência", "Cor de destaque", "");
+            look.Add(new Ui.Swatches(new[] { ("a", "Laranja vivo", Color.FromArgb(0xff, 0x4d, 0x1f), Color.FromArgb(0xff, 0x4d, 0x1f)), ("b", "Limão", Color.FromArgb(0xca, 0xff, 0x02), Color.FromArgb(0xca, 0xff, 0x02)), ("c", "Vaporwave", Color.FromArgb(0xff, 0x6a, 0xd5), Color.FromArgb(0x00, 0xcc, 0xff)), ("d", "Branco", Color.FromArgb(0xf2, 0xf4, 0xf6), Color.FromArgb(0xf2, 0xf4, 0xf6)) }) { Value = "b" });
+            look.Add(new Ui.Segmented(new[] { ("a", "Pontos"), ("b", "Contínuo") }) { Value = "a" });
+
+            var rows = Card("Opções", "Linhas de ajuste", "As mesmas de antes, no visual novo.", Ui.CardGrid.WholeRow);
+            rows.Highlight = true;
+            rows.Add(new Ui.Toggle("Ligado", "", true));
+            rows.Add(new Ui.Toggle("Desligado", "", false));
+            rows.Add(new Ui.SliderRow("Opacidade", 0, 100, 1)).SetQuietly(62);
+            rows.Add(new Ui.CheckRow("Marcado")).SetQuietly(true);
+            rows.Add(new Ui.CheckRow("Desmarcado"));
+            rows.Add(new Ui.ColourRow("Cor"));
+            rows.Add(new Ui.Field("Texto numa caixa"));
+            ShootAlone(page, new Size(Ui.Theme.S(1100), Ui.Theme.S(1180)), Path.Combine(folder, "parts.png"));
         }
 
         /// <summary>

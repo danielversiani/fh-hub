@@ -402,6 +402,8 @@ namespace ForzaPaddock.Core.Telemetry
         public bool HasHeading;
         /// <summary>The sectors of this route (ADR-0029), or null while the route's length is not known.</summary>
         public SectorState? Sectors;
+        /// <summary>The sectors of the lap finished before this one in the same event, with what it ran against; null without one.</summary>
+        public FinishedSectors? FinishedSectors;
         /// <summary>A lap or run of this route, for the minimap's outline; null on a route not driven before.</summary>
         public LapReference? MapRoute;
         /// <summary>On a route not driven before: this lap's path so far, for the minimap to draw as it grows.</summary>
@@ -515,7 +517,7 @@ namespace ForzaPaddock.Core.Telemetry
     /// number stays 0, so the run ends when the event ends. A sprint run only replaces the reference
     /// when it is as long (within 3%) and faster, or clearly longer (the old one was abandoned).
     /// </remarks>
-    public sealed class LapTracker
+    public sealed partial class LapTracker
     {
         /// <summary>A sample every this many units of DistanceTraveled.</summary>
         public const float SampleStep = 5f;
@@ -571,6 +573,8 @@ namespace ForzaPaddock.Core.Telemetry
         private bool _inEvent;
         private bool _lapFinishedInEvent;
         private float? _lastLapTime;
+        /// <summary>The last finished lap's sectors (<see cref="DeltaState.FinishedSectors"/>).</summary>
+        private FinishedSectors? _finishedSectors;
         private bool _lastWasBest;
         /// <summary>The last finished lap had a rewind (for the HUD's flag on it).</summary>
         private bool _lastRewound;
@@ -679,6 +683,7 @@ namespace ForzaPaddock.Core.Telemetry
                         // Its first finish no longer stands (the lap is given again at the line, marked as rewound).
                         var taken = _previous.Emitted;
                         _previous.Emitted = null;
+                        _finishedSectors = null;
                         if (taken != null) LapTakenBack?.Invoke(taken);
                     }
                     else
@@ -717,6 +722,7 @@ namespace ForzaPaddock.Core.Telemetry
                 _inEvent = true;
                 _lapFinishedInEvent = false;
                 _lastLapTime = null;
+                _finishedSectors = null;
                 _lastWasBest = false;
                 _lastRewound = false;
                 _lastHit = HitSize.None;
@@ -767,6 +773,7 @@ namespace ForzaPaddock.Core.Telemetry
                 Heading = _heading,
                 HasHeading = _hasHeading,
                 Sectors = sectors,
+                FinishedSectors = _finishedSectors,
                 MapRoute = mapRoute,
                 DrivenPath = mapRoute == null ? s.Snapshot() : null,
                 LapRewound = s.Rewound,
@@ -875,6 +882,17 @@ namespace ForzaPaddock.Core.Telemetry
             var marks = new SectorMark[SectorState.Count];
             for (var k = 0; k < SectorState.Count; k++) marks[k] = record.Judge(k, times[k], SectorBasis, bestLap);
             record.Add(times, marks);
+            // The state is still the last packet's of this lap: its references are the ones the lap ran against.
+            _finishedSectors = new FinishedSectors
+            {
+                RouteLength = record.Length,
+                Times = new float?[] { times[0], times[1], times[2] },
+                CarBest = State.CarBest?.Source,
+                AnyCar = State.AnyCar?.Source,
+                Session = State.Session?.Source,
+                Previous = State.Previous?.Source,
+                Imported = State.Imported?.Source,
+            };
         }
 
         private static RefGap? Gap(LapReference? r, float d, float clock)
@@ -924,6 +942,7 @@ namespace ForzaPaddock.Core.Telemetry
         private void FinishLap(Segment seg, Packet p, bool next)
         {
             var lapTime = p.LastLap > 0f ? p.LastLap : seg.LastT;
+            _finishedSectors = null;
             seg.CloseAtLine(p.DistanceTraveled - seg.Anchor, lapTime, p.PositionX, p.PositionZ);
             _lastWasBest = Finish(seg, lapTime, isLap: true);
             _lastLapTime = lapTime;
@@ -1207,7 +1226,7 @@ namespace ForzaPaddock.Core.Telemetry
             return dx * dx + dz * dz <= max * max;
         }
 
-        private sealed class Segment
+        private sealed partial class Segment
         {
             public readonly string CarKey;
             public readonly int LapNumber;
@@ -1277,7 +1296,10 @@ namespace ForzaPaddock.Core.Telemetry
                 while (Samples.Count > 0 && (Samples[Samples.Count - 1].D > d + 1f || Samples[Samples.Count - 1].T > t + 0.05f))
                     Samples.RemoveAt(Samples.Count - 1);
                 while (Rows.Count > 0 && (Rows[Rows.Count - 1][0] > d + 1f || Rows[Rows.Count - 1][1] > t + 0.05f))
+                {
                     Rows.RemoveAt(Rows.Count - 1);
+                    Edits++;
+                }
                 d = Math.Max(0f, d);
                 if (_lastRunning == null || t > _lastRunning.T || t < _lastRunning.T - 0.05f)
                     _lastRunning = new LapSample(d, t, p);
@@ -1333,6 +1355,7 @@ namespace ForzaPaddock.Core.Telemetry
                 // What came before was counted from an unknown start.
                 Samples.Clear();
                 Rows.Clear();
+                Edits++;
                 _lastRunning = null;
             }
 

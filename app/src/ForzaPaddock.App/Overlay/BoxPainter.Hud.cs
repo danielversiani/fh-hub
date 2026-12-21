@@ -5,6 +5,7 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Text;
 using System.Globalization;
 using ForzaPaddock.App.Speedo;
+using ForzaPaddock.Core.Delta;
 using ForzaPaddock.Core.Presets;
 
 namespace ForzaPaddock.App.Overlay
@@ -82,6 +83,17 @@ namespace ForzaPaddock.App.Overlay
             get
             {
                 if (_ink?.Display is Face look) return look;
+                return UsualFace;
+            }
+        }
+
+        /// <summary>The numbers' face without the player's: a card's own, or Bahnschrift.</summary>
+        private static Face UsualFace
+        {
+            get
+            {
+                // A card's own (2026-12-19, BoxPainter.CardFonts.cs).
+                if (CardNumbers is Face card) return card;
                 lock (FacesLock) return _displayFace ??= new Face(FamilyOr("Bahnschrift SemiBold"), FontStyle.Regular, 0f);
             }
         }
@@ -96,6 +108,18 @@ namespace ForzaPaddock.App.Overlay
             {
                 // The player's typeface (2026-12-15): its italic, or leant.
                 if (_ink?.Legacy is Face look) return look;
+                return UsualLegacyFace;
+            }
+        }
+
+        /// <summary>The game-like look's words: the same type, but never in dots, which only the numbers take (2026-12-19).</summary>
+        private static Face LegacyWords => _ink is Ink ink && ink.Dots ? UsualLegacyFace : LegacyFace;
+
+        /// <summary>The game-like look's type without the player's.</summary>
+        private static Face UsualLegacyFace
+        {
+            get
+            {
                 lock (FacesLock)
                 {
                     if (_legacyFace != null) return _legacyFace;
@@ -148,8 +172,12 @@ namespace ForzaPaddock.App.Overlay
         /// <summary>Kept outlines at most (a few sizes of the signs and words in the boxes); all made again past it.</summary>
         private const int MaxGlyphs = 600;
 
-        /// <summary>The em that gives a figure's ink <paramref name="cap"/> tall with the line around it, in quarter pixels (so outlines can be kept).</summary>
-        private static float EmOf(Face face, float cap, float weight) => (float)Math.Max(1.0, Math.Round((cap - weight) / face.Cap * 4f) / 4.0);
+        /// <summary>
+        /// The em that gives a figure's ink <paramref name="cap"/> tall with the line around it, in quarter pixels (so outlines can
+        /// be kept), times the box's text size (2026-12-20, <see cref="TextScale"/>): every figure drawn as outlines, and every
+        /// width measured for one, follows it.
+        /// </summary>
+        private static float EmOf(Face face, float cap, float weight) => (float)Math.Max(1.0, Math.Round((cap - weight) * TextScale / face.Cap * 4f) / 4.0);
 
         /// <summary>
         /// A text's outline at <paramref name="em"/>, its baseline at y = 0 and its start at x = 0, narrowed and
@@ -174,7 +202,7 @@ namespace ForzaPaddock.App.Overlay
                 weight = key.Item4 / 20f;
                 // Winding: Bahnschrift's figures are made of overlapping strokes, which the default fill would cut out.
                 var fill = new GraphicsPath(FillMode.Winding);
-                fill.AddString(text, face.Family, (int)face.Style, em, new PointF(0f, -face.Ascent * em), StringFormat.GenericTypographic);
+                DotFace.AddString(fill, text, face.Family, face.Style, em, new PointF(0f, -face.Ascent * em));
                 if (squeeze != 1f || face.Lean != 0f)
                     using (var m = new Matrix(squeeze, 0f, -face.Lean, 1f, 0f, 0f))
                         fill.Transform(m);
@@ -214,6 +242,7 @@ namespace ForzaPaddock.App.Overlay
         /// <summary>The advance of a text drawn by <see cref="Figures"/>, without drawing it.</summary>
         private static float OutlineWidth(Face face, string text, float cap, float weight, bool tabular, float squeeze)
         {
+            face = Sized(face, cap);
             var em = EmOf(face, cap, weight);
             var x = 0f;
             foreach (var c in text) x += (tabular && c >= '0' && c <= '9' ? face.Figure : face.Advance(c)) * em;
@@ -261,12 +290,39 @@ namespace ForzaPaddock.App.Overlay
         {
             public Bitmap? Picture;
             public int Left, Top;
+            /// <summary>When it was last drawn (<see cref="_spriteClock"/>).</summary>
+            public long Used;
         }
 
         private static readonly object SpritesLock = new object();
         private static readonly Dictionary<(Face, string, int, int, int, int, int, int, int), Sprite> Sprites = new Dictionary<(Face, string, int, int, int, int, int, int, int), Sprite>();
-        /// <summary>Kept pictures at most (the signs of a few sizes and colours, at four places within a pixel); all made again past it.</summary>
+        /// <summary>Kept pictures at most (the signs of a few sizes and colours, at four places within a pixel); past it, the quarter drawn longest ago goes.</summary>
         private const int MaxSprites = 500;
+
+        private static long _spriteClock;
+
+        /// <summary>
+        /// Lets go of the quarter of the pictures drawn longest ago (2026-12-19: the compass card's letters, kept per shade of
+        /// their fade, filled the cache at two sizes, and throwing it all away made every box's glyphs be drawn again at once).
+        /// Called under the cache's lock.
+        /// </summary>
+        private static void DropOldSprites()
+        {
+            var keys = new (Face, string, int, int, int, int, int, int, int)[Sprites.Count];
+            var used = new long[Sprites.Count];
+            var n = 0;
+            foreach (var pair in Sprites)
+            {
+                keys[n] = pair.Key;
+                used[n++] = pair.Value.Used;
+            }
+            Array.Sort(used, keys);
+            for (var i = 0; i < Math.Max(1, n / 4); i++)
+            {
+                Sprites[keys[i]].Picture?.Dispose();
+                Sprites.Remove(keys[i]);
+            }
+        }
 
         /// <summary>
         /// Draws a kept glyph's picture with its pen position at (x, y): y to the whole pixel, x to a quarter
@@ -292,14 +348,11 @@ namespace ForzaPaddock.App.Overlay
             {
                 if (!Sprites.TryGetValue(key, out var sprite))
                 {
-                    if (Sprites.Count >= MaxSprites)
-                    {
-                        foreach (var old in Sprites.Values) old.Picture?.Dispose();
-                        Sprites.Clear();
-                    }
+                    if (Sprites.Count >= MaxSprites) DropOldSprites();
                     sprite = MakeSprite(KeptGlyph(face, text, em, weight, squeeze), phase / 4f, colour, shadow, shadow.A > 0 ? (key.Item8 & 0xFFFFF) / 4f : 0f, soft);
                     Sprites[key] = sprite;
                 }
+                sprite.Used = ++_spriteClock;
                 var picture = sprite.Picture;
                 if (picture == null) return;
                 var mode = g.InterpolationMode;
@@ -346,6 +399,7 @@ namespace ForzaPaddock.App.Overlay
                                      float weight = 0f, bool tabular = true, float squeeze = 1f, Color shadow = default, float shadowOffset = 0f)
         {
             if (text.Length == 0 || cap < 1f) return 0f;
+            face = Sized(face, cap);
             var em = EmOf(face, cap, weight);
             var width = OutlineWidth(face, text, cap, weight, tabular, squeeze);
             if (right) x -= width;
@@ -364,7 +418,7 @@ namespace ForzaPaddock.App.Overlay
                 soft = ink.Shadow == ShadowLook.Soft;
             }
             // The paddock look's text gets the app's shadow when the box behind is light or missing.
-            else if (shadow.A == 0 && _shadow && face == DisplayFace)
+            else if (shadow.A == 0 && _shadow && IsBoxFace(face))
             {
                 shadow = Color.FromArgb(190, 0, 0, 0);
                 shadowOffset = Math.Max(1f, cap * 0.06f);
@@ -421,48 +475,17 @@ namespace ForzaPaddock.App.Overlay
         // ---- Values as the boxes write them ----
 
         /// <summary>
-        /// A time as the boxes write it: "0:42.531", or "00:42.531" in the game's look (two-figure minutes).
-        /// One rule with the minimap's times: rounded to the whole millisecond first (a lap of 171.532 s is
-        /// held as 171.53199… in a float, and must not lose that millisecond), then cut to
-        /// <paramref name="decimals"/> like a running clock (at three, the minimap's own figures).
+        /// A time as the boxes write it: "0:42.531", or "00:42.531" in the game's look (two-figure minutes); with a comma
+        /// in Portuguese (2026-12-21). The rule lives in Core (<see cref="DeltaText.Clock"/>), shared with every box.
         /// </summary>
-        private static string HudClock(float seconds, int decimals, bool twoFigureMinutes)
-        {
-            decimals = Math.Max(BoxOptions.MinDecimals, Math.Min(BoxOptions.MaxDecimals, decimals));
-            if (float.IsNaN(seconds) || seconds < 0f) seconds = 0f;
-            // About 27 hours at most, so the milliseconds always fit.
-            seconds = Math.Min(seconds, 99999f);
-            var unit = decimals == 1 ? 10L : decimals == 2 ? 100L : 1000L;
-            var ms = (long)Math.Round(seconds * 1000.0, MidpointRounding.AwayFromZero);
-            var ticks = ms / (1000L / unit);
-            var minutes = ticks / (60L * unit);
-            var rest = ticks - minutes * 60L * unit;
-            return minutes.ToString(twoFigureMinutes ? "00" : "0", CultureInfo.InvariantCulture) + ":" +
-                   (rest / unit).ToString("00", CultureInfo.InvariantCulture) + "." +
-                   (rest % unit).ToString(decimals == 1 ? "0" : decimals == 2 ? "00" : "000", CultureInfo.InvariantCulture);
-        }
+        private static string HudClock(float seconds, int decimals, bool twoFigureMinutes) =>
+            DeltaText.Clock(seconds, decimals, T.Culture, twoFigureMinutes);
 
-        /// <summary>A time that does not exist yet: "-:--.---", or the game's "--:--.---".</summary>
-        private static string HudDashes(int decimals, bool twoFigureMinutes)
-        {
-            decimals = Math.Max(BoxOptions.MinDecimals, Math.Min(BoxOptions.MaxDecimals, decimals));
-            return (twoFigureMinutes ? "--:--." : "-:--.") + new string('-', decimals);
-        }
+        /// <summary>A time that does not exist yet: "-:--.---", or the game's "--:--.---" (<see cref="DeltaText.Dashes"/>).</summary>
+        private static string HudDashes(int decimals, bool twoFigureMinutes) => DeltaText.Dashes(decimals, T.Culture, twoFigureMinutes);
 
-        /// <summary>A distance in the speedometer's unit: "2,4 km" / "850 m", or "1.5 mi" / "900 ft" (the app's language decides the comma).</summary>
-        private static string Distance(float metres)
-        {
-            var culture = T.Culture;
-            metres = Math.Max(0f, metres);
-            if (Mph)
-            {
-                var miles = metres / 1609.344f;
-                if (miles >= 0.095f) return miles.ToString("0.0", culture) + " mi";
-                return (Math.Round(metres * 3.28084f / 10.0) * 10.0).ToString("0", culture) + " ft";
-            }
-            if (metres >= 995f) return (metres / 1000f).ToString("0.0", culture) + " km";
-            return (Math.Round(metres / 10.0) * 10.0).ToString("0", culture) + " m";
-        }
+        /// <summary>A distance in the app's distance unit (Settings › Unidades): "2,4 km" / "850 m", or "1.5 mi" / "900 ft" (the app's language decides the comma).</summary>
+        private static string Distance(float metres) => Core.Measure.UnitText.Distance(metres, ShownUnits.distance, T.Culture);
 
         /// <summary>A place's ending: "º" in Portuguese; "st", "nd", "rd" or "th" in English.</summary>
         private static string Ordinal(int n)
@@ -597,7 +620,7 @@ namespace ForzaPaddock.App.Overlay
             var offset = Math.Max(1f, cap * 0.07f);
             var weight = cap * LegacyWeight;
             var bottom = plate.Top + (plate.Height + cap) / 2f;
-            Figures(g, face, label, cap, Color.White, plate.Left + plate.Height * LegacyLeftIn, bottom, weight: weight, tabular: false, squeeze: LegacySqueeze, shadow: shadow, shadowOffset: offset);
+            Figures(g, LegacyWords, label, cap, Color.White, plate.Left + plate.Height * LegacyLeftIn, bottom, weight: weight, tabular: false, squeeze: LegacySqueeze, shadow: shadow, shadowOffset: offset);
             var right = plate.Right - plate.Height * LegacyRightIn;
             var width = Figures(g, face, value, cap, valueColour, right, bottom, right: true, weight: weight, tabular: tabular, squeeze: LegacyFigureSqueeze, shadow: shadow,
                                 shadowOffset: offset);

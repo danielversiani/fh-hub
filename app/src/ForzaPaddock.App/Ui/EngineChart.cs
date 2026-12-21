@@ -24,6 +24,8 @@ namespace ForzaPaddock.App.Ui
         public int Gear { get; set; }
         public float Rpm { get; set; }
         public string PowerUnit { get; set; } = "cv";
+        /// <summary>"nm", "lbft" or "kgfm" (Settings › Unidades): the torque's label and peak; the line's shape does not change.</summary>
+        public string TorqueUnit { get; set; } = "nm";
 
         public int HeightFor(int width) => Theme.S(240);
 
@@ -31,8 +33,8 @@ namespace ForzaPaddock.App.Ui
         {
             var g = e.Graphics;
             Theme.Smooth(g);
-            using (var bg = new SolidBrush(Color.FromArgb(0x0d, 0x0f, 0x10))) g.FillRectangle(bg, ClientRectangle);
-            using (var border = new Pen(Theme.Border)) g.DrawRectangle(border, 0, 0, Width - 1, Height - 1);
+            CardGround.Paint(g, this);
+            Theme.Fill(g, new RectangleF(0.5f, 0.5f, Width - 1f, Height - 1f), Theme.FieldCorner, Theme.Well, Theme.Border);
             var plot = new RectangleF(Theme.Sf(52), Theme.Sf(30), Width - Theme.Sf(104), Height - Theme.Sf(60));
             var curve = Curve;
             var small = Theme.Body(8f);
@@ -90,10 +92,10 @@ namespace ForzaPaddock.App.Ui
             Line(g, curve, rpm => curve.TorqueAt(rpm), Yt, X, Color.FromArgb(200, 255, 255, 255), 1.5f);
             Line(g, curve, rpm => curve.PowerAt(rpm), Yp, X, Theme.Accent, 2.2f);
             TextRenderer.DrawText(g, T.Get("speedo.engine.power") + " (" + PowerLabel() + ")", small, new Point((int)plot.Left - Theme.S(44), Theme.S(10)), Theme.Accent, TextFormatFlags.NoPadding);
-            TextRenderer.DrawText(g, T.Get("speedo.engine.torque") + " (N·m)", small, new Rectangle((int)plot.Right - Theme.S(100), Theme.S(10), Theme.S(150), Theme.S(14)), Color.FromArgb(220, 255, 255, 255),
+            TextRenderer.DrawText(g, T.Get("speedo.engine.torque") + " (" + ForzaPaddock.Core.Measure.UnitText.TorqueLabel(TorqueUnit) + ")", small, new Rectangle((int)plot.Right - Theme.S(100), Theme.S(10), Theme.S(150), Theme.S(14)), Color.FromArgb(220, 255, 255, 255),
                                   TextFormatFlags.Right | TextFormatFlags.NoPadding);
             TextRenderer.DrawText(g, SpeedoMath.PowerIn(curve.PeakPower, PowerUnit).ToString("0", T.Culture), small, new Point((int)plot.Left - Theme.S(40), (int)Yp(curve.PeakPower) - Theme.S(7)), Theme.Accent, TextFormatFlags.NoPadding);
-            TextRenderer.DrawText(g, curve.PeakTorque.ToString("0", T.Culture), small, new Point((int)plot.Right + Theme.S(6), (int)Yt(curve.PeakTorque) - Theme.S(7)), Color.FromArgb(220, 255, 255, 255), TextFormatFlags.NoPadding);
+            TextRenderer.DrawText(g, ForzaPaddock.Core.Measure.UnitText.Torque(curve.PeakTorque, TorqueUnit).ToString(TorqueUnit == ForzaPaddock.Core.Measure.UnitChoice.KgfM ? "0.0" : "0", T.Culture), small, new Point((int)plot.Right + Theme.S(6), (int)Yt(curve.PeakTorque) - Theme.S(7)), Color.FromArgb(220, 255, 255, 255), TextFormatFlags.NoPadding);
             using (var dot = new SolidBrush(Theme.Accent)) g.FillEllipse(dot, X(curve.PeakPowerRpm) - 3f, Yp(curve.PeakPower) - 3f, 6f, 6f);
             using (var dot = new SolidBrush(Color.White)) g.FillEllipse(dot, X(curve.PeakTorqueRpm) - 3f, Yt(curve.PeakTorque) - 3f, 6f, 6f);
 

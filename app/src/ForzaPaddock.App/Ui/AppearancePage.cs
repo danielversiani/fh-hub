@@ -1,22 +1,36 @@
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using ForzaPaddock.Core.Delta;
 using ForzaPaddock.Core.Look;
+using ForzaPaddock.Core.Presets;
+using ForzaPaddock.Core.Speedo;
 
 namespace ForzaPaddock.App.Ui
 {
     /// <summary>
-    /// Settings › Appearance (the owner, 2026-12-03: "dar a opção do usuário mudar a cor de highlight do
+    /// Settings › Appearance, in numbered cards since 2026-12-19 (the owner's demo: accent, ground, palette for colour-blind
+    /// players, dots, then the rest). From the start (the owner, 2026-12-03: "dar a opção do usuário mudar a cor de highlight do
     /// app ... Customização granular é um conceito que deve ser transversal no projeto"): the accent, one
     /// or two tones, the text on it, a live preview, the corners, shadows, glow and glass, the background,
-    /// the text size and the side menu. The colours and shapes change at once; the background and the
-    /// text size when the app opens again.
+    /// the text size and the side menu. Everything changes at once: the colours and shapes on the controls
+    /// and the background as they are, the text size by the window built again a moment after the last
+    /// change (MainForm.RebuildUi; until 2026-12-18 they waited for the app to open again).
     /// </summary>
     internal sealed class AppearancePage : Page
     {
         private readonly MainForm _app;
-        private readonly AccentSwatches _swatches = new AccentSwatches();
+        private readonly Swatches _swatches = new Swatches(AppLook.Presets.Select(p =>
+        {
+            var first = Theme.FromHex(p.Accent, Theme.Lime);
+            return (p.Key, T.Get("look.accent." + p.Key), first, Theme.FromHex(p.Accent2, first));
+        }));
+        /// <summary>The accent's name, beside what is in use (the swatches themselves show it on hover).</summary>
+        private readonly TextBlock _inUse = new TextBlock("", Theme.BodySemibold(9.75f), Theme.Accent) { SingleLine = true };
+        private readonly GroundPicker _ground = new GroundPicker();
+        private readonly Segmented _dots = new Segmented(new[] { ("dots", T.Get("look.dots.on")), ("plain", T.Get("look.dots.off")) }) { AccessibleName = T.Get("look.dots") };
         private readonly ColourRow _first = new ColourRow(T.Get("look.first")) { Help = T.Get("look.first.help"), LabelShare = 0.4f };
         private readonly CheckRow _twoTone = new CheckRow(T.Get("look.twoTone")) { Help = T.Get("look.twoTone.help") };
         private readonly ColourRow _second = new ColourRow(T.Get("look.second")) { Help = T.Get("look.second.help"), LabelShare = 0.4f };
@@ -26,66 +40,90 @@ namespace ForzaPaddock.App.Ui
             LabelShare = 0.4f,
         };
         private readonly LookPreview _preview = new LookPreview();
-        private readonly Toggle _soft = new Toggle(T.Get("look.soft"), T.Get("look.soft.help"));
-        private readonly Toggle _shadows = new Toggle(T.Get("look.shadows"), T.Get("look.shadows.help"));
+        // The four meaning colours of the boxes (BoxOptions, 2026-12-18, item A7): the palette writes them, and
+        // here each is edited on its own, like any other colour of the app.
+        private readonly ColourRow _good = new ColourRow(T.Get("look.cb.good")) { Help = T.Get("look.cb.good.help"), LabelShare = 0.4f };
+        private readonly ColourRow _bad = new ColourRow(T.Get("look.cb.bad")) { Help = T.Get("look.cb.bad.help"), LabelShare = 0.4f };
+        private readonly ColourRow _warn = new ColourRow(T.Get("look.cb.warn")) { Help = T.Get("look.cb.warn.help"), LabelShare = 0.4f };
+        private readonly ColourRow _cold = new ColourRow(T.Get("look.cb.cold")) { Help = T.Get("look.cb.cold.help"), LabelShare = 0.4f };
+        private readonly Toggle _soft = new Toggle(T.Get("look.soft"), T.Get("look.corners.help"));
+        private readonly Toggle _shadows = new Toggle(T.Get("look.shade"), T.Get("look.shade.help"));
         private readonly Toggle _glow = new Toggle(T.Get("look.glow"), T.Get("look.glow.help"));
         private readonly Toggle _glass = new Toggle(T.Get("look.glass"), T.Get("look.glass.help"));
-        private readonly Toggle _black = new Toggle(T.Get("look.black"), T.Get("look.black.help"));
         private readonly SliderRow _size = new SliderRow(T.Get("look.size"), AppLook.MinTextSize, AppLook.MaxTextSize, 5f, v => v.ToString("0", T.Culture) + "%") { Help = T.Get("look.size.help") };
         private readonly Toggle _names = new Toggle(T.Get("look.names"), T.Get("look.names.help"));
-        private readonly Card _reading;
-        private readonly Row _restartRow = new Row { Gap = Theme.S(10) };
-        private bool _restartShown = true;
         // A slider or the colour picker sends many changes: the file is written once they stop.
         private readonly Timer _saveTimer = new Timer { Interval = 400 };
         private bool _loading;
-        private readonly bool _startBlack;
-        private readonly int _startSize;
 
         public AppearancePage(MainForm app) : base(T.Get("tab.appearance"))
         {
             _app = app;
-            _startBlack = app.Look.blackBackground;
-            _startSize = app.Look.textSize;
 
-            var columns = Content.Add(new Columns { StackBelow = Theme.S(900) });
-            var colour = columns.Add(new Card(T.Get("look.accent.eyebrow"), T.Get("look.accent.title"), T.Get("look.accent.description")));
+            // Two side by side in a wide window, as before.
+            var grid = Content.Add(new CardGrid { MinWidth = Theme.S(430), MaxColumns = 2, Stretch = true });
+            var colour = grid.Add(new Card(T.Get("look.accent.title"), "", T.Get("look.accent.description")));
             colour.Add(_swatches);
+            var use = colour.Add(new Row { Gap = Theme.S(10) });
+            use.Add(Parts.Label(T.Get("look.inUse")));
+            use.Add(_inUse, fill: true);
             colour.Add(_first);
             colour.Add(_twoTone);
             colour.Add(_second);
             colour.Add(_text);
-            var preview = columns.Add(new Card(T.Get("look.preview.eyebrow"), T.Get("look.preview.title"), T.Get("look.preview.description")));
+
+            var ground = grid.Add(new Card(T.Get("look.ground"), "", T.Get("look.ground.description")));
+            // A row with an "i": the settings search finds "preto" and "OLED" by it, as it did when this was a switch.
+            var which = ground.Add(new Row { Gap = Theme.S(8) });
+            which.Add(new TextBlock(T.Get("look.ground.pick"), Theme.BodySemibold()) { SingleLine = true });
+            which.Add(new HelpIcon(T.Get("look.ground.help")));
+            ground.Add(_ground);
+            ground.Add(_names);
+            ground.Add(_size);
+
+            // The meanings' colours on the overlays (2026-12-18, item A7 of the UX pass): a ready palette for
+            // colour-blind players, and the shipped colours back. Each asks first, like the other changes that
+            // write many things at once (Dialogs.Confirm).
+            var colours = grid.Add(new Card(T.Get("look.cb.card"), "", T.Get("look.cb.short")));
+            colours.Add(new ColourDots(
+                (T.Get("look.cb.good"), ColourBlindPalette.Good), (T.Get("look.cb.bad.short"), ColourBlindPalette.Bad),
+                (T.Get("look.cb.warn"), ColourBlindPalette.Warn), (T.Get("look.cb.cold"), ColourBlindPalette.Cold)));
+            var palettes = colours.Add(new Row());
+            palettes.Add(new PillButton(T.Get("look.cb.apply"), PillKind.Primary, Theme.Glyph.Palette, (s, e) => Colours(colourBlind: true)));
+            palettes.Add(new PillButton(T.Get("look.cb.restore"), PillKind.Secondary, null, (s, e) => Colours(colourBlind: false)));
+            var meanings = colours.Add(new Row { Gap = Theme.S(8) });
+            meanings.Add(Parts.Heading(T.Get("look.cb.each")));
+            meanings.Add(new HelpIcon(T.Get("look.cb.description")));
+            colours.Add(_good);
+            colours.Add(_bad);
+            colours.Add(_warn);
+            colours.Add(_cold);
+
+            var dots = grid.Add(new Card(T.Get("look.dots.card"), "", T.Get("look.dots.description")));
+            dots.Add(new NumberSample());
+            var style = dots.Add(new Row { Gap = Theme.S(10), Wrap = true });
+            style.Add(new TextBlock(T.Get("look.dots"), Theme.BodySemibold()) { SingleLine = true });
+            style.Group();
+            style.Add(_dots);
+            style.Add(new HelpIcon(T.Get("look.dots.help")));
+            dots.Add(Parts.Heading(T.Get("look.shape.title")));
+            dots.Add(_soft);
+            dots.Add(_shadows);
+            dots.Add(_glow);
+            dots.Add(_glass);
+
+            var preview = Content.Add(new Card(T.Get("look.preview.eyebrow"), "", T.Get("look.preview.description")));
             preview.Add(_preview);
 
-            var more = Content.Add(new Columns { StackBelow = Theme.S(900) });
-            var shape = more.Add(new Card(T.Get("look.shape.eyebrow"), T.Get("look.shape.title")));
-            shape.Add(_soft);
-            shape.Add(_shadows);
-            shape.Add(_glow);
-            shape.Add(_glass);
-            _reading = more.Add(new Card(T.Get("look.reading.eyebrow"), T.Get("look.reading.title")));
-            _reading.Add(_names);
-            _reading.Add(_black);
-            _reading.Add(_size);
-            _reading.Add(_restartRow);
-            _restartRow.Add(new TextBlock(T.Get("look.restart.note"), Theme.Body(9f), Theme.Warn), fill: true);
-            _restartRow.Add(new PillButton(T.Get("look.restart.now"), PillKind.Secondary, null, (s, e) => _app.Restart()));
+            Content.Add(new Row()).Add(new PillButton(T.Get("look.reset"), PillKind.Secondary, Theme.Glyph.Undo, (s, e) => Reset()));
 
-            Content.Add(new Row()).Add(new PillButton(T.Get("look.reset"), PillKind.Ghost, Theme.Glyph.Undo, (s, e) => Reset()));
-
-            _swatches.Chosen += key =>
+            _swatches.ValueChanged += (s, e) =>
             {
-                var look = _app.Look;
-                if (key == "custom")
-                {
-                    look.preset = "custom";
-                    Change(() => { });
-                    return;
-                }
-                var p = AppLook.Find(key);
-                if (p != null) Change(() => look.Use(p));
+                var p = AppLook.Find(_swatches.Value);
+                if (p != null) Change(() => _app.Look.Use(p));
             };
+            _ground.ValueChanged += (s, e) => Change(() => _app.Look.ground = _ground.Value);
+            _dots.ValueChanged += (s, e) => Change(() => _app.Look.dots = _dots.Value == "dots");
             _first.ColourChanged += (s, e) => Change(() => _app.Look.UseCustom(Hex(_first.Colour), _app.Look.accent2));
             _second.ColourChanged += (s, e) => Change(() => _app.Look.UseCustom(_app.Look.accent, Hex(_second.Colour)));
             _twoTone.CheckedChanged += (s, e) => Change(() =>
@@ -101,8 +139,11 @@ namespace ForzaPaddock.App.Ui
             _glow.CheckedChanged += (s, e) => Change(() => _app.Look.glow = _glow.Checked);
             _glass.CheckedChanged += (s, e) => Change(() => _app.Look.glass = _glass.Checked);
             _names.CheckedChanged += (s, e) => Change(() => _app.Look.menuNames = _names.Checked);
-            _black.CheckedChanged += (s, e) => Change(() => _app.Look.blackBackground = _black.Checked);
             _size.ValueChanged += (s, e) => Change(() => _app.Look.textSize = (int)_size.Value);
+            _good.ColourChanged += (s, e) => BoxColour(o => o.goodColour = Hex(_good.Colour));
+            _bad.ColourChanged += (s, e) => BoxColour(o => o.badColour = Hex(_bad.Colour));
+            _warn.ColourChanged += (s, e) => BoxColour(o => o.warnColour = Hex(_warn.Colour));
+            _cold.ColourChanged += (s, e) => BoxColour(o => o.coldColour = Hex(_cold.Colour));
             _saveTimer.Tick += (s, e) =>
             {
                 _saveTimer.Stop();
@@ -119,7 +160,12 @@ namespace ForzaPaddock.App.Ui
         {
             _loading = true;
             var look = _app.Look;
-            _swatches.Selected = look.preset;
+            // A colour of the player's own rings none of them.
+            _swatches.SetQuietly(look.preset);
+            _inUse.Text = T.Get("look.accent." + look.preset);
+            _inUse.ForeColor = Theme.Accent;
+            _ground.SetQuietly(look.ground);
+            _dots.SetQuietly(look.dots ? "dots" : "plain");
             _first.SetQuietly(Theme.FromHex(look.accent, Theme.Lime));
             _twoTone.SetQuietly(look.TwoTone);
             _second.SetQuietly(Theme.FromHex(look.TwoTone ? look.accent2 : look.accent, Theme.Lime));
@@ -130,16 +176,27 @@ namespace ForzaPaddock.App.Ui
             _glow.SetQuietly(look.glow);
             _glass.SetQuietly(look.glass);
             _names.SetQuietly(look.menuNames);
-            _black.SetQuietly(look.blackBackground);
             _size.SetQuietly(look.textSize);
-            var restart = look.blackBackground != _startBlack || look.textSize != _startSize;
-            if (_restartShown != restart)
+            var boxes = _app.Settings.BoxOptions;
+            if (boxes != null)
             {
-                _restartShown = restart;
-                _reading.Show(_restartRow, restart);
-                PerformLayout();
+                _good.SetQuietly(Theme.FromHex(boxes.goodColour, Theme.FromHex(BoxOptions.DefaultGoodColour, Color.White)));
+                _bad.SetQuietly(Theme.FromHex(boxes.badColour, Theme.FromHex(BoxOptions.DefaultBadColour, Color.White)));
+                _warn.SetQuietly(Theme.FromHex(boxes.warnColour, Theme.FromHex(BoxOptions.DefaultWarnColour, Color.White)));
+                _cold.SetQuietly(Theme.FromHex(boxes.coldColour, Theme.FromHex(BoxOptions.DefaultColdColour, Color.White)));
             }
             _loading = false;
+        }
+
+        /// <summary>One of the boxes' meaning colours changed: the boxes draw again and the settings are written.</summary>
+        private void BoxColour(Action<BoxOptions> set)
+        {
+            if (_loading) return;
+            var boxes = _app.Settings.BoxOptions;
+            if (boxes == null) return;
+            set(boxes);
+            _app.ApplyBoxOptions();
+            _app.SaveSettings();
         }
 
         /// <summary>A choice changed: the window follows at once, the file is written in a moment.</summary>
@@ -156,6 +213,8 @@ namespace ForzaPaddock.App.Ui
 
         private void Reset()
         {
+            // Asked first, like every "Voltar ao padrão" (A10 of the 2026-12-21 sweep).
+            if (!Dialogs.Confirm(FindForm(), T.Get("look.reset"), T.Get("look.reset.app.question"), T.Get("look.reset.yes"))) return;
             var fresh = new AppLook();
             var look = _app.Look;
             Change(() =>
@@ -167,9 +226,110 @@ namespace ForzaPaddock.App.Ui
                 look.glow = fresh.glow;
                 look.glass = fresh.glass;
                 look.menuNames = fresh.menuNames;
+                // "" and not black: the cards' own ground (AppLook.Clean).
+                look.ground = fresh.ground;
                 look.blackBackground = fresh.blackBackground;
+                look.dots = fresh.dots;
                 look.textSize = fresh.textSize;
             });
+        }
+
+        /// <summary>
+        /// The colour-blind palette on everything in use, or the shipped colours back (Core.Look.ColourBlindPalette),
+        /// after the player says yes: the delta bar and the boxes on screen; the speedometers in the three slots (a
+        /// built-in style is copied as the player's first, the app's way of changing one, and the copy takes its
+        /// place); the player's designs every preset's snapshot names (a built-in there is pointed to the same copy);
+        /// and every preset's snapshot itself, written to its file. The drafts of the other presets stay as they are.
+        /// Then the overlays draw again and the settings are written, as after any other change of a look.
+        /// </summary>
+        private void Colours(bool colourBlind)
+        {
+            var key = colourBlind ? "look.cb.apply" : "look.cb.restore";
+            if (!Dialogs.Confirm(_app, T.Get(key + ".title"), T.Get(key + ".question"), T.Get(key))) return;
+
+            void Bar(DeltaBarDesign d)
+            {
+                if (colourBlind) ColourBlindPalette.Apply(d);
+                else ColourBlindPalette.RestoreDefaults(d);
+            }
+            void Boxes(BoxOptions o)
+            {
+                if (colourBlind) ColourBlindPalette.Apply(o);
+                else ColourBlindPalette.RestoreDefaults(o);
+            }
+            void Snapshot(PresetLooks looks)
+            {
+                if (colourBlind) ColourBlindPalette.Apply(looks);
+                else ColourBlindPalette.RestoreDefaults(looks);
+            }
+
+            var speedo = _app.Speedo;
+            // The player's designs already written, and the copy made for each built-in style (by the style's name).
+            var written = new HashSet<SpeedoDesign>();
+            var copies = new Dictionary<string, SpeedoDesign>(StringComparer.OrdinalIgnoreCase);
+            void Mine(SpeedoDesign d)
+            {
+                if (d.BuiltIn || !written.Add(d)) return;
+                if (colourBlind) ColourBlindPalette.Apply(d);
+                else ColourBlindPalette.RestoreDefaults(d);
+                speedo.Save(d);
+            }
+            // A built-in style has the shipped colours already: it is only copied for the palette.
+            SpeedoDesign? CopyOf(SpeedoDesign style)
+            {
+                if (!colourBlind) return null;
+                if (!copies.TryGetValue(style.name, out var copy))
+                {
+                    copy = speedo.CopyAsMine(style);
+                    copies[style.name] = copy;
+                    Mine(copy);
+                }
+                return copy;
+            }
+
+            // The looks on screen.
+            Bar(_app.DeltaBar.Design);
+            Boxes(_app.Settings.BoxOptions!);
+            for (var slot = 0; slot < SpeedoSlots.Count; slot++)
+            {
+                var shown = speedo.DesignOf(slot);
+                if (!shown.BuiltIn)
+                {
+                    Mine(shown);
+                    continue;
+                }
+                var copy = CopyOf(shown);
+                if (copy != null) speedo.Use(slot, copy);
+            }
+
+            // Every preset's snapshot, and the designs it names.
+            foreach (var preset in _app.Presets)
+            {
+                var looks = preset.Looks;
+                if (looks == null) continue;
+                Snapshot(looks);
+                var names = PresetLooks.Names(looks.Speedometers);
+                for (var slot = 0; slot < names.Length; slot++)
+                {
+                    // A design gone since: the first style shows for it, but the name is kept, as the app keeps it.
+                    if (names[slot].Length > 0 && !speedo.Exists(names[slot])) continue;
+                    var shown = SpeedoSlots.Resolve(names[slot], speedo.Mine, Speedo.SpeedoStore.Offered);
+                    if (!shown.BuiltIn)
+                    {
+                        Mine(shown);
+                        continue;
+                    }
+                    var copy = CopyOf(shown);
+                    if (copy != null) names[slot] = copy.name;
+                }
+                looks.Speedometers = names;
+                if (!_app.IsPreview) PresetStore.SaveQuietly(preset);
+            }
+
+            _app.ApplyBoxOptions();
+            _app.DeltaBar.Touch();
+            _app.SaveSettings();
+            Load();
         }
 
         protected override void Dispose(bool disposing)
@@ -183,55 +343,75 @@ namespace ForzaPaddock.App.Ui
         }
     }
 
-    /// <summary>The ready accents and "your own", each a swatch with its name; the chosen one has a ring.</summary>
-    internal sealed class AccentSwatches : Control, IMeasure
+    /// <summary>
+    /// The four grounds of the window, each a small picture of it (a black card on the ground) over its name; the chosen one
+    /// ringed. The arrows move along them with the keyboard, as in <see cref="Swatches"/>.
+    /// </summary>
+    internal sealed class GroundPicker : Control, IMeasure
     {
+        private string _value = "warm";
         private int _hover = -1;
 
-        public AccentSwatches()
+        public GroundPicker()
         {
-            SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
+            SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw | ControlStyles.Selectable, true);
+            AccessibleRole = AccessibleRole.RadioButton;
             Cursor = Cursors.Hand;
         }
 
-        public string Selected
+        public event EventHandler? ValueChanged;
+
+        public string Value
         {
-            get => _selected;
+            get => _value;
             set
             {
-                _selected = value;
-                Invalidate();
+                if (_value == value) return;
+                SetQuietly(value);
+                ValueChanged?.Invoke(this, EventArgs.Empty);
             }
         }
 
-        private string _selected = "lime";
+        public void SetQuietly(string value)
+        {
+            _value = value;
+            AccessibleName = T.Get("look.ground") + ": " + T.Get("look.ground." + value);
+            Invalidate();
+        }
 
-        public event Action<string>? Chosen;
+        private static int Gap => Theme.S(12);
 
-        private int Count => AppLook.Presets.Count + 1;
+        private static int Tile => Theme.S(64);
 
-        private int Columns(int width) => Math.Max(3, Math.Min(6, width / Theme.S(84)));
+        private static int NameHeight => Theme.S(34);
 
-        private int CellHeight => Theme.S(66);
+        private static int PerRow(int width) => width >= Theme.S(340) ? AppLook.Grounds.Count : 2;
 
-        public int HeightFor(int width) => (Count + Columns(width) - 1) / Columns(width) * CellHeight;
+        public int HeightFor(int width) => (AppLook.Grounds.Count + PerRow(width) - 1) / PerRow(width) * (Tile + NameHeight) + Theme.S(4);
 
         private Rectangle Cell(int i)
         {
-            var columns = Columns(Width);
-            var w = Width / columns;
-            return new Rectangle(i % columns * w, i / columns * CellHeight, w, CellHeight);
+            var n = PerRow(Width);
+            var w = (Width - Theme.S(8) - Gap * (n - 1)) / n;
+            return new Rectangle(Theme.S(4) + i % n * (w + Gap), Theme.S(4) + i / n * (Tile + NameHeight), w, Tile);
         }
 
-        private string KeyOf(int i) => i < AppLook.Presets.Count ? AppLook.Presets[i].Key : "custom";
+        private int At(Point p)
+        {
+            for (var i = 0; i < AppLook.Grounds.Count; i++)
+            {
+                var r = Cell(i);
+                if (new Rectangle(r.Left, r.Top, r.Width, r.Height + NameHeight - Theme.S(6)).Contains(p)) return i;
+            }
+            return -1;
+        }
 
         protected override void OnMouseMove(MouseEventArgs e)
         {
-            var hover = -1;
-            for (var i = 0; i < Count; i++) if (Cell(i).Contains(e.Location)) hover = i;
-            if (hover != _hover)
+            var i = At(e.Location);
+            if (i != _hover)
             {
-                _hover = hover;
+                _hover = i;
                 Invalidate();
             }
             base.OnMouseMove(e);
@@ -246,62 +426,119 @@ namespace ForzaPaddock.App.Ui
 
         protected override void OnMouseClick(MouseEventArgs e)
         {
-            for (var i = 0; i < Count; i++)
-                if (Cell(i).Contains(e.Location)) Chosen?.Invoke(KeyOf(i));
+            var i = At(e.Location);
+            if (e.Button == MouseButtons.Left && i >= 0) Value = AppLook.Grounds[i];
             base.OnMouseClick(e);
         }
+
+        protected override bool IsInputKey(Keys keyData) => Keyboard.IsArrow(keyData) || base.IsInputKey(keyData);
+
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            base.OnKeyDown(e);
+            var way = Keyboard.Arrow(e);
+            if (way == 0) return;
+            var i = AppLook.Grounds.ToList().IndexOf(_value);
+            Value = AppLook.Grounds[Math.Max(0, Math.Min(AppLook.Grounds.Count - 1, i + way))];
+        }
+
+        protected override void OnGotFocus(EventArgs e)
+        {
+            base.OnGotFocus(e);
+            Invalidate();
+        }
+
+        protected override void OnLostFocus(EventArgs e)
+        {
+            base.OnLostFocus(e);
+            Invalidate();
+        }
+
+        protected override void OnPaintBackground(PaintEventArgs e) => CardGround.Paint(e.Graphics, this);
 
         protected override void OnPaint(PaintEventArgs e)
         {
             var g = e.Graphics;
             Theme.Smooth(g);
-            using (var b = new SolidBrush(BackColor)) g.FillRectangle(b, ClientRectangle);
-            for (var i = 0; i < Count; i++)
+            for (var i = 0; i < AppLook.Grounds.Count; i++)
             {
-                var cell = Cell(i);
-                var key = KeyOf(i);
-                var on = key == _selected;
-                var ring = new RectangleF(cell.Left + Theme.S(2), cell.Top + Theme.S(2), cell.Width - Theme.S(10), Theme.S(40));
-                if (on)
-                    using (var p = new Pen(Theme.Accent, Theme.Sf(2)))
-                    using (var path = Theme.Round(ring, Theme.Corner))
-                        g.DrawPath(p, path);
-                else if (i == _hover)
-                    using (var p = new Pen(Theme.BorderStrong, Theme.Sf(1)))
-                    using (var path = Theme.Round(ring, Theme.Corner))
-                        g.DrawPath(p, path);
-                var chip = RectangleF.Inflate(ring, -Theme.Sf(4), -Theme.Sf(4));
-                if (i < AppLook.Presets.Count)
-                {
-                    var p = AppLook.Presets[i];
-                    var a = Theme.FromHex(p.Accent, Theme.Lime);
-                    using (var b = new SolidBrush(a)) g.FillRectangle(b, chip);
-                    if (p.Accent2.Length > 0)
-                    {
-                        // Two tones split on the diagonal, so both read at a glance.
-                        using (var b = new SolidBrush(Theme.FromHex(p.Accent2, a)))
-                            g.FillPolygon(b, new[] { new PointF(chip.Right, chip.Top), new PointF(chip.Right, chip.Bottom), new PointF(chip.Left, chip.Bottom) });
-                    }
-                }
-                else
-                {
-                    if (on)
-                    {
-                        using (var b = new SolidBrush(Theme.Accent)) g.FillRectangle(b, chip);
-                        if (Theme.TwoTone)
-                            using (var b = new SolidBrush(Theme.Accent2))
-                                g.FillPolygon(b, new[] { new PointF(chip.Right, chip.Top), new PointF(chip.Right, chip.Bottom), new PointF(chip.Left, chip.Bottom) });
-                    }
-                    else
-                    {
-                        using (var p = new Pen(Theme.BorderStrong) { DashStyle = System.Drawing.Drawing2D.DashStyle.Dash })
-                            g.DrawRectangle(p, chip.Left, chip.Top, chip.Width - 1, chip.Height - 1);
-                        TextRenderer.DrawText(g, Theme.Glyph.Add, Theme.Icon(10f), Rectangle.Round(chip), Theme.Muted, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
-                    }
-                }
-                var name = T.Get("look.accent." + key);
-                TextRenderer.DrawText(g, name, on ? Theme.BodySemibold(8.5f) : Theme.Body(8.5f), new Rectangle(cell.Left + Theme.S(2), (int)ring.Bottom + Theme.S(4), cell.Width - Theme.S(8), Theme.S(18)),
-                                      on || i == _hover ? Theme.Text : Theme.Muted, TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
+                var name = AppLook.Grounds[i];
+                var back = WindowGround.Of(name).Back;
+                RectangleF r = Cell(i);
+                var corner = Theme.FieldCorner;
+                var on = name == _value;
+                Theme.Fill(g, r, corner, Color.FromArgb(255, (back >> 16) & 0xff, (back >> 8) & 0xff, back & 0xff));
+                Theme.Line(g, RectangleF.Inflate(r, -0.5f, -0.5f), corner, Color.FromArgb(60, 255, 255, 255));
+                // The card, black on any ground.
+                var card = new RectangleF(r.Left + r.Width * 0.2f, r.Top + r.Height * 0.26f, r.Width * 0.6f, r.Height * 0.52f);
+                Theme.Fill(g, card, Theme.Sf(6), Color.FromArgb(0x0c, 0x0b, 0x0a), Color.FromArgb(46, 255, 255, 255));
+                Theme.DotTrack(g, new RectangleF(card.Left + Theme.Sf(8), card.Top, card.Width - Theme.Sf(16), card.Height), 0.5f);
+                if (on) Theme.Line(g, RectangleF.Inflate(r, Theme.Sf(3), Theme.Sf(3)), corner + Theme.Sf(3), Theme.On(BackColor, Theme.Text), 2f);
+                else if (i == _hover) Theme.Line(g, RectangleF.Inflate(r, Theme.Sf(3), Theme.Sf(3)), corner + Theme.Sf(3), Theme.LineOn(BackColor));
+                TextRenderer.DrawText(g, T.Get("look.ground." + name), on ? Theme.BodySemibold(9f) : Theme.Body(9f), new Rectangle((int)r.Left - Theme.S(4), (int)r.Bottom + Theme.S(6), (int)r.Width + Theme.S(8), NameHeight - Theme.S(8)),
+                                      Theme.On(BackColor, on || i == _hover ? Theme.Text : Theme.Muted), TextFormatFlags.HorizontalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
+            }
+            if (Focused && ShowFocusCues) Theme.FocusRing(g, new RectangleF(1f, 1f, Width - 2f, Height - 2f), Theme.FieldCorner, BackColor);
+        }
+    }
+
+    /// <summary>A few colours with their names under them (the demo's palette): only to look at.</summary>
+    internal sealed class ColourDots : CardPart
+    {
+        private readonly (string name, string colour)[] _items;
+
+        public ColourDots(params (string name, string colour)[] items)
+        {
+            _items = items;
+            AccessibleRole = AccessibleRole.StaticText;
+            AccessibleName = string.Join(", ", items.Select(i => i.name));
+        }
+
+        public override int HeightFor(int width) => Theme.S(50);
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            var g = e.Graphics;
+            Theme.Smooth(g);
+            var w = Width / (float)_items.Length;
+            var d = Theme.Sf(26);
+            for (var i = 0; i < _items.Length; i++)
+            {
+                Theme.Fill(g, new RectangleF(i * w + (w - d) / 2f, 0, d, d), d / 2f, Speedo.SpeedoPainter.ColourOf(_items[i].colour));
+                Track.Draw(g, _items[i].name.ToUpper(T.Culture), Theme.Eyebrow, new Rectangle((int)(i * w), Theme.S(33), (int)w, Theme.S(17)), Theme.On(BackColor, Theme.Muted), Track.Normal,
+                           TextFormatFlags.HorizontalCenter | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis);
+            }
+        }
+    }
+
+    /// <summary>The same speed in dots and in plain numbers, side by side (the demo's example); the one in use is the bright one.</summary>
+    internal sealed class NumberSample : CardPart
+    {
+        public NumberSample()
+        {
+            AccessibleRole = AccessibleRole.StaticText;
+            AccessibleName = T.Get("look.dots.description");
+        }
+
+        public override int HeightFor(int width) => Theme.S(74);
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            var g = e.Graphics;
+            Theme.Smooth(g);
+            g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAlias;
+            for (var i = 0; i < 2; i++)
+            {
+                var dots = i == 0;
+                var on = dots == Theme.Dots;
+                var left = i * Width / 2f;
+                var font = Theme.Big(46f, dots);
+                var family = font.FontFamily;
+                var perUnit = font.Size / 72f * g.DpiY / family.GetEmHeight(font.Style);
+                using (var b = new SolidBrush(Theme.On(BackColor, on ? Theme.Text : Theme.Muted)))
+                    g.DrawString("187", font, b, left - Theme.Sf(1), Theme.Sf(40) - family.GetCellAscent(font.Style) * perUnit, StringFormat.GenericTypographic);
+                Track.Draw(g, T.Get(dots ? "look.dots.on" : "look.dots.off").ToUpper(T.Culture), Theme.Eyebrow, new Rectangle((int)left, Theme.S(54), Width / 2, Theme.S(18)), Theme.On(BackColor, on ? Theme.Accent : Theme.Muted),
+                           Track.Normal, TextFormatFlags.SingleLine);
             }
         }
     }
@@ -314,26 +551,28 @@ namespace ForzaPaddock.App.Ui
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
         }
 
-        public int HeightFor(int width) => Theme.S(250);
+        public int HeightFor(int width) => Theme.S(230);
 
         protected override void OnPaint(PaintEventArgs e)
         {
             var g = e.Graphics;
             Theme.Smooth(g);
-            using (var b = new SolidBrush(BackColor)) g.FillRectangle(b, ClientRectangle);
+            CardGround.Paint(g, this);
             var w = Width - Theme.S(4);
 
             // A strip of the 3D view: the lap line in the accent, with the glow, and the play bar over it.
-            var view = new RectangleF(0, 0, w, Theme.S(104));
-            using (var path = Theme.Round(view, Theme.Corner))
+            var view = new RectangleF(0, 0, w, Theme.S(136));
+            using (var path = Theme.Round(view, Theme.FieldCorner))
             {
-                using (var b = new SolidBrush(Theme.Mix(Theme.Bg, Color.Black, 0.3f))) g.FillPath(b, path);
+                using (var b = new SolidBrush(Theme.Well)) g.FillPath(b, path);
                 var clip = g.Clip;
                 g.SetClip(path);
-                using (var p = new Pen(Color.FromArgb(0x1b, 0x1f, 0x22), Theme.Sf(14)))
-                    for (var x = -view.Height; x < view.Width; x += Theme.S(34)) g.DrawLine(p, x, view.Bottom, x + view.Height * 0.6f, view.Top);
+                // The ground, in dots.
+                using (var b = new SolidBrush(Color.FromArgb(26, 255, 255, 255)))
+                    for (var dx = Theme.Sf(9); dx < view.Width; dx += Theme.Sf(14))
+                        for (var dy = Theme.Sf(9); dy < view.Height; dy += Theme.Sf(14)) g.FillEllipse(b, dx, dy, Theme.Sf(2.4f), Theme.Sf(2.4f));
                 var road = new[] { new PointF(-10, Theme.S(80)), new PointF(w * 0.25f, Theme.S(20)), new PointF(w * 0.55f, Theme.S(66)), new PointF(w + 10, Theme.S(18)) };
-                using (var p = new Pen(Color.FromArgb(0x2a, 0x30, 0x34), Theme.Sf(16))) g.DrawCurve(p, road);
+                using (var p = new Pen(Color.FromArgb(0x2a, 0x28, 0x26), Theme.Sf(16))) g.DrawCurve(p, road);
                 if (Theme.Glow)
                     using (var p = new Pen(Color.FromArgb(60, Theme.Accent), Theme.Sf(8))) g.DrawCurve(p, road);
                 using (var p = new Pen(Theme.Accent, Theme.Sf(3))) g.DrawCurve(p, road);
@@ -343,56 +582,55 @@ namespace ForzaPaddock.App.Ui
                 g.Clip = clip;
             }
             var bar = new RectangleF(Theme.S(10), view.Bottom - Theme.S(40), w - Theme.S(20) - Theme.S(3), Theme.S(30));
-            Theme.Shadow(g, bar, Theme.S(3));
-            Theme.Fill(g, bar, Theme.BarCorner, Theme.Surface2, Theme.BorderStrong);
+            Theme.Fill(g, bar, Theme.PillCorner, Theme.Surface2, Theme.BorderStrong);
             var play = new RectangleF(bar.Left + Theme.S(4), bar.Top + Theme.S(4), Theme.S(22), Theme.S(22));
-            Theme.FillAccent(g, play, Theme.Corner);
+            Theme.FillAccent(g, play, play.Width / 2f);
             TextRenderer.DrawText(g, Theme.Glyph.Play, Theme.Icon(8f), Rectangle.Round(play), Theme.OnAccent, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
             TextRenderer.DrawText(g, "0:48.2", Theme.Body(8.5f), new Rectangle((int)play.Right + Theme.S(8), (int)bar.Top, Theme.S(50), (int)bar.Height), Theme.Text, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
-            var track = new RectangleF(play.Right + Theme.S(62), bar.Top + bar.Height / 2 - Theme.Sf(2), bar.Right - play.Right - Theme.S(74), Theme.Sf(4));
-            Theme.Fill(g, track, Theme.Sf(1), Theme.Raised);
-            Theme.FillAccent(g, new RectangleF(track.Left, track.Top, track.Width * 0.46f, track.Height), Theme.Sf(1));
+            Theme.DotTrack(g, new RectangleF(play.Right + Theme.S(62), bar.Top, bar.Right - play.Right - Theme.S(78), bar.Height), 0.46f);
 
-            // The controls: the main button, a plain one, a switch on, a slider and what the app receives.
-            var y = view.Bottom + Theme.S(16);
-            var main = new RectangleF(0.5f, y, Theme.S(136), Theme.S(34));
-            Theme.Shadow(g, main, Theme.ButtonShadow);
-            Theme.FillAccent(g, main, Theme.Corner);
-            TextRenderer.DrawText(g, T.Get("button.overlaysOn"), Theme.BodySemibold(9f), Rectangle.Round(main), Theme.OnAccent, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
-            var plain = new RectangleF(main.Right + Theme.S(12), y, Theme.S(96), Theme.S(34));
-            Theme.Fill(g, plain, Theme.Corner, Theme.Surface2, Theme.BorderStrong);
-            TextRenderer.DrawText(g, T.Get("look.preview.plain"), Theme.BodySemibold(9f), Rectangle.Round(plain), Theme.Text, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
-            var sw = new RectangleF(plain.Right + Theme.S(16), y + Theme.S(6), Theme.S(42), Theme.S(22));
-            if (sw.Right < w)
+            // The controls: the main button, a plain one, the two switches, a progress and what the app receives.
+            var next = 0.5f;
+            var y = view.Bottom + Theme.S(18);
+            var h = Theme.S(36);
+            float Pill(string text, bool main, bool go)
             {
-                Theme.FillAccent(g, sw, Theme.Corner);
-                Theme.Fill(g, new RectangleF(sw.Right - Theme.S(19), sw.Top + Theme.S(3), Theme.S(16), Theme.S(16)), Theme.Sf(1), Theme.OnAccent);
+                var label = text.ToUpper(T.Culture);
+                var wide = Track.WidthOf(label, Theme.Mono(), Track.Normal) + Theme.S(main ? 58 : 32);
+                var r = new RectangleF(next, y, wide, h);
+                if (r.Right > w) return 0;
+                if (main)
+                {
+                    Theme.Fill(g, r, Theme.PillCorner, Theme.Light);
+                    var disc = new RectangleF(r.Left + Theme.S(7), r.Top + (h - Theme.S(22)) / 2f, Theme.S(22), Theme.S(22));
+                    Theme.FillAccent(g, disc, disc.Width / 2f);
+                    TextRenderer.DrawText(g, Theme.Glyph.Play, Theme.Icon(8f), Rectangle.Round(disc), Theme.OnAccent, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+                }
+                else Theme.Line(g, r, Theme.PillCorner, Theme.LineOn(BackColor));
+                if (go)
+                {
+                    var at = new PointF(r.Left + Theme.S(17), r.Top + h / 2f);
+                    Theme.GlowDot(g, at, Theme.Sf(4), Theme.Accent);
+                    Theme.Fill(g, new RectangleF(at.X - Theme.Sf(4), at.Y - Theme.Sf(4), Theme.Sf(8), Theme.Sf(8)), Theme.Sf(4), Theme.Accent);
+                }
+                var from = (int)r.Left + Theme.S(main ? 37 : go ? 28 : 16);
+                Track.Fit(g, label, new Rectangle(from, (int)y, (int)(r.Right - from), h), main ? Theme.OnLight : Theme.Text, TextFormatFlags.Left);
+                next = r.Right + Theme.S(12);
+                return wide;
             }
-
-            y += Theme.S(52);
-            var slider = new RectangleF(0, y + Theme.S(8), Math.Min(w * 0.5f, Theme.S(220)), Theme.Sf(4));
-            Theme.Fill(g, slider, Theme.Sf(1), Theme.Raised);
-            Theme.FillAccent(g, new RectangleF(slider.Left, slider.Top, slider.Width * 0.62f, slider.Height), Theme.Sf(1));
-            Theme.Fill(g, new RectangleF(slider.Left + slider.Width * 0.62f - Theme.Sf(6), slider.Top - Theme.Sf(6), Theme.Sf(12), Theme.Sf(16)), Theme.Corner, Theme.Accent, Theme.OnAccent);
-            var dotAt = new PointF(slider.Right + Theme.S(28), y + Theme.S(10));
-            Theme.GlowDot(g, dotAt, Theme.Sf(4), Theme.Ok);
-            using (var b = new SolidBrush(Theme.Ok)) g.FillEllipse(b, dotAt.X - Theme.Sf(4), dotAt.Y - Theme.Sf(4), Theme.Sf(8), Theme.Sf(8));
-            TextRenderer.DrawText(g, T.Format("status.receivingShort", 63), Theme.Body(8.75f), new Rectangle((int)dotAt.X + Theme.S(12), (int)y, Math.Max(0, w - (int)dotAt.X - Theme.S(12)), Theme.S(20)), Theme.Muted, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
-
-            // The tabs at the bottom, small.
-            y += Theme.S(34);
-            var labels = new[] { T.Get("nav.delta"), T.Get("box.Radar"), T.Get("nav.speedo") };
-            var tw = Theme.S(84);
-            var tabs = new RectangleF(0.5f, y, tw * labels.Length + Theme.S(8), Theme.S(40));
-            Theme.Shadow(g, tabs, Theme.S(3));
-            Theme.Fill(g, tabs, Theme.BarCorner, Theme.Mix(Theme.Surface, Theme.Bg, 0.3f), Theme.BorderStrong);
-            for (var i = 0; i < labels.Length; i++)
+            Pill(T.Get("button.overlaysOn"), main: true, go: false);
+            Pill(T.Get("look.preview.plain"), main: false, go: false);
+            Pill(T.Get("home.connection.live") + "  ", main: false, go: true);
+            foreach (var on in new[] { true, false })
             {
-                var r = new RectangleF(tabs.Left + Theme.S(4) + i * tw, tabs.Top + Theme.S(4), tw - Theme.S(2), tabs.Height - Theme.S(8));
-                if (i == 0) Theme.FillAccent(g, r, Theme.TabCorner);
-                TextRenderer.DrawText(g, labels[i], i == 0 ? Theme.BodySemibold(8.5f) : Theme.Body(8.5f), Rectangle.Round(r), i == 0 ? Theme.OnAccent : Theme.Muted,
-                                      TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
+                var sw = new RectangleF(next, y + (h - Theme.S(22)) / 2f, Theme.S(42), Theme.S(22));
+                if (sw.Right > w) break;
+                Toggle.Switch(g, sw, on, false, BackColor);
+                next = sw.Right + Theme.S(10);
             }
+            y += h + Theme.S(20);
+            TextRenderer.DrawText(g, T.Get("look.size"), Theme.Body(9f), new Rectangle(0, (int)y, Theme.S(130), Theme.S(18)), Theme.Text, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+            Theme.DotTrack(g, new RectangleF(Theme.S(140), y, Math.Max(0, w - Theme.S(140)), Theme.S(18)), 0.62f);
         }
     }
 }

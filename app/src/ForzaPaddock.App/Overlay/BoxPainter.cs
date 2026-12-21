@@ -4,6 +4,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Globalization;
 using ForzaPaddock.Core.Catalog;
+using ForzaPaddock.Core.Look;
 using ForzaPaddock.Core.Presets;
 using ForzaPaddock.Core.Screens;
 using ForzaPaddock.Core.Telemetry;
@@ -16,7 +17,8 @@ namespace ForzaPaddock.App.Overlay
     /// BoxPainter.Radar.cs; the boxes that stand in for the game's HUD in BoxPainter.Laps.cs, .Times.cs,
     /// .Position.cs and .Compass.cs, with what they share in BoxPainter.Hud.cs; the car's dynamics (drift
     /// angle, G-force radar, suspension) in BoxPainter.Drift.cs, .GForce.cs and .Suspension.cs; the controller
-    /// boxes in BoxPainter.PadMinimal.cs (the look chosen, the minimal look) and .PadLooks.cs (the drawings); the
+    /// boxes in BoxPainter.PadMinimal.cs (the look chosen, the minimal look), .PadLooks.cs (the drawings),
+    /// .PadPhoto.cs (the photo DualSense) and .XboxPhoto.cs (the photo Xbox, 2026-12-15); the
     /// player's pictures in BoxPainter.Image.cs.
     /// </summary>
     internal static partial class BoxPainter
@@ -26,10 +28,20 @@ namespace ForzaPaddock.App.Overlay
         public static readonly Color Accent = Color.FromArgb(0xca, 0xff, 0x02);
         private static readonly Color Text = Color.FromArgb(0xf2, 0xf4, 0xf5);
         private static readonly Color Muted = Color.FromArgb(0x9a, 0xa1, 0xa9);
-        private static readonly Color Good = Color.FromArgb(0x3d, 0xdc, 0x84);
-        private static readonly Color Bad = Color.FromArgb(0xff, 0x5a, 0x5a);
-        private static readonly Color Warn = Color.FromArgb(0xff, 0xb0, 0x20);
-        private static readonly Color Cold = Color.FromArgb(0x4a, 0xa3, 0xff);
+        // The meanings' colours (good, bad, a warning, cold) are the player's since 2026-12-18 (BoxOptions, written by
+        // the colour-blind palette of the Appearance page: Core/Look/ColourBlindPalette.cs), the overlays' own by
+        // default. Read at each use, with nothing kept, so a change shows at the next picture from any thread that paints.
+        private static Color Good => MeaningColour(Options.goodColour, BoxOptions.DefaultGoodColour);
+        private static Color Bad => MeaningColour(Options.badColour, BoxOptions.DefaultBadColour);
+        private static Color Warn => MeaningColour(Options.warnColour, BoxOptions.DefaultWarnColour);
+        private static Color Cold => MeaningColour(Options.coldColour, BoxOptions.DefaultColdColour);
+
+        /// <summary>A "#RRGGBB" of the options as an opaque colour; <paramref name="fallback"/> when it is not one.</summary>
+        private static Color MeaningColour(string? text, string fallback)
+        {
+            if (!AppLook.TryParse(text, out var rgb)) AppLook.TryParse(fallback, out rgb);
+            return Color.FromArgb(unchecked((int)0xFF000000) | (rgb & 0xFFFFFF));
+        }
 
         /// <summary>The site's class colours (src/lib/ui.ts).</summary>
         private static readonly Dictionary<string, Color> ClassColors = new Dictionary<string, Color>
@@ -48,8 +60,21 @@ namespace ForzaPaddock.App.Overlay
         private static readonly Dictionary<long, Font> DisplayFonts = new Dictionary<long, Font>();
         private static readonly Color Clutch = Color.FromArgb(0x60, 0xA5, 0xFA);
 
-        /// <summary>Speeds in mph (the speedometer's unit choice); km/h otherwise.</summary>
-        public static bool Mph { get; set; }
+        /// <summary>
+        /// The app's units (Settings › Unidades, Core.Measure.UnitChoice, 2026-12-21): OverlayManager sets them every tick,
+        /// the settings' previews read the same, so a change shows everywhere at once.
+        /// </summary>
+        public static Core.Measure.UnitChoice ShownUnits { get; set; } = new Core.Measure.UnitChoice();
+
+        /// <summary>Speeds in mph; km/h otherwise.</summary>
+        public static bool Mph => ShownUnits.InMph;
+
+        /// <summary>A tyre's temperature (°C) as the boxes write it, in the player's unit: "85°", "185°".</summary>
+        internal static string TyreDegrees(float celsius) => Core.Measure.UnitText.Degrees(celsius, ShownUnits.temperature) + "°";
+
+        /// <summary>A race's length (km) in the player's unit: "12,4 km", "7,7 mi".</summary>
+        internal static string RaceLength(double km) =>
+            T.Format(ShownUnits.InMiles ? "races.mi" : "races.km", (ShownUnits.InMiles ? km * 1000.0 / Core.Measure.UnitText.MetresPerMile : km).ToString("0.0", T.Culture));
 
         /// <summary>The player's choices for what the boxes show (models, slip warnings).</summary>
         public static BoxOptions Options { get; set; } = new BoxOptions();
@@ -72,13 +97,14 @@ namespace ForzaPaddock.App.Overlay
             // The delta bar has its own painter and its own box.
             if (kind == BoxKind.Delta)
             {
-                var design = delta ?? new ForzaPaddock.Core.Delta.DeltaBarDesign();
+                var design = delta ?? new ForzaPaddock.Core.Delta.DeltaBarDesign().ForBoxes(style);
                 DeltaBarPainter.Paint(g, r, design, ForzaPaddock.Core.Delta.DeltaBarReading.From(f.Delta, design.Top), 0.0);
                 return;
             }
             // Each box has its own background opacity (2026-12-08); the rest of the look is shared.
             style = (style ?? BoxStyle.Standard()).ForBox(kind);
-            // Its text's shadow, and the player's look for it (2026-12-15, BoxPainter.Look.cs).
+            // Its text's shadow, and the player's look for it (2026-12-15, BoxPainter.Look.cs); its kind, for a card's label.
+            _kind = kind;
             Begin(style);
             // The telemetry model of the inputs box has a round dial at its end: it draws its own background.
             if (kind == BoxKind.Inputs && Options.Inputs == InputsModel.Telemetry)
@@ -122,7 +148,10 @@ namespace ForzaPaddock.App.Overlay
                 ImageBox(g, r, kind, style);
                 return;
             }
-            BoxBackground.Paint(g, new RectangleF(0f, 0f, r.Width, r.Height), style);
+            // The times box in a sprint ends under the rows it shows (2026-12-20, BoxPainter.Times.cs: TimesHeight).
+            BoxBackground.Paint(g, new RectangleF(0f, 0f, r.Width, kind == BoxKind.Times ? TimesHeight(r, f.Hud) : r.Height), style);
+            // The boxes the cards' demo drew anew (2026-12-19): the card look has a layout of its own for them.
+            if (_cards && (CardHud(kind, g, r, f) || CardDynamics(kind, g, r, f, style) || CardCar(kind, g, r, f))) return;
             switch (kind)
             {
                 case BoxKind.Inputs:
@@ -164,6 +193,9 @@ namespace ForzaPaddock.App.Overlay
                 case BoxKind.Compass:
                     Compass(g, r, f);
                     break;
+                case BoxKind.HudStrip:
+                    HudStrip(g, r, f);
+                    break;
                 // The car's dynamics (BoxPainter.Drift.cs, .Suspension.cs; the G-force radar is above).
                 case BoxKind.Drift:
                     Drift(g, r, f, style);
@@ -204,7 +236,7 @@ namespace ForzaPaddock.App.Overlay
         /// longest ago goes, not all of them (2026-12-11: clearing all made every layer be drawn again at
         /// every tick once one more id came in).
         /// </summary>
-        private const int MaxKept = 16;
+        private const int MaxKept = 24;
 
         private static long _keptClock;
 
@@ -217,8 +249,14 @@ namespace ForzaPaddock.App.Overlay
                 return;
             }
             var id = name + "|" + r.Width + "x" + r.Height;
-            // A layer drawn with another text look (2026-12-15) is drawn again.
-            if (_ink != null) key += _ink.Key;
+            // A layer drawn with another text look (2026-12-15), in the other language or with other colours for the meanings
+            // (2026-12-19: after a change in Ajustes the drift's ruler and the suspension's hits kept the old ones) is drawn again.
+            var o = Options;
+            key = string.Concat(new[] { key, T.Portuguese ? "|pt" : "|en", _cards ? _shadow ? "|cards-over-game|" : "|cards|" : "|", o.goodColour, o.badColour, o.warnColour, o.coldColour, _ink?.Key ?? "",
+                                        // And with another text size (2026-12-20).
+                                        TextScale == 1f ? "" : "|text:" + TextScale.ToString("R", CultureInfo.InvariantCulture),
+                                        // And with another title size (2026-12-21).
+                                        TitleScale == 1f ? "" : "|title:" + TitleScale.ToString("R", CultureInfo.InvariantCulture) });
             if (!KeptLayers.TryGetValue(id, out var kept))
             {
                 if (KeptLayers.Count >= MaxKept)
@@ -261,22 +299,6 @@ namespace ForzaPaddock.App.Overlay
             g.InterpolationMode = mode;
         }
 
-        /// <summary>The editing frame: a dashed lime outline, the box name and the resize grip.</summary>
-        public static void PaintEditing(BoxKind kind, Graphics g, Rectangle r)
-        {
-            using (var pen = new Pen(Accent, 2f) { DashStyle = DashStyle.Dash })
-                g.DrawRectangle(pen, 1, 1, r.Width - 3, r.Height - 3);
-            var name = T.Get("box." + kind);
-            var font = FontOf(Math.Max(8f, Math.Min(11f, r.Height * 0.14f)), true);
-            var size = g.MeasureString(name, font);
-            using (var bg = new SolidBrush(Accent))
-                g.FillRectangle(bg, r.Right - size.Width - 8, 2, size.Width + 6, size.Height);
-            using (var b = new SolidBrush(Color.Black))
-                g.DrawString(name, font, b, r.Right - size.Width - 5, 2);
-            using (var grip = new SolidBrush(Accent))
-                g.FillPolygon(grip, new[] { new Point(r.Right - 2, r.Bottom - 16), new Point(r.Right - 2, r.Bottom - 2), new Point(r.Right - 16, r.Bottom - 2) });
-        }
-
         /// <summary>
         /// The inputs box, after the owner's reference of 2026-11-28: a vertical "TELEMETRIA" label, the
         /// last seconds of throttle (green) and brake (red), three bars for clutch, brake and throttle now,
@@ -285,6 +307,12 @@ namespace ForzaPaddock.App.Overlay
         /// </summary>
         private static void Inputs(Graphics g, Rectangle r, Frame f, BoxStyle style)
         {
+            if (_cards)
+            {
+                BoxBackground.Paint(g, r, style);
+                CardInputs(g, r, f, InputsModel.Telemetry);
+                return;
+            }
             var h = (float)r.Height;
             var pad = Math.Max(4f, h * 0.1f);
             var radius = Math.Min(h / 2f - 1f, r.Width * 0.18f);
@@ -444,9 +472,14 @@ namespace ForzaPaddock.App.Overlay
         /// <summary>The dial's numbers: Bahnschrift SemiBold, like the delta bar.</summary>
         private static Font Display(float pixels)
         {
-            var size = Math.Max(6f, pixels);
+            // The box's text size (2026-12-20, TextScale).
+            var size = Math.Max(6f, pixels * TextScale);
             // The player's typeface (2026-12-15), when the box has one.
             if (LookFont(size, false) is Font look) return look;
+            // The dot matrix, from the size its dots can be told apart (a figure is about 0.7 of its font's height).
+            if (_ink is Ink ink && ink.Dots && ink.Family != null && size * 0.7f >= OwnDotsFrom && KeptFont(ink.FontName, ink.Family, size, false) is Font dots) return dots;
+            // A card's numbers (2026-12-19, BoxPainter.CardFonts.cs).
+            if (CardFontAt("Barlow Condensed SemiBold", size, false) is Font card) return card;
             var key = (long)(size * 4);
             if (!DisplayFonts.TryGetValue(key, out var font))
             {
@@ -463,11 +496,12 @@ namespace ForzaPaddock.App.Overlay
             var p = f.Packet;
             var temps = p?.TireTempC ?? new WheelSet();
             var grip = f.Slip.Grip;
-            var top = r.Top + pad + r.Height * 0.12f;
+            var top = BelowTitle(r, r.Top + pad + r.Height * 0.12f);
             var gap = pad * 0.6f;
             var w = (r.Width - 2 * pad - gap) / 2f;
             var h = (r.Bottom - pad - top - gap) / 2f;
-            var font = FontOf(h * 0.32f, true);
+            // In a card the temperatures are its numbers, condensed, so a little taller in the same room.
+            var font = CardFont("Barlow Condensed SemiBold", h * 0.4f, false) ?? FontOf(h * 0.32f, true);
             for (var i = 0; i < 4; i++)
             {
                 var x = r.Left + pad + (i % 2) * (w + gap);
@@ -476,7 +510,7 @@ namespace ForzaPaddock.App.Overlay
                 using (var fill = new SolidBrush(Color.FromArgb(170, TempColor(temps[i]))))
                 using (var path = Rounded(cell, Math.Min(6f, h / 4)))
                     g.FillPath(fill, path);
-                var label = p != null && p.HasCar ? temps[i].ToString("0", CultureInfo.InvariantCulture) + "°" : "—";
+                var label = p != null && p.HasCar ? TyreDegrees(temps[i]) : "—";
                 DrawCentered(g, label, font, Text, new RectangleF(x, y, w, h * 0.75f));
                 // Grip bar: green with grip to spare, orange near the limit, red past it.
                 var slip = grip[i];
@@ -584,14 +618,15 @@ namespace ForzaPaddock.App.Overlay
         {
             var pad = Pad(r);
             Title(g, r, T.Get("tunes.title"));
-            var size = Math.Max(11f, Math.Min(17f, r.Height / 15f));
+            // The list's words follow the box (2026-12-21: no hard ceiling, they grow slower past it), from 11 px.
+            var size = Math.Max(11f, SoftCap(r.Height / 15f, 17f));
             var bold = FontOf(size * 1.1f, true);
             var normal = FontOf(size, false);
             var small = FontOf(size * 0.85f, false);
-            var lineH = size * 1.45f;
+            var lineH = size * TextScale * 1.45f;
             var x = r.Left + pad;
             var width = r.Width - 2 * pad;
-            var y = r.Top + pad * 0.6f + Math.Max(7.5f, Math.Min(12f, r.Height * 0.12f)) * 1.6f;
+            var y = UnderTitle(r);
             if (screen == null) return;
             if (!screen.CatalogLoaded)
             {
@@ -665,14 +700,14 @@ namespace ForzaPaddock.App.Overlay
             var pad = Pad(r);
             Title(g, r, T.Get("carnotes.title"));
             if (screen == null) return;
-            var size = Math.Max(11f, Math.Min(17f, r.Height / 11f));
+            var size = Math.Max(11f, SoftCap(r.Height / 11f, 17f));
             var bold = FontOf(size * 1.1f, true);
             var normal = FontOf(size, false);
             var small = FontOf(size * 0.85f, false);
-            var lineH = size * 1.45f;
+            var lineH = size * TextScale * 1.45f;
             var x = r.Left + pad;
             var width = r.Width - 2 * pad;
-            var y = r.Top + pad * 0.6f + Math.Max(7.5f, Math.Min(12f, r.Height * 0.12f)) * 1.6f;
+            var y = UnderTitle(r);
             if (screen.Car == null)
             {
                 // The notes belong to a car of the site: say why there are none to show.
@@ -785,10 +820,10 @@ namespace ForzaPaddock.App.Overlay
         private static Color TempColor(float c)
         {
             if (c <= 0f) return Color.FromArgb(90, 90, 90);
-            if (c < 60f) return Cold;
+            if (c < TyreWindow.ColdBelow) return Cold;
             if (c < 85f) return Blend(Cold, Good, (c - 60f) / 25f);
-            if (c < 105f) return Good;
-            if (c < 120f) return Blend(Good, Warn, (c - 105f) / 15f);
+            if (c < TyreWindow.HotFrom) return Good;
+            if (c < TyreWindow.VeryHotFrom) return Blend(Good, Warn, (c - 105f) / 15f);
             return Bad;
         }
 
@@ -797,6 +832,12 @@ namespace ForzaPaddock.App.Overlay
 
         private static void Bar(Graphics g, RectangleF r, float value, Color color)
         {
+            // A card's meter is a column of dots (2026-12-19).
+            if (_cards)
+            {
+                DotMeter(g, r, value, color, horizontal: false);
+                return;
+            }
             using (var bg = new SolidBrush(Color.FromArgb(50, 255, 255, 255))) g.FillRectangle(bg, r);
             var h = r.Height * Math.Max(0f, Math.Min(1f, value));
             using (var fill = new SolidBrush(color)) g.FillRectangle(fill, r.Left, r.Bottom - h, r.Width, h);
@@ -820,19 +861,54 @@ namespace ForzaPaddock.App.Overlay
 
         private static void Title(Graphics g, Rectangle r, string text)
         {
+            // A card's numbered label in the title's place (2026-12-19, BoxPainter.Cards.cs).
+            if (_cards)
+            {
+                CardLabel(g, r);
+                return;
+            }
+            // Too short a box for a readable title: none, rather than a smaller one (2026-12-21).
+            if (!TitleShown(r)) return;
             var pad = Pad(r);
-            DrawText(g, text, FontOf(Math.Max(7.5f, Math.Min(12f, r.Height * 0.12f)), true), Muted, r.Left + pad, r.Top + pad * 0.6f);
+            DrawText(g, text, FontOf(TitleSize(r), true), Muted, r.Left + pad, r.Top + pad * 0.6f);
         }
+
+        /// <summary>
+        /// The smallest a box's words are drawn, in pixels at the box's 100% text size (the agent's suggestion of 2026-12-21,
+        /// about 10 px on a 1080p screen): a title or label that would need less is hidden instead of shrunk.
+        /// </summary>
+        internal const float MinWords = 10f;
+
+        /// <summary>
+        /// A size that follows the box: <paramref name="natural"/> up to <paramref name="knee"/>, then 40% of what is past it
+        /// (2026-12-21: the hard ceilings kept a big box's words at the size of a small one's, "as palavras ficam miúdas" on
+        /// the owner's 3440x1440; a box twice as big now has clearly bigger words, but not twice as big).
+        /// </summary>
+        internal static float SoftCap(float natural, float knee) => natural <= knee ? natural : knee + (natural - knee) * 0.4f;
+
+        /// <summary>The classic title's size (before the box's text size): follows the box's height, never under <see cref="MinWords"/>.</summary>
+        private static float TitleSize(Rectangle r) => Math.Max(MinWords, SoftCap(r.Height * 0.12f, 12f)) * TitleScale;
+
+        /// <summary>Whether the box is tall enough for its title (about 50 px): a shorter one shows none.</summary>
+        private static bool TitleShown(Rectangle r) => r.Height * 0.12f >= MinWords * 0.6f;
+
+        /// <summary>Where the title's line ends (the box's top when it shows none).</summary>
+        private static float TitleBottom(Rectangle r) => TitleShown(r) ? r.Top + Pad(r) * 0.6f + TitleSize(r) * TextScale * 1.35f : r.Top;
+
+        /// <summary>A box's own start for what sits under the title, moved down when the title (bigger box, bigger text size) needs it.</summary>
+        private static float BelowTitle(Rectangle r, float top) => Math.Max(top, TitleBottom(r));
+
+        /// <summary>Where a list under the title starts (the tunes, the notes): a little air under the title's line.</summary>
+        private static float UnderTitle(Rectangle r) => r.Top + Pad(r) * 0.6f + (TitleShown(r) ? TitleSize(r) * TextScale * 1.6f : 0f);
 
         private static float Pad(Rectangle r) => Math.Max(6f, Math.Min(14f, r.Height * 0.1f));
 
-        private static string LapTime(float seconds)
-        {
-            if (seconds < 0) seconds = 0;
-            var m = (int)(seconds / 60);
-            var s = seconds - m * 60;
-            return m.ToString(CultureInfo.InvariantCulture) + ":" + s.ToString("00.0", CultureInfo.InvariantCulture);
-        }
+        /// <summary>
+        /// A time as the boxes write it, "7:08.1" ("7:08,1" in Portuguese: every decimal of the app in the player's language,
+        /// the agent's suggestion of 2026-12-21), through the one clock every box uses (DeltaText.Clock: rounded to the
+        /// millisecond first, so 59.96 s never reads 0:60.0).
+        /// </summary>
+        private static string LapTime(float seconds, int decimals = 1) => ForzaPaddock.Core.Delta.DeltaText.Clock(seconds, decimals, T.Culture);
 
         /// <summary>The site's corners: at most 2 px, whatever the caller asks (the owner chose square).</summary>
         private static GraphicsPath Rounded(RectangleF r, float radius)
@@ -849,8 +925,11 @@ namespace ForzaPaddock.App.Overlay
 
         private static Font FontOf(float pixels, bool bold)
         {
-            var size = Math.Max(6f, pixels);
+            // The box's text size (2026-12-20, TextScale); a card's words below are asked at the size already scaled.
+            var size = Math.Max(6f, pixels * TextScale);
             if (LookFont(size, bold) is Font look) return look;
+            // A card's words (2026-12-19, the demo's Barlow; BoxPainter.CardFonts.cs).
+            if (CardWords(size) is Font card) return card;
             var key = (long)(size * 4) * 2 + (bold ? 1 : 0);
             Font font;
             if (!Fonts.TryGetValue(key, out font))

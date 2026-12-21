@@ -80,9 +80,6 @@ namespace ForzaPaddock.App.Pad
             set => _feel = value ?? new XboxFeel();
         }
 
-        /// <summary>The slip box's sensitivity, for understeer and oversteer (set with the boxes' options, as on <see cref="XboxLab"/>).</summary>
-        public SlipSensitivity BalanceSensitivity { get; set; } = SlipSensitivity.Medium;
-
         /// <summary>Why nothing is sent, or that it is.</summary>
         public TabletState State
         {
@@ -180,7 +177,7 @@ namespace ForzaPaddock.App.Pad
                 lock (_gate)
                 {
                     if (!_feed.Running) return;
-                    due = _feed.OnPacket(p, _feel, shiftNow, BalanceSensitivity);
+                    due = _feed.OnPacket(p, _feel, shiftNow);
                 }
             }
             catch (Exception e)

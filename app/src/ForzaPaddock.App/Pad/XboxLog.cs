@@ -42,6 +42,9 @@ namespace ForzaPaddock.App.Pad
         private long _windowStart = -1;
         private int _packets, _withCar, _shift, _wanted, _posted, _held;
         private float _brake, _throttle, _rumble, _slipFront, _slipRear, _left, _right, _leftTrigger, _rightTrigger;
+        // The slip effects' highest stage this second (0 none, 1 warning, 2 lost) and the lock's and spin's highest readings.
+        private SlipStage _lockStage, _spinStage, _underStage, _overStage;
+        private float _lockMax, _spinMax;
         private bool? _front;
 
         public XboxLog(bool off)
@@ -67,8 +70,8 @@ namespace ForzaPaddock.App.Pad
             }
         }
 
-        /// <summary>One packet while the live effects are on, and what they asked the motors for.</summary>
-        public void Packet(Packet p, bool shiftNow, XboxMotors wanted, long nowMs)
+        /// <summary>One packet while the live effects are on, what they asked the motors for and where the slip effects were.</summary>
+        public void Packet(Packet p, bool shiftNow, XboxMotors wanted, long nowMs, SlipReading slip)
         {
             if (_off) return;
             lock (_gate)
@@ -85,6 +88,12 @@ namespace ForzaPaddock.App.Pad
                 var s = p.TireCombinedSlip;
                 _slipFront = Math.Max(_slipFront, Math.Max(s.FrontLeft, s.FrontRight));
                 _slipRear = Math.Max(_slipRear, Math.Max(s.RearLeft, s.RearRight));
+                _lockStage = Higher(_lockStage, slip.LockStage);
+                _spinStage = Higher(_spinStage, slip.SpinStage);
+                _underStage = Higher(_underStage, slip.Understeer);
+                _overStage = Higher(_overStage, slip.Oversteer);
+                _lockMax = Math.Max(_lockMax, slip.LockValue);
+                _spinMax = Math.Max(_spinMax, slip.SpinValue);
                 if (wanted.IsOff) return;
                 _wanted++;
                 _left = Math.Max(_left, wanted.LeftMotor);
@@ -137,7 +146,8 @@ namespace ForzaPaddock.App.Pad
                     _path = Path.Combine(Paths.Diagnostics, Prefix + _started.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture) + ".txt");
                     lines.Insert(0, "Forza Paddock " + System.Windows.Forms.Application.ProductVersion +
                         " - Xbox controller (ADR-0028, ADR-0034). One line a second while the live effects are on and telemetry comes in," +
-                        " and one (\"motors\") while the motors are written. Ids and numbers only.");
+                        " and one (\"motors\") while the motors are written. Slip stages: 0 none, 1 warning, 2 lost (the second's highest);" +
+                        " lockMax and spinMax: the highest slip ratio. The settings line comes again when a setting changes. Ids and numbers only.");
                 }
                 if (_lines >= MaxLines) return;
                 System.IO.File.AppendAllText(_path, string.Join("\r\n", lines) + "\r\n", new UTF8Encoding(false));
@@ -152,7 +162,7 @@ namespace ForzaPaddock.App.Pad
             }
         }
 
-        /// <summary>The player's settings in one line, when the live effects are turned on.</summary>
+        /// <summary>The player's settings in one line, when the live effects are turned on and again whenever they change while on.</summary>
         public static string Describe(XboxFeel feel)
         {
             var parts = Enum.GetValues(typeof(XboxEffect)).Cast<XboxEffect>().Select(e =>
@@ -160,8 +170,15 @@ namespace ForzaPaddock.App.Pad
                 var s = feel[e];
                 return e + " " + (s.on ? Pct(s.strength) : "off");
             });
-            return "settings: overall " + Pct(feel.Overall) + ", " + string.Join(", ", parts) + ", shift cue on " + feel.Cue
-                + ", kerbs follow the speed " + (feel.kerbsFollowSpeed ? "on" : "off") + ", triggers on the grips with XInput " + (feel.foldTriggers ? "on" : "off");
+            var slips = Enum.GetValues(typeof(XboxEffect)).Cast<XboxEffect>().Where(XboxFeel.Staged).Select(e =>
+            {
+                var s = feel[e];
+                return e + " sensitivity " + SlipScale.Rounded(SlipScale.SensOf(s)) + (XboxFeel.FollowsSlip(e) ? " pedal " + Pct(s.pedal) : "");
+            });
+            return "settings: overall " + Pct(feel.Overall) + ", " + string.Join(", ", parts) + ", " + string.Join(", ", slips) + ", shift cue on " + feel.Cue
+                + ", kerbs follow the speed " + (feel.kerbsFollowSpeed ? "on" : "off")
+                + ", kerbs fade " + (feel.kerbsFade ? "after " + feel.KerbsFadeAfter.ToString(CultureInfo.InvariantCulture) + " ms" : "off")
+                + ", triggers on the grips with XInput " + (feel.foldTriggers ? "on" : "off");
         }
 
         // Under _gate.
@@ -173,6 +190,9 @@ namespace ForzaPaddock.App.Pad
             b.Append("  |  brake ").Append(Pct(_brake)).Append(" throttle ").Append(Pct(_throttle));
             b.Append(" rumble ").Append(N(_rumble)).Append(" slip front ").Append(N(_slipFront)).Append(" rear ").Append(N(_slipRear));
             b.Append(" shift ").Append(_shift);
+            b.Append("  |  stage lock ").Append((int)_lockStage).Append(" spin ").Append((int)_spinStage)
+                .Append(" under ").Append((int)_underStage).Append(" over ").Append((int)_overStage)
+                .Append(" lockMax ").Append(N(_lockMax)).Append(" spinMax ").Append(N(_spinMax));
             b.Append("  |  asked ").Append(_wanted).Append(" posted ").Append(_posted);
             if (_held > 0) b.Append(" held by a test ").Append(_held);
             b.Append("  |  top L ").Append(N(_left)).Append(" R ").Append(N(_right))
@@ -186,7 +206,11 @@ namespace ForzaPaddock.App.Pad
             _windowStart = -1;
             _packets = _withCar = _shift = _wanted = _posted = _held = 0;
             _brake = _throttle = _rumble = _slipFront = _slipRear = _left = _right = _leftTrigger = _rightTrigger = 0f;
+            _lockStage = _spinStage = _underStage = _overStage = SlipStage.None;
+            _lockMax = _spinMax = 0f;
         }
+
+        private static SlipStage Higher(SlipStage a, SlipStage b) => b > a ? b : a;
 
         /// <summary>Keeps the newest files only, so a log a run does not pile up.</summary>
         private static void Prune()

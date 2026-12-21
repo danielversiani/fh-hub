@@ -18,6 +18,8 @@ namespace ForzaPaddock.App
         {
             // Before anything can touch WebView2: its DLLs live inside this .exe.
             WebView2Host.InstallResolver();
+            // Skia's the same way (the speedometers of light).
+            Speedo.Light.SkiaHost.InstallResolver();
             // The player's language, before any text is made (the pictures of --preview too).
             var settings = AppSettings.Load();
             T.Use(settings.Language);
@@ -57,6 +59,12 @@ namespace ForzaPaddock.App
             {
                 // "looks" after the folder: the boxes' looks (fonts, text colours, shadows, gradients) and what they cost (2026-12-15).
                 if (args.Length >= 3 && args[2] == "looks") Overlay.LookChecks.Run(args[1]);
+                // "cards" after the folder, then the kinds (none: all): each box as a card at the demo's size and others (2026-12-19).
+                else if (args.Length >= 3 && args[2] == "cards") Overlay.LookChecks.Cards(args[1], args.Skip(3).ToArray());
+                // "dynamics" after the folder, then the first letters of the cases: the car's dynamics in every model and moment (2026-12-19).
+                else if (args.Length >= 3 && args[2] == "dynamics") Overlay.DynamicsChecks.Run(args[1], args.Skip(3).ToArray());
+                // "xbox" after the folder: the photo Xbox looks in the moments that show them, and their calibration (2026-12-15).
+                else if (args.Length >= 3 && args[2] == "xbox") Preview.RenderXboxPhotos(args[1]);
                 else Preview.RenderPads(args[1]);
                 return;
             }
@@ -64,6 +72,8 @@ namespace ForzaPaddock.App
             if (args.Length >= 2 && args[0] == "--preview-delta")
             {
                 Preview.RenderDeltaSizes(args[1]);
+                // And its card models in their moments, sizes and options (2026-12-19).
+                Overlay.DeltaCardChecks.Run(args[1]);
                 return;
             }
             // The training sounds as WAV files, never played (ADR-0036, stage 0).
@@ -76,6 +86,15 @@ namespace ForzaPaddock.App
             if (args.Length >= 3 && args[0] == "--records-check")
             {
                 Training.TrainingChecks.Records(args[1], args[2]);
+                return;
+            }
+            // The app's window alone, off the screen and never activated (2026-12-19): --preview-window <folder> [pages=home,overlays]
+            // [size=1280x860] [ground=sand] [accent=#ff4d1f] [accent2=#...] [text=115] [names] [plain] [dpi=144] [laps=<a copy of the laps>];
+            // "clicks=pills|memory|<a ground>|<an accent>" instead of pictures: the choices pressed by code, what changed and how long it took (clicks-<part>.txt).
+            if (args.Length >= 2 && args[0] == "--preview-window")
+            {
+                Application.EnableVisualStyles();
+                Preview.RenderWindow(args[1], args.Skip(2).ToArray());
                 return;
             }
             if (args.Length >= 2 && args[0] == "--preview")
@@ -130,6 +149,13 @@ namespace ForzaPaddock.App
                 Power.KeepFullSpeed();
                 // The player's look, before any window is made (the background and text size stay until a restart).
                 Ui.Theme.Apply(settings.Look ?? new Core.Look.AppLook(), starting: true);
+                // A beta past its term (Core/BetaTerm.cs, the owner, 2026-12-21: "Venceu derruba tudo") opens only to say so.
+                var term = Screens.UpdateStore.TermAtStart();
+                if (term.Is == Core.BetaTerm.State.Over)
+                {
+                    Ui.BetaOver.Show(null, term);
+                    return;
+                }
                 Application.Run(new MainForm(startHidden: args.Contains("--autostart"), loadPreset: args.Contains("--load-preset")));
                 GC.KeepAlive(single);
             }

@@ -1,6 +1,7 @@
 # 0026. Controlar os gatilhos e a vibração do DualSense direto pelo app
 
 - **Status:** Aceita (etapa 2 aprovada pelo dono em 2026-12-03)
+- **Em teste:** o [ADR-0039](0039-escorregamento-aviso-e-perda.md) (Proposta, em teste desde 2026-12-17) separa o aviso da perda nas vibrações de escorregamento do Xbox e do tablet e, se aceito, substituiria parte das decisões de 2026-12-03 abaixo. O DualSense continua como aqui até o teste do dono (pergunta E6 de lá).
 - **Data:** 2026-12-02
 - **Relacionada a:** [ADR-0025](0025-app-de-overlays-no-jogo.md) (o app para Windows). Esta decisão acrescenta uma saída nova ao app: o controle do jogador.
 

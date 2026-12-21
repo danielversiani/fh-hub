@@ -12,7 +12,9 @@ namespace ForzaPaddock.App.Ui
     /// The options of a box's background (the owner's request: with or without a box, its opacity, a
     /// border and its thickness, for every overlay), added to a card or an editor section; since 2026-12-15 one colour or a
     /// gradient, and for the standard boxes the look of their text (typeface, colour, shadow), the default every box follows
-    /// until it has its own (<see cref="OwnLookRows"/>).
+    /// until it has its own (<see cref="OwnLookRows"/>); since 2026-12-19 the visual language first (classic or cards: the
+    /// owner, "dá pra ter esses que vc criou como uma opção a mais, mas manter os outros estilos por enquanto"), the colour,
+    /// border, bar and corner rows greyed for the cards, which draw their own frame.
     /// </summary>
     internal sealed class BoxStyleRows
     {
@@ -34,30 +36,36 @@ namespace ForzaPaddock.App.Ui
         /// Show the text's look (2026-12-15): the standard boxes' default. The delta bar's text is in its own design (the
         /// agent's suggestion), so it has the background's rows only.
         /// </param>
-        public BoxStyleRows(Func<BoxStyle> style, Action changed, Func<Control, Control> add, bool backgroundOpacity = true, bool text = false)
+        /// <param name="look">
+        /// Show the visual language. Overlays › Layout has it over the rows, as one click (<see cref="BoxLookSwitch"/>).
+        /// </param>
+        public BoxStyleRows(Func<BoxStyle> style, Action changed, Func<Control, Control> add, bool backgroundOpacity = true, bool text = false, bool look = true)
         {
             _style = style;
             _changed = changed;
             _add = add;
+            // The visual language first (2026-12-19): what the rows below mean depends on it.
+            if (look) Choice("style.look", Enum.GetNames(typeof(BoxLookStyle)).Select(n => (n, T.Get("style.look." + n))), s => s.look, (s, v) => s.look = v);
             Choice("boxstyle.fill", Enum.GetNames(typeof(BoxFill)).Select(n => (n, T.Get("boxstyle.fill." + n))), s => s.fill, (s, v) => s.fill = v);
             Slider("boxstyle.boxOpacity", BoxStyle.MinBoxOpacity * 100f, 100, 1, s => s.boxOpacity * 100f, (s, v) => s.boxOpacity = v / 100f,
                    v => v.ToString("0", T.Culture) + "%", null);
             if (backgroundOpacity)
                 Slider("boxstyle.opacity", 0, 100, 1, s => s.opacity * 100f, (s, v) => s.opacity = v / 100f, v => v.ToString("0", T.Culture) + "%", s => s.Fill != BoxFill.None);
-            Colour("boxstyle.colour", s => s.colour, (s, v) => s.colour = v, s => s.Fill == BoxFill.Box);
+            // The box's own colours, border, bar and corners: of the classic box only (a card draws its own frame, 2026-12-19).
+            Colour("boxstyle.colour", s => s.colour, (s, v) => s.colour = v, s => ClassicBox(s));
             // One colour or a gradient (2026-12-15), to the second colour.
             Choice("style.gradient", Enum.GetNames(typeof(BoxGradient)).Select(n => (n, T.Get("style.gradient." + n))), s => s.gradient, (s, v) => s.gradient = v,
-                   s => s.Fill == BoxFill.Box);
-            Colour("style.colour2", s => s.colour2, (s, v) => s.colour2 = v, s => s.Fill == BoxFill.Box && s.Gradient != BoxGradient.Solid);
-            Check("boxstyle.border", s => s.border, (s, v) => s.border = v, s => s.Fill == BoxFill.Box);
+                   s => ClassicBox(s));
+            Colour("style.colour2", s => s.colour2, (s, v) => s.colour2 = v, s => ClassicBox(s) && s.Gradient != BoxGradient.Solid);
+            Check("boxstyle.border", s => s.border, (s, v) => s.border = v, s => ClassicBox(s));
             Slider("boxstyle.borderWidth", 0.5f, 6f, 0.5f, s => s.borderWidth, (s, v) => s.borderWidth = v, v => v.ToString("0.#", T.Culture) + " px",
-                   s => s.Fill == BoxFill.Box && s.border);
-            Colour("boxstyle.borderColour", s => s.borderColour, (s, v) => s.borderColour = v, s => s.Fill == BoxFill.Box && s.border);
-            Check("boxstyle.stripe", s => s.stripe, (s, v) => s.stripe = v, s => s.Fill == BoxFill.Box);
-            Slider("boxstyle.corner", 0, 12, 1, s => s.corner, (s, v) => s.corner = v, v => v.ToString("0", T.Culture) + " px", s => s.Fill == BoxFill.Box);
+                   s => ClassicBox(s) && s.border);
+            Colour("boxstyle.borderColour", s => s.borderColour, (s, v) => s.borderColour = v, s => ClassicBox(s) && s.border);
+            Check("boxstyle.stripe", s => s.stripe, (s, v) => s.stripe = v, s => ClassicBox(s));
+            Slider("boxstyle.corner", 0, 12, 1, s => s.corner, (s, v) => s.corner = v, v => v.ToString("0", T.Culture) + " px", s => ClassicBox(s));
             if (!text) return;
             // The text's look (2026-12-15): the default of every box.
-            _add(new TextBlock(T.Get("style.text.title"), Theme.BodySemibold(9.5f)) { SingleLine = true });
+            _add(Parts.Heading(T.Get("style.text.title")));
             _add(new TextBlock(T.Get("style.text.description"), Theme.Body(9f), Theme.Muted));
             Font("style.font", s => s.font, (s, v) => s.font = v ?? "");
             Choice("style.textColour", new[] { ("App", T.Get("style.textColour.App")), ("Own", T.Get("style.textColour.Own")) },
@@ -71,6 +79,9 @@ namespace ForzaPaddock.App.Ui
 
         /// <summary>The text colour a first pick starts from: white.</summary>
         internal const string WhiteText = "#FFFFFFFF";
+
+        /// <summary>A classic box is drawn: the rows of its colours, border, bar and corners apply (a card ignores them).</summary>
+        internal static bool ClassicBox(BoxStyle s) => s.Fill == BoxFill.Box && !s.IsCards;
 
         /// <summary>A shadow with a colour and a distance of its own: hard or soft.</summary>
         internal static bool OwnShadow(ShadowLook shadow) => shadow == ShadowLook.Hard || shadow == ShadowLook.Soft;

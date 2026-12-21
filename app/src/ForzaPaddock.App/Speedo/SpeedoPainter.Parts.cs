@@ -120,7 +120,7 @@ namespace ForzaPaddock.App.Speedo
             private Font Fitted(List<Piece> pieces, Font font, float width)
             {
                 var total = Width(pieces, font);
-                return total > width && total > 0f ? FontFor(_d.Font, font.Size * Math.Max(0.6f, width / total), _d.italic) : font;
+                return total > width && total > 0f ? FontLike(font, font.Size * Math.Max(0.6f, width / total)) : font;
             }
 
             private static float Start(RectangleF r, float width, StringAlignment align) =>

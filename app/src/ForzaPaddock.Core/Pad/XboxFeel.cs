@@ -74,6 +74,10 @@ namespace ForzaPaddock.Core.Pad
     /// motor can do: it only shakes, without a pitch of its own, so every effect's frequency is a rhythm
     /// here, pulses a second, and at the top of the range the motor stays on (ADR-0028 item 4, ADR-0035).
     /// Each effect keeps its settings in a <see cref="FeelSetting"/>, whose hz and hzTop are those pulses.
+    /// The four slip effects (<see cref="Staged"/>) work in two stages instead since the test build of
+    /// 2026-12-17 (ADR-0039 proposal, <see cref="SlipWatch"/>): they read only their strength, their
+    /// sensitivity (<see cref="FeelSetting.sens"/>) and, on the triggers, their pedal; their old numbers
+    /// stay in the file so beta 5 can read it back.
     /// Off until the player turns it on: the game's own vibration must be off first, or the two fight.
     /// </summary>
     [DataContract]
@@ -90,6 +94,19 @@ namespace ForzaPaddock.Core.Pad
 
         /// <summary>The shift cue's rhythm before 2026-12-12 (10 a second): a file still on it gets the new one, a firm bump.</summary>
         private const float OldCueRate = 10f;
+
+        /// <summary>
+        /// The brake's pedal gate for a file from before the two stages whose gate was the old default (3%) or less:
+        /// half the pedal (the owner's decision, 2026-12-17). About 1 in 13 to 20 real locks starts with the foot below
+        /// half, almost always letting off into a corner: those do not vibrate.
+        /// </summary>
+        public const float BrakePedal = 0.5f;
+
+        /// <summary>The old brake pedal default: a file at or below it gets <see cref="BrakePedal"/> once.</summary>
+        private const float OldBrakePedal = 0.03f;
+
+        /// <summary>How long a rough surface goes on before the kerbs' rumble fades (<see cref="kerbsFadeAfterMs"/>): the range, its step and the default.</summary>
+        public const int KerbFadeMinMs = 1000, KerbFadeMaxMs = 10000, KerbFadeStepMs = 500, KerbFadeDefaultMs = 3000;
 
         [DataMember(Order = 1)] public bool live;
         /// <summary>Everything at once, 0–1.</summary>
@@ -115,6 +132,13 @@ namespace ForzaPaddock.Core.Pad
         [DataMember(Order = 12)] public bool kerbsFollowSpeed = true;
         [DataMember(Order = 13)] public FeelSetting? understeer;
         [DataMember(Order = 14)] public FeelSetting? oversteer;
+        /// <summary>
+        /// The kerbs' rumble fades out on a surface that stays rough, dirt or grass (<see cref="KerbFade"/>), and comes
+        /// back at the next kerb. On until the player turns it off, old files too.
+        /// </summary>
+        [DataMember(Order = 15)] public bool kerbsFade = true;
+        /// <summary>How long the rough surface goes on before the fade starts, in ms (<see cref="KerbFadeMinMs"/>–<see cref="KerbFadeMaxMs"/>).</summary>
+        [DataMember(Order = 16)] public int kerbsFadeAfterMs = KerbFadeDefaultMs;
 
         public XboxFeel()
         {
@@ -122,26 +146,35 @@ namespace ForzaPaddock.Core.Pad
         }
 
         /// <summary>
-        /// How each effect comes. The slip effects start where the DualSense's do (Race Element's, as the
-        /// owner set it); their intensity climbs from the start one to the top and their rhythm from a
-        /// slow pulse to the motor staying on. The brake's light rumble and the engine are options, off
-        /// (ADR-0028). Understeer and oversteer start on, at a moderate strength, and the shift cue is one
-        /// firm bump (ADR-0035; the agent's suggestions, waiting for the owner's test in the game).
+        /// How each effect comes. The four slip effects warn a little before the tyre is lost (sensitivity 30, the
+        /// agent's suggestion) and the brake's counts from half the pedal (the owner's decision, 2026-12-17); their
+        /// old numbers (start and top intensity and rhythm, slip starts and top) are kept only so beta 5 can read
+        /// the file back. The brake's light rumble and the engine are options, off (ADR-0028). Understeer and
+        /// oversteer start on, at a moderate strength, and the shift cue is one firm bump (ADR-0035; the agent's
+        /// suggestions, waiting for the owner's test in the game).
         /// </summary>
         public static FeelSetting Default(XboxEffect effect) => effect switch
         {
-            XboxEffect.BrakeLock => new FeelSetting(true, 1f, 5f, Steady, 0.25f, 6.2f, 0.03f, 0.25f, strengthStart: 0.45f),
+            XboxEffect.BrakeLock => new FeelSetting(true, 1f, 5f, Steady, 0.25f, 6.2f, BrakePedal, 0.25f, strengthStart: 0.45f, sens: SlipScale.DefaultSens),
             XboxEffect.BrakeWeight => new FeelSetting(false, 0.25f, Steady),
-            XboxEffect.Wheelspin => new FeelSetting(true, 0.8f, 6f, Steady, 3.3f, 3.4f, 0.15f, 0.25f, strengthStart: 0.35f),
+            XboxEffect.Wheelspin => new FeelSetting(true, 0.8f, 6f, Steady, 3.3f, 3.4f, 0.15f, 0.25f, strengthStart: 0.35f, sens: SlipScale.DefaultSens),
             XboxEffect.ShiftCue => new FeelSetting(true, 0.8f, Steady),
-            // The front tyres scrubbing: a fast throb on the light motor.
-            XboxEffect.Understeer => new FeelSetting(true, 0.55f, 9f, 13f, strengthStart: 0.25f),
-            // The rear stepping out: a slower, stronger throb on the heavy motor.
-            XboxEffect.Oversteer => new FeelSetting(true, 0.7f, 4f, 7f, strengthStart: 0.35f),
+            // The front tyres scrubbing: the light motor.
+            XboxEffect.Understeer => new FeelSetting(true, 0.55f, 9f, 13f, strengthStart: 0.25f, sens: SlipScale.DefaultSens),
+            // The rear stepping out: the heavy motor, stronger.
+            XboxEffect.Oversteer => new FeelSetting(true, 0.7f, 4f, 7f, strengthStart: 0.35f, sens: SlipScale.DefaultSens),
             XboxEffect.Kerbs => new FeelSetting(true, 0.7f, Steady),
             XboxEffect.Impacts => new FeelSetting(true, 0.9f, Steady),
             _ => new FeelSetting(false, 0.2f, Steady),
         };
+
+        /// <summary>
+        /// The four slip effects in two stages (ADR-0039 proposal): a wheel locking, a wheel spinning, understeer and
+        /// oversteer. Weak taps while the tyre nears its "perdeu", steady at their strength once it is lost; the page
+        /// shows their strength, their sensitivity and, on the triggers, their pedal.
+        /// </summary>
+        public static bool Staged(XboxEffect effect) =>
+            effect == XboxEffect.BrakeLock || effect == XboxEffect.Wheelspin || effect == XboxEffect.Understeer || effect == XboxEffect.Oversteer;
 
         /// <summary>The pulses a second an effect can take (every effect has a rhythm since ADR-0035).</summary>
         public static (float min, float max) RateRange(XboxEffect effect) => effect == XboxEffect.ShiftCue ? (2f, Steady) : (1f, Steady);
@@ -149,14 +182,20 @@ namespace ForzaPaddock.Core.Pad
         /// <summary>Felt on a trigger (else on the grips; the shift cue can be either, see <see cref="Cue"/>).</summary>
         public static bool OnTrigger(XboxEffect effect) => effect <= XboxEffect.ShiftCue;
 
-        /// <summary>The two effects that start before the grip limit, with a start on each axle, a top and a pedal.</summary>
+        /// <summary>
+        /// The two trigger slip effects, with a pedal (and, kept in the file for beta 5, a start on each axle and a
+        /// top). The pedal is the one of those still read.
+        /// </summary>
         public static bool FollowsSlip(XboxEffect effect) => effect == XboxEffect.BrakeLock || effect == XboxEffect.Wheelspin;
 
         /// <summary>
-        /// The effects whose intensity and rhythm climb with the slip, from a start value to a top one: the
-        /// two slip effects, understeer and oversteer. Between their pulses the motor does not stop.
+        /// The effects that had a start and a top intensity and rhythm until beta 5: the four slip effects. Those
+        /// numbers are no longer read (<see cref="Staged"/>), only kept in the file.
         /// </summary>
         public static bool Grows(XboxEffect effect) => FollowsSlip(effect) || effect == XboxEffect.Understeer || effect == XboxEffect.Oversteer;
+
+        /// <summary>How long a rough surface goes on before the kerbs fade, in the range.</summary>
+        public long KerbsFadeAfter => kerbsFadeAfterMs <= 0 ? KerbFadeDefaultMs : Math.Max(KerbFadeMinMs, Math.Min(KerbFadeMaxMs, kerbsFadeAfterMs));
 
         public FeelSetting this[XboxEffect effect] => effect switch
         {
@@ -197,6 +236,8 @@ namespace ForzaPaddock.Core.Pad
             // default, the grips' bump, and its cue's rhythm, if still the old default, the new firm one.
             if (string.IsNullOrEmpty(cuePlace) && shiftCue.hz == OldCueRate) shiftCue.hz = Steady;
             cuePlace = Cue.ToString();
+            // On the page's half-second steps, so a hand-edited 1234 is not shown as "1 s" while 1.234 s is used.
+            kerbsFadeAfterMs = (int)(Math.Round(KerbsFadeAfter / (double)KerbFadeStepMs) * KerbFadeStepMs);
             return this;
         }
 
@@ -204,6 +245,7 @@ namespace ForzaPaddock.Core.Pad
         {
             var fresh = Default(effect);
             if (s == null) return fresh;
+            s.sens = Sensitivity(s, effect);
             s.strength = float.IsNaN(s.strength) ? fresh.strength : Math.Max(0f, Math.Min(1f, s.strength));
             var range = RateRange(effect);
             // Before 2026-12-12 only the slip effects and the cue had a rhythm: the others come with 0, now steady.
@@ -226,8 +268,24 @@ namespace ForzaPaddock.Core.Pad
             s.slipStart = Pull(s.slipStart, fresh.slipStart, PadFeel.SlipMin, PadFeel.SlipMax);
             s.slipStartRear = Pull(s.slipStartRear, fresh.slipStartRear, PadFeel.SlipMin, PadFeel.SlipMax);
             s.slipFull = Pull(s.slipFull, fresh.slipFull, 0.25f, PadFeel.SlipFullMax);
-            s.pedal = Pull(s.pedal, fresh.pedal, 0f, 0.5f);
+            s.pedal = Pull(s.pedal, fresh.pedal, 0f, 1f);
             return s;
+        }
+
+        /// <summary>
+        /// A slip effect's sensitivity, 0–1; null for every other effect, so it is never written. A file from before
+        /// the two stages (no sensitivity) gets the default once, not one worked out from its old slip start: that
+        /// was a share of the grip limit far below "perdeu" (0.05 or 0.25), which would land near the most
+        /// sensitive end. In that same one-time step the brake's pedal, at the old default or below, becomes half
+        /// the pedal (<see cref="BrakePedal"/>, the owner's own 0 included); other pedals stay.
+        /// </summary>
+        private static float? Sensitivity(FeelSetting s, XboxEffect effect)
+        {
+            if (!Staged(effect)) return null;
+            var v = s.sens;
+            if (v.HasValue && !float.IsNaN(v.Value)) return Math.Max(0f, Math.Min(1f, v.Value));
+            if (effect == XboxEffect.BrakeLock && !(s.pedal > OldBrakePedal)) s.pedal = BrakePedal;
+            return SlipScale.DefaultSens;
         }
 
         private static float Rate(float value, float fresh, (float min, float max) range)
@@ -240,35 +298,34 @@ namespace ForzaPaddock.Core.Pad
             float.IsNaN(value) || value <= 0f && min > 0f ? fresh : Math.Max(min, Math.Min(max, value));
 
         // The reader does not run the constructor: a file without the overall strength would bring 0, one
-        // from before the trigger fold or the kerbs' speed existed would bring them off, and an empty cue
-        // place marks a file from before the choice (Clean gives it the default).
+        // from before the trigger fold, the kerbs' speed or their fade existed would bring them off (and the
+        // fade's delay 0), and an empty cue place marks a file from before the choice (Clean gives it the default).
         [OnDeserializing]
         private void Defaults(StreamingContext context)
         {
             overall = 1f;
             foldTriggers = true;
             kerbsFollowSpeed = true;
+            kerbsFade = true;
+            kerbsFadeAfterMs = KerbFadeDefaultMs;
             cuePlace = "";
         }
     }
 
     /// <summary>
-    /// The four motors from the telemetry (ADR-0028, ADR-0035), with the DualSense's rules: the left trigger
-    /// throbs while the braked tyres slip (a lock, the ABS), the right trigger while the driven tyres spin,
-    /// the shift cue goes to the right trigger, a bump on both grips or both, and the grips take
-    /// understeer (right) and oversteer (left), kerbs and rough edges on their own side, and hits and
-    /// landings on both, leaning to the side of the hit. Deterministic: time comes in.
+    /// The four motors from the telemetry (ADR-0028, ADR-0035): the left trigger for a wheel locking under the
+    /// brake, the right trigger for a driven wheel spinning, the shift cue on the right trigger, a bump on both
+    /// grips or both, and the grips for understeer (right) and oversteer (left), kerbs and rough edges on their
+    /// own side, and hits and landings on both, leaning to the side of the hit. Deterministic: time comes in.
     /// </summary>
     /// <remarks>
-    /// Why the triggers did less than the DualSense's with the same slip starts (the owner's test,
-    /// 2026-12-12): a pulse was on half of each beat and off the other half, at one strength, and its beat
-    /// ran on the clock rather than from the slip's start, so a short slip could fall in an "off" half and
-    /// not be felt at all; at the slip's start (5–6 pulses a second) that is 80–100 ms of nothing. The
-    /// DualSense's trigger shakes the whole time the tyre slips. So now: the beat starts "on" when the slip
-    /// starts and carries its phase as the rate changes; between pulses the motor drops to
-    /// <see cref="PulseFloor"/> of its level instead of stopping; the level climbs with the slip; a slip is
-    /// held <see cref="SlipHold"/> after it ends so a motor has time to spin up; and a trigger never gets
-    /// less than <see cref="MinDrive"/>. The numbers are the agent's guesses, to be tuned with the owner.
+    /// The four slip effects work in two stages since the test build of 2026-12-17 (ADR-0039 proposal, the owner:
+    /// "nunca vou querer saber quando o carro está longe de perder tração"): until beta 5 they were one ramp that
+    /// started at a quarter of the grip limit (or less), so the brake's trigger shook in almost every braking. Now
+    /// each has a fixed "perdeu" (<see cref="SlipScale"/>), watched by a <see cref="SlipWatch"/>, and a
+    /// <see cref="SlipPulse"/> plays weak taps with the motor off between them before it, and its whole strength,
+    /// steady, once it is lost. The slip box's sensitivity no longer reaches understeer and oversteer: each effect
+    /// has its own. The kerbs' rumble fades on a surface that stays rough (<see cref="KerbFade"/>).
     /// </remarks>
     public sealed class LiveXbox
     {
@@ -285,32 +342,27 @@ namespace ForzaPaddock.Core.Pad
         /// <summary>A hit or a landing on the grips: how long it lasts, fading out.</summary>
         public const long HitMs = 220;
         /// <summary>
-        /// A slip effect stays this long after its slip ends, while its pedal is still down (a guess: a
-        /// motor needs a few tens of milliseconds to spin up, so a slip of one packet was not felt).
-        /// </summary>
-        public const long SlipHold = 60;
-        /// <summary>Between the pulses of a slip effect the motor drops to this share of its level, so it throbs rather than stops (a guess).</summary>
-        public const float PulseFloor = 0.35f;
-        /// <summary>
         /// A trigger's level from 1% up is spread over this to 1: a weak level may not spin a trigger motor
         /// at all (an unverified guess, to tune with the owner).
         /// </summary>
         public const float MinDrive = 0.2f;
 
-        // The slip box's sensitivity (SlipJudge's factor: higher warns less) and how far past the limit its
-        // "well past" goes (the judge's peak is 1 + 0.9 × the factor).
-        private const float LowFactor = 1.4f, HighFactor = 0.7f, BalanceTopPast = 0.9f;
-
-        private readonly Throb _lock = new Throb(), _spin = new Throb(), _under = new Throb(), _over = new Throb();
+        private readonly SlipWatch _lock = SlipWatch.Trigger(SlipScale.LockLost), _spin = SlipWatch.Trigger(SlipScale.SpinLost);
+        private readonly SlipWatch _under = SlipWatch.Grip(SlipScale.SlideLost), _over = SlipWatch.Grip(SlipScale.SlideLost);
+        private readonly SlipPulse _lockPulse = new SlipPulse(SlipBeat.Trigger), _spinPulse = new SlipPulse(SlipBeat.Trigger);
+        private readonly SlipPulse _underPulse = new SlipPulse(SlipBeat.Grip), _overPulse = new SlipPulse(SlipBeat.Grip);
+        private readonly KerbFade _kerbFade = new KerbFade();
         private readonly Rhythm _cueBeat = new Rhythm(), _kerbBeat = new Rhythm(), _engineBeat = new Rhythm(), _weightBeat = new Rhythm();
         private long _cueUntil = long.MinValue, _bumpUntil = long.MinValue, _shiftSeenAt = long.MinValue / 2;
         private int _bumpGear = -1;
         private long _lastAt = long.MinValue, _hitAt = long.MinValue / 2;
         private float _ax, _ay, _az, _hit, _hitPan;
 
+        /// <summary>The four slip effects' stages and the lock's and spin's readings at the last packet (for the diagnostics log).</summary>
+        public SlipReading Slip { get; private set; }
+
         /// <param name="shiftNow">The speedometer says shift up now (full throttle at the ideal point).</param>
-        /// <param name="sensitivity">The slip box's sensitivity, for understeer and oversteer.</param>
-        public XboxMotors Update(Packet p, XboxFeel feel, long nowMs, bool shiftNow = false, SlipSensitivity sensitivity = SlipSensitivity.Medium)
+        public XboxMotors Update(Packet p, XboxFeel feel, long nowMs, bool shiftNow = false)
         {
             if (!p.HasCar)
             {
@@ -319,25 +371,35 @@ namespace ForzaPaddock.Core.Pad
                 _bumpGear = -1;
                 _lastAt = long.MinValue;
                 _hit = 0f;
-                _lock.Stop();
-                _spin.Stop();
-                _under.Stop();
-                _over.Stop();
+                _lock.Reset();
+                _spin.Reset();
+                _under.Reset();
+                _over.Reset();
+                _lockPulse.Stop();
+                _spinPulse.Stop();
+                _underPulse.Stop();
+                _overPulse.Stop();
+                _kerbFade.Reset();
                 _cueBeat.Stop();
                 _kerbBeat.Stop();
                 _engineBeat.Stop();
                 _weightBeat.Stop();
+                Slip = default;
                 return XboxMotors.Off;
             }
 
-            // Left trigger: the lock's throb, else the brake's light rumble.
+            // Left trigger: a wheel locking, the rear against its own line (it warns first: it is the axle that
+            // locks) and the front against a higher one, else the brake's light rumble, which stays quiet for as
+            // long as the lock warns or is lost, so it never fills the gaps between the taps.
             var brake = feel.brakeLock!;
-            var braking = Pressed(p.Brake01, brake.pedal);
-            var locking = 0f;
-            var locks = brake.Use > 0f && braking && LiveTriggers.Slipping(p, brake, out locking);
-            var leftTrigger = _lock.Level(brake, locks, locking, braking, nowMs);
+            var brakeSens = SlipScale.SensOf(brake);
+            var lockFront = SlipSignals.LockFront(p);
+            var lockRear = SlipSignals.LockRear(p);
+            var lockStage = _lock.Update(SlipSignals.LockGate(p, brake), lockFront, lockRear,
+                SlipScale.LockFrontLine(brakeSens), SlipScale.LockRearLine(brakeSens), nowMs);
+            var leftTrigger = TriggerTap(_lockPulse.Level(lockStage, _lock.Progress, brake.Use, nowMs), brake.Use, feel.Overall);
             var weight = feel.brakeWeight!;
-            if (leftTrigger == 0f && weight.Use > 0f && p.Brake01 > 0f)
+            if (lockStage == SlipStage.None && leftTrigger == 0f && weight.Use > 0f && p.Brake01 > 0f)
                 leftTrigger = _weightBeat.On(weight.hz, nowMs) ? weight.Use * p.Brake01 : 0f;
             else _weightBeat.Stop();
 
@@ -366,29 +428,36 @@ namespace ForzaPaddock.Core.Pad
             if (cueOnTrigger || cueOnBody) cueLevel = _cueBeat.On(cue.hz, nowMs) ? cue.Use : 0f;
             else _cueBeat.Stop();
 
-            // Right trigger: a cue on it first (spinning at the shift point is common in the low gears), else the spin's throb.
+            // Right trigger: a cue on it first (spinning at the shift point is common in the low gears), else a
+            // driven wheel spinning. The spin is followed under the cue too, so it is where it should be when the cue ends.
             var spin = feel.wheelspin!;
-            var throttle = Pressed(p.Throttle01, spin.pedal);
-            var spinning = 0f;
-            var spins = spin.Use > 0f && throttle && LiveTriggers.Slipping(p, spin, out spinning);
-            var spinLevel = _spin.Level(spin, spins, spinning, throttle, nowMs);
+            var spinning = SlipSignals.Spin(p);
+            var spinStage = _spin.Update(SlipSignals.SpinGate(p, spin), spinning, SlipScale.SlideWarnLine(SlipScale.SensOf(spin)), nowMs);
+            var spinLevel = TriggerTap(_spinPulse.Level(spinStage, _spin.Progress, spin.Use, nowMs), spin.Use, feel.Overall);
             var rightTrigger = cueOnTrigger ? cueLevel : spinLevel;
 
-            // The grips: kerbs on their side; understeer on the light motor, oversteer on the heavy one.
+            // The grips: kerbs on their side, fading on a surface that stays rough; understeer on the light
+            // motor, oversteer on the heavy one.
             var s = p.SurfaceRumble;
+            var kerbLeft = LiveHaptics.KerbLevel(Math.Max(s.FrontLeft, s.RearLeft));
+            var kerbRight = LiveHaptics.KerbLevel(Math.Max(s.FrontRight, s.RearRight));
             var kerbs = feel.kerbs!;
-            var leftMotor = kerbs.Use * LiveHaptics.KerbLevel(Math.Max(s.FrontLeft, s.RearLeft));
-            var rightMotor = kerbs.Use * LiveHaptics.KerbLevel(Math.Max(s.FrontRight, s.RearRight));
+            var kerbGain = kerbs.Use * _kerbFade.Gain(kerbLeft > 0f || kerbRight > 0f, feel.kerbsFade, feel.KerbsFadeAfter, nowMs);
+            var leftMotor = kerbGain * kerbLeft;
+            var rightMotor = kerbGain * kerbRight;
             if (leftMotor > 0f || rightMotor > 0f)
             {
                 if (!_kerbBeat.On(KerbRateAt(kerbs, feel.kerbsFollowSpeed, p.Speed), nowMs)) leftMotor = rightMotor = 0f;
             }
             else _kerbBeat.Stop();
 
-            var balance = BalanceOf(p, sensitivity, out var past);
-            var noHandbrake = p.HandBrake01 < 0.1f;
-            rightMotor = Math.Max(rightMotor, _under.Level(feel.understeer!, balance == Balance.Understeer, past, true, nowMs));
-            leftMotor = Math.Max(leftMotor, _over.Level(feel.oversteer!, balance == Balance.Oversteer, past, noHandbrake, nowMs));
+            var under = feel.understeer!;
+            var underStage = _under.Update(SlipSignals.SlideGate(p, under), SlipSignals.Understeer(p), SlipScale.SlideWarnLine(SlipScale.SensOf(under)), nowMs);
+            rightMotor = Math.Max(rightMotor, GripTap(_underPulse.Level(underStage, _under.Progress, under.Use, nowMs), under.Use, feel.Overall));
+            var over = feel.oversteer!;
+            var overStage = _over.Update(SlipSignals.SlideGate(p, over), SlipSignals.Oversteer(p), SlipScale.SlideWarnLine(SlipScale.SensOf(over)), nowMs);
+            leftMotor = Math.Max(leftMotor, GripTap(_overPulse.Level(overStage, _over.Progress, over.Use, nowMs), over.Use, feel.Overall));
+            Slip = new SlipReading(lockStage, spinStage, underStage, overStage, Math.Max(lockFront, lockRear), spinning);
 
             // Hits and landings on both, buzzing at their rhythm inside the fade.
             Jolt(p, feel.impacts!, nowMs);
@@ -453,50 +522,43 @@ namespace ForzaPaddock.Core.Pad
         /// </summary>
         public static float Drive(float level) => float.IsNaN(level) || level < 0.01f ? 0f : MinDrive + (1f - MinDrive) * Math.Min(1f, level);
 
-        /// <summary>A growing effect's level at <paramref name="share"/> (0–1) of the way from its start to its top.</summary>
-        public static float LevelAt(FeelSetting s, float share)
-        {
-            var top = s.Use;
-            var start = Math.Max(0f, Math.Min(top, s.strengthStart));
-            return start + (top - start) * Clamp01(share);
-        }
-
-        /// <summary>A growing effect's pulses a second at <paramref name="share"/> (0–1) of the way from its start to its top.</summary>
-        public static float RateAt(FeelSetting s, float share) => s.hz + (s.hzTop - s.hz) * Clamp01(share);
+        /// <summary>
+        /// The smallest a trigger's warning tap may be once the overall strength is applied: just over
+        /// <see cref="Drive"/>'s 1% cut, so the product stays over it after rounding. The tap's own floor
+        /// (<see cref="SlipPulse.MinTap"/>) comes before the overall strength, so at a low one (the owner's 10%) and a
+        /// modest effect strength the taps fell under the cut and the warning was never felt.
+        /// </summary>
+        private const float TapFloor = 0.0105f;
 
         /// <summary>
-        /// Understeer or oversteer now, with the slip box's numbers (<see cref="SlipJudge"/>: at speed, the
-        /// sliding axle past 1.1 and 0.35 past the other one, oversteer never with the handbrake pulled), but
-        /// read from the tyres' sideways slip (<see cref="Packet.TireSlipAngle"/>, the game's normalised slip
-        /// angle) and without the judge's wait. The box reads the combined slip, which also carries the slip
-        /// ratio: a straight-line wheelspin or brake lock would look like a slide there, and its wait and
-        /// cost gates come too late to feel, so the controller reads only the sideways part. The
-        /// <paramref name="sensitivity"/> multiplies the start, the margin and the top (Low = fewer
-        /// rumbles; the box multiplies its waits and its peak instead). <paramref name="past"/> is how far
-        /// the sliding axle is from the start (0) to the judge's "well past the limit" (1).
+        /// A trigger slip effect's level (<paramref name="level"/>, 0–1, before the overall strength) with its warning
+        /// taps lifted to <see cref="TapFloor"/> after the overall strength, never above the effect's own strength:
+        /// "perdeu", which is that strength, stays as it was, and nothing is added between the taps.
         /// </summary>
-        public static Balance BalanceOf(Packet p, SlipSensitivity sensitivity, out float past)
+        private static float TriggerTap(float level, float strength, float overall)
         {
-            past = 0f;
-            if (p.Speed < SlipAnalyzer.BalanceMinSpeed) return Balance.Neutral;
-            var a = p.TireSlipAngle;
-            var front = (Math.Abs(a.FrontLeft) + Math.Abs(a.FrontRight)) / 2f;
-            var rear = (Math.Abs(a.RearLeft) + Math.Abs(a.RearRight)) / 2f;
-            var k = sensitivity == SlipSensitivity.Low ? LowFactor : sensitivity == SlipSensitivity.High ? HighFactor : 1f;
-            var start = 1f + (SlipJudge.BalanceLimit - 1f) * k;
-            var margin = SlipJudge.BalanceMargin * k;
-            var top = 1f + BalanceTopPast * k;
-            if (front > start && front - rear > margin)
-            {
-                past = LiveTriggers.Share(front, start, top);
-                return Balance.Understeer;
-            }
-            if (p.HandBrake01 < 0.1f && rear > start && rear - front > margin)
-            {
-                past = LiveTriggers.Share(rear, start, top);
-                return Balance.Oversteer;
-            }
-            return Balance.Neutral;
+            if (!(level > 0f) || !(overall > 0f)) return level;
+            return Math.Max(level, Math.Min(Math.Min(1f, strength), TapFloor / overall));
+        }
+
+        /// <summary>
+        /// The smallest a grip's warning tap may be once the overall strength is applied (the second round of the
+        /// ADR-0039 test): the grips' motors showed none of the first round's slide taps (20–40% of a 55% or 70%
+        /// strength, times the owner's 90%), so a tap is lifted to this, never above the effect's own strength.
+        /// </summary>
+        public const float GripTapFloor = 0.25f;
+
+        /// <summary>
+        /// A grip slip effect's level (<paramref name="level"/>, 0–1, before the overall strength) with its warning
+        /// taps lifted to <see cref="GripTapFloor"/> after the overall strength, never above the effect's own strength:
+        /// "perdeu", which is that strength, stays as it was (a strength under the floor plays it whole), and nothing
+        /// is added between the taps. Applied before the grip's other effects (kerbs, hits, the engine), which it
+        /// never lifts.
+        /// </summary>
+        private static float GripTap(float level, float strength, float overall)
+        {
+            if (!(level > 0f) || !(overall > 0f)) return level;
+            return Math.Max(level, Math.Min(Math.Min(1f, strength), GripTapFloor / overall));
         }
 
         /// <summary>
@@ -516,18 +578,13 @@ namespace ForzaPaddock.Core.Pad
         /// <summary>The kerbs' rhythm: with the speed up to their frequency, or fixed at it.</summary>
         public static float KerbRateAt(FeelSetting kerbs, bool followSpeed, float speed) => followSpeed ? Math.Min(kerbs.hz, KerbRate(speed)) : kerbs.hz;
 
-        /// <summary>The pedal is down at least <paramref name="from"/> (and at all).</summary>
-        private static bool Pressed(float pedal, float from) => pedal > 0f && pedal >= from;
-
         private static bool OnHalf(double cycles) => cycles - Math.Floor(cycles) < 0.5;
 
-        private static float Clamp01(float v) => float.IsNaN(v) ? 0f : Math.Max(0f, Math.Min(1f, v));
-
         /// <summary>
-        /// One effect as the road would play it, to try it away from the road. <paramref name="progress"/>
-        /// (0–1) is how far a growing effect has gone from its start to its top (it is
-        /// <paramref name="elapsedMs"/> over the test's length); <paramref name="side"/> −1 or 1 picks the
-        /// kerb's side; <paramref name="elapsedMs"/> is the time into the test.
+        /// One effect as the road would play it, to try it away from the road. <paramref name="progress"/> (0–1)
+        /// is how far into the test it is (the brake's light rumble climbs with it; the slip effects follow
+        /// <paramref name="elapsedMs"/> instead: <see cref="SlipPulse.Sample"/>); <paramref name="side"/> −1 or 1
+        /// picks the kerb's side; <paramref name="elapsedMs"/> is the time into the test.
         /// </summary>
         public static XboxMotors Sample(XboxEffect effect, XboxFeel feel, float progress, long elapsedMs, int side = -1)
         {
@@ -535,9 +592,9 @@ namespace ForzaPaddock.Core.Pad
             float left = 0f, right = 0f, leftTrigger = 0f, rightTrigger = 0f;
             switch (effect)
             {
-                case XboxEffect.BrakeLock: leftTrigger = Ramp(s, progress, elapsedMs); break;
+                case XboxEffect.BrakeLock: leftTrigger = TriggerTap(SlipPulse.Sample(SlipBeat.Trigger, s.Use, SlipScale.SensOf(s), elapsedMs), s.Use, feel.Overall); break;
                 case XboxEffect.BrakeWeight: leftTrigger = Beat(s.hz, elapsedMs) ? s.Use * Math.Min(1f, progress * 1.5f) : 0f; break;
-                case XboxEffect.Wheelspin: rightTrigger = Ramp(s, progress, elapsedMs); break;
+                case XboxEffect.Wheelspin: rightTrigger = TriggerTap(SlipPulse.Sample(SlipBeat.Trigger, s.Use, SlipScale.SensOf(s), elapsedMs), s.Use, feel.Overall); break;
                 case XboxEffect.ShiftCue:
                     // Three cues as the road gives them, each held for the motors to spin up.
                     var into = elapsedMs % CueSampleGap;
@@ -545,8 +602,8 @@ namespace ForzaPaddock.Core.Pad
                     if (feel.CueOnTrigger) rightTrigger = cue;
                     if (feel.CueOnBody) left = right = cue;
                     break;
-                case XboxEffect.Understeer: right = Ramp(s, progress, elapsedMs); break;
-                case XboxEffect.Oversteer: left = Ramp(s, progress, elapsedMs); break;
+                case XboxEffect.Understeer: right = GripTap(SlipPulse.Sample(SlipBeat.Grip, s.Use, SlipScale.SensOf(s), elapsedMs), s.Use, feel.Overall); break;
+                case XboxEffect.Oversteer: left = GripTap(SlipPulse.Sample(SlipBeat.Grip, s.Use, SlipScale.SensOf(s), elapsedMs), s.Use, feel.Overall); break;
                 case XboxEffect.Kerbs:
                     var knock = Beat(KerbRateAt(s, feel.kerbsFollowSpeed, 25f), elapsedMs) ? s.Use : 0f;
                     if (side < 0) left = knock;
@@ -563,20 +620,16 @@ namespace ForzaPaddock.Core.Pad
         /// <summary>The shift cue's test: a cue every this many milliseconds.</summary>
         private const long CueSampleGap = 600;
 
-        /// <summary>How long trying an effect lasts (a hit is short; the cue is three cues).</summary>
-        public static long SampleMs(XboxEffect effect) => effect == XboxEffect.Impacts ? HitMs + 50 : effect == XboxEffect.ShiftCue ? 2 * CueSampleGap + CueHold : 2500;
-
         /// <summary>
-        /// A growing effect on a test that climbs evenly from its start to its top: its level, throbbing at a
-        /// rhythm that climbs with it (the beats counted over the climb, so they stay even).
+        /// How long trying an effect lasts: a hit is short, the cue is three cues, a slip effect is its warning and
+        /// then "perdeu" (only "perdeu" with its sensitivity at 0, which needs <paramref name="feel"/>).
         /// </summary>
-        private static float Ramp(FeelSetting s, float progress, long elapsedMs)
+        public static long SampleMs(XboxEffect effect, XboxFeel? feel = null)
         {
-            var share = Clamp01(progress);
-            var rate = RateAt(s, share);
-            // The rate grows evenly from hz: the beats so far are the time times the mean of hz and now.
-            var on = rate >= XboxFeel.Steady || OnHalf(elapsedMs * (double)(s.hz + rate) / 2000.0);
-            return LevelAt(s, share) * (on ? 1f : PulseFloor);
+            if (effect == XboxEffect.Impacts) return HitMs + 50;
+            if (effect == XboxEffect.ShiftCue) return 2 * CueSampleGap + CueHold;
+            if (XboxFeel.Staged(effect)) return SlipPulse.SampleMs(feel == null ? SlipScale.DefaultSens : SlipScale.SensOf(feel[effect]));
+            return 2500;
         }
 
         /// <summary>
@@ -597,44 +650,6 @@ namespace ForzaPaddock.Core.Pad
                 _at = nowMs;
                 if (rate >= XboxFeel.Steady) return true;
                 return rate > 0f && OnHalf(_cycles);
-            }
-        }
-
-        /// <summary>
-        /// A growing effect: its level climbs with the slip, it throbs at a rhythm that climbs too (down to
-        /// <see cref="PulseFloor"/> between pulses, not off), and it is held <see cref="SlipHold"/> after
-        /// the slip ends while <c>hold</c> says so (its pedal still down).
-        /// </summary>
-        private sealed class Throb
-        {
-            private readonly Rhythm _beat = new Rhythm();
-            private long _until = long.MinValue;
-            private float _share;
-
-            public void Stop()
-            {
-                _beat.Stop();
-                _until = long.MinValue;
-            }
-
-            public float Level(FeelSetting s, bool slipping, float share, bool hold, long nowMs)
-            {
-                if (s.Use <= 0f)
-                {
-                    Stop();
-                    return 0f;
-                }
-                if (slipping)
-                {
-                    _share = share;
-                    _until = nowMs + SlipHold;
-                }
-                else if (!hold || nowMs >= _until)
-                {
-                    Stop();
-                    return 0f;
-                }
-                return LevelAt(s, _share) * (_beat.On(RateAt(s, _share), nowMs) ? 1f : PulseFloor);
             }
         }
     }

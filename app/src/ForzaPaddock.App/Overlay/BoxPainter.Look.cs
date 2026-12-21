@@ -24,6 +24,8 @@ namespace ForzaPaddock.App.Overlay
             /// <summary>The family's name as the style keeps it ("" for the app's own).</summary>
             public string FontName = "";
             public FontFamily? Family;
+            /// <summary>The dot matrix (2026-12-19): only the numbers take it, and only from <see cref="OwnDotsFrom"/> up.</summary>
+            public bool Dots;
             /// <summary>The player's colour for the plain text; null for the app's own.</summary>
             public Color? Text;
             public ShadowLook Shadow;
@@ -61,6 +63,28 @@ namespace ForzaPaddock.App.Overlay
         [ThreadStatic] private static Ink? _ink;
         /// <summary>A text on a lit chip is being drawn: no shadow of any kind, the player's neither.</summary>
         [ThreadStatic] private static bool _quiet;
+        /// <summary>The box's text size (<see cref="TextScale"/>); 0 on a thread that never began a box.</summary>
+        [ThreadStatic] private static float _textScale;
+
+        /// <summary>
+        /// The size of the box's text as a share of the app's own (the owner, 2026-12-20: "O que precisa ser possível é a pessoa
+        /// controlar o tamanho das letras ali na hora de editar o layout"), set by <see cref="Begin"/> from the box's style. Every
+        /// font and figure of the boxes passes through it (<see cref="FontOf"/>, <see cref="Display"/>, <see cref="CardFont"/>,
+        /// <see cref="EmOf"/>, the G radar's scale), so all their text follows; the bands of text a box lays out under or
+        /// beside its drawings grow with it where they would otherwise overlap (the minimap's times and best lap, the cards'
+        /// label). At 1 every size is multiplied by exactly 1: the picture is the same as before, pixel for pixel.
+        /// </summary>
+        internal static float TextScale => _textScale > 0f ? _textScale : 1f;
+
+        /// <summary>The box's title size (<see cref="TitleScale"/>); 0 on a thread that never began a box.</summary>
+        [ThreadStatic] private static float _titleScale;
+
+        /// <summary>
+        /// The size of the box's title on top of its text size (the owner, 2026-12-21: "o título está gigante enquanto o texto de
+        /// dentro da caixa ficou bom"), set by <see cref="Begin"/>. It goes into the title's size itself (<see cref="TitleSize"/>,
+        /// <see cref="CardLabelSize"/>, the radar's and the minimap's own), so the title and the room laid out under it follow.
+        /// </summary>
+        internal static float TitleScale => _titleScale > 0f ? _titleScale : 1f;
 
         private static readonly object InksLock = new object();
         private static readonly Dictionary<string, Ink> Inks = new Dictionary<string, Ink>(StringComparer.Ordinal);
@@ -76,6 +100,12 @@ namespace ForzaPaddock.App.Overlay
         {
             _shadow = style.TextNeedsShadow;
             _ink = style.PlainText ? null : InkOf(style);
+            // The cards' language (2026-12-19, BoxPainter.Cards.cs): the label, the dotted meters and the kept layers follow it.
+            _cards = style.IsCards;
+            // Its text size (2026-12-20).
+            _textScale = style.TextScale;
+            // Its title size (2026-12-21).
+            _titleScale = style.TitleScale;
         }
 
         private static Ink InkOf(BoxStyle style)
@@ -90,6 +120,7 @@ namespace ForzaPaddock.App.Overlay
                     Key = "|look:" + key,
                     FontName = style.font,
                     Family = BoxFonts.Family(style.font),
+                    Dots = BoxFonts.IsDots(style.font),
                     Text = SpeedoColour.TryParse(style.textColour, out var text) ? Color.FromArgb(unchecked((int)text)) : (Color?)null,
                     Shadow = style.TextShadow,
                     ShadowColour = SpeedoColour.TryParse(style.shadowColour, out var shadow) ? Color.FromArgb(unchecked((int)shadow)) : Color.FromArgb(190, 0, 0, 0),
@@ -177,8 +208,15 @@ namespace ForzaPaddock.App.Overlay
         {
             var ink = _ink;
             var family = ink?.Family;
-            if (family == null) return null;
-            var key = (ink!.FontName, (long)(size * 4) * 2 + (bold ? 1 : 0));
+            // The dot matrix is for the numbers (NumberFont): words in dots cannot be read.
+            if (family == null || ink!.Dots) return null;
+            return KeptFont(ink!.FontName, family, size, bold);
+        }
+
+        /// <summary>A family at a size, kept by its name (the player's, and the cards' since 2026-12-19); null when it cannot be made.</summary>
+        private static Font? KeptFont(string name, FontFamily family, float size, bool bold)
+        {
+            var key = (name, (long)(size * 4) * 2 + (bold ? 1 : 0));
             lock (LookFontsLock)
             {
                 if (LookFonts.TryGetValue(key, out var font)) return font;

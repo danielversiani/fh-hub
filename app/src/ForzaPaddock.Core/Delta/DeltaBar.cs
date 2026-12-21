@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Reflection;
 using System.Runtime.Serialization;
+using ForzaPaddock.Core.Look;
 using ForzaPaddock.Core.Presets;
 using ForzaPaddock.Core.Speedo;
 using ForzaPaddock.Core.Telemetry;
@@ -44,6 +45,14 @@ namespace ForzaPaddock.Core.Delta
         Fill,
         /// <summary>Just the numbers: the delta big, a thin bar, the other reference and the estimate small.</summary>
         Compact,
+        /// <summary>
+        /// The delta of the cards' demo (the owner, 2026-12-19): a black card with its numbered label, a ruler of dots lit from
+        /// the centre to the gap, the limits at its sides and the gap big, in dots. One reference: the upper one, or the
+        /// session best when there is none; or both, the session best in a slimmer row under it (<see cref="DeltaBarDesign.cardTwoRefs"/>).
+        /// </summary>
+        Card,
+        /// <summary>The demo's wide card: the ruler of dots, the big gap, then the gap of each of the three sectors.</summary>
+        CardWide,
     }
 
     /// <summary>
@@ -96,6 +105,35 @@ namespace ForzaPaddock.Core.Delta
         /// <summary>The seconds written between the two rows of ticks.</summary>
         [DataMember(Order = 20)] public bool scaleNumbers = true;
         [DataMember(Order = 21)] public string model = nameof(DeltaModel.Ruler);
+        /// <summary>
+        /// The player picked the model himself, in the delta tab. While he has not, the bar follows the boxes' look: a card
+        /// when they are cards (<see cref="ForBoxes"/>, 2026-12-19).
+        /// </summary>
+        [DataMember(Order = 22)] public bool modelPicked;
+        /// <summary>
+        /// The card models' own frame, apart from <see cref="box"/>: those start with a card and the others with no box, and
+        /// going from one model to another changes neither.
+        /// </summary>
+        [DataMember(Order = 23)] public BoxStyle? cardBox = CardFrame();
+        /// <summary>The estimated lap on the card models: off by default, as in the demo, whatever <see cref="showEstimate"/> says of the others.</summary>
+        [DataMember(Order = 24)] public bool cardEstimate;
+        /// <summary>
+        /// The typeface of the bar's text on the models before the cards (the owner, 2026-12-20: "Barra de delta antiga não dá pra
+        /// mudar a fonte como nos outros"), from the boxes' list: "" for the bar's own Bahnschrift (normal or condensed, as
+        /// <see cref="font"/> says), else a family's name, one that ships with the app or one installed on the PC. The dot
+        /// matrix ("Doto") writes the numbers in dots and leaves the words in Bahnschrift, as on the boxes. A name this PC does
+        /// not have draws the bar's own, without a word. The cards keep their own typefaces.
+        /// </summary>
+        [DataMember(Order = 25)] public string typeface = "";
+        /// <summary>
+        /// The card models follow two references, as the older ones do (the owner, 2026-12-20: "Nos novos não tem a opção de
+        /// acompanhar dois tempos. Um em cima e outro em baixo"): the upper one the player picks on top, the session best in a
+        /// slimmer row under it; the card grows in height, its width stays. Off by default: one reference, as in the demo.
+        /// </summary>
+        [DataMember(Order = 26)] public bool cardTwoRefs;
+
+        /// <summary>The frame a card model starts with: the cards' own, at the opacity of the boxes'.</summary>
+        public static BoxStyle CardFrame() => new BoxStyle { look = nameof(BoxLookStyle.Cards), border = false };
 
         /// <summary>The reader does not run the initialisers above: a file without some options keeps their defaults.</summary>
         [OnDeserializing]
@@ -112,9 +150,31 @@ namespace ForzaPaddock.Core.Delta
         public DeltaOutline Outline => Parse(outline, DeltaOutline.Soft);
         public DeltaFont Font => Parse(font, DeltaFont.Regular);
         public DeltaModel Model => Parse(model, DeltaModel.Ruler);
-        public BoxStyle Box => box ?? (box = BoxStyle.Bare());
+        /// <summary>One of the two models in the cards' language.</summary>
+        public bool IsCard => IsCardModel(Model);
+        public static bool IsCardModel(DeltaModel model) => model == DeltaModel.Card || model == DeltaModel.CardWide;
+        /// <summary>What sits behind the bar: the card models' frame, or the others' box.</summary>
+        public BoxStyle Box => IsCard ? cardBox ?? (cardBox = CardFrame()) : box ?? (box = BoxStyle.Bare());
+        /// <summary>The estimated lap is drawn (each family of models has its own choice).</summary>
+        public bool ShowsEstimate => IsCard ? cardEstimate : showEstimate;
+        /// <summary>The pictures behind the bar, in both families of models (the names of the app's copies).</summary>
+        public IEnumerable<string> Images
+        {
+            get
+            {
+                foreach (var style in new[] { box, cardBox })
+                    if (style != null)
+                        foreach (var name in style.Images) yield return name;
+            }
+        }
 
         public bool HasTop => Top != DeltaTop.None;
+
+        /// <summary>A card drawn with its second row, the session best's: the option is on and there is an upper reference to put over it.</summary>
+        public bool CardTwoRows => IsCard && cardTwoRefs && HasTop;
+
+        /// <summary>The height the session best's row adds to a card, and to the wide one.</summary>
+        public const float CardSecondRow = 48f, CardWideSecondRow = 36f;
 
         /// <summary>Whether the bottom row (names and estimated lap) is drawn.</summary>
         public bool HasBottom => showNames || showEstimate;
@@ -122,8 +182,23 @@ namespace ForzaPaddock.Core.Delta
         /// <summary>The middle of the band between the two rows of ticks, where the seconds are written (Ruler).</summary>
         public float BandY => Pad + (HasTop ? 52f : 14f);
 
-        /// <summary>The canvas width: 760 units, but the compact model is narrower.</summary>
-        public float CanvasWidth => Model == DeltaModel.Compact ? 380f : Width;
+        /// <summary>The demo's sizes of the two cards.</summary>
+        public const float CardWidth = 440f, CardWideWidth = 694f;
+
+        /// <summary>The canvas width: 760 units, but the compact model and the cards are narrower.</summary>
+        public float CanvasWidth
+        {
+            get
+            {
+                switch (Model)
+                {
+                    case DeltaModel.Compact: return 380f;
+                    case DeltaModel.Card: return CardWidth;
+                    case DeltaModel.CardWide: return CardWideWidth;
+                    default: return Width;
+                }
+            }
+        }
 
         // ---- Where each model puts its rows (canvas units; the painter draws at these) ----
 
@@ -153,6 +228,11 @@ namespace ForzaPaddock.Core.Delta
                         return MarkerNumber + (HasBottom ? 52f : 12f);
                     case DeltaModel.Compact:
                         return CompactBar + 8f + (HasTop ? 24f : 0f) + (showEstimate ? 24f : 0f) + 6f;
+                    // The demo's heights; the card gives the estimated lap a row of its own, the wide one has room for it at the top.
+                    case DeltaModel.Card:
+                        return 123f + (CardTwoRows ? CardSecondRow : 0f) + (cardEstimate ? 28f : 0f);
+                    case DeltaModel.CardWide:
+                        return 118f + (CardTwoRows ? CardWideSecondRow : 0f);
                     default:
                         return BandY + (HasBottom ? 102f : 68f);
                 }
@@ -162,7 +242,77 @@ namespace ForzaPaddock.Core.Delta
         /// <summary>Height over width: the box keeps this shape (about 1 to 4.7 for the ruler with everything shown).</summary>
         public float Aspect => Height / CanvasWidth;
 
+        /// <summary>
+        /// The size of the bar's text as drawn, 1 for its own (the owner, 2026-12-20: "controlar o tamanho das letras ali na hora
+        /// de editar o layout"): the delta bar's own text size among the boxes' (<see cref="BoxLook.textSize"/> of
+        /// <see cref="BoxKind.Delta"/>), put here by the app before each picture. Never written to a file (the boxes' look
+        /// keeps it), and the bar's shape does not change with it.
+        /// </summary>
+        public float TextScale
+        {
+            get => _textScale ?? 1f;
+            set => _textScale = float.IsNaN(value) || float.IsInfinity(value) || value == 1f ? (float?)null
+                : Math.Max(BoxStyle.MinTextSize, Math.Min(BoxStyle.MaxTextSize, value));
+        }
+
+        private float? _textScale;
+
         public DeltaBarDesign Copy() => Json.Read<DeltaBarDesign>(Json.Write(this)) ?? new DeltaBarDesign();
+
+        // ---- The boxes' look ----
+
+        /// <summary>The boxes are cards, as far as the delta bar goes: their shared look, or the one given to this box.</summary>
+        public static bool FollowsCards(BoxStyle boxes) => boxes.ForBox(BoxKind.Delta).IsCards;
+
+        /// <summary>
+        /// The design to draw beside boxes of this style (the owner's wish of 2026-12-19 that the cards reach every box): while
+        /// they are cards, a bar whose model was never picked by hand is the card, in the player's own colours and options,
+        /// its frame filled and as opaque as theirs (until he changes the frame itself). Any other is this one. The result is
+        /// made for drawing: the kept design does not change, so the classic look brings his bar back.
+        /// </summary>
+        public DeltaBarDesign ForBoxes(BoxStyle? boxes)
+        {
+            if (boxes == null || modelPicked || !FollowsCards(boxes)) return this;
+            var card = Copy();
+            card.model = nameof(DeltaModel.Card);
+            if (SameFrame(cardBox, CardFrame()))
+            {
+                card.cardBox = CardFrame();
+                card.cardBox.fill = boxes.fill;
+                card.cardBox.opacity = boxes.BackgroundOf(BoxKind.Delta);
+                card.cardBox.boxOpacity = boxes.BoxOpacityOf(BoxKind.Delta);
+            }
+            card.Clean();
+            return card;
+        }
+
+        private static bool SameFrame(BoxStyle? one, BoxStyle? other)
+        {
+            if (one == null || other == null) return one == other;
+            var (a, b) = (one.Copy(), other.Copy());
+            a.Clean();
+            b.Clean();
+            return Json.Write(a, indent: false) == Json.Write(b, indent: false);
+        }
+
+        /// <summary>
+        /// Takes what the player changed on <paramref name="shown"/>, the card <see cref="ForBoxes"/> made of this design. Only
+        /// picking a model pins it: after any other change (a colour, the reference, the frame) the bar keeps following the
+        /// boxes, and the classic look brings back his model, with the change in it where that model has the same option.
+        /// </summary>
+        public void TakeEdit(DeltaBarDesign shown, BoxStyle boxes)
+        {
+            if (ReferenceEquals(shown, this)) return;
+            shown.Clean();
+            var made = ForBoxes(boxes);
+            var mine = shown.Copy();
+            mine.modelPicked = shown.modelPicked || shown.Model != made.Model;
+            if (!mine.modelPicked) mine.model = model;
+            // The frame is his only once he changes it, or with a card he picked: until then it goes on as the boxes'.
+            if (!(mine.modelPicked && mine.IsCard) && SameFrame(shown.cardBox, made.cardBox)) mine.cardBox = cardBox;
+            foreach (var field in typeof(DeltaBarDesign).GetFields(BindingFlags.Instance | BindingFlags.Public))
+                if (!field.IsLiteral && !field.IsInitOnly) field.SetValue(this, field.GetValue(mine));
+        }
 
         /// <summary>Puts every option back in its range (a hand-edited settings file can have anything).</summary>
         public void Clean()
@@ -173,6 +323,7 @@ namespace ForzaPaddock.Core.Delta
             outline = Parse(outline, DeltaOutline.Soft).ToString();
             font = Parse(font, DeltaFont.Regular).ToString();
             model = Parse(model, DeltaModel.Ruler).ToString();
+            typeface = BoxStyle.FontName(typeface) ?? "";
             var nearest = Ranges[0];
             foreach (var r in Ranges)
                 if (Math.Abs(r - range) < Math.Abs(nearest - range)) nearest = r;
@@ -185,7 +336,12 @@ namespace ForzaPaddock.Core.Delta
             scaleColour = Colour(scaleColour, fresh.scaleColour);
             textColour = Colour(textColour, fresh.textColour);
             accentColour = Colour(accentColour, fresh.accentColour);
-            Box.Clean();
+            (box ??= BoxStyle.Bare()).Clean();
+            (cardBox ??= CardFrame()).Clean();
+            // The model alone says card or ruler (A4 of the 2026-12-21 sweep): the "Estilo" row under Fundo is gone, so a frame
+            // saved with it (a card's frame on a ruler, a classic box on a card) goes back to its family's look.
+            box.look = nameof(BoxLookStyle.Classic);
+            cardBox.look = nameof(BoxLookStyle.Cards);
         }
 
         private static float Unit(float value, float fallback) => float.IsNaN(value) || float.IsInfinity(value) ? fallback : Math.Max(0f, Math.Min(1f, value));
@@ -241,10 +397,40 @@ namespace ForzaPaddock.Core.Delta
         public DeltaTop? EstimateFrom;
         /// <summary>The estimate is a lap; false for the finish of a sprint.</summary>
         public bool EstimateIsLap = true;
+        private DeltaState? _state;
+        private SectorGaps? _sectors;
+
+        /// <summary>
+        /// The one gap a card shows (2026-12-19): the upper reference's, the one the player chooses, or the session best's
+        /// when he chose none or there is none here yet. The cards' half of <see cref="DeltaMainRule"/>, the rule every other box
+        /// follows (the classic models' main gap is the session best's).
+        /// </summary>
+        public RefGap? Main => Top ?? Session;
+
+        /// <summary><see cref="Main"/> is the session best's.</summary>
+        public bool MainIsSession => Top == null && Session != null;
+
+        /// <summary>The sectors' gaps to <see cref="Main"/>'s reference; worked out the first time it is asked for (only one model shows them).</summary>
+        public SectorGaps Sectors
+        {
+            get => _sectors ?? (_sectors = _state == null ? new SectorGaps() : SectorGaps.Of(_state, MainIsSession ? DeltaTop.None : TopKind));
+            set => _sectors = value;
+        }
+
+        /// <summary>
+        /// The sectors a wide card shows. With its two references (2026-12-20) they are always the upper reference's, so while
+        /// it has no lap here they wait ("—", the car's sector still marked) beside its greyed row, rather than show the
+        /// session best's (<see cref="Sectors"/> takes <see cref="Main"/>'s) under the upper one's name.
+        /// </summary>
+        public SectorGaps SectorsFor(bool twoRows)
+        {
+            var sectors = Sectors;
+            return twoRows && Top == null ? new SectorGaps { Current = sectors.Current } : sectors;
+        }
 
         public static DeltaBarReading From(DeltaState s, DeltaTop top)
         {
-            var r = new DeltaBarReading { TopKind = top, Session = s.Session, Top = Pick(s, top) };
+            var r = new DeltaBarReading { TopKind = top, Session = s.Session, Top = Pick(s, top), _state = s };
             r.Estimate = EstimateOf(r, s);
             return r;
         }
@@ -298,16 +484,23 @@ namespace ForzaPaddock.Core.Delta
         }
     }
 
-    /// <summary>Numbers as the bar writes them.</summary>
+    /// <summary>
+    /// Numbers as every box writes them (2026-12-21 sweep, T16/T18, sugestão do agente): the one place for gaps, lap times,
+    /// clocks and the "no value yet" mark. The culture gives the decimal sign: the app passes its language's
+    /// (<c>T.Culture</c>), so Portuguese reads "1:23,456", "+0,433", "23,45 s" and English a dot; none = invariant.
+    /// </summary>
     public static class DeltaText
     {
+        /// <summary>The one mark for a number that has no value yet (an en dash), drawn in the slot's main colour.</summary>
+        public const string None = "–";
+
         /// <summary>
-        /// "−0.73", "+1.06", "0.00" (a true minus sign); "—" without a value. The culture gives the decimal
+        /// "−0.73", "+1.06", "0.00" (a true minus sign); <see cref="None"/> without a value. The culture gives the decimal
         /// sign (the app passes its language's, "−0,73" in Portuguese); none = invariant.
         /// </summary>
         public static string Gap(float? value, int decimals, IFormatProvider? culture = null)
         {
-            if (!value.HasValue || float.IsNaN(value.Value)) return "—";
+            if (!value.HasValue || float.IsNaN(value.Value)) return None;
             var text = Math.Abs(value.Value).ToString("F" + decimals, culture ?? CultureInfo.InvariantCulture);
             if (IsZero(value.Value, decimals)) return text;
             return (value.Value < 0f ? "−" : "+") + text;
@@ -316,8 +509,8 @@ namespace ForzaPaddock.Core.Delta
         /// <summary>The value rounds to zero at these decimals: drawn in the text colour.</summary>
         public static bool IsZero(float value, int decimals) => Math.Abs(value) < 0.5 * Math.Pow(10, -decimals);
 
-        /// <summary>"1:42.318".</summary>
-        public static string LapTime(float seconds)
+        /// <summary>"1:42.318" (rounded to the millisecond); "1:42,318" with the Portuguese culture.</summary>
+        public static string LapTime(float seconds, IFormatProvider? culture = null)
         {
             if (float.IsNaN(seconds) || seconds < 0f) seconds = 0f;
             var minutes = (int)(seconds / 60f);
@@ -327,8 +520,45 @@ namespace ForzaPaddock.Core.Delta
                 minutes++;
                 rest = 0f;
             }
-            return minutes.ToString(CultureInfo.InvariantCulture) + ":" + rest.ToString("00.000", CultureInfo.InvariantCulture);
+            return minutes.ToString(CultureInfo.InvariantCulture) + ":" + rest.ToString("00.000", culture ?? CultureInfo.InvariantCulture);
         }
+
+        /// <summary>
+        /// A running time as the boxes write it: "0:42.531", or "00:42.531" in the game's look (two-figure minutes), with
+        /// 1 to 3 decimals (the Times option). Rounded to the whole millisecond first (a lap of 171.532 s is held as
+        /// 171.53199… in a float, and must not lose that millisecond), then cut to <paramref name="decimals"/> like a
+        /// running clock. The culture gives the decimal sign ("0:42,531" in Portuguese).
+        /// </summary>
+        public static string Clock(float seconds, int decimals, IFormatProvider? culture = null, bool twoFigureMinutes = false)
+        {
+            decimals = Math.Max(BoxOptions.MinDecimals, Math.Min(BoxOptions.MaxDecimals, decimals));
+            if (float.IsNaN(seconds) || seconds < 0f) seconds = 0f;
+            // About 27 hours at most, so the milliseconds always fit.
+            seconds = Math.Min(seconds, 99999f);
+            var unit = decimals == 1 ? 10L : decimals == 2 ? 100L : 1000L;
+            var ms = (long)Math.Round(seconds * 1000.0, MidpointRounding.AwayFromZero);
+            var ticks = ms / (1000L / unit);
+            var minutes = ticks / (60L * unit);
+            var rest = ticks - minutes * 60L * unit;
+            return minutes.ToString(twoFigureMinutes ? "00" : "0", CultureInfo.InvariantCulture) + ":" +
+                   (rest / unit).ToString("00", CultureInfo.InvariantCulture) + DecimalSign(culture) +
+                   (rest % unit).ToString(decimals == 1 ? "0" : decimals == 2 ? "00" : "000", CultureInfo.InvariantCulture);
+        }
+
+        /// <summary>A time that does not exist yet: "-:--.---", or the game's "--:--.---" (the culture's decimal sign).</summary>
+        public static string Dashes(int decimals, IFormatProvider? culture = null, bool twoFigureMinutes = false)
+        {
+            decimals = Math.Max(BoxOptions.MinDecimals, Math.Min(BoxOptions.MaxDecimals, decimals));
+            return (twoFigureMinutes ? "--:--" : "-:--") + DecimalSign(culture) + new string('-', decimals);
+        }
+
+        /// <summary>Plain seconds with the culture's decimal sign: "23.45" / "23,45" (the caller adds " s").</summary>
+        public static string Seconds(float seconds, int decimals, IFormatProvider? culture = null) =>
+            (float.IsNaN(seconds) ? 0f : seconds).ToString("F" + Math.Max(0, decimals), culture ?? CultureInfo.InvariantCulture);
+
+        /// <summary>The culture's decimal sign: "." invariant and English, "," in Portuguese.</summary>
+        public static string DecimalSign(IFormatProvider? culture) =>
+            NumberFormatInfo.GetInstance(culture ?? CultureInfo.InvariantCulture).NumberDecimalSeparator;
 
         /// <summary>A scale mark: "−2", "−0.5", "0", "+1" (the culture as in <see cref="Gap"/>).</summary>
         public static string Mark(float value, IFormatProvider? culture = null)
@@ -351,10 +581,33 @@ namespace ForzaPaddock.Core.Delta
         public static DeltaBarReading At(double t, DeltaTop top, bool firstLap = false)
         {
             var p = (float)(((t % Lap) + Lap) % Lap / Lap);
-            var session = SessionGap(p);
-            var upper = top == DeltaTop.None ? null : new RefGap { Delta = session + (SessionTime - TimeOf(top)) * p + 0.4f * (top == DeltaTop.Previous ? -1f : 1f) * (float)Math.Sin(Math.PI * p * 3), Time = TimeOf(top), IsLap = true };
-            return DeltaBarReading.Of(top, upper, firstLap ? null : new RefGap { Delta = session, Time = SessionTime, IsLap = true });
+            var upper = top == DeltaTop.None ? null : new RefGap { Delta = UpperGap(p, top), Time = TimeOf(top), IsLap = true };
+            var r = DeltaBarReading.Of(top, upper, firstLap ? null : new RefGap { Delta = SessionGap(p), Time = SessionTime, IsLap = true });
+            r.Sectors = Sectors(p, q => top == DeltaTop.None ? SessionGap(q) : UpperGap(q, top));
+            return r;
         }
+
+        /// <summary>
+        /// The made-up lap's sectors: the whole last lap's at the start of the next, then each one's gap once it is done and the
+        /// last lap's (the same made-up lap), held, until then.
+        /// </summary>
+        private static SectorGaps Sectors(float p, Func<float, float> gap)
+        {
+            var finished = p < Held;
+            var sectors = new SectorGaps { Finished = finished, Current = finished ? -1 : Math.Min(SectorState.Count - 1, (int)(p * SectorState.Count)) };
+            for (var k = 0; k < SectorState.Count; k++)
+            {
+                sectors.Gaps[k] = gap((k + 1f) / SectorState.Count) - gap((float)k / SectorState.Count);
+                sectors.Held[k] = !finished && k >= sectors.Current;
+            }
+            return sectors;
+        }
+
+        /// <summary>The share of the made-up lap that still shows the last one's sectors.</summary>
+        public const float Held = 0.06f;
+
+        private static float UpperGap(float p, DeltaTop top) =>
+            SessionGap(p) + (SessionTime - TimeOf(top)) * p + 0.4f * (top == DeltaTop.Previous ? -1f : 1f) * (float)Math.Sin(Math.PI * p * 3);
 
         /// <summary>A still moment, for pictures that must be the same every time.</summary>
         public static DeltaBarReading Still(DeltaTop top) => At(Lap * 0.62, top);

@@ -60,6 +60,30 @@ namespace ForzaPaddock.Core.Telemetry
         public float Cut(int k) => RouteLength * k / Count;
     }
 
+    /// <summary>
+    /// The sectors of the lap that just ended and the references it ran against (2026-12-19, the delta's wide card): kept
+    /// apart, as by the next lap this one may be the reference itself.
+    /// </summary>
+    public sealed class FinishedSectors
+    {
+        public float RouteLength;
+        public float?[] Times = new float?[SectorState.Count];
+        public LapReference? CarBest, AnyCar, Session, Previous, Imported;
+
+        /// <param name="kind">The reference; <see cref="Delta.DeltaTop.None"/> for the session best.</param>
+        public LapReference? SourceOf(Delta.DeltaTop kind)
+        {
+            switch (kind)
+            {
+                case Delta.DeltaTop.CarBest: return CarBest;
+                case Delta.DeltaTop.AnyCar: return AnyCar;
+                case Delta.DeltaTop.Previous: return Previous;
+                case Delta.DeltaTop.Imported: return Imported;
+                default: return Session;
+            }
+        }
+    }
+
     /// <summary>The sector times of one route for one car this session (in memory only).</summary>
     internal sealed class SectorRecord
     {

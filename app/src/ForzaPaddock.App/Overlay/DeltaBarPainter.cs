@@ -20,7 +20,7 @@ namespace ForzaPaddock.App.Overlay
     /// little at 60 a second. Text is drawn as outlines (paths), so the dark outline and the glow work on
     /// the overlay's transparent picture.
     /// </remarks>
-    internal static class DeltaBarPainter
+    internal static partial class DeltaBarPainter
     {
         private static readonly FontFamily RegularNumbers = Family("Bahnschrift SemiBold", "Bahnschrift", "Segoe UI Semibold");
         private static readonly FontFamily RegularLabels = Family("Bahnschrift SemiLight", "Bahnschrift Light", "Bahnschrift", "Segoe UI");
@@ -54,6 +54,24 @@ namespace ForzaPaddock.App.Overlay
         /// </summary>
         public const float SmallTextScale = 0.62f;
 
+        /// <summary>
+        /// The small texts (names, titles, the ruler's seconds, the cards' labels: under 12 units) are never drawn under this many
+        /// pixels (2026-12-21 sweep, T13, sugestão do agente: at the default size on a 1080p screen they were about 8 px). They
+        /// grow in the drawing's units as the bar gets smaller, up to <see cref="MaxLabelGrowth"/> times their size; past that
+        /// they are left out rather than drawn too small. The text-size option (A−/A+) still sets them above it.
+        /// </summary>
+        public const float MinLabelPx = 10f;
+
+        /// <summary>How much the small texts may grow over their design to stay at <see cref="MinLabelPx"/>: more would crowd the rows.</summary>
+        public const float MaxLabelGrowth = 1.3f;
+
+        /// <summary>The design's biggest small text, the one the hiding is judged by.</summary>
+        private const float LabelUnits = 10.5f;
+
+        /// <summary>The small texts are left out at this scale of the drawing: too small to read even grown.</summary>
+        public static bool DropsSmallText(DeltaBarDesign d, float scale) =>
+            scale < SmallTextScale || MinLabelPx / scale > LabelUnits * Math.Max(1f, d.TextScale) * MaxLabelGrowth;
+
         /// <summary>The narrowest box for a design, in pixels: half its width (the Compacta is half as wide as the others).</summary>
         public static int MinWidth(DeltaBarDesign d) => (int)Math.Ceiling(d.CanvasWidth * MinScale);
 
@@ -79,12 +97,17 @@ namespace ForzaPaddock.App.Overlay
             // Kept only on whole pixels with no transform: anything else would blur the kept picture.
             var keep = KeepStill && g.Transform.IsIdentity && area.Left == (float)Math.Floor(area.Left) && area.Top == (float)Math.Floor(area.Top);
             // Half a pixel of slack on the height: a box's height is its width times the shape, rounded.
-            var small = dropSmallText && Math.Min(area.Width / width, (area.Height + 0.5f) / d.Height) < SmallTextScale;
+            var small = dropSmallText && DropsSmallText(d, Math.Min(area.Width / width, (area.Height + 0.5f) / d.Height));
             // With a background picture (2026-12-14) the box is drawn here at every picture, with the picture's frame of the
             // moment, and the kept layer goes over it without the box: the layer stays kept while an animation moves.
             var box = d.Box.ForBox(BoxKind.Delta);
             var pictured = box.Picture != null;
-            if (pictured)
+            // A card's frame (2026-12-19) is laid on whole pixels, outside the drawing's scale.
+            if (d.IsCard)
+            {
+                if (pictured || !keep) PaintFrame(g, area, d, box, offsetX, offsetY, scale);
+            }
+            else if (pictured)
             {
                 var boxState = g.Save();
                 g.SmoothingMode = SmoothingMode.AntiAlias;
@@ -100,7 +123,7 @@ namespace ForzaPaddock.App.Overlay
             g.PixelOffsetMode = PixelOffsetMode.HighQuality;
             g.TranslateTransform(area.Left + offsetX, area.Top + offsetY);
             g.ScaleTransform(scale, scale);
-            new Canvas(g, d, r, time, keep ? Layer.Moving : Layer.All, small) { BoxDrawn = pictured }.Draw();
+            new Canvas(g, d, r, time, keep ? Layer.Moving : Layer.All, small) { BoxDrawn = pictured || d.IsCard, Pixels = scale }.Draw();
             g.Restore(state);
         }
 
@@ -136,9 +159,10 @@ namespace ForzaPaddock.App.Overlay
                     sg.SmoothingMode = SmoothingMode.AntiAlias;
                     sg.PixelOffsetMode = PixelOffsetMode.HighQuality;
                     sg.TextRenderingHint = g.TextRenderingHint;
+                    if (d.IsCard && !boxDrawn) PaintFrame(sg, new RectangleF(0f, 0f, w, h), d, d.Box.ForBox(BoxKind.Delta), offsetX, offsetY, scale);
                     sg.TranslateTransform(offsetX, offsetY);
                     sg.ScaleTransform(scale, scale);
-                    new Canvas(sg, d, r, time, Layer.Still, small) { BoxDrawn = boxDrawn }.Draw();
+                    new Canvas(sg, d, r, time, Layer.Still, small) { BoxDrawn = boxDrawn || d.IsCard, Pixels = scale }.Draw();
                 }
                 still.Key = key;
             }
@@ -157,10 +181,15 @@ namespace ForzaPaddock.App.Overlay
             _boxFields = _boxFields ?? typeof(ForzaPaddock.Core.Presets.BoxStyle).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
             var key = new System.Text.StringBuilder(256);
             foreach (var f in _designFields) key.Append(f.GetValue(d)).Append('|');
+            // Its text size (2026-12-20): not a field of the design.
+            key.Append(d.TextScale.ToString("R", System.Globalization.CultureInfo.InvariantCulture)).Append('|');
             var box = d.Box;
             if (box != null) foreach (var f in _boxFields) key.Append(f.GetValue(box)).Append('|');
             key.Append(r.TopKind).Append('|').Append(r.Top != null).Append(r.Top?.IsLap).Append(r.Top?.Time).Append(r.Top?.Source?.Driver).Append('|')
                .Append(r.Session != null).Append(r.Session?.Time).Append('|').Append(r.EstimateIsLap).Append(r.EstimateFrom);
+            // The cards' still parts: what the one reference is, the window's accent, and the sector the car is in.
+            if (d.IsCard) key.Append('|').Append(r.Session?.IsLap).Append(BoxPainter.CardAccent.ToArgb());
+            if (d.Model == DeltaModel.CardWide) key.Append('|').Append(r.Sectors.Current).Append(r.Sectors.Finished);
             return key.ToString();
         }
 
@@ -238,12 +267,12 @@ namespace ForzaPaddock.App.Overlay
             return FontFamily.GenericSansSerif;
         }
 
-        private static Font FontOf(FontFamily family, float px)
+        private static Font FontOf(FontFamily family, float px, FontStyle style = FontStyle.Regular)
         {
-            var key = family.Name + "|" + px;
+            var key = family.Name + "|" + px + (style == FontStyle.Regular ? "" : "|" + style);
             if (!Fonts.TryGetValue(key, out var f))
             {
-                f = new Font(family, px, FontStyle.Regular, GraphicsUnit.Pixel);
+                f = new Font(family, px, style, GraphicsUnit.Pixel);
                 Fonts[key] = f;
             }
             return f;
@@ -268,7 +297,7 @@ namespace ForzaPaddock.App.Overlay
             public Color Colour;
         }
 
-        private sealed class Canvas
+        private sealed partial class Canvas
         {
             private static readonly float[] Lengths = { 7f, 10f, 14f };
             private static readonly float[] Widths = { 1.3f, 1.5f, 1.8f };
@@ -282,6 +311,12 @@ namespace ForzaPaddock.App.Overlay
             private readonly Color _faster, _slower, _scale, _text, _accent;
             private readonly DeltaOutline _outline;
             private readonly FontFamily _numbers, _labels;
+            /// <summary>
+            /// The player's typeface (<see cref="DeltaBarDesign.typeface"/>), or null for the bar's own: it takes the place of
+            /// both Bahnschrifts, or, the dot matrix, of the numbers' alone where they are tall enough for dots.
+            /// </summary>
+            private readonly FontFamily? _own;
+            private readonly bool _dots;
             /// <summary>The ruler's ends, its middle (zero) and the canvas width: each model sets them.</summary>
             private float X0 = 70f, X1 = 690f;
             private readonly float _w;
@@ -305,7 +340,30 @@ namespace ForzaPaddock.App.Overlay
                 var condensed = d.Font == DeltaFont.Condensed;
                 _numbers = condensed ? CondensedNumbers : RegularNumbers;
                 _labels = condensed ? CondensedLabels : RegularLabels;
+                // The cards keep their own typefaces.
+                _own = d.IsCard ? null : BoxFonts.Family(d.typeface);
+                _dots = _own != null && DotFace.Is(_own);
+                if (_own != null && !_dots) _numbers = _labels = _own;
                 _w = d.CanvasWidth;
+            }
+
+            /// <summary>
+            /// The numbers' face at a size: the dot matrix the player chose from <see cref="OwnDotsFrom"/> pixels of figure up (as
+            /// on the boxes), the bar's own under it, where its dots would melt.
+            /// </summary>
+            private FontFamily Numbers(float size) => _dots && size * CapOf(RegularNumbers) * Pixels >= OwnDotsFrom ? _own! : _numbers;
+
+            /// <summary>The smallest figures drawn in the dot matrix the player chose, in pixels of their height (the boxes' rule).</summary>
+            private const float OwnDotsFrom = 11f;
+
+            /// <summary>
+            /// The player's typeface is drawn with its figures as tall as Bahnschrift's at the same size, so every row keeps its
+            /// height and place whatever the face; its widths are measured where they matter. The bar's own faces: 1.
+            /// </summary>
+            private float Norm(FontFamily family)
+            {
+                if (_own == null || !ReferenceEquals(family, _own)) return 1f;
+                return Math.Max(0.7f, Math.Min(1.45f, CapOf(RegularNumbers) / CapOf(family)));
             }
 
             private float Range => _d.range;
@@ -342,6 +400,12 @@ namespace ForzaPaddock.App.Overlay
                         break;
                     case DeltaModel.Compact:
                         DrawCompact();
+                        break;
+                    case DeltaModel.Card:
+                        DrawCard();
+                        break;
+                    case DeltaModel.CardWide:
+                        DrawCardWide();
                         break;
                     default:
                         DrawRuler();
@@ -397,7 +461,7 @@ namespace ForzaPaddock.App.Overlay
                     if (Moving) Number(s, session ? 26f : 22f, s.Y - 24f);
                     if (!_d.showNames || !Still) continue;
                     var right = X0 - 18f;
-                    Text(name, _labels, 10.5f, right, s.Y - 15f, Align.Right, WithAlpha(_text, 0.86f), 0.12f);
+                    Text(Cut(name, _labels, 10.5f, 0.12f, right - 8f), _labels, 10.5f, right, s.Y - 15f, Align.Right, WithAlpha(_text, 0.86f), 0.12f);
                     Value(s.Gap, right, s.Y + 2f, Align.Right);
                 }
                 var last = _d.SessionSpine;
@@ -439,7 +503,7 @@ namespace ForzaPaddock.App.Overlay
                 var fromTop = _r.Session == null && _r.Top != null;
                 var s = new Side { Y = _d.CompactBar + 5f, Dir = -1, Gap = main };
                 s.Colour = ColourOf(main);
-                if (Moving) Text(DeltaText.Gap(main?.Delta, _d.decimals, T.Culture), _numbers, 40f, Mid, _d.CompactNumber, Align.Centre, s.Colour, 0f, glow: main != null);
+                if (Moving) Text(DeltaText.Gap(main?.Delta, _d.decimals, T.Culture), Numbers(40f), 40f, Mid, _d.CompactNumber, Align.Centre, s.Colour, 0f, glow: main != null, backed: main != null);
                 FillBar(s, 5f, marks: false);
                 var y = _d.CompactBar + 8f;
                 var label = WithAlpha(_text, 0.86f);
@@ -448,14 +512,16 @@ namespace ForzaPaddock.App.Overlay
                     y += 18f;
                     var other = fromTop ? _r.Session : _r.Top;
                     var name = fromTop ? T.Get("deltabar.ref.Session") : TopName();
-                    if (Still) Text(name, _labels, 10.5f, X0, y, Align.Left, label, 0.12f);
+                    // The name has the room the number on its right leaves (measured: any typeface, any name).
+                    var number = other == null ? Advance(T.Get("deltabar.none"), _labels, 10f, 0.12f) : Advance("−0.000", Numbers(16f), 16f, 0f);
+                    if (Still) Text(Cut(name, _labels, 10.5f, 0.12f, X1 - number - 12f - X0), _labels, 10.5f, X0, y, Align.Left, label, 0.12f);
                     if (other == null)
                     {
                         if (Still) Text(T.Get("deltabar.none"), _labels, 10f, X1, y, Align.Right, WithAlpha(_text, 0.55f), 0.12f);
                     }
                     else if (Moving)
                     {
-                        Text(DeltaText.Gap(other.Delta, _d.decimals, T.Culture), _numbers, 16f, X1, y + 1f, Align.Right, ColourOf(other), 0f);
+                        Text(DeltaText.Gap(other.Delta, _d.decimals, T.Culture), Numbers(16f), 16f, X1, y + 1f, Align.Right, ColourOf(other), 0f, backed: true);
                     }
                     y += 6f;
                 }
@@ -463,8 +529,8 @@ namespace ForzaPaddock.App.Overlay
                 {
                     y += 18f;
                     var title = T.Get(_r.EstimateIsLap ? "deltabar.estimate" : "deltabar.estimateFinish");
-                    if (Still) Text(title, _labels, 10.5f, X0, y, Align.Left, label, 0.12f);
-                    if (Moving) Text(_r.Estimate.HasValue ? DeltaText.LapTime(_r.Estimate.Value) : "—", _numbers, 16f, X1, y + 1f, Align.Right, _accent, 0f);
+                    if (Still) Text(Cut(title, _labels, 10.5f, 0.12f, X1 - Advance("0:00.000", Numbers(16f), 16f, 0f) - 12f - X0), _labels, 10.5f, X0, y, Align.Left, label, 0.12f);
+                    if (Moving) Text(_r.Estimate.HasValue ? DeltaText.LapTime(_r.Estimate.Value, T.Culture) : DeltaText.Dashes(3, T.Culture), Numbers(16f), 16f, X1, y + 1f, Align.Right, _accent, 0f);
                 }
             }
 
@@ -480,18 +546,24 @@ namespace ForzaPaddock.App.Overlay
             {
                 var title = T.Get(_r.EstimateIsLap ? "deltabar.estimate" : "deltabar.estimateFinish");
                 if (_r.EstimateFrom.HasValue) title += "  ·  " + T.Get("deltabar.from." + _r.EstimateFrom.Value);
-                var value = _r.Estimate.HasValue ? DeltaText.LapTime(_r.Estimate.Value) : "—";
+                var value = _r.Estimate.HasValue ? DeltaText.LapTime(_r.Estimate.Value, T.Culture) : DeltaText.Dashes(3, T.Culture);
                 var titleWidth = Advance(title, _labels, 10.5f, 0.12f);
                 // On a bar too small for its title, the time alone, centred.
                 if (_small)
                 {
-                    Text(value, _numbers, 19f, x, baseline + 1f, Align.Centre, _accent, 0f);
+                    Text(value, Numbers(19f), 19f, x, baseline + 1f, Align.Centre, _accent, 0f);
                     return;
                 }
-                var valueWidth = Advance(value, _numbers, 19f, 0f);
+                var valueWidth = Advance(value, Numbers(19f), 19f, 0f);
+                if (titleWidth + 10f + valueWidth > _w - 16f)
+                {
+                    // A wide typeface: the title gives way.
+                    title = Cut(title, _labels, 10.5f, 0.12f, _w - 26f - valueWidth);
+                    titleWidth = Advance(title, _labels, 10.5f, 0.12f);
+                }
                 var left = x - (titleWidth + 10f + valueWidth) / 2f;
                 Text(title, _labels, 10.5f, left, baseline, Align.Left, WithAlpha(_text, 0.86f), 0.12f);
-                Text(value, _numbers, 19f, left + titleWidth + 10f, baseline + 1f, Align.Left, _accent, 0f);
+                Text(value, Numbers(19f), 19f, left + titleWidth + 10f, baseline + 1f, Align.Left, _accent, 0f);
             }
 
             /// <summary>The upper reference as a small triangle over the session's ruler, its number above it.</summary>
@@ -512,9 +584,9 @@ namespace ForzaPaddock.App.Overlay
                 }
                 if (Math.Abs(gap.Delta) > Range) Chevrons(Math.Sign(gap.Delta), top + 5.5f, colour);
                 var text = DeltaText.Gap(gap.Delta, _d.decimals, T.Culture);
-                var width = Advance(text, _numbers, 18f, 0f);
+                var width = Advance(text, Numbers(18f), 18f, 0f);
                 var nx = Math.Max(8f + width / 2f, Math.Min(_w - 8f - width / 2f, x));
-                Text(text, _numbers, 18f, nx, top - 4f, Align.Centre, colour, 0f);
+                Text(text, Numbers(18f), 18f, nx, top - 4f, Align.Centre, colour, 0f);
             }
 
             /// <summary>A solid bar from zero toward the delta, over a faint track; <paramref name="height"/> tall above the side's line.</summary>
@@ -731,7 +803,7 @@ namespace ForzaPaddock.App.Overlay
             private void Number(Side s, float size, float baseline)
             {
                 var text = DeltaText.Gap(s.Gap?.Delta, _d.decimals, T.Culture);
-                var width = Advance(text, _numbers, size, 0f);
+                var width = Advance(text, Numbers(size), size, 0f);
                 var tag = _d.Number == DeltaNumber.Tag;
                 var pad = tag ? 8f : 0f;
                 var head = s.Gap == null ? Mid : X(Math.Max(-Range, Math.Min(Range, s.Gap.Delta)));
@@ -743,34 +815,25 @@ namespace ForzaPaddock.App.Overlay
                     using (var fill = new SolidBrush(Color.FromArgb(190, 13, 15, 16))) _g.FillRectangle(fill, box);
                     using (var bar = new SolidBrush(s.Colour)) _g.FillRectangle(bar, box.X, box.Y, 2f, box.Height);
                 }
-                Text(text, _numbers, size, x, baseline, Align.Centre, s.Colour, 0f, glow: !tag && s.Gap != null, outlined: !tag);
+                Text(text, Numbers(size), size, x, baseline, Align.Centre, s.Colour, 0f, glow: !tag && s.Gap != null, outlined: !tag, backed: !tag && s.Gap != null);
             }
+
+            /// <summary>
+            /// The gaps get a faint dark plate behind them (2026-12-21 sweep, T5, sugestão do agente): the coral and the lime the
+            /// owner chose nearly vanished over a bright game banner with only the soft shadow. Only where nothing else gives them
+            /// contrast: no box (or a faint one) behind the bar, the soft shadow (his default; the dark outlines are enough, and
+            /// "Nenhum" is a choice for no backing at all), and the glowing number (the tag has its own plate).
+            /// </summary>
+            private bool Backed => !_d.IsCard && _outline == DeltaOutline.Soft && _d.Box.TextNeedsShadow && _d.Number == DeltaNumber.Glow;
 
             /// <summary>The bottom row: the session best's name and time on the left, the upper reference's on the right, the estimated lap in the middle.</summary>
             private void Bottom(float labelLine, float valueLine)
             {
                 var label = WithAlpha(_text, 0.86f);
-                if (_d.showNames && Still)
-                {
-                    var left = X0 - 6f;
-                    Marker(left + 3f, labelLine, down: _d.Model == DeltaModel.Ruler);
-                    Text(T.Get("deltabar.ref.Session"), _labels, 10.5f, left + 12f, labelLine, Align.Left, label, 0.12f);
-                    Value(_r.Session, left + 12f, valueLine, Align.Left);
-                    if (_d.HasTop)
-                    {
-                        var right = X1 + 6f;
-                        var name = TopName();
-                        // Marker and Fill show the upper reference as a triangle over the bar, not as ticks up.
-                        var asTriangle = _d.Model == DeltaModel.Marker || _d.Model == DeltaModel.Fill;
-                        if (!asTriangle) Marker(right - 3f, labelLine, down: false);
-                        else Triangle(right - 3f, labelLine);
-                        Text(name, _labels, 10.5f, right - 12f, labelLine, Align.Right, label, 0.12f);
-                        Value(_r.Top, right - 12f, valueLine, Align.Right);
-                    }
-                }
+                var title = "";
                 if (_d.showEstimate)
                 {
-                    var title = T.Get(_r.EstimateIsLap ? "deltabar.estimate" : "deltabar.estimateFinish");
+                    title = T.Get(_r.EstimateIsLap ? "deltabar.estimate" : "deltabar.estimateFinish");
                     if (_r.EstimateFrom.HasValue)
                     {
                         // Between the names, the estimate's source goes only where it fits: a long one ("your best
@@ -779,9 +842,46 @@ namespace ForzaPaddock.App.Overlay
                         var full = title + "  ·  " + T.Get("deltabar.from." + _r.EstimateFrom.Value);
                         if (!_d.showNames || FitsBetweenNames(full)) title = full;
                     }
+                    // A typeface wider than the bar's own can leave the title no room: it is cut, never run over the edges.
+                    title = Cut(title, _labels, 10.5f, 0.12f, _w - 16f);
                     if (Still) Text(title, _labels, 10.5f, Mid, labelLine, Align.Centre, label, 0.12f);
-                    if (Moving) Text(_r.Estimate.HasValue ? DeltaText.LapTime(_r.Estimate.Value) : "—", _numbers, 19f, Mid, valueLine + 1f, Align.Centre, _accent, 0f);
+                    if (Moving) Text(_r.Estimate.HasValue ? DeltaText.LapTime(_r.Estimate.Value, T.Culture) : DeltaText.Dashes(3, T.Culture), Numbers(19f), 19f, Mid, valueLine + 1f, Align.Centre, _accent, 0f);
                 }
+                if (_d.showNames && Still)
+                {
+                    // Each name has the room from its side to the estimated lap (or to the middle), measured: a wide typeface
+                    // or another player's long name is cut there rather than running into the middle.
+                    var middle = _d.showEstimate
+                        ? Math.Max(Advance(title, _labels, 10.5f, 0.12f), Advance("0:00.000", Numbers(19f), 19f, 0f)) / 2f + 14f
+                        : 7f;
+                    var left = X0 - 6f;
+                    Marker(left + 3f, labelLine, down: _d.Model == DeltaModel.Ruler);
+                    Text(Cut(T.Get("deltabar.ref.Session"), _labels, 10.5f, 0.12f, Mid - middle - left - 12f), _labels, 10.5f, left + 12f, labelLine, Align.Left, label, 0.12f);
+                    Value(_r.Session, left + 12f, valueLine, Align.Left);
+                    if (_d.HasTop)
+                    {
+                        var right = X1 + 6f;
+                        var name = Cut(TopName(), _labels, 10.5f, 0.12f, right - 12f - Mid - middle);
+                        // Marker and Fill show the upper reference as a triangle over the bar, not as ticks up.
+                        var asTriangle = _d.Model == DeltaModel.Marker || _d.Model == DeltaModel.Fill;
+                        if (!asTriangle) Marker(right - 3f, labelLine, down: false);
+                        else Triangle(right - 3f, labelLine);
+                        Text(name, _labels, 10.5f, right - 12f, labelLine, Align.Right, label, 0.12f);
+                        Value(_r.Top, right - 12f, valueLine, Align.Right);
+                    }
+                }
+            }
+
+            /// <summary>
+            /// A text cut to its room with an ellipsis, measured in its typeface (the player's can be far wider than Bahnschrift,
+            /// another player's name any length). One that fits is left as it is.
+            /// </summary>
+            private string Cut(string text, FontFamily family, float size, float tracking, float room)
+            {
+                room = Math.Max(30f, room);
+                if (Advance(text, family, size, tracking) <= room) return text;
+                while (text.Length > 1 && Advance(text + "…", family, size, tracking) > room) text = text.Substring(0, text.Length - 1).TrimEnd();
+                return text + "…";
             }
 
             /// <summary>A title centred on the bar clears the bottom row's names (as <see cref="Bottom"/> places them) by a small gap.</summary>
@@ -798,7 +898,7 @@ namespace ForzaPaddock.App.Overlay
             private void Value(RefGap? gap, float x, float baseline, Align align)
             {
                 if (gap == null) Text(T.Get("deltabar.none"), _labels, 10f, x, baseline, align, WithAlpha(_text, 0.55f), 0.12f);
-                else Text(DeltaText.LapTime(gap.Time), _numbers, 14f, x, baseline, align, _accent, 0f);
+                else Text(DeltaText.LapTime(gap.Time, T.Culture), Numbers(14f), 14f, x, baseline, align, _accent, 0f);
             }
 
             /// <summary>A tiny triangle beside the upper reference's name, like its marker over the bar.</summary>
@@ -824,16 +924,27 @@ namespace ForzaPaddock.App.Overlay
 
             private enum Align { Left, Centre, Right }
 
+            /// <summary>Texts under this size (in the design's units) are the small ones: names, titles, seconds and labels.</summary>
+            private const float SmallUnits = 12f;
+
             /// <summary>Text as outlines, with a little letter spacing for the small names (as in the reference).</summary>
+            /// <param name="backed">A gap: it takes the faint dark plate where <see cref="Backed"/> says so.</param>
             private void Text(string text, FontFamily family, float size, float x, float baseline, Align align, Color colour, float tracking,
-                              bool glow = false, bool outlined = true)
+                              bool glow = false, bool outlined = true, FontStyle style = FontStyle.Regular, bool backed = false)
             {
                 // The small names and the ruler's seconds (10 to 10.5 units; the numbers are 14 and up), on a bar too small to read them.
-                if (_small && size < 12f) return;
-                using (var path = TextPath(text, family, size, tracking, out var width))
+                if (_small && size < SmallUnits) return;
+                using (var path = TextPath(text, family, size, tracking, out var width, style))
                 {
                     var left = align == Align.Left ? x : align == Align.Right ? x - width : x - width / 2f;
                     using (var move = new Matrix(1f, 0f, 0f, 1f, left, baseline)) path.Transform(move);
+                    if (backed && Backed)
+                    {
+                        var b = path.GetBounds();
+                        var pad = Math.Max(2.5f, b.Height * 0.3f);
+                        using (var plate = new SolidBrush(Color.FromArgb(96, 6, 8, 10)))
+                            _g.FillRectangle(plate, b.X - pad * 1.3f, b.Y - pad, b.Width + pad * 2.6f, b.Height + pad * 2f);
+                    }
                     if (glow && _d.glow > 0.01f)
                     {
                         foreach (var (spread, alpha) in new[] { (9f, 0.08f), (4.5f, 0.16f) })
@@ -868,29 +979,42 @@ namespace ForzaPaddock.App.Overlay
                 }
             }
 
-            private float Advance(string text, FontFamily family, float size, float tracking) => Shape(text, family, size, tracking).width;
+            private float Advance(string text, FontFamily family, float size, float tracking, FontStyle style = FontStyle.Regular) => Shape(text, family, size, tracking, style).width;
 
             /// <summary>The text's outline from (0, baseline 0), and its advance width.</summary>
-            private GraphicsPath TextPath(string text, FontFamily family, float size, float tracking, out float width)
+            private GraphicsPath TextPath(string text, FontFamily family, float size, float tracking, out float width, FontStyle style)
             {
-                var known = Shape(text, family, size, tracking);
+                var known = Shape(text, family, size, tracking, style);
                 width = known.width;
                 return (GraphicsPath)known.path.Clone();
             }
 
+            /// <summary>The style asked for when the family has it, else the nearest it has (a font installed with only a bold, say).</summary>
+            private static FontStyle Available(FontFamily family, FontStyle style) =>
+                family.IsStyleAvailable(style) ? style : BoxFonts.StyleOf(family, (style & FontStyle.Bold) != 0) ?? style;
+
             /// <summary>A text's outline and width from the cache, made the first time.</summary>
-            private (GraphicsPath path, float width) Shape(string text, FontFamily family, float size, float tracking)
+            private (GraphicsPath path, float width) Shape(string text, FontFamily family, float size, float tracking, FontStyle style)
             {
-                var key = family.Name + "|" + size + "|" + tracking + "|" + text;
+                // The player's typeface at the height of the bar's own, in a style it has, times the bar's text size
+                // (2026-12-20, DeltaBarDesign.TextScale): every text of the bar is shaped and measured here, so all of it follows.
+                var norm = Norm(family);
+                var grown = size * norm * _d.TextScale;
+                // A small text never under MinLabelPx on the screen (2026-12-21 sweep, T13): it grows in the drawing's units as
+                // the bar gets smaller (Paint leaves it out before it would grow past MaxLabelGrowth).
+                if (size < SmallUnits && Pixels > 0.01f) grown = Math.Max(grown, Math.Min(size * MaxLabelGrowth * Math.Max(1f, _d.TextScale), MinLabelPx / Pixels) * norm);
+                size = grown;
+                style = Available(family, style);
+                var key = family.Name + (style == FontStyle.Regular ? "|" : "|" + style + "|") + size + "|" + tracking + "|" + text;
                 if (Shapes.TryGetValue(key, out var known)) return known;
-                var ascent = size * family.GetCellAscent(FontStyle.Regular) / family.GetEmHeight(FontStyle.Regular);
+                var ascent = size * family.GetCellAscent(style) / family.GetEmHeight(style);
                 var path = new GraphicsPath();
-                var font = FontOf(family, size);
+                var font = FontOf(family, size, style);
                 var format = StringFormat.GenericTypographic;
                 float width;
                 if (tracking <= 0f)
                 {
-                    path.AddString(text, family, (int)FontStyle.Regular, size, new PointF(0f, -ascent), format);
+                    DotFace.AddString(path, text, family, style, size, new PointF(0f, -ascent));
                     width = _g.MeasureString(text, font, PointF.Empty, format).Width;
                 }
                 else
@@ -900,7 +1024,7 @@ namespace ForzaPaddock.App.Overlay
                     foreach (var ch in text)
                     {
                         var s = ch.ToString();
-                        path.AddString(s, family, (int)FontStyle.Regular, size, new PointF(x, -ascent), format);
+                        path.AddString(s, family, (int)style, size, new PointF(x, -ascent), format);
                         x += (ch == ' ' ? size * 0.28f : _g.MeasureString(s, font, PointF.Empty, format).Width) + gap;
                     }
                     width = Math.Max(0f, x - gap);

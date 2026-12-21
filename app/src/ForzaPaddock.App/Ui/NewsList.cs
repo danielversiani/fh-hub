@@ -54,6 +54,8 @@ namespace ForzaPaddock.App.Ui
         }
 
         private static int Header => Theme.S(46);
+        /// <summary>The first list's header, right under the card's: without the air that parts one list from the next.</summary>
+        private static int FirstHeader => Theme.S(34);
         private static int RowHeight => Theme.S(32);
         private static int Gap => Theme.S(18);
 
@@ -74,12 +76,14 @@ namespace ForzaPaddock.App.Ui
             var h = 0;
             foreach (var s in Sources)
             {
-                if (h > 0) h += Gap;
-                h += Header + Shown(s) * RowHeight;
+                h += h > 0 ? Gap + Header : FirstHeader;
+                h += Shown(s) * RowHeight;
                 if (s.items.Count > Cap) h += RowHeight;
             }
             return h;
         }
+
+        protected override void OnPaintBackground(PaintEventArgs e) => CardGround.Paint(e.Graphics, this, e.ClipRectangle);
 
         protected override void OnMouseMove(MouseEventArgs e)
         {
@@ -133,31 +137,31 @@ namespace ForzaPaddock.App.Ui
         {
             var g = e.Graphics;
             Theme.Smooth(g);
-            using (var b = new SolidBrush(BackColor)) g.FillRectangle(b, ClientRectangle);
             _hits.Clear();
             var y = 0;
             foreach (var s in Sources)
             {
-                if (y > 0) y += Gap;
-                y = DrawSource(g, s, y);
+                var first = y == 0;
+                if (!first) y += Gap;
+                y = DrawSource(g, s, y, first ? FirstHeader : Header);
             }
             // The hover lost its object when the hits were rebuilt: find it again by place.
             if (_hover != null) _hover = _hits.FirstOrDefault(x => x.Bounds == _hover.Bounds);
         }
 
-        private int DrawSource(Graphics g, NewsSource s, int y)
+        private int DrawSource(Graphics g, NewsSource s, int y, int header)
         {
             var w = Width;
             // Header: the list's author, when it last changed, and a link to the original.
-            TextRenderer.DrawText(g, s.name, Theme.Display(16f), new Rectangle(0, y, w / 2, Header - Theme.S(10)), Theme.Text,
+            TextRenderer.DrawText(g, s.name, Theme.DisplayWindows(16f), new Rectangle(0, y, w / 2, header - Theme.S(10)), Theme.Text,
                                   TextFormatFlags.Bottom | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding | TextFormatFlags.SingleLine);
             var link = T.Get("news.openList") + " ↗";
             var linkFont = Theme.BodySemibold(8.75f);
             var linkSize = TextRenderer.MeasureText(link, linkFont, Size.Empty, TextFormatFlags.NoPadding);
-            var linkRect = new Rectangle(w - linkSize.Width, y + Header - Theme.S(10) - linkSize.Height, linkSize.Width, linkSize.Height);
+            var linkRect = new Rectangle(w - linkSize.Width, y + header - Theme.S(10) - linkSize.Height, linkSize.Width, linkSize.Height);
             var linkHit = new Hit { Bounds = Rectangle.Inflate(linkRect, Theme.S(4), Theme.S(4)), Url = s.url };
             _hits.Add(linkHit);
-            TextRenderer.DrawText(g, link, linkFont, linkRect, Same(linkHit) ? Theme.Text : Theme.Accent, TextFormatFlags.NoPadding);
+            TextRenderer.DrawText(g, link, linkFont, linkRect, Same(linkHit) ? Theme.Text : Theme.AccentText, TextFormatFlags.NoPadding);
             var changed = s.CheckedAt;
             if (changed.HasValue)
             {
@@ -166,7 +170,7 @@ namespace ForzaPaddock.App.Ui
                 var size = TextRenderer.MeasureText(text, font, Size.Empty, TextFormatFlags.NoPadding);
                 TextRenderer.DrawText(g, text, font, new Point(linkRect.Left - Theme.S(8) - size.Width, linkRect.Top + (linkRect.Height - size.Height) / 2), Theme.Muted, TextFormatFlags.NoPadding);
             }
-            y += Header;
+            y += header;
             using (var line = new Pen(Theme.BorderStrong, Math.Max(1f, Theme.K))) g.DrawLine(line, 0, y - 1, w, y - 1);
 
             var shown = Shown(s);
@@ -183,7 +187,7 @@ namespace ForzaPaddock.App.Ui
                 var hit = new Hit { Bounds = rect, Toggle = s.id };
                 _hits.Add(hit);
                 TextRenderer.DrawText(g, more + (open ? "  ▴" : "  ▾"), Theme.BodySemibold(8.75f), new Rectangle(Theme.S(8), y, w, RowHeight),
-                                      Same(hit) ? Theme.Text : Theme.Accent, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+                                      Same(hit) ? Theme.Text : Theme.AccentText, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
                 y += RowHeight;
             }
             return y;
@@ -193,14 +197,20 @@ namespace ForzaPaddock.App.Ui
         {
             var hit = new Hit { Bounds = r, Url = CarUrl(n.car), Row = true };
             _hits.Add(hit);
-            if (Same(hit))
-                using (var b = new SolidBrush(Theme.Surface2)) g.FillRectangle(b, r);
+            if (Same(hit)) Theme.Fill(g, new RectangleF(r.Left, r.Top + 1f, r.Width, r.Height - 3f), Theme.Corner + Theme.Sf(3), Theme.Surface2);
             using (var line = new Pen(Theme.Border, Math.Max(1f, Theme.K))) g.DrawLine(line, r.Left, r.Bottom - 1, r.Right, r.Bottom - 1);
 
             // Columns, left to right; the tuners only when there is room, the car takes the rest.
             var pad = Theme.S(8);
             int date = Theme.S(56), kind = Theme.S(118), cls = Theme.S(128), change = Theme.S(190), tuners = r.Width >= Theme.S(900) ? Theme.S(210) : 0;
-            var car = Math.Max(Theme.S(120), r.Width - pad * 2 - date - kind - cls - change - tuners);
+            var car = r.Width - pad * 2 - date - kind - cls - change - tuners;
+            if (car < Theme.S(150))
+            {
+                // A narrow window: the names of the tune and of the car give in together, so both end in "…" inside the card.
+                var both = Math.Max(Theme.S(80), car + change);
+                car = Math.Max(Theme.S(40), both * 45 / 100);
+                change = both - car;
+            }
             var x = r.Left + pad;
             var flags = TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding | TextFormatFlags.SingleLine;
 
@@ -280,7 +290,8 @@ namespace ForzaPaddock.App.Ui
             var w = Math.Min(room, size.Width + Theme.S(14));
             var h = Theme.S(20);
             var rect = new Rectangle(left.X, left.Y - h / 2, w, h);
-            Theme.Fill(g, rect, Theme.Corner, fill);
+            // Round as the demo's chips, at the size they had.
+            Theme.Fill(g, new RectangleF(rect.Left, rect.Top, rect.Width, rect.Height), Theme.Corner + Theme.Sf(1), fill);
             TextRenderer.DrawText(g, text, font, rect, ink, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding | TextFormatFlags.SingleLine);
             return rect;
         }
@@ -292,7 +303,7 @@ namespace ForzaPaddock.App.Ui
                 case NewsDirection.Up: return Theme.Ok;
                 case NewsDirection.Down: return Theme.Bad;
                 case NewsDirection.Changed: return Theme.Warn;
-                default: return Theme.Accent;
+                default: return Theme.AccentText;
             }
         }
 

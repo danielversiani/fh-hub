@@ -22,25 +22,32 @@ namespace ForzaPaddock.App.Overlay
     /// </summary>
     internal static partial class BoxPainter
     {
-        // FH Companion's "Classic circle" colours (its GMeterDesign defaults).
+        // FH Companion's "Classic circle" plate colours (its GMeterDesign defaults).
         private static readonly Color GBezel = Color.FromArgb(0x50, 0x5A, 0x66);
         private static readonly Color GGrid = Color.FromArgb(0x40, 0xFF, 0xFF, 0xFF);
-        private static readonly Color GTrail = Color.FromArgb(0x38, 0xBD, 0xF8);
-        private static readonly Color GEnvelope = Color.FromArgb(0xF5, 0x9E, 0x0B);
-        private static readonly Color GLow = Color.FromArgb(0x22, 0xC5, 0x5E);
-        private static readonly Color GHigh = Color.FromArgb(0xEF, 0x44, 0x44);
-        private static readonly Color GNear = Color.FromArgb(0xFF, 0xB0, 0x20);
-        private static readonly Color GLimit = Color.FromArgb(0xFF, 0x3B, 0x30);
         private static readonly Color GText = Color.FromArgb(0xF5, 0xF7, 0xFA);
         private static readonly Color GDim = Color.FromArgb(0x8B, 0x95, 0xA3);
-        // Halfway on the colour-by-G ramp: a straight green-red mix goes muddy brown in the middle.
-        private static readonly Color GMid = Color.FromArgb(0xFA, 0xCC, 0x15);
-        // The records' numbers: the envelope's amber, a touch lighter to read on the dark plate.
-        private static readonly Color GRecord = Color.FromArgb(0xFB, 0xB5, 0x3C);
+        // The meanings take the player's colours (2026-12-21; they were FH Companion's fixed blue, amber and green-to-red,
+        // which the colour-blind palette did not reach): the trail the "cold" colour, the records' area and the near-limit
+        // the warning, the ramp good-warning-bad (the warning halfway, so a green-red mix never goes muddy brown).
+        private static Color GTrail => Cold;
+        private static Color GEnvelope => Warn;
+        private static Color GLow => Good;
+        private static Color GMid => Warn;
+        private static Color GHigh => Bad;
+        private static Color GNear => Warn;
+        private static Color GLimit => Bad;
+        // The records' numbers: the records' area colour, a touch lighter to read on the dark plate.
+        private static Color GRecord => Blend(Warn, Color.White, 0.15f);
 
         /// <summary>The radar: the kept still layer, then what moves (limit glow, trail, dot, combined G).</summary>
         private static void GForce(Graphics g, Rectangle r, Frame f, BoxStyle style)
         {
+            if (_cards && Options.GForceLook != GForceLook.Minimal)
+            {
+                CardGForce(g, r, f, style);
+                return;
+            }
             var reading = f.GForce ?? GForceReading.None;
             var minimal = Options.GForceLook == GForceLook.Minimal;
             var felt = Options.gforceFelt;
@@ -65,6 +72,8 @@ namespace ForzaPaddock.App.Overlay
                 envelope ? "|e" + GForceEnvelopeHash(reading.Envelope).ToString(CultureInfo.InvariantCulture) : "|-",
                 peaks ? "|p" + GForceHundredths(reading.Right) + "," + GForceHundredths(reading.Left) + "," + GForceHundredths(reading.Accel) + "," + GForceHundredths(reading.Brake) : "|-",
                 style.Picture != null ? "|pic" : "|-",
+                // The records' colour is the player's warning colour (2026-12-21).
+                "|", Options.warnColour ?? "",
             });
             // With a background picture (2026-12-14) the plate is drawn here, with the picture's frame of the moment, and the
             // kept layer goes over it without one: the layer stays kept while an animation moves.
@@ -154,21 +163,23 @@ namespace ForzaPaddock.App.Overlay
             if (Options.gforceColourByG)
             {
                 var t = Math.Max(0f, Math.Min(1f, reading.Combined / scale));
-                colour = t < 0.5f ? Blend(GLow, GMid, t * 2f) : Blend(GMid, GHigh, (t - 0.5f) * 2f);
+                // In a card, the player's own colours (2026-12-19).
+                if (_cards) colour = t < 0.5f ? Blend(Good, Warn, t * 2f) : Blend(Warn, Bad, (t - 0.5f) * 2f);
+                else colour = t < 0.5f ? Blend(GLow, GMid, t * 2f) : Blend(GMid, GHigh, (t - 0.5f) * 2f);
             }
             else colour = Color.White;
             return nearness < 0.85f ? colour : Blend(colour, GForceLimitColour(nearness), Math.Min(1f, (nearness - 0.85f) / 0.1f));
         }
 
         /// <summary>The limit colour: amber up to 95% of the record, red at 100% or more, mixed between.</summary>
-        private static Color GForceLimitColour(float nearness) => Blend(GNear, GLimit, Math.Max(0f, Math.Min(1f, (nearness - 0.95f) / 0.05f)));
+        private static Color GForceLimitColour(float nearness) => Blend(_cards ? Warn : GNear, _cards ? Bad : GLimit, Math.Max(0f, Math.Min(1f, (nearness - 0.95f) / 0.05f)));
 
         /// <summary>Where the combined G's value ends and its unit's top sit, measured once for a size (the font metrics cost).</summary>
         private sealed class GForceNumber
         {
             public float Size;
             public string Separator = "";
-            /// <summary>The player's typeface it was measured in ("" for the app's own, 2026-12-15).</summary>
+            /// <summary>The typeface it was measured in: the player's, the cards' or the app's own.</summary>
             public string Font = "";
             public float Width, UnitWidth, Ascent, UnitAscent;
         }
@@ -183,10 +194,11 @@ namespace ForzaPaddock.App.Overlay
         private static void GForceCombined(Graphics g, PointF c, float size, float radius, string value, PointF dot, float dotRadius)
         {
             var font = Display(Math.Max(9f, size * 0.088f));
-            var unit = SpeedoPainter.FontFor(SpeedoFont.Condensed, Math.Max(7f, size * 0.05f), false);
+            var unit = SpeedoPainter.FontFor(SpeedoFont.Condensed, Math.Max(7f, size * 0.05f * TextScale), false);
             var separator = T.Culture.NumberFormat.NumberDecimalSeparator;
             var m = _gforceNumber;
-            var family = _ink?.Family != null ? _ink.FontName : "";
+            // The font really drawn: the app's own is another one in a card (2026-12-19).
+            var family = font.Name + "|" + font.Size.ToString("R", CultureInfo.InvariantCulture);
             if (m == null || m.Size != size || m.Separator != separator || m.Font != family)
             {
                 m = new GForceNumber
@@ -229,7 +241,14 @@ namespace ForzaPaddock.App.Overlay
         {
             var outer = size / 2f;
             var disc = GForceCircle(c, outer);
-            if (style.Fill == BoxFill.Box && style.Gradient != BoxGradient.Solid)
+            if (style.Fill == BoxFill.Box && style.IsCards)
+                using (var round = new GraphicsPath())
+                {
+                    // The card's face (2026-12-19) as a disc, at the box's opacity: the card's own colours, never the player's.
+                    round.AddEllipse(disc);
+                    BoxBackground.FillCard(g, round, disc, style.opacity * (minimal ? 0.62f : 1f), 1f);
+                }
+            else if (style.Fill == BoxFill.Box && style.Gradient != BoxGradient.Solid)
                 using (var round = new GraphicsPath())
                 {
                     // The gradient (2026-12-15), as the other boxes' background.
@@ -270,13 +289,14 @@ namespace ForzaPaddock.App.Overlay
             var step = GForceStep(scale);
             var line = Math.Max(1f, size * 0.004f);
             var grid = minimal ? Color.FromArgb(0x3A, 255, 255, 255) : GGrid;
-            var border = minimal && style.Fill == BoxFill.Box && style.border && style.borderWidth > 0f;
+            // A card (2026-12-19) has no border: its ring keeps the grid's colour.
+            var border = minimal && style.Fill == BoxFill.Box && !style.IsCards && style.border && style.borderWidth > 0f;
             if (_shadow)
                 // Over the game with a faint plate or none: a soft dark line under the solid ones, to read over a bright sky.
                 using (var under = new Pen(Color.FromArgb(45, 0, 0, 0), line + 2f))
                     GForceGrid(g, c, radius, scale, step, under, null, under);
             using (var solid = new Pen(grid, line))
-            using (var dotted = new Pen(Color.FromArgb(grid.A * 6 / 10, grid), line) { DashStyle = DashStyle.Dot })
+            using (var dotted = _cards ? DottedPen(Color.FromArgb(90, CardText), Math.Max(1.2f, size * 0.009f)) : new Pen(Color.FromArgb(grid.A * 6 / 10, grid), line) { DashStyle = DashStyle.Dot })
             using (var edge = border ? new Pen(SpeedoPainter.ColourOf(style.borderColour), Math.Max(line, style.borderWidth)) : null)
                 GForceGrid(g, c, radius, scale, step, solid, dotted, edge ?? solid);
             if (minimal) return;
@@ -327,7 +347,7 @@ namespace ForzaPaddock.App.Overlay
             if (size < 120f) return;
 
             // The scale, inside each ring along the upper right diagonal, from the outer ring inwards while they fit.
-            var scaleFont = SpeedoPainter.FontFor(SpeedoFont.Condensed, Math.Max(6.5f, size * 0.04f), false);
+            var scaleFont = SpeedoPainter.FontFor(SpeedoFont.Condensed, Math.Max(6.5f, size * 0.04f * TextScale), false);
             var last = RectangleF.Empty;
             var lastRing = float.MaxValue;
             var rings = GForceRings(scale, step);
@@ -347,7 +367,7 @@ namespace ForzaPaddock.App.Overlay
 
             // The direction names at the rim, each with this car's record beside it, on either side of its axis:
             // what the car does when the dot goes there, and the most it held doing it.
-            var labelFont = SpeedoPainter.FontFor(SpeedoFont.Condensed, Math.Max(6.5f, size * 0.05f), false);
+            var labelFont = SpeedoPainter.FontFor(SpeedoFont.Condensed, Math.Max(6.5f, size * 0.05f * TextScale), false);
             var lh = labelFont.Height;
             var gap = Math.Max(2f, radius * 0.06f);
             var inset = radius * 0.07f;

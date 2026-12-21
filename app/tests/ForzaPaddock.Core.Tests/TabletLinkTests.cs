@@ -297,8 +297,6 @@ public class TabletLinkTests
         return feel;
     }
 
-    private static readonly SlipSensitivity Medium = SlipSensitivity.Medium;
-
     private static (TabletDatagram datagram, TabletSendKind kind)? Step(TabletFeed feed, int code = 123456)
     {
         var bytes = new byte[TabletLink.Length];
@@ -313,7 +311,7 @@ public class TabletLinkTests
         var clock = new FakeClock();
         var feed = new TabletFeed(0xDEADBEEF, clock.Read);
         // Not started: nothing, whatever comes.
-        Assert.False(feed.OnPacket(Driving(), EngineOnly(), false, Medium));
+        Assert.False(feed.OnPacket(Driving(), EngineOnly(), false));
         Assert.Null(Step(feed));
         Assert.Equal(long.MaxValue, feed.NextDue);
 
@@ -325,7 +323,7 @@ public class TabletLinkTests
         Assert.Equal(123456u, hello.datagram.Code);
 
         clock.Now += 16;
-        Assert.True(feed.OnPacket(Driving(), EngineOnly(), false, Medium));
+        Assert.True(feed.OnPacket(Driving(), EngineOnly(), false));
         var rumble = Step(feed)!.Value;
         Assert.Equal(TabletSendKind.Levels, rumble.kind);
         Assert.Equal(2u, rumble.datagram.Sequence);
@@ -338,7 +336,7 @@ public class TabletLinkTests
 
         // The menus and pauses: no car, so zero now.
         clock.Now += 16;
-        Assert.True(feed.OnPacket(new Packet { IsRaceOn = false }, EngineOnly(), false, Medium));
+        Assert.True(feed.OnPacket(new Packet { IsRaceOn = false }, EngineOnly(), false));
         var stop = Step(feed)!.Value;
         Assert.Equal(TabletSendKind.ZeroNow, stop.kind);
         Assert.True(stop.datagram.ZeroNow);
@@ -352,7 +350,7 @@ public class TabletLinkTests
         var feed = new TabletFeed(7, clock.Read);
         feed.Start();
         Step(feed);
-        feed.OnPacket(Driving(), EngineOnly(), false, Medium);
+        feed.OnPacket(Driving(), EngineOnly(), false);
         Assert.Equal(TabletSendKind.Levels, Step(feed)!.Value.kind);
         var keepAlives = 0;
         // The game freezes: the keep-alive goes on for 2 s, then zero now.
@@ -384,7 +382,7 @@ public class TabletLinkTests
         Assert.Equal(new byte[] { 50, 50, 50, 50 }, new[] { test.datagram.LeftTrigger, test.datagram.RightTrigger, test.datagram.LeftGrip, test.datagram.RightGrip });
         // Packets during the test do not reach the tablet.
         clock.Now += 50;
-        Assert.False(feed.OnPacket(Driving(), EngineOnly(), false, Medium));
+        Assert.False(feed.OnPacket(Driving(), EngineOnly(), false));
         Assert.True(feed.Testing);
         clock.Now = Math.Max(clock.Now, feed.NextDue);
         Assert.Equal(TabletSendKind.KeepAlive, Step(feed)!.Value.kind);

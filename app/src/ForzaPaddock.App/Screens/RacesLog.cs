@@ -21,7 +21,7 @@ namespace ForzaPaddock.App.Screens
         public const string Prefix = "races-";
 
         public RacesLog(bool off)
-            : base(off, Prefix, "upcoming races box (ADR-0030): the screens read and what the app decided. Route ids and numbers only.")
+            : base(off, Prefix, "upcoming races box (ADR-0030): the screens read and what the app decided. Route ids, numbers and the races' season, time and weather only.")
         {
         }
     }

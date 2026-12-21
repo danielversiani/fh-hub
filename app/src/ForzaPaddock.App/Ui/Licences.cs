@@ -27,6 +27,8 @@ namespace ForzaPaddock.App.Ui
             if (!T.Portuguese) text.AppendLine(T.Get("about.thirdparty.language")).AppendLine();
             text.AppendLine(Read("ForzaPaddock.licenses.notices.md") ?? T.Get("about.licence.missing") + Environment.NewLine + NoticesUrl);
             Section(text, "three.js", "ForzaPaddock.licenses.three.txt");
+            Section(text, "SkiaSharp — LICENSE.txt", "ForzaPaddock.licenses.skiasharp.txt");
+            Section(text, "SkiaSharp — THIRD-PARTY-NOTICES.txt", "ForzaPaddock.licenses.skiasharp-notices.txt");
             Section(text, "Microsoft WebView2 SDK — LICENSE.txt", "ForzaPaddock.licenses.webview2.txt");
             Section(text, "Microsoft WebView2 SDK — NOTICE.txt", "ForzaPaddock.licenses.webview2-notice.txt");
             Section(text, "Barlow — SIL Open Font License 1.1", "ForzaPaddock.fonts.OFL.txt");
@@ -34,6 +36,10 @@ namespace ForzaPaddock.App.Ui
             Section(text, "Orbitron — SIL Open Font License 1.1", "ForzaPaddock.fonts.OFL-Orbitron.txt");
             Section(text, "Oswald — SIL Open Font License 1.1", "ForzaPaddock.fonts.OFL-Oswald.txt");
             Section(text, "Saira — SIL Open Font License 1.1", "ForzaPaddock.fonts.OFL-Saira.txt");
+            Section(text, "Big Shoulders Display — SIL Open Font License 1.1", "ForzaPaddock.fonts.OFL-BigShoulders.txt");
+            Section(text, "Doto — SIL Open Font License 1.1", "ForzaPaddock.fonts.OFL-Doto.txt");
+            Section(text, "Barlow Condensed — SIL Open Font License 1.1", "ForzaPaddock.fonts.OFL-BarlowCondensed.txt");
+            Section(text, "Space Mono — SIL Open Font License 1.1", "ForzaPaddock.fonts.OFL-SpaceMono.txt");
             return text.ToString();
         }
 
