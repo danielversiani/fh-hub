@@ -8,171 +8,22 @@ using ForzaPaddock.Core.Telemetry;
 
 namespace ForzaPaddock.App.Ui
 {
-    /// <summary>
-    /// Home: a notice when a newer version of the app is out, a card each for the overlays, the last
-    /// lap and the connection, then what changed in the reference lists (owner, 2026-11-28: the site's
-    /// updates as a list, instead of the live dashboard).
-    /// </summary>
-    internal sealed class HomePage : Page
-    {
-        private readonly MainForm _app;
-        private readonly Card _update = new Card(T.Get("update.eyebrow")) { Highlight = true };
-        private bool _updateShown = true;
-        private readonly Card _overlays = new Card(T.Get("home.overlays.eyebrow"));
-        private readonly TextBlock _overlayState = new TextBlock("", Theme.BodySemibold(9.25f), Theme.Muted);
-        private readonly PillButton _load;
-        private readonly Card _lap = new Card(T.Get("home.lap.eyebrow"));
-        private readonly Card _connection = new Card(T.Get("home.connection.eyebrow"));
-        private readonly TextBlock _connectionState = new TextBlock("", Theme.BodySemibold(9.25f), Theme.Muted);
-        private readonly Card _newsCard = new Card(T.Get("news.eyebrow"), T.Get("news.title"), T.Get("news.description"));
-        private readonly TextBlock _newsState = new TextBlock("", Theme.Body(8.75f), Theme.Muted);
-        private readonly NewsList _news = new NewsList();
-        private string? _lastLapFile;
-
-        public HomePage(MainForm app) : base(T.Get("page.home"))
-        {
-            _app = app;
-            Content.Add(_update);
-            _update.Add(new Row()).Add(new PillButton(T.Get("update.download"), PillKind.Primary, Theme.Glyph.Open, (s, e) => System.Diagnostics.Process.Start(Edition.DownloadUrl)));
-            var columns = Content.Add(new Columns());
-
-            _overlays.Add(_overlayState);
-            var row = _overlays.Add(new Row());
-            _load = row.Add(new PillButton(T.Get("button.load"), PillKind.Primary, Theme.Glyph.Play, (s, e) => _app.SetLoaded(!_app.Overlay.Loaded)));
-            row.Add(new PillButton(T.Get("home.adjust"), PillKind.Ghost, null, (s, e) => _app.Go("overlays")));
-            columns.Add(_overlays);
-
-            var lapRow = _lap.Add(new Row());
-            lapRow.Add(new PillButton(T.Get("button.analysisShort"), PillKind.Secondary, Theme.Glyph.Chart, (s, e) => _app.OpenAnalysis(_lastLapFile)));
-            columns.Add(_lap);
-
-            _connection.Add(_connectionState);
-            var connRow = _connection.Add(new Row());
-            connRow.Add(new PillButton(T.Get("home.connectionButton"), PillKind.Secondary, Theme.Glyph.Plug, (s, e) => _app.Go("connection")));
-            columns.Add(_connection);
-
-            _newsCard.Add(_newsState);
-            _newsCard.Add(_news);
-            Content.Add(_newsCard);
-
-            _app.Laps.Changed += () =>
-            {
-                if (IsHandleCreated) BeginInvoke(new Action(RefreshLap));
-            };
-            _app.News.Changed += () =>
-            {
-                if (IsHandleCreated) BeginInvoke(new Action(RefreshNews));
-            };
-            _app.Updates.Changed += () =>
-            {
-                if (IsHandleCreated) BeginInvoke(new Action(RefreshUpdate));
-            };
-            RefreshNews();
-            RefreshUpdate();
-        }
-
-        /// <summary>The notice shows only while a newer version is out.</summary>
-        private void RefreshUpdate()
-        {
-            var newer = _app.Updates.Newer;
-            if (newer != null)
-            {
-                var title = T.Format("update.title", newer);
-                if (_update.Title != title)
-                    _update.Refresh(title, T.Format(Edition.Collaborator ? "update.description.collab" : "update.description", Screens.UpdateStore.Current));
-            }
-            if (_updateShown == (newer != null)) return;
-            _updateShown = newer != null;
-            Content.Show(_update, _updateShown);
-            Sizing.Relayout(Content);
-        }
-
-        public override void Entered()
-        {
-            RefreshLap();
-            RefreshNews();
-            RefreshUpdate();
-            if (!_app.IsPreview) _app.News.RefreshIfOld(TimeSpan.FromHours(1));
-            Tick();
-        }
-
-        public override void Tick()
-        {
-            var f = _app.Live();
-            var preset = _app.Setup;
-            var count = preset.Boxes.Count(b => b.KindValue.HasValue);
-            if (_overlays.Title != preset.Name) _overlays.Refresh(preset.Name, T.Format("home.overlays.description", count));
-            var loaded = _app.Overlay.Loaded;
-            _overlayState.Text = _app.Overlay.Editing ? T.Get("home.overlays.editing") : loaded ? T.Get("home.overlays.loaded") : T.Get("home.overlays.unloaded");
-            _overlayState.ForeColor = loaded ? Theme.Accent : Theme.Muted;
-            _load.Set(loaded ? T.Get("button.unload") : T.Get("button.load"), loaded ? PillKind.Secondary : PillKind.Primary, loaded ? Theme.Glyph.Stop : Theme.Glyph.Play);
-
-            var title = T.Format("home.connection.title", _app.Settings.ListenPort);
-            if (_connection.Title != title) _connection.Refresh(title, T.Get("home.connection.description"));
-            _connectionState.Text = _app.Hub.Error != null ? T.Get("home.connection.busy")
-                : f.Fresh ? T.Format("home.connection.receiving", f.PacketsPerSecond) : T.Get("home.connection.waiting");
-            _connectionState.ForeColor = _app.Hub.Error != null ? Theme.Bad : f.Fresh ? Theme.Ok : Theme.Muted;
-        }
-
-        private void RefreshNews()
-        {
-            var feed = _app.News.Feed;
-            var busy = _app.News.Busy;
-            string state;
-            if (feed == null) state = busy ? T.Get("news.loading") : T.Get("news.none");
-            else if (!feed.sources.Any(s => s.items.Count > 0)) state = T.Get("news.empty");
-            else
-            {
-                var built = feed.GeneratedAt;
-                state = built.HasValue ? T.Format("news.built", built.Value.ToLocalTime().ToString("d MMM, HH:mm", T.Culture)) : "";
-                if (busy) state += (state.Length > 0 ? "  ·  " : "") + T.Get("news.refreshing");
-            }
-            if (_newsState.Text != state) _newsState.Text = state;
-            _news.Show(feed);
-            Sizing.Relayout(Content);
-        }
-
-        /// <summary>Every long list of the updates opened, as clicks on "show all" do (used by --preview).</summary>
-        internal void OpenAllNews()
-        {
-            foreach (var id in _news.LongLists) _news.Toggle(id);
-        }
-
-        /// <summary>The heights that must agree once a list opened: page, its scroll range, the card and the list.</summary>
-        internal string NewsHeights() =>
-            "content " + Content.Height + ", scroll range " + AutoScrollMinSize.Height + ", card " + _newsCard.Height + " (needs " + _newsCard.HeightFor(_newsCard.Width) +
-            "), list " + _news.Height + " (needs " + _news.HeightFor(_news.Width) + ")";
-
-        private void RefreshLap()
-        {
-            var last = _app.Laps.List().FirstOrDefault();
-            _lastLapFile = last?.file;
-            if (last == null)
-            {
-                _lap.Refresh(T.Get("home.lap.none"), T.Get("home.lap.noneDescription"));
-                return;
-            }
-            _lap.Refresh(LapTime((float)last.time), LapsPage.Describe(_app, last));
-        }
-
-        internal static string LapTime(float seconds)
-        {
-            if (seconds < 0) seconds = 0;
-            var m = (int)(seconds / 60);
-            var s = seconds - m * 60;
-            return m.ToString(CultureInfo.InvariantCulture) + ":" + s.ToString("00.000", CultureInfo.InvariantCulture);
-        }
-    }
-
     /// <summary>Overlays: load the preset, place the boxes, choose which boxes, and the presets.</summary>
     internal sealed class OverlaysPage : Page
     {
         private readonly MainForm _app;
-        private readonly Card _current = new Card(T.Get("overlays.current.eyebrow")) { Highlight = true };
+        private readonly Card _current = new Card(T.Get("layout.now")) { Highlight = true };
+        private readonly StatusPill _state = new StatusPill();
+        /// <summary>How many boxes the preset has, of all the app has ("13/26", the demo of 2026-12-19).</summary>
+        private readonly BigNumber _count = new BigNumber(label: T.Get("layout.now.label"));
+        private readonly TextBlock _name = Parts.Number("", points: 15f);
+        private readonly TextBlock _about = new TextBlock("", Theme.Body(9.25f), Theme.TextSoft);
         private readonly PillButton _load;
         private readonly PillButton _edit;
         private readonly PillButton _demo;
         private readonly TextBlock _editHelp = new TextBlock(T.Get("help.edit"), Theme.Body(9f), Theme.Accent);
+        /// <summary>The arrow keys while editing (item A8 of the UX pass, 2026-12-18).</summary>
+        private readonly TextBlock _editKeys = new TextBlock(T.Get("help.edit.keys"), Theme.Body(9f), Theme.Muted);
         /// <summary>The edit grid's options (the owner, 2026-12-15), under the help while the boxes are placed.</summary>
         private readonly Stack _gridRows = new Stack { Gap = Theme.S(2) };
         private readonly CheckRow _gridShow = new CheckRow(T.Get("grid.show")) { Help = T.Get("grid.show.help") };
@@ -182,8 +33,11 @@ namespace ForzaPaddock.App.Ui
         private readonly Card _boxes = new Card(T.Get("overlays.boxes.eyebrow"), T.Get("overlays.boxes.title"), T.Get("overlays.boxes.description"));
         private readonly Dictionary<BoxKind, Toggle> _toggles = new Dictionary<BoxKind, Toggle>();
         private readonly Card _presets = new Card(T.Get("overlays.presets.eyebrow"), T.Get("overlays.presets.title"), T.Get("overlays.presets.description"));
-        private readonly Card _style = new Card(T.Get("boxstyle.eyebrow"), T.Get("boxstyle.title"), T.Get("boxstyle.description"));
+        // Its eyebrow is not "Estilo das caixas" again (A13 of the 2026-12-21 sweep): the switch inside already starts with it.
+        private readonly Card _style = new Card(T.Get("layout.style.eyebrow"), T.Get("layout.style.title"), T.Get("layout.style.description"));
         private readonly BoxStyleRows _styleRows;
+        private readonly BoxLookSwitch _lookSwitch;
+        private readonly StatusPill _obsState = new StatusPill();
         private readonly Card _obs = new Card(T.Get("obs.eyebrow"), T.Get("obs.title"), T.Get("obs.description"));
         private readonly Toggle _obsOn = new Toggle(T.Get("obs.on"), T.Get("obs.on.description"));
         private readonly Toggle _onScreen = new Toggle(T.Get("obs.screen"), T.Get("obs.screen.description"));
@@ -213,6 +67,10 @@ namespace ForzaPaddock.App.Ui
         private readonly Dictionary<Preset, string> _refused = new Dictionary<Preset, string>();
         private TextBlock? _nextKeyStatus;
         private string _nextRefused = "";
+        /// <summary>The edit mode's key (A5 of the 2026-12-21 sweep), beside the edit button, and why it was refused.</summary>
+        private readonly HotkeyField _editKey = new HotkeyField();
+        private readonly TextBlock _editKeyStatus = new TextBlock("", Theme.Body(9f), Theme.Muted);
+        private string _editRefused = "";
         /// <summary>Each preset's controller shortcut field and the line beside it (the owner, 2026-12-14), made again with the list.</summary>
         private readonly List<(Preset? preset, PadShortcutField field, TextBlock status)> _pads = new List<(Preset?, PadShortcutField, TextBlock)>();
         /// <summary>A controller shortcut just refused for a preset, and why (null: the next preset's), until it changes or the page is left.</summary>
@@ -223,12 +81,35 @@ namespace ForzaPaddock.App.Ui
         {
             _app = app;
             Content.Add(_current);
+            _current.AddCorner(_state);
+            var now = _current.Add(new Flow { Gap = Theme.S(28) });
+            now.Add(_count, Theme.S(230), 0.5f);
+            var preset = new Stack { Gap = Theme.S(6) };
+            preset.Add(_name);
+            preset.Add(_about);
+            now.Add(preset, Theme.S(300));
             var row = _current.Add(new Row());
-            _load = row.Add(new PillButton(T.Get("button.load"), PillKind.Primary, Theme.Glyph.Play, (s, e) => _app.SetLoaded(!_app.Overlay.Loaded)));
+            // One name for the same switch as the window's top and the tray (A8 of the 2026-12-21 sweep): "Ligar overlays".
+            _load = row.Add(new PillButton(T.Get("button.overlaysOn"), PillKind.Primary, Theme.Glyph.Play, (s, e) => _app.SetLoaded(!_app.Overlay.Loaded)));
             _edit = row.Add(new PillButton(T.Get("button.edit"), PillKind.Secondary, Theme.Glyph.Edit, (s, e) => _app.ToggleEditing()));
             _demo = row.Add(new PillButton(T.Get("button.demo"), PillKind.Ghost, Theme.Glyph.Game, (s, e) => _app.ToggleDemo()));
+            // The edit mode's key (A5 of the 2026-12-21 sweep, none by default): starts and ends the editing from the game.
+            var editKey = _current.Add(new Row { Gap = Theme.S(10) });
+            editKey.Add(new TextBlock(T.Get("edit.hotkey"), Theme.Body(9f), Theme.Muted) { SingleLine = true });
+            editKey.Add(_editKey);
+            editKey.Add(new HelpIcon(T.Get("edit.hotkey.help")));
+            editKey.Add(_editKeyStatus, fill: true);
+            _editKey.Value = _app.Settings.EditHotkey;
+            _editKey.ValueChanged += (s, e) =>
+            {
+                _editRefused = _app.SetEditHotkey(_editKey.Value);
+                if (_editRefused.Length > 0) _editKey.Value = _app.Settings.EditHotkey;
+                RefreshKeys();
+            };
             _current.Add(_editHelp);
             _current.Show(_editHelp, false);
+            _current.Add(_editKeys);
+            _current.Show(_editKeys, false);
             // The edit grid (2026-12-15): shown with the help, while the boxes are placed; the overlays follow at once.
             _gridRows.Add(_gridShow);
             _gridRows.Add(_gridSnap);
@@ -240,16 +121,31 @@ namespace ForzaPaddock.App.Ui
             _gridSize.ValueChanged += (s, e) => ChangeGrid(() => _app.Settings.EditGridSize = int.Parse(_gridSize.Value, CultureInfo.InvariantCulture));
             LoadGrid();
 
+            // Two columns of switches, one in a narrow window (the demo of 2026-12-19): read down, then the other.
             Content.Add(_boxes);
-            foreach (BoxKind kind in Enum.GetValues(typeof(BoxKind)))
+            var sides = _boxes.Add(new Columns { Gap = Theme.S(32), StackBelow = Theme.S(640) });
+            var left = sides.Add(new Stack { Gap = Theme.S(10) });
+            var right = sides.Add(new Stack { Gap = Theme.S(10) });
+            var kinds = (BoxKind[])Enum.GetValues(typeof(BoxKind));
+            foreach (var kind in kinds)
             {
-                var toggle = _boxes.Add(new Toggle(T.Get("box." + kind), T.Get("boxinfo." + kind)));
+                var toggle = (Array.IndexOf(kinds, kind) < (kinds.Length + 1) / 2 ? left : right).Add(new Toggle(T.Get("box." + kind), T.Get("boxinfo." + kind)));
                 var k = kind;
                 toggle.CheckedChanged += (s, e) => _app.SetBox(k, toggle.Checked);
                 _toggles[kind] = toggle;
             }
-            // The background of the boxes.
+            // Then the presets: what the two cards above make, kept (the demo's order).
+            Content.Add(_presets);
+            // The boxes' shared look: the one-click choice first, then its options.
             Content.Add(_style);
+            _lookSwitch = _style.Add(new BoxLookSwitch(app));
+            _lookSwitch.Changed += () =>
+            {
+                _loading = true;
+                _styleRows!.Load();
+                _loading = false;
+                if (_pictures.TryGetValue(_picture, out var shown)) shown.RedrawExample();
+            };
             _styleRows = new BoxStyleRows(() => _app.Settings.Boxes!, () =>
             {
                 _saveTimer.Stop();
@@ -257,19 +153,23 @@ namespace ForzaPaddock.App.Ui
                 // The picture's example below is still (it draws itself again only when a picture changes): it follows
                 // the background and the whole box's opacity at once, as the other examples do at their next step.
                 if (_pictures.TryGetValue(_picture, out var shown)) shown.RedrawExample();
-            }, c => _style.Add(c), backgroundOpacity: false, text: true);
+            }, c => _style.Add(c), backgroundOpacity: false, text: true, look: false);
+            // Back to the default look (A10 of the 2026-12-21 sweep), asked first: the shared background and text only.
+            _style.Add(new Row()).Add(new PillButton(T.Get("look.reset"), PillKind.Ghost, Theme.Glyph.Undo, (s, e) => ResetSharedLook()));
             _saveTimer.Tick += (s, e) =>
             {
                 _saveTimer.Stop();
                 _app.SaveSettings();
             };
 
+            AddObs();
+
             // The player's pictures (a player's suggestion, passed on by the owner on 2026-12-14), here under the
             // background they can show, as the Overlays bar has no room for another tab (the agent's suggestion).
             // Chips choose one of the four boxes, shown with what a box's own tab holds (BoxPanel.Image.cs).
             var pictures = Content.Add(new Card(T.Get("images.eyebrow"), T.Get("images.title"), T.Get("images.description")));
             var pick = pictures.Add(new Row { Gap = Theme.S(12) });
-            pick.Add(new TextBlock(T.Get("images.choose"), Theme.BodySemibold(9.5f), Theme.Muted) { SingleLine = true });
+            pick.Add(Parts.Label(T.Get("images.choose")));
             _pictureChips = pick.Add(new Segmented(ImageBoxes.Kinds.Select(k => (k.ToString(), T.Get("box." + k)))));
             _pictureChips.SetQuietly(_picture.ToString());
             _pictureChips.ValueChanged += (s, e) =>
@@ -284,8 +184,51 @@ namespace ForzaPaddock.App.Ui
                 Content.Show(panel, kind == _picture);
             }
 
-            // OBS.
+            _app.PresetsChanged += Rebuild;
+            // The feel presets' names, for each preset's link (2026-12-15).
+            _app.FeelListChanged += Rebuild;
+            Rebuild();
+        }
+
+        /// <summary>
+        /// The shared look back to the app's (A10 of the 2026-12-21 sweep), after a question: the background (kind, colours,
+        /// fill, border, bar, corners, the whole box's opacity) and the text (font, colour, shadow). The style (Classic or
+        /// Cards), the background opacity kept for the boxes that never had their own, and each box's own look, opacity and
+        /// picture stay as they are.
+        /// </summary>
+        private void ResetSharedLook()
+        {
+            if (!Dialogs.Confirm(FindForm(), T.Get("look.reset"), T.Get("look.reset.layout.question"), T.Get("look.reset.yes"))) return;
+            var style = _app.Settings.Boxes ??= BoxStyle.Standard();
+            var fresh = BoxStyle.Standard();
+            style.fill = fresh.fill;
+            style.colour = fresh.colour;
+            style.gradient = fresh.gradient;
+            style.colour2 = fresh.colour2;
+            style.border = fresh.border;
+            style.borderWidth = fresh.borderWidth;
+            style.borderColour = fresh.borderColour;
+            style.stripe = fresh.stripe;
+            style.corner = fresh.corner;
+            style.boxOpacity = fresh.boxOpacity;
+            style.font = fresh.font;
+            style.textColour = fresh.textColour;
+            style.textShadow = fresh.textShadow;
+            style.shadowColour = fresh.shadowColour;
+            style.shadowDistance = fresh.shadowDistance;
+            style.Clean();
+            _loading = true;
+            _styleRows.Load();
+            _loading = false;
+            _app.SaveSettings();
+            if (_pictures.TryGetValue(_picture, out var shown)) shown.RedrawExample();
+        }
+
+        /// <summary>The boxes in OBS: the switch, the addresses and the scene.</summary>
+        private void AddObs()
+        {
             Content.Add(_obs);
+            _obs.AddCorner(_obsState);
             _obs.Add(_obsOn);
             _obs.Add(_obsStatus);
             _obs.Add(_obsRates);
@@ -303,22 +246,19 @@ namespace ForzaPaddock.App.Ui
                 _app.Settings.ObsWidth = int.Parse(size[0], CultureInfo.InvariantCulture);
                 _app.Settings.ObsHeight = int.Parse(size[1], CultureInfo.InvariantCulture);
             });
-
-            Content.Add(_presets);
-            _app.PresetsChanged += Rebuild;
-            // The feel presets' names, for each preset's link (2026-12-15).
-            _app.FeelListChanged += Rebuild;
-            Rebuild();
         }
 
         public override void Entered()
         {
             _refused.Clear();
             _nextRefused = "";
+            _editRefused = "";
+            _editKey.Value = _app.Settings.EditHotkey;
             _padRefused.Clear();
             _nextPadRefused = "";
             _loading = true;
             _styleRows.Load();
+            _lookSwitch.Load();
             _obsOn.SetQuietly(_app.Settings.ObsOn);
             _network.SetQuietly(_app.Settings.ObsNetwork);
             _onScreen.SetQuietly(_app.Settings.BoxesOnScreen);
@@ -408,8 +348,8 @@ namespace ForzaPaddock.App.Ui
         private void Link(string name, string url)
         {
             var row = _links.Add(new Row { Gap = Theme.S(10), Ruled = true });
-            row.Add(new TextBlock(name, Theme.BodySemibold(9.5f)) { SingleLine = true });
-            row.Add(new TextBlock(url, Theme.Body(9.5f), Theme.Accent) { SingleLine = true }, fill: true);
+            row.Add(new TextBlock(name, Theme.BodySemibold(9.5f)) { SingleLine = true }, fill: true);
+            row.Add(new CodeBox(url) { AccessibleName = url }, fill: true);
             PillButton? copy = null;
             copy = row.Add(new PillButton(T.Get("obs.copy"), PillKind.Secondary, null, (s, e) =>
             {
@@ -428,26 +368,38 @@ namespace ForzaPaddock.App.Ui
         public override void Tick()
         {
             var loaded = _app.Overlay.Loaded;
-            _load.Set(loaded ? T.Get("button.unload") : T.Get("button.load"), loaded ? PillKind.Secondary : PillKind.Primary, loaded ? Theme.Glyph.Stop : Theme.Glyph.Play);
+            _load.Set(loaded ? T.Get("button.overlaysOff") : T.Get("button.overlaysOn"), loaded ? PillKind.Secondary : PillKind.Primary, loaded ? Theme.Glyph.Stop : Theme.Glyph.Play);
             var editing = _app.Overlay.Editing;
             _edit.Set(editing ? T.Get("button.editDone") : T.Get("button.edit"), editing ? PillKind.Primary : PillKind.Secondary, editing ? Theme.Glyph.Check : Theme.Glyph.Edit);
             if (_editHelp.Visible != editing) _current.Show(_editHelp, editing);
+            if (_editKeys.Visible != editing) _current.Show(_editKeys, editing);
             if (_gridRows.Visible != editing) _current.Show(_gridRows, editing);
             _demo.Set(_app.Hub.DemoOn ? T.Get("button.demoStop") : T.Get("button.demo"));
             var description = editing ? T.Get("overlays.current.editing") : loaded ? T.Get("overlays.current.loaded") : T.Get("overlays.current.unloaded");
             // The preset's name, and whether the setup on screen differs from it (2026-12-14, presets as a snapshot).
             var title = _app.Current.Name + (_app.CurrentModified ? " · " + T.Get("presets.modified") : "");
-            if (_current.Title != title || _current.Description != description) _current.Refresh(title, description);
+            if (_name.Text != title) _name.Text = title;
+            if (_about.Text != description) _about.Text = description;
+            var boxes = _app.Setup.Boxes.Count(b => b.KindValue.HasValue).ToString(CultureInfo.InvariantCulture) + "/" + _toggles.Count.ToString(CultureInfo.InvariantCulture);
+            if (_count.Value != boxes) _count.Value = boxes;
+            _state.Set(T.Get(editing ? "home.overlays.edit" : loaded ? "home.overlays.on" : "home.overlays.off"), loaded || editing ? Theme.Accent : Theme.Faint);
 
             // What reaches OBS now, box by box: tells a slow app from a slow OBS (2026-11-28).
             var server = _app.ObsServer;
             var rates = server != null && server.Running ? server.Rates() : null;
+            var obsOn = _app.Settings.ObsOn;
+            var obsBad = obsOn && !_app.IsPreview && (server == null || !server.Running);
+            _obsState.Set(!obsOn ? T.Get("obs.state.off") : obsBad ? T.Get("obs.state.error")
+                : rates != null && rates.Count > 0 ? T.Format(rates.Count == 1 ? "obs.state.sending.one" : "obs.state.sending", rates.Count) : T.Get("obs.state.on"),
+                !obsOn ? Theme.Faint : obsBad ? Theme.Bad : Theme.Accent);
             var text = rates == null ? "" : rates.Count == 0 ? T.Get("obs.rates.none")
                 : T.Format("obs.rates", string.Join("  ·  ", _app.Setup.Boxes
                     .Where(b => b.KindValue.HasValue && rates.ContainsKey(Overlay.OverlayManager.ObsId(b.KindValue.Value)))
                     .Select(b => T.Get("box." + b.KindValue!.Value) + " " + Math.Round(rates[Overlay.OverlayManager.ObsId(b.KindValue!.Value)]).ToString(CultureInfo.InvariantCulture) + "/s")));
             // OBS open but not recording: two pictures a second, on purpose (2026-11-29).
             if (rates != null && rates.Count > 0 && !server!.AnyLive()) text += " " + T.Get("obs.idle");
+            // OBS keeps a page open for days: one from an earlier app cannot load itself again (2026-12-16).
+            if (server != null && server.Running && server.OldPage()) text = (text + " " + T.Get("obs.oldPage")).Trim();
             if (_obsRates.Text != text)
             {
                 _obsRates.Text = text;
@@ -460,6 +412,13 @@ namespace ForzaPaddock.App.Ui
         /// <summary>The line beside each key: why it was refused, or why it cannot work (another program has it), or nothing.</summary>
         private void RefreshKeys()
         {
+            // The edit mode's key: why it was refused, or why it cannot work, or what it does.
+            var edit = _editRefused.Length > 0 ? _editRefused : _app.EditHotkeyError.Length > 0 ? _app.EditHotkeyError
+                : T.Get(_app.Settings.EditHotkey.Length > 0 ? "edit.hotkey.on" : "edit.hotkey.off");
+            var bad = _editRefused.Length > 0 || _app.EditHotkeyError.Length > 0;
+            if (_editKeyStatus.Text != edit) _editKeyStatus.Text = edit;
+            var colour = bad ? Theme.Bad : Theme.Muted;
+            if (_editKeyStatus.ForeColor != colour) _editKeyStatus.ForeColor = colour;
             foreach (var (preset, status) in _keys)
             {
                 var text = _refused.TryGetValue(preset, out var why) ? why : _app.PresetHotkeyError(preset);
@@ -550,8 +509,8 @@ namespace ForzaPaddock.App.Ui
                 // Changes not written into it: on screen for the one in use, kept as its draft for the others.
                 if (_app.IsModified(p)) row.Add(new TextBlock(T.Get("presets.modified"), Theme.BodySemibold(9f), Theme.Warn) { SingleLine = true });
                 row.Add(new TextBlock(T.Format("overlays.presets.count", p.Boxes.Count(b => b.KindValue.HasValue)), Theme.Body(9f), Theme.Muted));
-                var use = row.Add(new PillButton(inUse ? T.Get("overlays.presets.inUse") : T.Get("overlays.presets.use"), inUse ? PillKind.Ghost : PillKind.Primary, inUse ? Theme.Glyph.Check : null, (s, e) => _app.UsePreset(p)));
-                use.Enabled = !inUse;
+                if (inUse) row.Add(new StatusPill(T.Get("overlays.presets.inUse"), Theme.Accent));
+                else row.Add(new PillButton(T.Get("overlays.presets.use"), PillKind.Primary, null, (s, e) => _app.UsePreset(p)));
                 row.Add(new PillButton(T.Get("button.rename"), PillKind.Secondary, Theme.Glyph.Rename, (s, e) => _app.RenamePreset(p)));
                 var delete = row.Add(new PillButton(T.Get("button.delete"), PillKind.Danger, Theme.Glyph.Delete, (s, e) => _app.DeletePreset(p)));
                 delete.Enabled = _app.Presets.Count > 1;
@@ -622,6 +581,9 @@ namespace ForzaPaddock.App.Ui
     internal sealed class LapsPage : Page
     {
         private readonly MainForm _app;
+        // Store subscriptions, taken off in Dispose (the window is built again on a DPI or text-size change).
+        private readonly Action _onImported;
+        private readonly Action _onLaps;
         private readonly Card _list = new Card(T.Get("laps.list.eyebrow"), T.Get("laps.list.title"), T.Get("laps.list.description"));
         private readonly PillButton _record;
         private readonly TextBlock _recordStatus = new TextBlock("", Theme.BodySemibold(9.5f), Theme.Muted);
@@ -701,7 +663,7 @@ namespace ForzaPaddock.App.Ui
             };
             _shared.Add(_importedEmpty);
             _importedLaps = _shared.Add(new LapList(app, imported: true));
-            _app.Imported.Store.Changed += () =>
+            _onImported = () =>
             {
                 if (IsHandleCreated)
                     BeginInvoke(new Action(() =>
@@ -709,6 +671,7 @@ namespace ForzaPaddock.App.Ui
                         if (Visible) RebuildImported();
                     }));
             };
+            _app.Imported.Store.Changed += _onImported;
             _track.ValueChanged += (s, e) =>
             {
                 _trackLap = _tracks.Find(t => t.Oldest.file == _track.Value)?.Oldest;
@@ -716,7 +679,7 @@ namespace ForzaPaddock.App.Ui
             };
             _car.ValueChanged += (s, e) => Filter();
             _onlyFavorites.CheckedChanged += (s, e) => Filter();
-            _app.Laps.Changed += () =>
+            _onLaps = () =>
             {
                 if (IsHandleCreated)
                     BeginInvoke(new Action(() =>
@@ -725,6 +688,17 @@ namespace ForzaPaddock.App.Ui
                         if (Visible) Rebuild();
                     }));
             };
+            _app.Laps.Changed += _onLaps;
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                _app.Imported.Store.Changed -= _onImported;
+                _app.Laps.Changed -= _onLaps;
+            }
+            base.Dispose(disposing);
         }
 
         public override void Entered()
@@ -863,7 +837,10 @@ namespace ForzaPaddock.App.Ui
     {
         private readonly MainForm _app;
         private readonly Card _status = new Card(T.Get("connection.status.eyebrow")) { Highlight = true };
-        private readonly Stat _rate = new Stat(T.Get("connection.rate"));
+        private readonly StatusPill _state = new StatusPill();
+        private readonly BigNumber _port = new BigNumber(label: T.Get("label.listen"));
+        private readonly BigNumber _rate = new BigNumber(label: T.Get("connection.rate"));
+        private readonly DotPulse _pulse = new DotPulse();
         private readonly Stat _age = new Stat(T.Get("connection.age"));
         private readonly Stat _car = new Stat(T.Get("connection.car"));
         private readonly Field _listen;
@@ -877,9 +854,14 @@ namespace ForzaPaddock.App.Ui
             _app = app;
             Content.Add(_status);
             var stats = _status.Add(new Columns { StackBelow = 0, Gap = Theme.S(12) });
+            // As Home's card (the owner's demo, 2026-12-19): the port and the rate big, the dotted pulse while packets arrive.
+            _status.AddCorner(_state);
+            stats.Add(_port);
             stats.Add(_rate);
-            stats.Add(_age);
-            stats.Add(_car);
+            stats.Add(_pulse);
+            var more = _status.Add(new Columns { StackBelow = 0, Gap = Theme.S(12) });
+            more.Add(_age);
+            more.Add(_car);
 
             var ports = Content.Add(new Card(T.Get("connection.ports.eyebrow"), T.Get("connection.ports.title"), T.Get("connection.ports.description")));
             var row = ports.Add(new Row { Gap = Theme.S(10) });
@@ -892,7 +874,7 @@ namespace ForzaPaddock.App.Ui
 
             var game = Content.Add(new Card(T.Get("connection.game.eyebrow"), T.Get("connection.game.title")));
             for (var i = 1; i <= 4; i++)
-                game.Add(new TextBlock(i.ToString(CultureInfo.InvariantCulture) + ".  " + T.Get("connection.game.step" + i), Theme.Body(9.5f)));
+                game.Add(Parts.Step(i, T.Get("connection.game.step" + i)));
 
             var simhub = Content.Add(new Card(T.Get("connection.simhub.eyebrow"), T.Get("connection.simhub.title")));
             simhub.Add(new TextBlock(T.Get("connection.simhub.text"), Theme.Body(9.5f), Theme.Muted));
@@ -910,7 +892,7 @@ namespace ForzaPaddock.App.Ui
             }
             _app.ApplyPorts(listen, relay);
             _portMessage.Text = _app.Hub.Error ?? T.Format("connection.ports.applied", listen);
-            _portMessage.ForeColor = _app.Hub.Error != null ? Theme.Bad : Theme.Ok;
+            _portMessage.ForeColor = _app.Hub.Error != null ? Theme.Bad : Theme.Accent;
         }
 
         public override void Entered() => Tick();
@@ -941,8 +923,12 @@ namespace ForzaPaddock.App.Ui
                 description = T.Get("connection.status.waitingHelp");
             }
             if (_status.Title != title || _status.Description != description) _status.Refresh(title, description);
-            _rate.Value = f.Fresh ? f.PacketsPerSecond.ToString(CultureInfo.InvariantCulture) + "/s" : "0/s";
-            _rate.ValueColor = f.Fresh ? Theme.Ok : Theme.Text;
+            var busy = _app.Hub.Error != null;
+            var live = f.Fresh && !busy;
+            _state.Set(T.Get(busy ? "status.busyShort" : live ? "home.connection.live" : "home.connection.idle"), busy ? Theme.Bad : live ? Theme.Accent : Theme.Faint);
+            _port.Value = _app.Settings.ListenPort.ToString(CultureInfo.InvariantCulture);
+            _rate.Value = live ? f.PacketsPerSecond.ToString("0", T.Culture) : "0";
+            _pulse.Live = live;
             _age.Value = _lastPacketAt < 0 ? "—" : FormatAge((_clock.ElapsedMilliseconds - _lastPacketAt) / 1000.0);
             var p = f.Packet;
             _car.Value = p != null && p.HasCar ? "#" + p.CarOrdinal.ToString(CultureInfo.InvariantCulture) + "  " + Packet.ClassName(p.CarClass) + " " + p.CarPerformanceIndex.ToString(CultureInfo.InvariantCulture) : "—";
@@ -982,9 +968,59 @@ namespace ForzaPaddock.App.Ui
                 app.SaveSettings();
             };
 
+            AddUnits(app);
+
             var data = Content.Add(new Card(T.Get("settings.data.eyebrow"), T.Get(Edition.Collaborator ? "settings.data.title.collab" : "settings.data.title"), T.Get(Edition.Collaborator ? "settings.data.description.collab" : "settings.data.description")));
             var row = data.Add(new Row());
             row.Add(new PillButton(T.Get("link.folder"), PillKind.Secondary, Theme.Glyph.Folder, (s, e) => app.OpenDataFolder(null)));
+        }
+
+        /// <summary>
+        /// The app's units (the owner, 2026-12-21: "uma configuração central no app e todos os overlays se alimentam dessas
+        /// informações"): one row for each kind, each on its own, so the player mixes them; a change is kept and every
+        /// overlay, speedometer and preview draws with it at once. The "Tudo métrico" / "Tudo imperial" shortcuts are a
+        /// sugestão do agente.
+        /// </summary>
+        private void AddUnits(MainForm app)
+        {
+            var card = Content.Add(new Card(T.Get("units.eyebrow"), T.Get("units.title"), T.Get("units.description")));
+            var rows = new List<(string kind, SegmentRow row)>();
+            void Apply(Core.Measure.UnitChoice units)
+            {
+                app.Speedo.SetUnits(units);
+                ForzaPaddock.App.Overlay.BoxPainter.ShownUnits = app.Speedo.Units.Choice;
+                foreach (var (kind, row) in rows) row.SetQuietly(units.Get(kind));
+            }
+            foreach (var kind in Core.Measure.UnitChoice.Kinds)
+            {
+                var row = card.Add(new SegmentRow(T.Get("units." + kind), Core.Measure.UnitChoice.ChoicesOf(kind).Select(v => (v, UnitName(v)))) { Help = T.Help("units." + kind) });
+                row.SetQuietly(app.Speedo.Units.Choice.Get(kind));
+                var which = kind;
+                row.ValueChanged += (s, e) =>
+                {
+                    var units = app.Speedo.Units.Choice;
+                    if (units.Set(which, row.Value)) Apply(units);
+                };
+                rows.Add((kind, row));
+            }
+            var quick = card.Add(new Row { Gap = Theme.S(10), Wrap = true });
+            quick.Add(new PillButton(T.Get("units.metric"), PillKind.Secondary, null, (s, e) => Apply(new Core.Measure.UnitChoice())));
+            quick.Add(new PillButton(T.Get("units.imperial"), PillKind.Secondary, null, (s, e) => Apply(Core.Measure.UnitChoice.Imperial())));
+        }
+
+        /// <summary>A unit as its choice reads: "km/h", "km e m", "°C", "kPa", "cv" ("PS" in English), "lb·ft".</summary>
+        private static string UnitName(string unit)
+        {
+            switch (unit)
+            {
+                case Core.Measure.UnitChoice.Kmh: case Core.Measure.UnitChoice.Mph: return Core.Measure.UnitText.SpeedLabel(unit);
+                case Core.Measure.UnitChoice.Km: return T.Get("units.km");
+                case Core.Measure.UnitChoice.Mi: return T.Get("units.mi");
+                case Core.Measure.UnitChoice.Celsius: case Core.Measure.UnitChoice.Fahrenheit: return Core.Measure.UnitText.TemperatureLabel(unit);
+                case Core.Measure.UnitChoice.Bar: case Core.Measure.UnitChoice.Psi: case Core.Measure.UnitChoice.Kpa: return Core.Measure.UnitText.BoostLabel(unit);
+                case Core.Measure.UnitChoice.Cv: case Core.Measure.UnitChoice.Hp: case Core.Measure.UnitChoice.Kw: return ForzaPaddock.App.Speedo.SpeedoUnits.LabelOf(unit);
+                default: return Core.Measure.UnitText.TorqueLabel(unit);
+            }
         }
     }
 
@@ -1049,7 +1085,7 @@ namespace ForzaPaddock.App.Ui
             licenceLinks.Add(new PillButton(T.Get("about.licence.source"), PillKind.Ghost, Theme.Glyph.Open, (s, e) => System.Diagnostics.Process.Start(Licences.RepoUrl)));
 
             var parts = Content.Add(new Card(T.Get("about.thirdparty.eyebrow"), T.Get("about.thirdparty.title"), T.Get("about.thirdparty.description")));
-            foreach (var (name, key) in new[] { ("three.js", "about.thirdparty.three"), ("Microsoft WebView2 SDK", "about.thirdparty.webview2"), ("Barlow", "about.thirdparty.barlow"), ("Rajdhani, Orbitron, Oswald, Saira", "about.thirdparty.boxfonts") })
+            foreach (var (name, key) in new[] { ("three.js", "about.thirdparty.three"), ("Microsoft WebView2 SDK", "about.thirdparty.webview2"), ("Barlow", "about.thirdparty.barlow"), ("Space Mono, Doto, Barlow Condensed", "about.thirdparty.cardfonts"), ("Rajdhani, Orbitron, Oswald, Saira", "about.thirdparty.boxfonts") })
             {
                 var row = parts.Add(new Row { Ruled = true, Gap = Theme.S(12) });
                 row.Add(new TextBlock(name, Theme.BodySemibold(9.75f)));

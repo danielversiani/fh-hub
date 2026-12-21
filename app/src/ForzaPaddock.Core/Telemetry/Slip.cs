@@ -32,6 +32,16 @@ namespace ForzaPaddock.Core.Telemetry
         public float SpeedLost;
         /// <summary>How long the slide has lasted, in seconds (0 for the instant reading).</summary>
         public float Seconds;
+        // What the slip's card draws (2026-12-19), filled by the session; 0 in the instant reading.
+        /// <summary>
+        /// The angle between where the car points and where it goes, in degrees, as <see cref="Dynamics.DriftReading.Angle"/>:
+        /// positive = the nose right of the way it goes. In the last warning, the largest of the slide.
+        /// </summary>
+        public float Angle;
+        /// <summary>The car's sideways G, + = towards its right (a right-hand corner).</summary>
+        public float SideG;
+        /// <summary>Slip ratio per wheel: above 1 spinning, under −1 locked.</summary>
+        public WheelSet Ratio;
 
         public bool Any => WheelSpin || Lockup || Balance != Balance.Neutral;
 

@@ -130,9 +130,12 @@ namespace ForzaPaddock.App
 
         // The speedometer: the design in use, the units, the frame rate and the lights' sensitivity.
         [DataMember(Order = 10)] public string SpeedoDesign = "";
-        /// <summary>"kmh" or "mph".</summary>
+        /// <summary>
+        /// "kmh" or "mph": the speedometer's unit before the app's own units (<see cref="Units"/>, 2026-12-21). Still
+        /// written, a copy of Units' speed, so an older version reading this file shows the same.
+        /// </summary>
         [DataMember(Order = 11)] public string SpeedUnit = "kmh";
-        /// <summary>"cv", "hp" or "kw".</summary>
+        /// <summary>"cv", "hp" or "kw": a copy of Units' power, as SpeedUnit.</summary>
         [DataMember(Order = 12)] public string PowerUnit = "cv";
         /// <summary>60 or 30 pictures a second.</summary>
         [DataMember(Order = 13)] public int SpeedoFps = 60;
@@ -233,6 +236,19 @@ namespace ForzaPaddock.App
         [DataMember(Order = 47)] public string NextPresetHotkey = "";
 
         /// <summary>
+        /// The key that starts and ends the editing of the boxes from anywhere, the game included ("" = none, the default;
+        /// A5 of the 2026-12-21 sweep, the agent's suggestion). Set in Overlays › Layout, beside the edit button.
+        /// </summary>
+        [DataMember(Order = 70)] public string EditHotkey = "";
+
+        /// <summary>
+        /// The app's units (Settings › Unidades, the owner, 2026-12-21): one choice for speed, distance, temperature, boost,
+        /// power and torque that every overlay reads. Null only while an older file is read: it then becomes what that player
+        /// saw (Core.Measure.UnitChoice.FromSpeedometer, from SpeedUnit and PowerUnit).
+        /// </summary>
+        [DataMember(Order = 71)] public ForzaPaddock.Core.Measure.UnitChoice? Units = new ForzaPaddock.Core.Measure.UnitChoice();
+
+        /// <summary>
         /// Where the boxes are on screen now, and the preset they were taken from (2026-12-14, presets as a snapshot): moves,
         /// sizes and boxes turned on or off change only these, until "Atualizar preset" writes them into the preset. With
         /// the looks above (DeltaBar, Boxes, BoxOptions, Radar, SpeedoDesign*), the setup on screen. Null in a file from
@@ -291,6 +307,12 @@ namespace ForzaPaddock.App
         [DataMember(Order = 68)] public List<string>? CustomColours = new List<string>();
 
         /// <summary>
+        /// The Home's "Primeiros passos" card (item A10 of the UX pass, 2026-12-18): the edit mode opened once, and the
+        /// card put away. An older file has neither, so the card shows; its other two steps are read live.
+        /// </summary>
+        [DataMember(Order = 69)] public FirstSteps? FirstSteps = new FirstSteps();
+
+        /// <summary>
         /// The reader does not run the initialisers above: without this, an older file (without the
         /// speedometer's options) would come back with 0 and empty texts.
         /// </summary>
@@ -302,6 +324,8 @@ namespace ForzaPaddock.App
                 field.SetValue(this, field.GetValue(fresh));
             // A file without the mark is older than the new defaults.
             LightDefaultsMoved = false;
+            // A file without the app's units is older than them: they come from the speedometer's (NewLightDefaults).
+            Units = null;
         }
 
         /// <summary>
@@ -311,6 +335,7 @@ namespace ForzaPaddock.App
         [OnDeserialized]
         private void NewLightDefaults(StreamingContext context)
         {
+            Units = Units?.Normalised() ?? ForzaPaddock.Core.Measure.UnitChoice.FromSpeedometer(SpeedUnit, PowerUnit);
             if (LightDefaultsMoved) return;
             LightDefaultsMoved = true;
             if (TcSensitivity != 50 || AbsSensitivity != 50 || StabSensitivity != 50) return;

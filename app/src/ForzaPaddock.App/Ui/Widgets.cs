@@ -34,16 +34,30 @@ namespace ForzaPaddock.App.Ui
             if (parent == null) return;
             if (HeightFor(control, control.Width) != control.Height)
             {
+                var around = new Stack<Control>();
                 for (var c = parent; c != null; c = c.Parent)
                 {
-                    if (!(c is Page page)) continue;
+                    if (!(c is Page page))
+                    {
+                        around.Push(c);
+                        continue;
+                    }
                     page.PerformLayout();
                     page.Content.PerformLayout();
+                    // From the page down: a row that keeps its height (a taller neighbour) is not laid out by the above,
+                    // and left what grew inside it as low as before (the preset's name beside the big number, 2026-12-19).
+                    foreach (var inner in around) inner.PerformLayout();
                     break;
                 }
             }
             parent.PerformLayout();
         }
+    }
+
+    /// <summary>A control that keeps a colour of its own beside its text's, replaced when the player picks another (<see cref="Theme.Recolour"/>).</summary>
+    internal interface IRecolour
+    {
+        void Recolour(Func<Color, Color> to);
     }
 
     /// <summary>A control with a natural width (pills, labels on one line).</summary>
@@ -66,6 +80,63 @@ namespace ForzaPaddock.App.Ui
         bool Ruled { get; }
     }
 
+    /// <summary>A control that can be drawn narrower than it likes to be: a row too full for the window squeezes these first.</summary>
+    internal interface ISqueeze
+    {
+        int TightestWidth { get; }
+    }
+
+    /// <summary>The keys and the screen reader's part shared by the app's own widgets (2026-12-19).</summary>
+    internal static class Keyboard
+    {
+        /// <summary>Space or Enter: what a click does.</summary>
+        public static bool Presses(KeyEventArgs e)
+        {
+            if (e.Modifiers != Keys.None || (e.KeyCode != Keys.Space && e.KeyCode != Keys.Enter)) return false;
+            e.Handled = true;
+            e.SuppressKeyPress = true;
+            return true;
+        }
+
+        /// <summary>-1 for left or up, 1 for right or down, 0 for any other key.</summary>
+        public static int Arrow(KeyEventArgs e)
+        {
+            if (e.Modifiers != Keys.None) return 0;
+            var way = e.KeyCode == Keys.Left || e.KeyCode == Keys.Up ? -1 : e.KeyCode == Keys.Right || e.KeyCode == Keys.Down ? 1 : 0;
+            if (way == 0) return 0;
+            e.Handled = true;
+            e.SuppressKeyPress = true;
+            return way;
+        }
+
+        public static bool IsArrow(Keys keyData)
+        {
+            var key = keyData & Keys.KeyCode;
+            return key == Keys.Left || key == Keys.Right || key == Keys.Up || key == Keys.Down;
+        }
+    }
+
+    /// <summary>A widget's on or off, or its value, told to the screen reader beside its name.</summary>
+    internal sealed class StateAccessible : Control.ControlAccessibleObject
+    {
+        private readonly Func<AccessibleStates> _state;
+        private readonly Func<string?>? _value;
+
+        public StateAccessible(Control owner, Func<AccessibleStates> state, Func<string?>? value = null) : base(owner)
+        {
+            _state = state;
+            _value = value;
+        }
+
+        public override AccessibleStates State => base.State | _state();
+
+        public override string? Value
+        {
+            get => _value?.Invoke() ?? base.Value;
+            set => base.Value = value;
+        }
+    }
+
     /// <summary>Double-buffered panel painted by the app, on the colour of what is behind it.</summary>
     internal class Surface : Panel
     {
@@ -74,6 +145,9 @@ namespace ForzaPaddock.App.Ui
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
             BackColor = Theme.Bg;
         }
+
+        /// <summary>The card's gradient, or the flat colour of what is behind (<see cref="CardGround"/>).</summary>
+        protected override void OnPaintBackground(PaintEventArgs e) => CardGround.Paint(e.Graphics, this);
     }
 
     /// <summary>Children one under another, full width, in the order added. Its height follows them.</summary>
@@ -88,6 +162,15 @@ namespace ForzaPaddock.App.Ui
         public bool Ruled { get; set; }
 
         public int Gap { get; set; } = Theme.S(12);
+
+        /// <summary>The items showing, in order (a page numbers its cards by them).</summary>
+        public IEnumerable<Control> Shown => _items.Where(c => !_hidden.Contains(c));
+
+        /// <summary>
+        /// The last item sits at the bottom when the stack is taller than its items (a card beside a taller one: the demo's
+        /// buttons line up at the cards' feet).
+        /// </summary>
+        public bool PinLast { get; set; }
 
         public T Add<T>(T control) where T : Control
         {
@@ -119,6 +202,14 @@ namespace ForzaPaddock.App.Ui
         /// <summary>The colour children sit on.</summary>
         protected virtual Color Fill => BackColor;
 
+        // Filled before it is put on a card: what is in it takes the card's ground then.
+        protected override void OnBackColorChanged(EventArgs e)
+        {
+            base.OnBackColorChanged(e);
+            foreach (var c in _items)
+                if (!(c is IOwnBackground)) c.BackColor = Fill;
+        }
+
         protected virtual int HeaderHeight(int width) => 0;
 
         public int HeightFor(int width)
@@ -142,16 +233,22 @@ namespace ForzaPaddock.App.Ui
             var y = Padding.Top + HeaderHeight(inner);
             var rules = new List<int>();
             Control? previous = null;
+            var last = PinLast ? _items.FindLast(c => !_hidden.Contains(c)) : null;
+            var moved = false;
             foreach (var c in _items)
             {
                 if (_hidden.Contains(c)) continue;
                 var h = Sizing.HeightFor(c, inner);
+                if (c == last) y = Math.Max(y, ClientSize.Height - Padding.Bottom - h);
+                moved |= c.Top != y || c.Height != h || c.Width != inner;
                 c.SetBounds(Padding.Left, y, inner, h);
                 // In the middle of the gap between two options.
                 if (h > 0 && previous is IRuled a && a.Ruled && c is IRuled b && b.Ruled) rules.Add(y - (Gap + 1) / 2);
                 if (h > 0) previous = c;
                 y += h + Gap;
             }
+            // The cards' shadows are the stack's to draw: they go with the cards.
+            if (moved && Theme.OnPage(BackColor)) Invalidate();
             if (rules.SequenceEqual(_rules)) return;
             _rules = rules;
             Invalidate();
@@ -159,13 +256,14 @@ namespace ForzaPaddock.App.Ui
 
         protected void PaintRules(Graphics g)
         {
-            using (var b = new SolidBrush(Theme.Border))
+            using (var b = new SolidBrush(Theme.HairlineOn(Fill)))
                 foreach (var y in _rules) g.FillRectangle(b, Padding.Left, y, ClientSize.Width - Padding.Horizontal, Math.Max(1, Theme.S(1)));
         }
 
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
+            CardGround.Shadows(e.Graphics, this);
             PaintRules(e.Graphics);
         }
     }
@@ -180,6 +278,7 @@ namespace ForzaPaddock.App.Ui
             Controls.Add(Content);
             AutoScroll = true;
             Theme.DarkScroll(this);
+            _ = new SlimScroll(this, Content);
         }
 
         public string Title { get; }
@@ -193,7 +292,66 @@ namespace ForzaPaddock.App.Ui
             var height = Content.HeightFor(width);
             Content.SetBounds(0, AutoScrollPosition.Y, width, height);
             AutoScrollMinSize = new Size(0, height);
+            NumberCards();
             base.OnLayout(levent);
+        }
+
+        /// <summary>
+        /// Pins a part over the page, which scrolls under it (the speedometer's stage, 2026-12-20): it sits beside the page,
+        /// docked at the top, and shows and goes with it.
+        /// </summary>
+        /// <param name="height">How tall it is in the room the page and it share.</param>
+        protected void Pin(Control head, Func<Size, int> height)
+        {
+            head.Dock = DockStyle.Top;
+            head.BackColor = BackColor;
+            head.Visible = false;
+            void Fit()
+            {
+                if (head.IsDisposed || head.Parent == null) return;
+                var h = Math.Max(1, height(head.Parent.ClientSize));
+                if (head.Height != h) head.Height = h;
+            }
+            EventHandler fit = (s, e) => Fit();
+            Control? watched = null;
+            ParentChanged += (s, e) =>
+            {
+                if (watched != null) watched.SizeChanged -= fit;
+                watched = Parent;
+                if (head.IsDisposed) return;
+                // After the page in the list, so it is docked before it and the page takes what is left.
+                head.Parent = Parent;
+                if (watched != null) watched.SizeChanged += fit;
+                Fit();
+            };
+            VisibleChanged += (s, e) =>
+            {
+                if (head.IsDisposed || Disposing) return;
+                Fit();
+                head.Visible = Visible;
+            };
+            Disposed += (s, e) => head.Dispose();
+        }
+
+        /// <summary>
+        /// Numbers the page's cards in the order they show ("01", "02"…, the demo's labels): those with an eyebrow whose
+        /// <see cref="Card.Number"/> was left to the page. A card hidden or shown moves the numbers after it.
+        /// </summary>
+        public void NumberCards()
+        {
+            var n = 0;
+            Number(Content.Shown, ref n);
+        }
+
+        private static void Number(IEnumerable<Control> items, ref int n)
+        {
+            foreach (var c in items)
+            {
+                if (c is Card card) card.Count(ref n);
+                else if (c is Stack stack) Number(stack.Shown, ref n);
+                else if (c is Columns columns) Number(columns.Items, ref n);
+                else if (c is CardGrid grid) Number(grid.Items, ref n);
+            }
         }
 
         /// <summary>Called a few times a second while the page is showing.</summary>
@@ -208,11 +366,138 @@ namespace ForzaPaddock.App.Ui
     }
 
     /// <summary>
-    /// A rounded card: a small lime label, a title and a line of description on top, then its
-    /// content (Wisp's pattern, in the site's colours).
+    /// The scroll bar of a page or of an editor's pane, a thin line on what is behind it: Windows draws its own on a strip of
+    /// nearly black or of white, which stands out on the sand, on the black and on the cards. It sits over Windows' one, which
+    /// goes on doing the work, and answers the mouse in its place.
+    /// </summary>
+    internal sealed class SlimScroll : Control
+    {
+        private readonly ScrollableControl _page;
+        /// <summary>Where in the thumb the mouse took it; -1 when it did not.</summary>
+        private int _held = -1;
+        private bool _hover;
+
+        /// <param name="page">What scrolls.</param>
+        /// <param name="content">What moves in it.</param>
+        public SlimScroll(ScrollableControl page, Control content)
+        {
+            SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
+            SetStyle(ControlStyles.Selectable, false);
+            AccessibleRole = AccessibleRole.ScrollBar;
+            BackColor = page.BackColor;
+            Visible = false;
+            _page = page;
+            page.ParentChanged += (s, e) =>
+            {
+                if (IsDisposed || Disposing) return;
+                Parent = page.Parent;
+                Follow();
+            };
+            page.SizeChanged += (s, e) => Follow();
+            page.LocationChanged += (s, e) => Follow();
+            page.VisibleChanged += (s, e) => Follow();
+            page.BackColorChanged += (s, e) => BackColor = page.BackColor;
+            content.LocationChanged += (s, e) => Invalidate();
+            content.SizeChanged += (s, e) => Follow();
+            page.Disposed += (s, e) => Dispose();
+        }
+
+        private int Room => Math.Max(1, _page.ClientSize.Height);
+
+        private int Furthest => Math.Max(0, _page.DisplayRectangle.Height - Room);
+
+        private void Follow()
+        {
+            if (IsDisposed || Disposing || Parent == null) return;
+            var width = SystemInformation.VerticalScrollBarWidth;
+            SetBounds(_page.Right - width, _page.Top, width, _page.Height);
+            var shown = _page.Visible && Furthest > 0;
+            if (shown != Visible) Visible = shown;
+            if (shown && Parent.Controls.GetChildIndex(this) > Parent.Controls.GetChildIndex(_page)) BringToFront();
+            Invalidate();
+        }
+
+        private Rectangle Thumb
+        {
+            get
+            {
+                var track = Height - Theme.S(8);
+                var height = Math.Max(Theme.S(32), (int)((long)track * Room / Math.Max(1, Room + Furthest)));
+                return new Rectangle(0, Theme.S(4) + (int)((long)(track - height) * -_page.AutoScrollPosition.Y / Math.Max(1, Furthest)), Width, height);
+            }
+        }
+
+        private void GoTo(int y) => _page.AutoScrollPosition = new Point(0, Math.Max(0, Math.Min(Furthest, y)));
+
+        protected override void OnMouseDown(MouseEventArgs e)
+        {
+            base.OnMouseDown(e);
+            if (e.Button != MouseButtons.Left) return;
+            var thumb = Thumb;
+            if (thumb.Contains(e.Location)) _held = e.Y - thumb.Top;
+            else GoTo(-_page.AutoScrollPosition.Y + (e.Y < thumb.Top ? -Room : Room) * 9 / 10);
+            Invalidate();
+        }
+
+        protected override void OnMouseMove(MouseEventArgs e)
+        {
+            base.OnMouseMove(e);
+            if (!_hover)
+            {
+                _hover = true;
+                Invalidate();
+            }
+            if (_held < 0) return;
+            var free = Math.Max(1, Height - Theme.S(8) - Thumb.Height);
+            GoTo((int)((long)(e.Y - _held - Theme.S(4)) * Furthest / free));
+        }
+
+        /// <summary>The wheel over the bar scrolls as over the page.</summary>
+        protected override void OnMouseWheel(MouseEventArgs e)
+        {
+            base.OnMouseWheel(e);
+            GoTo(-_page.AutoScrollPosition.Y - e.Delta);
+            if (e is HandledMouseEventArgs handled) handled.Handled = true;
+        }
+
+        protected override void OnMouseUp(MouseEventArgs e)
+        {
+            base.OnMouseUp(e);
+            _held = -1;
+            Invalidate();
+        }
+
+        protected override void OnMouseLeave(EventArgs e)
+        {
+            base.OnMouseLeave(e);
+            _hover = false;
+            Invalidate();
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            CardGround.Paint(e.Graphics, this);
+            Theme.Smooth(e.Graphics);
+            var wide = _hover || _held >= 0;
+            var w = Theme.Sf(wide ? 7 : 3);
+            var r = Thumb;
+            Theme.Fill(e.Graphics, new RectangleF((Width - w) / 2f, r.Top, w, r.Height), w / 2f, Theme.On(BackColor, wide ? Theme.Text : Theme.Muted));
+        }
+    }
+
+    /// <summary>
+    /// A black rounded card (the demo of 2026-12-19): a small numbered label ("02 OVERLAYS"), a title and a line of
+    /// description on top, each of them optional, then its content. The number comes from the page (<see cref="Page.NumberCards"/>)
+    /// unless <see cref="Number"/> gives one; <see cref="Highlight"/> lights the card's edge in the accent.
     /// </summary>
     internal sealed class Card : Stack
     {
+        /// <summary>The page counts this card: its place among the cards showing.</summary>
+        public const int AutoNumber = -1;
+
+        private int _counted;
+        private bool _highlight;
+
         public Card(string eyebrow = "", string title = "", string description = "")
         {
             Eyebrow = eyebrow;
@@ -224,26 +509,104 @@ namespace ForzaPaddock.App.Ui
             Gap = Theme.S(10);
         }
 
+        /// <summary>The label's name, written in capitals after the number ("" = no label, and the card is not counted).</summary>
         public string Eyebrow { get; set; } = "";
         public string Title { get; set; } = "";
         public string Description { get; set; } = "";
 
-        /// <summary>A lime edge on the left, for the card that matters most on a page.</summary>
-        public bool Highlight { get; set; }
+        /// <summary>The number before the label: counted by the page (<see cref="AutoNumber"/>, the default), one of its own, or 0 for none.</summary>
+        public int Number { get; set; } = AutoNumber;
+
+        /// <summary>The accent on the card's edge and beside its label, for the card that matters most on a page.</summary>
+        public bool Highlight
+        {
+            get => _highlight;
+            set
+            {
+                if (_highlight == value) return;
+                _highlight = value;
+                Invalidate();
+            }
+        }
+
+        /// <summary>The room between the label, title and description and what is under them.</summary>
+        public int HeadGap { get; set; } = Theme.S(14);
+
+        private Action<string>? _labelWriter;
+
+        /// <summary>
+        /// A card of one line (the Home's car, 2026-12-19): the card is counted as the others, and writes its label ("04 CARRO
+        /// RECONHECIDO") where <paramref name="write"/> puts it, among what is in the line.
+        /// </summary>
+        public void WriteLabel(Action<string> write)
+        {
+            _labelWriter = write;
+            write(Label);
+            PerformLayout();
+        }
+
+        private bool LabelShown => Eyebrow.Length > 0 && _labelWriter == null;
+
+        private Control? _corner;
+
+        /// <summary>Puts a small part at the label's right, in the card's corner (a state pill, a small button): it takes no line of its own.</summary>
+        public T AddCorner<T>(T control) where T : Control, IMeasureWidth
+        {
+            _corner = control;
+            control.BackColor = Fill;
+            Controls.Add(control);
+            PerformLayout();
+            return control;
+        }
+
+        protected override void OnLayout(LayoutEventArgs e)
+        {
+            base.OnLayout(e);
+            if (_corner == null || ClientSize.Width <= 0) return;
+            var room = ClientSize.Width - Padding.Horizontal - Track.WidthOf(Label, Theme.Eyebrow, Track.Normal) - Theme.S(8);
+            var w = Math.Max(0, Math.Min(Sizing.WidthOf(_corner), room));
+            var h = Sizing.HeightFor(_corner, w);
+            // A button keeps free room at its right and bottom: its edge lines up with the pills' all the same.
+            var free = _corner is PillButton ? Theme.ButtonShadow : 0;
+            _corner.SetBounds(ClientSize.Width - Padding.Right - w + free, Padding.Top + Theme.S(7) - (h - free) / 2, w, h);
+        }
+
+        /// <summary>The page counts its cards (<see cref="Page.NumberCards"/>).</summary>
+        public void Count(ref int n)
+        {
+            if (Number != AutoNumber || Eyebrow.Length == 0) return;
+            if (_counted == ++n) return;
+            _counted = n;
+            _labelWriter?.Invoke(Label);
+            Invalidate(new Rectangle(0, 0, Width, Padding.Top + LabelHeight));
+        }
+
+        /// <summary>The label as written: "02 OVERLAYS".</summary>
+        public string Label
+        {
+            get
+            {
+                var n = Number == AutoNumber ? _counted : Number;
+                var name = Eyebrow.ToUpper(T.Culture);
+                return n > 0 ? n.ToString("00", System.Globalization.CultureInfo.InvariantCulture) + " " + name : name;
+            }
+        }
 
         protected override Color Fill => Theme.Surface;
 
-        private int TitleHeight(int width) => Title.Length == 0 ? 0 : TextRenderer.MeasureText(Title, Theme.Display(15f), new Size(width, int.MaxValue), TextFormatFlags.WordBreak).Height;
+        private static int LabelHeight => Theme.S(18);
 
-        private int DescriptionHeight(int width) => Description.Length == 0 ? 0 : TextRenderer.MeasureText(Description, Theme.Body(9f), new Size(width, int.MaxValue), TextFormatFlags.WordBreak).Height;
+        private int TitleHeight(int width) => Title.Length == 0 ? 0 : TextRenderer.MeasureText(Title, Theme.Display(15f), new Size(width, int.MaxValue), TextFormatFlags.WordBreak | TextFormatFlags.NoPadding).Height;
+
+        private int DescriptionHeight(int width) => Description.Length == 0 ? 0 : TextRenderer.MeasureText(Description, Theme.Body(9f), new Size(width, int.MaxValue), TextFormatFlags.WordBreak | TextFormatFlags.NoPadding).Height;
 
         protected override int HeaderHeight(int width)
         {
             var h = 0;
-            if (Eyebrow.Length > 0) h += Theme.S(18);
+            if (LabelShown) h += LabelHeight;
             h += TitleHeight(width);
             if (Description.Length > 0) h += Theme.S(2) + DescriptionHeight(width);
-            return h == 0 ? 0 : h + Theme.S(14);
+            return h == 0 ? 0 : h + HeadGap;
         }
 
         public void Refresh(string? title = null, string? description = null)
@@ -255,23 +618,49 @@ namespace ForzaPaddock.App.Ui
             Invalidate();
         }
 
+        protected override void OnControlAdded(ControlEventArgs e)
+        {
+            base.OnControlAdded(e);
+            CardGround.Watch(e.Control);
+        }
+
+        private int _groundHeight;
+
+        protected override void OnSizeChanged(EventArgs e)
+        {
+            base.OnSizeChanged(e);
+            // Another height is another gradient: what is inside draws its slice again.
+            if (Height == _groundHeight) return;
+            _groundHeight = Height;
+            Invalidate(true);
+        }
+
+        protected override void OnPaintBackground(PaintEventArgs e)
+        {
+            // OnPaint draws all of it.
+        }
+
         protected override void OnPaint(PaintEventArgs e)
         {
             var g = e.Graphics;
             Theme.Smooth(g);
-            using (var b = new SolidBrush(Parent?.BackColor ?? Theme.Bg)) g.FillRectangle(b, ClientRectangle);
-            var r = new RectangleF(0.5f, 0.5f, Width - 1.5f - Theme.CardShadow, Height - 1.5f - Theme.CardShadow);
-            Theme.Shadow(g, r, Theme.CardShadow);
-            Theme.Fill(g, r, Theme.Corner, Theme.Surface, Theme.Border);
-            // The lime bar on the left, like the site's list rows.
-            if (Highlight) Theme.FillAccent(g, new RectangleF(0, 0, Theme.S(3), r.Bottom + 0.5f), 0f, vertical: true);
+            CardGround.Card(g, new Rectangle(0, 0, Width - Theme.CardShadow, Height - Theme.CardShadow), Parent?.BackColor ?? Theme.Bg, Highlight);
             var x = Padding.Left;
             var y = Padding.Top;
             var width = Width - Padding.Horizontal;
-            if (Eyebrow.Length > 0)
+            if (LabelShown)
             {
-                TextRenderer.DrawText(g, Eyebrow.ToUpperInvariant(), Theme.Eyebrow, new Point(x, y), Theme.Accent, TextFormatFlags.NoPadding);
-                y += Theme.S(18);
+                var label = Label;
+                var room = width - (Highlight ? Theme.S(22) : 0);
+                Track.Draw(g, label, Theme.Eyebrow, new Rectangle(x, y, room, LabelHeight), Theme.Muted, Track.Normal, TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis);
+                if (Highlight)
+                {
+                    var d = Theme.Sf(7);
+                    var at = new RectangleF(x + Math.Min(room, Track.WidthOf(label, Theme.Eyebrow, Track.Normal)) + Theme.Sf(11), y + Track.Measure(label, Theme.Eyebrow, Track.Normal).Height / 2f - d / 2f, d, d);
+                    Theme.GlowDot(g, new PointF(at.Left + d / 2f, at.Top + d / 2f), d / 2f, Theme.Accent);
+                    Theme.FillAccent(g, at, d / 2f);
+                }
+                y += LabelHeight;
             }
             if (Title.Length > 0)
             {
@@ -298,6 +687,9 @@ namespace ForzaPaddock.App.Ui
 
         public int Gap { get; set; } = Theme.S(8);
 
+        /// <summary>Its items at the top of their line and not centred (a number beside a text of two lines).</summary>
+        public bool FromTop { get; set; }
+
         /// <summary>
         /// Lets a row of groups (see <see cref="Group"/>) break into lines when the window is too narrow
         /// for all of them, a group never split. Off, the row stays on one line, as before.
@@ -323,6 +715,9 @@ namespace ForzaPaddock.App.Ui
 
         /// <summary>Pushes the next items to the right.</summary>
         public void Spring() => Add(new Spacer(), fill: true);
+
+        /// <summary>As wide as what is in it, on one line.</summary>
+        public int NaturalWidth => _items.Sum(i => Sizing.WidthOf(i.control)) + Gap * Math.Max(0, _items.Count - 1);
 
         /// <summary>The first item of each line, when the row wraps; a single line otherwise.</summary>
         private List<int> LineStarts(int width)
@@ -368,7 +763,17 @@ namespace ForzaPaddock.App.Ui
             var fixedWidth = visible.Where(i => !i.fill).Sum(i => Sizing.WidthOf(i.control)) + Gap * Math.Max(0, visible.Count - 1);
             var fills = visible.Count(i => i.fill);
             var rest = Math.Max(0, width - fixedWidth);
-            return _items.Select(i => i.fill ? (fills == 0 ? 0 : rest / fills) : Sizing.WidthOf(i.control)).ToArray();
+            var widths = _items.Select(i => i.fill ? (fills == 0 ? 0 : rest / fills) : Sizing.WidthOf(i.control)).ToArray();
+            if (fixedWidth <= width || (Wrap && fills == 0)) return widths;
+            // Too full: what can be narrower gives in, each by its share, so the last button stays in the card.
+            var give = new int[widths.Length];
+            for (var i = 0; i < widths.Length; i++)
+                if (!_items[i].fill && (_items[i].control.Visible || !IsHandleCreated) && _items[i].control is ISqueeze s) give[i] = Math.Max(0, widths[i] - s.TightestWidth);
+            var room = give.Sum();
+            if (room == 0) return widths;
+            var share = Math.Min(1f, (fixedWidth - width) / (float)room);
+            for (var i = 0; i < widths.Length; i++) widths[i] -= (int)Math.Ceiling(give[i] * share);
+            return widths;
         }
 
         public int HeightFor(int width)
@@ -405,7 +810,7 @@ namespace ForzaPaddock.App.Ui
                     var c = _items[i].control;
                     var h = Sizing.HeightFor(c, widths[i]);
                     if (i > starts[line] && _groupStarts.Contains(i)) x += GroupGap;
-                    c.SetBounds(x, top + (lineHeight - h) / 2, widths[i], h);
+                    c.SetBounds(x, top + (FromTop ? 0 : (lineHeight - h) / 2), widths[i], h);
                     x += widths[i] + Gap;
                 }
                 top += lineHeight + Gap;
@@ -442,6 +847,15 @@ namespace ForzaPaddock.App.Ui
         {
             base.OnBackColorChanged(e);
             foreach (var c in _items) c.BackColor = BackColor;
+        }
+
+        /// <summary>The columns, left to right.</summary>
+        public IReadOnlyList<Control> Items => _items;
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            base.OnPaint(e);
+            CardGround.Shadows(e.Graphics, this);
         }
 
         private bool Stacked(int width) => width < StackBelow;
@@ -481,6 +895,8 @@ namespace ForzaPaddock.App.Ui
         public TextBlock(string text = "", Font? font = null, Color? color = null)
         {
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
+            // Only to read: Tab does not stop here (it did, with nothing to show for it, until 2026-12-19).
+            SetStyle(ControlStyles.Selectable, false);
             Text = text;
             Font = font ?? Theme.Body();
             ForeColor = color ?? Theme.Text;
@@ -489,14 +905,35 @@ namespace ForzaPaddock.App.Ui
         /// <summary>One line, cut with "…" (for lists).</summary>
         public bool SingleLine { get; set; }
 
+        /// <summary>The mouse on a line cut with "…" shows the whole of it in a note.</summary>
+        public bool TipWhenCut { get; set; }
+
+        protected override void OnMouseEnter(EventArgs e)
+        {
+            base.OnMouseEnter(e);
+            if (TipWhenCut && SingleLine && PreferredWidth > Width + 1) HelpTip.Show(this, ClientRectangle, Text);
+        }
+
+        protected override void OnMouseLeave(EventArgs e)
+        {
+            base.OnMouseLeave(e);
+            if (TipWhenCut) HelpTip.Hide(this);
+        }
+
         private TextFormatFlags Flags => SingleLine
             ? TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding
             : TextFormatFlags.WordBreak | TextFormatFlags.NoPadding;
 
-        public int PreferredWidth => TextRenderer.MeasureText(Text.Length == 0 ? " " : Text, Font, new Size(int.MaxValue, int.MaxValue), TextFormatFlags.SingleLine | TextFormatFlags.NoPadding).Width + 1;
+        /// <summary>The labels' font is written with air between the letters (<see cref="Track"/>); the rest as Windows spaces it.</summary>
+        private bool Label => ReferenceEquals(Font, Theme.Eyebrow);
 
-        public int HeightFor(int width) => Text.Length == 0 ? 0 :
-            TextRenderer.MeasureText(Text, Font, new Size(Math.Max(1, width), int.MaxValue), Flags).Height;
+        public int PreferredWidth => Label
+            ? Track.WidthOf(Text.Length == 0 ? " " : Text, Font, Track.Normal) + 1
+            : TextRenderer.MeasureText(Text.Length == 0 ? " " : Text, Font, new Size(int.MaxValue, int.MaxValue), TextFormatFlags.SingleLine | TextFormatFlags.NoPadding).Width + 1;
+
+        public int HeightFor(int width) => Text.Length == 0 ? 0
+            : Label ? Track.Measure(Text, Font, Track.Normal, SingleLine ? 0 : Math.Max(1, width)).Height
+            : TextRenderer.MeasureText(Text, Font, new Size(Math.Max(1, width), int.MaxValue), Flags).Height;
 
         protected override void OnTextChanged(EventArgs e)
         {
@@ -505,10 +942,14 @@ namespace ForzaPaddock.App.Ui
             Invalidate();
         }
 
+        protected override void OnPaintBackground(PaintEventArgs e) => CardGround.Paint(e.Graphics, this);
+
         protected override void OnPaint(PaintEventArgs e)
         {
-            using (var b = new SolidBrush(BackColor)) e.Graphics.FillRectangle(b, ClientRectangle);
-            TextRenderer.DrawText(e.Graphics, Text, Font, ClientRectangle, ForeColor, BackColor, Flags);
+            // On the page (a light one too) a card's colours become the page's, and no text goes under 4.5:1.
+            var colour = Theme.On(BackColor, ForeColor);
+            if (Label) Track.Draw(e.Graphics, Text, Font, ClientRectangle, colour, Track.Normal, Flags);
+            else TextRenderer.DrawText(e.Graphics, Text, Font, ClientRectangle, colour, Flags);
         }
     }
 
@@ -520,8 +961,12 @@ namespace ForzaPaddock.App.Ui
         Danger,
     }
 
-    /// <summary>A rounded button: lime when it is the main action, dark otherwise.</summary>
-    internal sealed class PillButton : Control, IMeasure, IMeasureWidth
+    /// <summary>
+    /// A button as a pill (the demo of 2026-12-19): solid and light when it is the main action, with its icon on a disc of the
+    /// player's accent; outlined otherwise. The text is written in small capitals, spaced, and keeps its own case for the
+    /// screen reader. In a row too full for the window it gets narrower before anything is cut (<see cref="ISqueeze"/>).
+    /// </summary>
+    internal sealed class PillButton : Control, IMeasure, IMeasureWidth, ISqueeze
     {
         private bool _hover;
         private bool _down;
@@ -529,11 +974,11 @@ namespace ForzaPaddock.App.Ui
         public PillButton(string text, PillKind kind = PillKind.Secondary, string? glyph = null, EventHandler? click = null)
         {
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw | ControlStyles.Selectable, true);
+            AccessibleRole = AccessibleRole.PushButton;
             Text = text;
             Kind = kind;
             Glyph = glyph;
             Cursor = Cursors.Hand;
-            Font = Theme.BodySemibold(9.25f);
             if (click != null) Click += click;
         }
 
@@ -541,23 +986,27 @@ namespace ForzaPaddock.App.Ui
 
         public string? Glyph { get; set; }
 
-        public int PreferredWidth
-        {
-            get
-            {
-                // An icon with no text (the header's "Back the project" in a narrow window): a square button.
-                if (Text.Length == 0 && Glyph != null) return Theme.S(40) + Theme.ButtonShadow;
-                var w = TextRenderer.MeasureText(Text, Font, Size.Empty, TextFormatFlags.NoPadding).Width + Theme.S(32) + Theme.ButtonShadow;
-                if (Glyph != null) w += Theme.S(22);
-                return w;
-            }
-        }
+        private string Shown => Text.ToUpper(T.Culture);
 
-        // Every button keeps room for the shadow, so lime and dark buttons line up.
-        public int HeightFor(int width) => Theme.S(36) + Theme.ButtonShadow;
+        /// <summary>What is not the text: the ends of the pill, the icon and the shadow's room.</summary>
+        private int Around => (Glyph != null ? Theme.S(52) : Theme.S(30)) + Theme.ButtonShadow;
+
+        // An icon with no text (the header's "Back the project" in a narrow window): a round button.
+        public int PreferredWidth => Text.Length == 0 && Glyph != null ? Theme.S(40) + Theme.ButtonShadow
+            : Track.WidthOf(Shown, Theme.Mono(), Track.Normal) + Around;
+
+        public int TightestWidth => Text.Length == 0 ? PreferredWidth : Track.Tightest(Shown) + Around - Theme.S(8);
+
+        /// <summary>As low as a state pill, for a card's corner (<see cref="Card.AddCorner"/>).</summary>
+        public bool Small { get; set; }
+
+        // Every button keeps the room the shadow had, so rows keep their heights.
+        public int HeightFor(int width) => Theme.S(Small ? 30 : 36) + Theme.ButtonShadow;
 
         public void Set(string text, PillKind? kind = null, string? glyph = null)
         {
+            // Pages say this at every tick: nothing new, nothing drawn.
+            if (Text == text && (kind ?? Kind) == Kind && (glyph ?? Glyph) == Glyph) return;
             Text = text;
             if (kind.HasValue) Kind = kind.Value;
             if (glyph != null) Glyph = glyph;
@@ -601,61 +1050,92 @@ namespace ForzaPaddock.App.Ui
             base.OnMouseUp(e);
         }
 
+        protected override void OnGotFocus(EventArgs e)
+        {
+            base.OnGotFocus(e);
+            Invalidate();
+        }
+
+        protected override void OnLostFocus(EventArgs e)
+        {
+            base.OnLostFocus(e);
+            Invalidate();
+        }
+
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            base.OnKeyDown(e);
+            if (!e.Handled && Enabled && Keyboard.Presses(e)) OnClick(EventArgs.Empty);
+        }
+
+        protected override bool IsInputKey(Keys keyData) => keyData == Keys.Enter || base.IsInputKey(keyData);
+
+        protected override void OnPaintBackground(PaintEventArgs e) => CardGround.Paint(e.Graphics, this);
+
         protected override void OnPaint(PaintEventArgs e)
         {
             var g = e.Graphics;
             Theme.Smooth(g);
-            using (var b = new SolidBrush(BackColor)) g.FillRectangle(b, ClientRectangle);
-            Color fill, text, border;
+            var line = Theme.LineOn(BackColor);
+            var soft = Theme.SoftOn(BackColor);
+            Color? fill = _hover || _down ? soft : (Color?)null;
+            var border = _hover ? Theme.On(BackColor, Theme.Muted) : line;
+            var text = Theme.On(BackColor, Theme.Text);
             switch (Kind)
             {
                 case PillKind.Primary:
-                    fill = _hover && !_down ? Theme.Mix(Theme.Accent, Color.White, 0.25f) : Theme.Accent;
-                    text = Theme.OnAccent;
-                    border = fill;
+                    fill = _down ? Theme.Mix(Theme.Light, Color.Black, 0.18f) : _hover ? Color.White : Theme.Light;
+                    border = fill.Value;
+                    text = Theme.OnLight;
                     break;
                 case PillKind.Danger:
-                    fill = _hover ? Color.FromArgb(0x3a, 0x1d, 0x1d) : Theme.Surface2;
-                    text = Theme.Bad;
-                    border = _hover ? Theme.Bad : Theme.BorderStrong;
+                    fill = _hover ? Color.FromArgb(0x3a, 0x1d, 0x1d) : (Color?)null;
+                    text = _hover ? Theme.Bad : Theme.On(BackColor, Theme.Bad);
+                    border = _hover ? Theme.Bad : Theme.Mix(BackColor, text, 0.45f);
                     break;
                 case PillKind.Ghost:
-                    fill = _hover ? Theme.Surface2 : BackColor;
-                    text = Theme.Text;
-                    border = _hover ? Theme.BorderStrong : BackColor;
-                    break;
-                default:
-                    fill = _down ? Theme.Surface2 : _hover ? Theme.Raised : Theme.Surface2;
-                    text = Theme.Text;
-                    border = _hover ? Theme.Muted : Theme.BorderStrong;
+                    border = _hover ? border : Theme.OnPage(BackColor) ? line : Theme.Border;
                     break;
             }
             if (!Enabled)
             {
-                fill = Theme.Surface2;
-                text = Theme.Faint;
-                border = Theme.Border;
+                fill = null;
+                text = Theme.Mix(BackColor, Theme.On(BackColor, Theme.Faint), 0.75f);
+                border = Theme.HairlineOn(BackColor);
             }
             var s = Theme.ButtonShadow;
-            var lit = Kind == PillKind.Primary && Enabled;
-            var pressed = lit && _down;
-            var r = new RectangleF(0.5f + (pressed ? s : 0), 0.5f + (pressed ? s : 0), Width - 1.5f - s, Height - 1.5f - s);
-            if (lit && !pressed) Theme.Shadow(g, r, s);
-            // The main button takes the two tones of a two-tone theme.
-            if (lit && !_hover) Theme.FillAccent(g, r, Theme.Corner);
-            else Theme.Fill(g, r, Theme.Corner, fill, border);
+            var r = new RectangleF(0.5f, 0.5f, Width - 1f - s, Height - 1f - s);
+            if (fill.HasValue) Theme.Fill(g, r, Theme.PillCorner, fill.Value, border);
+            else Theme.Line(g, r, Theme.PillCorner, border);
             var box = Rectangle.Round(r);
-            var textSize = Text.Length == 0 ? Size.Empty : TextRenderer.MeasureText(Text, Font, Size.Empty, TextFormatFlags.NoPadding);
-            // The icon alone is centred on its own; with a text, the two together.
-            var total = Text.Length == 0 ? Theme.S(18) : textSize.Width + (Glyph != null ? Theme.S(22) : 0);
-            var x = box.Left + (box.Width - total) / 2;
+            if (Focused && ShowFocusCues)
+                Theme.Line(g, RectangleF.Inflate(r, -Theme.Sf(3), -Theme.Sf(3)), Theme.PillCorner, Kind == PillKind.Primary && Enabled ? Theme.OnLight : Theme.On(BackColor, Theme.Accent), 2f);
+            if (Text.Length == 0)
+            {
+                if (Glyph != null)
+                    TextRenderer.DrawText(g, Glyph, Theme.Icon(10.5f), box, text, TextFormatFlags.VerticalCenter | TextFormatFlags.HorizontalCenter | TextFormatFlags.NoPadding);
+                return;
+            }
+            var shown = Shown;
+            var icon = Glyph != null ? Theme.S(24) : 0;
+            var most = box.Width - icon - Theme.S(Width < PreferredWidth ? 16 : 22);
+            var wide = Math.Min(most, Track.WidthOf(shown, Theme.Mono(), Track.Normal));
+            var x = box.Left + (box.Width - wide - icon) / 2;
             if (Glyph != null)
             {
-                TextRenderer.DrawText(g, Glyph, Theme.Icon(10f), new Rectangle(x, box.Top, Theme.S(18), box.Height), text, TextFormatFlags.VerticalCenter | TextFormatFlags.HorizontalCenter | TextFormatFlags.NoPadding);
-                x += Theme.S(22);
+                var at = new Rectangle(x - Theme.S(3), box.Top, Theme.S(20), box.Height);
+                if (Kind == PillKind.Primary && Enabled)
+                {
+                    // The player's accent on the light pill: the icon's disc.
+                    var d = Theme.Sf(22);
+                    var disc = new RectangleF(at.Left + (at.Width - d) / 2f - Theme.Sf(2), box.Top + (box.Height - d) / 2f, d, d);
+                    Theme.FillAccent(g, disc, d / 2f);
+                    TextRenderer.DrawText(g, Glyph, Theme.Icon(8f), Rectangle.Round(disc), Theme.OnAccent, TextFormatFlags.VerticalCenter | TextFormatFlags.HorizontalCenter | TextFormatFlags.NoPadding);
+                }
+                else TextRenderer.DrawText(g, Glyph, Theme.Icon(10f), at, text, TextFormatFlags.VerticalCenter | TextFormatFlags.HorizontalCenter | TextFormatFlags.NoPadding);
+                x += icon;
             }
-            if (Text.Length > 0)
-                TextRenderer.DrawText(g, Text, Font, new Rectangle(x, box.Top, textSize.Width + 2, box.Height), text, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+            Track.Fit(g, shown, new Rectangle(x, box.Top, Math.Max(wide, most) + 2, box.Height), text, TextFormatFlags.Left);
         }
     }
 
@@ -673,7 +1153,8 @@ namespace ForzaPaddock.App.Ui
 
         public Toggle(string text, string description = "", bool value = false)
         {
-            SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
+            SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw | ControlStyles.Selectable, true);
+            AccessibleRole = AccessibleRole.CheckButton;
             _help = new HelpSpot(this);
             Text = text;
             Description = description;
@@ -688,8 +1169,31 @@ namespace ForzaPaddock.App.Ui
             set
             {
                 _help.Text = value ?? "";
+                AccessibleDescription = _help.Text;
                 Invalidate();
             }
+        }
+
+        protected override AccessibleObject CreateAccessibilityInstance() => new StateAccessible(this, () => _checked ? AccessibleStates.Checked : AccessibleStates.None);
+
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            base.OnKeyDown(e);
+            if (!e.Handled && Enabled && Keyboard.Presses(e)) Checked = !Checked;
+        }
+
+        protected override bool IsInputKey(Keys keyData) => keyData == Keys.Enter || base.IsInputKey(keyData);
+
+        protected override void OnGotFocus(EventArgs e)
+        {
+            base.OnGotFocus(e);
+            Invalidate();
+        }
+
+        protected override void OnLostFocus(EventArgs e)
+        {
+            base.OnLostFocus(e);
+            Invalidate();
         }
 
         public event EventHandler? CheckedChanged;
@@ -712,6 +1216,8 @@ namespace ForzaPaddock.App.Ui
             _checked = value;
             Invalidate();
         }
+
+        protected override void OnPaintBackground(PaintEventArgs e) => CardGround.Paint(e.Graphics, this);
 
         private int SwitchWidth => Theme.S(42);
 
@@ -747,36 +1253,63 @@ namespace ForzaPaddock.App.Ui
         {
             var g = e.Graphics;
             Theme.Smooth(g);
-            using (var b = new SolidBrush(BackColor)) g.FillRectangle(b, ClientRectangle);
             var tw = TextWidth(Width);
             var titleHeight = TextRenderer.MeasureText(Text, Theme.BodySemibold(), new Size(tw, int.MaxValue), TextFormatFlags.WordBreak | TextFormatFlags.NoPadding).Height;
             var y = (Height - titleHeight) / 2;
-            TextRenderer.DrawText(g, Text, Theme.BodySemibold(), new Rectangle(0, y, tw, titleHeight), Theme.Text, TextFormatFlags.WordBreak | TextFormatFlags.NoPadding);
+            TextRenderer.DrawText(g, Text, Theme.BodySemibold(), new Rectangle(0, y, tw, titleHeight), Theme.On(BackColor, Theme.Text), TextFormatFlags.WordBreak | TextFormatFlags.NoPadding);
             // The "i" after the last line of the name.
             var lastLine = titleHeight > TextRenderer.MeasureText("Ag", Theme.BodySemibold(), Size.Empty, TextFormatFlags.NoPadding).Height * 1.5 ? tw : Math.Min(tw, TextRenderer.MeasureText(g, Text, Theme.BodySemibold(), Size.Empty, TextFormatFlags.NoPadding).Width);
             _help.Paint(g, lastLine + Theme.S(8), y, titleHeight);
-            var track = new RectangleF(Width - SwitchWidth, (Height - Theme.S(22)) / 2f, SwitchWidth, Theme.S(22));
-            if (_checked) Theme.FillAccent(g, track, Theme.Corner);
-            else Theme.Fill(g, track, Theme.Corner, _hover ? Theme.Raised : Theme.Surface2, Theme.BorderStrong);
-            var knob = Theme.S(16);
-            var kx = _checked ? track.Right - knob - Theme.S(3) : track.Left + Theme.S(3);
-            Theme.Fill(g, new RectangleF(kx, track.Top + (track.Height - knob) / 2f, knob, knob), Theme.Sf(1), _checked ? Theme.OnAccent : Theme.Muted);
+            Switch(g, new RectangleF(Width - SwitchWidth, (Height - Theme.S(22)) / 2f, SwitchWidth, Theme.S(22)), _checked, _hover, BackColor);
+            if (Focused && ShowFocusCues)
+                Theme.FocusRing(g, new RectangleF(Width - SwitchWidth + 1f, (Height - Theme.S(22)) / 2f + 1f, SwitchWidth - 2f, Theme.S(22) - 2f), Theme.PillCorner, BackColor);
+        }
+
+        /// <summary>The demo's switch: a thin outline with a dot in it, at the left and grey when off, at the right and in the accent when on.</summary>
+        public static void Switch(Graphics g, RectangleF track, bool on, bool hover, Color back)
+        {
+            var r = new RectangleF(track.Left + 0.5f, track.Top + 0.5f, track.Width - 1f, track.Height - 1f);
+            if (hover) Theme.Fill(g, r, Theme.PillCorner, Theme.SoftOn(back));
+            Theme.Line(g, r, Theme.PillCorner, on ? Theme.On(back, Theme.Faint) : Theme.LineOn(back));
+            var knob = Theme.Sf(14);
+            var inset = (track.Height - knob) / 2f;
+            var dot = new RectangleF(on ? track.Right - knob - inset : track.Left + inset, track.Top + inset, knob, knob);
+            if (on && Theme.OnPage(back) && Theme.LightGround) Theme.Fill(g, dot, knob / 2f, Theme.Ink);
+            else if (on) Theme.FillAccent(g, dot, knob / 2f);
+            else Theme.Fill(g, dot, knob / 2f, Theme.Mix(back, Theme.On(back, Theme.Faint), 0.8f));
         }
     }
 
-    /// <summary>The pill on top that says what the app is receiving.</summary>
-    internal sealed class StatusPill : Control, IMeasureWidth
+    /// <summary>
+    /// An outlined pill with a dot and a few words in capitals: what the app is receiving, on top of the window, and any
+    /// state in a card ("Recebendo", "Em uso"). The dot is grey while nothing happens; the words always say it too.
+    /// </summary>
+    internal sealed class StatusPill : Control, IMeasure, IMeasureWidth, ISqueeze, IRecolour
     {
         private Color _dot = Theme.Faint;
 
-        public StatusPill()
+        public void Recolour(Func<Color, Color> to) => _dot = to(_dot);
+
+        public StatusPill(string text = "", Color? dot = null)
         {
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
-            Font = Theme.BodySemibold(9f);
+            SetStyle(ControlStyles.Selectable, false);
+            AccessibleRole = AccessibleRole.StaticText;
+            Text = text;
+            if (dot.HasValue) _dot = dot.Value;
             Height = Theme.S(30);
         }
 
-        public int PreferredWidth => TextRenderer.MeasureText(Text, Font, Size.Empty, TextFormatFlags.NoPadding).Width + Theme.S(40);
+        /// <summary>Wider than it needs (in a stack): the pill sits in the middle, or at the left.</summary>
+        public bool AlignLeft { get; set; }
+
+        private string Shown => Text.ToUpper(T.Culture);
+
+        public int PreferredWidth => Track.WidthOf(Shown, Theme.Mono(), Track.Normal) + Theme.S(45);
+
+        public int TightestWidth => Track.Tightest(Shown) + Theme.S(43);
+
+        public int HeightFor(int width) => Theme.S(30);
 
         public void Set(string text, Color dot)
         {
@@ -787,19 +1320,23 @@ namespace ForzaPaddock.App.Ui
             Invalidate();
         }
 
+        protected override void OnPaintBackground(PaintEventArgs e) => CardGround.Paint(e.Graphics, this);
+
         protected override void OnPaint(PaintEventArgs e)
         {
             var g = e.Graphics;
             Theme.Smooth(g);
-            using (var b = new SolidBrush(BackColor)) g.FillRectangle(b, ClientRectangle);
             var w = Math.Min(Width, PreferredWidth);
-            var r = new RectangleF((Width - w) / 2f + 0.5f, 0.5f, w - 1f, Height - 1f);
-            Theme.Fill(g, r, Theme.Corner, Theme.Surface, Theme.Border);
-            var d = Theme.S(8);
+            var r = new RectangleF((AlignLeft ? 0 : (Width - w) / 2) + 0.5f, 0.5f, w - 1f, Height - 1f);
+            Theme.Line(g, r, Theme.PillCorner, Theme.LineOn(BackColor));
+            var d = Theme.Sf(8);
+            var centre = new PointF(r.Left + Theme.S(13) + d / 2f, Height / 2f);
+            // On the sand the live dot is the ink's, as in the demo: no bright colour shows there.
+            var dot = Theme.OnPage(BackColor) && Theme.LightGround ? Theme.On(BackColor, _dot) : _dot;
             // Live (receiving, or the demo): the dot glows, if the player keeps the glow on.
-            if (_dot == Theme.Ok || _dot == Theme.Accent) Theme.GlowDot(g, new PointF(r.Left + Theme.S(14) + d / 2f, Height / 2f), d / 2f, _dot);
-            using (var b = new SolidBrush(_dot)) g.FillEllipse(b, r.Left + Theme.S(14), (Height - d) / 2f, d, d);
-            TextRenderer.DrawText(g, Text, Font, new Rectangle((int)r.Left + Theme.S(28), 0, (int)r.Width - Theme.S(30), Height), Theme.Text, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
+            if (_dot == Theme.Ok || _dot == Theme.Accent) Theme.GlowDot(g, centre, d / 2f, dot);
+            using (var b = new SolidBrush(dot)) g.FillEllipse(b, centre.X - d / 2f, centre.Y - d / 2f, d, d);
+            Track.Fit(g, Shown, new Rectangle((int)r.Left + Theme.S(32), 0, (int)r.Width - Theme.S(41), Height), Theme.On(BackColor, Theme.Text), TextFormatFlags.Left);
         }
     }
 
@@ -811,7 +1348,7 @@ namespace ForzaPaddock.App.Ui
             Box = new TextBox
             {
                 BorderStyle = BorderStyle.None,
-                BackColor = Theme.Surface2,
+                BackColor = Theme.Well,
                 ForeColor = Theme.Text,
                 Font = Theme.Body(10f),
                 Text = text,
@@ -867,8 +1404,7 @@ namespace ForzaPaddock.App.Ui
         {
             var g = e.Graphics;
             Theme.Smooth(g);
-            using (var b = new SolidBrush(BackColor)) g.FillRectangle(b, ClientRectangle);
-            Theme.Fill(g, new RectangleF(0.5f, 0.5f, Width - 1.5f, Height - 1.5f), Theme.Corner, Theme.Surface2, Box.Focused ? Theme.Accent : Theme.BorderStrong);
+            Theme.Fill(g, new RectangleF(0.5f, 0.5f, Width - 1.5f, Height - 1.5f), Theme.FieldCorner, Theme.Well, Box.Focused ? Theme.AccentText : Theme.BorderStrong);
         }
     }
 
@@ -878,25 +1414,30 @@ namespace ForzaPaddock.App.Ui
         public Divider()
         {
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint, true);
+            SetStyle(ControlStyles.Selectable, false);
         }
 
         public int HeightFor(int width) => Theme.S(9);
 
+        protected override void OnPaintBackground(PaintEventArgs e) => CardGround.Paint(e.Graphics, this);
+
         protected override void OnPaint(PaintEventArgs e)
         {
-            using (var b = new SolidBrush(BackColor)) e.Graphics.FillRectangle(b, ClientRectangle);
-            using (var p = new Pen(Theme.Border)) e.Graphics.DrawLine(p, 0, Height / 2, Width, Height / 2);
+            using (var p = new Pen(Theme.HairlineOn(BackColor))) e.Graphics.DrawLine(p, 0, Height / 2, Width, Height / 2);
         }
     }
 
     /// <summary>A small label and a big value (like a dashboard reading).</summary>
-    internal sealed class Stat : Control, IMeasure
+    internal sealed class Stat : Control, IMeasure, IRecolour
     {
         private string _value = "—";
+
+        public void Recolour(Func<Color, Color> to) => ValueColor = to(ValueColor);
 
         public Stat(string label)
         {
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
+            SetStyle(ControlStyles.Selectable, false);
             Text = label;
         }
 
@@ -915,12 +1456,13 @@ namespace ForzaPaddock.App.Ui
 
         public int HeightFor(int width) => Theme.S(58);
 
+        protected override void OnPaintBackground(PaintEventArgs e) => CardGround.Paint(e.Graphics, this);
+
         protected override void OnPaint(PaintEventArgs e)
         {
             var g = e.Graphics;
-            using (var b = new SolidBrush(BackColor)) g.FillRectangle(b, ClientRectangle);
-            TextRenderer.DrawText(g, Text, Theme.Body(8.5f), new Point(0, 0), Theme.Muted, TextFormatFlags.NoPadding);
-            TextRenderer.DrawText(g, _value, Theme.Display(18f), new Rectangle(0, Theme.S(18), Width, Height - Theme.S(18)), ValueColor, TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
+            Track.Fit(g, Text.ToUpper(T.Culture), new Rectangle(0, 0, Width, Theme.S(18)), Theme.On(BackColor, Theme.Muted), TextFormatFlags.Left);
+            TextRenderer.DrawText(g, _value, Theme.Display(18f), new Rectangle(0, Theme.S(18), Width, Height - Theme.S(18)), Theme.On(BackColor, ValueColor), TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
         }
     }
 
@@ -933,7 +1475,7 @@ namespace ForzaPaddock.App.Ui
             FormattingEnabled = true;
             DrawMode = DrawMode.OwnerDrawFixed;
             BorderStyle = BorderStyle.None;
-            BackColor = Theme.Surface2;
+            BackColor = Theme.Well;
             ForeColor = Theme.Text;
             IntegralHeight = false;
             ItemHeight = Theme.S(34);
@@ -953,9 +1495,13 @@ namespace ForzaPaddock.App.Ui
             var item = Items[e.Index];
             var selected = (e.State & DrawItemState.Selected) != 0;
             var g = e.Graphics;
-            using (var b = new SolidBrush(selected ? Theme.Raised : BackColor)) g.FillRectangle(b, e.Bounds);
+            CardGround.Flat(g, e.Bounds, BackColor);
             if (selected)
-                using (var b = new SolidBrush(Theme.Accent)) g.FillRectangle(b, e.Bounds.Left, e.Bounds.Top + Theme.S(6), Theme.S(3), e.Bounds.Height - Theme.S(12));
+            {
+                Theme.Smooth(g);
+                Theme.Fill(g, new RectangleF(e.Bounds.Left + 1f, e.Bounds.Top + 1f, e.Bounds.Width - 2f, e.Bounds.Height - 2f), Theme.Corner + Theme.Sf(2), Theme.Raised);
+                Theme.FillAccent(g, new RectangleF(e.Bounds.Left + Theme.S(4), e.Bounds.Top + e.Bounds.Height / 2f - Theme.Sf(8), Theme.Sf(3), Theme.Sf(16)), Theme.Sf(1.5f), vertical: true);
+            }
             var x = e.Bounds.Left + Theme.S(14);
             var detail = Detail?.Invoke(item);
             var mark = Marked?.Invoke(item) == true;
@@ -964,7 +1510,7 @@ namespace ForzaPaddock.App.Ui
             if (detail != null)
                 TextRenderer.DrawText(g, detail, Theme.Body(8.25f), new Rectangle(x, e.Bounds.Top + e.Bounds.Height / 2 + Theme.S(2), textRect.Width, e.Bounds.Height / 2), Theme.Muted, TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
             if (mark)
-                TextRenderer.DrawText(g, Theme.Glyph.Note, Theme.Icon(9f), new Rectangle(e.Bounds.Right - Theme.S(26), e.Bounds.Top, Theme.S(20), e.Bounds.Height), Theme.Accent, TextFormatFlags.VerticalCenter | TextFormatFlags.HorizontalCenter | TextFormatFlags.NoPadding);
+                TextRenderer.DrawText(g, Theme.Glyph.Note, Theme.Icon(9f), new Rectangle(e.Bounds.Right - Theme.S(26), e.Bounds.Top, Theme.S(20), e.Bounds.Height), Theme.AccentText, TextFormatFlags.VerticalCenter | TextFormatFlags.HorizontalCenter | TextFormatFlags.NoPadding);
         }
     }
 }

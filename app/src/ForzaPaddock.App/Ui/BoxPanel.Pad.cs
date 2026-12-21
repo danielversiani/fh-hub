@@ -18,15 +18,18 @@ namespace ForzaPaddock.App.Ui
         /// </summary>
         private void PadOptions(Stack into, bool ghost)
         {
-            // The photo DualSense first of the two (Auto picks it), not the enum's order (it only grows at its end).
-            // A build without the photo's pictures (app/README.md) offers only the drawn DualSense.
+            // The photo DualSense first of the two (Auto picks it), then the black and white photo Xbox and the drawn
+            // one (2026-12-15); not the enum's order (it only grows at its end). A build without a photo's pictures
+            // (app/README.md) offers only that controller's drawing.
             var photo = ForzaPaddock.App.Pad.PadPhotoArt.Shipped;
-            var looks = BoxOptions.PadLookChoices.Where(l => photo || l != PadLook.DualSensePhoto).Select(l => l.ToString()).ToArray();
+            var xboxPhoto = ForzaPaddock.App.Pad.XboxPhotoArt.Shipped;
+            var looks = BoxOptions.PadLookChoices.Where(l => (photo || l != PadLook.DualSensePhoto) && (xboxPhoto || !l.IsXboxPhoto()))
+                                                 .Select(l => l.ToString()).ToArray();
             if (ghost) Segments(into, "boxopts.ghostPadLook", looks, "boxopts.padLook.", o => o.ghostPadLook, (o, v) => o.ghostPadLook = v);
             else
             {
                 var look = Segments(into, "boxopts.padLook", looks, "boxopts.padLook.", o => o.padLook, (o, v) => o.padLook = v);
-                if (!photo) look.Help = T.Get("boxopts.padLook.helpDrawn");
+                if (!photo && !xboxPhoto) look.Help = T.Get("boxopts.padLook.helpDrawn");
                 Segments(into, "boxopts.padSource", Enum.GetNames(typeof(PadSourceChoice)), "boxopts.padSource.", o => o.padSource, (o, v) => o.padSource = v);
             }
             // The look this box draws when it is not the minimal one (Auto never is, without a controller).
@@ -70,8 +73,8 @@ namespace ForzaPaddock.App.Ui
 
     /// <summary>
     /// A label and a few options side by side, one lit (like <see cref="Segmented"/>); when they do not fit
-    /// beside the label they go under it, on as many lines as they need (the five looks of the controller
-    /// boxes since 2026-12-12), so no option's name is cut.
+    /// beside the label they go under it, on as many lines as they need (the controller boxes' looks: five since
+    /// 2026-12-12, seven since 2026-12-15), so no option's name is cut.
     /// </summary>
     internal sealed class SegmentRow : EditorRow
     {
@@ -199,7 +202,7 @@ namespace ForzaPaddock.App.Ui
         {
             var g = e.Graphics;
             Theme.Smooth(g);
-            using (var b = new SolidBrush(BackColor)) g.FillRectangle(b, ClientRectangle);
+            CardGround.Paint(g, this);
             var below = Below(Width);
             // The label: on its line, over the options when they go under it (the "i" on that line too).
             var labelRoom = (below ? Width : EditorLeft) - Theme.S(6);
@@ -368,7 +371,7 @@ namespace ForzaPaddock.App.Ui
         {
             var g = e.Graphics;
             Theme.Smooth(g);
-            using (var b = new SolidBrush(BackColor)) g.FillRectangle(b, ClientRectangle);
+            CardGround.Paint(g, this);
             var below = Below(Width);
             // The label: on its line, over the swatches when they go under it (the "i" on that line too).
             var labelRoom = (below ? Width : EditorLeft) - Theme.S(6);
@@ -388,16 +391,16 @@ namespace ForzaPaddock.App.Ui
                 {
                     var colour = Theme.FromHex(isCustom ? _value : _colours[i].hex, Color.White);
                     if (!Enabled) colour = Color.FromArgb(70, colour);
-                    using (var b = new SolidBrush(colour)) g.FillRectangle(b, r);
+                    using (var b = new SolidBrush(colour)) g.FillEllipse(b, r);
                 }
-                using (var p = new Pen(Theme.BorderStrong)) g.DrawRectangle(p, r.Left, r.Top, r.Width - 1, r.Height - 1);
+                using (var p = new Pen(Theme.BorderStrong)) g.DrawEllipse(p, r.Left, r.Top, r.Width - 1, r.Height - 1);
                 var ring = Rectangle.Inflate(r, Theme.S(3), Theme.S(3));
                 if (on)
                     using (var p = new Pen(Enabled ? Theme.Accent : Theme.Faint, Theme.Sf(2)))
-                        g.DrawRectangle(p, ring.Left, ring.Top, ring.Width - 1, ring.Height - 1);
+                        g.DrawEllipse(p, ring.Left, ring.Top, ring.Width - 1, ring.Height - 1);
                 else if (i == _hover)
                     using (var p = new Pen(Theme.Muted, Theme.Sf(1)))
-                        g.DrawRectangle(p, ring.Left, ring.Top, ring.Width - 1, ring.Height - 1);
+                        g.DrawEllipse(p, ring.Left, ring.Top, ring.Width - 1, ring.Height - 1);
             }
             if (Count == 0) return;
             // The custom swatch under the mouse says what it does.
@@ -424,7 +427,7 @@ namespace ForzaPaddock.App.Ui
                     },
                     Positions = new[] { 0f, 0.2f, 0.4f, 0.6f, 0.8f, 1f },
                 };
-                g.FillRectangle(brush, r);
+                g.FillEllipse(brush, r);
             }
         }
     }

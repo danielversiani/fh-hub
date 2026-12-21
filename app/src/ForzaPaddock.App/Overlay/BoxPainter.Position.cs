@@ -28,10 +28,12 @@ namespace ForzaPaddock.App.Overlay
             var h = (float)r.Height;
             var pad = Pad(r);
             Title(g, r, T.Get("hud.position.title"));
-            var titleSize = Math.Max(7.5f, Math.Min(12f, h * 0.12f));
-            var top = r.Top + pad * 0.6f + titleSize * 1.35f + Math.Max(2f, h * 0.04f);
+            // Under the title's line as Title() draws it (2026-12-21: from 10 px, none in a box too low; TitleBottom).
+            var top = TitleBottom(r) + Math.Max(2f, h * 0.04f);
             var bottom = r.Bottom - pad * 0.8f;
             var cap = Math.Max(6f, bottom - top);
+            // The place in a card's dots, its ending and the change in the plain numbers (2026-12-19).
+            var bigFace = BigFace(cap);
             var face = DisplayFace;
             var left = r.Left + pad;
             var room = r.Width - pad * 2f;
@@ -46,11 +48,17 @@ namespace ForzaPaddock.App.Overlay
             const float changeShare = 0.5f;
             var endingShare = T.Portuguese ? 1f : 0.46f;
             var gap = T.Portuguese ? 0f : 0.06f;
-            var width = OutlineWidth(face, number, cap, 0f, false, 1f) + cap * gap + OutlineWidth(face, ending, cap * endingShare, 0f, false, 1f) +
+            float Wide(Face figures) => OutlineWidth(figures, number, cap, 0f, false, 1f) + cap * gap + OutlineWidth(face, ending, cap * endingShare, 0f, false, 1f) +
                         (change != 0 ? cap * 0.35f + cap * changeShare * 1.1f + OutlineWidth(face, changeText, cap * changeShare, 0f, true, 1f) : 0f);
-            if (width > room && width > 0f) cap *= room / width;
+            var width = Wide(bigFace);
+            if (width > room && width > 0f)
+            {
+                // Narrowed under the dots' smallest size: the plain numbers (2026-12-19).
+                if (cap * room / width < DotsFrom) bigFace = face;
+                cap *= Math.Min(1f, room / Wide(bigFace));
+            }
             // The place changes seldom: its figures keep their own widths.
-            var x = left + Figures(g, face, number, cap, known ? Text : Muted, left, bottom, tabular: false) + cap * gap;
+            var x = left + Figures(g, bigFace, number, cap, known ? Text : Muted, left, bottom, tabular: false) + cap * gap;
             if (ending.Length > 0)
             {
                 var endingCap = cap * endingShare;

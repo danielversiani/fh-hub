@@ -206,10 +206,15 @@ namespace ForzaPaddock.App
             {
                 (BoxKind.Pad, "DualSensePhoto", Core.Pad.PadFamily.DualSense, o => o.padLook = nameof(Core.Pad.PadLook.DualSensePhoto)),
                 (BoxKind.Pad, "DualSense", Core.Pad.PadFamily.DualSense, o => o.padLook = nameof(Core.Pad.PadLook.DualSense)),
+                // The photo Xbox (2026-12-15), black (Auto's pick for an Xbox) and white.
+                (BoxKind.Pad, "XboxPhotoBlack", Core.Pad.PadFamily.Xbox, o => o.padLook = nameof(Core.Pad.PadLook.XboxPhotoBlack)),
+                (BoxKind.Pad, "XboxPhotoWhite", Core.Pad.PadFamily.Xbox, o => o.padLook = nameof(Core.Pad.PadLook.XboxPhotoWhite)),
                 (BoxKind.Pad, "Xbox", Core.Pad.PadFamily.Xbox, o => o.padLook = nameof(Core.Pad.PadLook.Xbox)),
                 (BoxKind.Pad, "Minimal", Core.Pad.PadFamily.Xbox, o => o.padLook = nameof(Core.Pad.PadLook.Minimal)),
                 (BoxKind.GhostPad, "DualSensePhoto", Core.Pad.PadFamily.DualSense, o => o.ghostPadLook = nameof(Core.Pad.PadLook.DualSensePhoto)),
                 (BoxKind.GhostPad, "DualSense", Core.Pad.PadFamily.DualSense, o => o.ghostPadLook = nameof(Core.Pad.PadLook.DualSense)),
+                (BoxKind.GhostPad, "XboxPhotoBlack", Core.Pad.PadFamily.Xbox, o => o.ghostPadLook = nameof(Core.Pad.PadLook.XboxPhotoBlack)),
+                (BoxKind.GhostPad, "XboxPhotoWhite", Core.Pad.PadFamily.Xbox, o => o.ghostPadLook = nameof(Core.Pad.PadLook.XboxPhotoWhite)),
                 (BoxKind.GhostPad, "Xbox", Core.Pad.PadFamily.Xbox, o => o.ghostPadLook = nameof(Core.Pad.PadLook.Xbox)),
                 (BoxKind.GhostPad, "Minimal", Core.Pad.PadFamily.Xbox, o => o.ghostPadLook = nameof(Core.Pad.PadLook.Minimal)),
             };
@@ -234,7 +239,7 @@ namespace ForzaPaddock.App
                     for (var i = 0; i < Pictures; i++) DrawBox(picture, kind, frames[(WarmUp + i) % frames.Count], style);
                     var ms = clock.Elapsed.TotalMilliseconds / Pictures;
                     var rate = 32.0 / OverlayManager.EveryTicks(kind);
-                    report.AppendLine(string.Format(CultureInfo.InvariantCulture, "  {0,-10} {1,-9} {2,-9} {3,6:0.00} ms  {4,3:0}/s  {5,5:0.0} ms/s",
+                    report.AppendLine(string.Format(CultureInfo.InvariantCulture, "  {0,-10} {1,-14} {2,-9} {3,6:0.00} ms  {4,3:0}/s  {5,5:0.0} ms/s",
                                                     kind, name, width + "x" + height, ms, rate, ms * rate));
                 }
             }

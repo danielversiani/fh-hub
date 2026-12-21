@@ -609,6 +609,8 @@ namespace ForzaPaddock.Core.Garage
         /// with a "?". True for a car made up by hand (the examples).
         /// </summary>
         public bool Confirmed = true;
+        /// <summary>Where the link came from (<see cref="CarLinkSource"/>), for the card's pill (2026-12-19); null without a name, or made up by hand.</summary>
+        public string? Source;
         public string? TuneName;
         public string? TuneCreator;
         public string? TuneCode;
@@ -626,6 +628,7 @@ namespace ForzaPaddock.Core.Garage
             {
                 info.Name = WithYear(car);
                 info.Confirmed = garage.Ordinals.IsConfirmed(ordinal);
+                info.Source = garage.Ordinals.SourceOf(ordinal);
             }
             var tune = SavedTune.LikelyApplied(garage.Saved, ordinal);
             if (tune != null && (tune.Name.Length > 0 || tune.Creator.Length > 0))

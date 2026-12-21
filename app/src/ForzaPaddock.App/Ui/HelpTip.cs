@@ -18,10 +18,12 @@ namespace ForzaPaddock.App.Ui
         public static int Size => Theme.S(16);
 
         /// <summary>Draws the "i": a thin circle, lit in the accent while the mouse is on it.</summary>
-        public static void Draw(Graphics g, Rectangle r, bool hot)
+        public static void Draw(Graphics g, Rectangle r, bool hot) => Draw(g, r, hot, Theme.Surface);
+
+        public static void Draw(Graphics g, Rectangle r, bool hot, Color back)
         {
-            var colour = hot ? Theme.Accent : Theme.Muted;
-            using (var p = new Pen(hot ? Theme.Accent : Theme.BorderStrong, Math.Max(1f, Theme.K)))
+            var colour = Theme.On(back, hot ? Theme.Accent : Theme.Muted);
+            using (var p = new Pen(hot ? colour : Theme.LineOn(back), Math.Max(1f, Theme.K)))
                 g.DrawEllipse(p, r.Left + 0.5f, r.Top + 0.5f, r.Width - 1.5f, r.Height - 1.5f);
             TextRenderer.DrawText(g, "i", Theme.BodySemibold(7f), r, colour, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
         }
@@ -47,7 +49,14 @@ namespace ForzaPaddock.App.Ui
             if (_window != null && !_window.IsDisposed) _window.Hide();
         }
 
-        /// <summary>The note: dark text on the light box, with the site's hard shadow.</summary>
+        /// <summary>Hides the note whoever opened it (the window is being built again, MainForm.RebuildUi).</summary>
+        public static void HideAll()
+        {
+            _owner = null;
+            if (_window != null && !_window.IsDisposed) _window.Hide();
+        }
+
+        /// <summary>The note: dark text on a light box with round corners, drawn by Windows with its own shadow (11 and later).</summary>
         private sealed class TipWindow : Form
         {
             private const int MaxWidth = 280;
@@ -57,7 +66,8 @@ namespace ForzaPaddock.App.Ui
                 FormBorderStyle = FormBorderStyle.None;
                 ShowInTaskbar = false;
                 StartPosition = FormStartPosition.Manual;
-                BackColor = Theme.Text;
+                BackColor = Theme.Light;
+                HandleCreated += (s, e) => Theme.RoundWindow(Handle);
                 SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint, true);
             }
 
@@ -69,21 +79,20 @@ namespace ForzaPaddock.App.Ui
                 {
                     var cp = base.CreateParams;
                     cp.ExStyle |= 0x08000000 | 0x80; // WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW
+                    if (Theme.Shadows) cp.ClassStyle |= 0x20000; // CS_DROPSHADOW
                     return cp;
                 }
             }
 
             private int Pad => Theme.S(10);
 
-            private int ShadowOffset => Theme.Shadows ? Theme.S(3) : 0;
-
             public void ShowFor(Form owner, Rectangle anchor, string text, bool beside)
             {
                 Text = text;
                 var font = Theme.Body(8.75f);
                 var size = TextRenderer.MeasureText(text, font, new Size(Theme.S(MaxWidth), int.MaxValue), TextFormatFlags.WordBreak | TextFormatFlags.NoPadding);
-                var w = size.Width + Pad * 2 + ShadowOffset;
-                var h = size.Height + Pad * 2 - Theme.S(2) + ShadowOffset;
+                var w = size.Width + Pad * 2;
+                var h = size.Height + Pad * 2 - Theme.S(2);
                 var area = Screen.FromRectangle(anchor).WorkingArea;
                 int x, y;
                 if (beside)
@@ -100,12 +109,6 @@ namespace ForzaPaddock.App.Ui
                 x = Math.Max(area.Left, Math.Min(x, area.Right - w));
                 y = Math.Max(area.Top, Math.Min(y, area.Bottom - h));
                 SetBounds(x, y, w, h);
-                // The box and its shadow only, so the screen shows in the two corners the shadow leaves.
-                var s = ShadowOffset;
-                var region = new Region(new Rectangle(0, 0, w - s, h - s));
-                if (s > 0) region.Union(new Rectangle(s, s, w - s, h - s));
-                Region?.Dispose();
-                Region = region;
                 if (Owner != owner) Owner = owner;
                 Invalidate();
                 if (!Visible) Show(owner);
@@ -114,11 +117,9 @@ namespace ForzaPaddock.App.Ui
             protected override void OnPaint(PaintEventArgs e)
             {
                 var g = e.Graphics;
-                var s = ShadowOffset;
-                g.Clear(Color.Black);
-                using (var b = new SolidBrush(Theme.Text)) g.FillRectangle(b, 0, 0, Width - s, Height - s);
-                TextRenderer.DrawText(g, Text, Theme.Body(8.75f), new Rectangle(Pad, Pad - Theme.S(1), Width - s - Pad * 2, Height - s - Pad * 2 + Theme.S(2)),
-                                      Color.FromArgb(0x0d, 0x0f, 0x10), TextFormatFlags.WordBreak | TextFormatFlags.NoPadding);
+                g.Clear(Theme.Light);
+                TextRenderer.DrawText(g, Text, Theme.Body(8.75f), new Rectangle(Pad, Pad - Theme.S(1), Width - Pad * 2, Height - Pad * 2 + Theme.S(2)),
+                                      Theme.OnLight, TextFormatFlags.WordBreak | TextFormatFlags.NoPadding);
             }
         }
     }
@@ -134,10 +135,35 @@ namespace ForzaPaddock.App.Ui
             Help = help;
             Cursor = Cursors.Help;
             Size = new Size(HelpTip.Size + Theme.S(4), HelpTip.Size + Theme.S(4));
-            AccessibleName = help;
+            AccessibleRole = AccessibleRole.HelpBalloon;
         }
 
-        public string Help { get; set; }
+        // The keyboard on it opens the note as the mouse does.
+        protected override void OnGotFocus(EventArgs e)
+        {
+            base.OnGotFocus(e);
+            if (ShowFocusCues) HelpTip.Show(this, Icon, Help);
+            Invalidate();
+        }
+
+        protected override void OnLostFocus(EventArgs e)
+        {
+            base.OnLostFocus(e);
+            HelpTip.Hide(this);
+            Invalidate();
+        }
+
+        public string Help
+        {
+            get => _help;
+            set
+            {
+                _help = value;
+                AccessibleName = value;
+            }
+        }
+
+        private string _help = "";
 
         public int PreferredWidth => HelpTip.Size + Theme.S(4);
 
@@ -171,8 +197,8 @@ namespace ForzaPaddock.App.Ui
         {
             var g = e.Graphics;
             Theme.Smooth(g);
-            using (var b = new SolidBrush(Parent?.BackColor ?? Theme.Bg)) g.FillRectangle(b, ClientRectangle);
-            HelpTip.Draw(g, Icon, _hot);
+            CardGround.Paint(g, this);
+            HelpTip.Draw(g, Icon, _hot || (Focused && ShowFocusCues), BackColor);
         }
     }
 
@@ -212,7 +238,7 @@ namespace ForzaPaddock.App.Ui
                 return;
             }
             Bounds = new Rectangle(x, top + (height - HelpTip.Size) / 2, HelpTip.Size, HelpTip.Size);
-            HelpTip.Draw(g, Bounds, _hot);
+            HelpTip.Draw(g, Bounds, _hot, _row.BackColor);
         }
 
         private void Track(Point p)

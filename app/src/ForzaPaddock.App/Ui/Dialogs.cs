@@ -93,7 +93,7 @@ namespace ForzaPaddock.App.Ui
                 WordWrap = true,
                 ScrollBars = ScrollBars.Vertical,
                 BorderStyle = BorderStyle.None,
-                BackColor = Theme.Bg,
+                BackColor = Theme.Well,
                 ForeColor = Theme.Text,
                 Font = Theme.Body(9.5f),
                 Dock = DockStyle.Fill,
@@ -103,7 +103,7 @@ namespace ForzaPaddock.App.Ui
             Theme.DarkScroll(box);
             // One panel holds everything, so a picture of the first control shows the whole window.
             var root = new Panel { Dock = DockStyle.Fill, BackColor = Theme.Surface };
-            var frame = new Panel { Dock = DockStyle.Fill, BackColor = Theme.Bg, Padding = new Padding(Theme.S(16), Theme.S(12), Theme.S(4), Theme.S(12)) };
+            var frame = new Panel { Dock = DockStyle.Fill, BackColor = Theme.Well, Padding = new Padding(Theme.S(16), Theme.S(12), Theme.S(4), Theme.S(12)) };
             frame.Controls.Add(box);
             var bar = new Stack { BackColor = Theme.Surface, Padding = new Padding(Theme.S(16), Theme.S(12), Theme.S(16), Theme.S(14)), Dock = DockStyle.Bottom };
             var row = bar.Add(new Row());

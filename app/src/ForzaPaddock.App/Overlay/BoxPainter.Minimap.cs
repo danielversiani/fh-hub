@@ -28,6 +28,7 @@ namespace ForzaPaddock.App.Overlay
         /// <summary>The minimap, background included, for the Radar page's preview.</summary>
         public static void PaintMinimapBox(Graphics g, Rectangle r, BoxStyle style, GhostRadarDesign design, DeltaBarDesign look, MinimapReading reading)
         {
+            _kind = BoxKind.Radar; // the card's label number, as Paint sets it on the overlay path
             Begin(style);
             BoxBackground.Paint(g, new RectangleF(r.Left, r.Top, r.Width, r.Height), style);
             PaintMinimap(g, r, design, look, reading);
@@ -35,6 +36,19 @@ namespace ForzaPaddock.App.Overlay
 
         /// <summary>The times under the map: two columns, each a small name over a big time.</summary>
         private static readonly string[] TimeKeys = { "minimap.lap", "minimap.estimate", "minimap.last", "minimap.sessionBest", "minimap.carBest" };
+
+        /// <summary>
+        /// A time's name: in a sprint the first three are named as a run's ("Tempo", "Chegada estimada", "Última tentativa"),
+        /// as the Times box and the delta bar do (the sweep of 2026-12-20); a route not yet known keeps the lap's names.
+        /// </summary>
+        private static string TimeName(int i, bool? circuit) => T.Get(circuit == false && i <= 2 ? TimeKeys[i] + ".run" : TimeKeys[i]);
+
+        /// <summary>
+        /// The smallest size the minimap's words are drawn at, before the box's text size (the owner, 2026-12-20: "Vc consegue
+        /// ler alguma coisa nos textos do minimapa? Pq eu não consigo"). They grow with the box from there, with no ceiling;
+        /// one that would not fit at this size is left out rather than shrunk under it (the agent's suggestion: about 10 px at 1080p).
+        /// </summary>
+        private const float MapMinText = 10f;
 
         /// <summary>Where the minimap's parts sit in its box.</summary>
         private struct MinimapLayout
@@ -46,15 +60,23 @@ namespace ForzaPaddock.App.Overlay
             public static MinimapLayout Of(Rectangle r, GhostRadarDesign design)
             {
                 var l = new MinimapLayout { Pad = Pad(r) };
-                l.TitleSize = Math.Max(7.5f, Math.Min(12f, r.Height * 0.045f));
+                // No ceiling (the sweep of 2026-12-20: they stopped at 12 and 30 px however big the box): the title and the rows grow
+                // with the box; its width holds them, so the two columns of times never run over each other.
+                l.TitleSize = Math.Max(MapMinText, Math.Min(r.Height * 0.042f, r.Width * 0.06f)) * TitleScale;
                 l.TitleFont = FontOf(l.TitleSize, true);
-                l.Row = Math.Max(13f, Math.Min(30f, r.Height * 0.058f));
-                l.LabelFont = FontOf(Math.Max(7f, l.Row * 0.5f), false);
+                l.Row = Math.Max(13f, Math.Min(r.Height * 0.058f, r.Width * 0.09f));
+                // A narrow card makes its rows smaller, so the times never run over each other (2026-12-19).
+                if (_cards) l.Row = Math.Max(11f, Math.Min(l.Row, r.Width * (_ink?.Dots == true ? 0.068f : 0.079f)));
+                l.LabelFont = FontOf(Math.Max(MapMinText, l.Row * 0.56f), false);
                 l.ValueFont = Display(Math.Max(9f, l.Row * 0.82f));
                 l.CellHeight = l.LabelFont.Height * 0.92f + l.ValueFont.Height * 0.95f + l.Row * 0.12f;
                 var top = r.Top + l.Pad * 0.6f + l.TitleFont.Height * 1.25f;
                 var bottom = r.Bottom - l.Pad * 0.7f;
-                var best = design.showPossibleBest ? l.Row * 2.15f : 0f;
+                // The best lap's band holds two lines of text (the time, then the sectors): it grows with the box's text size
+                // (2026-12-20), and so do the times' cells (their fonts' heights) and the title's band; the map takes what is left.
+                // At least its two lines' fonts (they no longer go under the readable size).
+                var best = design.showPossibleBest
+                    ? Math.Max(l.Row * 2.15f * TextScale, Display(Math.Max(9f, l.Row * 0.86f)).Height + FontOf(MapSectorSize(l.Row), false).Height + l.Row * 0.3f) : 0f;
                 l.Best = new RectangleF(r.Left + l.Pad, bottom - best, r.Width - l.Pad * 2f, best);
                 if (best > 0f) bottom -= best + l.Row * 0.35f;
                 var times = design.showTimes ? l.CellHeight * ((TimeKeys.Length + 1) / 2) : 0f;
@@ -170,7 +192,12 @@ namespace ForzaPaddock.App.Overlay
 
         private static void MinimapBox(Graphics g, Rectangle r, Frame f, GhostRadarDesign design, DeltaBarDesign look, GhostRef kind)
         {
-            var reading = MinimapReading.From(f.Delta, kind, design.alsoReference);
+            var reading = MinimapReading.From(f.Delta, kind, design.alsoReference, DeltaMainRule.Of(look));
+            // Circuit or sprint as the HUD boxes know it (HudTracker: the championship's word, the game's two clocks), which
+            // tells a sprint on its first run too; the minimap's own guess needs a whole run of the route (the review of the
+            // 2026-12-21 sweep, T15).
+            if (reading.InEvent && !ReferenceEquals(reading, MinimapReading.None) && f.Hud.InEvent && f.Hud.Circuit.HasValue)
+                reading.Circuit = f.Hud.Circuit;
             if (reading.Path.Count < 2 && Editing) reading = MinimapDemo.At(Environment.TickCount / 1000.0, kind);
             PaintMinimap(g, r, design, look, reading);
         }
@@ -230,10 +257,15 @@ namespace ForzaPaddock.App.Overlay
         private static void MinimapStill(Graphics g, Rectangle r, GhostRadarDesign design, DeltaBarDesign look, MinimapReading reading)
         {
             var l = MinimapLayout.Of(r, design);
-            DrawText(g, T.Get("minimap.title"), l.TitleFont, Muted, r.Left + l.Pad, r.Top + l.Pad * 0.6f);
-            var small = FontOf(Math.Max(7f, l.TitleSize * 0.92f), false);
-            DrawTextRight(g, RefLabel(reading), small, SpeedoPainter.ColourOf(design.ghostColour), r.Right - l.Pad,
-                          r.Top + l.Pad * 0.6f + (l.TitleFont.Height - small.Height) / 2f);
+            // A card has its numbered label in the title's place (2026-12-19); the map itself keeps its look for now.
+            // The reference at the right of the title, drawn as the close radar draws it (GhostRefLabel, the sweep of 2026-12-20).
+            if (_cards) GhostRefLabel(g, r, l.Pad, CardLabel(g, r, T.Get("minimap.title")), RefLabel(reading), SpeedoPainter.ColourOf(design.ghostColour), 0f);
+            else
+            {
+                DrawText(g, T.Get("minimap.title"), l.TitleFont, Muted, r.Left + l.Pad, r.Top + l.Pad * 0.6f);
+                GhostRefLabel(g, r, l.Pad, r.Left + l.Pad + g.MeasureString(T.Get("minimap.title"), l.TitleFont).Width, RefLabel(reading),
+                              SpeedoPainter.ColourOf(design.ghostColour), l.TitleSize);
+            }
 
             // Following the car, the route moves every frame: it is drawn with the dots.
             if (design.View == MapView.Whole && l.Map.Height >= 24f && reading.Path.Count >= 2)
@@ -244,15 +276,34 @@ namespace ForzaPaddock.App.Overlay
                 for (var i = 0; i < TimeKeys.Length; i++)
                 {
                     var cell = l.Cell(i);
-                    DrawText(g, T.Get(TimeKeys[i]), l.LabelFont, Muted, cell.Left, cell.Top);
+                    var room = i == TimeKeys.Length - 1 && i % 2 == 0 ? l.Times.Width : cell.Width - 2f;
+                    var size = Math.Max(MapMinText, l.Row * (_cards ? 0.54f : 0.56f));
+                    var name = TimeName(i, reading.Circuit);
+                    // The estimate says which reference it is from ("vs. sessão") where its cell has room at full size (the sweep of 2026-12-20).
+                    if (i == 1 && reading.EstimateRef is DeltaRef from && MapFits(g, name + " " + T.Get(DeltaMainRule.TagKey(from)), size, room))
+                        name += " " + T.Get(DeltaMainRule.TagKey(from));
+                    if (_cards) MapMono(g, name, size, CardMuted, cell.Left + l.LabelFont.Size / 6f, cell.Top + l.LabelFont.Size, room);
+                    else MapWord(g, name, size, false, Muted, cell.Left, cell.Top, room);
                 }
             }
             if (design.showPossibleBest && l.Best.Height > 0f)
             {
+                if (_cards)
+                {
+                    var plate = new RectangleF(l.Best.X + 0.5f, l.Best.Y + 0.5f, l.Best.Width - 1f, l.Best.Height - 1f);
+                    using (var shape = Corners(plate, Math.Min(10f, plate.Height * 0.2f)))
+                    using (var edge = new Pen(_shadow ? Color.FromArgb(90, 255, 255, 255) : CardLine, 1f))
+                        g.DrawPath(edge, shape);
+                    var time = g.MeasureString(Clock(88.888f), Display(Math.Max(9f, l.Row * 0.86f))).Width;
+                    MapMono(g, T.Get("minimap.possibleBest"), Math.Max(MapMinText, l.Row * 0.54f), CardMuted, l.Best.Left + l.Row * 0.45f, l.Best.Top + l.Row * 0.75f,
+                            l.Best.Width - l.Row * 0.9f - time);
+                    return;
+                }
                 using (var b = new SolidBrush(Color.FromArgb(120, 0, 0, 0))) g.FillRectangle(b, l.Best);
                 using (var pen = new Pen(Border, 1f)) g.DrawRectangle(pen, l.Best.X, l.Best.Y, l.Best.Width, l.Best.Height);
-                var title = FontOf(Math.Max(7f, l.Row * 0.48f), true);
-                DrawText(g, T.Get("minimap.possibleBest"), title, Muted, l.Best.Left + l.Row * 0.35f, l.Best.Top + l.Row * 0.2f);
+                var clock = g.MeasureString(Clock(88.888f), Display(Math.Max(9f, l.Row * 0.86f))).Width;
+                MapWord(g, T.Get("minimap.possibleBest"), Math.Max(MapMinText, l.Row * 0.54f), true, Muted, l.Best.Left + l.Row * 0.35f, l.Best.Top + l.Row * 0.2f,
+                        l.Best.Width - l.Row * 0.9f - clock);
             }
         }
 
@@ -261,9 +312,9 @@ namespace ForzaPaddock.App.Overlay
         {
             var follow = design.View == MapView.Follow;
             var marks = reading.Sectors == null ? "" : string.Join(",", reading.Sectors.Marks) + "@" + reading.Sectors.RouteLength.ToString(CultureInfo.InvariantCulture);
-            var still = string.Join("|", reading.PathKey == null ? 0 : RuntimeHelpers.GetHashCode(reading.PathKey), reading.Path.Count, reading.Whole, follow ? "" : marks, RefLabel(reading),
+            var still = string.Join("|", reading.PathKey == null ? 0 : RuntimeHelpers.GetHashCode(reading.PathKey), reading.Path.Count, reading.Whole, follow ? "" : marks, RefLabel(reading), reading.Circuit, reading.EstimateRef,
                                     design.View, design.fitTurn, design.showSectors, design.showTimes, design.showPossibleBest, design.ghostColour, look.fasterColour, look.slowerColour,
-                                    _shadow, T.Get("minimap.title"));
+                                    _shadow, T.Get("minimap.title"), Options.timesDecimals);
             DrawKept(g, "minimap", r, still, kg => MinimapStill(kg, r, design, look, reading));
             var l = MinimapLayout.Of(r, design);
             var ghost = SpeedoPainter.ColourOf(design.ghostColour);
@@ -295,8 +346,10 @@ namespace ForzaPaddock.App.Overlay
                 }
                 if (reading.InEvent) Dot(g, fit.At(reading.CarX, reading.CarZ), dot * 0.85f, Color.White, Math.Max(1f, dot * 0.3f));
                 g.Restore(state);
+                // In a card the tags stay under its label (2026-12-19).
+                var tags = _cards ? Rectangle.FromLTRB(r.Left, (int)(CardLabelBase(r) + 2f), r.Right, r.Bottom) : r;
                 var taken = new List<RectangleF>();
-                var tagFont = FontOf(Math.Max(7f, l.TitleSize * 0.88f), false);
+                var tagFont = FontOf(Math.Max(MapMinText, l.TitleSize * 0.85f), false);
                 for (var i = 0; i < ghosts.Length; i++)
                 {
                     // Off the map while following: an arrow on its edge points to the ghost.
@@ -306,33 +359,41 @@ namespace ForzaPaddock.App.Overlay
                         continue;
                     }
                     var tag = ghosts.Length == 1 ? T.Get("minimap.ghostTag") : T.Format("minimap.ghostTagN", i + 1);
-                    taken.Add(GhostTag(g, places[i], dot * 1.15f, tag, tagFont, colours[i], r, taken));
+                    taken.Add(GhostTag(g, places[i], dot * 1.15f, tag, tagFont, colours[i], tags, taken));
                 }
             }
             else if (l.Map.Height >= 24f)
             {
-                var note = FontOf(Math.Max(7.5f, l.TitleSize), false);
+                var note = FontOf(l.TitleSize, false);
                 DrawCentered(g, T.Get(reading.InEvent ? "minimap.drawing" : "minimap.none"), note, Muted, l.Map);
             }
 
             if (design.showTimes && l.Times.Height > 0f)
             {
                 var value = l.ValueFont;
-                var gapFont = Display(Math.Max(7.5f, l.Row * 0.56f));
                 float?[] values = { reading.InEvent ? reading.LapTime : (float?)null, reading.Estimate, reading.Last, reading.SessionBest, reading.CarBest };
                 for (var i = 0; i < values.Length; i++)
                 {
                     var cell = l.Cell(i);
                     var y = cell.Top + l.LabelFont.Height * 0.92f;
-                    var text = values[i].HasValue ? Clock(values[i]!.Value) : "—";
-                    DrawText(g, text, value, values[i].HasValue ? Text : Muted, cell.Left, y);
+                    var text = values[i].HasValue ? Clock(values[i]!.Value) : Dashes();
+                    // Bigger text (2026-12-20) stays in its column: back toward 100% where it would run into the next one.
+                    var shown = Roomy(g, text, value, Display, Math.Max(9f, l.Row * 0.82f), i == TimeKeys.Length - 1 && i % 2 == 0 ? l.Times.Width : cell.Width);
+                    DrawText(g, text, shown, values[i].HasValue ? Text : Muted, cell.Left, y);
                     if (i == 1 && reading.EstimateGap.HasValue && values[i].HasValue)
                     {
                         var gap = reading.EstimateGap.Value;
-                        var colour = DeltaText.IsZero(gap, look.decimals) ? Muted
+                        // The main delta's decimals (the bar's, DeltaMainRule).
+                        var decimals = DeltaMainRule.Of(look).Decimals;
+                        var colour = DeltaText.IsZero(gap, decimals) ? Muted
                             : gap < 0f ? SpeedoPainter.ColourOf(look.fasterColour) : SpeedoPainter.ColourOf(look.slowerColour);
-                        var width = g.MeasureString(text, value).Width;
-                        DrawText(g, DeltaText.Gap(gap, look.decimals, T.Culture), gapFont, colour, cell.Left + width + l.Row * 0.1f, y + (value.Height - gapFont.Height) * 0.75f);
+                        var width = g.MeasureString(text, shown).Width;
+                        var gapText = DeltaText.Gap(gap, decimals, T.Culture);
+                        // The estimate's gap (the owner's photo of 2026-12-20: "+32.469") keeps inside its cell, at any text size (the
+                        // sweep of 2026-12-20: at 100% it ran past the box's right edge): smaller down to the readable size, else left out.
+                        var gapShown = Shrunk(g, gapText, px => Display(px), Math.Max(MapMinText, l.Row * 0.56f), cell.Right - cell.Left - width - l.Row * 0.1f);
+                        if (gapShown != null)
+                            DrawText(g, gapText, gapShown, colour, cell.Left + width + l.Row * 0.1f, y + (shown.Height - gapShown.Height) * 0.75f);
                     }
                 }
             }
@@ -342,29 +403,117 @@ namespace ForzaPaddock.App.Overlay
                 var sectors = reading.Sectors;
                 var big = Display(Math.Max(9f, l.Row * 0.86f));
                 var possible = sectors?.PossibleBest;
-                DrawTextRight(g, possible.HasValue ? Clock(possible.Value) : "—", big, possible.HasValue ? Text : Muted, l.Best.Right - l.Row * 0.35f, l.Best.Top + l.Row * 0.08f);
+                DrawTextRight(g, possible.HasValue ? Clock(possible.Value) : Dashes(), big, possible.HasValue ? Text : Muted, l.Best.Right - l.Row * 0.35f, l.Best.Top + l.Row * 0.08f);
                 if (sectors != null)
                 {
-                    var part = FontOf(Math.Max(7f, l.Row * 0.5f), false);
+                    var partSize = MapSectorSize(l.Row);
                     var magenta = SpeedoPainter.ColourOf(GhostRadarDesign.SessionBestColour);
                     var column = (l.Best.Width - l.Row * 0.7f) / SectorState.Count;
-                    var y = l.Best.Bottom - part.Height - l.Row * 0.18f;
-                    for (var k = 0; k < SectorState.Count; k++)
+                    // The widest sector ("S2 34,56") stays in its column at any text size: smaller down to the readable size; failing
+                    // that the "S1" names go, then the line (the sweep of 2026-12-20: never under the readable size).
+                    var names = true;
+                    var part = Shrunk(g, Widest(g, sectors, FontOf(partSize, false), true), px => FontOf(px, false), partSize, column - l.Row * 0.1f);
+                    if (part == null)
+                    {
+                        names = false;
+                        part = Shrunk(g, Widest(g, sectors, FontOf(partSize, false), false), px => FontOf(px, false), partSize, column - l.Row * 0.1f);
+                    }
+                    var y = part == null ? 0f : l.Best.Bottom - part.Height - l.Row * 0.18f;
+                    for (var k = 0; part != null && k < SectorState.Count; k++)
                     {
                         var x = l.Best.Left + l.Row * 0.35f + k * column;
-                        var name = "S" + (k + 1).ToString(CultureInfo.InvariantCulture) + " ";
-                        DrawText(g, name, part, Muted, x, y);
+                        var name = names ? "S" + (k + 1).ToString(CultureInfo.InvariantCulture) + " " : "";
+                        if (names) DrawText(g, name, part, Muted, x, y);
                         var best = sectors.Best[k];
-                        var nameWidth = g.MeasureString(name, part).Width * 0.9f;
-                        var time = best.HasValue ? best.Value.ToString("0.00", T.Culture) : "—";
+                        var nameWidth = names ? g.MeasureString(name, part).Width * 0.9f : 0f;
+                        var time = best.HasValue ? best.Value.ToString("0.00", T.Culture) : DeltaText.None;
                         DrawText(g, time, part, best.HasValue ? magenta : Muted, x + nameWidth, y);
-                        if (!best.HasValue) continue;
+                        // The lap it came from ("v3"); a sprint has no laps.
+                        if (!best.HasValue || reading.Circuit == false) continue;
                         var lap = T.Format("minimap.fromLap", sectors.BestLap[k].ToString(CultureInfo.InvariantCulture));
                         var used = nameWidth + g.MeasureString(time, part).Width * 0.92f;
                         if (used + g.MeasureString(lap, part).Width < column) DrawText(g, lap, part, Muted, x + used, y);
                     }
                 }
             }
+        }
+
+        /// <summary>
+        /// A text drawn bigger than the app's own (<see cref="TextScale"/> over 1, 2026-12-20) that would run past
+        /// <paramref name="width"/>: smaller until it fits, never under the app's own size. At 100% or less, the font given.
+        /// </summary>
+        /// <param name="at">The font helper the text is drawn with (<see cref="Display"/> or <see cref="FontOf"/>), which scales.</param>
+        /// <param name="pixels">The size asked of <paramref name="at"/> for <paramref name="font"/>.</param>
+        private static Font Roomy(Graphics g, string text, Font font, Func<float, Font> at, float pixels, float width)
+        {
+            if (TextScale <= 1f || text.Length == 0) return font;
+            var w = g.MeasureString(text, font).Width;
+            if (w <= width || w <= 0f) return font;
+            return at(Math.Max(pixels / TextScale, width > 0f ? pixels * width / w : 0f));
+        }
+
+        /// <summary>The possible best's sector line's size for a row (never under the readable size).</summary>
+        private static float MapSectorSize(float row) => Math.Max(MapMinText, row * 0.56f);
+
+        /// <summary>The widest of the three sectors' texts ("S2 34,56", or the time alone), for the line's fit.</summary>
+        private static string Widest(Graphics g, SectorState sectors, Font font, bool names)
+        {
+            var widest = "";
+            var most = 0f;
+            for (var k = 0; k < SectorState.Count; k++)
+            {
+                var said = (names ? "S" + (k + 1).ToString(CultureInfo.InvariantCulture) + " " : "") + (sectors.Best[k]?.ToString("0.00", T.Culture) ?? DeltaText.None);
+                var w = g.MeasureString(said, font).Width;
+                if (w <= most) continue;
+                most = w;
+                widest = said;
+            }
+            return widest;
+        }
+
+        /// <summary>
+        /// The font a text fits <paramref name="width"/> in: asked at <paramref name="pixels"/> (before the box's text size),
+        /// smaller where it does not fit, but never under <see cref="MapMinText"/>; null when it does not fit even so (the text
+        /// is then left out, the sweep of 2026-12-20).
+        /// </summary>
+        private static Font? Shrunk(Graphics g, string text, Func<float, Font> at, float pixels, float width)
+        {
+            var font = at(pixels);
+            if (text.Length == 0) return font;
+            var w = g.MeasureString(text, font).Width;
+            if (w <= width) return font;
+            if (width <= 0f || pixels <= MapMinText) return null;
+            font = at(Math.Max(MapMinText, (float)Math.Floor(pixels * width / w * 4f) / 4f));
+            return g.MeasureString(text, font).Width <= width ? font : null;
+        }
+
+        /// <summary>A small word (classic) or a card's label fits its room at <paramref name="pixels"/>, unshrunk (a card's without its air).</summary>
+        private static bool MapFits(Graphics g, string text, float pixels, float room) =>
+            (_cards ? TrackedWidth(g, text.ToUpper(T.Culture), CardLabelFont(pixels), 0f) : g.MeasureString(text, FontOf(pixels, false)).Width) <= room;
+
+        /// <summary>A small word of the minimap (classic look) in its room: <see cref="Shrunk"/>, so readable or not drawn.</summary>
+        private static void MapWord(Graphics g, string text, float pixels, bool bold, Color colour, float x, float y, float room)
+        {
+            var font = Shrunk(g, text, px => FontOf(px, bold), pixels, room);
+            if (font != null) DrawText(g, text, font, colour, x, y);
+        }
+
+        /// <summary>
+        /// A card's small label (<see cref="CardMono"/>, tracked capitals) in its room, never under the readable size: it loses
+        /// its air first, then shrinks down to <see cref="MapMinText"/>; past that it is left out, not drawn at 6.5 px.
+        /// </summary>
+        private static void MapMono(Graphics g, string text, float pixels, Color colour, float x, float baseline, float room)
+        {
+            var label = text.ToUpper(T.Culture);
+            var bare = TrackedWidth(g, label, CardLabelFont(pixels), 0f);
+            if (bare > room)
+            {
+                if (room <= 0f || pixels <= MapMinText) return;
+                var smaller = Math.Max(MapMinText, (float)Math.Floor(pixels * room / bare * 4f) / 4f);
+                if (TrackedWidth(g, label, CardLabelFont(smaller), 0f) > room) return;
+                pixels = smaller;
+            }
+            CardMono(g, text, pixels, colour, x, baseline, -1, room);
         }
 
         /// <summary>The first sample at or past <paramref name="d"/>.</summary>
@@ -466,22 +615,33 @@ namespace ForzaPaddock.App.Overlay
             var rect = place ?? new RectangleF(first, above, w, h);
             for (var tries = 0; place == null && taken != null && tries < 4 && taken.Exists(t => t.IntersectsWith(rect)); tries++)
                 rect = new RectangleF(first, Clamp(rect.Y + h + 2f), w, h);
-            using (var fill = new SolidBrush(Color.FromArgb(225, 7, 9, 10))) g.FillRectangle(fill, rect);
-            using (var pen = new Pen(colour, 1.2f)) g.DrawRectangle(pen, rect.X, rect.Y, rect.Width, rect.Height);
+            using (var fill = new SolidBrush(Color.FromArgb(225, 7, 9, 10)))
+            using (var pen = new Pen(colour, 1.2f))
+            {
+                if (_cards)
+                    using (var shape = Corners(rect, rect.Height * 0.4f))
+                    {
+                        g.FillPath(fill, shape);
+                        g.DrawPath(pen, shape);
+                    }
+                else
+                {
+                    g.FillRectangle(fill, rect);
+                    g.DrawRectangle(pen, rect.X, rect.Y, rect.Width, rect.Height);
+                }
+            }
             using (var b = new SolidBrush(colour)) g.DrawString(text, font, b, rect.X + font.Size * 0.2f, rect.Y + (h - size.Height) / 2f);
             return rect;
         }
 
-        /// <summary>A lap time as the game shows it: 1:00.412.</summary>
-        private static string Clock(float seconds)
-        {
-            if (seconds < 0f) seconds = 0f;
-            // Rounded to the whole millisecond first, so 59.9996 s reads 1:00.000 (not 0:60.000), the same rule as
-            // the HUD boxes' clocks (BoxPainter.Hud.cs HudClock).
-            var ms = (long)Math.Round(seconds * 1000.0, MidpointRounding.AwayFromZero);
-            var m = ms / 60000;
-            var s = (ms - m * 60000) / 1000.0;
-            return m.ToString(CultureInfo.InvariantCulture) + ":" + s.ToString("00.000", CultureInfo.InvariantCulture);
-        }
+        /// <summary>
+        /// A lap time: the HUD boxes' clock (<see cref="HudClock"/>), the one time formatter of the boxes (the sweep of
+        /// 2026-12-20: the minimap kept its own copy), so its decimal sign follows the app's language like theirs, and its
+        /// decimals the Times box's option (T14: with 2 the Times box read 1:23.45 and the minimap 1:23.456 for one lap).
+        /// </summary>
+        private static string Clock(float seconds) => HudClock(seconds, Options.timesDecimals, false);
+
+        /// <summary>A time that does not exist yet, in the same decimals: "-:--,---" (T18: the dashed clock for times, "–" for other numbers).</summary>
+        private static string Dashes() => HudDashes(Options.timesDecimals, false);
     }
 }

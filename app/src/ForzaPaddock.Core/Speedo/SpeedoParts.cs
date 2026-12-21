@@ -84,6 +84,9 @@ namespace ForzaPaddock.Core.Speedo
         {
             switch (layout)
             {
+                case SpeedoLayout.Light:
+                    // Its pieces go in the model's own fields.
+                    return new SpeedoPart[0];
                 case SpeedoLayout.Twin:
                     return new[] { SpeedoPart.Tach, SpeedoPart.SpeedDial }.Concat(Common.Skip(1)).Concat(Dials).ToArray();
                 case SpeedoLayout.Panel:

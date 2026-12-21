@@ -100,6 +100,39 @@ public class SessionTests
     }
 
     [Fact]
+    public void AFrozenWorldIsNotDriving()
+    {
+        // A loading screen (the owner's print of 2026-12-21): the game keeps sending the standing car, the very same numbers.
+        var session = new TelemetrySession();
+        var still = new Packet { IsRaceOn = true, CarOrdinal = 247, CurrentEngineRpm = 780f, PositionX = 10f, AccelerationY = 9.8f };
+        long now = 0;
+        for (var i = 0; i < 30; i++, now += 16) session.Update(still, now);
+        Assert.True(session.Snapshot(now).Driving);
+        for (var i = 0; i < 60; i++, now += 16) session.Update(still, now);
+        var frozen = session.Snapshot(now);
+        Assert.True(frozen.Frozen);
+        Assert.False(frozen.Driving);
+        Assert.False(BoxRules.ShouldShow(BoxKind.Speedometer, frozen));
+        Assert.False(BoxRules.ShouldShow(BoxKind.Car, frozen, CarBoxShow.Driving));
+
+        // The world moves again: a standing car still shakes a little in its numbers, and the boxes come back at once.
+        var shaking = new Packet { IsRaceOn = true, CarOrdinal = 247, CurrentEngineRpm = 781.5f, PositionX = 10f, AccelerationY = 9.81f };
+        session.Update(shaking, now += 16);
+        Assert.True(session.Snapshot(now).Driving);
+    }
+
+    [Fact]
+    public void RevvingOnTheGridIsDriving()
+    {
+        // The countdown holds the car in place, but the engine answers the throttle: never taken for a loading screen.
+        var session = new TelemetrySession();
+        long now = 0;
+        for (var i = 0; i < 120; i++, now += 16)
+            session.Update(new Packet { IsRaceOn = true, CarOrdinal = 247, CurrentEngineRpm = 3000f + i * 40f, PositionX = 10f }, now);
+        Assert.True(session.Snapshot(now).Driving);
+    }
+
+    [Fact]
     public void TheTraceKeepsTheLastSecondsOnly()
     {
         var trace = new InputTrace();

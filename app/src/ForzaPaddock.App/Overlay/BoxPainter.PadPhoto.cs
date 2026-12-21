@@ -310,11 +310,12 @@ namespace ForzaPaddock.App.Overlay
                 // The left stick has data unless a ghost was recorded without the steering; the right one only on a controller.
                 var left = rest || v.HasSticks;
                 var right = rest || v.HasRightStick;
-                var k = s / PhotoUnit;
+                // The HTML's 3 CSS px click ring, in pixels at this size.
+                var ring = PadPhoto.ClickRingCss * PadPhoto.CssPixel * s / PhotoUnit;
                 PhotoStick(g, z.Look(z.LeftCap, fade, !left), lit?.LeftHalo, kept[2], kept[4], colour, left ? v.LeftX : 0f, left ? v.LeftY : 0f, left,
-                           (buttons & PadButtons.LeftStick) != 0, ox, oy, k);
+                           (buttons & PadButtons.LeftStick) != 0, ox, oy, ring);
                 PhotoStick(g, z.Look(z.RightCap, fade, !right), lit?.RightHalo, kept[3], kept[5], colour, right ? v.RightX : 0f, right ? v.RightY : 0f, right,
-                           (buttons & PadButtons.RightStick) != 0, ox, oy, k);
+                           (buttons & PadButtons.RightStick) != 0, ox, oy, ring);
             }
 
             /// <summary>
@@ -444,9 +445,10 @@ namespace ForzaPaddock.App.Overlay
             /// cap moved and narrowed toward the push about its centre, and the click's white ring round its box.
             /// With no data it stays in the middle, darkened. The pushed cap and the halo are made in
             /// <paramref name="keptCap"/> and <paramref name="keptHalo"/> when they change, copied at 1:1 while they hold.
+            /// <paramref name="ring"/>: the click ring's width in pixels. The photo Xbox's caps moved the same way until 2026-12-16; they now move as gamepadviewer.com's (BoxPainter.XboxPhoto.cs, XboxStick).
             /// </summary>
             private static void PhotoStick(Graphics g, Placed cap, Placed? halo, Moved keptCap, Moved keptHalo, int colour, float x, float y, bool known, bool clicked,
-                                           int ox, int oy, float k)
+                                           int ox, int oy, float ring)
             {
                 var push = PadPhoto.Stick(known ? x : 0f, known ? y : 0f);
                 var box = cap.Box;
@@ -483,11 +485,11 @@ namespace ForzaPaddock.App.Overlay
                 }
                 if (!clicked) return;
                 // The HTML's box-shadow 0 0 0 3px rgba(255, 255, 255, 0.9) round the cap's (round) box.
-                var width = Math.Max(1.5f, PadPhoto.ClickRingCss * PadPhoto.CssPixel * k);
+                var width = Math.Max(1.5f, ring);
                 var bw = box.Width * push.ScaleX;
                 var bh = box.Height * push.ScaleY;
-                var ring = new RectangleF(ox + box.X + box.Width / 2f + dx - bw / 2f - width / 2f, oy + box.Y + box.Height / 2f + dy - bh / 2f - width / 2f, bw + width, bh + width);
-                using (var pen = new Pen(Color.FromArgb(230, 255, 255, 255), width)) g.DrawEllipse(pen, ring);
+                var round = new RectangleF(ox + box.X + box.Width / 2f + dx - bw / 2f - width / 2f, oy + box.Y + box.Height / 2f + dy - bh / 2f - width / 2f, bw + width, bh + width);
+                using (var pen = new Pen(Color.FromArgb(230, 255, 255, 255), width)) g.DrawEllipse(pen, round);
             }
 
             // ---- Pictures at a size ----
@@ -552,6 +554,21 @@ namespace ForzaPaddock.App.Overlay
                 /// </summary>
                 public Graphics Redraw((int, int, int, int, int) key, Bitmap source, int x, int y, int w, int h)
                 {
+                    var g = Graphics.FromImage(Pixels(key, source, x, y, w, h));
+                    g.Clear(Color.Transparent);
+                    // Faster than Bilinear in GDI+ (0.42 against 0.63 ms for a 217 × 133 trigger), and filtered when shrinking.
+                    g.InterpolationMode = InterpolationMode.HighQualityBilinear;
+                    g.PixelOffsetMode = PixelOffsetMode.Half;
+                    return g;
+                }
+
+                /// <summary>
+                /// The picture for <paramref name="key"/> made from <paramref name="source"/>, w × h, drawn at (x, y)
+                /// from the controller's origin, as it was (not cleared): for a part the caller writes pixel by pixel
+                /// (the photo Xbox's trigger fill, 2026-12-15).
+                /// </summary>
+                public Bitmap Pixels((int, int, int, int, int) key, Bitmap source, int x, int y, int w, int h)
+                {
                     w = Math.Max(1, w);
                     h = Math.Max(1, h);
                     if (_picture == null || _picture.Width != w || _picture.Height != h)
@@ -563,12 +580,7 @@ namespace ForzaPaddock.App.Overlay
                     _source = source;
                     _x = x;
                     _y = y;
-                    var g = Graphics.FromImage(_picture);
-                    g.Clear(Color.Transparent);
-                    // Faster than Bilinear in GDI+ (0.42 against 0.63 ms for a 217 × 133 trigger), and filtered when shrinking.
-                    g.InterpolationMode = InterpolationMode.HighQualityBilinear;
-                    g.PixelOffsetMode = PixelOffsetMode.Half;
-                    return g;
+                    return _picture;
                 }
 
                 /// <summary>To draw more over the picture as it is, set like <see cref="Redraw"/>'s.</summary>
@@ -649,26 +661,7 @@ namespace ForzaPaddock.App.Overlay
                 /// A part see-through by <paramref name="fade"/> (the ghost's 0.8) and darkened when <paramref name="dim"/>
                 /// (a stick with no data), made once: the part itself when it is neither.
                 /// </summary>
-                public Placed Look(Placed part, float fade, bool dim)
-                {
-                    if (fade >= 0.999f && !dim) return part;
-                    var key = (part.Picture, Alpha(fade) * 2 + (dim ? 1 : 0));
-                    if (_looks.TryGetValue(key, out var made)) return made;
-                    var matrix = dim ? Dim(0.45f, 1f) : new ColorMatrix();
-                    matrix.Matrix33 = fade;
-                    var w = part.Picture.Width;
-                    var h = part.Picture.Height;
-                    var copy = new Bitmap(w, h, PixelFormat.Format32bppPArgb);
-                    using (var g = Graphics.FromImage(copy))
-                    using (var look = new ImageAttributes())
-                    {
-                        look.SetColorMatrix(matrix);
-                        g.DrawImage(part.Picture, new Rectangle(0, 0, w, h), 0, 0, w, h, GraphicsUnit.Pixel, look);
-                    }
-                    made = new Placed(copy, part.X, part.Y, part.Box);
-                    _looks[key] = made;
-                    return made;
-                }
+                public Placed Look(Placed part, float fade, bool dim) => LookOf(_looks, part, fade, dim);
 
                 /// <summary>The lit copies in a colour (the last few colours kept).</summary>
                 public PhotoLit LitIn(Color colour)
@@ -696,6 +689,31 @@ namespace ForzaPaddock.App.Overlay
                     foreach (var lit in _lit.Values) lit.Dispose();
                     _lit.Clear();
                 }
+            }
+
+            /// <summary>
+            /// A part see-through by <paramref name="fade"/> and darkened when <paramref name="dim"/>, made once into
+            /// <paramref name="looks"/> (one size's copies): the part itself when it is neither.
+            /// </summary>
+            private static Placed LookOf(Dictionary<(Bitmap, int), Placed> looks, Placed part, float fade, bool dim)
+            {
+                if (fade >= 0.999f && !dim) return part;
+                var key = (part.Picture, Alpha(fade) * 2 + (dim ? 1 : 0));
+                if (looks.TryGetValue(key, out var made)) return made;
+                var matrix = dim ? Dim(0.45f, 1f) : new ColorMatrix();
+                matrix.Matrix33 = fade;
+                var w = part.Picture.Width;
+                var h = part.Picture.Height;
+                var copy = new Bitmap(w, h, PixelFormat.Format32bppPArgb);
+                using (var g = Graphics.FromImage(copy))
+                using (var look = new ImageAttributes())
+                {
+                    look.SetColorMatrix(matrix);
+                    g.DrawImage(part.Picture, new Rectangle(0, 0, w, h), 0, 0, w, h, GraphicsUnit.Pixel, look);
+                }
+                made = new Placed(copy, part.X, part.Y, part.Box);
+                looks[key] = made;
+                return made;
             }
 
             private static readonly List<PhotoSize> Sizes = new List<PhotoSize>();

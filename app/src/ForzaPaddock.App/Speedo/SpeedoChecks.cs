@@ -20,13 +20,68 @@ namespace ForzaPaddock.App.Speedo
     /// compare between two builds; the extras turned on in every layout as well (tiles-extras).</item>
     /// <item><c>compare &lt;before folder&gt;</c>: this folder's tiles against another's: compare.txt, and a picture of
     /// each difference.</item>
+    /// <item><c>cards</c>: the two speedometers of the cards' demo (2026-12-19) with each option turned on, at several sizes
+    /// and over a bright scene, and what each takes to paint (cards-timing.txt).</item>
     /// <item><c>designs &lt;designs folder&gt; &lt;engines.json&gt; &lt;width px&gt;</c>: the player's designs (copies) at the
     /// width of their box, through a pull from idle to the limiter with a learned engine and with an unlearned one, and
     /// a pull played at 60 pictures a second through the needle's easing.</item>
+    /// <item><c>light</c>: each built-in speedometer of light at the size it has on a 3440x1440 screen, flat and in 3D, over
+    /// 4 seconds of the made-up drive at 60 pictures a second: what a picture takes (light-timing.txt) and the last one.</item>
     /// </list>
     /// </summary>
     internal static class SpeedoChecks
     {
+        private static void LightTiming(string folder)
+        {
+            var report = new StringBuilder();
+            var units = new SpeedoUnits();
+            if (!Light.SkiaHost.Ready) report.AppendLine("Skia did not load.");
+            foreach (var builtIn in SpeedoStyles.BuiltIn.Where(d => d.light != null))
+            {
+                var model = Light.LightModel.Of(builtIn.light!.model);
+                int w = (int)Math.Round(model.Place.w * 3440), h = (int)Math.Round(w * model.H / model.W);
+                foreach (var deep in new[] { false, true })
+                {
+                    var d = SpeedoDesign.FromJson(builtIn.ToJson())!;
+                    d.light!.Change(ForzaPaddock.Core.Speedo.Light.LightMode.Road, l => l.d3 = deep);
+                    var times = new List<double>();
+                    using (var shelf = new Light.LightShelf())
+                    using (var bitmap = new Bitmap(w, h, PixelFormat.Format32bppPArgb))
+                    using (var g = Graphics.FromImage(bitmap))
+                    {
+                        var clock = new System.Diagnostics.Stopwatch();
+                        for (var i = 0; i < 270; i++)
+                        {
+                            var time = 2 + i / 60.0;
+                            var state = ForzaPaddock.Core.Speedo.Light.LightFeed.Of(SpeedoDemo.At(time), time, units.ForLight);
+                            g.Clear(Color.Transparent);
+                            clock.Restart();
+                            Light.LightPainter.Paint(g, new RectangleF(0, 0, w, h), d, state, units, shelf);
+                            clock.Stop();
+                            // The first second warms up: the pictures kept, the code compiled.
+                            if (i >= 30) times.Add(clock.Elapsed.TotalMilliseconds);
+                        }
+                        bitmap.Save(Path.Combine(folder, "light-" + model.Id + (deep ? "-3d" : "") + ".png"), ImageFormat.Png);
+                        // The same picture over a night and a snow-like ground, to judge it as it is seen in the game.
+                        foreach (var (name, ground) in new[] { ("dark", Color.FromArgb(16, 20, 26)), ("light", Color.FromArgb(226, 232, 238)) })
+                            using (var over = new Bitmap(w, h, PixelFormat.Format32bppPArgb))
+                            {
+                                using (var o = Graphics.FromImage(over))
+                                {
+                                    o.Clear(ground);
+                                    o.DrawImageUnscaled(bitmap, 0, 0);
+                                }
+                                over.Save(Path.Combine(folder, "light-" + model.Id + (deep ? "-3d" : "") + "-" + name + ".png"), ImageFormat.Png);
+                            }
+                    }
+                    times.Sort();
+                    report.AppendLine(string.Format(CultureInfo.InvariantCulture, "{0} {1} {2}x{3}: mean {4:0.0} ms, p95 {5:0.0} ms, max {6:0.0} ms",
+                        model.Id + " " + builtIn.name, deep ? "3D  " : "flat", w, h, times.Average(), times[(int)(times.Count * .95)], times[times.Count - 1]));
+                }
+            }
+            File.WriteAllText(Path.Combine(folder, "light-timing.txt"), report.ToString());
+        }
+
         public static void Run(string folder, string[] args)
         {
             Directory.CreateDirectory(folder);
@@ -40,11 +95,17 @@ namespace ForzaPaddock.App.Speedo
                 case "compare":
                     Compare(args[1], folder);
                     break;
+                case "cards":
+                    Cards(folder);
+                    break;
+                case "light":
+                    LightTiming(folder);
+                    break;
                 case "designs":
                     Designs(folder, args[1], args[2], int.Parse(args[3], CultureInfo.InvariantCulture), args.Length > 4 ? args[4] : "");
                     break;
                 default:
-                    throw new ArgumentException("--preview-speedo <folder> [tiles | compare <before> | designs <folder> <engines.json> <width> [extras | straight]]");
+                    throw new ArgumentException("--preview-speedo <folder> [tiles | compare <before> | cards | light | designs <folder> <engines.json> <width> [extras | straight]]");
             }
         }
 
@@ -237,6 +298,121 @@ namespace ForzaPaddock.App.Speedo
             d.ringChips = false;
             d.gearChevrons = true;
             d.Clean();
+        }
+
+        // ---- cards ----
+
+        private static void Cards(string folder)
+        {
+            var timing = new StringBuilder();
+            foreach (var name in new[] { "Compacto", "Painel largo" })
+            {
+                var style = SpeedoStyles.Find(name)!;
+                var slug = Slug(name);
+                var driving = SpeedoDemo.At(6.8);
+                var calm = SpeedoDemo.At(5.3);
+                // The demo's own moment: 187 km/h in fourth, 7,400 of 9,000 rpm, red (and the shift) from 8,300.
+                var demo = new SpeedoReading
+                {
+                    Rpm = 7400f, MaxRpm = 9000f, IdleRpm = 900f, Gear = 4, Throttle = 1f, Speed = 187f / 3.6f, CarOrdinal = 1, Power = 330000f, Boost = 12f,
+                    LimiterRpm = 8800f, RedRpm = 8300f, ShiftRpm = 8300f, ZoneStartRpm = 6700f, PeakPower = 350000f, MaxBoost = 14f, LapTime = 73.8f, RaceTime = 190f,
+                };
+                var variants = new List<(string caption, SpeedoReading reading, Action<SpeedoDesign> change)>
+                {
+                    ("the demo's moment", demo, d => { }),
+                    ("the demo's moment, dots", demo, d => d.fill = "Dots"),
+                    ("with a ghost", calm, d => { }),
+                    ("crown of lights", driving, d => d.lightShape = "Crown"),
+                    ("smooth", driving, d => d.fill = "Smooth"),
+                    ("blocks", driving, d => d.fill = "Blocks"),
+                    ("ticks", driving, d => d.fill = "Ticks"),
+                    ("lights off", calm, d => d.showShiftLights = false),
+                    ("straight lights", driving, d => d.lightShape = "Straight"),
+                    ("everything on", driving, d => { d.showPedals = true; d.showPower = true; d.showBoost = true; d.clock = "LapTime"; d.tickNumbers = true; }),
+                    ("everything on, dots", calm, d => { d.fill = "Dots"; d.showPedals = true; d.showPower = true; d.showBoost = true; d.clock = "LapTime"; d.tickNumbers = true; }),
+                    ("power in the RPM's place", calm, d => { d.showRpm = false; d.showPower = true; }),
+                    ("only speed and gear", calm, d => { d.showRpm = false; d.showTc = d.showAbs = d.showStability = false; d.showShiftLights = false; }),
+                    ("sizes 140%", driving, d => { d.speedSize = 1.4f; d.gearSize = 1.4f; }),
+                    ("sizes 60%", driving, d => { d.speedSize = 0.6f; d.gearSize = 0.6f; }),
+                    ("condensed", driving, d => d.font = "Condensed"),
+                    ("wide", driving, d => d.font = "Wide"),
+                    ("simple", driving, d => d.font = "Simple"),
+                    ("mono", driving, d => d.font = "Mono"),
+                    ("Barlow italic", driving, d => { d.font = "Barlow"; d.italic = true; }),
+                    ("full turn, thick", driving, d => { d.startAngle = 100f; d.sweepAngle = 340f; d.thickness = 24f; }),
+                    ("full turn, sizes 140%", calm, d => { d.startAngle = 90f; d.sweepAngle = 360f; d.thickness = 28f; d.speedSize = d.gearSize = 1.4f; }),
+                    ("wide, sizes 250%", demo, d => { d.font = "Wide"; d.speedSize = d.gearSize = 2.5f; }),
+                    ("condensed, sizes 250%, ghost", calm, d => { d.font = "Condensed"; d.speedSize = d.gearSize = 2.5f; }),
+                    ("half turn", driving, d => { d.startAngle = 180f; d.sweepAngle = 180f; }),
+                    ("glow, gradient", driving, d => { d.glow = 0.8f; d.gradient = true; d.lowColour = "#FF56B4E9"; }),
+                    ("no plate", driving, d => d.plate = false),
+                    ("35% background", calm, d => d.background = "#59100F0E"),
+                    ("metal rim", calm, d => d.frame = "Bezel"),
+                    ("chevrons, ring lights", driving, d => { d.gearChevrons = true; d.ringChips = true; }),
+                    ("pieces moved", calm, d => { d.Move(SpeedoPart.Gear, 110f, 100f, 0.8f); d.Move(SpeedoPart.Speed, 200f, 60f, 1.2f); d.Show(SpeedoPart.Tach, false); }),
+                };
+                var frames = new List<(Bitmap, string)>();
+                foreach (var (caption, reading, change) in variants)
+                {
+                    var d = style.Copy();
+                    change(d);
+                    d.Clean();
+                    frames.Add((Scene(d, reading, 330), caption));
+                }
+                Sheet(Path.Combine(folder, "cards-" + slug + "-options.png"), name, frames, 7, 1);
+                foreach (var (picture, _) in frames) picture.Dispose();
+                frames.Clear();
+                foreach (var width in new[] { 130, 180, 260, 390, 600 }) frames.Add((Scene(style, demo, width), width + " px"));
+                Sheet(Path.Combine(folder, "cards-" + slug + "-sizes.png"), name, frames, 5, 1);
+                foreach (var (picture, _) in frames) picture.Dispose();
+
+                var dotted = style.Copy();
+                dotted.fill = "Dots";
+                var full = style.Copy();
+                variants.Find(v => v.caption == "everything on").change(full);
+                full.Clean();
+                foreach (var (what, design) in new[] { (name, style), (name + ", dots", dotted), (name + ", everything on", full) })
+                    foreach (var width in new[] { 260, 520 })
+                        timing.AppendLine(what + " at " + width + " px: " + Cost(design, width).ToString("0.00", CultureInfo.InvariantCulture) + " ms (median)");
+            }
+            File.WriteAllText(Path.Combine(folder, "cards-timing.txt"), timing.ToString(), new UTF8Encoding(false));
+        }
+
+        /// <summary>A speedometer over a made-up daylight scene (sky, road, a bright line), the hardest ground to read on.</summary>
+        private static Bitmap Scene(SpeedoDesign d, SpeedoReading r, int width)
+        {
+            var height = (int)Math.Round(width * d.Aspect);
+            var bmp = new Bitmap(width, height, PixelFormat.Format32bppArgb);
+            using (var g = Graphics.FromImage(bmp))
+            {
+                g.Clear(Color.FromArgb(0xb9, 0xd3, 0xe6));
+                using (var road = new SolidBrush(Color.FromArgb(0x8a, 0x86, 0x80))) g.FillRectangle(road, 0f, height * 0.55f, width, height * 0.45f);
+                using (var line = new Pen(Color.White, width * 0.03f)) g.DrawLine(line, width * 0.5f, height * 0.55f, width * 0.2f, height);
+                SpeedoPainter.Paint(g, new RectangleF(0f, 0f, width, height), d, r, 0.0, new SpeedoUnits());
+            }
+            return bmp;
+        }
+
+        /// <summary>The median of what a speedometer takes to paint (ms) while the RPM climbs, as over the game.</summary>
+        private static double Cost(SpeedoDesign d, int width)
+        {
+            var height = (int)Math.Round(width * d.Aspect);
+            var times = new List<double>();
+            using (var target = new Bitmap(width, height, PixelFormat.Format32bppPArgb))
+            using (var g = Graphics.FromImage(target))
+            {
+                var units = new SpeedoUnits();
+                for (var i = 0; i < 260; i++)
+                {
+                    var reading = SpeedoDemo.At(i / 60.0);
+                    g.Clear(Color.Transparent);
+                    var clock = System.Diagnostics.Stopwatch.StartNew();
+                    SpeedoPainter.Paint(g, new RectangleF(0f, 0f, width, height), d, reading, i / 60.0, units);
+                    if (i >= 20) times.Add(clock.Elapsed.TotalMilliseconds);
+                }
+            }
+            times.Sort();
+            return times[times.Count / 2];
         }
 
         // ---- compare ----

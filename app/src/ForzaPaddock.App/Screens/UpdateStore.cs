@@ -22,6 +22,7 @@ namespace ForzaPaddock.App.Screens
         private static string CacheFile => Path.Combine(Paths.Local, "app.json");
 
         private volatile string? _latest;
+        private volatile string? _oldest;
         private int _busy;
         private long _askedTicks = DateTime.MinValue.Ticks;
 
@@ -30,6 +31,51 @@ namespace ForzaPaddock.App.Screens
 
         /// <summary>The newest version the site knows of, or null before the first answer.</summary>
         public string? Latest => _latest;
+
+        /// <summary>
+        /// This copy's beta term today (2026-12-21, <see cref="BetaTerm"/>): never ending for the owner's edition or a final
+        /// version; for a beta, 45 days from the day it was built, or over sooner when the site no longer accepts it.
+        /// </summary>
+        public BetaTerm.Verdict Term => TermOf(_oldest);
+
+        /// <summary>The term with the site's last answer on disk, before the window opens (Program).</summary>
+        public static BetaTerm.Verdict TermAtStart()
+        {
+            var text = Paths.ReadText(CacheFile);
+            return TermOf(text == null ? null : AppVersion.OldestBetaFromSite(text));
+        }
+
+        private static BetaTerm.Verdict TermOf(string? oldest)
+        {
+            if (Edition.Owner) return new BetaTerm.Verdict(BetaTerm.State.None, int.MaxValue, false);
+            return BetaTerm.Of(Current, BuiltOn, Today(), oldest);
+        }
+
+        /// <summary>The day this copy was built (the build writes it), or null when it is missing.</summary>
+        public static DateTime? BuiltOn
+        {
+            get
+            {
+                foreach (var a in typeof(UpdateStore).Assembly.GetCustomAttributes(typeof(System.Reflection.AssemblyMetadataAttribute), false))
+                    if (a is System.Reflection.AssemblyMetadataAttribute m && m.Key == "BuiltOn"
+                        && DateTime.TryParseExact(m.Value, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var day))
+                        return day;
+                return null;
+            }
+        }
+
+        private static string DayFile => Path.Combine(Paths.Local, "beta-day.txt");
+
+        /// <summary>Today, never before the latest day the app has seen (a clock turned back gives no more days); kept on disk.</summary>
+        private static DateTime Today()
+        {
+            DateTime? seen = null;
+            var text = Paths.ReadText(DayFile);
+            if (text != null && DateTime.TryParseExact(text.Trim(), "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var day)) seen = day;
+            var today = BetaTerm.Today(DateTime.Now, seen);
+            if (seen != today) Paths.WriteText(DayFile, today.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture));
+            return today;
+        }
 
         /// <summary>The newer version to download, or null when this copy is the newest.</summary>
         public string? Newer
@@ -73,6 +119,7 @@ namespace ForzaPaddock.App.Screens
                         var text = Paths.ReadText(CacheFile);
                         var cached = text == null ? null : AppVersion.FromSite(text);
                         if (cached != null) _latest = cached;
+                        if (text != null) _oldest = AppVersion.OldestBetaFromSite(text);
                     }
                     var fresh = SiteData.Download(Url, CacheFile);
                     var latest = fresh == null ? null : AppVersion.FromSite(fresh);
@@ -80,6 +127,7 @@ namespace ForzaPaddock.App.Screens
                     {
                         Paths.WriteText(CacheFile, fresh!);
                         _latest = latest;
+                        _oldest = AppVersion.OldestBetaFromSite(fresh!);
                     }
                 }
                 finally

@@ -17,8 +17,9 @@ namespace ForzaPaddock.App.Pad
     internal static class PadPhotoArt
     {
         /// <summary>
-        /// Whether this build carries the pictures: for now only the owner's does (ForzaPaddock.App.csproj,
-        /// app/README.md). Without them the look is neither offered nor picked by Auto: the drawn DualSense is.
+        /// Whether this build carries the pictures: every edition does when Pad/Art is there (the owner kept the logo and
+        /// let it out, 2026-12-15; ForzaPaddock.App.csproj). Without them the look is neither offered nor picked by Auto: the
+        /// drawn DualSense is.
         /// </summary>
         public static readonly bool Shipped =
             typeof(PadPhotoArt).Assembly.GetManifestResourceInfo("ForzaPaddock.pad.body.jpg") != null;
@@ -105,7 +106,7 @@ namespace ForzaPaddock.App.Pad
         }
 
         /// <summary>A premultiplied picture at half its size, each pixel the average of 2 × 2 (a missing row or column counts as see-through).</summary>
-        private static Bitmap Halved(Bitmap picture)
+        internal static Bitmap Halved(Bitmap picture)
         {
             int w = picture.Width, h = picture.Height, hw = (w + 1) / 2, hh = (h + 1) / 2;
             var half = new Bitmap(hw, hh, PixelFormat.Format32bppPArgb);
@@ -136,7 +137,7 @@ namespace ForzaPaddock.App.Pad
             return half;
         }
 
-        private static Bitmap Decode(string name)
+        internal static Bitmap Decode(string name)
         {
             using (var stream = typeof(PadPhotoArt).Assembly.GetManifestResourceStream("ForzaPaddock.pad." + name))
             {
@@ -171,10 +172,16 @@ namespace ForzaPaddock.App.Pad
         }
 
         /// <summary>The photo: the JPEG's colours with the grey PNG as alpha, premultiplied.</summary>
-        private static Bitmap Body()
+        private static Bitmap Body() => Joined("body.jpg", "body-alpha.png");
+
+        /// <summary>
+        /// A photo from its two pictures: the JPEG's colours with the grey PNG as alpha, premultiplied (the photo
+        /// DualSense's and, since 2026-12-15, the photo Xbox's, Pad/XboxPhotoArt.cs).
+        /// </summary>
+        internal static Bitmap Joined(string jpeg, string grey)
         {
-            using (var colours = Decode("body.jpg"))
-            using (var alpha = Decode("body-alpha.png"))
+            using (var colours = Decode(jpeg))
+            using (var alpha = Decode(grey))
             {
                 int w = colours.Width, h = colours.Height;
                 if (alpha.Width != w || alpha.Height != h) throw new InvalidDataException("The photo's alpha has another size.");

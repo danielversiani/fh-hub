@@ -28,6 +28,10 @@ namespace ForzaPaddock.Core.Races
         public double? Km;
         /// <summary>Null on a sprint or when not read.</summary>
         public int? Laps;
+        /// <summary>The season, time of day and weather the sign-up said (2026-12-19); blank where not read.</summary>
+        public RaceConditions Conditions;
+        /// <summary>What the sign-up's last read said that differs from <see cref="Conditions"/> (<see cref="RaceConditions.Settle"/>).</summary>
+        internal RaceConditions Waiting;
         public RaceState State;
 
         /// <summary>
@@ -53,6 +57,8 @@ namespace ForzaPaddock.Core.Races
         public bool Over;
         /// <summary>The class letter read on a screen ("A"), or null.</summary>
         public string? Class;
+        /// <summary>The class's PI, when the screen before a start said it with the class ("A 700"); null otherwise.</summary>
+        public int? Pi;
         /// <summary>When the last championship screen was read.</summary>
         public DateTime SeenAt;
 
@@ -122,6 +128,7 @@ namespace ForzaPaddock.Core.Races
         private DateTime _clockOffSince = DateTime.MinValue;
         private List<RaceSlot>? _slots;
         private string? _class;
+        private int? _pi;
         private bool _atSignUp;
         private bool _over;
         /// <summary>A screen before a start was read, or a race was driven: past the sign-up.</summary>
@@ -142,7 +149,11 @@ namespace ForzaPaddock.Core.Races
             {
                 var taken = screen.Kind == RaceScreenKind.SignUp ? SeenSignUp(screen, now) : SeenLobby(screen, now);
                 if (!taken) return;
-                if (screen.Class != null) _class = screen.Class;
+                if (screen.Class != null)
+                {
+                    if (screen.Pi.HasValue || screen.Class != _class) _pi = screen.Pi;
+                    _class = screen.Class;
+                }
                 _afterFinish = false;
                 _seenAt = now;
                 _roamingSince = DateTime.MinValue;
@@ -164,7 +175,8 @@ namespace ForzaPaddock.Core.Races
                 // The same sign-up read again: what was missing comes in, the states stay.
                 Remember(screen, joined, now);
                 var before = Known(_slots);
-                for (var i = 0; i < _slots.Count; i++) Fill(_slots[i], screen.Rows[i]);
+                for (var i = 0; i < _slots.Count; i++) Reread(_slots[i], screen.Rows[i]);
+                KeepConditions();
                 if (Known(_slots) > before) Note("sign-up again: now " + Describe(_slots));
                 if (!_racing) _atSignUp = true;
                 return true;
@@ -174,13 +186,15 @@ namespace ForzaPaddock.Core.Races
                 // Fewer rows and no fraction: a piece of the sign-up already known, never a shorter one.
                 if (_over) return false;
                 Remember(screen, joined, now);
-                for (var i = 0; i < places.Length; i++) Fill(_slots[places[i]], screen.Rows[i]);
+                for (var i = 0; i < places.Length; i++)
+                    if (screen.Rows[i].Route != null) Reread(_slots[places[i]], screen.Rows[i]);
+                KeepConditions();
                 Note("sign-up read short " + Describe(screen.Rows) + ": kept " + Describe(_slots));
                 if (!_racing) _atSignUp = true;
                 return true;
             }
             // Only a sign-up taken is kept: a finished championship's own must not lend its routes to the next.
-            Remember(screen, joined, now);
+            Remember(screen, joined, now, anew: true);
             Note("sign-up " + screen.Number + "/" + screen.Total + (screen.Partial ? " (rows missing)" : "") + (screen.Header == null ? " (no fraction)" : "")
                  + ": new championship " + Describe(screen.Rows) + (_slots == null ? "" : ", in place of " + Describe(_slots) + (_over ? " (finished)" : "")));
             _slots = screen.Rows
@@ -190,6 +204,7 @@ namespace ForzaPaddock.Core.Races
                     Route = row.Route,
                     Km = row.Km,
                     Laps = RaceSlot.LapsOf(row.Route, row.Laps),
+                    Conditions = row.Conditions,
                     State = i + 1 < joined ? RaceState.Missed : i + 1 == joined ? RaceState.Now : RaceState.Later,
                 })
                 .ToList();
@@ -245,23 +260,30 @@ namespace ForzaPaddock.Core.Races
         /// Keeps the sign-up just read: another read of the same one fills what it missed, a short read
         /// of it changes nothing, anything else takes its place.
         /// </summary>
-        private void Remember(RaceScreen screen, int joined, DateTime now)
+        /// <param name="anew">
+        /// It starts a championship. The same routes in other weather are then another one (the review of 2026-12-19): the
+        /// conditions kept from the one before, called off a few minutes ago, go.
+        /// </param>
+        private void Remember(RaceScreen screen, int joined, DateTime now, bool anew = false)
         {
             var kept = _signUp != null && now - _signUpAt <= SignUpKept;
             var places = kept && screen.Header == null ? Inside(_signUp!, screen.Rows) : null;
             if (kept && Agrees(_signUp!, screen.Rows))
             {
+                if (anew && Enumerable.Range(0, _signUp!.Count).Any(i => _signUp[i].Conditions.Differs(screen.Rows[i].Conditions)))
+                    foreach (var row in _signUp) row.Conditions = default;
                 for (var i = 0; i < _signUp!.Count; i++) Fill(_signUp[i], screen.Rows[i]);
                 // A read with its fraction says the race joined; one without says 1 by default.
                 if (screen.Header != null) _signUpJoined = joined;
             }
             else if (places != null)
             {
-                for (var i = 0; i < places.Length; i++) Fill(_signUp![places[i]], screen.Rows[i]);
+                for (var i = 0; i < places.Length; i++)
+                    if (screen.Rows[i].Route != null) Fill(_signUp![places[i]], screen.Rows[i]);
             }
             else
             {
-                _signUp = screen.Rows.Select(r => new RaceRow { Route = r.Route, Km = r.Km, Laps = r.Laps }).ToList();
+                _signUp = screen.Rows.Select(r => new RaceRow { Route = r.Route, Km = r.Km, Laps = r.Laps, Conditions = r.Conditions }).ToList();
                 _signUpJoined = joined;
             }
             _signUpAt = now;
@@ -362,6 +384,7 @@ namespace ForzaPaddock.Core.Races
             mine.Route ??= read.Route;
             mine.Km ??= read.Km;
             mine.Laps ??= RaceSlot.LapsOf(mine.Route, read.Laps);
+            mine.Conditions.Fill(read.Conditions);
         }
 
         private static int Known(IReadOnlyList<RaceSlot> slots) => slots.Count(s => s.Route != null);
@@ -376,11 +399,43 @@ namespace ForzaPaddock.Core.Races
 
         private void Note(string text) => Log?.Invoke(text);
 
+        /// <summary>
+        /// The sign-up on screen read again: as <see cref="Fill(RaceSlot, RaceRow)"/>, and its conditions settle. A row of a
+        /// short read whose route is not known never comes here: which race it is, is a guess.
+        /// </summary>
+        private void Reread(RaceSlot slot, RaceRow row)
+        {
+            var before = slot.Conditions;
+            slot.Conditions.Settle(row.Conditions, ref slot.Waiting);
+            if (before.Differs(slot.Conditions)) Note("race " + slot.Number + " was " + before + ", two reads say " + slot.Conditions);
+            Fill(slot, row);
+        }
+
+        /// <summary>The conditions settled on go to the sign-up kept apart, which lends them to a championship seen first at a start.</summary>
+        private void KeepConditions()
+        {
+            if (_signUp == null || !Agrees(_slots!, _signUp)) return;
+            for (var i = 0; i < _signUp.Count; i++) _signUp[i].Conditions = _slots![i].Conditions;
+        }
+
+        /// <summary>
+        /// The last read of the sign-up says another season, time or weather than the box shows: read again soon, and the
+        /// second read that says the same is taken.
+        /// </summary>
+        public bool Unsettled
+        {
+            get
+            {
+                lock (_lock) return _atSignUp && _slots != null && _slots.Any(s => s.Waiting.Any);
+            }
+        }
+
         private static void Fill(RaceSlot slot, RaceRow row)
         {
             slot.Route ??= row.Route;
             slot.Laps = RaceSlot.LapsOf(slot.Route, slot.Laps ?? row.Laps);
             slot.Km ??= row.Km;
+            slot.Conditions.Fill(row.Conditions);
         }
 
         /// <summary>A packet of the Data Out: a race driven to its end, or free roam.</summary>
@@ -504,6 +559,7 @@ namespace ForzaPaddock.Core.Races
                     AtSignUp = _atSignUp,
                     Over = _over,
                     Class = _class,
+                    Pi = _class == null ? null : _pi,
                     SeenAt = _seenAt,
                 };
             }

@@ -13,7 +13,10 @@ namespace ForzaPaddock.App.Ui
     /// and each box may have its own, as its opacity and background picture): the typeface, the text's colour, the shadow
     /// (with its colour and distance) and the background (one colour or a gradient, with its colours). Each starts at "Seguir
     /// o padrão" and follows the shared look until the player picks something else (<see cref="BoxStyle.ownLook"/>). The
-    /// picture boxes have only the background's rows (they have no text).
+    /// picture boxes have only the background's rows (they have no text). Since 2026-12-19 the style too (this box as a card
+    /// or classic, whatever the shared one); the background's rows are greyed while the box is a card. Since the sweep of
+    /// 2026-12-21: the background before the text, as in Layout (A6), and the style and fill rows greyed while the box draws
+    /// no background (<see cref="Background"/>; A2, A3).
     /// </summary>
     internal sealed class OwnLookRows
     {
@@ -22,11 +25,14 @@ namespace ForzaPaddock.App.Ui
         private readonly BoxKind _kind;
         private readonly Action _changed;
         private readonly FontRow? _font;
+        private readonly StepperRow? _textSize;
+        private readonly StepperRow? _titleSize;
         private readonly ChoiceRow? _textColour;
         private readonly ColourRow? _textPick;
         private readonly ChoiceRow? _shadow;
         private readonly ColourRow? _shadowColour;
         private readonly SliderRow? _distance;
+        private readonly ChoiceRow _look;
         private readonly ChoiceRow _background;
         private readonly ColourRow _colour;
         private readonly ColourRow _colour2;
@@ -41,10 +47,51 @@ namespace ForzaPaddock.App.Ui
             _app = app;
             _kind = kind;
             _changed = changed;
-            add(new TextBlock(T.Get("style.own.title"), Theme.BodySemibold(9.5f)) { SingleLine = true });
-            add(new TextBlock(T.Get(text ? "style.own.description" : "style.own.description.picture"), Theme.Body(9f), Theme.Muted));
+            add(Parts.Heading(T.Get("style.own.title")));
+            add(new TextBlock(T.Get(text ? "style.own.follow" : "style.own.follow.picture"), Theme.Body(9f), Theme.Muted));
+            // The visual language (2026-12-19): this box as a card or classic, or the shared style.
+            _look = (ChoiceRow)add(new ChoiceRow(T.Get("style.own.look"),
+                new[] { (Follow, T.Get("style.follow")) }.Concat(Enum.GetNames(typeof(BoxLookStyle)).Select(n => (n, T.Get("style.look." + n)))))
+                { Help = T.Help("style.own.look") });
+            _look.ValueChanged += (s, e) => Change(l => l.look = _look.Value == Follow ? null : _look.Value);
+
+            // The background before the text, as in Layout (A6 of the 2026-12-21 sweep). Called "Preenchimento" there and
+            // "Preenchimento desta caixa" here: "Fundo" is Layout's Caixa / Sombra suave / Sem caixa.
+            _background = (ChoiceRow)add(new ChoiceRow(T.Get("style.own.background"),
+                new[] { (Follow, T.Get("style.follow")) }.Concat(Enum.GetNames(typeof(BoxGradient)).Select(n => (n, T.Get("style.gradient." + n)))))
+                { Help = T.Help("style.own.background") });
+            // The background is one choice with its colours: taking it takes them too (the shared ones to start).
+            _background.ValueChanged += (s, e) => Change(l =>
+            {
+                var own = _background.Value != Follow;
+                l.gradient = own ? _background.Value : null;
+                l.colour = own ? Shown.colour : null;
+                l.colour2 = own ? Shown.colour2 : null;
+            });
+            _colour = (ColourRow)add(new ColourRow(T.Get("boxstyle.colour")) { Help = T.Help("boxstyle.colour") });
+            _colour.ColourChanged += (s, e) => Change(l => l.colour = Text(_colour));
+            _colour2 = (ColourRow)add(new ColourRow(T.Get("style.colour2")) { Help = T.Help("style.colour2") });
+            _colour2.ColourChanged += (s, e) => Change(l => l.colour2 = Text(_colour2));
+
             if (text)
             {
+                // The size of its letters (the owner, 2026-12-20: "controlar o tamanho das letras"), also set with the box's own
+                // A− and A+ while the boxes are placed (OverlayWindow): first of the text's rows, as the one the owner asked for.
+                if (Overlay.OverlayManager.HasTextSize(kind))
+                {
+                    var size = (StepperRow)add(TextSizeRow());
+                    size.ValueChanged += (s, e) => Change(l => l.textSize = size.Value);
+                    _textSize = size;
+                }
+                // Its title's size on top of it (the owner, 2026-12-21: "o título está gigante enquanto o texto de dentro da caixa
+                // ficou bom"), also set with the box's own T− and T+ while the boxes are placed.
+                if (Overlay.OverlayManager.HasTitleSize(kind))
+                {
+                    var title = (StepperRow)add(new StepperRow(T.Get("style.titleSize"), BoxStyle.MinTitleSize, BoxStyle.MaxTitleSize, BoxStyle.TextSizeStep, 1f,
+                                                               v => ((int)Math.Round(v * 100f)).ToString(T.Culture) + "%", T.Get("style.textSize.reset")) { Help = T.Help("style.titleSize") });
+                    title.ValueChanged += (s, e) => Change(l => l.titleSize = title.Value);
+                    _titleSize = title;
+                }
                 _font = (FontRow)add(new FontRow(T.Get("style.font"), follow: true) { Help = T.Help("style.own.font") });
                 _font.ValueChanged += (s, e) => Change(l => l.font = _font.Value);
 
@@ -75,22 +122,6 @@ namespace ForzaPaddock.App.Ui
                 _distance.ValueChanged += (s, e) => Change(l => l.shadowDistance = _distance.Value);
             }
 
-            _background = (ChoiceRow)add(new ChoiceRow(T.Get("style.own.background"),
-                new[] { (Follow, T.Get("style.follow")) }.Concat(Enum.GetNames(typeof(BoxGradient)).Select(n => (n, T.Get("style.gradient." + n)))))
-                { Help = T.Help("style.own.background") });
-            // The background is one choice with its colours: taking it takes them too (the shared ones to start).
-            _background.ValueChanged += (s, e) => Change(l =>
-            {
-                var own = _background.Value != Follow;
-                l.gradient = own ? _background.Value : null;
-                l.colour = own ? Shown.colour : null;
-                l.colour2 = own ? Shown.colour2 : null;
-            });
-            _colour = (ColourRow)add(new ColourRow(T.Get("boxstyle.colour")) { Help = T.Help("boxstyle.colour") });
-            _colour.ColourChanged += (s, e) => Change(l => l.colour = Text(_colour));
-            _colour2 = (ColourRow)add(new ColourRow(T.Get("style.colour2")) { Help = T.Help("style.colour2") });
-            _colour2.ColourChanged += (s, e) => Change(l => l.colour2 = Text(_colour2));
-
             _saveTimer.Tick += (s, e) =>
             {
                 _saveTimer.Stop();
@@ -99,6 +130,39 @@ namespace ForzaPaddock.App.Ui
         }
 
         private BoxStyle Style => _app.Settings.Boxes ??= BoxStyle.Standard();
+
+        /// <summary>
+        /// Whether the box draws its background now (null = always): not the HUD boxes in the game's Legacy look, a picture
+        /// box or a drawn controller with "Fundo atrás…" off (A2 and A3 of the 2026-12-21 sweep). Without it, the style and
+        /// fill rows are greyed: they changed nothing on screen.
+        /// </summary>
+        public Func<bool>? Background { get; set; }
+
+        /// <summary>
+        /// Every part of a box's own look and opacities back to the shared ones (A10 of the 2026-12-21 sweep, "Voltar ao
+        /// padrão" on its page): its style, fill, colours, text size, font, text colour and shadow, its whole-box opacity and
+        /// its background opacity. Its background picture stays: the player's own file, taken out with its own button.
+        /// </summary>
+        internal static void ForgetOwn(BoxStyle style, BoxKind kind)
+        {
+            style.SetLook(kind, l =>
+            {
+                l.look = l.font = l.textColour = l.textShadow = l.shadowColour = l.gradient = l.colour = l.colour2 = null;
+                l.shadowDistance = l.textSize = l.titleSize = null;
+            });
+            style.SetOwnOpacity(kind, null);
+            var name = kind.ToString();
+            style.ownBackground?.RemoveAll(o => o.box == name);
+            if (style.ownBackground?.Count == 0) style.ownBackground = null;
+        }
+
+        /// <summary>
+        /// The text size's row (2026-12-20): −, the size in percent, +, and back to 100%, from 60% to 180% in steps of 10% (the
+        /// range and step of <see cref="BoxStyle.MinTextSize"/>). For the boxes' own looks and the delta bar's tab.
+        /// </summary>
+        internal static StepperRow TextSizeRow() =>
+            new StepperRow(T.Get("style.textSize"), BoxStyle.MinTextSize, BoxStyle.MaxTextSize, BoxStyle.TextSizeStep, 1f,
+                           v => ((int)Math.Round(v * 100f)).ToString(T.Culture) + "%", T.Get("style.textSize.reset")) { Help = T.Help("style.textSize") };
 
         /// <summary>The look the box is drawn with now: its own parts, the shared ones for the rest.</summary>
         private BoxStyle Shown => Style.ForBox(_kind);
@@ -112,6 +176,9 @@ namespace ForzaPaddock.App.Ui
             var own = Style.LookOf(_kind);
             var shown = Shown;
             if (_font != null) _font.SetQuietly(own?.font);
+            _textSize?.SetQuietly(Style.TextSizeOf(_kind));
+            _titleSize?.SetQuietly(Style.TitleSizeOf(_kind));
+            var drawn = Background?.Invoke() ?? true;
             if (_textColour != null && _textPick != null)
             {
                 _textColour.SetQuietly(own?.textColour == null ? Follow : own.textColour.Length == 0 ? "App" : "Own");
@@ -127,11 +194,14 @@ namespace ForzaPaddock.App.Ui
                 _shadowColour.Enabled = mine;
                 _distance.Enabled = mine;
             }
+            _look.SetQuietly(own?.look ?? Follow);
             _background.SetQuietly(own?.gradient ?? Follow);
             _colour.SetQuietly(SpeedoPainter.ColourOf(shown.colour));
             _colour2.SetQuietly(SpeedoPainter.ColourOf(shown.colour2));
-            // A box's background shows only with "Fundo: Caixa" (in Layout).
-            var box = Style.Fill == BoxFill.Box;
+            // A box's background shows only with "Fundo: Caixa" (in Layout), and a card (2026-12-19) draws its own. A box that
+            // draws no background now has nothing for the style or the fill to change (A2, A3).
+            _look.Enabled = drawn;
+            var box = drawn && BoxStyleRows.ClassicBox(shown);
             _background.Enabled = box;
             _colour.Enabled = box && own?.gradient != null;
             _colour2.Enabled = box && own?.gradient != null && shown.Gradient != BoxGradient.Solid;

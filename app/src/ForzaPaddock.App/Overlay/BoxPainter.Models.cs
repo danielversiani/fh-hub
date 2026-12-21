@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Globalization;
+using ForzaPaddock.Core.Presets;
 using ForzaPaddock.Core.Telemetry;
 
 namespace ForzaPaddock.App.Overlay
@@ -30,7 +31,7 @@ namespace ForzaPaddock.App.Overlay
                 DrawTextRight(g, info, FontOf(Math.Max(8f, r.Height * 0.12f), true), Text, r.Right - pad, r.Top + pad * 0.6f);
             }
 
-            var top = r.Top + pad + r.Height * 0.16f;
+            var top = BelowTitle(r, r.Top + pad + r.Height * 0.16f);
             var barWidth = Math.Max(6f, r.Height * 0.09f);
             var bars = barWidth * 2f + pad * 1.4f;
             var graph = new RectangleF(r.Left + pad, top, r.Width - 2 * pad - bars, r.Bottom - pad - top);
@@ -158,7 +159,7 @@ namespace ForzaPaddock.App.Overlay
             var driving = p != null && p.HasCar;
             var temps = p?.TireTempC ?? new WheelSet();
             var grip = f.Slip.Grip;
-            var top = r.Top + pad + Math.Max(7.5f, Math.Min(12f, r.Height * 0.12f)) * 1.5f;
+            var top = BelowTitle(r, r.Top + pad + Math.Max(7.5f, Math.Min(12f, r.Height * 0.12f)) * 1.5f);
             var body = new RectangleF(r.Left + pad, top, r.Width - pad * 2f, r.Bottom - pad - top);
 
             // The car: a slim body with a windscreen, as tall as the box allows.
@@ -180,7 +181,16 @@ namespace ForzaPaddock.App.Overlay
 
             var tyreWidth = Math.Max(6f, carWidth * 0.36f);
             var tyreHeight = carHeight * 0.27f;
-            var font = Display(Math.Max(8f, Math.Min(body.Height * 0.15f, (body.Width - carWidth) / 2f * 0.36f)));
+            var fontSize = Math.Max(8f, Math.Min(body.Height * 0.15f, (body.Width - carWidth) / 2f * 0.36f));
+            var font = Display(fontSize);
+            // The dot matrix's figures are wide: smaller, so they never cross the box's edge (2026-12-19). The other fonts fit as they are.
+            if (_ink?.Dots == true)
+            {
+                var widest = 0f;
+                for (var i = 0; i < 4; i++) widest = Math.Max(widest, g.MeasureString(driving ? TyreDegrees(temps[i]) : "—", font).Width);
+                var room = car.Left - tyreWidth * 0.62f - pad * 0.5f - r.Left - 2f;
+                if (widest > room) font = Display((float)Math.Floor(Math.Max(6f, fontSize * room / widest)));
+            }
             for (var i = 0; i < 4; i++)
             {
                 var leftSide = i % 2 == 0;
@@ -203,7 +213,7 @@ namespace ForzaPaddock.App.Overlay
                         using (var glow = new Pen(Color.FromArgb(80, edge), width * 2.4f)) g.DrawRectangle(glow, tyre.X, tyre.Y, tyre.Width, tyre.Height);
                     using (var pen = new Pen(edge, width)) g.DrawRectangle(pen, tyre.X, tyre.Y, tyre.Width, tyre.Height);
                 }
-                var label = driving ? temps[i].ToString("0", CultureInfo.InvariantCulture) + "°" : "—";
+                var label = driving ? TyreDegrees(temps[i]) : "—";
                 var size = g.MeasureString(label, font);
                 var ty = tyre.Top + (tyre.Height - size.Height) / 2f;
                 if (leftSide) DrawText(g, label, font, Text, tyre.Left - pad * 0.5f - size.Width, ty);
@@ -231,8 +241,29 @@ namespace ForzaPaddock.App.Overlay
             var pad = Math.Max(4f, h * 0.14f);
 
             // A wash of the warning's colour, strong while it happens, faint just after.
-            using (var wash = new SolidBrush(Color.FromArgb(live ? 70 : 30, tint))) g.FillRectangle(wash, r.Left + 3, r.Top + 1, r.Width - 4, r.Height - 2);
-            using (var bar = new SolidBrush(Color.FromArgb(live ? 255 : 140, tint))) g.FillRectangle(bar, r.Left, r.Top, Math.Max(3f, h * 0.07f), r.Height);
+            using (var wash = new SolidBrush(Color.FromArgb(live ? 70 : 30, tint)))
+            using (var bar = new SolidBrush(Color.FromArgb(live ? 255 : 140, tint)))
+            {
+                var barWidth = Math.Max(3f, h * 0.07f);
+                if (_cards)
+                {
+                    // Both in the card's own rounded shape (2026-12-19: square, they showed past its corners). The shape is
+                    // filled under a straight clip, so its corners stay smooth.
+                    using (var shape = BoxBackground.RoundRect(RectangleF.Inflate(r, -0.5f, -0.5f), BoxStyle.CardCorner))
+                    {
+                        g.FillPath(wash, shape);
+                        var state = g.Save();
+                        g.SetClip(new RectangleF(r.Left, r.Top, barWidth, r.Height), CombineMode.Intersect);
+                        g.FillPath(bar, shape);
+                        g.Restore(state);
+                    }
+                }
+                else
+                {
+                    g.FillRectangle(wash, r.Left + 3, r.Top + 1, r.Width - 4, r.Height - 2);
+                    g.FillRectangle(bar, r.Left, r.Top, barWidth, r.Height);
+                }
+            }
 
             // The little car, front up: which wheels slide.
             var carHeight = h - pad * 2f;

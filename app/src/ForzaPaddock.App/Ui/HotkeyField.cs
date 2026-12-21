@@ -32,8 +32,19 @@ namespace ForzaPaddock.App.Ui
         {
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw | ControlStyles.Selectable, true);
             TabStop = true;
+            AccessibleRole = AccessibleRole.HotkeyField;
             Cursor = Cursors.Hand;
         }
+
+        protected override AccessibleObject CreateAccessibilityInstance() => new StateAccessible(this, () => AccessibleStates.None, () => _value.Length > 0 ? _value : T.Get("hotkey.none"));
+
+        protected override void OnGotFocus(EventArgs e)
+        {
+            base.OnGotFocus(e);
+            Invalidate();
+        }
+
+        protected override void OnPaintBackground(PaintEventArgs e) => CardGround.Paint(e.Graphics, this);
 
         /// <summary>Raised when the player set or cleared the keys.</summary>
         public event EventHandler? ValueChanged;
@@ -107,6 +118,7 @@ namespace ForzaPaddock.App.Ui
                 return;
             }
             base.OnKeyDown(e);
+            if (Keyboard.Presses(e)) Wait(true);
         }
 
         private void Take(Keys keys)
@@ -135,11 +147,10 @@ namespace ForzaPaddock.App.Ui
         {
             var g = e.Graphics;
             Theme.Smooth(g);
-            using (var b = new SolidBrush(Theme.Surface2)) g.FillRectangle(b, ClientRectangle);
-            using (var p = new Pen(_waiting || Focused ? Theme.Accent : Theme.Border)) g.DrawRectangle(p, 0, 0, Width - 1, Height - 1);
+            Theme.Fill(g, new RectangleF(0.5f, 0.5f, Width - 1f, Height - 1f), Theme.FieldCorner, Theme.Well, _waiting || Focused ? Theme.AccentText : Theme.BorderStrong);
             var text = _waiting ? T.Get("hotkey.press") : _value.Length > 0 ? _value : T.Get("hotkey.none");
-            var colour = _waiting ? Theme.Accent : _value.Length > 0 ? Theme.Text : Theme.Muted;
-            TextRenderer.DrawText(g, text, Theme.Body(9.5f), new Rectangle(Theme.S(10), 0, Width - Theme.S(20), Height), colour,
+            var colour = _waiting ? Theme.AccentText : _value.Length > 0 ? Theme.Text : Theme.Muted;
+            TextRenderer.DrawText(g, text, Theme.Body(9.5f), new Rectangle(Theme.S(12), 0, Width - Theme.S(24), Height), colour,
                                   TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
         }
     }

@@ -33,15 +33,28 @@ namespace ForzaPaddock.Core.Delta
         /// <summary>The first ghost is one the player chose for this track, not the radar's reference.</summary>
         public bool Chosen;
         public SectorState? Sectors;
-        /// <summary>The lap clock, the estimated lap (the ghost's time plus the gap now) and the gap, the last lap, the session best, and this car's best here.</summary>
+        /// <summary>
+        /// The lap clock, the estimated lap and its gap (the app's main delta, <see cref="EstimateOf"/>: the sweep of 2026-12-20
+        /// found the minimap's "Estimada" taken from the radar's ghost, another lap than the delta bar's), the last lap, the
+        /// session best, and this car's best here.
+        /// </summary>
         public float LapTime;
         public float? Estimate, EstimateGap, Last, SessionBest, CarBest;
+        /// <summary>The reference the estimate is from (for its small tag); null without an estimate.</summary>
+        public DeltaRef? EstimateRef;
+        /// <summary>
+        /// A circuit (true) or a sprint (false), from a whole lap or run of this route; null while none is known (a route
+        /// driven for the first time, still on its first lap). A sprint's times are named as a run's, like the Times box and
+        /// the delta bar do (the sweep of 2026-12-20).
+        /// </summary>
+        public bool? Circuit;
 
         /// <summary>
         /// The minimap of the event the car is in, with the ghosts chosen for the track, or else the ghost of
         /// <paramref name="kind"/> (after the chosen ones too, with <paramref name="alsoReference"/>).
         /// </summary>
-        public static MinimapReading From(DeltaState s, GhostRef kind, bool alsoReference = false)
+        /// <param name="main">The delta bar's main-delta rule (<see cref="DeltaMainRule.Of(DeltaBarDesign)"/>); null, the default bar's.</param>
+        public static MinimapReading From(DeltaState s, GhostRef kind, bool alsoReference = false, DeltaMainRule? main = null)
         {
             if (!s.InEvent) return None;
             var r = new MinimapReading
@@ -56,7 +69,9 @@ namespace ForzaPaddock.Core.Delta
                 Last = s.LastLapTime,
                 SessionBest = s.Session?.Time,
                 CarBest = s.CarBest?.Time,
+                Circuit = s.WholeRoute?.IsLap ?? (s.LapNumber > 0 ? true : (bool?)null),
             };
+            EstimateOf(s, main ?? DeltaMainRule.Default, r);
             if (s.MapRoute != null && s.MapRoute.Samples.Count >= 2)
             {
                 r.Path = s.MapRoute.Samples;
@@ -76,15 +91,26 @@ namespace ForzaPaddock.Core.Delta
                 source.PositionAt(source.DistanceAtTime(s.LapTime), out var gx, out var gz);
                 ghosts.Add(new MapGhost { X = gx, Z = gz });
                 if (ghosts.Count > 1) continue;
-                // The first ghost gives the estimate.
                 r.GhostX = gx;
                 r.GhostZ = gz;
                 r.HasGhost = true;
-                r.Estimate = gap.Time + gap.Delta;
-                r.EstimateGap = gap.Delta;
             }
             r.Ghosts = ghosts.ToArray();
             return r;
+        }
+
+        /// <summary>
+        /// The estimated lap (or finish) and its gap: the main delta's reference (<see cref="DeltaMainRule"/>, the number the delta
+        /// bar draws biggest; with the classic bars the session best, as their "volta estimada") plus the gap now. None while
+        /// neither of the bar's references has a lap on this path.
+        /// </summary>
+        public static void EstimateOf(DeltaState s, DeltaMainRule rule, MinimapReading r)
+        {
+            var main = rule.Pick(s);
+            if (main == null || float.IsNaN(main.Delta) || float.IsInfinity(main.Delta)) return;
+            r.Estimate = Math.Max(0f, main.Gap.Time + main.Delta);
+            r.EstimateGap = main.Delta;
+            r.EstimateRef = main.Reference;
         }
     }
 
@@ -154,9 +180,11 @@ namespace ForzaPaddock.Core.Delta
                 GhostZ = gz,
                 Kind = kind,
                 Sectors = sectors,
+                Circuit = true,
                 LapTime = clock,
                 Estimate = ghostLap + gap,
                 EstimateGap = gap,
+                EstimateRef = DeltaRef.Session,
                 Last = 60.94f,
                 SessionBest = ghostLap,
                 CarBest = 58.42f,

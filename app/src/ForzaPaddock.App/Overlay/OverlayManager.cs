@@ -44,6 +44,8 @@ namespace ForzaPaddock.App.Overlay
         // What the delta bar shows on the screen and in OBS now, to draw it only when it changes.
         private string _deltaDrawn = "", _deltaObs = "";
         private float _deltaAspect;
+        // The wide delta card's sectors past the event's end (2026-12-20: the last one "tem que ficar mais tempo na tela").
+        private readonly SectorGapsHold _sectorHold = new SectorGapsHold();
         // Counts the ticks that draw the boxes: the slow boxes are drawn at every few (see EveryTicks).
         private int _round;
         // OBS: the pictures drawn for it, and whether a page watches the fast boxes now.
@@ -64,6 +66,11 @@ namespace ForzaPaddock.App.Overlay
         // The edit grid (2026-12-15): its window, and the screen it and its magnet use (the boxes' screen, the game's).
         private readonly EditGrid _grid = new EditGrid();
         private Rectangle _gridScreen;
+        // The arrow keys (A8, 2026-12-18): the box they moved and whose place is not kept yet, and the timer that keeps it
+        // a moment after the last step, as one drag end (kept at every step, settings.json would be written at the key's
+        // repeat rate).
+        private OverlayWindow? _nudged;
+        private readonly Timer _nudgeTimer = new Timer { Interval = 350 };
 
         public OverlayManager(TelemetryHub hub, GameWindow game, ScreenWatcher? screens = null, CatalogStore? catalog = null, SpeedoStore? speedo = null,
                               DeltaBarStore? deltaBar = null)
@@ -86,6 +93,7 @@ namespace ForzaPaddock.App.Overlay
                 DrawDeltaBar(force: false);
             };
             _fast.Start();
+            _nudgeTimer.Tick += (s, e) => CommitNudge();
             if (speedo != null)
                 speedo.Changed += () =>
                 {
@@ -204,15 +212,25 @@ namespace ForzaPaddock.App.Overlay
             get => _editing;
             set
             {
+                // Where the keys left a box is kept before the boxes are placed again.
+                CommitNudge();
                 _editing = value;
                 foreach (var pair in _windows)
                 {
+                    // The frame's name in the language in use (A1, 2026-12-21: the window draws its frame itself).
+                    if (pair.Key.KindValue is BoxKind named) pair.Value.EditName = T.Get("box." + named);
                     pair.Value.Editing = value;
                     Place(pair.Key, pair.Value);
                 }
                 Tick();
             }
         }
+
+        /// <summary>
+        /// Esc was pressed on a box while editing (A5 of the 2026-12-21 sweep): the app ends the editing, as its button,
+        /// the tray's item and the edit key do.
+        /// </summary>
+        public event EventHandler? EndEditingAsked;
 
         /// <summary>The owner's sheet mode is on (ADR-0033): the screen is read in the menus, boxes or not.</summary>
         public bool SheetReading { get; set; }
@@ -278,6 +296,111 @@ namespace ForzaPaddock.App.Overlay
 
         private static SnapRect ToSnap(Rectangle r) => new SnapRect(r.Left, r.Top, r.Right, r.Bottom);
 
+        /// <summary>The big step of Shift+arrow (A8): the grid's size while the grid is shown, else 10 px (the agent's suggestion).</summary>
+        private int BigStep => GridShown ? GridSize : 10;
+
+        /// <summary>
+        /// A key's step on a box while editing (<see cref="OverlayWindow.Nudge"/>; the UX pass of 2026-12-18, item A8, the
+        /// agent's suggestions): an arrow moves the box 1 px; with Shift, <see cref="BigStep"/>; with Ctrl, its bottom-right
+        /// corner moves instead (the only grip the boxes have), by the same steps, the shape and the smallest size kept as in
+        /// a drag (<see cref="Resized"/>). A big step takes the magnet like a drag, but only along the key's own axis and only
+        /// ahead of where the box was (a line it reaches or passes): pulled back, a box on a line could never leave it. A 1 px
+        /// step never takes the magnet, which would undo it near a line (fine adjustment is the point). Alt skips the magnet,
+        /// as in a drag. The box stays on the screen, and its place is kept like after a drag (<see cref="Remember"/>) a
+        /// moment after the last step, or as soon as the box stops being the active window (<see cref="CommitNudge"/>).
+        /// </summary>
+        private void NudgeBox(OverlayWindow box, int dx, int dy, bool big, bool resize, bool free)
+        {
+            if (!_editing || !_windows.ContainsValue(box)) return;
+            // Another box's steps still to keep are kept first.
+            if (_nudged != null && !ReferenceEquals(_nudged, box)) CommitNudge();
+            var screen = _gridScreen.Width > 0 ? _gridScreen : _game.ScreenBounds;
+            var step = big ? BigStep : 1;
+            var from = box.ScreenRect;
+            var to = resize
+                ? Resized(box, from, dx * step, dy * step, screen)
+                : new Rectangle(from.Left + dx * step, from.Top + dy * step, from.Width, from.Height);
+            if (big && !free && SnapOn) to = SnapAhead(box, from, to, dx, dy, resize);
+            // Kept on the screen (Remember's Clamp would put it back anyway, a moment later).
+            to.X = Math.Max(screen.Left, Math.Min(screen.Right - to.Width, to.X));
+            to.Y = Math.Max(screen.Top, Math.Min(screen.Bottom - to.Height, to.Y));
+            if (to == from) return;
+            box.Bounds = to;
+            _nudged = box;
+            _nudgeTimer.Stop();
+            _nudgeTimer.Start();
+        }
+
+        /// <summary>
+        /// The box with its bottom-right corner moved by a key (<see cref="NudgeBox"/>): never narrower than its smallest
+        /// width nor lower than its smallest height, never past the screen's right or bottom edge, and at its design's shape
+        /// when it keeps one (a step across sets the width; a step down sets the height, and the width follows, by at least
+        /// 1 px so the step always does something).
+        /// </summary>
+        private static Rectangle Resized(OverlayWindow box, Rectangle from, int dw, int dh, Rectangle screen)
+        {
+            var minWidth = Math.Max(box.MinWidth, box.MinimumSize.Width);
+            var minHeight = box.MinimumSize.Height;
+            var maxWidth = Math.Max(minWidth, screen.Right - from.Left);
+            var maxHeight = Math.Max(minHeight, screen.Bottom - from.Top);
+            var width = from.Width + dw;
+            var height = from.Height + dh;
+            if (box.KeepAspect is float aspect && aspect > 0f)
+            {
+                if (dw == 0 && dh != 0)
+                {
+                    width = (int)Math.Round(height / aspect);
+                    if (width == from.Width) width += Math.Sign(dh);
+                }
+                // The widest the shape can be and still fit under the screen's bottom; then the height follows the width, as
+                // in a drag (OverlayWindow, WM_SIZING).
+                width = Math.Min(width, (int)Math.Floor(maxHeight / aspect));
+                width = Math.Max(minWidth, Math.Min(maxWidth, width));
+                return new Rectangle(from.Left, from.Top, width, Math.Max(minHeight, (int)Math.Round(width * aspect)));
+            }
+            return new Rectangle(from.Left, from.Top, Math.Max(minWidth, Math.Min(maxWidth, width)), Math.Max(minHeight, Math.Min(maxHeight, height)));
+        }
+
+        /// <summary>
+        /// The magnet for a big key step (<see cref="NudgeBox"/>): where the step lands, pulled onto a line as a drag would be
+        /// (<see cref="SnapBox"/>), kept only along the key's own axis and only when the pull leaves that edge ahead of where
+        /// it was. A box that keeps its shape takes the whole pulled rectangle when resized (its two edges follow each other).
+        /// </summary>
+        private Rectangle SnapAhead(OverlayWindow box, Rectangle from, Rectangle to, int dx, int dy, bool resizing)
+        {
+            var pulled = SnapBox(box, to, resizing);
+            if (pulled == to) return to;
+            if (resizing)
+            {
+                var across = dx != 0 && Math.Sign(pulled.Right - from.Right) == dx;
+                var down = dy != 0 && Math.Sign(pulled.Bottom - from.Bottom) == dy;
+                if (box.KeepAspect.HasValue) return across || down ? pulled : to;
+                return Rectangle.FromLTRB(to.Left, to.Top, across ? pulled.Right : to.Right, down ? pulled.Bottom : to.Bottom);
+            }
+            var x = dx != 0 && Math.Sign(pulled.Left - from.Left) == dx ? pulled.Left : to.Left;
+            var y = dy != 0 && Math.Sign(pulled.Top - from.Top) == dy ? pulled.Top : to.Top;
+            return new Rectangle(x, y, to.Width, to.Height);
+        }
+
+        /// <summary>
+        /// Keeps where the keys left a box (<see cref="Remember"/>: the preset's placement, then <see cref="Moved"/>, so the
+        /// app saves it), once for a run of steps: a moment after the last one, when the box stops being the active window
+        /// (another box or window clicked), and before edit mode changes or the boxes are made again.
+        /// </summary>
+        private void CommitNudge()
+        {
+            _nudgeTimer.Stop();
+            var box = _nudged;
+            _nudged = null;
+            if (box == null || box.IsDisposed || !box.IsHandleCreated) return;
+            foreach (var pair in _windows)
+            {
+                if (!ReferenceEquals(pair.Value, box)) continue;
+                Remember(pair.Key, box);
+                return;
+            }
+        }
+
         private OverlayWindow? _notice;
         private readonly Timer _noticeTimer = new Timer { Interval = 2500 };
 
@@ -331,7 +454,11 @@ namespace ForzaPaddock.App.Overlay
             var existing = _preset.Find(kind);
             if (present && existing == null)
             {
-                _preset.Boxes.Add(Preset.Placement(kind));
+                // Its default shape on the screen the game is on (C21 of the 2026-12-21 sweep): the G-force box is square on
+                // any screen, not only on a 16:9 one (Preset.PlacementOn).
+                var screen = _game.ScreenBounds;
+                var aspect = screen.Width > 0 && screen.Height > 0 ? screen.Width / (double)screen.Height : 0.0;
+                _preset.Boxes.Add(Preset.PlacementOn(kind, aspect));
             }
             else if (!present && existing != null)
             {
@@ -340,8 +467,27 @@ namespace ForzaPaddock.App.Overlay
             Rebuild();
         }
 
+        /// <summary>Puts a box at a place given in shares of the screen (its centre and its width), turned on if it was off.</summary>
+        public void PlaceBox(BoxKind kind, double centreX, double centreY, double width)
+        {
+            if (_preset == null) return;
+            CommitNudge();
+            var box = _preset.Find(kind);
+            if (box == null) _preset.Boxes.Add(box = Preset.Placement(kind));
+            var screen = _game.ScreenBounds;
+            box.Width = width;
+            var size = SizeOn(box, screen.Size);
+            box.Height = size.Height / (double)Math.Max(1, screen.Height);
+            box.X = centreX - width / 2;
+            box.Y = centreY - box.Height / 2;
+            box.Clamp();
+            Rebuild();
+        }
+
         private void Rebuild()
         {
+            // Where the keys left a box is kept before its window goes.
+            CommitNudge();
             foreach (var w in _windows.Values)
             {
                 w.Hide();
@@ -354,14 +500,72 @@ namespace ForzaPaddock.App.Overlay
             if (_preset == null) return;
             foreach (var placement in _preset.Boxes.Where(b => b.KindValue.HasValue))
             {
-                var window = new OverlayWindow { Editing = _editing, Snap = SnapBox };
+                var window = new OverlayWindow { Editing = _editing, Snap = SnapBox, Nudge = NudgeBox, EditName = T.Get("box." + placement.KindValue!.Value) };
                 var key = placement;
+                window.EndEditing += (s, e) => EndEditingAsked?.Invoke(this, EventArgs.Empty);
                 window.Placed += (s, e) => Remember(key, window);
+                // The box stops being the one the keys move (another box or window clicked): its place is kept at once.
+                window.Deactivate += (s, e) =>
+                {
+                    if (ReferenceEquals(_nudged, window)) CommitNudge();
+                };
                 if (placement.KindValue == BoxKind.Races) window.HotClicked += (s, e) => ToggleOffMeta();
+                // The text size's buttons and keys while editing (2026-12-20), on every box with text.
+                if (placement.KindValue is BoxKind kind && HasTextSize(kind))
+                {
+                    window.TextSize = () => BoxStyle.TextSizeOf(kind);
+                    window.TextSizeStep += (sender, step) => StepTextSize(kind, step);
+                }
+                if (placement.KindValue is BoxKind titled && HasTitleSize(titled))
+                {
+                    window.TitleSize = () => BoxStyle.TitleSizeOf(titled);
+                    window.TitleSizeStep += (sender, step) => StepTitleSize(titled, step);
+                }
                 _windows[placement] = window;
                 Place(placement, window);
             }
             Tick();
+        }
+
+        /// <summary>
+        /// Whether a box's text has a size the player sets (2026-12-20): every box with text, the delta bar included. Not the
+        /// speedometers, whose pieces (their numbers among them) are resized one by one in their free layout, nor the picture
+        /// boxes, which write nothing.
+        /// </summary>
+        internal static bool HasTextSize(BoxKind kind) => !SpeedoSlots.Is(kind) && !ImageBoxes.Is(kind);
+
+        /// <summary>
+        /// Whether a box's title has a size of its own on top of its text size (the owner, 2026-12-21): every box the box painter
+        /// draws with a title or a card's label; not the delta bar, drawn apart with no such title.
+        /// </summary>
+        internal static bool HasTitleSize(BoxKind kind) => HasTextSize(kind) && kind != BoxKind.Delta;
+
+        /// <summary>One step of a box's title size while editing (2026-12-21), kept like <see cref="StepTextSize"/>.</summary>
+        private void StepTitleSize(BoxKind kind, int step)
+        {
+            if (!_editing || !HasTitleSize(kind)) return;
+            var now = BoxStyle.TitleSizeOf(kind);
+            var next = BoxStyle.NextTitleSize(now, step);
+            if (Math.Abs(next - now) < 0.001f) return;
+            BoxStyle.SetTitleSize(kind, next);
+            OptionsChanged?.Invoke(this, EventArgs.Empty);
+        }
+
+        /// <summary>
+        /// One step of a box's text size, from its buttons or keys while editing (2026-12-20): one <see cref="BoxStyle.TextSizeStep"/>
+        /// up or down within the range, or (0) back to 100%. Kept like an option changed on a page (<see cref="OptionsChanged"/>:
+        /// the app saves it and the preset shows as changed); the boxes are drawn at every tick while editing (30 ms), and the
+        /// delta bar as soon as its key changes, so the new size shows at once.
+        /// </summary>
+        private void StepTextSize(BoxKind kind, int step)
+        {
+            if (!_editing || !HasTextSize(kind)) return;
+            var now = BoxStyle.TextSizeOf(kind);
+            var next = BoxStyle.NextTextSize(now, step);
+            if (Math.Abs(next - now) < 0.001f) return;
+            BoxStyle.SetTextSize(kind, next);
+            if (kind == BoxKind.Delta) _deltaDrawn = _deltaObs = "";
+            OptionsChanged?.Invoke(this, EventArgs.Empty);
         }
 
         /// <summary>A box's width and height in pixels on a canvas of this size (the screen, or OBS's).</summary>
@@ -378,8 +582,10 @@ namespace ForzaPaddock.App.Overlay
                 // The floor is in the screen's pixels; another canvas (OBS) gets the same share of its width, so the bar
                 // looks the same in both.
                 var screenWidth = Math.Max(1, _game.ScreenBounds.Width);
-                width = Math.Max(width, (int)Math.Round(DeltaBarPainter.MinWidth(_deltaBar.Design) * (double)canvas.Width / screenWidth));
-                height = Math.Max(30, (int)Math.Round(width * _deltaBar.Design.Aspect));
+                var share = _deltaBar.Share;
+                if (share < 1.0) width = Math.Max(60, (int)Math.Round(b.Width * share * canvas.Width));
+                width = Math.Max(width, (int)Math.Round(DeltaBarPainter.MinWidth(_deltaBar.Shown) * (double)canvas.Width / screenWidth));
+                height = Math.Max(30, (int)Math.Round(width * _deltaBar.Shown.Aspect));
             }
             return new Size(width, height);
         }
@@ -394,18 +600,25 @@ namespace ForzaPaddock.App.Overlay
             return new Size(width, Math.Max(30, (int)Math.Round(width * aspect)));
         }
 
+        /// <summary>
+        /// A box's left edge, as a share of the canvas: its place's, but for the card standing in for the delta bar, narrower
+        /// than the bar's place (<see cref="DeltaCardPlace"/>, 2026-12-19).
+        /// </summary>
+        private double LeftOn(BoxPlacement b, double width) =>
+            b.KindValue == BoxKind.Delta && _deltaBar != null && _deltaBar.Share < 1.0 ? DeltaCardPlace.Left(b.X, b.Width, width) : b.X;
+
         private void Place(BoxPlacement b, OverlayWindow w)
         {
             var screen = _game.ScreenBounds;
             // The shape the box keeps while the player drags its corner, the same SizeOn gives it.
             var slot = b.KindValue is BoxKind kind ? SpeedoSlots.SlotOf(kind) : -1;
             w.KeepAspect = slot >= 0 && _speedo != null ? _speedo.DesignOf(slot).Aspect
-                         : b.KindValue == BoxKind.Delta && _deltaBar != null ? _deltaBar.Design.Aspect
+                         : b.KindValue == BoxKind.Delta && _deltaBar != null ? _deltaBar.Shown.Aspect
                          : (float?)null;
-            w.MinWidth = b.KindValue == BoxKind.Delta && _deltaBar != null ? DeltaBarPainter.MinWidth(_deltaBar.Design) : 0;
+            w.MinWidth = b.KindValue == BoxKind.Delta && _deltaBar != null ? DeltaBarPainter.MinWidth(_deltaBar.Shown) : 0;
             var size = SizeOn(b, screen.Size);
             var bounds = new Rectangle(
-                screen.Left + (int)Math.Round(b.X * screen.Width),
+                screen.Left + (int)Math.Round(LeftOn(b, size.Width / (double)screen.Width) * screen.Width),
                 screen.Top + (int)Math.Round(b.Y * screen.Height),
                 size.Width,
                 size.Height);
@@ -424,6 +637,13 @@ namespace ForzaPaddock.App.Overlay
             b.X = (at.Left - screen.Left) / (double)screen.Width;
             b.Y = (at.Top - screen.Top) / (double)screen.Height;
             b.Width = at.Width / (double)screen.Width;
+            // The delta bar's card is kept as the bar's place (the reverse of LeftOn and SizeOn).
+            if (b.KindValue == BoxKind.Delta && _deltaBar != null && _deltaBar.Share < 1.0)
+            {
+                var shown = b.Width;
+                b.Width = Math.Min(1.0, shown / _deltaBar.Share);
+                b.X = DeltaCardPlace.Left(b.X, shown, b.Width);
+            }
             b.Height = at.Height / (double)screen.Height;
             b.Clamp();
             Place(b, w);
@@ -439,7 +659,7 @@ namespace ForzaPaddock.App.Overlay
         /// </summary>
         private double BoxOpacity(BoxKind kind)
         {
-            if (kind == BoxKind.Delta && _deltaBar != null) return _deltaBar.Design.Box.WindowAlpha / 255.0;
+            if (kind == BoxKind.Delta && _deltaBar != null) return _deltaBar.Shown.Box.WindowAlpha / 255.0;
             return BoxStyle.WindowAlphaOf(kind) / 255.0;
         }
 
@@ -454,7 +674,7 @@ namespace ForzaPaddock.App.Overlay
                 var size = SizeOn(b, canvas);
                 yield return new ObsServer.Place
                 {
-                    Id = ObsId(b.KindValue.Value), X = b.X, Y = b.Y, W = size.Width / (double)canvas.Width, H = size.Height / (double)canvas.Height,
+                    Id = ObsId(b.KindValue.Value), X = LeftOn(b, size.Width / (double)canvas.Width), Y = b.Y, W = size.Width / (double)canvas.Width, H = size.Height / (double)canvas.Height,
                     Opacity = BoxOpacity(b.KindValue.Value),
                 };
             }
@@ -583,6 +803,8 @@ namespace ForzaPaddock.App.Overlay
             // The ghost marks on the speedometers and pedals follow the radar's reference (ADR-0029).
             _hub.GhostKind = Radar.Resolve((_deltaBar?.Design ?? BoxPainter.DeltaLook).Top);
             SpeedoPainter.GhostColour = SpeedoPainter.ColourOf(Radar.ghostColour);
+            // The app's units (Settings › Unidades) for every box, the settings' previews too, even with no box on screen.
+            BoxPainter.ShownUnits = _speedo?.Units.Choice ?? new ForzaPaddock.Core.Measure.UnitChoice();
             var obs = Obs != null && Obs.Running ? Obs : null;
             if (obs != null && _ticks % 15 == 0) obs.SetLayout(ObsLayout());
             if (_windows.Count == 0)
@@ -597,17 +819,22 @@ namespace ForzaPaddock.App.Overlay
                 return;
             }
             var frame = _hub.Snapshot();
-            BoxPainter.Mph = _speedo?.Units.Mph ?? false;
             BoxPainter.Options = Options;
+            BoxPainter.SiteDataAt = _catalog?.UpdatedAt;
             BoxPainter.Radar = Radar;
             BoxPainter.Editing = _editing;
-            if (_deltaBar != null) BoxPainter.DeltaLook = _deltaBar.Design;
+            // The bar as drawn (a card while it follows the boxes' Cards look): the main delta every box shares
+            // (DeltaMainRule, 2026-12-21 sweep T1/T7) puts the upper reference first only on a card.
+            if (_deltaBar != null) BoxPainter.DeltaLook = _deltaBar.Shown;
             var gameOk = !OnlyWithGameInFront || _hub.DemoOn || _game.InFront;
             _padReader.Want(PadWanted(frame, gameOk, obs));
             // The photo DualSense's pictures are read ahead, on a worker thread, once a controller box of the
             // preset can show it: not at the box's first picture, when the car starts moving (2026-12-12, the review).
-            if (_preset != null && (_preset.Find(BoxKind.Pad) != null || _preset.Find(BoxKind.GhostPad) != null) && PadBoxes.MayShowPhoto(Options))
-                ForzaPaddock.App.Pad.PadPhotoArt.Warm();
+            var padBoxes = _preset != null && (_preset.Find(BoxKind.Pad) != null || _preset.Find(BoxKind.GhostPad) != null);
+            if (padBoxes && PadBoxes.MayShowPhoto(Options)) ForzaPaddock.App.Pad.PadPhotoArt.Warm();
+            // The photo Xbox's the same way (2026-12-15), each colour once a box can show it.
+            if (padBoxes && PadBoxes.MayShowXboxPhoto(Options, white: false)) ForzaPaddock.App.Pad.XboxPhotoArt.Warm(white: false);
+            if (padBoxes && PadBoxes.MayShowXboxPhoto(Options, white: true)) ForzaPaddock.App.Pad.XboxPhotoArt.Warm(white: true);
             // The championship follows the races even while the box is hidden (ADR-0030), and only with
             // the races box in the layout (item 7: the screen is read only with that box).
             var racesBox = _loaded && Races != null && _preset?.Find(BoxKind.Races) != null;
@@ -660,6 +887,7 @@ namespace ForzaPaddock.App.Overlay
                 // empty box in the game or in OBS.
                 var hasPicture = !ImageBoxes.Is(kind) || (_editing ? ImageArt.Ready(Options.ImageOf(kind)) : _loaded && PictureReady(kind, pair.Key, window, obs, gameOk));
                 var wanted = _editing || (_loaded && hasPicture && BoxRules.ShouldShow(kind, frame, Options.CarShow));
+                if (kind == BoxKind.Delta && !wanted && _loaded && FinishHeld(frame)) wanted = true;
                 var show = wanted && (_editing || (OnScreen && gameOk));
                 var forObs = obs != null && obs.Watched(ObsId(kind));
                 if (!show) _movedOnScreen.Remove(kind);
@@ -696,7 +924,7 @@ namespace ForzaPaddock.App.Overlay
                         continue;
                     }
                     // Turning the upper half or the bottom row on or off changes the bar's shape.
-                    var aspect = _deltaBar.Design.Aspect;
+                    var aspect = _deltaBar.Shown.Aspect;
                     if (!_editing || aspect != _deltaAspect) Place(pair.Key, window);
                     _deltaAspect = aspect;
                     if (!window.Visible)
@@ -732,7 +960,6 @@ namespace ForzaPaddock.App.Overlay
                     PaintScreen(kind, window, (g, r) =>
                     {
                         BoxPainter.Paint(kind, g, r, data, style);
-                        if (_editing) BoxPainter.PaintEditing(kind, g, r);
                     });
                     // Only the races box's button takes the mouse; never while the boxes are placed.
                     if (kind == BoxKind.Races) window.HotArea = _editing ? null : BoxPainter.RacesButton;
@@ -809,6 +1036,7 @@ namespace ForzaPaddock.App.Overlay
                 case BoxKind.Tyres:
                 case BoxKind.Slip:
                 case BoxKind.Times:
+                case BoxKind.HudStrip:
                 case BoxKind.Suspension:
                     return 2;
                 case BoxKind.Image:
@@ -843,6 +1071,7 @@ namespace ForzaPaddock.App.Overlay
             if (view == null)
             {
                 _hudSlot = 0;
+                SurfaceNow = ForzaPaddock.Core.Pad.RaceSurface.Unknown;
                 return null;
             }
             var starting = frame.Fresh && frame.Delta.InEvent && frame.Packet != null && frame.Packet.CurrentRaceTime < LapTracker.RestartClock;
@@ -852,6 +1081,7 @@ namespace ForzaPaddock.App.Overlay
                 slot = view.Now;
                 _hudSlot = slot?.Number ?? 0;
             }
+            SurfaceNow = ForzaPaddock.Core.Pad.RaceSurfaces.Of(slot?.Route);
             if (slot == null) return null;
             // A route not matched and no laps read: neither its kind nor its laps are known.
             var circuit = slot.Route != null || slot.Laps.HasValue ? slot.IsCircuit : (bool?)null;
@@ -895,6 +1125,9 @@ namespace ForzaPaddock.App.Overlay
             public SpeedoAnimator Animator { get; }
             public KeptLayers<Bitmap> ScreenLayers { get; } = new KeptLayers<Bitmap>(2);
             public KeptLayers<Bitmap> ObsLayers { get; } = new KeptLayers<Bitmap>(2);
+            /// <summary>The same for a speedometer of light (2026-12-20).</summary>
+            public Speedo.Light.LightShelf ScreenShelf { get; } = new Speedo.Light.LightShelf();
+            public Speedo.Light.LightShelf ObsShelf { get; } = new Speedo.Light.LightShelf();
             public string Drawn = "", ObsDrawn = "";
             public float Aspect;
             /// <summary>An OBS page watches it now, and it has something to show.</summary>
@@ -905,10 +1138,25 @@ namespace ForzaPaddock.App.Overlay
             {
                 lock (ScreenLayers) ScreenLayers.Clear();
                 lock (ObsLayers) ObsLayers.Clear();
+                ScreenShelf.Dispose();
+                ObsShelf.Dispose();
                 Drawn = ObsDrawn = "";
                 ObsWanted = false;
             }
         }
+
+        // The light speedometers' delta is the main delta every box shares (DeltaMainRule, 2026-12-21 sweep T1/T8): the number
+        // the delta bar draws biggest, as the HUD strip and the minimap take it.
+        private readonly ForzaPaddock.Core.Speedo.Light.LightFeed _lightFeed = new ForzaPaddock.Core.Speedo.Light.LightFeed
+        {
+            Main = s => DeltaMainRule.Of(BoxPainter.DeltaLook).Pick(s)?.Gap,
+        };
+
+        /// <summary>
+        /// The surface of the championship's race being driven, when the app knows its route (with the races box in the
+        /// layout); else unknown, and the wheels tell (<see cref="ForzaPaddock.Core.Speedo.Light.LightContext"/>).
+        /// </summary>
+        private ForzaPaddock.Core.Pad.RaceSurface SurfaceNow { get; set; }
 
         /// <summary>Draws every speedometer at the fast timer's rate, reading the telemetry once for all.</summary>
         private void DrawSpeedometers()
@@ -947,7 +1195,11 @@ namespace ForzaPaddock.App.Overlay
             var time = animator.Time;
             // Its background picture (2026-12-14): another frame of an animation is another picture.
             var picture = BoxStyle.PictureShown(kind);
-            var key = Signature(design, shown, time, units) + PictureKey(picture, kind);
+            // A speedometer of light shows more than the reading: the track, the ghost and the situation it changes its look by.
+            var light = design.Layout != SpeedoLayout.Light ? null
+                : frame.Driving || !_editing ? _lightFeed.Read(frame, shown, time, units.ForLight, _hub.GhostKind, SurfaceNow)
+                : ForzaPaddock.Core.Speedo.Light.LightFeed.Of(shown, time, units.ForLight);
+            var key = Signature(design, shown, time, units) + (light == null ? "" : Speedo.Light.LightPainter.Signature(light)) + PictureKey(picture, kind);
             var onScreen = window != null && (force || key != speedo.Drawn);
             var forObs = obs && key != speedo.ObsDrawn && Obs!.Wants(ObsId(kind));
             if (!onScreen && !forObs) return;
@@ -957,14 +1209,13 @@ namespace ForzaPaddock.App.Overlay
                 window!.Alpha = BoxStyle.WindowAlphaOf(kind);
                 PaintScreen(kind, window, (g, r) =>
                 {
-                    SpeedoPainter.Paint(g, r, design, shown, time, units, layers: speedo.ScreenLayers, picture: picture);
-                    if (_editing) BoxPainter.PaintEditing(kind, g, r);
+                    SpeedoPainter.Paint(g, r, design, shown, time, units, layers: speedo.ScreenLayers, picture: picture, light: light, shelf: speedo.ScreenShelf);
                 });
             }
             if (forObs)
             {
                 speedo.ObsDrawn = key;
-                PaintObs(kind, placement!, (g, r) => SpeedoPainter.Paint(g, r, design, shown, time, units, layers: speedo.ObsLayers, picture: picture), window);
+                PaintObs(kind, placement!, (g, r) => SpeedoPainter.Paint(g, r, design, shown, time, units, layers: speedo.ObsLayers, picture: picture, light: light, shelf: speedo.ObsShelf), window);
             }
         }
 
@@ -979,17 +1230,23 @@ namespace ForzaPaddock.App.Overlay
             var placement = PlacementOf(BoxKind.Delta);
             var obs = _obsDelta && Obs != null && placement != null;
             if (window == null && !obs) return;
-            var design = _deltaBar.Design;
+            var design = _deltaBar.Shown;
             var frame = _hub.Snapshot();
             var time = _clock.Elapsed.TotalSeconds;
             var reading = _editing && !frame.Delta.InEvent ? DeltaBarDemo.At(time, design.Top) : DeltaBarReading.From(frame.Delta, design.Top);
+            // The wide card keeps the finish with its sectors for a while (2026-12-20).
+            if (design.Model == DeltaModel.CardWide && !(_editing && !frame.Delta.InEvent)) reading = _sectorHold.Next(frame.Delta, reading, time);
             // Past the scale, the arrow blinks: the picture changes with time too.
             var blinking = (reading.Top != null && Math.Abs(reading.Top.Delta) > design.range) ||
                            (reading.Session != null && Math.Abs(reading.Session.Delta) > design.range);
             var key = string.Join("|", Thousandths(reading.Top?.Delta), Thousandths(reading.Session?.Delta), Thousandths(reading.Estimate),
                                   reading.EstimateFrom?.ToString() ?? "", blinking ? (int)(time * 30.0) : 0) +
+                      // The card the boxes' look may have put in the design's place, and the wide one's sectors (2026-12-19).
+                      (design.IsCard ? CardKey(design, reading) : "") +
                       // Its background picture (2026-12-14): another frame of an animation is another picture.
-                      PictureKey(design.Box.PictureShown(BoxKind.Delta), BoxKind.Delta);
+                      PictureKey(design.Box.PictureShown(BoxKind.Delta), BoxKind.Delta) +
+                      // Its text size (2026-12-20).
+                      (design.TextScale == 1f ? "" : "|text:" + design.TextScale.ToString("R", System.Globalization.CultureInfo.InvariantCulture));
             var onScreen = window != null && (force || key != _deltaDrawn);
             var forObs = obs && key != _deltaObs && Obs!.Wants(ObsId(BoxKind.Delta));
             if (!onScreen && !forObs) return;
@@ -1000,7 +1257,6 @@ namespace ForzaPaddock.App.Overlay
                 PaintScreen(BoxKind.Delta, window, (g, r) =>
                 {
                     DeltaBarPainter.Paint(g, r, design, reading, time);
-                    if (_editing) BoxPainter.PaintEditing(BoxKind.Delta, g, r);
                 });
             }
             if (forObs)
@@ -1008,6 +1264,27 @@ namespace ForzaPaddock.App.Overlay
                 _deltaObs = key;
                 PaintObs(BoxKind.Delta, placement!, (g, r) => DeltaBarPainter.Paint(g, r, design, reading, time), window);
             }
+        }
+
+        /// <summary>
+        /// The wide delta card keeps a finish (2026-12-20: the third sector "tem que ficar mais tempo na tela"): its box stays up
+        /// although the event is over. The hold is fed here too, as the box hides before the bar is drawn again.
+        /// </summary>
+        private bool FinishHeld(Frame frame)
+        {
+            var design = _deltaBar?.Shown;
+            if (design == null || design.Model != DeltaModel.CardWide) return false;
+            var now = _clock.Elapsed.TotalSeconds;
+            _sectorHold.Next(frame.Delta, DeltaBarReading.From(frame.Delta, design.Top), now);
+            return _sectorHold.KeepsFinish(now);
+        }
+
+        private static string CardKey(DeltaBarDesign d, DeltaBarReading r)
+        {
+            var key = string.Join("/", "|card", d.Model, d.Box.fill, d.Box.opacity, d.Box.boxOpacity, BoxPainter.CardAccent.ToArgb());
+            if (d.Model != DeltaModel.CardWide) return key;
+            var s = r.Sectors;
+            return string.Join("/", key, s.Current, Thousandths(s.Gaps[0]), Thousandths(s.Gaps[1]), Thousandths(s.Gaps[2]), s.Held[0], s.Held[1], s.Held[2]);
         }
 
         private static int Thousandths(float? value) => value.HasValue ? (int)Math.Round(value.Value * 1000f) : int.MinValue;
@@ -1027,7 +1304,7 @@ namespace ForzaPaddock.App.Overlay
             var moving = r.SinceGearChange < 0.3f || (r.MaxRpm > 0f && r.CueRpm >= SpeedoMath.RedFrom(r) * 0.98f) || SpeedoMath.PastShift(r);
             var clock = d.Clock == SpeedoClock.Real ? DateTime.Now.Minute : d.Clock == SpeedoClock.Off ? 0 : (int)((d.Clock == SpeedoClock.RaceTime ? r.RaceTime : r.LapTime) * 10f);
             return string.Join("|", (int)(r.Rpm / 4f), (int)(r.CueRpm / 4f), (int)(r.Speed * 36f), r.Gear, r.Tc, r.Abs, r.Stab, (int)(r.Throttle * 30f), (int)(r.Brake * 30f),
-                               (int)(r.Power / 2000f), (int)(r.Boost * 10f), (int)(r.RpmRate / 500f), moving ? (int)(time * 60.0) : 0, clock, u.Mph, u.Power,
+                               (int)(r.Power / 2000f), (int)(r.Boost * 10f), (int)(r.RpmRate / 500f), moving ? (int)(time * 60.0) : 0, clock, u.Key,
                                GhostKey(d.showGhost ? r.Ghost : null), SpeedoPainter.GhostColour.ToArgb(), (int)SpeedoMath.RedFrom(r),
                                System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(d));
         }
@@ -1103,6 +1380,7 @@ namespace ForzaPaddock.App.Overlay
         {
             Ordinal = ordinal,
             Name = "1987 FIAT Panda",
+            Source = CarLinkSource.Screen,
             TuneName = T.Get("car.sampleTune"),
             TuneCreator = T.Get("car.sampleTuner"),
             TuneCode = "123 456 789",
@@ -1136,6 +1414,9 @@ namespace ForzaPaddock.App.Overlay
             _padReader.Want(false);
             _timer.Dispose();
             _fast.Dispose();
+            // A step of the keys in the last moment is let go: the windows go with the app, nothing is kept at teardown.
+            _nudgeTimer.Dispose();
+            _nudged = null;
             foreach (var speedo in _speedos) speedo.Forget();
             foreach (var w in _windows.Values) w.Dispose();
             foreach (var picture in _obsPictures.Values) picture.Dispose();

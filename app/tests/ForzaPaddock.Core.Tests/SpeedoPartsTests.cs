@@ -30,6 +30,12 @@ public class SpeedoPartsTests
         {
             var parts = SpeedoDesign.PartsOf(layout);
             Assert.Equal(parts.Count, parts.Distinct().Count());
+            // Those of light have fields that take pieces, and none to drag (2026-12-20).
+            if (layout == SpeedoLayout.Light)
+            {
+                Assert.Empty(parts);
+                continue;
+            }
             // The values the owner asked to be pieces of their own ("sim", 2026-12-08), in every model.
             foreach (var p in new[] { SpeedoPart.Tach, SpeedoPart.Speed, SpeedoPart.Gear, SpeedoPart.Rpm, SpeedoPart.Power, SpeedoPart.Boost, SpeedoPart.Clock })
                 Assert.Contains(p, parts);
@@ -246,7 +252,8 @@ public class SpeedoPartsTests
     {
         foreach (SpeedoLayout layout in Enum.GetValues(typeof(SpeedoLayout)))
         {
-            if (layout == SpeedoLayout.Legacy) continue;
+            // Those of light take no small dials: theirs go in a field.
+            if (layout == SpeedoLayout.Legacy || layout == SpeedoLayout.Light) continue;
             var d = new SpeedoDesign { layout = layout.ToString() };
             // Without small dials, the model fills its box as it always has.
             Assert.Equal(d.ModelAspect, d.NaturalAspect);

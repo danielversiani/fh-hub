@@ -14,7 +14,7 @@ namespace ForzaPaddock.App.Ui
     internal sealed class HudPage : Page
     {
         /// <summary>The tab's boxes, in the order of their chips (the order of the game's HUD, top to bottom).</summary>
-        public static readonly BoxKind[] Kinds = { BoxKind.Laps, BoxKind.Times, BoxKind.Position, BoxKind.Compass };
+        public static readonly BoxKind[] Kinds = { BoxKind.Laps, BoxKind.Times, BoxKind.Position, BoxKind.Compass, BoxKind.HudStrip };
 
         private readonly MainForm _app;
         private readonly Card _hero;
@@ -36,7 +36,7 @@ namespace ForzaPaddock.App.Ui
 
             // The four boxes: one at a time, with its tab's content under the chips.
             var pick = Content.Add(new Row { Gap = Theme.S(12) });
-            pick.Add(new TextBlock(T.Get("hud.page.pick"), Theme.BodySemibold(9.5f), Theme.Muted) { SingleLine = true });
+            pick.Add(Parts.Label(T.Get("hud.page.pick")));
             _chips = pick.Add(new Segmented(Kinds.Select(k => (k.ToString(), T.Get("box." + k)))));
             _chips.SetQuietly(_shown.ToString());
             _chips.ValueChanged += (s, e) =>

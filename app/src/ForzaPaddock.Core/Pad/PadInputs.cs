@@ -24,17 +24,23 @@ namespace ForzaPaddock.Core.Pad
 
     /// <summary>
     /// A controller box's look: <see cref="Auto"/> follows the controller found (the photo DualSense for a
-    /// DualSense, the Xbox when not known). <see cref="DualSense"/> is the drawn DualSense ("DualSense
-    /// (desenho)" since 2026-12-12) and <see cref="DualSensePhoto"/> the owner's own photo (<see cref="PadPhoto"/>).
-    /// The names are stored in the options: new looks go at the end, none is renamed or renumbered.
+    /// DualSense, and since 2026-12-15 the black photo Xbox for anything else, where it was the drawn Xbox).
+    /// <see cref="DualSense"/> is the drawn DualSense ("DualSense (desenho)" since 2026-12-12) and
+    /// <see cref="DualSensePhoto"/> the owner's own photo (<see cref="PadPhoto"/>); <see cref="Xbox"/> is the drawn
+    /// Xbox ("Xbox (desenho)" since 2026-12-15) and <see cref="XboxPhotoBlack"/> / <see cref="XboxPhotoWhite"/> the
+    /// two Elite Series 2 photos (<see cref="XboxPhoto"/>). The names are stored in the options: new looks go at the
+    /// end, none is renamed or renumbered.
     /// </summary>
-    public enum PadLook { Auto, DualSense, Xbox, Minimal, DualSensePhoto }
+    public enum PadLook { Auto, DualSense, Xbox, Minimal, DualSensePhoto, XboxPhotoBlack, XboxPhotoWhite }
 
     /// <summary>What the looks have in common.</summary>
     public static class PadLookExtensions
     {
         /// <summary>A DualSense look, drawn or photo: its demo acts out a DualSense.</summary>
         public static bool IsDualSense(this PadLook look) => look == PadLook.DualSense || look == PadLook.DualSensePhoto;
+
+        /// <summary>One of the two photo Xbox looks (2026-12-15).</summary>
+        public static bool IsXboxPhoto(this PadLook look) => look == PadLook.XboxPhotoBlack || look == PadLook.XboxPhotoWhite;
     }
 
     /// <summary>How a controller box's lit parts glow.</summary>

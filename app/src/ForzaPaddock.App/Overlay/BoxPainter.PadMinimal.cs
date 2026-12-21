@@ -2,6 +2,7 @@ using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Globalization;
+using ForzaPaddock.Core.Look;
 using ForzaPaddock.Core.Pad;
 using ForzaPaddock.Core.Presets;
 using ForzaPaddock.Core.Telemetry;
@@ -38,8 +39,9 @@ namespace ForzaPaddock.App.Overlay
             var o = Options;
             var v = ghost ? f.GhostPad : f.Pad;
             var look = ghost ? o.ResolveGhostPadLook(f.Pad.Family) : o.ResolvePadLook(f.Pad.Family);
-            // A build without the photo's pictures (app/README.md) draws the DualSense instead, Auto included.
+            // A build without a photo's pictures (app/README.md) draws that controller instead, Auto included.
             if (look == PadLook.DualSensePhoto && !ForzaPaddock.App.Pad.PadPhotoArt.Shipped) look = PadLook.DualSense;
+            if (look.IsXboxPhoto() && !ForzaPaddock.App.Pad.XboxPhotoArt.Shipped) look = PadLook.Xbox;
             var caption = v.Source != PadSource.None ? ""
                 : T.Get(ghost ? "padbox.noGhost" : o.PadSource == PadSourceChoice.Game ? "padbox.noGame" : "padbox.noController");
             var area = new RectangleF(0f, 0f, r.Width, r.Height);
@@ -55,6 +57,8 @@ namespace ForzaPaddock.App.Overlay
             var colours = new PadColours(PadColour(o.padHighlight), PadColour(o.padFace), o.PadGlow, ghost, caption);
             if (look == PadLook.DualSensePhoto) PadDualSensePhoto(g, area, v, colours);
             else if (look == PadLook.DualSense) PadDualSense(g, area, v, colours);
+            else if (look == PadLook.XboxPhotoBlack) PadXboxPhotoBlack(g, area, v, colours);
+            else if (look == PadLook.XboxPhotoWhite) PadXboxPhotoWhite(g, area, v, colours);
             else PadXbox(g, area, v, colours);
         }
 
@@ -90,12 +94,19 @@ namespace ForzaPaddock.App.Overlay
             float w = r.Width, h = r.Height;
             var margin = Math.Max(4f, Math.Min(16f, Math.Min(w, h) * 0.065f));
             var c = new RectangleF(r.Left + margin, r.Top + margin, Math.Max(1f, w - 2f * margin), Math.Max(1f, h - 2f * margin));
+            if (_cards && h >= 110f && w >= 150f)
+            {
+                // The card's numbered label over it (2026-12-19).
+                CardLabel(g, r);
+                var under = CardLabelBase(r) + CardLabelSize(r) * 0.9f;
+                c = new RectangleF(c.Left, under, c.Width, Math.Max(1f, r.Bottom - margin - under));
+            }
             // Everything is sized from one unit: the content's height, or less in a narrow box.
             var u = Math.Min(c.Height, c.Width * 0.6f);
             if (u < 8f) return;
             if (v.Source == PadSource.None)
             {
-                var font = FontOf(Math.Max(7f, Math.Min(18f, u * 0.13f)), true);
+                var font = FontOf(Math.Max(MinWords, SoftCap(u * 0.13f, 18f)), true);
                 DrawCentered(g, caption, font, Muted, c);
                 return;
             }
@@ -107,7 +118,7 @@ namespace ForzaPaddock.App.Overlay
             // The triggers: two bars, the brake on the left like the controller's own.
             var barWidth = Math.Max(4f, u * 0.13f);
             var columnWidth = Math.Max(barWidth, SuspensionValueWidth(valueCap, false));
-            var columnGap = Math.Max(3f, u * 0.06f);
+            var columnGap = Math.Max(3f, u * (_cards && !controller ? 0.12f : 0.06f));
             var triggers = new RectangleF(c.Left, c.Top, columnWidth * 2f + columnGap, c.Height);
             string leftName, rightName;
             if (controller)
@@ -128,8 +139,10 @@ namespace ForzaPaddock.App.Overlay
                 var x = triggers.Left + i * (columnWidth + columnGap);
                 var mid = x + columnWidth / 2f;
                 var value = i == 0 ? v.LeftTrigger : v.RightTrigger;
-                var colour = i == 0 ? Bad : Accent;
-                SuspensionLabel(g, i == 0 ? leftName : rightName, labelFont, Muted, mid, labelLine, 0);
+                // The throttle in the player's "good" colour in both looks, like the pedals box's (2026-12-21; it was the fixed lime in the classic one).
+                var colour = i == 0 ? Bad : Good;
+                if (_cards) CardMono(g, i == 0 ? leftName : rightName, labelFont.Size / TextScale * 0.95f, CardMuted, mid, labelLine, 0, columnWidth + columnGap);
+                else SuspensionLabel(g, i == 0 ? leftName : rightName, labelFont, Muted, mid, labelLine, 0);
                 PadBar(g, new RectangleF(mid - barWidth / 2f, barTop, barWidth, Math.Max(1f, barBottom - barTop)), value, colour);
                 SuspensionValue(g, PadPercent(value), "%", valueCap, value > 0.005f ? Text : Muted, mid, c.Bottom, 0);
             }
@@ -166,14 +179,15 @@ namespace ForzaPaddock.App.Overlay
             var middleHeight = 0.36f * u;
             var gearCap = middleHeight * 0.8f;
             var gear = PadGear(v.HasGame ? v.Gear : -1);
-            var gearRoom = OutlineWidth(DisplayFace, "8", gearCap, 0f, true, 1f);
-            var gearWidth = OutlineWidth(DisplayFace, gear, gearCap, 0f, true, 1f);
+            var gearFace = BigFace(gearCap);
+            var gearRoom = OutlineWidth(gearFace, "8", gearCap, 0f, true, 1f);
+            var gearWidth = OutlineWidth(gearFace, gear, gearCap, 0f, true, 1f);
             if (gearWidth > gearRoom * 1.05f)
             {
                 gearCap *= gearRoom / gearWidth;
                 gearWidth = gearRoom;
             }
-            Figures(g, DisplayFace, gear, gearCap, v.HasGame && v.Gear >= 0 ? Text : Muted, right.Left + (gearRoom - gearWidth) / 2f,
+            Figures(g, gearFace, gear, gearCap, v.HasGame && v.Gear >= 0 ? Text : Muted, right.Left + (gearRoom - gearWidth) / 2f,
                     middleTop + (middleHeight + gearCap) / 2f);
             // A real controller's right stick at the row's end.
             var chipsRight = right.Right;
@@ -217,11 +231,12 @@ namespace ForzaPaddock.App.Overlay
             var arrows = Math.Max(Math.Min(height, (grid.Width - gap * 2f) * 0.2f),
                                   Math.Min(Math.Min(height * 1.6f, (grid.Width - gap * 2f) * 0.22f), (grid.Width - gap * 2f - need) / 2f));
             var tag = new RectangleF(grid.Left, top, Math.Max(1f, grid.Width - arrows * 2f - gap * 2f), height);
-            using (var path = Rounded(tag, 2f))
+            using (var path = _cards ? Corners(tag, Math.Min(6f, height * 0.28f)) : Rounded(tag, 2f))
             using (var b = new SolidBrush(GhostColour))
                 g.FillPath(b, path);
             while (SuspensionLabelWidth(g, T.Get("padbox.ghost"), tagFont) > tag.Width - height * 0.3f && tagFont.Size > 6.5f)
-                tagFont = FontOf(tagFont.Size - 0.5f, true);
+                // Half a pixel smaller as drawn: the font's size already carries the box's text size (2026-12-20).
+                tagFont = FontOf((tagFont.Size - 0.5f) / TextScale, true);
             var shadow = _shadow;
             var quiet = _quiet;
             _shadow = false;
@@ -237,6 +252,11 @@ namespace ForzaPaddock.App.Overlay
         private static void PadBar(Graphics g, RectangleF r, float value, Color colour)
         {
             value = Math.Max(0f, Math.Min(1f, float.IsNaN(value) ? 0f : value));
+            if (_cards)
+            {
+                CardColumn(g, r, r.Width >= 8f ? 2 : 1, value, colour);
+                return;
+            }
             using (var track = new SolidBrush(Color.FromArgb(40, 255, 255, 255))) g.FillRectangle(track, r);
             var fill = r.Height * value;
             if (fill > 0.5f)
@@ -248,9 +268,11 @@ namespace ForzaPaddock.App.Overlay
         /// <summary>The steering: a track with its middle marked, lit from the middle to the value (dim when not known).</summary>
         private static void PadSteer(Graphics g, RectangleF r, float x, bool known, bool clicked)
         {
-            using (var track = new SolidBrush(Color.FromArgb(40, 255, 255, 255))) g.FillRectangle(track, r);
             var mid = r.Left + r.Width / 2f;
-            if (known)
+            if (_cards) PadSteerDots(g, r, known && !float.IsNaN(x) ? Math.Max(-1f, Math.Min(1f, x)) : 0f);
+            else
+                using (var track = new SolidBrush(Color.FromArgb(40, 255, 255, 255))) g.FillRectangle(track, r);
+            if (known && !_cards)
             {
                 x = Math.Max(-1f, Math.Min(1f, float.IsNaN(x) ? 0f : x));
                 var to = mid + x * r.Width / 2f;
@@ -265,12 +287,37 @@ namespace ForzaPaddock.App.Overlay
                     g.DrawRectangle(ring, r.Left, r.Top, r.Width, r.Height);
         }
 
+        /// <summary>The steering in a card (2026-12-19): a row of dots lit from the middle to the value, the first one as soon as the stick leaves its centre.</summary>
+        private static void PadSteerDots(Graphics g, RectangleF r, float x)
+        {
+            var half = Math.Max(2, (int)Math.Round(r.Width / 2f / r.Height));
+            var cell = r.Width / (half * 2);
+            var dot = Math.Min(cell, r.Height) * DotText.DotShare;
+            var reach = DotLevels.FromMiddle(half, x);
+            using (var on = new SolidBrush(CardText))
+            using (var off = new SolidBrush(CardUnlit))
+                for (var i = 0; i < half * 2; i++)
+                {
+                    var lit = x < 0f ? i < half && i >= half - reach : i >= half && i < half + reach;
+                    g.FillEllipse(lit ? on : off, r.Left + (i + 0.5f) * cell - dot / 2f, r.Top + (r.Height - dot) / 2f, dot, dot);
+                }
+        }
+
         /// <summary>The right stick: a dot in a square, the square lit when it is pressed in.</summary>
         private static void PadStick(Graphics g, RectangleF r, float x, float y, bool clicked)
         {
-            using (var plate = new SolidBrush(PadChipOff)) g.FillRectangle(plate, r);
-            using (var edge = new Pen(clicked ? Accent : Border, clicked ? Math.Max(1.5f, r.Width * 0.04f) : 1f))
-                g.DrawRectangle(edge, r.Left, r.Top, r.Width, r.Height);
+            if (_cards)
+            {
+                using (var shape = Corners(r, r.Width * 0.14f))
+                using (var edge = new Pen(clicked ? Accent : _shadow ? Color.FromArgb(110, 255, 255, 255) : CardLine, clicked ? Math.Max(1.5f, r.Width * 0.04f) : 1f))
+                    g.DrawPath(edge, shape);
+            }
+            else
+            {
+                using (var plate = new SolidBrush(PadChipOff)) g.FillRectangle(plate, r);
+                using (var edge = new Pen(clicked ? Accent : Border, clicked ? Math.Max(1.5f, r.Width * 0.04f) : 1f))
+                    g.DrawRectangle(edge, r.Left, r.Top, r.Width, r.Height);
+            }
             using (var cross = new Pen(Color.FromArgb(40, 255, 255, 255), 1f))
             {
                 g.DrawLine(cross, r.Left + r.Width / 2f, r.Top + 2f, r.Left + r.Width / 2f, r.Bottom - 2f);
@@ -312,12 +359,17 @@ namespace ForzaPaddock.App.Overlay
         /// <summary>A chip's plate: lit in <paramref name="lit"/>'s colour, or a faint plate with a thin edge. Returns the colour to draw on it.</summary>
         private static Color PadChip(Graphics g, RectangleF r, bool on, Color lit)
         {
-            using (var path = Rounded(r, 2f))
+            using (var path = _cards ? Corners(r, Math.Min(6f, Math.Min(r.Width, r.Height) * 0.28f)) : Rounded(r, 2f))
             {
                 if (on)
                 {
                     using (var b = new SolidBrush(lit)) g.FillPath(b, path);
                     return PadInk;
+                }
+                if (_cards)
+                {
+                    using (var edge = new Pen(_shadow ? Color.FromArgb(110, 255, 255, 255) : CardLine, 1f)) g.DrawPath(edge, path);
+                    return _shadow ? CardText : CardMuted;
                 }
                 using (var b = new SolidBrush(PadChipOff)) g.FillPath(b, path);
                 using (var p = new Pen(Border, 1f)) g.DrawPath(p, path);
@@ -339,7 +391,7 @@ namespace ForzaPaddock.App.Overlay
             var width = SuspensionLabelWidth(g, word, fit);
             while (width > room && fit.Size > 6.5f)
             {
-                fit = FontOf(fit.Size - 0.5f, true);
+                fit = FontOf((fit.Size - 0.5f) / TextScale, true);
                 width = SuspensionLabelWidth(g, word, fit);
             }
             var total = width + (arrowSize > 0f ? arrowSize * 1.5f : 0f);

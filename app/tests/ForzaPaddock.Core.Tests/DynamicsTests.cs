@@ -227,7 +227,9 @@ public class DriftTests
             while (now < end)
             {
                 now += 16;
-                session.Update(p, now);
+                // A moving car: the same numbers over and over would be a frozen world (a loading screen).
+                p.PositionZ += 0.5f;
+                session.Update(Packet.Parse(p.ToBytes(), Packet.Length)!, now);
             }
             return session.Snapshot(now);
         }

@@ -25,13 +25,16 @@ namespace ForzaPaddock.App.Overlay
             var counting = !hud.InEvent || hud.Circuit == true;
             Title(g, r, T.Get(counting ? "hud.laps.title" : "hud.laps.progress"));
 
-            var titleSize = Math.Max(7.5f, Math.Min(12f, h * 0.12f));
-            var titleBottom = r.Top + pad * 0.6f + titleSize * 1.35f;
+            // The title's line as Title() draws it (2026-12-21: from 10 px, hidden in a box too low; TitleSize, TitleBottom).
+            var titleSize = TitleSize(r);
+            var titleBottom = TitleBottom(r);
             var bar = Options.lapsBar ? Math.Max(2f, h * 0.045f) : 0f;
             var barGap = bar > 0f ? Math.Max(3f, h * 0.07f) : 0f;
             var bottom = r.Bottom - pad * 0.8f - bar - barGap;
-            var face = DisplayFace;
             var cap = Math.Max(6f, bottom - titleBottom - Math.Max(2f, h * 0.04f));
+            // The count in a card's dots, its total in the plain numbers (2026-12-19, as in the demo).
+            var bigFace = BigFace(cap);
+            var face = DisplayFace;
 
             string big, small;
             if (!hud.InEvent)
@@ -55,9 +58,15 @@ namespace ForzaPaddock.App.Overlay
             var left = r.Left + pad;
             var room = r.Width - pad * 2f;
             // The count changes seldom: its figures keep their own widths (a "1" would leave a gap at one width).
-            var width = OutlineWidth(face, big, cap, 0f, false, 1f) + cap * 0.04f + OutlineWidth(face, small, cap * smallShare, 0f, false, 1f);
-            if (width > room && width > 0f) cap *= room / width;
-            var x = left + Figures(g, face, big, cap, hud.InEvent ? Text : Muted, left, bottom, tabular: false) + cap * 0.04f;
+            var width = OutlineWidth(bigFace, big, cap, 0f, false, 1f) + cap * 0.04f + OutlineWidth(face, small, cap * smallShare, 0f, false, 1f);
+            if (width > room && width > 0f)
+            {
+                // Narrowed under the dots' smallest size: the plain numbers (2026-12-19).
+                if (cap * room / width < DotsFrom) bigFace = face;
+                width = OutlineWidth(bigFace, big, cap, 0f, false, 1f) + cap * 0.04f + OutlineWidth(face, small, cap * smallShare, 0f, false, 1f);
+                cap *= Math.Min(1f, room / width);
+            }
+            var x = left + Figures(g, bigFace, big, cap, hud.InEvent ? Text : Muted, left, bottom, tabular: false) + cap * 0.04f;
             x += Figures(g, face, small, cap * smallShare, Muted, x, bottom, tabular: false);
 
             // The distance left: beside the count, on its baseline; in the title's row when it does not fit there.
@@ -72,7 +81,9 @@ namespace ForzaPaddock.App.Overlay
                 else
                 {
                     var titleFont = FontOf(titleSize, false);
-                    var titleWidth = g.MeasureString(T.Get(counting ? "hud.laps.title" : "hud.laps.progress"), FontOf(titleSize, true)).Width;
+                    var titleWidth = _cards
+                        ? TrackedWidth(g, CardLabelText(null), CardLabelFont(CardLabelSize(r)), CardLabelSize(r) * TextScale * CardTracking)
+                        : g.MeasureString(T.Get(counting ? "hud.laps.title" : "hud.laps.progress"), FontOf(titleSize, true)).Width;
                     var tiny = g.MeasureString(text, titleFont).Width;
                     if (r.Left + pad + titleWidth + gap + tiny <= r.Right - pad)
                         DrawTextRight(g, text, titleFont, Muted, r.Right - pad, r.Top + pad * 0.6f);
@@ -178,6 +189,7 @@ namespace ForzaPaddock.App.Overlay
             else text = Percent(hud.Progress).ToString(CultureInfo.InvariantCulture) + "%";
             var label = T.Get(counting ? "hud.laps.legacy" : "hud.laps.legacyProgress");
             var face = LegacyFace;
+            var words = LegacyWords;
             // No plate even with the box's background, as in the game; the box's background picture (2026-12-14) if it has
             // one, and the soft shadow over it when that is the fill asked.
             BoxBackground.PaintPicture(g, new RectangleF(r.Left, r.Top, r.Width, r.Height), style);
@@ -189,7 +201,7 @@ namespace ForzaPaddock.App.Overlay
             // The game's count is wider and heavier than its rows' text.
             const float labelShare = 0.44f, gapShare = 0.45f, numberWeight = 0.075f, numberSqueeze = 0.93f, labelWeight = 0.08f;
             var width = OutlineWidth(face, text, cap, cap * numberWeight, false, numberSqueeze) + cap * gapShare +
-                        OutlineWidth(face, label, cap * labelShare, cap * labelShare * labelWeight, false, LegacySqueeze);
+                        OutlineWidth(words, label, cap * labelShare, cap * labelShare * labelWeight, false, LegacySqueeze);
             var room = r.Width - inset;
             if (width > room && width > 0f) cap *= room / width;
             var bottom = r.Top + (h + cap) / 2f;
@@ -205,7 +217,7 @@ namespace ForzaPaddock.App.Overlay
             var labelCap = cap * labelShare;
             // The label's capitals stand level with the count's top.
             var labelBottom = bottom - cap + labelCap;
-            Figures(g, face, label, labelCap, Color.White, x, labelBottom, weight: labelCap * labelWeight, tabular: false, squeeze: LegacySqueeze,
+            Figures(g, words, label, labelCap, Color.White, x, labelBottom, weight: labelCap * labelWeight, tabular: false, squeeze: LegacySqueeze,
                     shadow: shadow, shadowOffset: Math.Max(1f, offset * 0.6f));
             if (Options.lapsRemaining && hud.InEvent && hud.RemainingMetres.HasValue)
             {
@@ -214,11 +226,11 @@ namespace ForzaPaddock.App.Overlay
                 var small = Math.Min(h * 0.15f, cap * 0.24f);
                 var top = labelBottom + labelCap * 0.55f;
                 small = Math.Min(small, r.Bottom - inset - top);
-                var fits = OutlineWidth(face, remaining, small, small * labelWeight, true, LegacySqueeze);
+                var fits = OutlineWidth(words, remaining, small, small * labelWeight, true, LegacySqueeze);
                 var beside = r.Right - inset - x;
                 if (fits > beside && fits > 0f) small *= beside / fits;
                 if (small >= 7f)
-                    Figures(g, face, remaining, small, Color.FromArgb(226, 230, 234), x, top + small, weight: small * labelWeight, squeeze: LegacySqueeze,
+                    Figures(g, words, remaining, small, Color.FromArgb(226, 230, 234), x, top + small, weight: small * labelWeight, squeeze: LegacySqueeze,
                             shadow: shadow, shadowOffset: Math.Max(1f, offset * 0.5f));
             }
         }

@@ -21,6 +21,10 @@ Elas seguem a licença BSD que vem no pacote, Copyright (C) Microsoft Corporatio
 
 O motor do WebView2 (o Runtime) não vai junto: o app usa o que já vem no Windows.
 
+## SkiaSharp e Skia (os velocímetros de luz)
+
+Os velocímetros de luz são desenhados com a [SkiaSharp](https://github.com/mono/SkiaSharp) 3.119.4, da Microsoft e colaboradores (licença MIT), que traz a [Skia](https://skia.org/), do Google (licença BSD de 3 cláusulas). O app leva dentro, sem mudança, as peças dos pacotes `SkiaSharp` e `SkiaSharp.NativeAssets.Win32` e as que elas pedem da própria Microsoft (`System.Memory`, `System.Buffers`, `System.Numerics.Vectors` e `System.Runtime.CompilerServices.Unsafe`, licença MIT). Os textos completos, com os avisos das bibliotecas que a Skia usa, vão dentro do `.exe` e aparecem em Ajustes › Sobre.
+
 ## FH Companion
 
 O app usa medições publicadas pelo [FH Companion](https://github.com/Holdi601/FH-Companion) sobre o Data Out do Forza Horizon 6:
@@ -120,6 +124,19 @@ O layout do relatório de saída (IDs 0x02 e 0x31, bits de validade, posição d
 
 O app vibra o controle Xbox com o relatório de saída 0x03 ([ADR-0034](../docs/adr/0034-vibracao-xbox-pelo-relatorio-do-controle.md)): o segundo byte diz quais motores o relatório muda (1 cabo direito, 2 cabo esquerdo, 4 gatilho direito, 8 gatilho esquerdo), depois vêm as forças de 0 a 100 do gatilho esquerdo, do gatilho direito, do cabo esquerdo e do cabo direito, a duração em passos de 10 ms, a espera e as repetições. Esse layout é um fato público, aprendido no [X1nput](https://github.com/araghon007/X1nput) (licença MIT) e na [issue 12071 do SDL](https://github.com/libsdl-org/SDL/issues/12071) (licença zlib). Só esses fatos foram usados; nenhum código foi copiado. O resto (onde escrever, o ritmo de reenvio, a ordem dos caminhos) veio dos testes do dono, em 2026-12-12.
 
+## Xbox Elite Series 2: as fotos dos visuais "Xbox (foto)"
+
+Os visuais **Xbox (foto, preto)** e **Xbox (foto, branco)** dos overlays de controle (2026-12-15) usam duas fotos de produto do controle Xbox Elite Series 2, da Microsoft, que o dono mandou:
+
+- o controle preto: https://m.media-amazon.com/images/I/717XTm0moDL.jpg (uma foto de produto na Amazon);
+- o Elite Series 2 Core branco: https://cms-assets.xboxservices.com/assets/93/5c/935c4049-96f6-4da7-93ad-c26fed0726d4.jpg (uma foto de produto da Microsoft).
+
+**Elas não têm licença de uso livre.** São fotos de produto com direitos reservados, e mostram o logotipo do Xbox, marca da Microsoft. O agente avisou o dono disso em 2026-12-15, e ele decidiu usá-las assim mesmo: *"só usa, eu arco com os riscos"*. O app as leva recortadas do fundo (a preta também reduzida, de 2000 × 2000 para 1600 × 1124 px; a branca no tamanho dela, 817 × 575) (`app/src/ForzaPaddock.App/Pad/Art/xbox-black.jpg`, `xbox-white.jpg` e as transparências em PNG, feitas por `tools/pad-art/xbox.ps1`), sem outra mudança no conteúdo. Nada mais dessas páginas foi usado: os gatilhos e os arcos por cima das fotos são desenhados pelo app. O Forza Paddock não tem ligação com a Microsoft nem com o Xbox.
+
+## gamepadviewer.com: os gatilhos e as tampas do Xbox (foto)
+
+Desde 2026-12-16, a pedido do dono, as tampas dos visuais Xbox (foto) andam e giram como as do overlay do gamepadviewer.com, e os gatilhos enchem de baixo para cima como o modo de medidor dele. Os números (22 px de vaivém numa tampa de 83 px nos dois eixos, o giro de 22° por eixo sem perspectiva e a zona morta de 0,25) foram lidos no `tester.js` do overlay dele (overlay.gamepadviewer.com/loader/tester.js), que vem do testador de controles do Google, licença Apache 2.0. Só esses fatos foram usados; nenhum código foi copiado. A distância entre cada gatilho e o corpo (num controle de 750 px, 25,4 px no canto de fora, 16,4 px no ponto mais estreito e 19,8 px no canto de dentro) foi medida no desenho do Xbox do overlay (overlay.gamepadviewer.com/loader/xbox-assets/base.svg) e usada na mesma proporção. O formato dos gatilhos segue as referências que o dono mandou (padcraft.shop e gamepadviewer.com), redesenhado pelo app; nenhuma imagem desses sites vai no app.
+
 ## Leitura do controle (caixas de controle)
 
 O app lê o DualSense pelos relatórios de entrada do HID (2026-12-12): pelo USB, o relatório 0x01 (analógicos, L2 e R2, o direcional com os botões de forma, L1/R1/Create/Options/L3/R3, PS e o clique do touchpad); pelo Bluetooth, o relatório completo 0x31, com os mesmos campos um byte depois, e o relatório curto 0x01, com os botões antes dos gatilhos. Esse layout é um fato público, documentado, entre outros, pelo driver `hid-playstation` do Linux (GPL-2.0). Só esses fatos foram usados; nenhum código foi copiado. Os outros controles são lidos pelo XInput (`XInputGetState`), uma API da Microsoft documentada por ela; nenhum código de terceiros.
@@ -150,3 +167,17 @@ Na escolha de fonte das caixas ("Visual das caixas" e "Visual desta caixa"), o a
 - Saira: Copyright 2020 The Saira Project Authors (https://github.com/Omnibus-Type/Saira). Licença em `Fonts/OFL-Saira.txt`.
 
 Todas sob a SIL Open Font License 1.1. O texto completo de cada licença vai junto com as fontes e também dentro do app.
+
+## Doto, Barlow Condensed e Space Mono (fontes do estilo Cartões)
+
+As caixas no estilo Cartões desenham o rótulo e os números com estas três fontes livres, que vão dentro do app (`app/src/ForzaPaddock.App/Fonts/`; OK do dono em 2026-12-19). Os arquivos vêm do repositório do Google Fonts (https://github.com/google/fonts, pasta `ofl/`), sem nenhuma mudança: a Doto variável, da qual o app usa o peso Black, a Barlow Condensed SemiBold e a Space Mono normal e negrito.
+
+- Doto: Copyright 2024 The Doto Project Authors (https://github.com/oliverlalan/Doto). Licença em `Fonts/OFL-Doto.txt`.
+- Barlow Condensed: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow). Licença em `Fonts/OFL-BarlowCondensed.txt`.
+- Space Mono: Copyright 2016 The Space Mono Project Authors (https://github.com/googlefonts/spacemono). Licença em `Fonts/OFL-SpaceMono.txt`.
+
+Todas sob a SIL Open Font License 1.1. O texto completo de cada licença vai junto com as fontes e também dentro do app.
+
+**Os velocímetros de luz** (2026-12-20) usam as mesmas Saira, Orbitron, Rajdhani e Barlow Condensed, em um arquivo por peso (`src/ForzaPaddock.App/Fonts/Light/`), baixados do Google Fonts e sem mudança: a Skia embutida não escolhe pesos num arquivo de fonte variável. A licença é a mesma (SIL Open Font License 1.1).
+
+**Big Shoulders Display** (2026-12-21, OK do dono): a velocidade em letra fina do velocímetro "Clássico moderno" usa a Big Shoulders Display ExtraLight (peso 200), em `src/ForzaPaddock.App/Fonts/Light/BigShouldersDisplay-200.ttf`, baixada do Google Fonts sem mudança. Copyright 2019 The Big Shoulders Project Authors (https://github.com/xotypeco/big_shoulders), sob a SIL Open Font License 1.1, sem nome reservado. Licença em `Fonts/OFL-BigShoulders.txt`, também dentro do app.

@@ -3,9 +3,9 @@ import { MapControls } from 'three/examples/jsm/controls/MapControls.js';
 import { Line2 } from 'three/examples/jsm/lines/Line2.js';
 import { LineGeometry } from 'three/examples/jsm/lines/LineGeometry.js';
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
-import { channel, layersAt, type ChannelId, type Rgb } from './channels';
+import { channel, layersAt, type ChannelId, type Rgb, type Scale } from './channels';
 import { findHits } from './hits';
-import { lapEnd, type Lap, type Spot } from './lap';
+import { lapEnd, spotAtDistance, type Lap, type Spot } from './lap';
 
 /**
  * 3D telemetry over the track (ADR-0025): the road comes from the driven line of a lap, and
@@ -46,8 +46,27 @@ export interface Telemetry3D {
   /** Lap A on the left, lap B on the right (only with two laps). */
   setSplit(on: boolean): void;
   setCursor(cursor: Cursor | null): void;
+  /**
+   * LABS live (owner, 2026-12-20): lap A is the lap being driven and grows ({@link grow}); lap B is its ghost and
+   * lays the whole road. Without a ghost the road grows with lap A. The view draws only when something changed,
+   * at most about 30 times a second.
+   */
+  setLive(on: boolean): void;
+  /** Lap A gained rows (live): its curtains, its line and, without a ghost, the road grow by the new part only. */
+  grow(): void;
+  /** The camera goes along with car A, keeping the player's angle and zoom (live). */
+  setFollow(on: boolean): void;
+  /** Called when the player drags the map (live: following stops, so the map stays where it was put). */
+  onPan(listener: () => void): void;
+  /** Lap B drawn as the ghost (live): its colour, and a ghost in its tag instead of the letter; null = lap B. */
+  setGhostLook(color: string | null): void;
   destroy(): void;
 }
+
+/** Live: rows of lap A built into lasting pieces at a time (the last piece is redrawn at each new batch). */
+const LIVE_PIECE = 120;
+/** Live: the camera's distance from car A when it is first pointed at it (m, about). */
+const LIVE_VIEW = 420;
 
 interface Frame {
   /** Point on the driven line, and the curtain's foot on the road edge. */
@@ -65,10 +84,15 @@ interface Stage {
   /** The wall hits of the laps shown here. */
   hits: THREE.Group;
   cars: { a: CarMark; b: CarMark };
-  /** The lap that fills the curtains and lays the road. */
+  /** Live: the part of lap A's last batch, drawn again at each batch until it is built into a lasting piece. */
+  tail: THREE.Group;
+  /** The lap that fills the curtains (and lays the road, unless {@link road} does). */
   main?: Lap;
   /** The lap drawn as dashed lines on the same curtains (only when not side by side). */
   other?: Lap;
+  /** Live: the ghost, which lays the whole road while lap A is still being driven. */
+  road?: Lap;
+  /** Lap A's points along its line (the curtains stand on them). */
   frames: Frame[];
 }
 
@@ -110,6 +134,35 @@ export function mountTelemetry3D(canvas: HTMLCanvasElement): Telemetry3D {
   let framed: { x: number; z: number; span: number } | undefined;
   let raf = 0;
   let disposed = false;
+  let live = false;
+  let follow = false;
+  /** Live: how many of lap A's points are in lasting pieces. */
+  let sealed = 0;
+  /** The speed scale the curtains were built with (live pieces must share it). */
+  let curtainScale: Scale = { maxSpeed: 1 };
+  /** Lap B's colour: orange, or the ghost's (live). */
+  let bColor = LAP_B_COLOR;
+  let ghostTextures: { arrow: THREE.CanvasTexture; letter: THREE.CanvasTexture } | undefined;
+  /** Something changed since the last picture (the view draws only then). */
+  let dirty = true;
+  let lastRender = 0;
+  let lastFrame = 0;
+  /** When the player last used the mouse on the map (live draws at full rate meanwhile). */
+  let touchedAt = 0;
+  let panned: (() => void) | undefined;
+  const touched = () => {
+    touchedAt = performance.now();
+    dirty = true;
+  };
+  canvas.addEventListener('pointerdown', (e) => {
+    touched();
+    // The left button drags the map (MapControls): in live, the camera stops following car A.
+    if (e.button === 0) panned?.();
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (e.buttons) touched();
+  });
+  canvas.addEventListener('wheel', touched, { passive: true });
 
   function makeStage(): Stage {
     const scene = new THREE.Scene();
@@ -124,10 +177,12 @@ export function mountTelemetry3D(canvas: HTMLCanvasElement): Telemetry3D {
     const cursorGroup = new THREE.Group();
     cursorGroup.visible = false;
     const hits = new THREE.Group();
+    const tail = new THREE.Group();
     const cars = { a: makeCar('a'), b: makeCar('b') };
     scene.add(
       track,
       curtain,
+      tail,
       cursorGroup,
       hits,
       cars.a.arrow,
@@ -135,7 +190,7 @@ export function mountTelemetry3D(canvas: HTMLCanvasElement): Telemetry3D {
       cars.b.arrow,
       cars.b.letter,
     );
-    return { scene, track, curtain, cursor: cursorGroup, hits, cars, frames: [] };
+    return { scene, track, curtain, tail, cursor: cursorGroup, hits, cars, frames: [] };
   }
 
   function makeCar(which: 'a' | 'b'): CarMark {
@@ -182,24 +237,40 @@ export function mountTelemetry3D(canvas: HTMLCanvasElement): Telemetry3D {
     }
   }
 
-  function buildFrames(lap: Lap): Frame[] {
+  /**
+   * The points of a lap from `from` on, into `into` (cut there first). Each point's sideways direction comes from
+   * the points two before and two after, so in live the last two are worked out again when rows come.
+   */
+  function buildFrames(lap: Lap, from = 0, into: Frame[] = []): Frame[] {
     const xs = lap.col('x');
     const ys = lap.col('y');
     const zs = lap.col('z');
-    const points = Array.from(
-      { length: lap.length },
-      (_, i) => new THREE.Vector3(xs[i], ys[i], -zs[i]!),
-    );
-    return points.map((p, i) => {
-      const before = points[Math.max(0, i - 2)]!;
-      const after = points[Math.min(points.length - 1, i + 2)]!;
+    const n = lap.length;
+    const point = (i: number) => new THREE.Vector3(xs[i], ys[i], -zs[i]!);
+    into.length = Math.min(into.length, from);
+    for (let i = into.length; i < n; i++) {
+      const p = point(i);
+      const before = point(Math.max(0, i - 2));
+      const after = point(Math.min(n - 1, i + 2));
       const dir = new THREE.Vector3(after.x - before.x, 0, after.z - before.z);
       if (dir.lengthSq() < 1e-6) dir.set(1, 0, 0);
       dir.normalize();
       const left = new THREE.Vector3(dir.z, 0, -dir.x);
       const foot = p.clone().addScaledVector(left, ROAD_HALF_WIDTH + 0.5);
-      return { p, foot, left };
-    });
+      into.push({ p, foot, left });
+    }
+    return into;
+  }
+
+  /** The road under frames: the verge, the asphalt and its two edges. */
+  function addRoad(group: THREE.Group, frames: Frame[]) {
+    if (frames.length < 2) return;
+    group.add(strip(frames, -28, 28, -0.4, '#1e2622'));
+    group.add(strip(frames, -ROAD_HALF_WIDTH, ROAD_HALF_WIDTH, 0, '#33363a'));
+    group.add(
+      edgeLine(frames, ROAD_HALF_WIDTH, '#8a8f94'),
+      edgeLine(frames, -ROAD_HALF_WIDTH, '#8a8f94'),
+    );
   }
 
   /** A flat strip along the frames, from `inner` to `outer` metres to the left (negative = right). */
@@ -235,23 +306,23 @@ export function mountTelemetry3D(canvas: HTMLCanvasElement): Telemetry3D {
 
   function buildTrack(stage: Stage) {
     clear(stage.track);
+    clear(stage.tail);
     const main = stage.main;
-    if (!main) return;
-    const all = buildFrames(main);
-    // A circuit ends where it starts: close the road so no gap shows at the line.
-    const closed = all[0]!.p.distanceTo(all[all.length - 1]!.p) < 30;
-    const road = closed ? [...all, all[0]!] : all;
-    stage.track.add(strip(road, -28, 28, -0.4, '#1e2622'));
-    stage.track.add(strip(road, -ROAD_HALF_WIDTH, ROAD_HALF_WIDTH, 0, '#33363a'));
-    stage.track.add(
-      edgeLine(road, ROAD_HALF_WIDTH, '#8a8f94'),
-      edgeLine(road, -ROAD_HALF_WIDTH, '#8a8f94'),
-    );
-    stage.frames = all;
+    if (!main || main.length === 0) {
+      stage.frames = [];
+      return;
+    }
+    stage.frames = buildFrames(main);
+    // The road: the ghost's whole lap in live, else the lap itself (in live, as far as it was driven).
+    const roadLap = stage.road ?? main;
+    const all = roadLap === main ? stage.frames : buildFrames(roadLap);
+    // A circuit ends where it starts: close the road so no gap shows at the line (not a lap still being driven).
+    const closed = !roadLap.live && all[0]!.p.distanceTo(all[all.length - 1]!.p) < 30;
+    addRoad(stage.track, closed ? [...all, all[0]!] : all);
 
     // The driven line of each lap shown here, flat on the road.
-    stage.track.add(drivenLine(main, main === lapB ? LAP_B_COLOR : LAP_A_COLOR));
-    if (stage.other) stage.track.add(drivenLine(stage.other, LAP_B_COLOR));
+    stage.track.add(drivenLine(main, main === lapB ? bColor : LAP_A_COLOR));
+    if (stage.other) stage.track.add(drivenLine(stage.other, bColor));
 
     const start = all[0]!;
     const flag = label('S/F', '#caff02');
@@ -268,13 +339,14 @@ export function mountTelemetry3D(canvas: HTMLCanvasElement): Telemetry3D {
     );
   }
 
-  function drivenLine(lap: Lap, color: string): THREE.Line {
+  /** A lap's line flat on the road, from row `from` up to (not with) `to`. */
+  function drivenLine(lap: Lap, color: string, from = 0, to = lap.length): THREE.Line {
     const xs = lap.col('x');
     const ys = lap.col('y');
     const zs = lap.col('z');
     const points = Array.from(
-      { length: lap.length },
-      (_, i) => new THREE.Vector3(xs[i], ys[i]! + 0.15, -zs[i]!),
+      { length: Math.max(0, to - from) },
+      (_, n) => new THREE.Vector3(xs[from + n], ys[from + n]! + 0.15, -zs[from + n]!),
     );
     return new THREE.Line(
       new THREE.BufferGeometry().setFromPoints(points),
@@ -282,18 +354,32 @@ export function mountTelemetry3D(canvas: HTMLCanvasElement): Telemetry3D {
     );
   }
 
+  /** The fastest of the laps shown, so both share the speed scale. */
+  function speedScale(main: Lap): number {
+    const maxSpeed = Math.max(maxOf(main.col('speed')), lapB ? maxOf(lapB.col('speed')) : 0, 1);
+    return lapA ? Math.max(maxSpeed, maxOf(lapA.col('speed'))) : maxSpeed;
+  }
+
   function buildCurtains(stage: Stage) {
     clear(stage.curtain);
+    clear(stage.tail);
     const main = stage.main;
     if (!main) return;
-    const frames = stage.frames;
-    const maxSpeed = Math.max(maxOf(main.col('speed')), lapB ? maxOf(lapB.col('speed')) : 0, 1);
-    const all = lapA ? Math.max(maxSpeed, maxOf(lapA.col('speed'))) : maxSpeed;
-    const scale = { maxSpeed: all, limits };
+    curtainScale = { maxSpeed: speedScale(main), limits };
+    addCurtains(stage, 0, stage.frames.length, stage.curtain);
+    if (stage === stages[0]) sealed = stage.frames.length;
+  }
+
+  /** The curtains of the stage's points `from` up to (not with) `to`, into `group`. */
+  function addCurtains(stage: Stage, from: number, to: number, group: THREE.Group) {
+    const main = stage.main;
+    if (!main || to - from < 2) return;
+    const frames = stage.frames.slice(from, to);
+    const scale = curtainScale;
     // Every layer of every channel on: fainter fills when several stand together.
     const layers = channels.flatMap((id) => {
       const def = channel(id);
-      const readings = frames.map((_, i) => layersAt(def, main, i, scale));
+      const readings = frames.map((_, n) => layersAt(def, main, from + n, scale));
       const count = readings[0]?.length ?? 1;
       return Array.from({ length: count }, (_, k) => ({ id, k, readings }));
     });
@@ -340,7 +426,7 @@ export function mountTelemetry3D(canvas: HTMLCanvasElement): Telemetry3D {
       const topLine = new Line2(topGeometry, topMaterial);
       topLine.computeLineDistances();
       topLine.renderOrder = 10 + order;
-      stage.curtain.add(fill, topLine);
+      group.add(fill, topLine);
 
       // The other lap at the same points (by the share of each lap run), dashed, a little lighter.
       const other = stage.other;
@@ -352,8 +438,8 @@ export function mountTelemetry3D(canvas: HTMLCanvasElement): Telemetry3D {
         const def = channel(id);
         const points: THREE.Vector3[] = [];
         const pointColors: number[] = [];
-        frames.forEach((f, i) => {
-          const r = layersAt(def, other, index((ds[i]! / total) * totalOther), scale)[k];
+        frames.forEach((f, n) => {
+          const r = layersAt(def, other, index((ds[from + n]! / total) * totalOther), scale)[k];
           const h = r?.h ?? 0;
           points.push(f.foot.clone().add(new THREE.Vector3(0, h * height, 0)));
           const c = lighter(r?.color ?? [1, 1, 1]);
@@ -371,7 +457,7 @@ export function mountTelemetry3D(canvas: HTMLCanvasElement): Telemetry3D {
         );
         dashed.computeLineDistances();
         dashed.renderOrder = 30 + order;
-        stage.curtain.add(dashed);
+        group.add(dashed);
       }
     });
   }
@@ -428,9 +514,17 @@ export function mountTelemetry3D(canvas: HTMLCanvasElement): Telemetry3D {
     stage.cursor.add(line, dot);
   }
 
+  /** The whole road (the ghost's in live, else the lap's) seen from above and a little to the side. */
   function frameCamera() {
-    const frames = stages[0]!.frames;
-    const box = new THREE.Box3().setFromPoints(frames.map((f) => f.p));
+    const stage = stages[0]!;
+    const lap = stage.road ?? stage.main;
+    if (!lap || lap.length === 0) return;
+    const xs = lap.col('x');
+    const ys = lap.col('y');
+    const zs = lap.col('z');
+    const box = new THREE.Box3();
+    for (let i = 0; i < lap.length; i++)
+      box.expandByPoint(new THREE.Vector3(xs[i], ys[i], -zs[i]!));
     const center = box.getCenter(new THREE.Vector3());
     const size = box.getSize(new THREE.Vector3());
     const s = Math.max(size.x, size.z, 100);
@@ -439,13 +533,28 @@ export function mountTelemetry3D(canvas: HTMLCanvasElement): Telemetry3D {
     controls.update();
   }
 
+  /** Live: close to car A, from behind the way it is going, so the curtains being built are in front. */
+  function frameNear(spot: Spot) {
+    const target = new THREE.Vector3(spot.x, spot.y, -spot.z);
+    const ahead = new THREE.Vector3(Math.cos(spot.heading), 0, -Math.sin(spot.heading));
+    camera.position
+      .copy(target)
+      .addScaledVector(ahead, -LIVE_VIEW * 0.75)
+      .add(new THREE.Vector3(0, LIVE_VIEW * 0.5, 0));
+    controls.target.copy(target);
+    controls.update();
+  }
+
   /** Which lap each stage shows: one stage with both laps, or one per lap side by side. */
   function rebuild() {
-    const sideBySide = split && !!lapB;
+    const sideBySide = split && !!lapB && !live;
     stages[0]!.main = lapA;
     stages[0]!.other = sideBySide ? undefined : lapB;
+    // Live: the ghost lays the whole road while lap A is still being driven.
+    stages[0]!.road = live && lapB ? lapB : undefined;
     stages[1]!.main = sideBySide ? lapB : undefined;
     stages[1]!.other = undefined;
+    stages[1]!.road = undefined;
     for (const stage of stages) {
       buildTrack(stage);
       buildCurtains(stage);
@@ -453,6 +562,65 @@ export function mountTelemetry3D(canvas: HTMLCanvasElement): Telemetry3D {
       buildCursor(stage);
     }
     placeCursor();
+    dirty = true;
+  }
+
+  /** Live: the new part of lap A, as the curtains, its line and (without a ghost) the road. */
+  function addPiece(
+    stage: Stage,
+    from: number,
+    to: number,
+    curtains: THREE.Group,
+    track: THREE.Group,
+  ) {
+    const main = stage.main;
+    if (!main || to - from < 2) return;
+    addCurtains(stage, from, to, curtains);
+    if (!stage.road) addRoad(track, stage.frames.slice(from, to));
+    track.add(drivenLine(main, LAP_A_COLOR, from, to));
+  }
+
+  function grow() {
+    const stage = stages[0]!;
+    const a = stage.main;
+    if (!live || !a || a !== lapA || !a.live) return;
+    const n = a.length;
+    if (stage.frames.length < 2) {
+      rebuild();
+      return;
+    }
+    if (n <= stage.frames.length) return;
+    // A new top speed changes the scale of every piece: all again (a few times early in a lap without a ghost).
+    if (speedScale(a) > curtainScale.maxSpeed * 1.03) {
+      rebuild();
+      return;
+    }
+    buildFrames(a, Math.max(0, stage.frames.length - 2), stage.frames);
+    clear(stage.tail);
+    // One point back, so the pieces meet.
+    const from = Math.max(0, sealed - 1);
+    if (n - sealed >= LIVE_PIECE) {
+      addPiece(stage, from, n, stage.curtain, stage.track);
+      sealed = n;
+      buildHits(stage);
+    } else {
+      addPiece(stage, from, n, stage.tail, stage.tail);
+    }
+    placeCursor();
+    dirty = true;
+  }
+
+  /** Live, following: the camera glides with car A and keeps the angle and zoom the player gave it. */
+  function followCar(dt: number) {
+    const a = cursor?.a;
+    if (!a || dt <= 0) return;
+    const step = new THREE.Vector3(a.x, a.y, -a.z)
+      .sub(controls.target)
+      .multiplyScalar(1 - Math.exp(-dt * 5));
+    if (step.lengthSq() < 1e-4) return;
+    controls.target.add(step);
+    camera.position.add(step);
+    dirty = true;
   }
 
   function placeCursor() {
@@ -503,72 +671,113 @@ export function mountTelemetry3D(canvas: HTMLCanvasElement): Telemetry3D {
       canvas.height !== Math.floor(h * renderer.getPixelRatio())
     ) {
       renderer.setSize(w, h, false);
+      dirty = true;
     }
     return { w, h };
   }
 
-  function loop() {
-    if (disposed) return;
-    const { w, h } = resize();
-    controls.update();
-    if (w > 0 && h > 0) {
-      const sideBySide = split && !!lapB;
-      const views = sideBySide
-        ? [
-            { stage: stages[0]!, x: 0, width: Math.floor(w / 2) - 1 },
-            { stage: stages[1]!, x: Math.floor(w / 2) + 1, width: w - Math.floor(w / 2) - 1 },
-          ]
-        : [{ stage: stages[0]!, x: 0, width: w }];
-      renderer.setScissorTest(true);
-      renderer.setClearColor('#0d0f10');
-      renderer.setViewport(0, 0, w, h);
-      renderer.setScissor(0, 0, w, h);
-      renderer.clear();
-      for (const v of views) {
-        camera.aspect = v.width / h;
-        camera.updateProjectionMatrix();
-        aimArrows(v.stage, v.width, h);
-        for (const m of lineMaterials) m.resolution.set(v.width, h);
-        renderer.setViewport(v.x, 0, v.width, h);
-        renderer.setScissor(v.x, 0, v.width, h);
-        renderer.render(v.stage.scene, camera);
-      }
-      renderer.setScissorTest(false);
+  function render(w: number, h: number) {
+    const sideBySide = split && !!lapB && !live;
+    const views = sideBySide
+      ? [
+          { stage: stages[0]!, x: 0, width: Math.floor(w / 2) - 1 },
+          { stage: stages[1]!, x: Math.floor(w / 2) + 1, width: w - Math.floor(w / 2) - 1 },
+        ]
+      : [{ stage: stages[0]!, x: 0, width: w }];
+    renderer.setScissorTest(true);
+    renderer.setClearColor('#0d0f10');
+    renderer.setViewport(0, 0, w, h);
+    renderer.setScissor(0, 0, w, h);
+    renderer.clear();
+    for (const v of views) {
+      camera.aspect = v.width / h;
+      camera.updateProjectionMatrix();
+      aimArrows(v.stage, v.width, h);
+      for (const m of lineMaterials) m.resolution.set(v.width, h);
+      renderer.setViewport(v.x, 0, v.width, h);
+      renderer.setScissor(v.x, 0, v.width, h);
+      renderer.render(v.stage.scene, camera);
     }
-    raf = requestAnimationFrame(loop);
+    renderer.setScissorTest(false);
   }
-  loop();
+
+  /**
+   * Draws only when something changed (since 2026-12-20: a still view costs nothing, which matters with the game
+   * running). Live draws at most about 30 pictures a second, unless the player is moving the map.
+   */
+  function loop(now: number) {
+    if (disposed) return;
+    raf = requestAnimationFrame(loop);
+    const dt = lastFrame ? Math.min(0.1, (now - lastFrame) / 1000) : 0;
+    lastFrame = now;
+    const { w, h } = resize();
+    if (live && follow) followCar(dt);
+    if (controls.update()) dirty = true;
+    if (!dirty || w === 0 || h === 0) return;
+    if (live && now - touchedAt > 400 && now - lastRender < 32) return;
+    dirty = false;
+    lastRender = now;
+    render(w, h);
+  }
+  raf = requestAnimationFrame(loop);
+
+  function applyGhostLook(arrow: THREE.Texture, letter: THREE.Texture) {
+    for (const stage of stages) {
+      for (const [sprite, map] of [
+        [stage.cars.b.arrow, arrow],
+        [stage.cars.b.letter, letter],
+      ] as const) {
+        const material = sprite.material as THREE.SpriteMaterial;
+        material.map = map;
+        material.needsUpdate = true;
+      }
+    }
+  }
 
   return {
     setLaps(a, b) {
       lapA = a;
       lapB = b;
-      const area = extentOf(a);
-      span = area.span;
+      // Live: the road is the ghost's when there is one; without it, a size for a track not driven yet.
+      const area = extentOf(live && b ? b : a);
+      span = live && !b ? Math.max(area.span, 1000) : area.span;
       // The wall follows the size of the track on the map, not the lap's "distance" (the game counts
       // about 5,950 for a lap of any circuit): 3% of the larger side, so a short track is not dwarfed.
       // The owner found the walls right on a large track and far too tall on a short one (2026-11-27).
-      height = Math.max(3, Math.min(60, area.span * 0.03));
+      height = Math.max(3, Math.min(60, span * 0.03));
       rebuild();
-      // Another track: look at it. The same track: keep the camera where the player left it.
-      if (!framed || Math.hypot(area.x - framed.x, area.z - framed.z) > 200) {
-        frameCamera();
-        framed = area;
+      // Another track: look at it. The same track: keep the camera where the player left it. Live goes by where the
+      // lap starts (the same at every lap of a circuit), and looks at the car.
+      const xs = a.col('x');
+      const zs = a.col('z');
+      const place = live && a.length > 0 ? { x: xs[0]!, z: zs[0]!, span } : area;
+      if (!framed || Math.hypot(place.x - framed.x, place.z - framed.z) > 200) {
+        if (live && a.length > 0) frameNear(spotAtDistance(a, a.col('d')[a.length - 1]!));
+        else frameCamera();
+        framed = place;
       }
     },
     setChannels(ids) {
       channels = [...ids];
-      for (const stage of stages) buildCurtains(stage);
+      // Live: the pieces of the lap are rebuilt with the road and the line, so nothing goes missing.
+      if (live) rebuild();
+      else for (const stage of stages) buildCurtains(stage);
+      dirty = true;
     },
     setLimits(next) {
       const changed = channels.filter((id) => limits[id] !== next[id]);
       limits = { ...next };
-      if (changed.length > 0) for (const stage of stages) buildCurtains(stage);
+      if (changed.length > 0) {
+        if (live) rebuild();
+        else for (const stage of stages) buildCurtains(stage);
+      }
+      dirty = true;
     },
     setHits(on) {
       if (on === showHits) return;
       showHits = on;
       for (const stage of stages) buildHits(stage);
+      dirty = true;
     },
     setSplit(on) {
       if (on === split) return;
@@ -578,6 +787,43 @@ export function mountTelemetry3D(canvas: HTMLCanvasElement): Telemetry3D {
     setCursor(c) {
       cursor = c;
       placeCursor();
+      dirty = true;
+    },
+    setLive(on) {
+      if (on === live) return;
+      live = on;
+      if (!on) follow = false;
+      // Each mode looks at its track afresh: live near the car, the recorded laps whole.
+      framed = undefined;
+      dirty = true;
+    },
+    grow,
+    setFollow(on) {
+      follow = on && live;
+      dirty = true;
+    },
+    onPan(listener) {
+      panned = listener;
+    },
+    setGhostLook(color) {
+      const next = color ?? LAP_B_COLOR;
+      if (color) {
+        const made = { arrow: arrowPicture(color), letter: ghostPicture(color) };
+        applyGhostLook(made.arrow, made.letter);
+        ghostTextures?.arrow.dispose();
+        ghostTextures?.letter.dispose();
+        ghostTextures = made;
+      } else if (ghostTextures) {
+        applyGhostLook(arrowTexture.b, letterTexture.b);
+        ghostTextures.arrow.dispose();
+        ghostTextures.letter.dispose();
+        ghostTextures = undefined;
+      }
+      if (next !== bColor) {
+        bColor = next;
+        if (lapA) rebuild();
+      }
+      dirty = true;
     },
     destroy() {
       disposed = true;
@@ -586,10 +832,13 @@ export function mountTelemetry3D(canvas: HTMLCanvasElement): Telemetry3D {
       for (const stage of stages) {
         clear(stage.track);
         clear(stage.curtain);
+        clear(stage.tail);
         clear(stage.cursor);
         clear(stage.hits);
       }
       for (const t of [hitTexture.main, hitTexture.other]) t.dispose();
+      ghostTextures?.arrow.dispose();
+      ghostTextures?.letter.dispose();
       renderer.dispose();
     },
   };
@@ -706,6 +955,39 @@ function letterPicture(text: string, color: string): THREE.CanvasTexture {
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   g.fillText(text, 48, 52);
+  const texture = new THREE.CanvasTexture(c);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+/**
+ * The ghost's tag (live: lap B is the ghost, in the ghost's colour, purple unless the player chose another; ADR-0029):
+ * the same square as the letters, with a small ghost in it, so it reads in any language.
+ */
+function ghostPicture(color: string): THREE.CanvasTexture {
+  const c = document.createElement('canvas');
+  c.width = c.height = 96;
+  const g = c.getContext('2d')!;
+  g.fillStyle = 'rgba(14,16,18,0.92)';
+  g.fillRect(8, 8, 80, 80);
+  g.strokeStyle = color;
+  g.lineWidth = 6;
+  g.strokeRect(8, 8, 80, 80);
+  // The body: a round head and three waves at the hem.
+  g.beginPath();
+  g.arc(48, 42, 21, Math.PI, 0);
+  g.lineTo(69, 70);
+  const hem = [62, 55, 48, 41, 34, 27];
+  hem.forEach((x, k) => g.lineTo(x, k % 2 === 0 ? 63 : 70));
+  g.closePath();
+  g.fillStyle = color;
+  g.fill();
+  g.fillStyle = 'rgba(14,16,18,0.95)';
+  for (const x of [40, 56]) {
+    g.beginPath();
+    g.ellipse(x, 43, 4, 5.5, 0, 0, Math.PI * 2);
+    g.fill();
+  }
   const texture = new THREE.CanvasTexture(c);
   texture.colorSpace = THREE.SRGBColorSpace;
   return texture;

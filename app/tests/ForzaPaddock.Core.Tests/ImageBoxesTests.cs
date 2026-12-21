@@ -12,7 +12,7 @@ public class ImageBoxesTests
     {
         // Presets, opacity lists and OBS links ("/box/image", "/box/image2"…) keep the names: never rename them.
         var names = Enum.GetNames(typeof(BoxKind)).ToList();
-        var at = names.IndexOf("Speedometer3");
+        var at = names.IndexOf("HudStrip");
         Assert.Equal(new[] { "Image", "Image2", "Image3", "Image4" }, names.Skip(at + 1).ToArray());
         Assert.Equal(BoxKind.Image3, new BoxPlacement { Kind = "Image3" }.KindValue);
 

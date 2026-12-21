@@ -37,7 +37,8 @@ namespace ForzaPaddock.App.Overlay
         {
             var a = Math.Abs(angle);
             if (a < threshold) return Muted;
-            if (a <= range * 0.75f) return Accent;
+            // In a card the good zone is the quiet light: a colour there means attention (2026-12-19).
+            if (a <= range * 0.75f) return _cards ? CardText : Accent;
             if (a <= range * 0.92f) return Warn;
             return Bad;
         }
@@ -47,6 +48,7 @@ namespace ForzaPaddock.App.Overlay
         {
             get
             {
+                if (_cards) return DisplayFace;
                 lock (FacesLock) return _driftScaleFace ??= new Face(FamilyOr("Bahnschrift SemiLight"), FontStyle.Regular, 0f);
             }
         }
@@ -115,7 +117,10 @@ namespace ForzaPaddock.App.Overlay
 
         /// <summary>The number's widest room at a figures' height: two figures (each as wide as the widest) and the "°".</summary>
         private static float DriftNumberWidth(float cap) =>
-            OutlineWidth(DisplayFace, "88", cap, 0f, true, 1f) + OutlineWidth(DisplayFace, "°", cap, 0f, false, 1f);
+            OutlineWidth(DriftFace, "88", cap, 0f, true, 1f) + OutlineWidth(DriftFace, "°", cap, 0f, false, 1f);
+
+        /// <summary>The number's typeface to measure with: in a card the dots' (2026-12-19), wider than the one its small sizes take.</summary>
+        private static Face DriftFace => BigFace(100f);
 
         /// <summary>Where the ruler's parts sit in a box of a given size (all from its height and width, and where the number goes).</summary>
         private sealed class DriftRulerLayout
@@ -220,7 +225,7 @@ namespace ForzaPaddock.App.Overlay
                     var cap = avail * 0.34f * scale;
                     cap = Math.Min(cap, (avail - ruler) / (1f + gap));
                     // Centred by its digits, the "°" hangs out on the right: room for it on both sides.
-                    var degree = OutlineWidth(DisplayFace, "°", 100f, 0f, false, 1f) / 100f;
+                    var degree = OutlineWidth(DriftFace, "°", 100f, 0f, false, 1f) / 100f;
                     cap = Math.Min(cap, (w - padX * 2f) / (perCap + degree + arrows));
                     l.Cap = Math.Max(1f, cap);
                     l.Triangle = l.Cap * 0.36f;
@@ -288,6 +293,13 @@ namespace ForzaPaddock.App.Overlay
         private static void DriftRuler(Graphics g, Rectangle r, DriftReading d)
         {
             if (r.Height < 8 || r.Width < 40) return;
+            if (_cards && r.Height >= 70 && r.Width >= 120)
+            {
+                // The card's numbered label, the ruler in the rest (2026-12-19).
+                CardLabel(g, r);
+                var under = (int)(CardLabelBase(r) + CardLabelSize(r) * 0.2f);
+                r = new Rectangle(r.Left, under, r.Width, r.Bottom - under);
+            }
             var place = Options.DriftReadout;
             var scale = DriftNumberScale;
             var l = DriftRulerOf(r, DriftRange, d.Threshold, Options.driftPeak, place, scale, Options.driftArrow);
@@ -311,7 +323,7 @@ namespace ForzaPaddock.App.Overlay
         /// </summary>
         private static void DriftReadout(Graphics g, DriftRulerLayout l, DriftReading d, Color colour)
         {
-            var face = DisplayFace;
+            var face = BigFace(l.Cap);
             if (!d.Valid)
             {
                 var dash = OutlineWidth(face, "–", l.Cap, 0f, false, 1f);
@@ -371,6 +383,11 @@ namespace ForzaPaddock.App.Overlay
                         pen.Color = DriftAlpha(tint, (major ? 0.58f : 0.38f) * (_shadow ? 1.45f : 1f));
                         pen.Width = major ? l.Thick : l.Thin;
                     }
+                    if (_cards)
+                    {
+                        DriftDots(g, l, x, length, deg == 0 ? CardText : pen.Color);
+                        continue;
+                    }
                     DriftStroke(g, pen, x, l.Upper, x, l.Upper - length, outline);
                     DriftStroke(g, pen, x, l.Lower, x, l.Lower + length, outline);
                 }
@@ -390,6 +407,25 @@ namespace ForzaPaddock.App.Overlay
                 var width = OutlineWidth(face, label, l.LabelCap, 0f, true, 1f);
                 DriftFigures(g, face, label, l.LabelCap, DriftAlpha(Text, deg == 0 || _shadow ? 0.94f : 0.68f), l.X(deg) - width / 2f, bottom);
             }
+        }
+
+        /// <summary>A tick of the ruler in a card (2026-12-19): dots away from the degrees on both rows, more of them for a longer tick.</summary>
+        private static void DriftDots(Graphics g, DriftRulerLayout l, float x, float length, Color colour)
+        {
+            var dot = Math.Max(1.8f, Math.Min(l.Row * 0.34f, (l.X(5f) - l.X(0f)) * 0.5f));
+            var step = dot * 1.3f;
+            var count = Math.Max(1, (int)Math.Round(length / step));
+            using (var b = new SolidBrush(colour))
+                for (var pass = _shadow ? 0 : 1; pass < 2; pass++)
+                {
+                    b.Color = pass == 0 ? Color.FromArgb(colour.A / 2, 0, 0, 0) : colour;
+                    var drop = pass == 0 ? 1f : 0f;
+                    for (var i = 0; i < count; i++)
+                    {
+                        g.FillEllipse(b, x - dot / 2f + drop, l.Upper - i * step - dot + drop, dot, dot);
+                        g.FillEllipse(b, x - dot / 2f + drop, l.Lower + i * step + drop, dot, dot);
+                    }
+                }
         }
 
         /// <summary>
@@ -430,6 +466,11 @@ namespace ForzaPaddock.App.Overlay
                     var share = k / Math.Max(5f, size);
                     var alpha = 0.3f + 0.7f * (float)Math.Pow(share, 1.5);
                     var width = (deg % 15 == 0 ? l.Thick : l.Thin) + 0.5f;
+                    if (_cards)
+                    {
+                        DriftDots(g, l, x, length, DriftAlpha(colour, 0.45f + 0.55f * share));
+                        continue;
+                    }
                     if (alpha >= 0.75f)
                     {
                         pen.Color = DriftAlpha(colour, 0.14f * alpha);
@@ -449,7 +490,7 @@ namespace ForzaPaddock.App.Overlay
                 var capHalf = Math.Max(2.5f, l.Row * 0.3f);
                 var top = l.Upper - reach;
                 var bottom = l.Lower + reach;
-                for (var pass = 0; pass < 2; pass++)
+                for (var pass = 0; pass < 2 && !_cards; pass++)
                 {
                     pen.Color = DriftAlpha(colour, pass == 0 ? 0.07f : 0.16f);
                     pen.Width = beam + h * (pass == 0 ? 0.11f : 0.05f);
@@ -562,7 +603,7 @@ namespace ForzaPaddock.App.Overlay
                 faded.borderColour = SpeedoColour.Text((uint)Math.Round(((border >> 24) & 0xFF) * alpha) << 24 | (border & 0xFFFFFF));
             // The fade apart from the style's opacity: a gradient's kept picture serves every shade (the review of 2026-12-15).
             BoxBackground.Paint(g, r, faded, pictureFade: alpha, fade: alpha);
-            if (!style.stripe || style.Fill != BoxFill.Box) return;
+            if (!style.stripe || style.Fill != BoxFill.Box || style.IsCards) return; // a card has no stripe (the review of 2026-12-19)
             // The stripe as the box draws it, faded with it: 3 px on the left, inside the box's shape.
             var inset = (style.border ? style.borderWidth : 0f) / 2f + 0.5f;
             var inner = RectangleF.Inflate(r, -inset, -inset);
@@ -590,6 +631,7 @@ namespace ForzaPaddock.App.Overlay
             // The player's text colour and shadow (2026-12-15), as at full strength (Figures through DriftFigures): the fade
             // keeps the look it starts from (the review of the same day).
             colour = InkOf(colour);
+            face = Sized(face, cap);
             var em = EmOf(face, cap, 0f);
             var y = bottom - face.Below * em;
             var ink = _ink;
@@ -632,6 +674,45 @@ namespace ForzaPaddock.App.Overlay
             }
         }
 
+        /// <summary>The minimal look's bowl in a card (2026-12-19): round dots, lit from the bottom (0°) toward the side of the slide.</summary>
+        private static void DriftBowl(Graphics g, DriftReading d, RectangleF bowl, float dot, float range, Color colour, float alpha)
+        {
+            var share = d.Valid ? Math.Max(-1f, Math.Min(1f, d.Angle / range)) : 0f;
+            float a = bowl.Width / 2f, b2 = bowl.Height / 2f;
+            var cx = bowl.Left + a;
+            var rim = bowl.Top + b2;
+            var apart = dot * 1.8f;
+            using (var b = new SolidBrush(colour))
+            {
+                void At(double turn, int side, float size)
+                {
+                    var x = cx + side * a * (float)Math.Sin(turn);
+                    var y = rim + b2 * (float)Math.Cos(turn);
+                    g.FillEllipse(b, x - size / 2f, y - size / 2f, size, size);
+                }
+                // A walk along the bowl from 0° to its rim, a dot each time it went a dot's room: even, however flat the bowl.
+                const int steps = 180;
+                var gone = 0f;
+                for (var i = 1; i <= steps; i++)
+                {
+                    var turn = Math.PI / 2 * i / steps;
+                    var dx = a * Math.Cos(turn);
+                    var dy = b2 * Math.Sin(turn);
+                    gone += (float)(Math.Sqrt(dx * dx + dy * dy) * Math.PI / 2 / steps);
+                    if (gone < apart) continue;
+                    gone -= apart;
+                    for (var side = -1; side <= 1; side += 2)
+                    {
+                        var on = side == Math.Sign(share) && i <= Math.Abs(share) * steps;
+                        b.Color = DriftAlpha(on ? colour : CardUnlit, alpha);
+                        At(turn, side, dot);
+                    }
+                }
+                b.Color = DriftAlpha(CardText, alpha);
+                At(0.0, 1, dot * 1.3f);
+            }
+        }
+
         /// <summary>The minimal look's bowl, number and chevron, every colour at <paramref name="alpha"/> of its opacity.</summary>
         private static void DriftMinimalContent(Graphics g, Rectangle r, DriftReading d, float alpha)
         {
@@ -641,7 +722,7 @@ namespace ForzaPaddock.App.Overlay
             var range = DriftRange;
             var valid = d.Valid;
             var colour = valid ? DriftColour(d.Angle, d.Threshold, range) : Muted;
-            var face = DisplayFace;
+            var face = DriftFace;
             var pad = DriftClamp(h * 0.1f, 3f, 14f);
 
             // The number's figures, and the bowl under it: its rim level with the number's middle, its
@@ -654,8 +735,9 @@ namespace ForzaPaddock.App.Overlay
             var cap = Math.Min(h * 0.46f, w * 0.17f) * DriftNumberScale;
             cap = Math.Min(cap, Math.Min((h - 2f) / 1.8f, (h - 7f) / 1.5f));
             var degreeShare = OutlineWidth(face, "°", 100f, 0f, false, 1f) / 100f;
-            var half = (DriftNumberWidth(100f) / 100f - degreeShare) / 2f + degreeShare + (Options.driftArrow ? 0.26f + 0.22f + 0.06f + 0.22f : 0f);
+            var half = (DriftNumberWidth(100f) / 100f - degreeShare) / 2f + degreeShare + (Options.driftArrow ? 0.26f + (_cards ? 0.34f : 0.22f) + 0.06f + 0.22f : 0f);
             cap = Math.Min(cap, (w - pad * 2f) / 2f / half);
+            face = BigFace(cap);
             var digits = OutlineWidth(face, "88", cap, 0f, true, 1f);
             var degree = OutlineWidth(face, "°", cap, 0f, false, 1f);
             var stroke = Math.Max(1.3f, cap * 0.06f);
@@ -668,6 +750,8 @@ namespace ForzaPaddock.App.Overlay
             var bowl = new RectangleF(cx - a, rim - depth, a * 2f, depth * 2f);
             var outline = Math.Max(1f, stroke * 0.5f);
 
+            if (_cards) DriftBowl(g, d, bowl, stroke * 1.9f, range, colour, alpha);
+            else
             using (var pen = new Pen(Color.White, stroke) { StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round })
             {
                 if (_shadow)
@@ -724,7 +808,8 @@ namespace ForzaPaddock.App.Overlay
 
             // The chevron, on the side the nose points to.
             var c = cap * 0.26f;
-            var gap = cap * 0.22f;
+            // The dot matrix fills its figures' room: the chevron stands further off in a card.
+            var gap = cap * (_cards ? 0.34f : 0.22f);
             var cy = bottom - cap / 2f;
             var x = d.Side > 0 ? cx + own / 2f + degree + gap : cx - own / 2f - gap - c;
             var from = d.Side > 0 ? x : x + c;

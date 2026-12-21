@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading;
 using ForzaPaddock.Core.Catalog;
 using ForzaPaddock.Core.Garage;
+using ForzaPaddock.Core.Pad;
 using ForzaPaddock.Core.Presets;
 using ForzaPaddock.Core.Races;
 using ForzaPaddock.Core.Screens;
@@ -38,6 +39,10 @@ namespace ForzaPaddock.App.Screens
             public Dictionary<string, List<(double x, double y)>> Lines = new Dictionary<string, List<(double x, double y)>>(StringComparer.Ordinal);
             public List<CarPickRow> Picks = new List<CarPickRow>();
             public HashSet<int> Meta = new HashSet<int>();
+            /// <summary>The car and race <see cref="Tune"/> is for (2026-12-19).</summary>
+            public int TuneCar;
+            public string TuneRoute = "";
+            public RaceTune? Tune;
         }
 
         /// <summary>A championship screen not read whole is read again sooner for this long (the sign-up slides in and out).</summary>
@@ -102,6 +107,7 @@ namespace ForzaPaddock.App.Screens
                     Slot = slot,
                     Closed = slot.IsCircuit,
                     Line = slot.Route != null && RouteDrawing.InOrder(slot.Route) ? slot.Route.shape.Select(p => (p[0], p[1])).ToList() : null,
+                    Points = slot.Route?.shape,
                 });
             return board;
         }
@@ -116,9 +122,12 @@ namespace ForzaPaddock.App.Screens
                 routes != null && routes.TryGetValue(id, out var known) ? known : new RouteShape { id = id, name = name, kind = kind };
             var slots = new List<RaceSlot>
             {
-                new RaceSlot { Number = 1, Route = Route("shirakawa-circuit", "Shirakawa Circuit", "circuit"), Laps = 3, Km = 11.4, State = RaceState.Done },
-                new RaceSlot { Number = 2, Route = Route("hokubu-circuit", "Hokubu Circuit", "circuit"), Laps = 3, Km = 9.6, State = RaceState.Now },
-                new RaceSlot { Number = 3, Route = Route("tateyama-kurobe-sprint", "Tateyama Kurobe Sprint", "sprint"), Km = 8.2, State = RaceState.Later },
+                new RaceSlot { Number = 1, Route = Route("shirakawa-circuit", "Shirakawa Circuit", "circuit"), Laps = 3, Km = 11.4, State = RaceState.Done,
+                    Conditions = new RaceConditions { Season = RaceSeason.Autumn, Weather = RaceWeather.Fog, Time = RaceTime.Morning } },
+                new RaceSlot { Number = 2, Route = Route("hokubu-circuit", "Hokubu Circuit", "circuit"), Laps = 3, Km = 9.6, State = RaceState.Now,
+                    Conditions = new RaceConditions { Season = RaceSeason.Summer, Weather = RaceWeather.Clear, Time = RaceTime.LateAfternoon } },
+                new RaceSlot { Number = 3, Route = Route("tateyama-kurobe-sprint", "Tateyama Kurobe Sprint", "sprint"), Km = 8.2, State = RaceState.Later,
+                    Conditions = new RaceConditions { Season = RaceSeason.Winter, Weather = RaceWeather.Rain, Time = RaceTime.Night } },
             };
             var best = new double?[] { 74.512, 61.873, null };
             var board = new RacesBoard
@@ -136,6 +145,8 @@ namespace ForzaPaddock.App.Screens
                     Slot = slots[i],
                     Closed = route.IsCircuit,
                     Best = best[i],
+                    Tune = slots[i].State == RaceState.Now ? RaceTune.Example("Road GT3 Strong") : null,
+                    Points = route.shape,
                     Line = RouteDrawing.InOrder(route) ? route.shape.Select(p => (p[0], p[1])).ToList() : null,
                 });
             }
@@ -242,11 +253,13 @@ namespace ForzaPaddock.App.Screens
             }
             if (screen.Kind == RaceScreenKind.SignUp && screen.Class == null && screen.Header.HasValue)
                 screen.Class = ClassBadge.Find(bgra, width, height, stride, screen.Header.Value);
-            // A sign-up only: the screen before the start shows one route, and results read like it stay up
-            // with no route known (those are read at the usual pace).
-            Hurry(now, screen.Kind == RaceScreenKind.SignUp && !screen.Whole);
+            RaceReader.ReadSeasons(screen, bgra, width, height, stride);
             Logged("read " + screen.Describe(), now);
             Tracker.Seen(screen, now);
+            // A sign-up only: the screen before the start shows one route, and results read like it stay up
+            // with no route known (those are read at the usual pace).
+            // Conditions that differ from the ones shown: the next read says which is right (2026-12-19).
+            Hurry(now, screen.Kind == RaceScreenKind.SignUp && (!screen.Whole || Tracker.Unsettled));
         }
 
         /// <summary>A reading in the log, unless it says the same as the last one a moment ago.</summary>
@@ -273,7 +286,10 @@ namespace ForzaPaddock.App.Screens
             var key = string.Join(",", view.Slots.Select(s => (s.Route?.id ?? "?") + ":" + s.Laps + ":" + (s.State == RaceState.Missed ? "m" : "")))
                       + "|" + classNumber + "|" + options.racesOffMeta;
             var known = _known;
-            if ((known.Key != key || _lapsChanged || now - known.At >= LapsEvery) && Interlocked.Exchange(ref _busy, 1) == 0)
+            var car = lastCar?.CarOrdinal ?? 0;
+            var nowRoute = view.Now?.Route;
+            var tuneHere = known.TuneCar == car && known.TuneRoute == (nowRoute?.id ?? "");
+            if ((known.Key != key || !tuneHere || _lapsChanged || now - known.At >= LapsEvery) && Interlocked.Exchange(ref _busy, 1) == 0)
             {
                 var slots = view.Slots;
                 var offMeta = options.racesOffMeta;
@@ -284,7 +300,7 @@ namespace ForzaPaddock.App.Screens
                 {
                     try
                     {
-                        _known = Work(key, slots, classNumber, offMeta, keep);
+                        _known = Work(key, slots, classNumber, offMeta, keep, car, nowRoute);
                     }
                     catch (Exception e) when (e is System.IO.IOException || e is UnauthorizedAccessException)
                     {
@@ -306,15 +322,16 @@ namespace ForzaPaddock.App.Screens
                 ClassFromCar = fromCar,
                 Visible = options.racesHide <= 0 || (now - view.SeenAt).TotalSeconds < options.racesHide,
             };
-            var car = lastCar?.CarOrdinal ?? 0;
             foreach (var slot in view.Slots)
             {
                 var tile = new RaceTile { Slot = slot, Closed = slot.IsCircuit };
                 if (slot.Route != null)
                 {
                     if (known.Lines.TryGetValue(slot.Route.id, out var line)) tile.Line = line;
+                    tile.Points = slot.Route.shape;
                     var mine = known.Times.Where(t => t.CarOrdinal == car && t.RouteId == slot.Route.id && t.IsLap == slot.Route.IsCircuit).ToList();
                     if (mine.Count > 0) tile.Best = mine.Min(t => t.Seconds);
+                    if (slot.State == RaceState.Now && tuneHere && known.Key == key) tile.Tune = known.Tune;
                 }
                 board.Tiles.Add(tile);
             }
@@ -363,7 +380,7 @@ namespace ForzaPaddock.App.Screens
         }
 
         /// <summary>On a pool thread: the laps' routes, times, lines, and the cars to pick.</summary>
-        private Known Work(string key, IReadOnlyList<RaceSlot> slots, int classNumber, bool offMeta, Dictionary<string, List<(double x, double y)>>? keep)
+        private Known Work(string key, IReadOnlyList<RaceSlot> slots, int classNumber, bool offMeta, Dictionary<string, List<(double x, double y)>>? keep, int car, RouteShape? nowRoute)
         {
             var laps = _laps.List();
             _routes.Fill(laps);
@@ -422,6 +439,12 @@ namespace ForzaPaddock.App.Screens
                 if (CarLinkSource.IsGuess(garage.Ordinals.SourceOf(ordinal)) && check?.Doubtful(ordinal, id) == true) return false;
                 return catalog!.TunesFor(id).Any(t => (t.tier == "meta-plus" || t.tier == "meta") && (letter == null || t.cls == letter));
             }
+            // A tune of the car driven last for the race on now, as the demo's card says it (2026-12-19); none for a car the app cannot stand by.
+            known.TuneCar = car;
+            known.TuneRoute = nowRoute?.id ?? "";
+            var carId = car == 0 ? null : garage.Ordinals.CarOf(car);
+            if (carId != null && CarLinkSource.IsGuess(garage.Ordinals.SourceOf(car)) && check?.Doubtful(car, carId) == true) carId = null;
+            known.Tune = RaceTune.Of(catalog, carId, SavedTune.LikelyApplied(garage.Saved, car), letter, RaceSurfaces.Of(nowRoute));
             foreach (var ordinal in known.Times.Select(t => t.CarOrdinal).Distinct())
                 if (IsMeta(ordinal)) known.Meta.Add(ordinal);
             known.Picks = CarPick.Rank(known.Times, slots, classNumber, offMeta ? known.Meta.Contains : (Func<int, bool>?)null);

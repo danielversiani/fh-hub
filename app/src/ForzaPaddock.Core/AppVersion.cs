@@ -23,6 +23,15 @@ namespace ForzaPaddock.Core
             return info != null && TryParse(info.version, out _) ? info.version.Trim() : null;
         }
 
+        /// <summary>
+        /// The oldest beta the site still accepts (<see cref="BetaTerm"/>, 2026-12-21), or null when the text does not name one.
+        /// </summary>
+        public static string? OldestBetaFromSite(string text)
+        {
+            var info = Json.Read<SiteAppInfo>(text);
+            return info?.oldestBeta != null && TryParse(info.oldestBeta, out _) ? info.oldestBeta.Trim() : null;
+        }
+
         private static bool TryParse(string? text, out Parsed version)
         {
             version = default;
@@ -87,6 +96,8 @@ namespace ForzaPaddock.Core
     {
 #pragma warning disable IDE1006 // JSON names, written by src/pages/data/app.json.ts
         [DataMember] public string version = "";
+        /// <summary>The oldest beta still accepted (2026-12-21): an older one stops (<see cref="BetaTerm"/>).</summary>
+        [DataMember(IsRequired = false)] public string? oldestBeta;
 #pragma warning restore IDE1006
     }
 }

@@ -18,6 +18,8 @@ namespace ForzaPaddock.App
     /// list of laps and for lap files by message; nothing is loaded from the internet. Since 2026-12-03
     /// it lives inside the main window, in LABS (the owner: "Seria mais interessante tudo estar contido
     /// dentro da mesma janela"); <see cref="AnalysisForm"/> hosts it alone only for --preview-3d.
+    /// Since 2026-12-20 it also shows the lap being driven, live (the owner: "Pra quem vai usar duas telas, seria
+    /// interessante na parte Labs ser possível ver a volta 3d com telemetria em tempo real"): see <see cref="LiveTick"/>.
     /// </summary>
     internal sealed class AnalysisView : UserControl
     {
@@ -29,13 +31,37 @@ namespace ForzaPaddock.App
         private bool _ready;
         private string? _select;
 
+        /// <summary>The page is in live mode (its "Ao vivo" button): the lap being driven goes to it a few times a second.</summary>
+        private bool _live;
+        private readonly Timer _liveTimer = new Timer { Interval = LiveMs };
+        private LiveCursor _liveCursor;
+        /// <summary>The page has a lap being driven (false once the event ended, so it says so once).</summary>
+        private bool _liveIn;
+        private string _liveGhost = "";
+        /// <summary>When rows of the lap being shown were last taken back (a rewind, or the car driven backwards).</summary>
+        private DateTime _liveCutAt = DateTime.MinValue;
+
+        /// <summary>
+        /// 25 batches a second: the arrow moves smoothly enough and the page has little to do with each. A hidden view
+        /// looks again only twice a second.
+        /// </summary>
+        private const int LiveMs = 40, HiddenMs = 500;
+
+        /// <summary>
+        /// Rows taken back from the lap being shown send it again whole and the page builds it again: at most twice a
+        /// second. Driving backwards takes rows back at every packet (the game's distance goes down), and a whole lap at
+        /// every batch would weigh on the PC while the game runs.
+        /// </summary>
+        private const int CutMs = 500;
+
         /// <param name="app">Sends, deletes and renames, knows the cars' names and the look; none in --preview-3d.</param>
         public AnalysisView(LapStore laps, MainForm? app = null)
         {
             _laps = laps;
             _app = app;
-            BackColor = Ui.Theme.Bg;
+            BackColor = Ui.Theme.Stage;
             Controls.Add(_web);
+            _liveTimer.Tick += LiveTick;
             _laps.Changed += OnChanged;
             if (_app != null)
             {
@@ -76,6 +102,8 @@ namespace ForzaPaddock.App
                     Process.Start("https://developer.microsoft.com/microsoft-edge/webview2/");
                 return;
             }
+            // The window may have been built again while the browser started (MainForm.RebuildUi): this view is gone.
+            if (IsDisposed || _web.IsDisposed) return;
             var core = _web.CoreWebView2;
             core.Settings.AreDefaultContextMenusEnabled = false;
             core.Settings.IsStatusBarEnabled = false;
@@ -136,7 +164,56 @@ namespace ForzaPaddock.App
                 case "import":
                     BeginInvoke(new Action(Import));
                     break;
+                case "live":
+                    _live = message.on && _app != null;
+                    // From the lap's first row: the page starts it again.
+                    _liveCursor = default;
+                    _liveIn = false;
+                    _liveGhost = "";
+                    _liveTimer.Interval = LiveMs;
+                    _liveTimer.Enabled = _live;
+                    break;
             }
+        }
+
+        /// <summary>
+        /// Live mode: the rows of the lap being driven that the page has not had (in one message, never one per packet),
+        /// with the ghost the overlays follow. Only while the view can be seen: not with the LABS tab or the window
+        /// hidden, the window minimized, or the window behind the game on the game's screen (one screen: nothing to
+        /// see there, and the game keeps all the PC). Posting a message takes no focus.
+        /// </summary>
+        private void LiveTick(object? sender, EventArgs e)
+        {
+            var app = _app;
+            var core = _web.CoreWebView2;
+            if (!_live || !_ready || app == null || core == null || IsDisposed) return;
+            var form = FindForm();
+            var seen = Visible && form != null && form.Visible && form.WindowState != FormWindowState.Minimized &&
+                       !(app.Game.InFront && Screen.FromControl(form).Bounds == app.Game.ScreenBounds);
+            _liveTimer.Interval = seen ? LiveMs : HiddenMs;
+            if (!seen) return;
+            var live = app.Hub.ReadLive(_liveCursor);
+            var ghost = LiveMessage.Ghost(app.Hub.CurrentGhost());
+            if (!live.InLap)
+            {
+                if (!_liveIn) return;
+                _liveIn = false;
+                core.PostWebMessageAsJson(LiveMessage.Over(ghost));
+                return;
+            }
+            // Nothing new: no message.
+            if (_liveIn && !live.Reset && live.Rows.Length == 0 && ghost == _liveGhost) return;
+            if (_liveIn && live.Reset && live.Cursor.Lap == _liveCursor.Lap)
+            {
+                // The same lap with rows taken back: whole again, but not at every batch.
+                var now = DateTime.UtcNow;
+                if ((now - _liveCutAt).TotalMilliseconds < CutMs) return;
+                _liveCutAt = now;
+            }
+            _liveCursor = live.Cursor;
+            _liveIn = true;
+            _liveGhost = ghost;
+            core.PostWebMessageAsJson(LiveMessage.Rows(live, ghost, live.Reset ? app.CarName(live.CarOrdinal) : null));
         }
 
         /// <summary>
@@ -198,14 +275,18 @@ namespace ForzaPaddock.App
         /// <summary>The app's look (Settings › Appearance): the accent, its text, the corners, the glass and the glow.</summary>
         private void PostLook()
         {
+            // Dark on any ground of the window, the sand too (the window passes its own colour to its controls).
+            BackColor = Ui.Theme.Stage;
             if (!_ready || _web.CoreWebView2 == null) return;
             var look = _app?.Look ?? new Core.Look.AppLook();
             string Hex(Color c) => "#" + (c.ToArgb() & 0xffffff).ToString("x6", CultureInfo.InvariantCulture);
             string Bool(bool b) => b ? "true" : "false";
             var accent = Ui.Theme.Accent;
             var json = "{\"type\":\"look\",\"accent\":\"" + Hex(accent) + "\",\"accent2\":\"" + (Ui.Theme.TwoTone ? Hex(Ui.Theme.Accent2) : "") +
-                       "\",\"onAccent\":\"" + Hex(Ui.Theme.OnAccent) + "\",\"bg\":\"" + Hex(Ui.Theme.Bg) + "\",\"glass\":" + Bool(look.glass) +
-                       ",\"glow\":" + Bool(look.glow) + ",\"soft\":" + Bool(look.softCorners) + ",\"shadows\":" + Bool(look.shadows) + "}";
+                       "\",\"onAccent\":\"" + Hex(Ui.Theme.OnAccent) + "\",\"bg\":\"" + Hex(Ui.Theme.Stage) + "\",\"glass\":" + Bool(look.glass) +
+                       ",\"glow\":" + Bool(look.glow) + ",\"soft\":" + Bool(look.softCorners) + ",\"shadows\":" + Bool(look.shadows) +
+                       // The ghost's colour on the overlays (ADR-0029), for the ghost in live.
+                       ",\"ghost\":\"" + Hex(Speedo.SpeedoPainter.GhostColour) + "\"}";
             _web.CoreWebView2.PostWebMessageAsJson(json);
         }
 
@@ -241,6 +322,7 @@ namespace ForzaPaddock.App
         {
             if (disposing)
             {
+                _liveTimer.Dispose();
                 _laps.Changed -= OnChanged;
                 if (_app != null)
                 {
@@ -260,6 +342,8 @@ namespace ForzaPaddock.App
             [DataMember] public string type = "";
             [DataMember] public string? file = null;
             [DataMember] public string? text = null;
+            /// <summary>"live": on or off.</summary>
+            [DataMember] public bool on = false;
 #pragma warning restore IDE1006
         }
 
@@ -285,7 +369,7 @@ namespace ForzaPaddock.App
         public AnalysisForm(LapStore laps, MainForm? app = null)
         {
             Text = T.Get("analysis.title");
-            BackColor = Ui.Theme.Bg;
+            BackColor = Ui.Theme.Stage;
             HandleCreated += (s, e) => Ui.Theme.DarkTitleBar(this);
             _view = new AnalysisView(laps, app) { Dock = DockStyle.Fill };
             Controls.Add(_view);

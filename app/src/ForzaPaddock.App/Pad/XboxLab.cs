@@ -68,6 +68,9 @@ namespace ForzaPaddock.App.Pad
         private volatile bool _gameInFront;
         private volatile int _gameTestLeft;
         private volatile int _gameTestStep;
+        // The settings line last written to the log (window's thread), and when it was last compared.
+        private string? _described;
+        private long _describedAt = long.MinValue;
 
         public XboxLab(bool preview)
         {
@@ -168,13 +171,6 @@ namespace ForzaPaddock.App.Pad
         }
 
         /// <summary>
-        /// The slip box's sensitivity (the Slip tab), which multiplies understeer's and oversteer's limits
-        /// (ADR-0035). A plain value read on the telemetry thread, set by the window with the boxes' options
-        /// (MainForm.ApplyBoxOptions); Medium, the box's default, until then.
-        /// </summary>
-        public SlipSensitivity BalanceSensitivity { get; set; } = SlipSensitivity.Medium;
-
-        /// <summary>
         /// Starts listening for controllers (reads only). Windows fills its list a moment after the first
         /// touch and says when, so the page shows the controller once it is known.
         /// </summary>
@@ -196,7 +192,8 @@ namespace ForzaPaddock.App.Pad
             }
             if (_feel.live)
             {
-                _log.Note("live effects on (from the settings); " + XboxLog.Describe(_feel), arm: true);
+                _described = XboxLog.Describe(_feel);
+                _log.Note("live effects on (from the settings); " + _described, arm: true);
                 lock (_gate) EnsurePump();
             }
         }
@@ -249,7 +246,8 @@ namespace ForzaPaddock.App.Pad
         public void SetLive(bool on)
         {
             _feel.live = on;
-            _log.Note(on ? "live effects on; " + XboxLog.Describe(_feel) : "live effects off", arm: true);
+            _described = on ? XboxLog.Describe(_feel) : null;
+            _log.Note(on ? "live effects on; " + _described : "live effects off", arm: true);
             lock (_gate)
             {
                 if (on) EnsurePump();
@@ -306,7 +304,7 @@ namespace ForzaPaddock.App.Pad
         public bool TestEffect(XboxEffect effect, int side = -1)
         {
             var feel = _feel;
-            var length = LiveXbox.SampleMs(effect);
+            var length = LiveXbox.SampleMs(effect, feel);
             _log.Note("test " + effect + (effect == XboxEffect.Kerbs ? (side < 0 ? " left" : " right") : effect == XboxEffect.ShiftCue ? " on " + feel.Cue : ""), arm: true);
             return Play(t => LiveXbox.Sample(effect, feel, Math.Min(1f, t / (float)length), t, side), length);
         }
@@ -456,8 +454,8 @@ namespace ForzaPaddock.App.Pad
                         LiveDriving = p.HasCar;
                         Interlocked.Increment(ref _changes);
                     }
-                    var m = _live.Update(p, feel, now, shiftNow, BalanceSensitivity);
-                    _log.Packet(p, shiftNow, m, now);
+                    var m = _live.Update(p, feel, now, shiftNow);
+                    _log.Packet(p, shiftNow, m, now, _live.Slip);
                     // A test being played keeps the motors until it ends.
                     if (Testing)
                     {
@@ -488,6 +486,7 @@ namespace ForzaPaddock.App.Pad
             _gameInFront = gameInFront;
             var pump = _pump;
             if (pump != null) pump.GameInFront = gameInFront;
+            NoteChangedSettings();
             _log.Flush(_clock.ElapsedMilliseconds, gameInFront);
             if (!_feel.live) return;
             var last = Interlocked.Read(ref _lastPacket);
@@ -500,6 +499,24 @@ namespace ForzaPaddock.App.Pad
                 if (!Testing && !_posted.IsOff) Post(XboxMotors.Off, "no telemetry");
             }
             Interlocked.Increment(ref _changes);
+        }
+
+        /// <summary>
+        /// Writes the settings line again when it changed while the live effects run (a slider on the page, a feel
+        /// preset, the automatic switch), at most once a second, so each second's slip stages in the log can be
+        /// matched to the sensitivity and pedal that made them.
+        /// </summary>
+        private void NoteChangedSettings()
+        {
+            var feel = _feel;
+            if (!feel.live) return;
+            var now = _clock.ElapsedMilliseconds;
+            if (_describedAt != long.MinValue && now - _describedAt < 1000) return;
+            _describedAt = now;
+            var line = XboxLog.Describe(feel);
+            if (line == _described) return;
+            _log.Note((_described == null ? "" : "settings changed; ") + line);
+            _described = line;
         }
 
         // Under _gate. The pump opens the controllers: only once the live effects are on or a test is pressed.

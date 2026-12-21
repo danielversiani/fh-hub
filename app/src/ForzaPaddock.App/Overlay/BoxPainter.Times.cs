@@ -76,14 +76,54 @@ namespace ForzaPaddock.App.Overlay
 
         private static string RowLabel(HudRow row) => T.Get("hud.times." + (row == HudRow.Total ? "total" : row.ToString().ToLowerInvariant()));
 
+        /// <summary>How many rows are asked for, and how many of them show now.</summary>
+        private static int TimesRows(HudReading hud, out int shown)
+        {
+            var asked = 0;
+            shown = 0;
+            foreach (var row in HudRows)
+            {
+                if (!Asked(row)) continue;
+                asked++;
+                if (Shows(row, hud)) shown++;
+            }
+            return asked;
+        }
+
+        /// <summary>
+        /// How tall the times box's background is: the whole box, but in a sprint (known as one), which shows fewer rows, only
+        /// as far down as its rows go (one row's room for the "–" when none of the rows asked for shows). The rows keep the size
+        /// and place the rows asked for give them, as in a circuit, so the box never grows nor jumps: the owner, 2026-12-20,
+        /// saw a sprint's times grow giant ("a caixa ... se redimensiona e fica gigante"). The top-left corner stays where the
+        /// player put it; under the rows the game shows through. The kind is known for the whole event once found. While the
+        /// boxes are placed, the whole box: the player sees its full size, and a click on its lower part still takes it (a
+        /// see-through pixel lets the click through to the game).
+        /// </summary>
+        private static float TimesHeight(Rectangle r, HudReading hud)
+        {
+            var asked = TimesRows(hud, out var shown);
+            if (Editing || asked == 0 || hud.Circuit != false || shown == asked) return r.Height;
+            var rows = Math.Max(1, shown);
+            float bottom;
+            if (_cards)
+            {
+                CardTimesRows(r, asked, out var top, out var rowH, out _, out var margin);
+                bottom = top + rows * rowH + margin;
+            }
+            else
+            {
+                var pad = Pad(r);
+                bottom = r.Top + pad + rows * (r.Height - pad) / asked;
+            }
+            return Math.Min(r.Height, (float)Math.Ceiling(bottom - r.Top));
+        }
+
         /// <summary>The times box in the app's look: a quiet label on the left, the time on the right, thin lines between the rows.</summary>
         private static void Times(Graphics g, Rectangle r, Frame f)
         {
             var hud = f.Hud;
             var pad = Pad(r);
-            var asked = 0;
-            foreach (var row in HudRows)
-                if (Asked(row)) asked++;
+            var asked = TimesRows(hud, out var shown);
             var face = DisplayFace;
             var decimals = Options.timesDecimals;
             if (asked == 0)
@@ -91,26 +131,26 @@ namespace ForzaPaddock.App.Overlay
                 DrawCentered(g, "–", FontOf(Math.Max(8f, r.Height * 0.2f), false), Muted, r);
                 return;
             }
-            // The rows share the height. In a sprint (known as one) only the rows it shows do, so no half of the box
-            // stays empty; the kind is known for the whole event once found, so the rows do not jump within it.
-            var shown = 0;
-            foreach (var row in HudRows)
-                if (Shows(row, hud)) shown++;
-            var rows = hud.Circuit == false && shown > 0 ? shown : asked;
+            // Every row asked for has its share of the height, in a sprint too: the rows a sprint shows keep the size and the
+            // place from the top they have in a circuit, and the box's background ends under them (TimesHeight). Before
+            // 2026-12-20 a sprint's rows shared the whole height and spread out (as a card, they grew giant).
             var top = r.Top + pad * 0.5f;
-            var rowH = (r.Height - pad) / rows;
+            var rowH = (r.Height - pad) / asked;
             var left = r.Left + pad;
             var right = r.Right - pad;
-            // The text keeps the size the rows asked for give it, so a sprint's rows only spread out: the labels
-            // and the figures stay in proportion, as in a circuit.
-            var textH = (r.Height - pad) / asked;
-            var label = FontOf(Math.Max(7f, Math.Min(18f, textH * 0.36f)), false);
-            var cap = Math.Max(6f, textH * 0.46f);
+            var label = FontOf(Math.Max(7f, Math.Min(18f, rowH * 0.36f)), false);
+            var cap = Math.Max(6f, rowH * 0.46f);
+            if (shown == 0)
+            {
+                // A sprint with only the laps' rows asked for: none has a time, so one row's room with a dash.
+                DrawCentered(g, "–", label, Muted, new RectangleF(left, top, right - left, rowH));
+                return;
+            }
             // The longest time, a chip and the longest label must fit side by side; if not, the figures get
             // smaller, down to half their size.
             var sample = HudClock(5999.999f, decimals, false);
             var timeWidth = OutlineWidth(face, sample.Substring(1), cap, 0f, true, 1f);
-            var labelRoom = LabelRoom(g, hud, label);
+            var labelRoom = LabelRoom(g, label);
             var needed = labelRoom + cap * 1.6f + timeWidth;
             if (needed > right - left && needed > labelRoom)
                 cap = Math.Max(0.5f * cap, cap * (right - left - labelRoom) / (needed - labelRoom));
@@ -141,12 +181,12 @@ namespace ForzaPaddock.App.Overlay
             }
         }
 
-        /// <summary>The widest label of the rows shown now.</summary>
-        private static float LabelRoom(Graphics g, HudReading hud, Font label)
+        /// <summary>The widest label of the rows asked for (also those a sprint hides, so its times stand where a circuit's do).</summary>
+        private static float LabelRoom(Graphics g, Font label)
         {
             var room = 0f;
             foreach (var row in HudRows)
-                if (Shows(row, hud)) room = Math.Max(room, g.MeasureString(RowLabel(row), label).Width);
+                if (Asked(row)) room = Math.Max(room, g.MeasureString(RowLabel(row), label).Width);
             return room;
         }
 
@@ -172,7 +212,7 @@ namespace ForzaPaddock.App.Overlay
             var cap = plateH * LegacyCap;
             var labelWidth = 0f;
             foreach (var row in HudRows)
-                if (Asked(row)) labelWidth = Math.Max(labelWidth, OutlineWidth(face, RowLabel(row), cap, cap * LegacyWeight, false, LegacySqueeze));
+                if (Asked(row)) labelWidth = Math.Max(labelWidth, OutlineWidth(LegacyWords, RowLabel(row), cap, cap * LegacyWeight, false, LegacySqueeze));
             // A clock made of figures: a dash is much narrower than a figure, so measuring the dashes would leave
             // the "!" chip on the label.
             var timeWidth = OutlineWidth(face, HudClock(5999.999f, decimals, true), cap, cap * LegacyWeight, true, LegacyFigureSqueeze);

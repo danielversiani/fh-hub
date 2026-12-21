@@ -16,6 +16,8 @@
     <PlatformTarget>AnyCPU</PlatformTarget>
     <Prefer32Bit>false</Prefer32Bit>
     <AssemblyTitle>Forza Paddock</AssemblyTitle>
+    <!-- The speedometers of light bend their 3D picture by hand, pixel by pixel (Speedo/Light/LightComposer.cs). -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <!-- The repository root, where `pnpm app:viewer` builds the 3D page (src/telemetry3d/). -->
     <RepoRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\..'))</RepoRoot>
     <ViewerScript>$(MSBuildThisFileDirectory)obj\viewer\viewer.js</ViewerScript>
@@ -53,6 +55,14 @@
     <EmbeddedResource Include="$(RepoRoot)\tools\sheet-writer\sheet-writer.gs" LogicalName="ForzaPaddock.sheet-writer.gs" />
     <EmbeddedResource Include="$(RepoRoot)\data\manual\opt-out.yaml" LogicalName="ForzaPaddock.opt-out.yaml" />
   </ItemGroup>
+  <!-- The day this copy was built: a beta works for 45 days from it (Core/BetaTerm.cs, the owner, 2026-12-21). -p:BetaBuiltOn=yyyy-MM-dd sets another day, to try the notices. -->
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>BuiltOn</_Parameter1>
+      <_Parameter2 Condition="'$(BetaBuiltOn)' == ''">$([System.DateTime]::UtcNow.ToString("yyyy-MM-dd"))</_Parameter2>
+      <_Parameter2 Condition="'$(BetaBuiltOn)' != ''">$(BetaBuiltOn)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
   <ItemGroup>
     <Compile Include="..\ForzaPaddock.Core\**\*.cs" Exclude="..\ForzaPaddock.Core\obj\**;..\ForzaPaddock.Core\bin\**" LinkBase="Core" />
     <EmbeddedResource Include="icon.ico" LogicalName="ForzaPaddock.icon.ico" />
@@ -68,31 +78,67 @@
     <EmbeddedResource Include="Fonts/Orbitron.ttf" LogicalName="ForzaPaddock.fonts.Orbitron.ttf" />
     <EmbeddedResource Include="Fonts/Oswald.ttf" LogicalName="ForzaPaddock.fonts.Oswald.ttf" />
     <EmbeddedResource Include="Fonts/Saira.ttf" LogicalName="ForzaPaddock.fonts.Saira.ttf" />
+    <!-- The cards' three (the owner's OK, 2026-12-19; Overlay/BoxPainter.CardFonts.cs), same source, unchanged, same licence. -->
+    <EmbeddedResource Include="Fonts/Doto.ttf" LogicalName="ForzaPaddock.fonts.Doto.ttf" />
+    <EmbeddedResource Include="Fonts/BarlowCondensed-SemiBold.ttf" LogicalName="ForzaPaddock.fonts.BarlowCondensed-SemiBold.ttf" />
+    <EmbeddedResource Include="Fonts/SpaceMono-Regular.ttf" LogicalName="ForzaPaddock.fonts.SpaceMono-Regular.ttf" />
+    <EmbeddedResource Include="Fonts/SpaceMono-Bold.ttf" LogicalName="ForzaPaddock.fonts.SpaceMono-Bold.ttf" />
+    <EmbeddedResource Include="Fonts/OFL-Doto.txt" LogicalName="ForzaPaddock.fonts.OFL-Doto.txt" />
+    <EmbeddedResource Include="Fonts/OFL-BarlowCondensed.txt" LogicalName="ForzaPaddock.fonts.OFL-BarlowCondensed.txt" />
+    <EmbeddedResource Include="Fonts/OFL-SpaceMono.txt" LogicalName="ForzaPaddock.fonts.OFL-SpaceMono.txt" />
     <EmbeddedResource Include="Fonts/OFL-Rajdhani.txt" LogicalName="ForzaPaddock.fonts.OFL-Rajdhani.txt" />
     <EmbeddedResource Include="Fonts/OFL-Orbitron.txt" LogicalName="ForzaPaddock.fonts.OFL-Orbitron.txt" />
     <EmbeddedResource Include="Fonts/OFL-Oswald.txt" LogicalName="ForzaPaddock.fonts.OFL-Oswald.txt" />
     <EmbeddedResource Include="Fonts/OFL-Saira.txt" LogicalName="ForzaPaddock.fonts.OFL-Saira.txt" />
+    <EmbeddedResource Include="Fonts/OFL-BigShoulders.txt" LogicalName="ForzaPaddock.fonts.OFL-BigShoulders.txt" />
+    <!--
+      The speedometers of light (2026-12-20): the four families of the mock-up, one file per weight since Skia has no
+      variable fonts here, from Google Fonts' service, unchanged; same licences as above.
+    -->
+    <LightFont Include="Fonts/Light/*.ttf" />
+    <EmbeddedResource Include="@(LightFont)" LogicalName="ForzaPaddock.light.%(Filename).ttf" />
     <!--
       The photo DualSense (2026-12-12): the owner's own controller photo and its moving parts, made by him for
-      his HTML overlay. Made by tools/pad-art/convert.ps1 (the photo as a JPEG plus its alpha, about 0.86 MB); that
-      script stays out of the repository for now, like the pictures.
-      Only the owner's build carries them for now (app/README.md): the public and Collaborator builds leave them
-      out, and the app then neither offers the look nor picks it (Pad/PadPhotoArt.cs).
+      his HTML overlay. Made by tools/pad-art/convert.ps1 (the photo as a JPEG plus its alpha, about 0.86 MB).
+      Every edition carries them since the owner kept the PlayStation logo (2026-12-15: "pode deixar a logo lá, não tem
+      problema"). A build without the files leaves them out, and the app then neither offers the look nor picks it
+      (Pad/PadPhotoArt.cs).
     -->
-    <EmbeddedResource Include="Pad/Art/body.jpg" LogicalName="ForzaPaddock.pad.body.jpg" Condition="'$(Edition)' == 'Owner' And Exists('Pad/Art/body.jpg')" />
-    <EmbeddedResource Include="Pad/Art/body-alpha.png" LogicalName="ForzaPaddock.pad.body-alpha.png" Condition="'$(Edition)' == 'Owner' And Exists('Pad/Art/body.jpg')" />
-    <EmbeddedResource Include="Pad/Art/l2.png" LogicalName="ForzaPaddock.pad.l2.png" Condition="'$(Edition)' == 'Owner' And Exists('Pad/Art/body.jpg')" />
-    <EmbeddedResource Include="Pad/Art/r2.png" LogicalName="ForzaPaddock.pad.r2.png" Condition="'$(Edition)' == 'Owner' And Exists('Pad/Art/body.jpg')" />
-    <EmbeddedResource Include="Pad/Art/l1.png" LogicalName="ForzaPaddock.pad.l1.png" Condition="'$(Edition)' == 'Owner' And Exists('Pad/Art/body.jpg')" />
-    <EmbeddedResource Include="Pad/Art/r1.png" LogicalName="ForzaPaddock.pad.r1.png" Condition="'$(Edition)' == 'Owner' And Exists('Pad/Art/body.jpg')" />
-    <EmbeddedResource Include="Pad/Art/stick-left.png" LogicalName="ForzaPaddock.pad.stick-left.png" Condition="'$(Edition)' == 'Owner' And Exists('Pad/Art/body.jpg')" />
-    <EmbeddedResource Include="Pad/Art/stick-right.png" LogicalName="ForzaPaddock.pad.stick-right.png" Condition="'$(Edition)' == 'Owner' And Exists('Pad/Art/body.jpg')" />
+    <EmbeddedResource Include="Pad/Art/body.jpg" LogicalName="ForzaPaddock.pad.body.jpg" Condition="Exists('Pad/Art/body.jpg')" />
+    <EmbeddedResource Include="Pad/Art/body-alpha.png" LogicalName="ForzaPaddock.pad.body-alpha.png" Condition="Exists('Pad/Art/body.jpg')" />
+    <EmbeddedResource Include="Pad/Art/l2.png" LogicalName="ForzaPaddock.pad.l2.png" Condition="Exists('Pad/Art/body.jpg')" />
+    <EmbeddedResource Include="Pad/Art/r2.png" LogicalName="ForzaPaddock.pad.r2.png" Condition="Exists('Pad/Art/body.jpg')" />
+    <EmbeddedResource Include="Pad/Art/l1.png" LogicalName="ForzaPaddock.pad.l1.png" Condition="Exists('Pad/Art/body.jpg')" />
+    <EmbeddedResource Include="Pad/Art/r1.png" LogicalName="ForzaPaddock.pad.r1.png" Condition="Exists('Pad/Art/body.jpg')" />
+    <EmbeddedResource Include="Pad/Art/stick-left.png" LogicalName="ForzaPaddock.pad.stick-left.png" Condition="Exists('Pad/Art/body.jpg')" />
+    <EmbeddedResource Include="Pad/Art/stick-right.png" LogicalName="ForzaPaddock.pad.stick-right.png" Condition="Exists('Pad/Art/body.jpg')" />
+    <!--
+      The photo Xbox (2026-12-15): two Xbox Elite Series 2 product photos, black and white, used at the owner's decision
+      ("só usa, eu arco com os riscos"; app/THIRD_PARTY_NOTICES.md), cut out of their backgrounds by tools/pad-art/xbox.ps1
+      (each a JPEG plus its alpha, about 0.38 MB for both). Every edition carries them, like the photo DualSense; a build
+      without both leaves them out, and the app then neither offers the two looks nor picks them (Pad/XboxPhotoArt.cs).
+    -->
+    <EmbeddedResource Include="Pad/Art/xbox-black.jpg" LogicalName="ForzaPaddock.pad.xbox-black.jpg" Condition="Exists('Pad/Art/xbox-black.jpg') And Exists('Pad/Art/xbox-white.jpg')" />
+    <EmbeddedResource Include="Pad/Art/xbox-black-alpha.png" LogicalName="ForzaPaddock.pad.xbox-black-alpha.png" Condition="Exists('Pad/Art/xbox-black.jpg') And Exists('Pad/Art/xbox-white.jpg')" />
+    <EmbeddedResource Include="Pad/Art/xbox-white.jpg" LogicalName="ForzaPaddock.pad.xbox-white.jpg" Condition="Exists('Pad/Art/xbox-black.jpg') And Exists('Pad/Art/xbox-white.jpg')" />
+    <EmbeddedResource Include="Pad/Art/xbox-white-alpha.png" LogicalName="ForzaPaddock.pad.xbox-white-alpha.png" Condition="Exists('Pad/Art/xbox-black.jpg') And Exists('Pad/Art/xbox-white.jpg')" />
     <Reference Include="System.Runtime.Serialization" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" GeneratePathProperty="true" />
     <!-- Windows' own APIs (WinRT) for .NET Framework: the OCR that reads the game's screens. Reference only. -->
     <PackageReference Include="Microsoft.Windows.SDK.Contracts" Version="10.0.28000.2705" />
+    <!--
+      Skia, which draws the speedometers of light (ADR-0040). Compiled against only: the .exe carries the files inside
+      (EmbedExtras below; Speedo/Light/SkiaHost.cs loads them), so nothing is copied beside it.
+    -->
+    <PackageReference Include="SkiaSharp" Version="3.119.4" IncludeAssets="compile" GeneratePathProperty="true" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Win32" Version="3.119.4" IncludeAssets="none" GeneratePathProperty="true" />
+    <PackageReference Include="SkiaSharp.NativeAssets.macOS" Version="3.119.4" IncludeAssets="none" />
+    <PackageReference Include="System.Memory" Version="4.6.3" IncludeAssets="compile" GeneratePathProperty="true" />
+    <PackageReference Include="System.Buffers" Version="4.6.1" IncludeAssets="compile" GeneratePathProperty="true" />
+    <PackageReference Include="System.Numerics.Vectors" Version="4.6.1" IncludeAssets="compile" GeneratePathProperty="true" />
+    <PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="6.1.2" IncludeAssets="compile" GeneratePathProperty="true" />
   </ItemGroup>
   <ItemGroup>
     <ViewerSource Include="$(RepoRoot)\src\telemetry3d\**\*.ts" />
@@ -103,9 +149,41 @@
     <Exec Command="pnpm app:viewer" WorkingDirectory="$(RepoRoot)" />
   </Target>
 
+  <!-- Packs a file with gzip: Skia's native file goes from 11.6 MB to about 5 inside the .exe. -->
+  <UsingTask TaskName="PackFile" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <From ParameterType="System.String" Required="true" />
+      <To ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.IO.Compression" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        Directory.CreateDirectory(Path.GetDirectoryName(To));
+        using (var from = File.OpenRead(From))
+        using (var to = File.Create(To))
+        using (var zip = new GZipStream(to, CompressionLevel.Optimal)) from.CopyTo(zip);
+      ]]></Code>
+    </Task>
+  </UsingTask>
+  <PropertyGroup>
+    <SkiaPacked>$(MSBuildThisFileDirectory)obj\skia\3.119.4\libSkiaSharp.dll.gz</SkiaPacked>
+  </PropertyGroup>
+  <Target Name="PackSkia" BeforeTargets="BeforeBuild" Condition="!Exists('$(SkiaPacked)')">
+    <PackFile From="$(PkgSkiaSharp_NativeAssets_Win32)\runtimes\win-x64\native\libSkiaSharp.dll" To="$(SkiaPacked)" />
+  </Target>
+
   <!-- Everything the single .exe carries inside. -->
-  <Target Name="EmbedExtras" AfterTargets="BuildViewer">
+  <Target Name="EmbedExtras" AfterTargets="BuildViewer" DependsOnTargets="PackSkia">
     <ItemGroup>
+      <EmbeddedResource Include="$(SkiaPacked)" LogicalName="ForzaPaddock.native.x64.libSkiaSharp.dll.gz" />
+      <EmbeddedResource Include="$(PkgSkiaSharp)\lib\net48\SkiaSharp.dll" LogicalName="ForzaPaddock.lib.SkiaSharp.dll" />
+      <EmbeddedResource Include="$(PkgSystem_Memory)\lib\net462\System.Memory.dll" LogicalName="ForzaPaddock.lib.System.Memory.dll" />
+      <EmbeddedResource Include="$(PkgSystem_Buffers)\lib\net462\System.Buffers.dll" LogicalName="ForzaPaddock.lib.System.Buffers.dll" />
+      <EmbeddedResource Include="$(PkgSystem_Numerics_Vectors)\lib\net462\System.Numerics.Vectors.dll" LogicalName="ForzaPaddock.lib.System.Numerics.Vectors.dll" />
+      <EmbeddedResource Include="$(PkgSystem_Runtime_CompilerServices_Unsafe)\lib\net462\System.Runtime.CompilerServices.Unsafe.dll" LogicalName="ForzaPaddock.lib.System.Runtime.CompilerServices.Unsafe.dll" />
+      <EmbeddedResource Include="$(PkgSkiaSharp)\LICENSE.txt" LogicalName="ForzaPaddock.licenses.skiasharp.txt" />
+      <EmbeddedResource Include="$(PkgSkiaSharp_NativeAssets_Win32)\THIRD-PARTY-NOTICES.txt" LogicalName="ForzaPaddock.licenses.skiasharp-notices.txt" />
       <EmbeddedResource Include="$(ViewerScript)" LogicalName="ForzaPaddock.viewer.js" />
       <!-- The routes' shapes that name a lap by its shape (`pnpm app:routes`). -->
       <EmbeddedResource Include="Data/routes.json" LogicalName="ForzaPaddock.routes.json" />

@@ -8,26 +8,83 @@ using System.Windows.Forms;
 namespace ForzaPaddock.App.Ui
 {
     /// <summary>
-    /// The app's look: the site's colours (charcoal surfaces, white text, the FH6 lime as the one
-    /// accent, ADR-0019), its square corners (2 px) and hard shadows. Since 2026-12-03 the player can
-    /// change the accent (one or two tones), the corners, the shadows, the glow, the background and the
-    /// text size (Settings › Appearance); the defaults stay the site's.
-    /// Fonts that come with Windows:
-    /// Bahnschrift Condensed for titles and numbers (close to the site's Barlow Condensed), Segoe UI
-    /// for text, Segoe Fluent Icons or MDL2 Assets for icons.
+    /// The app's look, as cards since 2026-12-19 (the owner: "Refazer a janela do app em cartões, mas lembra de manter as
+    /// proporções que temos hoje"): black rounded cards on the ground the player picked, hairlines, small labels in Space
+    /// Mono, titles and numbers in Barlow Condensed, big numbers in dots. Two families of colours: what is inside a card
+    /// (<see cref="Surface"/>, <see cref="Text"/>, <see cref="Muted"/>…), the same on every ground, and what is written
+    /// straight on the page (<see cref="Bg"/>, <see cref="Ink"/>, <see cref="InkMuted"/>, <see cref="PageLine"/>…), dark on
+    /// the sand. The player changes the accent (one or two tones), the corners, the shadows, the glow, the ground, the dots
+    /// and the text size (Settings › Appearance).
+    /// Body text is Segoe UI, as before; the icons Segoe Fluent Icons or MDL2 Assets. A font of the app's that would not
+    /// load falls back to Bahnschrift Condensed, or to Segoe UI.
+    /// The sizes (<see cref="S"/>) and fonts follow the scale of the monitor the window is on (<see cref="K"/>)
+    /// and the text size; the controls take them when they are made, so a change of either has the window built
+    /// again (MainForm.RebuildUi, 2026-12-18). The colours a control was given are replaced in place (<see cref="Recolour"/>).
     /// </summary>
     internal static class Theme
     {
-        /// <summary>The background: the site's graphite, or pure black when the player picks it (Appearance).</summary>
-        public static Color Bg { get; private set; } = Color.FromArgb(0x0d, 0x0f, 0x10);
-        public static readonly Color Surface = Color.FromArgb(0x16, 0x19, 0x1b);
-        public static readonly Color Surface2 = Color.FromArgb(0x1e, 0x22, 0x25);
-        public static readonly Color Raised = Color.FromArgb(0x27, 0x2c, 0x30);
-        public static readonly Color Border = Color.FromArgb(0x2a, 0x2f, 0x33);
-        public static readonly Color BorderStrong = Color.FromArgb(0x3a, 0x40, 0x45);
-        public static readonly Color Text = Color.FromArgb(0xf2, 0xf4, 0xf5);
-        public static readonly Color Muted = Color.FromArgb(0x9a, 0xa1, 0xa9);
-        public static readonly Color Faint = Color.FromArgb(0x6b, 0x72, 0x79);
+        // ---- On the page (the ground the player picked: Core.Look.WindowGround) ----
+
+        private static Core.Look.WindowGround _ground = Core.Look.WindowGround.Of("warm");
+
+        /// <summary>The page behind the cards.</summary>
+        public static Color Bg { get; private set; } = Rgb(_ground.Back);
+
+        /// <summary>The page is light (sand): what is written straight on it is dark.</summary>
+        public static bool LightGround => _ground.Light;
+
+        /// <summary>Titles written straight on the page.</summary>
+        public static Color Ink => Rgb(_ground.Ink);
+
+        /// <summary>Labels written straight on the page.</summary>
+        public static Color InkMuted => Rgb(_ground.Muted);
+
+        /// <summary>The hairlines on the page (the demo: 8% white, 14% black on the sand).</summary>
+        public static Color PageLine => Mix(Bg, LightGround ? Color.Black : Color.White, LightGround ? 0.14f : 0.08f);
+
+        /// <summary>The outline of a pill on the page (22% white, 35% black on the sand).</summary>
+        public static Color PageLineStrong => Mix(Bg, LightGround ? Color.Black : Color.White, LightGround ? 0.35f : 0.22f);
+
+        /// <summary>What the mouse is on, or what is chosen, on the page.</summary>
+        public static Color PageSoft => Mix(Bg, LightGround ? Color.Black : Color.White, 0.08f);
+
+        /// <summary>The accent written on the page: itself, or the ink on the sand, where no bright colour reads (the demo's rule).</summary>
+        public static Color PageAccent => LightGround ? Ink : Readable(Accent, Bg);
+
+        /// <summary>A dark ground whatever the page's: the 3D analysis, whose panels are white on dark.</summary>
+        public static Color Stage => LightGround ? Rgb(Core.Look.WindowGround.Of("warm").Back) : Bg;
+
+        // ---- In the cards (the same on every ground) ----
+
+        /// <summary>A card's colour at its top and at its foot (the demo's gradient; <see cref="CardGround"/> draws it).</summary>
+        public static readonly Color CardTop = Color.FromArgb(0x16, 0x15, 0x14);
+        public static readonly Color CardFoot = Color.FromArgb(0x0a, 0x0a, 0x0a);
+
+        /// <summary>
+        /// A card's colour as one flat tone, the middle of its gradient. A control with this BackColor inside a card shows the
+        /// card's own gradient when it fills itself with <see cref="CardGround.Paint(Graphics, System.Windows.Forms.Control)"/>,
+        /// so nothing seams.
+        /// </summary>
+        public static readonly Color Surface = Color.FromArgb(0x10, 0x0f, 0x0e);
+        /// <summary>A lighter fill inside a card: what the mouse is on, a list, a menu.</summary>
+        public static readonly Color Surface2 = Color.FromArgb(0x1c, 0x1a, 0x18);
+        public static readonly Color Raised = Color.FromArgb(0x2a, 0x27, 0x24);
+        /// <summary>Where the player types or chooses: darker than the card (the demo's black box).</summary>
+        public static readonly Color Well = Color.FromArgb(0x05, 0x05, 0x05);
+        /// <summary>The hairline (the demo's 14% white).</summary>
+        public static readonly Color Border = Color.FromArgb(0x2f, 0x2d, 0x2b);
+        /// <summary>The outline of a pill or a switch (the demo's 22–28% white).</summary>
+        public static readonly Color BorderStrong = Color.FromArgb(0x4b, 0x48, 0x44);
+        public static readonly Color Text = Color.FromArgb(0xf2, 0xef, 0xe9);
+        /// <summary>Running text in a card, a step under the titles.</summary>
+        public static readonly Color TextSoft = Color.FromArgb(0xd6, 0xd1, 0xc9);
+        public static readonly Color Muted = Color.FromArgb(0xa3, 0x9d, 0x95);
+        public static readonly Color Faint = Color.FromArgb(0x8a, 0x84, 0x7c);
+        /// <summary>A dot that is not lit.</summary>
+        public static readonly Color Unlit = Color.FromArgb(0x4a, 0x45, 0x3f);
+        /// <summary>The solid pill (the main button, the choice made) and the text on it.</summary>
+        public static readonly Color Light = Color.FromArgb(0xf2, 0xef, 0xe9);
+        public static readonly Color OnLight = Color.FromArgb(0x0b, 0x0b, 0x0b);
         public static readonly Color Ok = Color.FromArgb(0x4a, 0xde, 0x80);
         public static readonly Color Warn = Color.FromArgb(0xfb, 0xbf, 0x24);
         public static readonly Color Bad = Color.FromArgb(0xf8, 0x71, 0x71);
@@ -46,46 +103,149 @@ namespace ForzaPaddock.App.Ui
         /// <summary>The text on the accent: dark, or white on a dark accent.</summary>
         public static Color OnAccent { get; private set; } = Color.FromArgb(0x0d, 0x0d, 0x0d);
 
-        /// <summary>The accent faded into the background: the chosen item's fill.</summary>
-        public static Color AccentSoft => Mix(Bg, Accent, 0.15f);
+        /// <summary>The accent faded into a card: the chosen item's fill.</summary>
+        public static Color AccentSoft => Mix(Surface, Accent, 0.15f);
 
         /// <summary>The border of the chosen item.</summary>
-        public static Color AccentLine => Mix(Bg, Accent, 0.36f);
+        public static Color AccentLine => Mix(Surface, Accent, 0.5f);
 
-        /// <summary>Slightly rounded corners instead of the site's square ones.</summary>
+        /// <summary>The accent written as text in a card: itself, or lighter when the player picked one too dark to read on black.</summary>
+        public static Color AccentText => Readable(Accent, Surface);
+
+        /// <summary>Rounder corners, on the cards and on what is inside them.</summary>
         public static bool SoftCorners { get; private set; }
 
-        /// <summary>The site's hard shadows (off: flat).</summary>
+        /// <summary>The soft shadow under the cards and the floating bar (off: flat).</summary>
         public static bool Shadows { get; private set; } = true;
+
+        /// <summary>The window's big numbers and progress in dots (off: plain numbers and solid bars).</summary>
+        public static bool Dots { get; private set; } = true;
 
         /// <summary>A soft glow on what is lit or live.</summary>
         public static bool Glow { get; private set; } = true;
 
-        /// <summary>The text size the app started with (1 = 100%).</summary>
+        /// <summary>The player's text size (1 = 100%), live since 2026-12-18.</summary>
         public static float TextScale { get; private set; } = 1f;
 
         /// <summary>
-        /// Takes the player's look. The colours, corners, shadows and glow change at once; the background
-        /// and the text size only when the app starts (<paramref name="starting"/>), since the windows
-        /// keep them.
+        /// Takes the player's look. The colours, the ground, the corners, shadows, dots and glow change at once (the window
+        /// passes the new colours to its controls, <see cref="Recolour"/>). The text size is taken by every control when it
+        /// is made (<see cref="Body"/>), so a change of it after the start needs the window built again (MainForm.RebuildUi):
+        /// Apply says so by returning true. At the start (<paramref name="starting"/>) there is nothing to build again yet.
         /// </summary>
-        public static void Apply(ForzaPaddock.Core.Look.AppLook look, bool starting)
+        public static bool Apply(ForzaPaddock.Core.Look.AppLook look, bool starting)
         {
             look.Clean();
             Accent = FromHex(look.accent, Lime);
             Accent2 = look.TwoTone ? FromHex(look.accent2, Accent) : Accent;
+            // The boxes in the cards' style take the same accent (the demo: "vale para a janela, as caixas e o velocímetro").
+            Overlay.BoxPainter.CardAccent = Accent;
             OnAccent = look.DarkText ? Color.FromArgb(0x0d, 0x0d, 0x0d) : Color.White;
             SoftCorners = look.softCorners;
             Shadows = look.shadows;
             Glow = look.glow;
-            if (!starting) return;
-            Bg = look.blackBackground ? Color.Black : Color.FromArgb(0x0d, 0x0f, 0x10);
-            TextScale = look.textSize / 100f;
+            Dots = look.dots;
+            _ground = Core.Look.WindowGround.Of(look.ground);
+            Bg = Rgb(_ground.Back);
+            _pendingScale = look.textSize / 100f;
+            if (starting)
+            {
+                Commit();
+                return false;
+            }
+            return Math.Abs(_pendingScale.Value - TextScale) >= 0.001f;
+        }
+
+        // The text size Apply was given last, taken by Commit.
+        private static float? _pendingScale;
+
+        /// <summary>
+        /// Takes the text size <see cref="Apply"/> was given last, just before the window is built again
+        /// (MainForm.RebuildUi). Until then the controls keep the fonts they were made with: a slider being dragged does not
+        /// change the texts under a layout made for the old size.
+        /// </summary>
+        public static void Commit()
+        {
+            var scale = _pendingScale ?? TextScale;
+            if (Math.Abs(scale - TextScale) < 0.001f) return;
+            TextScale = scale;
             Fonts.Clear();
+        }
+
+        /// <summary>
+        /// Replaces colours the controls were given when they were made or filled (2026-12-19: a step's number and "Em uso" kept
+        /// the accent of before, and another background built the whole window again): the backs, the texts and what a control
+        /// keeps of its own (<see cref="IRecolour"/>). A colour the same as one of the app's fixed ones cannot be told from it:
+        /// false, and the window is built again instead.
+        /// </summary>
+        public static bool Recolour(Control root, Color page, Color accent, Color accentText)
+        {
+            var same = accent.ToArgb() == Accent.ToArgb();
+            if (!same)
+                foreach (var own in new[] { Text, TextSoft, Muted, Faint, Ok, Warn, Bad })
+                    if (own.ToArgb() == accent.ToArgb() || own.ToArgb() == accentText.ToArgb()) return false;
+            Color To(Color c) => same ? c : c.ToArgb() == accent.ToArgb() ? Accent : c.ToArgb() == accentText.ToArgb() ? AccentText : c;
+            void Walk(Control c)
+            {
+                // From the window down: what takes its parent's colours has the new ones by the time it is read.
+                if (c.BackColor.ToArgb() == page.ToArgb() && page.ToArgb() != Bg.ToArgb()) c.BackColor = Bg;
+                var text = To(c.ForeColor);
+                if (text.ToArgb() != c.ForeColor.ToArgb()) c.ForeColor = text;
+                (c as IRecolour)?.Recolour(To);
+                foreach (Control child in c.Controls) Walk(child);
+            }
+            Walk(root);
+            return true;
         }
 
         public static Color FromHex(string hex, Color fallback) =>
             ForzaPaddock.Core.Look.AppLook.TryParse(hex, out var rgb) ? Color.FromArgb((rgb >> 16) & 0xff, (rgb >> 8) & 0xff, rgb & 0xff) : fallback;
+
+        private static Color Rgb(int rgb) => Color.FromArgb(255, (rgb >> 16) & 0xff, (rgb >> 8) & 0xff, rgb & 0xff);
+
+        // The last answers of Readable: a page writes with few colours on few backs, and asks at every paint.
+        private static readonly System.Collections.Generic.Dictionary<long, Color> ReadableKept = new System.Collections.Generic.Dictionary<long, Color>();
+
+        /// <summary>
+        /// A colour that reads on <paramref name="back"/> (4.5:1): itself when it already does, else lighter or darker. The
+        /// accent is the player's, and any colour may be written as text.
+        /// </summary>
+        public static Color Readable(Color colour, Color back)
+        {
+            var key = ((long)(colour.ToArgb() & 0xffffff) << 24) | (long)(back.ToArgb() & 0xffffff);
+            if (ReadableKept.TryGetValue(key, out var known)) return known;
+            if (ReadableKept.Count > 256) ReadableKept.Clear();
+            return ReadableKept[key] = Rgb(Core.Look.WindowGround.Readable(colour.ToArgb() & 0xffffff, back.ToArgb() & 0xffffff));
+        }
+
+        /// <summary>Something is drawn straight on the page, not in a card.</summary>
+        public static bool OnPage(Color back) => back.ToArgb() == Bg.ToArgb();
+
+        /// <summary>
+        /// The colour a text takes on what is behind it: a card's colours on the page turn into the page's (the sand needs dark
+        /// ink), and any other is made to read there. The app's own widgets pass every colour they were given through here.
+        /// </summary>
+        public static Color On(Color back, Color colour)
+        {
+            if (OnPage(back))
+            {
+                var c = colour.ToArgb();
+                if (c == Text.ToArgb() || c == TextSoft.ToArgb()) return Ink;
+                if (c == Muted.ToArgb() || c == Faint.ToArgb()) return InkMuted;
+                if (c == Accent.ToArgb() || c == AccentText.ToArgb()) return PageAccent;
+                if (LightGround && c == Ok.ToArgb()) return Ink;
+            }
+            return Readable(colour, back);
+        }
+
+        /// <summary>The outline of something in a card or on the page, by what is behind it.</summary>
+        public static Color LineOn(Color back) => OnPage(back) ? PageLineStrong : BorderStrong;
+
+        /// <summary>The hairline in a card or on the page.</summary>
+        public static Color HairlineOn(Color back) => OnPage(back) ? PageLine : Border;
+
+        /// <summary>The fill under the mouse, by what is behind it.</summary>
+        public static Color SoftOn(Color back) => OnPage(back) ? PageSoft : Surface2;
 
         /// <summary>Fills with the accent, or with a passage between the two tones of a two-tone theme.</summary>
         public static void FillAccent(Graphics g, RectangleF r, float radius, bool vertical = false)
@@ -112,8 +272,19 @@ namespace ForzaPaddock.App.Ui
             }
         }
 
-        /// <summary>Screen scale (1 at 100%): sizes are written for 100% and multiplied.</summary>
+        /// <summary>
+        /// Screen scale (1 at 100%): sizes are written for 100% and multiplied. The scale of the monitor the
+        /// window is on (the app is per-monitor aware, app.manifest): the primary's from <see cref="Init"/>,
+        /// then the one Windows tells the window (<see cref="SetDpi"/>, from MainForm).
+        /// </summary>
         public static float K { get; private set; } = 1f;
+
+        /// <summary>
+        /// The scale GDI draws a point size with: the system DPI (the primary monitor's at logon), the same on
+        /// every monitor, whatever the window's own (GetDeviceCaps LOGPIXELSY). A font on a monitor with
+        /// another scale needs its points multiplied by K over this, which <see cref="Get"/> does.
+        /// </summary>
+        private static float _systemK = 1f;
 
         public static int S(int px) => (int)Math.Round(px * K);
 
@@ -121,18 +292,41 @@ namespace ForzaPaddock.App.Ui
 
         public static void Init()
         {
-            using (var screen = Graphics.FromHwnd(IntPtr.Zero)) K = screen.DpiX / 96f;
+            using (var screen = Graphics.FromHwnd(IntPtr.Zero)) K = _systemK = screen.DpiX / 96f;
+        }
+
+        /// <summary>
+        /// The window is on a monitor with another scale (WM_DPICHANGED, or GetDpiForWindow when it opens): the
+        /// sizes and the fonts follow it. True when the scale changed, so the window is built again
+        /// (MainForm.RebuildUi). Nothing for 0 (Windows could not say).
+        /// </summary>
+        public static bool SetDpi(int dpi)
+        {
+            if (dpi <= 0) return false;
+            var k = dpi / 96f;
+            if (Math.Abs(k - K) < 0.001f) return false;
+            K = k;
+            Fonts.Clear();
+            return true;
         }
 
         private static readonly string IconFamily = Installed("Segoe Fluent Icons") ? "Segoe Fluent Icons" : "Segoe MDL2 Assets";
+        // The app's own fonts (Speedo/EmbeddedFonts), loaded at the first text: null when they would not load.
+        private static readonly Lazy<FontFamily?> TitleFamily = new Lazy<FontFamily?>(() => Speedo.EmbeddedFonts.Named("Barlow Condensed SemiBold"));
+        private static readonly Lazy<FontFamily?> MonoFamily = new Lazy<FontFamily?>(() => Speedo.EmbeddedFonts.Named("Space Mono"));
+        private static readonly Lazy<FontFamily?> DotsFamily = new Lazy<FontFamily?>(() => Speedo.EmbeddedFonts.Named("Doto ExtraBold") ?? Speedo.EmbeddedFonts.Named("Doto Black"));
         private static readonly string DisplayFamily = Installed("Bahnschrift SemiBold Condensed") ? "Bahnschrift SemiBold Condensed" : "Segoe UI Semibold";
         private static readonly string DisplayLightFamily = Installed("Bahnschrift Condensed") ? "Bahnschrift Condensed" : "Segoe UI";
 
+        /// <summary>
+        /// The fonts made so far, by family, size and style. Cleared, not disposed, when the scale or the text size
+        /// changes: a control not yet built again may still draw with one, and the garbage collector frees them.
+        /// </summary>
         private static readonly System.Collections.Generic.Dictionary<string, Font> Fonts = new System.Collections.Generic.Dictionary<string, Font>();
 
         private static Font Get(string family, float points, FontStyle style = FontStyle.Regular)
         {
-            points *= TextScale;
+            points *= TextScale * K / _systemK;
             var key = family + "|" + points + "|" + style;
             if (!Fonts.TryGetValue(key, out var font))
             {
@@ -142,8 +336,45 @@ namespace ForzaPaddock.App.Ui
             return font;
         }
 
-        /// <summary>Titles and big numbers.</summary>
-        public static Font Display(float points) => Get(DisplayFamily, points);
+        private static Font Get(Lazy<FontFamily?> family, string key, float points, FontStyle style, Func<Font> otherwise)
+        {
+            if (!(family.Value is FontFamily own)) return otherwise();
+            points *= TextScale * K / _systemK;
+            key += "|" + points + "|" + style;
+            if (!Fonts.TryGetValue(key, out var font))
+            {
+                font = new Font(own, points, style);
+                Fonts[key] = font;
+            }
+            return font;
+        }
+
+        /// <summary>Titles and middle numbers: Barlow Condensed SemiBold (the demo's), at the sizes the titles always had.</summary>
+        public static Font Display(float points) => Get(TitleFamily, "#title", points, FontStyle.Regular, () => Get(DisplayFamily, points));
+
+        /// <summary>The condensed face of Windows the titles had until 2026-12-19, kept for the Home list as it was.</summary>
+        public static Font DisplayWindows(float points) => Get(DisplayFamily, points);
+
+        /// <summary>
+        /// The small labels, buttons and codes: Space Mono, in bold unless asked. Drawn by Windows like the rest (crisp at 11 px);
+        /// for the air between the letters draw it with <see cref="Track"/>, in capitals.
+        /// </summary>
+        public static Font Mono(float points = LabelPoints, bool bold = true) =>
+            Get(MonoFamily, "#mono", points, bold ? FontStyle.Bold : FontStyle.Regular, () => bold ? BodySemibold(points) : Body(points));
+
+        /// <summary>The labels' size: the demo's 11 px.</summary>
+        public const float LabelPoints = 8.25f;
+
+        /// <summary>
+        /// The face of a big number, <paramref name="pixels"/> tall at 100%: dots (Doto), or Space Mono when the player turned
+        /// the dots off. Draw it with Graphics.DrawString (<see cref="BigNumber"/> does), never under 22 px: the dots melt.
+        /// </summary>
+        public static Font Big(float pixels) => Big(pixels, Dots);
+
+        /// <summary>The same in one of the two ways whatever the player chose (Appearance shows both).</summary>
+        public static Font Big(float pixels, bool dots) => dots
+            ? Get(DotsFamily, "#dots", pixels * 0.75f, FontStyle.Regular, () => Display(pixels * 0.75f))
+            : Get(MonoFamily, "#mono", pixels * 0.6f, FontStyle.Bold, () => Display(pixels * 0.6f));
 
         public static Font DisplayLight(float points) => Get(DisplayLightFamily, points);
 
@@ -151,8 +382,8 @@ namespace ForzaPaddock.App.Ui
 
         public static Font BodySemibold(float points = 9.75f) => Get("Segoe UI Semibold", points);
 
-        /// <summary>The small label over a card title (the site's .eyebrow: condensed, in capitals).</summary>
-        public static Font Eyebrow => Get(DisplayFamily, 9f);
+        /// <summary>The small label (a card's number and name, a section): Space Mono in bold, written in capitals.</summary>
+        public static Font Eyebrow => Mono();
 
         public static Font Icon(float points) => Get(IconFamily, points);
 
@@ -235,34 +466,54 @@ namespace ForzaPaddock.App.Ui
             public const string Refresh = "\uE72C";
         }
 
-        /// <summary>The site's corners: 2 px (global.css), chosen by the owner over Wisp's round ones; 6 px when the player picks soft ones.</summary>
-        public static float Corner => Sf(SoftCorners ? 6 : 2);
+        // The corners (2026-12-19, the demo's): round everywhere, and rounder with the soft corners of Appearance. The buttons
+        // and the choices are whole pills either way (PillCorner).
 
-        /// <summary>A tab inside the bottom bar (the owner: "bordas um pouco arredondadas, mas não muito").</summary>
-        public static float TabCorner => Sf(SoftCorners ? 10 : 5);
+        /// <summary>A card: the demo's 16 px.</summary>
+        public static float CardCorner => Sf(SoftCorners ? 22 : 16);
+
+        /// <summary>A small part inside a card: a check box, a picture, a chip.</summary>
+        public static float Corner => Sf(SoftCorners ? 9 : 5);
+
+        /// <summary>A box to type in, a list, a panel inside a card.</summary>
+        public static float FieldCorner => Sf(SoftCorners ? 14 : 10);
+
+        /// <summary>A tab inside the bottom bar, an item of the side menu.</summary>
+        public static float TabCorner => Sf(SoftCorners ? 14 : 10);
 
         /// <summary>The bottom bar, like a phone app's tab bar.</summary>
-        public static float BarCorner => Sf(SoftCorners ? 14 : 8);
+        public static float BarCorner => Sf(SoftCorners ? 20 : 16);
 
-        /// <summary>The site's hard shadow, straight down and to the right (global.css .card, .pill-on).</summary>
-        public static readonly Color ShadowColor = Color.FromArgb(128, 0, 0, 0);
+        /// <summary>A whole pill of any height (<see cref="Round"/> stops at half the box).</summary>
+        public const float PillCorner = 9999f;
 
-        /// <summary>Shadow offset of cards and of the dock.</summary>
+        /// <summary>
+        /// The room every card keeps free at its right and bottom (where the hard shadow was): the cards' places and sizes are
+        /// the same as before, and the soft shadow starts in it (<see cref="CardGround"/>).
+        /// </summary>
         public static int CardShadow => S(5);
 
-        /// <summary>Shadow offset of the lime button.</summary>
+        /// <summary>The same for a button: free room at its right and bottom, so rows keep their heights.</summary>
         public static int ButtonShadow => S(3);
 
-        /// <summary>The hard shadow of a box: the same box, moved down and to the right.</summary>
-        public static void Shadow(Graphics g, RectangleF box, int offset)
+        /// <summary>A soft shadow under something that floats (a picture, a bar); <paramref name="offset"/> is how far it falls.</summary>
+        public static void Shadow(Graphics g, RectangleF box, int offset) => Shadow(g, box, offset, Corner);
+
+        public static void Shadow(Graphics g, RectangleF box, int offset, float radius)
         {
-            if (!Shadows) return;
-            using (var b = new SolidBrush(ShadowColor)) g.FillRectangle(b, box.Left + offset, box.Top + offset, box.Width, box.Height);
+            if (!Shadows || offset <= 0) return;
+            for (var i = 3; i >= 1; i--)
+            {
+                var grow = offset * (i - 2) * 0.25f;
+                using (var path = Round(new RectangleF(box.Left - grow, box.Top + offset - grow, box.Width + grow * 2, box.Height + grow * 2), radius + grow))
+                using (var b = new SolidBrush(Color.FromArgb(56, 0, 0, 0)))
+                    g.FillPath(b, path);
+            }
         }
 
         public static GraphicsPath Round(RectangleF r, float radius)
         {
-            var d = Math.Max(1f, Math.Min(radius * 2, Math.Min(r.Width, r.Height)));
+            var d = Math.Max(0.1f, Math.Min(radius * 2, Math.Min(r.Width, r.Height)));
             var path = new GraphicsPath();
             path.AddArc(r.Left, r.Top, d, d, 180, 90);
             path.AddArc(r.Right - d, r.Top, d, d, 270, 90);
@@ -270,6 +521,36 @@ namespace ForzaPaddock.App.Ui
             path.AddArc(r.Left, r.Bottom - d, d, d, 90, 90);
             path.CloseFigure();
             return path;
+        }
+
+        /// <summary>
+        /// A picture with its corners cut round once, when it is made: cutting it at every paint (a brush of the picture, half a
+        /// pixel off) took several times longer than laying the cut one down (<see cref="Copy"/>).
+        /// </summary>
+        public static Bitmap Rounded(Bitmap picture, RectangleF frame, float radius)
+        {
+            var cut = new Bitmap(picture.Width, picture.Height, System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
+            cut.SetResolution(picture.HorizontalResolution, picture.VerticalResolution);
+            using (var g = Graphics.FromImage(cut))
+            using (var b = new TextureBrush(picture))
+            using (var path = Round(frame, radius))
+            {
+                Smooth(g);
+                g.FillPath(b, path);
+            }
+            return cut;
+        }
+
+        /// <summary>Lays a picture down pixel for pixel, whatever the state of the drawing.</summary>
+        public static void Copy(Graphics g, Bitmap picture, int x, int y)
+        {
+            var mode = g.InterpolationMode;
+            g.InterpolationMode = InterpolationMode.NearestNeighbor;
+            var offset = g.PixelOffsetMode;
+            g.PixelOffsetMode = PixelOffsetMode.Half;
+            g.DrawImage(picture, new Rectangle(x, y, picture.Width, picture.Height), 0, 0, picture.Width, picture.Height, GraphicsUnit.Pixel);
+            g.PixelOffsetMode = offset;
+            g.InterpolationMode = mode;
         }
 
         public static void Smooth(Graphics g)
@@ -287,6 +568,53 @@ namespace ForzaPaddock.App.Ui
                 if (border.HasValue)
                     using (var p = new Pen(border.Value, Math.Max(1f, K))) g.DrawPath(p, path);
             }
+        }
+
+        /// <summary>The outline alone.</summary>
+        public static void Line(Graphics g, RectangleF r, float radius, Color colour, float width = 1f)
+        {
+            using (var path = Round(r, radius))
+            using (var p = new Pen(colour, Math.Max(1f, width * K)))
+                g.DrawPath(p, path);
+        }
+
+        /// <summary>The ring of what the keyboard is on, around <paramref name="r"/>: the accent's, or the ink on the sand.</summary>
+        public static void FocusRing(Graphics g, RectangleF r, float radius, Color back) =>
+            Line(g, r, radius, OnPage(back) ? PageAccent : AccentText, 2f);
+
+        /// <summary>
+        /// A row of dots from left to right, lit up to <paramref name="share"/> (a progress, a slider's track), in the accent and
+        /// its second tone unless a colour is given. With the dots off (Appearance) a solid bar takes their place.
+        /// </summary>
+        public static void DotTrack(Graphics g, RectangleF r, float share, Color? lit = null, Color? unlit = null)
+        {
+            share = Math.Max(0f, Math.Min(1f, share));
+            var off = unlit ?? Unlit;
+            var middle = r.Top + r.Height / 2f;
+            if (!Dots)
+            {
+                var bar = new RectangleF(r.Left, middle - Sf(2), r.Width, Sf(4));
+                Fill(g, bar, Sf(2), off);
+                if (share <= 0) return;
+                var done = new RectangleF(bar.Left, bar.Top, Math.Max(Sf(4), bar.Width * share), bar.Height);
+                if (lit.HasValue) Fill(g, done, Sf(2), lit.Value);
+                else FillAccent(g, done, Sf(2));
+                return;
+            }
+            var step = Sf(8);
+            var d = Sf(3.4f);
+            var n = (int)Math.Floor((r.Width - d) / step) + 1;
+            if (n < 1) return;
+            // Edge to edge: the last dot ends where the track does.
+            if (n > 1) step = (r.Width - d) / (n - 1);
+            var on = share <= 0 ? 0 : Math.Max(1, (int)Math.Round(share * n));
+            using (var bright = new SolidBrush(lit ?? Accent))
+            using (var dim = new SolidBrush(off))
+                for (var i = 0; i < n; i++)
+                {
+                    if (i < on && !lit.HasValue && TwoTone) bright.Color = Mix(Accent, Accent2, n == 1 ? 0 : i / (n - 1f));
+                    g.FillEllipse(i < on ? bright : dim, r.Left + i * step, middle - d / 2f, d, d);
+                }
         }
 
         /// <summary>The site's class colours (src/lib/ui.ts).</summary>
@@ -335,9 +663,12 @@ namespace ForzaPaddock.App.Ui
         {
             try
             {
-                var on = 1;
+                // On the sand: a light bar, with dark buttons and a dark name. A dialog, black on any ground, keeps its own.
+                var light = LightGround && OnPage(form.BackColor);
+                var on = light ? 0 : 1;
                 DwmSetWindowAttribute(form.Handle, 20, ref on, sizeof(int));
-                var caption = Bg.R | (Bg.G << 8) | (Bg.B << 16);
+                var back = form.BackColor;
+                var caption = back.R | (back.G << 8) | (back.B << 16);
                 DwmSetWindowAttribute(form.Handle, 35, ref caption, sizeof(int));
             }
             catch (DllNotFoundException)
@@ -346,7 +677,21 @@ namespace ForzaPaddock.App.Ui
             }
         }
 
-        /// <summary>Dark scroll bars on a scrolling control (Windows 10 1809+).</summary>
+        /// <summary>Round corners, and Windows' own shadow, on a small window without a frame (a note, a menu; Windows 11 only).</summary>
+        public static void RoundWindow(IntPtr handle)
+        {
+            try
+            {
+                var small = 3;
+                DwmSetWindowAttribute(handle, 33, ref small, sizeof(int));
+            }
+            catch (DllNotFoundException)
+            {
+                // Older Windows: square.
+            }
+        }
+
+        /// <summary>Dark scroll bars on a scrolling control (Windows 10 1809+). A page's is covered by the app's own (<see cref="SlimScroll"/>).</summary>
         public static void DarkScroll(Control control)
         {
             void Apply()

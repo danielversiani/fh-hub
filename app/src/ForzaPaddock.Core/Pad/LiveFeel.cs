@@ -36,7 +36,7 @@ namespace ForzaPaddock.Core.Pad
     [DataContract]
     public sealed class FeelSetting
     {
-        public FeelSetting(bool on, float strength, float hz = 0f, float hzTop = 0f, float slipStart = 0f, float slipFull = 0f, float pedal = 0f, float slipStartRear = 0f, float strengthStart = 0f)
+        public FeelSetting(bool on, float strength, float hz = 0f, float hzTop = 0f, float slipStart = 0f, float slipFull = 0f, float pedal = 0f, float slipStartRear = 0f, float strengthStart = 0f, float? sens = null)
         {
             this.on = on;
             this.strength = strength;
@@ -47,6 +47,7 @@ namespace ForzaPaddock.Core.Pad
             this.pedal = pedal;
             this.slipStartRear = slipStartRear;
             this.strengthStart = strengthStart;
+            this.sens = sens;
         }
 
         [DataMember(Order = 1)] public bool on;
@@ -69,6 +70,13 @@ namespace ForzaPaddock.Core.Pad
         /// so it leaves this at 0, which is never written; 0 in a file means "not set".
         /// </summary>
         [DataMember(Order = 9, EmitDefaultValue = false)] public float strengthStart;
+        /// <summary>
+        /// The Xbox's four slip effects (ADR-0039 proposal): how early the weak warning comes before "perdeu", 0–1 (the
+        /// page shows 0–100; 0 = only when lost; see <see cref="SlipScale"/>). Null means never set: a file from before
+        /// it, which <see cref="XboxFeel.Clean"/> moves once to the default, and every other effect and the DualSense,
+        /// which never write it.
+        /// </summary>
+        [DataMember(Order = 10, EmitDefaultValue = false)] public float? sens;
 
         /// <summary>The strength when on, 0 when off.</summary>
         public float Use => on ? Math.Max(0f, Math.Min(1f, strength)) : 0f;

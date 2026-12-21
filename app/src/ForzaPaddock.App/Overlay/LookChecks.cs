@@ -19,15 +19,15 @@ namespace ForzaPaddock.App.Overlay
     /// A windowless check of the boxes' looks (2026-12-15), from <c>--preview-pads &lt;folder&gt; looks</c>: never a window,
     /// so safe with the game open. Every standard box of the default and HUD presets at a 2560 × 1440 screen's sizes, in the
     /// app's own look and in a few of the player's (typefaces, text colours, hard and soft shadows, gradients, a box with its
-    /// own look), over a dark and a bright sky (looks-&lt;name&gt;.png, looks-&lt;name&gt;-bright.png); that a typeface the PC does
+    /// own look; since 2026-12-19 the cards too), over a dark and a bright sky (looks-&lt;name&gt;.png, looks-&lt;name&gt;-bright.png); that a typeface the PC does
     /// not have draws exactly the app's own look; and what a paint of each box costs in each look (looks-timing.txt). Also
     /// the Minimal drift box fading out after a drift in four looks (drift-fade.png) and what a whole fade costs.
     /// </summary>
-    internal static class LookChecks
+    internal static partial class LookChecks
     {
         private static readonly Size Screen = new Size(2560, 1440);
 
-        private static BoxStyle Look(Action<BoxStyle>? change = null)
+        internal static BoxStyle Look(Action<BoxStyle>? change = null)
         {
             var style = BoxStyle.Standard();
             change?.Invoke(style);
@@ -91,6 +91,25 @@ namespace ForzaPaddock.App.Overlay
                     l.colour = "#FF401810";
                 });
             })),
+            // The cards (2026-12-19): every box as a card, a see-through card, and one box kept classic among the cards.
+            ("cards", () => Look(s => s.look = nameof(BoxLookStyle.Cards))),
+            ("cards-seethrough", () => Look(s =>
+            {
+                s.look = nameof(BoxLookStyle.Cards);
+                s.opacity = 0.3f;
+            })),
+            // The dot matrix chosen for every box (2026-12-19): the numbers in dots, the words and the small figures not.
+            ("dots", () => Look(s => s.font = BoxFonts.Dots)),
+            ("cards-dots", () => Look(s =>
+            {
+                s.look = nameof(BoxLookStyle.Cards);
+                s.font = BoxFonts.Dots;
+            })),
+            ("cards-own-times-classic", () => Look(s =>
+            {
+                s.look = nameof(BoxLookStyle.Cards);
+                s.SetLook(BoxKind.Times, l => l.look = nameof(BoxLookStyle.Classic));
+            })),
         };
 
         public static void Run(string folder)
@@ -153,6 +172,94 @@ namespace ForzaPaddock.App.Overlay
                 BoxPainter.Options = saved;
             }
             File.WriteAllText(Path.Combine(folder, "looks-timing.txt"), timing.ToString());
+        }
+
+        /// <summary>
+        /// <c>--preview-pads &lt;folder&gt; cards [kinds]</c> (2026-12-19): each box as a card, in Portuguese and in English, at
+        /// the demo's size at 100%, at that times 0.62 and 1.5, at its own place's size at 1440p, tall and wide, over a dark and a
+        /// bright scene (card-&lt;kind&gt;-pt.png, -en.png); with the dot matrix chosen in the last row. Never a window.
+        /// </summary>
+        public static void Cards(string folder, string[] kinds)
+        {
+            Directory.CreateDirectory(folder);
+            // The race HUD in the moments the sample has not (2026-12-19, HudLookChecks.cs).
+            if (kinds.Contains("HudStates"))
+            {
+                HudLookChecks.Run(folder);
+                return;
+            }
+            var demo = new Dictionary<BoxKind, Size>
+            {
+                [BoxKind.Laps] = new Size(150, 118), [BoxKind.Position] = new Size(130, 118), [BoxKind.Times] = new Size(210, 118),
+                [BoxKind.HudStrip] = new Size(514, 118), [BoxKind.Races] = new Size(380, 470), [BoxKind.Car] = new Size(380, 120),
+                [BoxKind.Tunes] = new Size(560, 246), [BoxKind.CarNotes] = new Size(420, 240), [BoxKind.Radar] = new Size(250, 300),
+                [BoxKind.Tyres] = new Size(330, 300), [BoxKind.Slip] = new Size(340, 300), [BoxKind.Compass] = new Size(340, 66),
+                [BoxKind.Inputs] = new Size(420, 130), [BoxKind.Drift] = new Size(440, 150), [BoxKind.GForce] = new Size(260, 260),
+                [BoxKind.Suspension] = new Size(280, 240),
+            };
+            var savedOptions = BoxPainter.Options;
+            var language = T.Portuguese;
+            try
+            {
+                BoxPainter.Options = new BoxOptions();
+                foreach (var portuguese in new[] { true, false })
+                {
+                    T.Use(portuguese ? "pt" : "en");
+                    var frame = OverlayManager.SampleFrame();
+                    frame.Screen = OverlayManager.SampleScreen(null);
+                    frame.Races = Screens.RacesWatch.Sample(RouteMatcher.Load(WebView2Host.Text("ForzaPaddock.routes.json")).Routes, BoxPainter.Options);
+                    foreach (var pair in demo)
+                    {
+                        if (kinds.Length > 0 && !kinds.Contains(pair.Key.ToString())) continue;
+                        CardSheet(Path.Combine(folder, "card-" + pair.Key + (portuguese ? "-pt" : "-en") + ".png"), pair.Key, pair.Value, frame);
+                    }
+                    // The car's cards in every state they can be in (CarCardChecks.cs).
+                    CarCardChecks.Run(folder, kinds, frame, portuguese ? "-pt" : "-en");
+                }
+                T.Use("pt");
+                // The races' formats, states and options (LookChecks.Races.cs).
+                if (kinds.Contains(nameof(BoxKind.Races))) RacesStates(folder);
+            }
+            finally
+            {
+                T.Use(language ? "pt" : "en");
+                BoxPainter.Options = savedOptions;
+            }
+        }
+
+        private static void CardSheet(string file, BoxKind kind, Size demo, Frame frame)
+        {
+            Size Times(float k) => new Size((int)(demo.Width * k), (int)(demo.Height * k));
+            var sizes = new[] { demo, At(Preset.Placement(kind)).Size, Times(1.5f), Times(0.62f), new Size(demo.Width * 3 / 4, demo.Height * 3 / 2), new Size(demo.Width * 3 / 2, demo.Height * 3 / 4) };
+            const int gap = 20;
+            var height = sizes.Max(s => s.Height) + gap * 2;
+            var styles = new[]
+            {
+                Look(s => { s.look = nameof(BoxLookStyle.Cards); s.opacity = 1f; }),
+                Look(s => { s.look = nameof(BoxLookStyle.Cards); s.opacity = 0.35f; }),
+                Look(s => { s.look = nameof(BoxLookStyle.Cards); s.opacity = 1f; s.font = BoxFonts.Dots; }),
+                // The title at 60% of its size (2026-12-21, the owner: the titles too big), as a card and in the classic look.
+                Look(s => { s.look = nameof(BoxLookStyle.Cards); s.opacity = 1f; s.SetTitleSize(kind, 0.6f); }),
+                Look(s => { s.look = nameof(BoxLookStyle.Classic); s.opacity = 1f; s.SetTitleSize(kind, 0.6f); }),
+            };
+            using (var all = new Bitmap(sizes.Sum(s => s.Width + gap) + gap, height * styles.Length, PixelFormat.Format32bppArgb))
+            {
+                using (var g = Graphics.FromImage(all))
+                    for (var row = 0; row < styles.Length; row++)
+                    {
+                        var area = new Rectangle(0, row * height, all.Width, height);
+                        if (row == 1) DeltaBarPainter.Scene(g, area, night: false);
+                        else
+                            using (var sky = new LinearGradientBrush(area, Color.FromArgb(70, 95, 120), Color.FromArgb(40, 45, 40), 90f)) g.FillRectangle(sky, area);
+                        var x = gap;
+                        foreach (var size in sizes)
+                        {
+                            using (var box = Box(kind, size, frame, styles[row])) g.DrawImage(box, x, area.Top + gap, size.Width, size.Height);
+                            x += size.Width + gap;
+                        }
+                    }
+                all.Save(file, ImageFormat.Png);
+            }
         }
 
         private static Rectangle At(BoxPlacement b) => new Rectangle((int)(b.X * Screen.Width), (int)(b.Y * Screen.Height), (int)(b.Width * Screen.Width), (int)(b.Height * Screen.Height));
@@ -258,7 +365,7 @@ namespace ForzaPaddock.App.Overlay
             }
         }
 
-        private static Bitmap Box(BoxKind kind, Size size, Frame frame, BoxStyle style)
+        internal static Bitmap Box(BoxKind kind, Size size, Frame frame, BoxStyle style)
         {
             var box = new Bitmap(size.Width, size.Height, PixelFormat.Format32bppArgb);
             using (var g = Graphics.FromImage(box))
@@ -270,7 +377,7 @@ namespace ForzaPaddock.App.Overlay
             return box;
         }
 
-        private static double Time(BoxKind kind, Size size, Frame frame, BoxStyle style)
+        internal static double Time(BoxKind kind, Size size, Frame frame, BoxStyle style)
         {
             using (var box = new Bitmap(size.Width, size.Height, PixelFormat.Format32bppPArgb))
             using (var g = Graphics.FromImage(box))

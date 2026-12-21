@@ -157,7 +157,7 @@ namespace ForzaPaddock.Core.Delta
             var source = gap?.Source;
             if (gap == null || source == null || source.Samples.Count < 2) return None;
 
-            var dGhost = source.DistanceAtTime(s.LapTime);
+            var along = AlongPath(gap, s.LapTime, out var dGhost);
             source.PositionAt(dGhost, out var gx, out var gz);
             var r = new GhostRadarReading
             {
@@ -166,7 +166,7 @@ namespace ForzaPaddock.Core.Delta
                 Chosen = s.Chosen.Length > 0,
                 IsLap = gap.IsLap,
                 Gap = gap.Delta,
-                Ahead = source.MetresAt(dGhost) - source.MetresAt(gap.At),
+                Ahead = along,
                 Finished = s.LapTime > source.Time,
             };
             Local(s, gx, gz, out r.Right, out r.Forward);
@@ -194,6 +194,19 @@ namespace ForzaPaddock.Core.Delta
             r.PathRight = right.ToArray();
             r.PathForward = ahead.ToArray();
             return r;
+        }
+
+        /// <summary>
+        /// Metres along the reference's own path from the player's place on it to the ghost's (positive: the ghost is ahead):
+        /// the ghost is where the reference was when its clock read <paramref name="lapTime"/>. The one rule for every ghost
+        /// radar, the close one and the light speedometers' (the owner, 2026-12-21: "Tem que ser mais preciso").
+        /// </summary>
+        /// <param name="at">The ghost's place as the reference counts it (its distance), for <see cref="LapReference.PositionAt"/>.</param>
+        public static float AlongPath(RefGap gap, float lapTime, out float at)
+        {
+            var source = gap.Source!;
+            at = source.DistanceAtTime(lapTime);
+            return source.MetresAt(at) - source.MetresAt(gap.At);
         }
 
         /// <summary>

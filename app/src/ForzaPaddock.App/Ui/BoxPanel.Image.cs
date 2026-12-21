@@ -64,7 +64,7 @@ namespace ForzaPaddock.App.Ui
                 // A picture just picked is one to see: the box goes on screen (the agent's suggestion), the preset marked changed.
                 if (_app.Setup.Find(_kind) == null) _app.SetBox(_kind, true);
                 ShowPicture(options);
-                SayPicture(T.Get("images.added"), Theme.Ok);
+                SayPicture(T.Get("images.added"), Theme.Accent);
             }), TaskScheduler.Default);
         }
 

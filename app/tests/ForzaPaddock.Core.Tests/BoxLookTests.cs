@@ -251,6 +251,117 @@ public sealed class BoxLookTests
     }
 
     [Fact]
+    public void ABoxsTextSizeIsItsOwnKeptInItsRangeAndStep()
+    {
+        // The owner, 2026-12-20: "controlar o tamanho das letras ali na hora de editar o layout".
+        var style = BoxStyle.Standard();
+        Assert.Equal(1f, style.TextSizeOf(BoxKind.Radar));
+        Assert.Equal(1f, style.ForBox(BoxKind.Radar).TextScale);
+        style.SetTextSize(BoxKind.Radar, 1.3f);
+        Assert.Equal(1.3f, style.TextSizeOf(BoxKind.Radar), 3);
+        Assert.Equal(1.3f, style.ForBox(BoxKind.Radar).TextScale, 3);
+        // Only that box: the others and the shared style keep the app's own size.
+        Assert.Equal(1f, style.ForBox(BoxKind.Times).TextScale);
+        Assert.Equal(1f, style.TextScale);
+        // A copy made for one box and asked for another does not carry the first one's size.
+        Assert.Equal(1f, style.ForBox(BoxKind.Radar).ForBox(BoxKind.Times).TextScale);
+
+        style.SetTextSize(BoxKind.Times, 5f);
+        Assert.Equal(BoxStyle.MaxTextSize, style.TextSizeOf(BoxKind.Times), 3);
+        style.SetTextSize(BoxKind.Times, 0.1f);
+        Assert.Equal(BoxStyle.MinTextSize, style.TextSizeOf(BoxKind.Times), 3);
+        style.SetTextSize(BoxKind.Times, 1.14f);
+        Assert.Equal(1.1f, style.TextSizeOf(BoxKind.Times), 3);
+        style.SetTextSize(BoxKind.Times, float.NaN);
+        Assert.Null(style.LookOf(BoxKind.Times));
+        // Back to 100%: nothing left behind.
+        style.SetTextSize(BoxKind.Radar, 1f);
+        Assert.Null(style.ownLook);
+    }
+
+    [Fact]
+    public void TheTextSizeStepsWithinItsRange()
+    {
+        Assert.Equal(1.1f, BoxStyle.NextTextSize(1f, 1), 3);
+        Assert.Equal(0.9f, BoxStyle.NextTextSize(1f, -1), 3);
+        Assert.Equal(1f, BoxStyle.NextTextSize(1.5f, 0), 3);
+        Assert.Equal(BoxStyle.MaxTextSize, BoxStyle.NextTextSize(BoxStyle.MaxTextSize, 1), 3);
+        Assert.Equal(BoxStyle.MinTextSize, BoxStyle.NextTextSize(BoxStyle.MinTextSize, -1), 3);
+        // Twelve steps up from the smallest reach the biggest, one at a time.
+        var size = BoxStyle.MinTextSize;
+        for (var i = 0; i < 12; i++) size = BoxStyle.NextTextSize(size, 1);
+        Assert.Equal(BoxStyle.MaxTextSize, size, 3);
+    }
+
+    [Fact]
+    public void TheTitleSizeIsItsOwnAndComesBackFromItsFile()
+    {
+        // The owner, 2026-12-21: the titles too big while the text inside was right.
+        Assert.Equal(0.9f, BoxStyle.NextTitleSize(1f, -1), 3);
+        Assert.Equal(BoxStyle.MinTitleSize, BoxStyle.NextTitleSize(BoxStyle.MinTitleSize, -1), 3);
+        Assert.Equal(BoxStyle.MaxTitleSize, BoxStyle.NextTitleSize(BoxStyle.MaxTitleSize, 1), 3);
+        Assert.Equal(1f, BoxStyle.NextTitleSize(0.5f, 0), 3);
+
+        var style = BoxStyle.Standard();
+        style.SetTitleSize(BoxKind.Races, 0.6f);
+        Assert.Equal(0.6f, style.ForBox(BoxKind.Races).TitleScale, 3);
+        // The text keeps its own size, and another box is not touched.
+        Assert.Equal(1f, style.ForBox(BoxKind.Races).TextScale, 3);
+        Assert.Equal(1f, style.ForBox(BoxKind.Radar).TitleScale, 3);
+
+        var read = Json.Read<BoxStyle>(Json.Write(style))!;
+        read.Clean();
+        Assert.Equal(0.6f, read.TitleSizeOf(BoxKind.Races), 3);
+        // A broken size in a file is clamped to the range; 100% is kept as none.
+        read.SetTitleSize(BoxKind.Races, 9f);
+        read.Clean();
+        Assert.Equal(BoxStyle.MaxTitleSize, read.TitleSizeOf(BoxKind.Races), 3);
+        read.SetTitleSize(BoxKind.Races, 1f);
+        read.Clean();
+        Assert.Null(read.LookOf(BoxKind.Races));
+    }
+
+    [Fact]
+    public void ATextSizeComesBackFromItsFileAndAPreset()
+    {
+        var style = BoxStyle.Standard();
+        style.SetTextSize(BoxKind.Radar, 1.4f);
+        var read = Json.Read<BoxStyle>(Json.Write(style))!;
+        read.Clean();
+        Assert.Equal(1.4f, read.TextSizeOf(BoxKind.Radar), 3);
+        // A broken size in a file is clamped to the range.
+        var broken = Json.Read<BoxStyle>("{\"ownLook\":[{\"box\":\"Times\",\"textSize\":9}]}")!;
+        broken.Clean();
+        Assert.Equal(BoxStyle.MaxTextSize, broken.TextSizeOf(BoxKind.Times), 3);
+
+        // The preset's snapshot keeps it, a change marks the preset changed, and putting it on screen brings it back.
+        var saved = Preset.Default("Corrida");
+        saved.Looks = Looks(s => s.SetTextSize(BoxKind.Radar, 1.4f));
+        Assert.Equal(1.4f, saved.Looks.Boxes!.TextSizeOf(BoxKind.Radar), 3);
+        var boxes = PresetSnapshot.CopyBoxes(saved.Boxes);
+        var live = saved.Looks.Copy();
+        Assert.False(PresetSnapshot.Modified(saved, boxes, live));
+        live.Boxes!.SetTextSize(BoxKind.Radar, 1.5f);
+        Assert.True(PresetSnapshot.Modified(saved, boxes, live));
+        var onScreen = BoxStyle.Standard();
+        saved.Looks.ApplyTo(new Delta.DeltaBarDesign(), new Delta.GhostRadarDesign(), onScreen, new BoxOptions());
+        Assert.Equal(1.4f, onScreen.ForBox(BoxKind.Radar).TextScale, 3);
+    }
+
+    [Fact]
+    public void TheDeltaBarsTextSizeIsNeverWrittenWithItsDesign()
+    {
+        var design = new Delta.DeltaBarDesign { TextScale = 1.3f };
+        Assert.Equal(1.3f, design.TextScale, 3);
+        Assert.Equal(1f, design.Copy().TextScale);
+        Assert.Equal(Json.Write(new Delta.DeltaBarDesign()), Json.Write(design));
+        design.TextScale = 9f;
+        Assert.Equal(BoxStyle.MaxTextSize, design.TextScale, 3);
+        design.TextScale = 1f;
+        Assert.Equal(1f, design.TextScale);
+    }
+
+    [Fact]
     public void PuttingASnapshotOnScreenBringsTheLooksBack()
     {
         var looks = Looks(s =>

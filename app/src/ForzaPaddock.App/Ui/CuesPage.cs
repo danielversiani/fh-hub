@@ -319,7 +319,7 @@ namespace ForzaPaddock.App.Ui
                 (_store.Cues.own ??= new List<OwnSound>()).Add(sound);
                 _store.Save();
                 ShowOwn();
-                Say(_ownMessage, cut ? T.Format("training.own.cut", TrainingStore.MaxOwnSeconds.ToString("0", T.Culture)) : T.Get("training.own.added"), Theme.Ok);
+                Say(_ownMessage, cut ? T.Format("training.own.cut", TrainingStore.MaxOwnSeconds.ToString("0", T.Culture)) : T.Get("training.own.added"), Theme.Accent);
                 _store.Play(sound);
             }), TaskScheduler.Default);
         }
@@ -368,7 +368,7 @@ namespace ForzaPaddock.App.Ui
             _voiceStat.ValueColor = voice != null || _voices.Count == 0 ? Theme.Text : Theme.Bad;
             var playing = output.Running && output.Mixer.Playing;
             _soundStat.Value = playing ? T.Get("training.state.playing") : output.Running ? T.Get("training.state.open") : T.Get("training.state.closed");
-            _soundStat.ValueColor = playing ? Theme.Ok : Theme.Text;
+            _soundStat.ValueColor = playing ? Theme.Accent : Theme.Text;
             var message = output.Error.Length > 0 ? T.Format("training.output.error", output.Error)
                 : output.FellBack ? T.Format("training.output.fellBack", cues.outputName.Length > 0 ? cues.outputName : "?")
                 : "";

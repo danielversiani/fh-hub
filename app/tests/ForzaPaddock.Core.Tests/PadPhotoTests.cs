@@ -9,8 +9,11 @@ public class PadPhotoTests
     [Fact]
     public void ThePhotoLookComesLastSoStoredLooksKeepTheirMeaning()
     {
-        Assert.Equal(new[] { "Auto", "DualSense", "Xbox", "Minimal", "DualSensePhoto" }, Enum.GetNames(typeof(PadLook)));
+        Assert.Equal(new[] { "Auto", "DualSense", "Xbox", "Minimal", "DualSensePhoto", "XboxPhotoBlack", "XboxPhotoWhite" }, Enum.GetNames(typeof(PadLook)));
         Assert.Equal(4, (int)PadLook.DualSensePhoto);
+        // The photo Xbox looks (2026-12-15) after it, for the same reason.
+        Assert.Equal(5, (int)PadLook.XboxPhotoBlack);
+        Assert.Equal(6, (int)PadLook.XboxPhotoWhite);
 
         var chosen = new BoxOptions { padLook = nameof(PadLook.DualSensePhoto), ghostPadLook = nameof(PadLook.DualSense) };
         var back = Json.Read<BoxOptions>(Json.Write(chosen))!;
@@ -26,8 +29,9 @@ public class PadPhotoTests
     {
         var o = new BoxOptions();
         Assert.Equal(PadLook.DualSensePhoto, o.ResolvePadLook(PadFamily.DualSense));
-        Assert.Equal(PadLook.Xbox, o.ResolvePadLook(PadFamily.Xbox));
-        Assert.Equal(PadLook.Xbox, o.ResolvePadLook(PadFamily.Unknown));
+        // Since 2026-12-15 the black photo Xbox where it picked the Xbox drawing.
+        Assert.Equal(PadLook.XboxPhotoBlack, o.ResolvePadLook(PadFamily.Xbox));
+        Assert.Equal(PadLook.XboxPhotoBlack, o.ResolvePadLook(PadFamily.Unknown));
         Assert.Equal(PadLook.DualSensePhoto, o.ResolveGhostPadLook(PadFamily.DualSense));
 
         // Chosen looks stay, whatever the controller: the drawn one, and the photo with an Xbox in hand.
@@ -47,13 +51,19 @@ public class PadPhotoTests
     [Fact]
     public void TheOptionsOfferEveryLookOnceWithThePhotoFirstOfTheDualSenses()
     {
-        Assert.Equal(new[] { PadLook.Auto, PadLook.DualSensePhoto, PadLook.DualSense, PadLook.Xbox, PadLook.Minimal }, BoxOptions.PadLookChoices);
+        Assert.Equal(new[] { PadLook.Auto, PadLook.DualSensePhoto, PadLook.DualSense, PadLook.XboxPhotoBlack, PadLook.XboxPhotoWhite, PadLook.Xbox, PadLook.Minimal },
+                     BoxOptions.PadLookChoices);
         Assert.Equal(Enum.GetValues(typeof(PadLook)).Cast<PadLook>().OrderBy(l => l), BoxOptions.PadLookChoices.OrderBy(l => l));
         Assert.True(PadLook.DualSense.IsDualSense());
         Assert.True(PadLook.DualSensePhoto.IsDualSense());
         Assert.False(PadLook.Xbox.IsDualSense());
         Assert.False(PadLook.Auto.IsDualSense());
         Assert.False(PadLook.Minimal.IsDualSense());
+        Assert.False(PadLook.XboxPhotoBlack.IsDualSense());
+        Assert.True(PadLook.XboxPhotoBlack.IsXboxPhoto());
+        Assert.True(PadLook.XboxPhotoWhite.IsXboxPhoto());
+        Assert.False(PadLook.Xbox.IsXboxPhoto());
+        Assert.False(PadLook.Auto.IsXboxPhoto());
     }
 
     [Fact]

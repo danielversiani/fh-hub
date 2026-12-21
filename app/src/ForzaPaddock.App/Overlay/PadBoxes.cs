@@ -34,6 +34,19 @@ namespace ForzaPaddock.App.Overlay
                 || (options.PadLook == PadLook.Auto && options.PadSource == PadSourceChoice.Controller));
 
         /// <summary>
+        /// Whether a controller box can show the photo Xbox in that colour (2026-12-15) with these options: the
+        /// player's look or the ghost's is that photo, or (the black one) the player's Auto, which picks it for
+        /// anything but a DualSense and which the ghost's Auto follows. The overlay then reads its pictures ahead
+        /// (<see cref="XboxPhotoArt.Warm"/>).
+        /// </summary>
+        public static bool MayShowXboxPhoto(BoxOptions options, bool white)
+        {
+            if (!XboxPhotoArt.Shipped) return false;
+            var look = white ? PadLook.XboxPhotoWhite : PadLook.XboxPhotoBlack;
+            return options.PadLook == look || options.GhostPadLook == look || (!white && options.PadLook == PadLook.Auto);
+        }
+
+        /// <summary>
         /// Puts both boxes' values in <paramref name="into"/>: the player's controller when the hub put it in
         /// <paramref name="live"/> (its source is the controller and one is read), the game's and the ghost's
         /// values of <paramref name="live"/> when <paramref name="driving"/>, else the made-up round at

@@ -47,7 +47,7 @@ namespace ForzaPaddock.App.Ui
             _kind = kind;
             _changed = changed;
             _keep = keep;
-            add(new TextBlock(T.Get("boxpicture.title"), Theme.BodySemibold(9.5f)) { SingleLine = true });
+            add(Parts.Heading(T.Get("boxpicture.title")));
             add(new TextBlock(T.Format("boxpicture.description", ImageBoxes.MaxBytes / (1024 * 1024)), Theme.Body(9f), Theme.Muted));
             // On more lines when a GIF's line says why it shows its first frame only.
             _name = (TextBlock)add(new TextBlock("", Theme.Body(9f)));
@@ -134,7 +134,7 @@ namespace ForzaPaddock.App.Ui
                 // The copy of the picture before goes, unless another box, a preset's snapshot or a draft shows it.
                 if (before.Length > 0 && before != made) ImageArt.Release(before, _app.ImagesInUse());
                 Show();
-                Say(T.Get("boxpicture.added"), Theme.Ok);
+                Say(T.Get("boxpicture.added"), Theme.Accent);
             }), TaskScheduler.Default);
         }
 

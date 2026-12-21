@@ -142,16 +142,17 @@ namespace ForzaPaddock.App.Ui
             }
         }
 
+        protected override void OnPaintBackground(PaintEventArgs e) => CardGround.Paint(e.Graphics, this);
+
         protected override void OnPaint(PaintEventArgs e)
         {
             var g = e.Graphics;
             Theme.Smooth(g);
-            using (var b = new SolidBrush(Theme.Surface2)) g.FillRectangle(b, ClientRectangle);
-            using (var p = new Pen(_waiting || Focused ? Theme.Accent : Theme.Border)) g.DrawRectangle(p, 0, 0, Width - 1, Height - 1);
+            Theme.Fill(g, new RectangleF(0.5f, 0.5f, Width - 1f, Height - 1f), Theme.FieldCorner, Theme.Well, _waiting || Focused ? Theme.AccentText : Theme.BorderStrong);
             var described = Describe(_value);
             var text = _waiting ? T.Get("padkey.press") : described.Length > 0 ? described : T.Get("hotkey.none");
-            var colour = _waiting ? Theme.Accent : described.Length > 0 ? Theme.Text : Theme.Muted;
-            TextRenderer.DrawText(g, text, Theme.Body(9.5f), new Rectangle(Theme.S(10), 0, Width - Theme.S(20), Height), colour,
+            var colour = _waiting ? Theme.AccentText : described.Length > 0 ? Theme.Text : Theme.Muted;
+            TextRenderer.DrawText(g, text, Theme.Body(9.5f), new Rectangle(Theme.S(12), 0, Width - Theme.S(24), Height), colour,
                                   TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
         }
     }

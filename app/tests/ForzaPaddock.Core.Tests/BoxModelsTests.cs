@@ -369,7 +369,9 @@ public class DeltaModelTests
             var full = d.Height;
             Assert.True(full > 40f, model.ToString());
             d.top = "None";
-            Assert.True(d.Height < full, model.ToString());
+            // A card shows one reference, the upper one or the session best: its shape does not follow which.
+            if (DeltaBarDesign.IsCardModel(model)) Assert.Equal(full, d.Height);
+            else Assert.True(d.Height < full, model.ToString());
             d.showNames = false;
             d.showEstimate = false;
             Assert.True(d.Height > 20f, model.ToString());

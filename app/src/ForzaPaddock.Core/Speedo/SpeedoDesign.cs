@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Runtime.Serialization;
 using ForzaPaddock.Core.Presets;
+using ForzaPaddock.Core.Speedo.Light;
 
 namespace ForzaPaddock.Core.Speedo
 {
@@ -33,6 +34,24 @@ namespace ForzaPaddock.Core.Speedo
         /// lights on its brow, two small displays in its wings, and paddle shifters on the sides.
         /// </summary>
         Panel,
+        /// <summary>
+        /// A wide, low dash in the language of the cards (the owner, 2026-12-19, on the demo: "eu prefiro o tacômetro pra
+        /// cima, em baixo da shiftlight, e usando barrinhas em vez de bolinhas, mas dá pra ter as duas coisas como opção"):
+        /// the shift lights on top, the RPM as a row of bars (or dots) right under them, then the gear big in the middle,
+        /// the speed on the left and the RPM with the learned shift point on the right.
+        /// </summary>
+        Wide,
+        /// <summary>
+        /// The small card of the same demo (the owner, 2026-12-19: everything in it goes into the app), taller than wide: the
+        /// shift lights on top, the RPM as small bars (or dots) around a big gear, the speed below on the left and the RPM in
+        /// numbers on the right.
+        /// </summary>
+        Compact,
+        /// <summary>
+        /// Made of light seen through, like a hologram over the game (the owner's round of pictures, 2026-12-20; ADR-0040):
+        /// which model and how it looks are in <see cref="SpeedoDesign.light"/>, and the other options do not apply.
+        /// </summary>
+        Light,
     }
 
     /// <summary>
@@ -75,6 +94,8 @@ namespace ForzaPaddock.Core.Speedo
         Segments,
         Blocks,
         Ticks,
+        /// <summary>A row of round dots, one per segment (the cards' meters, 2026-12-19; the owner wants bars and dots as options).</summary>
+        Dots,
     }
 
     /// <summary>The needle of a round gauge.</summary>
@@ -100,6 +121,11 @@ namespace ForzaPaddock.Core.Speedo
         Mono,
         /// <summary>Barlow Medium, the site's typeface and Legacy's (SIL Open Font License, inside the app).</summary>
         Barlow,
+        /// <summary>
+        /// Digits drawn as a 5×7 matrix of dots by the app itself (the cards' big numbers, 2026-12-19; no font file). The wide
+        /// dash and the compact card draw their big numbers with it; the other layouts fall back to the condensed face until they learn it.
+        /// </summary>
+        Dots,
     }
 
     /// <summary>The frame around the whole speedometer.</summary>
@@ -262,6 +288,9 @@ namespace ForzaPaddock.Core.Speedo
         /// <summary>The ABS light; on Legacy, the LC and ABS pieces of the ring.</summary>
         [DataMember(Order = 106)] public bool showAbs = true;
 
+        /// <summary>The model of light and its looks, on <see cref="SpeedoLayout.Light"/> only (2026-12-20); left out of the file on the others.</summary>
+        [DataMember(Order = 108, EmitDefaultValue = false)] public LightSetup? light;
+
         /// <summary>A built-in style: never saved over, only copied.</summary>
         [IgnoreDataMember] public bool BuiltIn;
 
@@ -367,6 +396,11 @@ namespace ForzaPaddock.Core.Speedo
                     case SpeedoLayout.Twin: return 0.6f;
                     case SpeedoLayout.Legacy: return LegacyFrame.Height / LegacyFrame.Width;
                     case SpeedoLayout.Panel: return PanelHeight / PanelWidth;
+                    // The demo's card: 420 × 246.
+                    case SpeedoLayout.Wide: return 0.585f;
+                    // The demo's card: 260 × 300.
+                    case SpeedoLayout.Compact: return CompactHeight / Units;
+                    case SpeedoLayout.Light: return light?.aspect ?? 0.6f;
                     default: return 1f;
                 }
             }
@@ -449,6 +483,9 @@ namespace ForzaPaddock.Core.Speedo
         public const float PanelWidth = 1820f;
         public const float PanelHeight = 376f;
 
+        /// <summary>The compact card's height, in its units (300 across): the demo's 260 × 300.</summary>
+        public const float CompactHeight = 346f;
+
         /// <summary>Where Legacy's small dials sit: their centres this far from the dial's, in parts of its radius R.</summary>
         public const float SatelliteDistance = 1.46f;
         /// <summary>A small dial's radius, in parts of R.</summary>
@@ -458,7 +495,7 @@ namespace ForzaPaddock.Core.Speedo
         public const float SatelliteBottomAngle = 157f;
 
         /// <summary>Whether the speedometer has a small dial beside it.</summary>
-        public bool HasSatellites => DialTop != SpeedoSatellite.None || DialBottom != SpeedoSatellite.None;
+        public bool HasSatellites => Layout != SpeedoLayout.Light && (DialTop != SpeedoSatellite.None || DialBottom != SpeedoSatellite.None);
 
         /// <summary>
         /// Legacy's box around its dial's centre, in parts of its radius R: the dial alone is 1.087 R each way
@@ -484,6 +521,24 @@ namespace ForzaPaddock.Core.Speedo
 
         /// <summary>Whether the layout has a scale with marks, numbers and a needle (the round ones and the Painel).</summary>
         public bool HasDial => IsRound || Layout == SpeedoLayout.Panel;
+
+        /// <summary>Whether the RPM runs along an arc, so its start and its sweep apply (the round ones and the compact card).</summary>
+        public bool HasArc => IsRound || Layout == SpeedoLayout.Compact;
+
+        /// <summary>Whether the RPM scale can carry its numbers (the ones with a dial, and the compact card inside its arc).</summary>
+        public bool HasScaleNumbers => HasDial || Layout == SpeedoLayout.Compact;
+
+        // Where the compact card's numbers have no more room (2026-12-19): the sliders end there, so no part of them does nothing.
+        /// <summary>The compact card's largest speed: the shift of its baseline to the end of the arc over it.</summary>
+        public const float CompactSpeedSizeTo = 1.4f;
+        /// <summary>The compact card's largest gear: its corners reach the marks around it.</summary>
+        public const float CompactGearSizeTo = 1.35f;
+
+        /// <summary>The largest speed that the layout draws, for the slider's end; what the design keeps is never changed.</summary>
+        public float SpeedSizeTo => Layout == SpeedoLayout.Compact ? CompactSpeedSizeTo : Layout == SpeedoLayout.Wide ? 1f : 2.5f;
+
+        /// <summary>The largest gear that the layout draws, for the slider's end.</summary>
+        public float GearSizeTo => Layout == SpeedoLayout.Compact ? CompactGearSizeTo : Layout == SpeedoLayout.Wide ? 1f : 2.5f;
 
         private static T Parse<T>(string? text, T fallback) where T : struct =>
             Enum.TryParse(text, true, out T value) && Enum.IsDefined(typeof(T), value) ? value : fallback;
@@ -542,6 +597,12 @@ namespace ForzaPaddock.Core.Speedo
             textColour = Colour(textColour, fresh.textColour);
             dimColour = Colour(dimColour, fresh.dimColour);
             accentColour = Colour(accentColour, fresh.accentColour);
+            if (Layout != SpeedoLayout.Light) light = null;
+            else
+            {
+                (light ??= new LightSetup()).Clean();
+                places?.Clear();
+            }
             CleanPlaces();
             return this;
         }
@@ -882,7 +943,43 @@ namespace ForzaPaddock.Core.Speedo
                     needleColour = "#FFFFFFFF", textColour = "#FFE6FFFB", dimColour = "#FF6FB7AE", accentColour = "#FF5EEAD4",
                     glow = 0.45f, font = "Wide", clock = "Real", showBoost = true,
                 },
+                // The cards' dash (the owner, 2026-12-19): a black rounded card, the shift lights on top, the RPM as a
+                // row of bars right under them, the gear big in the middle in dot-matrix digits, the speed on the left,
+                // the RPM and the learned shift point on the right. Bars by default; dots are the fill option.
+                new SpeedoDesign
+                {
+                    name = "Painel largo", layout = "Wide", frame = "None", plate = true, needle = "None", fill = "Segments",
+                    segments = 32, thickness = 10f, background = "#F5100F0E", frameColour = "#FF2A2724", trackColour = "#2EFFFFFF",
+                    lowColour = "#FFF2EFE9", highColour = "#FFF2EFE9", redlineColour = "#FFE23B3B", needleColour = "#FFFF4D1F",
+                    textColour = "#FFF2EFE9", dimColour = "#FFA39D95", accentColour = "#FFFF4D1F", font = "Dots", gradient = false,
+                    redlinePulse = false, glow = 0f, smoothing = 0.4f, showShiftLights = true, shiftLights = 12, shiftLightsFrom = 0f,
+                    showRpm = true, showUnit = true, showPedals = false, clock = "Off", cornerRadius = 14f,
+                },
+                // The demo's other speedometer (2026-12-19), in the same colours: a small card taller than wide, the RPM as
+                // small bars around the gear. Bars by default here too, and the shift lights over them, as the owner asked
+                // for the wide one ("em baixo da shiftlight, e usando barrinhas em vez de bolinhas").
+                new SpeedoDesign
+                {
+                    name = "Compacto", layout = "Compact", frame = "None", plate = true, needle = "None", fill = "Segments",
+                    segments = 44, thickness = 13f, startAngle = 140f, sweepAngle = 260f, ticks = false, tickNumbers = false,
+                    background = "#F5100F0E", frameColour = "#FF2A2724", trackColour = "#2EFFFFFF", lowColour = "#FFF2EFE9",
+                    highColour = "#FFF2EFE9", redlineColour = "#FFE23B3B", needleColour = "#FFFF4D1F", textColour = "#FFF2EFE9",
+                    dimColour = "#FFA39D95", accentColour = "#FFFF4D1F", font = "Dots", gradient = false, redlinePulse = false, glow = 0f,
+                    smoothing = 0.4f, showShiftLights = true, shiftLights = 12, shiftLightsFrom = 0f, showRpm = true, showUnit = true,
+                    showPedals = false, clock = "Off", cornerRadius = 14f,
+                },
             };
+            // The speedometers of light (2026-12-20), from the owner's pictures; the numbers are his.
+            list.Add(OfLight("Arco com caixa", 6, 540f / 950f));
+            list.Add(OfLight("Moldura de luz", 1, 492f / 1272f));
+            list.Add(OfLight("Barra dobrada", 2, 540f / 880f));
+            list.Add(OfLight("Monocelha", 3, 434f / 1200f));
+            list.Add(OfLight("Anel de fios", 4, 1f));
+            list.Add(OfLight("Painel holográfico", 5, 470f / 1500f));
+            // Round 4 (2026-12-21): the modern classic, the turbine with its side tab, and the open hexagon.
+            list.Add(OfLight("Clássico moderno", 7, 620f / 600f));
+            list.Add(OfLight("Turbina", 9, 620f / 720f));
+            list.Add(OfLight("Hexágono aberto", 10, 470f / 1200f));
             foreach (var d in list)
             {
                 d.Clean();
@@ -890,6 +987,12 @@ namespace ForzaPaddock.Core.Speedo
             }
             return list;
         }
+
+        private static SpeedoDesign OfLight(string name, int model, float aspect) => new SpeedoDesign
+        {
+            name = name, layout = nameof(SpeedoLayout.Light), frame = "None", plate = false, background = "#00000000", smoothing = 0.35f,
+            light = new LightSetup { model = model, aspect = aspect },
+        };
 
         /// <summary>The style with this name, or null.</summary>
         public static SpeedoDesign? Find(string? name) =>

@@ -314,7 +314,7 @@ namespace ForzaPaddock.App.Speedo
             private string PanelLook() => string.Join("|", _d.background, _d.frameColour, _d.trackColour, _d.lowColour, _d.highColour, _d.redlineColour,
                 _d.needleColour, _d.textColour, _d.dimColour, _d.accentColour, _d.font, _d.italic, _d.plate, _d.ticks, _d.tickNumbers, _d.showShiftLights,
                 _d.shiftLights, _d.lightColours, _d.lightsFromEnds, _d.showShiftArrow, _d.showRpm, _d.showSpeed, _d.showUnit, _d.showGear, _d.showTc, _d.showAbs,
-                _d.showStability, _d.showBoost, _d.showPower, _d.clock, _d.showPedals, _d.redlinePulse, _d.glow, _u.Mph, _u.Power, T.Get("speedo.panel.gear"),
+                _d.showStability, _d.showBoost, _d.showPower, _d.clock, _d.showPedals, _d.redlinePulse, _d.glow, _u.Key, T.Get("speedo.panel.gear"),
                 _d.speedSize, PlacesKey(), _d.lightShape, _d.ringChips, _d.gearChevrons);
 
             private float Halo => Math.Min(1f, _glow);
@@ -759,7 +759,7 @@ namespace ForzaPaddock.App.Speedo
                 var record = !still;
                 var rows = new List<(SpeedoPart part, (string label, string value, string unit) row)>();
                 if (_d.showBoost)
-                    rows.Add((SpeedoPart.Boost, (T.Get("speedo.dial.title.Boost"), _r.Boost.ToString("0.0", T.Culture), "psi")));
+                    rows.Add((SpeedoPart.Boost, (T.Get("speedo.dial.title.Boost"), BoostNumber(_r.Boost), _u.BoostLabel)));
                 if (_d.showPower)
                     rows.Add((SpeedoPart.Power, (T.Get("speedo.dial.title.Power"), ((int)Math.Round(SpeedoMath.PowerIn(_r.Power, _u.Power))).ToString(CultureInfo.InvariantCulture), _u.PowerLabel)));
                 var together = rows.FindAll(r => _d.PlaceOf(r.part) == null);

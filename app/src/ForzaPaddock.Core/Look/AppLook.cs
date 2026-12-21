@@ -43,6 +43,8 @@ namespace ForzaPaddock.Core.Look
             new AccentPreset("blue", "#4da3ff"),
             new AccentPreset("cyan", "#22d3ee"),
             new AccentPreset("orange", "#ff8a1f"),
+            // The cards' demo's own (the owner's pick of the look, 2026-12-19).
+            new AccentPreset("ember", "#ff4d1f"),
             new AccentPreset("red", "#ff4d5e"),
             new AccentPreset("purple", "#a78bfa"),
             new AccentPreset("pink", "#ee5c9c"),
@@ -75,6 +77,20 @@ namespace ForzaPaddock.Core.Look
         /// <summary>The side menu shows the names next to the icons (off: icons, names on hover).</summary>
         [DataMember(Order = 11)] public bool menuNames;
 
+        /// <summary>
+        /// What is behind the window's cards (the demo of 2026-12-19): one of <see cref="Grounds"/>; "" in a file from before,
+        /// taken from <see cref="blackBackground"/>. The cards stay black on any of them.
+        /// </summary>
+        [DataMember(Order = 12)] public string ground = "";
+        /// <summary>The window's big numbers and progress in dots (the cards' dot matrix); off: plain numbers and solid bars.</summary>
+        [DataMember(Order = 13)] public bool dots = true;
+
+        /// <summary>The grounds, in the order the Appearance page shows them: warm charcoal (the demo's), the site's graphite, black, sand.</summary>
+        public static readonly IReadOnlyList<string> Grounds = new[] { "warm", "graphite", "black", "sand" };
+
+        /// <summary>The ground is light: what is written on it, outside the cards, is dark.</summary>
+        public bool LightGround => ground == "sand";
+
         public const int MinTextSize = 90;
         public const int MaxTextSize = 130;
 
@@ -92,10 +108,19 @@ namespace ForzaPaddock.Core.Look
             accent = TryParse(accent, out var a) ? Hex(a) : DefaultAccent;
             accent2 = TryParse(accent2, out var b) ? Hex(b) : "";
             if (accent2 == accent) accent2 = "";
+            // A file from before the grounds: black stays black, the rest takes the cards' own ground.
+            if (!Known(ground)) ground = blackBackground ? "black" : "warm";
+            blackBackground = ground == "black";
             if (textOnAccent != "dark" && textOnAccent != "light") textOnAccent = "auto";
             textSize = Math.Max(MinTextSize, Math.Min(MaxTextSize, (int)Math.Round(textSize / 5.0) * 5));
             var known = Find(preset);
             if (known == null || known.Accent != accent || known.Accent2 != accent2) preset = MatchPreset(accent, accent2);
+        }
+
+        private static bool Known(string? name)
+        {
+            foreach (var g in Grounds) if (g == name) return true;
+            return false;
         }
 
         /// <summary>Takes a ready accent.</summary>

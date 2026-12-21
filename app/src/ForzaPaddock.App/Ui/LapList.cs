@@ -243,6 +243,18 @@ namespace ForzaPaddock.App.Ui
             }
         }
 
+        /// <summary>The card's gradient stays where it is while the laps move over it: all of the list is drawn again.</summary>
+        protected override void OnScroll(ScrollEventArgs se)
+        {
+            base.OnScroll(se);
+            Invalidate();
+        }
+
+        protected override void OnPaintBackground(PaintEventArgs e)
+        {
+            // OnPaint draws all of it.
+        }
+
         protected override void OnMouseWheel(MouseEventArgs e)
         {
             // At its top or bottom, the wheel moves the page.
@@ -250,6 +262,7 @@ namespace ForzaPaddock.App.Ui
             var end = Math.Max(0, _total - ClientSize.Height);
             if ((e.Delta > 0 && at <= 0) || (e.Delta < 0 && at >= end)) return;
             base.OnMouseWheel(e);
+            Invalidate();
             var (line, cell) = At(e.Location);
             Hover(line, cell);
         }
@@ -260,7 +273,7 @@ namespace ForzaPaddock.App.Ui
         {
             var g = e.Graphics;
             Theme.Smooth(g);
-            using (var b = new SolidBrush(BackColor)) g.FillRectangle(b, e.ClipRectangle);
+            CardGround.Paint(g, this, e.ClipRectangle);
             var first = LineAt(Math.Max(0, e.ClipRectangle.Top - AutoScrollPosition.Y));
             if (first < 0) return;
             for (var i = first; i < _lines.Count; i++)
@@ -288,7 +301,7 @@ namespace ForzaPaddock.App.Ui
             var width = TextWidth(count, Theme.Body(9f));
             TextRenderer.DrawText(g, count, Theme.Body(9f), text, Theme.Muted, OneLine | TextFormatFlags.Right);
             text.Width -= width + Theme.S(12);
-            TextRenderer.DrawText(g, LapsPage.TrackName(line.Track!), Theme.Display(13f), text, Theme.Accent, OneLine);
+            TextRenderer.DrawText(g, LapsPage.TrackName(line.Track!), Theme.Display(13f), text, Theme.AccentText, OneLine);
         }
 
         private void DrawLap(Graphics g, Line line, Rectangle r, int index)
@@ -296,15 +309,14 @@ namespace ForzaPaddock.App.Ui
             var lap = line.Lap!;
             var hover = index == _hoverLine;
             var back = hover ? Theme.Surface2 : BackColor;
-            if (hover)
-                using (var b = new SolidBrush(back)) g.FillRectangle(b, r);
+            if (hover) Theme.Fill(g, new RectangleF(r.Left, r.Top + 1f, r.Width, r.Height - 3f), Theme.Corner + Theme.Sf(3), back);
             Rule(g, r, Theme.Border);
 
             var p = Place(r);
             var over = hover ? _hoverCell : Cell.None;
             if (!_imported)
                 TextRenderer.DrawText(g, lap.favorite ? Theme.Glyph.StarFilled : Theme.Glyph.Star, Theme.Icon(11f), p.Star,
-                                      lap.favorite ? Theme.Accent : over == Cell.Star ? Theme.Text : Theme.Faint,
+                                      lap.favorite ? Theme.AccentText : over == Cell.Star ? Theme.Text : Theme.Faint,
                                       TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
             TextRenderer.DrawText(g, HomePage.LapTime((float)lap.time), Theme.Display(14f), p.Time, Theme.Text, OneLine);
             var car = LapsPage.CarOf(_app, lap);
@@ -313,8 +325,8 @@ namespace ForzaPaddock.App.Ui
             if (line.Best)
             {
                 var chip = new Rectangle(p.Best.Left, r.Top + (r.Height - Theme.S(20)) / 2, p.Best.Width, Theme.S(20));
-                Theme.Fill(g, chip, Theme.Corner, Theme.AccentSoft);
-                TextRenderer.DrawText(g, T.Get("laps.best"), Theme.BodySemibold(8f), chip, Theme.Accent,
+                Theme.Fill(g, chip, Theme.PillCorner, Theme.AccentSoft, Theme.AccentLine);
+                TextRenderer.DrawText(g, T.Get("laps.best"), Theme.BodySemibold(8f), chip, Theme.AccentText,
                                       TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
             }
             TextRenderer.DrawText(g, LapsPage.When(lap), Theme.Body(9f), p.Date, Theme.Muted, OneLine | TextFormatFlags.Right);
@@ -327,10 +339,10 @@ namespace ForzaPaddock.App.Ui
                 if (sent.Length == 0)
                     Button(g, p.Send, p.Compact ? "" : T.Get("collab.send"), Theme.Glyph.Send, over == Cell.Send, back, Theme.Text, framed: true);
                 else if (p.Compact)
-                    TextRenderer.DrawText(g, Theme.Glyph.Check, Theme.Icon(10f), p.Send, sent == "sending" ? Theme.Muted : Theme.Accent,
+                    TextRenderer.DrawText(g, Theme.Glyph.Check, Theme.Icon(10f), p.Send, sent == "sending" ? Theme.Muted : Theme.AccentText,
                                           TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
                 else
-                    TextRenderer.DrawText(g, SentText(sent), ButtonFont, p.Send, sent == "sending" ? Theme.Muted : Theme.Accent,
+                    TextRenderer.DrawText(g, SentText(sent), ButtonFont, p.Send, sent == "sending" ? Theme.Muted : Theme.AccentText,
                                           TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
             }
             if (!_imported) Button(g, p.Export, "", Theme.Glyph.Export, over == Cell.Export, back, over == Cell.Export ? Theme.Text : Theme.Muted, framed: false);
@@ -346,7 +358,7 @@ namespace ForzaPaddock.App.Ui
             if (hover)
             {
                 var box = new RectangleF(r.Left + 0.5f, r.Top + 0.5f, r.Width - 1f, r.Height - 1f);
-                Theme.Fill(g, box, Theme.Corner, Theme.Raised, Theme.Muted);
+                Theme.Fill(g, box, Theme.PillCorner, Theme.Raised, Theme.Muted);
             }
             var radius = Theme.S(8);
             var circle = new RectangleF(r.Left + r.Width / 2f - radius, r.Top + r.Height / 2f - radius, radius * 2f, radius * 2f);
@@ -364,8 +376,8 @@ namespace ForzaPaddock.App.Ui
         private static void Button(Graphics g, Rectangle r, string text, string glyph, bool hover, Color back, Color ink, bool framed)
         {
             var box = new RectangleF(r.Left + 0.5f, r.Top + 0.5f, r.Width - 1f, r.Height - 1f);
-            if (hover) Theme.Fill(g, box, Theme.Corner, Theme.Raised, Theme.Muted);
-            else if (framed) Theme.Fill(g, box, Theme.Corner, Theme.Surface2, Theme.BorderStrong);
+            if (hover) Theme.Fill(g, box, Theme.PillCorner, Theme.Raised, Theme.Muted);
+            else if (framed) Theme.Line(g, box, Theme.PillCorner, Theme.BorderStrong);
             if (text.Length == 0)
             {
                 TextRenderer.DrawText(g, glyph, Theme.Icon(10f), r, ink, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);

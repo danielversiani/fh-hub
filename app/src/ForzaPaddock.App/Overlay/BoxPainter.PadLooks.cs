@@ -48,7 +48,8 @@ namespace ForzaPaddock.App.Overlay
         /// in units of a 1000-wide controller. What never moves (shadow, body, buttons at rest, the arcs'
         /// tracks) is kept as one picture per size (<see cref="DrawKept"/>, like the speedometer's Painel); each
         /// frame draws only the triggers, bumpers, sticks and what is lit. Nested so its names stay apart from
-        /// the other boxes'. Partial: the photo DualSense (BoxPainter.PadPhoto.cs) shares its lit parts and glows.
+        /// the other boxes'. Partial: the photo DualSense (BoxPainter.PadPhoto.cs) and the photo Xbox
+        /// (BoxPainter.XboxPhoto.cs, 2026-12-15) share its lit parts and glows.
         /// </summary>
         private static partial class PadArt
         {
@@ -116,6 +117,11 @@ namespace ForzaPaddock.App.Overlay
                 /// owner's pictures; the PS button glows with no fill and the lit parts have no dark edge, like his HTML.
                 /// </summary>
                 public bool Photo;
+                /// <summary>
+                /// A white photo (the white photo Xbox, 2026-12-15): its lit parts get the drawn DualSense's thin dark
+                /// edge, so a white light still shows on the white plastic.
+                /// </summary>
+                public bool LightBody;
                 /// <summary>What is drawn: the controller, the arcs above it and the shadow under it.</summary>
                 public RectangleF Bounds;
                 public GraphicsPath Body = new GraphicsPath();
@@ -532,9 +538,10 @@ namespace ForzaPaddock.App.Overlay
                     if (part == PartBumperRight) g.MultiplyTransform(Mirror);
                     if (part >= PartBumperLeft) g.TranslateTransform(0f, sh.BumperPress);
                     // On the white DualSense a white press would melt into the body: a thin dark edge keeps the part's shape.
-                    // The photo's lit parts sit on its dark buttons, as in the owner's HTML, and its PS button only glows.
+                    // The photo's lit parts sit on its dark buttons, as in the owner's HTML, and its PS button only glows;
+                    // so does the photo Xbox's Xbox button, black on both photos (a fill would turn it a pale grey disc).
                     var fill = sh.Photo && part == PartGuide ? 0f : part >= PartBumperLeft ? 0.7f : 0.72f;
-                    Lit(g, path, colour, 1f, style, s, small, fill, edge: !sh.IsXbox && !sh.Photo && part < PartBumperLeft);
+                    Lit(g, path, colour, 1f, style, s, small, fill, edge: (sh.LightBody || (!sh.IsXbox && !sh.Photo)) && part < PartBumperLeft);
                     if (part >= PartFace && part < PartTouchpad) Symbol(g, sh, part - PartFace, lit: true, s);
                 }
                 return new Sprite(picture, x, y);
@@ -941,7 +948,7 @@ namespace ForzaPaddock.App.Overlay
                     var room = sh.BodyBox.Width * s * 0.8f;
                     if (total > room)
                     {
-                        font = FontOf(font.Size * room / total, true);
+                        font = FontOf(font.Size / TextScale * room / total, true);
                         total = Spaced(g, text, font, format, widths);
                     }
                     var gap = font.Size * 0.09f;

@@ -5,21 +5,58 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.Drawing.Text;
 using System.Globalization;
+using ForzaPaddock.Core.Measure;
 using ForzaPaddock.Core.Speedo;
 using ForzaPaddock.Core.Telemetry;
 
 namespace ForzaPaddock.App.Speedo
 {
-    /// <summary>The units the player chose.</summary>
+    /// <summary>
+    /// The units the player chose: the app's one choice (Settings › Unidades, Core.Measure.UnitChoice, 2026-12-21), as the
+    /// speedometers and the boxes read it. A copy: changing it here changes nothing kept.
+    /// </summary>
     internal sealed class SpeedoUnits
     {
-        public bool Mph;
-        /// <summary>"cv", "hp" or "kw".</summary>
-        public string Power = "cv";
+        public SpeedoUnits() : this(new UnitChoice())
+        {
+        }
 
-        public string SpeedLabel => Mph ? "mph" : "km/h";
+        public SpeedoUnits(UnitChoice? choice)
+        {
+            Choice = (choice ?? new UnitChoice()).Normalised();
+        }
+
+        /// <summary>The six choices (speed, distance, temperature, boost, power, torque).</summary>
+        public UnitChoice Choice { get; }
+
+        /// <summary>Speeds in mph.</summary>
+        public bool Mph
+        {
+            get => Choice.InMph;
+            set => Choice.speed = value ? UnitChoice.Mph : UnitChoice.Kmh;
+        }
+
+        /// <summary>"cv", "hp" or "kw".</summary>
+        public string Power
+        {
+            get => Choice.power;
+            set => Choice.power = value == UnitChoice.Hp || value == UnitChoice.Kw ? value : UnitChoice.Cv;
+        }
+
+        /// <summary>Another unit is another picture: part of the kept pictures' keys.</summary>
+        public string Key => Choice.Key;
+
+        public string SpeedLabel => UnitText.SpeedLabel(Choice.speed);
 
         public string PowerLabel => LabelOf(Power);
+
+        /// <summary>The boost's unit: the player's own since 2026-12-21 (bar with km/h, psi with mph before, C3 of the sweep).</summary>
+        public string BoostLabel => UnitText.BoostLabel(Choice.boost);
+
+        /// <summary>A boost read in psi, in <see cref="BoostLabel"/>.</summary>
+        public float BoostIn(float psi) => UnitText.Boost(psi, Choice.boost);
+
+        internal ForzaPaddock.Core.Speedo.Light.LightUnits ForLight => new ForzaPaddock.Core.Speedo.Light.LightUnits(Mph, Power, Choice.boost);
 
         /// <summary>
         /// How a power unit shows: "kW", "hp", and metric horsepower as "cv" in Portuguese and "PS" in English
@@ -58,11 +95,32 @@ namespace ForzaPaddock.App.Speedo
         /// The speedometer box's background picture (2026-12-14), or null: inside the plate, over its colour and under its
         /// frame; under the whole Painel.
         /// </param>
+        /// <param name="light">What the speedometers of light show beyond the reading; null for a made-up lap around it.</param>
+        /// <param name="shelf">Where a speedometer of light keeps its pictures for this place; null for the shared one.</param>
+        /// <param name="textScale">
+        /// The box's text size (BoxLook.textSize, the A− and A+ keys while placing the boxes); the speedometers of light follow
+        /// it, times the size picked in their model.
+        /// </param>
         public static void Paint(Graphics g, RectangleF area, SpeedoDesign d, SpeedoReading r, double time, SpeedoUnits units, List<SpeedoPartBox>? parts = null,
-                                 KeptLayers<Bitmap>? layers = null, ForzaPaddock.Core.Presets.BoxPicture? picture = null)
+                                 KeptLayers<Bitmap>? layers = null, ForzaPaddock.Core.Presets.BoxPicture? picture = null,
+                                 ForzaPaddock.Core.Speedo.Light.LightState? light = null, Light.LightShelf? shelf = null, float textScale = 1f)
         {
             var frame = Frame(area, d);
             if (frame.Width < 4f) return;
+            if (d.Layout == SpeedoLayout.Light)
+            {
+                // Not offered in this app (Edition.LightSpeedos): the first plain style in its place, never an empty box.
+                if (!SpeedoStore.Offered(d))
+                {
+                    Paint(g, area, SpeedoStyles.BuiltIn[0].Layout != SpeedoLayout.Light ? SpeedoStyles.BuiltIn[0] : SpeedoStyles.Find("Legacy") ?? SpeedoStyles.BuiltIn[0], r, time, units, parts, layers, picture);
+                    return;
+                }
+                // Made of light (2026-12-20): drawn by Skia, with more than the reading says (the track, the situation).
+                if (Light.LightPainter.Paint(g, frame, d, light ?? ForzaPaddock.Core.Speedo.Light.LightFeed.Of(r, time, units.ForLight), units, shelf, picture, textScale)) return;
+                // No Skia on this computer: the app's first style in its place.
+                Paint(g, area, SpeedoStyles.BuiltIn[0], r, time, units, parts, layers, picture);
+                return;
+            }
             var state = g.Save();
             try
             {
@@ -106,6 +164,22 @@ namespace ForzaPaddock.App.Speedo
             return Color.FromArgb((int)(a.A + (b.A - a.A) * t), (int)(a.R + (b.R - a.R) * t), (int)(a.G + (b.G - a.G) * t), (int)(a.B + (b.B - a.B) * t));
         }
 
+        /// <summary>
+        /// The same face and style as <paramref name="font"/> at another size, kept like the others (for a row squeezed to
+        /// fit: it keeps the font it was given, the wide dash's plain small face included; the review of 2026-12-19).
+        /// </summary>
+        internal static Font FontLike(Font font, float px)
+        {
+            px = (float)Math.Round(px * 2f) / 2f;
+            var key = "like|" + font.FontFamily.Name + "|" + px.ToString(CultureInfo.InvariantCulture) + "|" + font.Style;
+            if (!Fonts.TryGetValue(key, out var f))
+            {
+                f = new Font(font.FontFamily, Math.Max(1f, px), font.Style, GraphicsUnit.Pixel);
+                Fonts[key] = f;
+            }
+            return f;
+        }
+
         /// <summary>A font of the design's face.</summary>
         internal static Font FontFor(SpeedoFont font, float px, bool italic)
         {
@@ -138,6 +212,11 @@ namespace ForzaPaddock.App.Speedo
                 case SpeedoFont.Mono:
                     family = "Consolas";
                     style = FontStyle.Bold;
+                    break;
+                case SpeedoFont.Dots:
+                    // The dot matrix is drawn by DotText, on the wide dash alone (2026-12-19): as a font, for the
+                    // other layouts, the gallery and the editor, it reads as the condensed face.
+                    family = "Bahnschrift SemiBold Condensed";
                     break;
                 default:
                     family = "Bahnschrift SemiBold Condensed";
@@ -284,6 +363,12 @@ namespace ForzaPaddock.App.Speedo
                     case SpeedoLayout.Panel:
                         DrawPanel();
                         break;
+                    case SpeedoLayout.Wide:
+                        DrawWide();
+                        break;
+                    case SpeedoLayout.Compact:
+                        DrawCompact();
+                        break;
                     default:
                         DrawRound(arc: false);
                         break;
@@ -368,6 +453,8 @@ namespace ForzaPaddock.App.Speedo
             {
                 var rect = new RectangleF(centre.X - radius, centre.Y - radius, radius * 2f, radius * 2f);
                 var fill = _d.Fill;
+                // Dots are the straight bands' (2026-12-19): on a round scale they draw as segments, so the arc stays filled.
+                if (fill == SpeedoFill.Dots) fill = SpeedoFill.Segments;
                 if (fill == SpeedoFill.Smooth)
                 {
                     using (var p = new Pen(_track, thickness)) _g.DrawArc(p, rect, start, sweep);
@@ -431,6 +518,12 @@ namespace ForzaPaddock.App.Speedo
             {
                 var fill = _d.Fill;
                 var length = upright ? r.Height : r.Width;
+                // A row of round dots (the owner, 2026-12-19: bars or dots as options); the other shapes draw as they did.
+                if (fill == SpeedoFill.Dots)
+                {
+                    DotBand(r, upright, share);
+                    return;
+                }
                 if (fill == SpeedoFill.Smooth)
                 {
                     using (var b = new SolidBrush(_track)) _g.FillRectangle(b, r);
@@ -555,10 +648,17 @@ namespace ForzaPaddock.App.Speedo
                 }
                 var size = Math.Max(9f, Math.Min(16f, r.Height * 0.3f));
                 var w = Math.Max(size * 1.3f, Measure("8", FontFor(_d.Font, size, _d.italic)) + 6f);
-                var h = size * 1.35f;
-                var tag = new RectangleF(arrowRight ? r.Left - w * 0.4f : r.Right - w * 0.6f, r.Top - h * 0.4f, w, h);
-                return RectangleF.Union(span, tag);
+                return RectangleF.Union(span, GhostGearBox(r, arrowRight, w, size * 1.35f));
             }
+
+            /// <summary>
+            /// Where the ghost's gear sits, on the side away from the shift arrow: the box's top corner, or, on the compact card,
+            /// whose figure fills its box, beside it at mid-height, as the arrow is on the other side.
+            /// </summary>
+            private RectangleF GhostGearBox(RectangleF r, bool arrowRight, float w, float h) =>
+                _d.Layout == SpeedoLayout.Compact
+                    ? new RectangleF(arrowRight ? r.Left - 4f - w : r.Right + 4f, r.Top + (r.Height - h) / 2f, w, h)
+                    : new RectangleF(arrowRight ? r.Left - w * 0.4f : r.Right - w * 0.6f, r.Top - h * 0.4f, w, h);
 
             private void GhostGear(RectangleF r, bool arrowRight)
             {
@@ -568,9 +668,7 @@ namespace ForzaPaddock.App.Speedo
                 var font = FontFor(_d.Font, size, _d.italic);
                 var w = Math.Max(size * 1.3f, Measure(text, font) + 6f);
                 var h = size * 1.35f;
-                // On the side away from the shift arrow.
-                var x = arrowRight ? r.Left - w * 0.4f : r.Right - w * 0.6f;
-                var box = new RectangleF(x, r.Top - h * 0.4f, w, h);
+                var box = GhostGearBox(r, arrowRight, w, h);
                 using (var path = RoundRect(box, Math.Min(3f, h / 3f)))
                 {
                     using (var b = new SolidBrush(Color.FromArgb(230, Lerp(_bg, Color.Black, 0.45f)))) _g.FillPath(b, path);
@@ -728,7 +826,16 @@ namespace ForzaPaddock.App.Speedo
 
             private string PowerText => ((int)Math.Round(SpeedoMath.PowerIn(_r.Power, _u.Power))).ToString(CultureInfo.InvariantCulture) + " " + _u.PowerLabel;
 
-            private string BoostText => _r.Boost.ToString("0.0", T.Culture) + " psi";
+            private string BoostText => BoostNumber(_r.Boost) + " " + _u.BoostLabel;
+
+            /// <summary>
+            /// The boost as a number in the player's unit, never under zero; an engine without a turbo (under 1 psi seen, as the
+            /// light models count it) shows "–" and not a raw value that can be negative (C3 of the 2026-12-21 sweep).
+            /// </summary>
+            private string BoostNumber(float psi) =>
+                HasTurbo && !float.IsNaN(psi) ? UnitText.BoostNumber(psi, _u.Choice.boost, T.Culture) : "–";
+
+            private bool HasTurbo => _r.MaxBoost >= 1f;
 
             private string? ClockText
             {
@@ -953,7 +1060,7 @@ namespace ForzaPaddock.App.Speedo
 
             private string GhostPower(GhostValues g) => ((int)Math.Round(SpeedoMath.PowerIn(g.Power, _u.Power))).ToString(CultureInfo.InvariantCulture);
 
-            private static string GhostBoost(GhostValues g) => g.Boost.ToString("0.0", T.Culture);
+            private string? GhostBoost(GhostValues g) => HasTurbo ? BoostNumber(g.Boost) : null;
 
             // ---- The layouts ----
 
@@ -1369,7 +1476,7 @@ namespace ForzaPaddock.App.Speedo
                 if (_d.showPower)
                     numbers.Add((SpeedoPart.Power, ((int)Math.Round(SpeedoMath.PowerIn(_r.Power, _u.Power))).ToString(CultureInfo.InvariantCulture), _u.PowerLabel, _text,
                                  g.HasValue ? GhostPower(g.Value) : null));
-                if (_d.showBoost) numbers.Add((SpeedoPart.Boost, _r.Boost.ToString("0.0", T.Culture), "psi", _text, g.HasValue ? GhostBoost(g.Value) : null));
+                if (_d.showBoost) numbers.Add((SpeedoPart.Boost, BoostNumber(_r.Boost), _u.BoostLabel, _text, g.HasValue ? GhostBoost(g.Value) : null));
                 var gear = numbers.Count == 0 ? new RectangleF(175f, 30f, 76f, 78f) : new RectangleF(112f, 30f, 76f, 78f);
                 var speed = numbers.Count == 0 ? new RectangleF(49f, 30f, 120f, 78f) : new RectangleF(10f, 30f, 96f, 78f);
                 Part(SpeedoPart.Gear, GearSpan(gear), () => Gear(gear, ring: false));

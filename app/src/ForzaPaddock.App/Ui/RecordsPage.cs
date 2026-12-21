@@ -50,6 +50,7 @@ namespace ForzaPaddock.App.Ui
                 ("any", T.Get("training.records.kind.any")),
             }));
             _kind.SetQuietly("");
+            _kind.AccessibleName = T.Get("training.records.kind");
             _kind.ValueChanged += (s, e) => ShowList();
             _route = card.Add(new ChoiceRow(T.Get("training.records.route"), new[] { ("", T.Get("training.records.allRoutes")) }));
             _route.SetQuietly("");
@@ -72,7 +73,7 @@ namespace ForzaPaddock.App.Ui
 
             var rules = Content.Add(new Card(T.Get("training.records.rules.eyebrow"), T.Get("training.records.rules.title")));
             for (var i = 1; i <= 6; i++)
-                rules.Add(new TextBlock(i.ToString(CultureInfo.InvariantCulture) + ".  " + T.Get("training.records.rules." + i), Theme.Body(9.5f)));
+                rules.Add(Parts.Step(i, T.Get("training.records.rules." + i)));
         }
 
         public override void Entered()
@@ -172,6 +173,7 @@ namespace ForzaPaddock.App.Ui
             if (when.Length > 0) details.Add(when);
             if (row.laps > 1) details.Add(T.Format("training.records.laps", row.laps));
             if (row.unknownRewind) details.Add(T.Get("training.records.old"));
+            _list.Better = Theme.FromHex(_app.Settings.BoxOptions?.goodColour ?? "", Theme.Text);
             return new RecordList.Item
             {
                 Row = row,
@@ -230,7 +232,12 @@ namespace ForzaPaddock.App.Ui
         public RecordList()
         {
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
+            // No keys of its own yet: Tab does not stop where it could do nothing (the laps open from LABS too).
+            SetStyle(ControlStyles.Selectable, false);
         }
+
+        /// <summary>The time gained, in the player's own colour for better.</summary>
+        public Color Better { get; set; } = Theme.Text;
 
         /// <summary>A row with a recorded lap was clicked.</summary>
         public event Action<RecordRow>? Open;
@@ -274,7 +281,7 @@ namespace ForzaPaddock.App.Ui
         protected override void OnPaint(PaintEventArgs e)
         {
             var g = e.Graphics;
-            using (var b = new SolidBrush(BackColor)) g.FillRectangle(b, e.ClipRectangle);
+            CardGround.Paint(g, this, e.ClipRectangle);
             if (_items.Count == 0) return;
             var first = Math.Max(0, e.ClipRectangle.Top / RowHeight);
             var last = Math.Min(_items.Count - 1, e.ClipRectangle.Bottom / RowHeight);
@@ -288,10 +295,10 @@ namespace ForzaPaddock.App.Ui
                 if (i > 0)
                     using (var b = new SolidBrush(Theme.Border)) g.FillRectangle(b, r.Left, r.Top, r.Width, Math.Max(1, Theme.S(1)));
                 var top = new Rectangle(r.Left + Theme.S(8), r.Top + Theme.S(6), gainWidth, r.Height / 2);
-                TextRenderer.DrawText(g, item.Gain, Theme.Display(13f), top, Theme.Ok, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+                TextRenderer.DrawText(g, item.Gain, Theme.Display(13f), top, Better, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
                 var times = new Rectangle(top.Right + Theme.S(8), top.Top, Width - top.Right - Theme.S(16), top.Height);
                 TextRenderer.DrawText(g, item.Times, Theme.BodySemibold(9.5f), times, Theme.Text, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
-                TextRenderer.DrawText(g, item.Kinds, Theme.BodySemibold(8.5f), times, Theme.Accent, TextFormatFlags.VerticalCenter | TextFormatFlags.Right | TextFormatFlags.NoPadding);
+                TextRenderer.DrawText(g, item.Kinds, Theme.BodySemibold(8.5f), times, Theme.AccentText, TextFormatFlags.VerticalCenter | TextFormatFlags.Right | TextFormatFlags.NoPadding);
                 var below = new Rectangle(r.Left + Theme.S(8), top.Bottom, Width - Theme.S(16), r.Bottom - top.Bottom - Theme.S(4));
                 TextRenderer.DrawText(g, item.Details, Theme.Body(8.5f), below, Theme.Muted, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
             }

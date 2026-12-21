@@ -87,6 +87,20 @@ namespace ForzaPaddock.App.Ui
             // Its background picture (2026-12-14), kept with the boxes' style like its opacities.
             _backdrop = new PictureRows(app, () => app.Settings.Boxes ??= BoxStyle.Standard(), BoxKind.Radar, () => _radar.Invalidate(true), c => look.Add(c));
             _look = new OwnLookRows(app, BoxKind.Radar, text: true, () => _radar.Invalidate(true), c => look.Add(c));
+            // As on every other overlay's page (A10, A11 of the 2026-12-21 sweep): back to the shared look, asked first, then
+            // what all overlays share and the way to the Layout.
+            look.Add(new Row()).Add(new PillButton(T.Get("look.reset"), PillKind.Ghost, Theme.Glyph.Undo, (s, e) =>
+            {
+                if (!Dialogs.Confirm(FindForm(), T.Get("look.reset"), T.Format("look.reset.box.question", T.Get("box.Radar")), T.Get("look.reset.yes"))) return;
+                OwnLookRows.ForgetOwn(_app.Settings.Boxes ??= BoxStyle.Standard(), BoxKind.Radar);
+                _opacity.Load();
+                _look.Load();
+                _app.ApplyBoxOptions();
+                _app.SaveSettings();
+                _radar.Invalidate(true);
+            }));
+            look.Add(new TextBlock(T.Get("boxpage.shared"), Theme.Body(9f), Theme.Muted));
+            look.Add(new Row { Gap = Theme.S(10) }).Add(new PillButton(T.Get("boxpage.toLayout"), PillKind.Secondary, Theme.Glyph.Grid, (s, e) => _app.Go("layout")));
             _app.PresetsChanged += LoadShown;
         }
 
@@ -149,7 +163,8 @@ namespace ForzaPaddock.App.Ui
             _saveTimer.Tick += (s, e) => SaveNow();
         }
 
-        private DeltaBarDesign Design => _app.DeltaBar.Design;
+        /// <summary>What the player sees and changes: his design, or the card standing in for an untouched one (<see cref="DeltaBarStore.Shown"/>).</summary>
+        private DeltaBarDesign Design => _app.DeltaBar.Shown;
 
         public int HeightFor(int width) => Theme.S(620);
 
@@ -207,16 +222,14 @@ namespace ForzaPaddock.App.Ui
 
         protected override void OnPaint(PaintEventArgs e)
         {
-            using (var b = new SolidBrush(BackColor)) e.Graphics.FillRectangle(b, ClientRectangle);
+            CardGround.Paint(e.Graphics, this);
         }
 
         private void Edit(Action<DeltaBarDesign> change)
         {
             if (_loading) return;
-            change(Design);
-            Design.Clean();
+            _app.DeltaBar.Edit(change);
             foreach (var (row, applies) in _conditional) row.Enabled = applies(Design);
-            _app.DeltaBar.Touch();
             _dirty = true;
             _saveTimer.Stop();
             _saveTimer.Start();
@@ -230,20 +243,66 @@ namespace ForzaPaddock.App.Ui
             stack.Gap = Theme.S(2);
 
             var model = Section(T.Get("deltabar.section.model"), open: true);
-            Choice(model, "deltabar.model", Options<DeltaModel>("model"), d => d.model, (d, v) => d.model = v);
+            var models = model.Add(new ChoiceRow(T.Get("deltabar.model"), Options<DeltaModel>("model")) { Help = T.Help("deltabar.model") + "\n\n" + T.Get("deltabar.model.cards.help") });
+            var tiles = model.Add(new DeltaModelTiles());
+            void PickModel(string name)
+            {
+                if (_loading) return;
+                Edit(d =>
+                {
+                    d.model = name;
+                    // Picked by hand: from here on the bar no longer follows the boxes' look.
+                    d.modelPicked = true;
+                });
+                // The cards have their own frame and estimated lap: those rows show the new model's.
+                Load();
+            }
+            models.ValueChanged += (s, e) => PickModel(models.Value);
+            tiles.ValueChanged += (s, e) => PickModel(tiles.Value);
+            _loaders.Add(d =>
+            {
+                models.SetQuietly(d.model);
+                tiles.SetQuietly(d.model);
+            });
 
             var refs = Section(T.Get("deltabar.section.refs"), open: true);
             Choice(refs, "deltabar.top", Options<DeltaTop>("top"), d => d.top, (d, v) => d.top = v);
+            // The cards' second row, the session best's (2026-12-20): the older models always have both.
+            Check(refs, "deltabar.cardTwoRefs", d => d.cardTwoRefs, (d, v) => d.cardTwoRefs = v, d => d.IsCard && d.HasTop);
             Check(refs, "deltabar.showNames", d => d.showNames, (d, v) => d.showNames = v);
-            Check(refs, "deltabar.showEstimate", d => d.showEstimate, (d, v) => d.showEstimate = v);
+            Check(refs, "deltabar.showEstimate", d => d.ShowsEstimate, (d, v) =>
+            {
+                // The cards start without it, as in their demo, and have their own choice.
+                if (d.IsCard) d.cardEstimate = v;
+                else d.showEstimate = v;
+            });
 
             var ruler = Section(T.Get("deltabar.section.ruler"), open: true);
             Choice(ruler, "deltabar.range", DeltaBarDesign.Ranges.Select(r => (r.ToString(CultureInfo.InvariantCulture), "±" + r.ToString(T.Culture) + " s")),
                    d => d.range.ToString(CultureInfo.InvariantCulture), (d, v) => d.range = float.Parse(v, CultureInfo.InvariantCulture));
             Choice(ruler, "deltabar.decimals", new[] { ("2", 0.0.ToString("0.00", T.Culture)), ("3", 0.0.ToString("0.000", T.Culture)) }, d => d.decimals.ToString(CultureInfo.InvariantCulture), (d, v) => d.decimals = v == "3" ? 3 : 2);
             Choice(ruler, "deltabar.light", Options<DeltaLight>("light"), d => d.light, (d, v) => d.light = v);
-            Choice(ruler, "deltabar.number", Options<DeltaNumber>("number"), d => d.number, (d, v) => d.number = v);
-            Choice(ruler, "deltabar.font", Options<DeltaFont>("font"), d => d.font, (d, v) => d.font = v);
+            // A card has its own numbers, typefaces and unlit dots, and no glow: those rows are greyed for it, as the boxes' are.
+            Choice(ruler, "deltabar.number", Options<DeltaNumber>("number"), d => d.number, (d, v) => d.number = v, NotCard);
+            // The typeface, from the boxes' list and picker (2026-12-20); the width of the bar's own Bahnschrift under it, which
+            // also holds for a typeface this PC does not have (a preset from another PC draws the bar's own).
+            var typeface = ruler.Add(new FontRow(T.Get("style.font"), follow: false) { Help = T.Help("deltabar.typeface") });
+            typeface.ValueChanged += (s, e) => Edit(d => d.typeface = typeface.Value ?? "");
+            _loaders.Add(d => typeface.SetQuietly(d.typeface));
+            _conditional.Add((typeface, NotCard));
+            Choice(ruler, "deltabar.font", Options<DeltaFont>("font"), d => d.font, (d, v) => d.font = v, d => !d.IsCard && (BoxFonts.Family(d.typeface) == null || BoxFonts.IsDots(d.typeface)));
+            // The size of the bar's letters (the owner, 2026-12-20), kept with the boxes' look as the delta bar's own (the A− and
+            // A+ of the box while the boxes are placed set the same one); the bar's shape stays.
+            var textSize = ruler.Add(OwnLookRows.TextSizeRow());
+            textSize.ValueChanged += (s, e) =>
+            {
+                if (_loading) return;
+                (_app.Settings.Boxes ??= BoxStyle.Standard()).SetTextSize(BoxKind.Delta, textSize.Value);
+                _app.SaveSettings();
+                _app.DeltaBar.Touch();
+                _preview.Invalidate();
+            };
+            _loaders.Add(d => textSize.SetQuietly(_app.Settings.Boxes?.TextSizeOf(BoxKind.Delta) ?? 1f));
             Check(ruler, "deltabar.scaleNumbers", d => d.scaleNumbers, (d, v) => d.scaleNumbers = v);
 
             var colours = Section(T.Get("deltabar.section.colours"), open: true);
@@ -261,19 +320,24 @@ namespace ForzaPaddock.App.Ui
             Colour(colours, "deltabar.colour.scale", d => d.scaleColour, (d, v) => d.scaleColour = v);
             Colour(colours, "deltabar.colour.text", d => d.textColour, (d, v) => d.textColour = v);
             Colour(colours, "deltabar.colour.accent", d => d.accentColour, (d, v) => d.accentColour = v);
-            Check(colours, "deltabar.tintScale", d => d.tintScale, (d, v) => d.tintScale = v);
-            Slider(colours, "deltabar.glow", 0, 100, 1, d => d.glow * 100f, (d, v) => d.glow = v / 100f, Percent);
-            Choice(colours, "deltabar.outline", Options<DeltaOutline>("outline"), d => d.outline, (d, v) => d.outline = v);
+            Check(colours, "deltabar.tintScale", d => d.tintScale, (d, v) => d.tintScale = v, NotCard);
+            Slider(colours, "deltabar.glow", 0, 100, 1, d => d.glow * 100f, (d, v) => d.glow = v / 100f, Percent, NotCard);
+            // On a card the outline shows only where the game does through it.
+            Choice(colours, "deltabar.outline", Options<DeltaOutline>("outline"), d => d.outline, (d, v) => d.outline = v, d => !d.IsCard || d.Box.TextNeedsShadow);
 
             var background = Section(T.Get("deltabar.section.background"), open: true);
-            _box = new BoxStyleRows(() => Design.Box, () => Edit(d => { }), c => background.Add(c));
+            // No "Estilo" here (A4 of the 2026-12-21 sweep): the model already says card or ruler, and a second switch put a
+            // card's frame on a ruler, unseen by "Igualar todas".
+            _box = new BoxStyleRows(() => Design.Box, () => Edit(d => { }), c => background.Add(c), look: false);
             // Its picture (2026-12-14), in the bar's own box: the bar's design is written with it (Edit), so nothing else keeps it.
             _backdrop = new PictureRows(_app, () => Design.Box, BoxKind.Delta, () => Edit(d => { }), c => background.Add(c), keep: () => { });
 
-            stack.Add(new Row()).Add(new PillButton(T.Get("deltabar.reset"), PillKind.Ghost, null, (s, e) =>
+            stack.Add(new Row()).Add(new PillButton(T.Get("deltabar.reset"), PillKind.Ghost, Theme.Glyph.Undo, (s, e) =>
             {
+                // Asked first (A10 of the 2026-12-21 sweep): it erases the whole design, its background picture included.
+                if (!Dialogs.Confirm(FindForm(), T.Get("deltabar.reset"), T.Get("look.reset.delta.question"), T.Get("look.reset.yes"), danger: true)) return;
                 // Its background picture goes with the rest: the copy is deleted unless something else shows it.
-                var pictures = Design.Box.Images.ToList();
+                var pictures = _app.DeltaBar.Design.Images.ToList();
                 _app.DeltaBar.Reset();
                 _dirty = false;
                 Load();
@@ -297,18 +361,24 @@ namespace ForzaPaddock.App.Ui
             if (applies != null) _conditional.Add((row, applies));
         }
 
-        private void Check(SectionHeader section, string key, Func<DeltaBarDesign, bool> get, Action<DeltaBarDesign, bool> set)
+        /// <summary>The options the two cards do not read.</summary>
+        private static bool NotCard(DeltaBarDesign d) => !d.IsCard;
+
+        private void Check(SectionHeader section, string key, Func<DeltaBarDesign, bool> get, Action<DeltaBarDesign, bool> set, Func<DeltaBarDesign, bool>? applies = null)
         {
             var row = section.Add(new CheckRow(T.Get(key)) { Help = T.Help(key) });
             row.CheckedChanged += (s, e) => Edit(d => set(d, row.Checked));
             _loaders.Add(d => row.SetQuietly(get(d)));
+            if (applies != null) _conditional.Add((row, applies));
         }
 
-        private void Choice(SectionHeader section, string key, IEnumerable<(string, string)> options, Func<DeltaBarDesign, string> get, Action<DeltaBarDesign, string> set)
+        private void Choice(SectionHeader section, string key, IEnumerable<(string, string)> options, Func<DeltaBarDesign, string> get, Action<DeltaBarDesign, string> set,
+                            Func<DeltaBarDesign, bool>? applies = null)
         {
             var row = section.Add(new ChoiceRow(T.Get(key), options) { Help = T.Help(key) });
             row.ValueChanged += (s, e) => Edit(d => set(d, row.Value));
             _loaders.Add(d => row.SetQuietly(get(d)));
+            if (applies != null) _conditional.Add((row, applies));
         }
 
         private void Colour(SectionHeader section, string key, Func<DeltaBarDesign, string> get, Action<DeltaBarDesign, string> set)
@@ -353,12 +423,12 @@ namespace ForzaPaddock.App.Ui
             g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
             var area = new RectangleF(0, 0, Width, Height);
             DeltaBarPainter.Scene(g, area, Night);
-            var design = _app.DeltaBar.Design;
+            var design = _app.DeltaBar.Shown;
             var frame = _app.Live();
             var live = frame.Delta.InEvent && !_app.IsPreview;
             var time = FixedTime ?? _clock.Elapsed.TotalSeconds;
             var reading = live ? DeltaBarReading.From(frame.Delta, design.Top) : DeltaBarDemo.At(time, design.Top);
-            var width = Math.Min(Width - Theme.Sf(32), DeltaBarDesign.Width * 1.25f * Theme.Sf(1));
+            var width = Math.Min(Width - Theme.Sf(32), design.CanvasWidth * 1.25f * Theme.Sf(1));
             var bar = new RectangleF((Width - width) / 2f, Theme.Sf(22), width, width * design.Aspect);
             BoxBackground.PaintFaded(g, bar, design.Box.boxOpacity, (pg, r) => DeltaBarPainter.Paint(pg, r, design, reading, time, dropSmallText: false));
             var hint = live ? T.Get("deltabar.preview.live") : T.Get("deltabar.preview.demo");
@@ -403,8 +473,9 @@ namespace ForzaPaddock.App.Ui
             Choice("radar.reference", Enum.GetNames(typeof(GhostRef)).Select(n => (n, T.Get("radar.reference." + n))), d => d.reference, (d, v) => d.reference = v);
             // The minimap's own options (ADR-0029), then the close-up radar's.
             _mapRows.Add(Choice("radar.mapView", Enum.GetNames(typeof(MapView)).Select(n => (n, T.Get("radar.mapView." + n))), d => d.View.ToString(), (d, v) => d.mapView = v));
+            // Distances in feet with miles (Settings › Unidades), like the radar itself; the setting stays in metres.
             _followRows.Add(Slider("radar.mapRange", GhostRadarDesign.MinMapRange, GhostRadarDesign.MaxMapRange, 10f, d => d.mapRange, (d, v) => d.mapRange = v,
-                                   v => v.ToString("0", T.Culture) + " m"));
+                                   v => BoxPainter.RadarSetting(v, _app.Speedo.Units.Choice.distance)));
             _wholeRows.Add(Check("radar.fitTurn", d => d.fitTurn, (d, v) => d.fitTurn = v));
             _mapRows.Add(Slider("radar.dotSize", GhostRadarDesign.MinDot, GhostRadarDesign.MaxDot, 0.05f, d => d.dotSize, (d, v) => d.dotSize = v,
                                 v => (v * 100f).ToString("0", T.Culture) + "%"));
@@ -415,8 +486,10 @@ namespace ForzaPaddock.App.Ui
             // The ghosts chosen per track (ADR-0029, stage 3) are picked in LABS › Voltas; here only whether the reference joins them.
             _mapRows.Add(Check("radar.alsoReference", d => d.alsoReference, (d, v) => d.alsoReference = v));
             _mapRows.Add(_props.Add(new TextBlock(T.Get("radar.chosen.help"), Theme.Body(8.5f), Theme.Muted)));
-            _closeRows.Add(Choice("radar.range", GhostRadarDesign.Ranges.Select(r => (r.ToString(CultureInfo.InvariantCulture), r.ToString("0", T.Culture) + " m")),
-                   d => d.range.ToString(CultureInfo.InvariantCulture), (d, v) => d.range = float.Parse(v, CultureInfo.InvariantCulture)));
+            var range = (ChoiceRow)Choice("radar.range", RangeOptions(), d => d.range.ToString(CultureInfo.InvariantCulture), (d, v) => d.range = float.Parse(v, CultureInfo.InvariantCulture));
+            _closeRows.Add(range);
+            // Its options in the app's distance unit, read again each time the tab opens (Settings › Unidades may have changed).
+            _loaders.Add(d => range.SetOptions(RangeOptions()));
             _closeRows.Add(Check("radar.showPath", d => d.showPath, (d, v) => d.showPath = v));
             _closeRows.Add(Check("radar.showRings", d => d.showRings, (d, v) => d.showRings = v));
             _closeRows.Add(Check("radar.showNumbers", d => d.showNumbers, (d, v) => d.showNumbers = v));
@@ -467,6 +540,10 @@ namespace ForzaPaddock.App.Ui
             _preview.Invalidate();
         }
 
+        /// <summary>The close-up radar's ranges, written in the app's distance unit (the setting stays in metres).</summary>
+        private IEnumerable<(string, string)> RangeOptions() =>
+            GhostRadarDesign.Ranges.Select(r => (r.ToString(CultureInfo.InvariantCulture), BoxPainter.RadarSetting(r, _app.Speedo.Units.Choice.distance))).ToList();
+
         private Control Choice(string key, IEnumerable<(string, string)> options, Func<GhostRadarDesign, string> get, Action<GhostRadarDesign, string> set)
         {
             var row = _props.Add(new ChoiceRow(T.Get(key), options) { Help = T.Help(key) });
@@ -508,7 +585,7 @@ namespace ForzaPaddock.App.Ui
 
         protected override void OnPaint(PaintEventArgs e)
         {
-            using (var b = new SolidBrush(BackColor)) e.Graphics.FillRectangle(b, ClientRectangle);
+            CardGround.Paint(e.Graphics, this);
         }
 
         protected override void Dispose(bool disposing)
@@ -563,7 +640,7 @@ namespace ForzaPaddock.App.Ui
             var style = (_app.Settings.Boxes ?? BoxStyle.Standard()).ForBox(BoxKind.Radar);
             if (design.Model == RadarModel.Map)
             {
-                var map = live ? MinimapReading.From(frame.Delta, kind, design.alsoReference) : MinimapDemo.At(time, kind);
+                var map = live ? MinimapReading.From(frame.Delta, kind, design.alsoReference, DeltaMainRule.Of(look, _app.Settings.Boxes)) : MinimapDemo.At(time, kind);
                 if (live && map.Path.Count < 2) map = MinimapDemo.At(time, kind);
                 BoxBackground.PaintFaded(g, box, style.BoxOpacityOf(BoxKind.Radar), (pg, r) => BoxPainter.PaintMinimapBox(pg, Rectangle.Round(r), style, design, look, map));
             }

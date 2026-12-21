@@ -28,10 +28,17 @@ namespace ForzaPaddock.Core.Races
         public RaceSlot Slot = new RaceSlot();
         /// <summary>The route's line, x and y with y pointing south (north up), any scale; null = the name only.</summary>
         public List<(double x, double y)>? Line;
+        /// <summary>
+        /// With no line: the route's points as they are, in no order (x, y pointing south). The cards' dotted drawing needs
+        /// none, so every known route draws (2026-12-19), without a start, which the points do not tell.
+        /// </summary>
+        public List<double[]>? Points;
         /// <summary>The line is closed (a circuit).</summary>
         public bool Closed;
         /// <summary>The player's best here with the car driven last: a lap on a circuit, a run on a sprint (s).</summary>
         public double? Best;
+        /// <summary>The race on now: a tune of the car driven last that serves it (2026-12-19), or null. Only the cards show it.</summary>
+        public RaceTune? Tune;
     }
 
     /// <summary>A car the box suggests, with its name and whether it is on a meta list in this class.</summary>

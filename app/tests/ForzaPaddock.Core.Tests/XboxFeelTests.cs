@@ -68,82 +68,132 @@ public class XboxFeelTests
         Assert.True(x.Update(Driving(), new XboxFeel(), 16).IsOff);
     }
 
-    [Fact]
-    public void ALockThrobsTheLeftTriggerTheWholeTimeAndGrowsWithTheSlip()
+    /// <summary>Packets every 16 ms from <paramref name="from"/> to <paramref name="to"/> (both in): the motors of the last.</summary>
+    private static XboxMotors Run(LiveXbox x, Packet p, XboxFeel feel, long from, long to)
     {
-        var feel = new XboxFeel();
-        var x = new LiveXbox();
-        var p = Driving(brake: 200);
-        // Grip: the brake's rumble is off by default, so nothing.
-        Assert.True(x.Update(p, feel, 0).IsOff);
-
-        // Just past the start: a slow throb that starts on its strong half and never drops to nothing.
-        p.TireCombinedSlip = new WheelSet(0.3f, 0.3f, 0.1f, 0.1f);
-        var share = 0.4f / 6.2f;
-        var level = LiveXbox.LevelAt(feel.brakeLock!, share);
-        Assert.Equal(Trigger(level), x.Update(p, feel, 10).LeftTrigger);
-        int strong = 0, weak = 0;
-        for (long t = 20; t < 1020; t += 10)
-        {
-            var m = x.Update(p, feel, t);
-            Assert.Equal(0f, m.RightTrigger);
-            if (m.LeftTrigger == Trigger(level)) strong++;
-            else if (m.LeftTrigger == Trigger(level * LiveXbox.PulseFloor)) weak++;
-        }
-        Assert.Equal(100, strong + weak);
-        Assert.InRange(strong, 40, 60);
-        // Near the start the level is near the start intensity, well under the top.
-        Assert.InRange(level, 0.45f, 0.5f);
-
-        // Locked hard: the top intensity, and the rhythm reaches the top, so the motor stays on. A lock
-        // in a straight line is not understeer: the grips stay still.
-        p.TireCombinedSlip = new WheelSet(4f, 4f, 3f, 3f);
-        p.TireSlipRatio = new WheelSet(-4f, -4f, -3f, -3f);
-        for (long t = 1020; t < 2000; t += 10) Assert.Equal(new XboxMotors(0f, 0f, 1f, 0f), x.Update(p, feel, t));
-        p.TireSlipRatio = default;
-
-        // The slip ends with the brake still down (the last slipping packet was at 1990): held a moment
-        // so the motor spins up, then off.
-        p.TireCombinedSlip = default;
-        Assert.Equal(1f, x.Update(p, feel, 1990 + LiveXbox.SlipHold - 10).LeftTrigger);
-        Assert.Equal(0f, x.Update(p, feel, 1990 + LiveXbox.SlipHold + 10).LeftTrigger);
-
-        // Off the brake, no hold; with the brake's rumble on, it follows the pedal.
-        p.TireCombinedSlip = new WheelSet(4f, 4f, 3f, 3f);
-        x.Update(p, feel, 3000);
-        Assert.Equal(0f, x.Update(Driving(), feel, 3016).LeftTrigger);
-        feel.brakeWeight!.on = true;
-        Assert.Equal(0f, x.Update(Driving(), feel, 3032).LeftTrigger);
-        Assert.Equal(Trigger(0.2f), x.Update(Driving(brake: 204), feel, 3048).LeftTrigger);
+        var m = XboxMotors.Off;
+        for (var t = from; t <= to; t += 16) m = x.Update(p, feel, t);
+        return m;
     }
 
     [Fact]
-    public void TheSlipEffectsGrowFromTheStartIntensityToTheTop()
+    public void ALockTapsTheLeftTriggerBeforeItAndIsSteadyOnceAWheelLocks()
     {
-        var spin = new XboxFeel().wheelspin!;
-        Assert.Equal(0.35f, LiveXbox.LevelAt(spin, 0f), 3);
-        Assert.Equal(0.575f, LiveXbox.LevelAt(spin, 0.5f), 3);
-        Assert.Equal(0.8f, LiveXbox.LevelAt(spin, 1f), 3);
-        Assert.Equal(6f, LiveXbox.RateAt(spin, 0f));
-        Assert.Equal(XboxFeel.Steady, LiveXbox.RateAt(spin, 1f));
-
-        // On the road: a little spin is weaker than a big one, both on the right trigger.
         var feel = new XboxFeel();
-        var little = Driving(throttle: 255);
-        little.TireCombinedSlip = new WheelSet(0.1f, 0.1f, 0.3f, 0.3f);
-        var big = Driving(throttle: 255);
-        big.TireCombinedSlip = new WheelSet(0.5f, 0.5f, 2f, 2f);
-        var low = new LiveXbox().Update(little, feel, 0).RightTrigger;
-        var high = new LiveXbox().Update(big, feel, 0).RightTrigger;
-        Assert.True(low > 0f && low < high && high < Trigger(0.8f), $"{low} {high}");
-        // Spinning in a straight line is not oversteer: the grips stay still.
-        Assert.Equal(new XboxMotors(0f, 0f, 0f, high), new LiveXbox().Update(big, feel, 0));
+        var x = new LiveXbox();
+        var p = Driving(brake: 255);
+        // Grip: the brake's rumble is off by default, so nothing.
+        Assert.True(x.Update(p, feel, 0).IsOff);
 
-        // Turned off at the top, the effect is silent.
+        // The rears near locking (past the rear's line at sensitivity 30, 1.82, short of "perdeu", 3; the rear warns
+        // first, it is the axle that locks): weak taps with the motor off between them, on the left trigger only.
+        p.TireSlipRatio = new WheelSet(-0.3f, -0.3f, -2f, -2f);
+        int on = 0, off = 0;
+        for (long t = 16; t <= 1008; t += 16)
+        {
+            var m = x.Update(p, feel, t);
+            Assert.Equal(0f, m.RightTrigger);
+            Assert.Equal(0f, m.LeftMotor);
+            Assert.Equal(0f, m.RightMotor);
+            if (m.LeftTrigger == 0f) off++;
+            else
+            {
+                on++;
+                Assert.InRange(m.LeftTrigger, Trigger(0.35f), Trigger(0.55f));
+            }
+        }
+        Assert.True(on >= 15 && off >= 30, $"{on} on, {off} off");
+        Assert.Equal(SlipStage.Warn, x.Slip.LockStage);
+
+        // Locked: after three readings over 20 ms or more, the whole strength, steady. A lock in a straight line is
+        // not understeer: the grips stay still.
+        p.TireSlipRatio = new WheelSet(-4f, -4f, -3f, -3f);
+        x.Update(p, feel, 1024);
+        x.Update(p, feel, 1040);
+        for (long t = 1056; t < 2000; t += 16) Assert.Equal(new XboxMotors(0f, 0f, 1f, 0f), x.Update(p, feel, t));
+        Assert.Equal(SlipStage.Lost, x.Slip.LockStage);
+        Assert.Equal(4f, x.Slip.LockValue);
+
+        // The foot comes off past half the pedal (the default gate): over at once.
+        var lighter = Driving(brake: 100);
+        lighter.TireSlipRatio = p.TireSlipRatio;
+        Assert.Equal(0f, x.Update(lighter, feel, 2000).LeftTrigger);
+        // Lost again, then the wheels roll again with the brake down: it lasts a moment more, then stops.
+        Run(x, p, feel, 2016, 2496);
+        p.TireSlipRatio = default;
+        Assert.Equal(1f, x.Update(p, feel, 2512).LeftTrigger);
+        Assert.Equal(0f, Run(x, p, feel, 2528, 2800).LeftTrigger);
+    }
+
+    [Fact]
+    public void TheBrakeRumbleStaysQuietWhileTheLockWarnsOrIsLost()
+    {
+        var feel = new XboxFeel();
+        feel.brakeWeight!.on = true;
+        var x = new LiveXbox();
+        var p = Driving(brake: 255);
+        var weight = Trigger(0.25f);
+        Assert.Equal(weight, Run(x, p, feel, 0, 160).LeftTrigger);
+        // Warning (the rears past their line): the gaps between the taps stay empty, never the rumble.
+        p.TireSlipRatio = new WheelSet(0f, 0f, -2f, -2f);
+        Run(x, p, feel, 176, 240);
+        Assert.Equal(SlipStage.Warn, x.Slip.LockStage);
+        var gaps = 0;
+        for (long t = 256; t <= 1200; t += 16)
+        {
+            var level = x.Update(p, feel, t).LeftTrigger;
+            Assert.NotEqual(weight, level);
+            if (level == 0f) gaps++;
+        }
+        Assert.True(gaps > 20, gaps.ToString());
+        // Lost: steady, no rumble under it.
+        p.TireSlipRatio = new WheelSet(-4f, -4f, 0f, 0f);
+        Assert.Equal(1f, Run(x, p, feel, 1216, 1600).LeftTrigger);
+        // Grip again: the rumble comes back once the lock is over.
+        p.TireSlipRatio = default;
+        Assert.Equal(weight, Run(x, p, feel, 1616, 2200).LeftTrigger);
+    }
+
+    [Fact]
+    public void TheSlipEffectsReadOnlyTheirStrengthSensitivityAndPedal()
+    {
+        // A rear-wheel drive spinning its rears hard: lost, the whole strength on the right trigger.
+        var feel = new XboxFeel();
+        var p = Driving(throttle: 255);
+        p.TireSlipRatio = new WheelSet(0f, 0f, 2f, 2f);
+        var spin = Run(new LiveXbox(), p, feel, 0, 400);
+        Assert.Equal(new XboxMotors(0f, 0f, 0f, Trigger(0.8f)), spin);
+
+        // The numbers of beta 5 (start and top intensity and rhythm, slip starts and top) change nothing now.
+        var odd = new XboxFeel();
+        foreach (var e in new[] { XboxEffect.BrakeLock, XboxEffect.Wheelspin, XboxEffect.Understeer, XboxEffect.Oversteer })
+        {
+            var s = odd[e];
+            s.strengthStart = 0.05f;
+            s.hz = 1f;
+            s.hzTop = 2f;
+            s.slipStart = 4f;
+            s.slipStartRear = 4f;
+            s.slipFull = 8f;
+        }
+        odd.Clean();
+        var a = new LiveXbox();
+        var b = new LiveXbox();
+        var slide = Driving(throttle: 255, brake: 0);
+        for (long t = 0; t <= 2000; t += 16)
+        {
+            // Spin, then understeer, then oversteer, with the warning stage on the way to each.
+            slide.TireSlipRatio = t < 700 ? new WheelSet(0f, 0f, 0.3f + t / 400f, 0.3f + t / 400f) : default;
+            slide.TireSlipAngle = t < 700 ? default : t < 1400 ? new WheelSet(0.4f + (t - 700) / 500f, 0.4f + (t - 700) / 500f, 0.1f, 0.1f)
+                : new WheelSet(0.1f, 0.1f, 0.4f + (t - 1400) / 400f, 0.4f + (t - 1400) / 400f);
+            Assert.Equal(a.Update(slide, new XboxFeel(), t), b.Update(slide, odd, t));
+        }
+
+        // Turned off at the top, the effect is silent; its old start follows it down, for beta 5.
         feel.wheelspin!.strength = 0f;
         feel.Clean();
         Assert.Equal(0f, feel.wheelspin.strengthStart);
-        Assert.Equal(0f, new LiveXbox().Update(big, feel, 0).RightTrigger);
+        Assert.Equal(0f, Run(new LiveXbox(), p, feel, 0, 400).RightTrigger);
     }
 
     [Fact]
@@ -172,16 +222,55 @@ public class XboxFeelTests
     }
 
     [Fact]
+    public void AtALowOverallStrengthTheWarningTapsStillMoveTheTrigger()
+    {
+        // The owner's overall 10% with the wheelspin at 30%: the first round's taps (0.3 × 20–40% × 0.1, under
+        // 1.2%) fell under the trigger's 1% cut and the warning was never felt. Each tap gets at least just over the
+        // cut, after the overall strength, with the motor still at 0 between the taps.
+        var feel = new XboxFeel { overall = 0.1f };
+        feel.wheelspin!.strength = 0.3f;
+        var x = new LiveXbox();
+        var p = Driving(throttle: 255);
+        // Past the line at sensitivity 30 (0.77), short of "perdeu" (1.5).
+        p.TireSlipRatio = new WheelSet(0f, 0f, 1.2f, 1.2f);
+        int on = 0, off = 0;
+        for (long t = 0; t <= 1200; t += 16)
+        {
+            var level = x.Update(p, feel, t).RightTrigger;
+            if (level == 0f) off++;
+            else
+            {
+                on++;
+                Assert.True(level >= LiveXbox.MinDrive, level.ToString());
+            }
+        }
+        Assert.Equal(SlipStage.Warn, x.Slip.SpinStage);
+        Assert.True(on >= 15 && off >= 30, $"{on} on, {off} off");
+
+        // "Perdeu" stays the effect's strength times the overall, never weaker than a tap.
+        p.TireSlipRatio = new WheelSet(0f, 0f, 2f, 2f);
+        var lost = Run(x, p, feel, 1216, 1600).RightTrigger;
+        Assert.Equal(Trigger(0.03f), lost);
+        Assert.True(lost >= Trigger(0.0105f));
+        // The test button the same way.
+        Assert.Equal(Trigger(0.0105f), LiveXbox.Sample(XboxEffect.Wheelspin, feel, 0f, 0).RightTrigger);
+        Assert.Equal(0f, LiveXbox.Sample(XboxEffect.Wheelspin, feel, 0f, 150).RightTrigger);
+        // A strength too weak for "perdeu" to pass the cut leaves the taps silent too: never above "perdeu".
+        feel.wheelspin.strength = 0.05f;
+        Assert.True(LiveXbox.Sample(XboxEffect.Wheelspin, feel, 0f, 0).IsOff);
+    }
+
+    [Fact]
     public void TheShiftCueIsABumpOnBothGripsByDefaultAndLeavesTheTriggerToTheSpin()
     {
         var feel = new XboxFeel();
         Assert.Equal(CuePlace.Body, feel.Cue);
         var x = new LiveXbox();
         var p = Driving(throttle: 255);
-        p.TireCombinedSlip = new WheelSet(3.6f, 3.6f, 3.6f, 3.6f);
+        p.TireSlipRatio = new WheelSet(0f, 0f, 3.6f, 3.6f);
         var spin = Trigger(0.8f);
-        Assert.Equal(spin, x.Update(p, feel, 0).RightTrigger);
-        Assert.Equal(0f, x.Update(p, feel, 0).LeftMotor);
+        Assert.Equal(spin, Run(x, p, feel, 0, 992).RightTrigger);
+        Assert.Equal(0f, x.Update(p, feel, 992).LeftMotor);
         // The shift point: both grips bump, firm, for the hold; the spin goes on on the trigger.
         var m = x.Update(p, feel, 1000, shiftNow: true);
         Assert.Equal(new XboxMotors(0.8f, 0.8f, 0f, spin), m);
@@ -201,20 +290,31 @@ public class XboxFeelTests
             var m = x.Update(p, feel, t, shiftNow: true);
             Assert.Equal(t < LiveXbox.CueHold ? new XboxMotors(0.8f, 0.8f, 0f, 0f) : XboxMotors.Off, m);
         }
-        // ...so an understeer meanwhile is felt as itself, not hidden under the cue.
+        // ...so an understeer meanwhile (near its "perdeu", 1.5) is felt as itself, not hidden under the cue: its
+        // first warning pulse, opening with its 90 ms kick (0.75 × 0.55 = 0.41, 0.42 in 2% steps), once the grips'
+        // mean of readings passes the line at the third reading (2048).
         var slide = Driving(throttle: 255);
-        slide.TireSlipAngle = new WheelSet(1.5f, 1.5f, 0.3f, 0.3f);
-        Assert.Equal(new XboxMotors(0f, LiveXbox.LevelAt(feel.understeer!, 0.5f), 0f, 0f), x.Update(slide, feel, 2016, shiftNow: true));
+        slide.TireSlipAngle = new WheelSet(1.4f, 1.4f, 0.3f, 0.3f);
+        var felt = 0f;
+        for (long t = 2016; t <= 2128; t += 16)
+        {
+            var m = x.Update(slide, feel, t, shiftNow: true);
+            Assert.Equal(0f, m.LeftMotor);
+            felt = Math.Max(felt, m.RightMotor);
+        }
+        Assert.Equal(0.42f, felt, 2);
+        // The slide over: the warning holds 420 ms from 2048 with the pulse's gap (240 ms from its end at 2208) empty.
+        for (long t = 2144; t <= 2224; t += 16) x.Update(p, feel, t);
 
-        // A throttle or rpm that wavers at the point is the same point: no second bump.
-        Assert.True(x.Update(p, feel, 2100).IsOff);
-        Assert.True(x.Update(p, feel, 2016 + LiveXbox.CueReArm, shiftNow: true).IsOff);
+        // A throttle or rpm that wavers at the point is the same point: no second bump (the understeer's pulse is over).
+        Assert.True(x.Update(p, feel, 2240).IsOff);
+        Assert.True(x.Update(p, feel, 2128 + LiveXbox.CueReArm, shiftNow: true).IsOff);
         // Gone for longer, the point comes again: a new bump.
-        Assert.Equal(0.8f, x.Update(p, feel, 2700, shiftNow: true).LeftMotor);
-        Assert.True(x.Update(p, feel, 2700 + LiveXbox.CueHold + 50, shiftNow: true).IsOff);
+        Assert.Equal(0.8f, x.Update(p, feel, 2800, shiftNow: true).LeftMotor);
+        Assert.True(x.Update(p, feel, 2800 + LiveXbox.CueHold + 50, shiftNow: true).IsOff);
         // The next gear's point, even with "shift now" never gone: a new bump.
         p.Gear = 4;
-        Assert.Equal(0.8f, x.Update(p, feel, 2700 + LiveXbox.CueHold + 66, shiftNow: true).RightMotor);
+        Assert.Equal(0.8f, x.Update(p, feel, 2800 + LiveXbox.CueHold + 66, shiftNow: true).RightMotor);
 
         // On the trigger the cue lasts while "shift now" does, as on the DualSense; on both, the
         // trigger lasts and the grips bump once.
@@ -238,8 +338,8 @@ public class XboxFeelTests
         feel.Clean();
         var x = new LiveXbox();
         var p = Driving(throttle: 255);
-        p.TireCombinedSlip = new WheelSet(3.6f, 3.6f, 3.6f, 3.6f);
-        Assert.Equal(Trigger(0.5f), x.Update(p, feel, 0).RightTrigger);
+        p.TireSlipRatio = new WheelSet(0f, 0f, 3.6f, 3.6f);
+        Assert.Equal(Trigger(0.5f), Run(x, p, feel, 0, 992).RightTrigger);
         // On the trigger the cue goes before the spin, and the grips stay still.
         Assert.Equal(new XboxMotors(0f, 0f, 0f, Trigger(0.8f)), x.Update(p, feel, 1000, shiftNow: true));
         Assert.Equal(Trigger(0.5f), x.Update(p, feel, 1000 + LiveXbox.CueHold).RightTrigger);
@@ -277,86 +377,112 @@ public class XboxFeelTests
     }
 
     [Fact]
-    public void UndersteerThrobsTheRightGripAndOversteerTheLeft()
+    public void UndersteerTapsTheRightGripAndOversteerTheLeftThenBothGoSteady()
     {
         var feel = new XboxFeel();
+        // The fronts past the line (0.77 at sensitivity 30), short of "perdeu" (1.5): pulses with nothing between,
+        // each opening with its kick (0.75 × 0.55 = 0.41, 0.42 in 2% steps; the body 0.27, 0.28), on the light
+        // right grip only.
         var under = Driving();
-        under.TireSlipAngle = new WheelSet(1.5f, 1.5f, 0.3f, 0.3f);
-        under.TireCombinedSlip = under.TireSlipAngle;
-        // Half way from the slip box's limit (1.1) to its "well past" (1.9).
-        Assert.Equal(Balance.Understeer, LiveXbox.BalanceOf(under, SlipSensitivity.Medium, out var past));
-        Assert.Equal(0.5f, past, 3);
-        var m = new LiveXbox().Update(under, feel, 0);
-        Assert.Equal(new XboxMotors(0f, LiveXbox.LevelAt(feel.understeer!, 0.5f), 0f, 0f), m);
-        Assert.Equal(0.4f, m.RightMotor, 3);
-
-        var over = Driving();
-        over.TireSlipAngle = new WheelSet(0.3f, 0.3f, 1.5f, 1.5f);
-        over.TireCombinedSlip = over.TireSlipAngle;
-        m = new LiveXbox().Update(over, feel, 0);
-        Assert.Equal(new XboxMotors(LiveXbox.LevelAt(feel.oversteer!, 0.5f), 0f, 0f, 0f), m);
-
-        // Oversteer is a slower throb than understeer, and it never drops to nothing between beats.
-        Assert.True(LiveXbox.RateAt(feel.oversteer!, 0.5f) < LiveXbox.RateAt(feel.understeer!, 0.5f));
+        under.TireSlipAngle = new WheelSet(1.25f, 1.25f, 0.3f, 0.3f);
         var x = new LiveXbox();
-        for (long t = 0; t < 1000; t += 10) Assert.True(x.Update(over, feel, t).LeftMotor > 0f);
+        int on = 0, off = 0;
+        for (long t = 0; t <= 1000; t += 10)
+        {
+            var m = x.Update(under, feel, t);
+            Assert.Equal(0f, m.LeftMotor);
+            Assert.Equal(0f, m.LeftTrigger + m.RightTrigger);
+            if (m.RightMotor == 0f) off++;
+            else
+            {
+                on++;
+                Assert.InRange(m.RightMotor, LiveXbox.GripTapFloor, 0.42f);
+            }
+        }
+        Assert.True(on >= 25 && off >= 40, $"{on} on, {off} off");
+        Assert.Equal(SlipStage.Warn, x.Slip.Understeer);
+        // Past "perdeu": the whole strength, steady.
+        under.TireSlipAngle = new WheelSet(1.8f, 1.8f, 0.3f, 0.3f);
+        for (long t = 1010; t < 1040; t += 10) x.Update(under, feel, t);
+        for (long t = 1040; t < 2000; t += 10) Assert.Equal(new XboxMotors(0f, 0.55f, 0f, 0f), x.Update(under, feel, t));
+
+        // The rear stepping out: the heavy left grip, stronger.
+        var over = Driving();
+        over.TireSlipAngle = new WheelSet(0.3f, 0.3f, 1.8f, 1.8f);
+        Assert.Equal(new XboxMotors(0.7f, 0f, 0f, 0f), Run(new LiveXbox(), over, feel, 0, 400));
 
         // Never with the handbrake pulled, never slow, and off when turned off.
         over.HandBrake = 255;
-        Assert.True(new LiveXbox().Update(over, feel, 0).IsOff);
-        Assert.Equal(Balance.Neutral, LiveXbox.BalanceOf(Driving(speed: 5f), SlipSensitivity.High, out _));
+        Assert.True(Run(new LiveXbox(), over, feel, 0, 400).IsOff);
+        var slow = Driving(speed: 7f);
+        slow.TireSlipAngle = under.TireSlipAngle;
+        Assert.True(Run(new LiveXbox(), slow, feel, 0, 400).IsOff);
         feel.understeer!.on = false;
-        Assert.True(new LiveXbox().Update(under, feel, 0).IsOff);
+        Assert.True(Run(new LiveXbox(), under, feel, 0, 400).IsOff);
     }
 
     [Fact]
-    public void UndersteerAndOversteerFollowTheSlipBoxSensitivity()
+    public void UndersteerAndOversteerFollowTheirOwnSensitivityNotTheSlipBox()
     {
         var p = Driving();
-        p.TireSlipAngle = new WheelSet(1.12f, 1.12f, 0.3f, 0.3f);
-        Assert.Equal(Balance.Understeer, LiveXbox.BalanceOf(p, SlipSensitivity.Medium, out _));
-        Assert.Equal(Balance.Neutral, LiveXbox.BalanceOf(p, SlipSensitivity.Low, out _));
-        p.TireSlipAngle = new WheelSet(1.08f, 1.08f, 0.3f, 0.3f);
-        Assert.Equal(Balance.Neutral, LiveXbox.BalanceOf(p, SlipSensitivity.Medium, out _));
-        Assert.Equal(Balance.Understeer, LiveXbox.BalanceOf(p, SlipSensitivity.High, out _));
+        p.TireSlipAngle = new WheelSet(0.7f, 0.7f, 0.3f, 0.3f);
+        // At 30 the warning starts at 0.77: nothing yet. At 50 (0.58, about 85% of the grip): pulses.
+        var feel = new XboxFeel();
+        Assert.True(Run(new LiveXbox(), p, feel, 0, 400).IsOff);
+        feel.understeer!.sens = 0.5f;
+        var x = new LiveXbox();
+        // From the third reading: one or two are not a mean yet.
+        Assert.True(x.Update(p, feel, 0).IsOff);
+        x.Update(p, feel, 16);
+        Assert.True(x.Update(p, feel, 32).RightMotor > 0f);
+        Assert.Equal(SlipStage.Warn, x.Slip.Understeer);
+        // At 0, only once it is lost.
+        feel.understeer.sens = 0f;
+        Assert.True(Run(new LiveXbox(), p, feel, 0, 400).IsOff);
+        p.TireSlipAngle = new WheelSet(1.6f, 1.6f, 0.3f, 0.3f);
+        var y = new LiveXbox();
+        Assert.True(y.Update(p, feel, 0).IsOff);
+        Assert.True(y.Update(p, feel, 16).IsOff);
+        Assert.Equal(new XboxMotors(0f, 0.55f, 0f, 0f), y.Update(p, feel, 32));
         // Both axles sliding alike is neither.
         p.TireSlipAngle = new WheelSet(2f, 2f, 1.9f, 1.9f);
-        Assert.Equal(Balance.Neutral, LiveXbox.BalanceOf(p, SlipSensitivity.High, out _));
-        // The sensitivity reaches the motors through the update.
-        p.TireSlipAngle = new WheelSet(1.08f, 1.08f, 0.3f, 0.3f);
-        Assert.True(new LiveXbox().Update(p, new XboxFeel(), 0).IsOff);
-        Assert.True(new LiveXbox().Update(p, new XboxFeel(), 0, sensitivity: SlipSensitivity.High).RightMotor > 0f);
+        feel.understeer.sens = 1f;
+        feel.oversteer!.sens = 1f;
+        Assert.True(Run(new LiveXbox(), p, feel, 0, 400).IsOff);
     }
 
     [Fact]
     public void SpinningOrLockingInAStraightLineIsNeitherUndersteerNorOversteer()
     {
         var feel = new XboxFeel();
-        // A RWD car flat out, the rears spinning straight ahead: the right trigger, never the grips.
+        // A RWD car flat out, the rears spinning straight ahead: the right trigger (from the third reading, when it
+        // is lost), never the grips.
         var spin = Driving(throttle: 255, speed: 15f);
         spin.TireSlipRatio = new WheelSet(0f, 0f, 2f, 2f);
         spin.TireCombinedSlip = new WheelSet(0.2f, 0.2f, 2f, 2f);
-        Assert.Equal(Balance.Neutral, LiveXbox.BalanceOf(spin, SlipSensitivity.High, out _));
         var x = new LiveXbox();
         for (long t = 0; t < 1000; t += 16)
         {
             var m = x.Update(spin, feel, t);
-            Assert.True(m.RightTrigger > 0f && m.LeftMotor == 0f && m.RightMotor == 0f, m.ToString());
+            Assert.True((t < 32 || m.RightTrigger > 0f) && m.LeftMotor == 0f && m.RightMotor == 0f, m.ToString());
         }
 
-        // Braking hard in a straight line, the fronts locked or held by the ABS: the left trigger only.
-        foreach (var slip in new[] { new WheelSet(4f, 4f, 3f, 3f), new WheelSet(1.6f, 1.6f, 0.9f, 0.9f) })
+        // Braking hard in a straight line, the wheels locked, or the fronts held by the ABS with the rears at the
+        // edge of locking: the left trigger only (steady when locked, taps when held at the edge).
+        foreach (var slip in new[] { new WheelSet(4f, 4f, 3f, 3f), new WheelSet(1.6f, 1.6f, 2f, 2f) })
         {
             var brake = Driving(brake: 255);
             brake.TireSlipRatio = new WheelSet(-slip.FrontLeft, -slip.FrontRight, -slip.RearLeft, -slip.RearRight);
             brake.TireCombinedSlip = slip;
-            Assert.Equal(Balance.Neutral, LiveXbox.BalanceOf(brake, SlipSensitivity.High, out _));
             var y = new LiveXbox();
+            var felt = 0;
             for (long t = 0; t < 1000; t += 16)
             {
                 var m = y.Update(brake, feel, t);
-                Assert.True(m.LeftTrigger > 0f && m.LeftMotor == 0f && m.RightMotor == 0f, m.ToString());
+                Assert.True(m.RightTrigger == 0f && m.LeftMotor == 0f && m.RightMotor == 0f, m.ToString());
+                if (m.LeftTrigger > 0f) felt++;
             }
+            Assert.True(felt > 15, felt.ToString());
         }
 
         // A slide that is mostly sideways still counts, even with the rears spinning (power oversteer)
@@ -365,14 +491,50 @@ public class XboxFeelTests
         powerSlide.TireSlipRatio = new WheelSet(0f, 0f, 1.5f, 1.5f);
         powerSlide.TireSlipAngle = new WheelSet(0.2f, 0.2f, 1.6f, 1.6f);
         powerSlide.TireCombinedSlip = new WheelSet(0.2f, 0.2f, 2.2f, 2.2f);
-        Assert.Equal(Balance.Oversteer, LiveXbox.BalanceOf(powerSlide, SlipSensitivity.Medium, out _));
-        Assert.True(new LiveXbox().Update(powerSlide, feel, 0).LeftMotor > 0f);
+        Assert.True(Run(new LiveXbox(), powerSlide, feel, 0, 32).LeftMotor > 0f);
         var pushing = Driving(brake: 120);
         pushing.TireSlipRatio = new WheelSet(-0.5f, -0.5f, -0.3f, -0.3f);
         pushing.TireSlipAngle = new WheelSet(1.6f, 1.6f, 0.4f, 0.4f);
         pushing.TireCombinedSlip = new WheelSet(1.7f, 1.7f, 0.5f, 0.5f);
-        Assert.Equal(Balance.Understeer, LiveXbox.BalanceOf(pushing, SlipSensitivity.Medium, out _));
-        Assert.True(new LiveXbox().Update(pushing, feel, 0).RightMotor > 0f);
+        Assert.True(Run(new LiveXbox(), pushing, feel, 0, 32).RightMotor > 0f);
+    }
+
+    [Fact]
+    public void AGripsWarningTapIsLiftedToAQuarterAfterTheOverallStrengthNeverAboveItsOwnStrength()
+    {
+        // The owner's overall 90% with the understeer at 55%: the taps' body (35% of 0.55, times 0.9 = 0.17) was
+        // under what the grips' motors show. It is lifted to 0.25 on the wire (0.24 in 2% steps), the kick stays
+        // 0.41 × 0.9 = 0.37 (0.38) and "perdeu" stays 0.55 × 0.9 = 0.50; the test button plays the same.
+        var feel = new XboxFeel { overall = 0.9f };
+        Assert.InRange(LiveXbox.Sample(XboxEffect.Understeer, feel, 0f, 0).RightMotor, 0.36f, 0.39f);
+        Assert.InRange(LiveXbox.Sample(XboxEffect.Understeer, feel, 0f, 100).RightMotor, 0.24f, 0.26f);
+        Assert.Equal(0f, LiveXbox.Sample(XboxEffect.Understeer, feel, 0f, 200).RightMotor);
+        Assert.Equal(0.5f, LiveXbox.Sample(XboxEffect.Understeer, feel, 0.75f, 1500).RightMotor, 2);
+        // On the road the same: no pulse under 0.24, nothing added between them.
+        var under = Driving();
+        under.TireSlipAngle = new WheelSet(1f, 1f, 0.3f, 0.3f);
+        var x = new LiveXbox();
+        var low = 1f;
+        var off = 0;
+        for (long t = 0; t <= 1000; t += 10)
+        {
+            var m = x.Update(under, feel, t);
+            if (m.RightMotor > 0f) low = Math.Min(low, m.RightMotor);
+            else off++;
+        }
+        Assert.Equal(SlipStage.Warn, x.Slip.Understeer);
+        Assert.InRange(low, 0.24f, 0.26f);
+        Assert.True(off >= 40, off.ToString());
+        // A strength under the floor: the taps are the strength itself (0.2 × 0.9 = 0.18), never above "perdeu".
+        feel.understeer!.strength = 0.2f;
+        Assert.Equal(0.18f, LiveXbox.Sample(XboxEffect.Understeer, feel, 0f, 0).RightMotor, 2);
+        Assert.Equal(0.18f, LiveXbox.Sample(XboxEffect.Understeer, feel, 0f, 100).RightMotor, 2);
+        Assert.Equal(0.18f, LiveXbox.Sample(XboxEffect.Understeer, feel, 0.75f, 1500).RightMotor, 2);
+        // The floor lifts only the slip taps: a weak engine on the same grip stays weak.
+        feel.understeer.on = false;
+        feel.engine!.on = true;
+        feel.engine.strength = 0.05f;
+        Assert.InRange(new LiveXbox().Update(Driving(throttle: 255), feel, 0).RightMotor, 0.02f, 0.04f);
     }
 
     [Fact]
@@ -396,6 +558,39 @@ public class XboxFeelTests
         for (long t = 0; t < 1000; t += 10)
             if (x.Update(p, feel, 32 + t).RightMotor == 0f) off++;
         Assert.InRange(off, 40, 60);
+    }
+
+    [Fact]
+    public void OnARoughSurfaceThatGoesOnTheKerbsFadeAndComeBackAtTheNextKerb()
+    {
+        var feel = new XboxFeel();
+        Assert.True(feel.kerbsFade);
+        Assert.Equal(3000, feel.kerbsFadeAfterMs);
+        var x = new LiveXbox();
+        var dirt = Driving(speed: 50f);
+        dirt.SurfaceRumble = new WheelSet(0.6f, 0.6f, 0.6f, 0.6f);
+        // Three seconds whole, then down to nothing over two.
+        for (long t = 0; t <= 3000; t += 10) Assert.Equal(0.7f, x.Update(dirt, feel, t).LeftMotor, 2);
+        for (long t = 3010; t < 4000; t += 10) x.Update(dirt, feel, t);
+        Assert.InRange(x.Update(dirt, feel, 4000).RightMotor, 0.33f, 0.37f);
+        for (long t = 4010; t <= 5000; t += 10) x.Update(dirt, feel, t);
+        Assert.True(x.Update(dirt, feel, 5010).IsOff);
+        // A smooth patch of 400 ms is the same dirt; one of 500 ms is the end of it.
+        var smooth = Driving(speed: 50f);
+        for (long t = 5020; t < 5420; t += 10) x.Update(smooth, feel, t);
+        Assert.True(x.Update(dirt, feel, 5420).IsOff);
+        for (long t = 5430; t < 5930; t += 10) x.Update(smooth, feel, t);
+        Assert.Equal(0.7f, x.Update(dirt, feel, 5930).LeftMotor, 2);
+
+        // Turned off, the rumble stays; with a shorter delay it fades sooner. The test button is not faded.
+        feel.kerbsFade = false;
+        var y = new LiveXbox();
+        for (long t = 0; t <= 8000; t += 10) Assert.Equal(0.7f, y.Update(dirt, feel, t).LeftMotor, 2);
+        feel.kerbsFade = true;
+        feel.kerbsFadeAfterMs = 1000;
+        var z = new LiveXbox();
+        Assert.True(Run(z, dirt, feel, 0, 3100).IsOff);
+        Assert.Equal(0.7f, LiveXbox.Sample(XboxEffect.Kerbs, feel, 1f, 2400, side: -1).LeftMotor, 2);
     }
 
     [Fact]
@@ -491,9 +686,29 @@ public class XboxFeelTests
     public void EveryEffectCanBeTriedAwayFromTheRoad()
     {
         var feel = new XboxFeel();
-        Assert.Equal(1f, LiveXbox.Sample(XboxEffect.BrakeLock, feel, 1f, 0).LeftTrigger);
-        Assert.Equal(Trigger(0.45f), LiveXbox.Sample(XboxEffect.BrakeLock, feel, 0f, 0).LeftTrigger);
-        Assert.Equal(Trigger(0.8f), LiveXbox.Sample(XboxEffect.Wheelspin, feel, 1f, 0).RightTrigger);
+        // The slip effects: 1.2 s of warning taps, then 0.8 s of "perdeu", steady.
+        Assert.Equal(Trigger(0.35f), LiveXbox.Sample(XboxEffect.BrakeLock, feel, 0f, 0).LeftTrigger);
+        Assert.Equal(0f, LiveXbox.Sample(XboxEffect.BrakeLock, feel, 0.1f, 150).LeftTrigger);
+        Assert.Equal(1f, LiveXbox.Sample(XboxEffect.BrakeLock, feel, 0.75f, 1500).LeftTrigger);
+        Assert.Equal(Trigger(0.8f), LiveXbox.Sample(XboxEffect.Wheelspin, feel, 0.75f, 1500).RightTrigger);
+        Assert.Equal(new XboxMotors(0f, 0.55f, 0f, 0f), LiveXbox.Sample(XboxEffect.Understeer, feel, 0.75f, 1500));
+        Assert.Equal(new XboxMotors(0.7f, 0f, 0f, 0f), LiveXbox.Sample(XboxEffect.Oversteer, feel, 0.75f, 1500));
+        Assert.Equal(2000, LiveXbox.SampleMs(XboxEffect.BrakeLock, feel));
+        Assert.Equal(2000, LiveXbox.SampleMs(XboxEffect.Oversteer));
+        // The warning's taps never fill their gaps; at sensitivity 0 the test is "perdeu" alone.
+        var gaps = 0;
+        for (long t = 0; t < 1200; t += 5)
+        {
+            var left = LiveXbox.Sample(XboxEffect.Oversteer, feel, t / 2000f, t).LeftMotor;
+            // The kick is 0.75 of the strength up to KickTop: 0.45 for the oversteer's 0.7.
+            Assert.InRange(left, 0f, Math.Min(SlipPulse.KickTop, SlipPulse.KickShare * 0.7f));
+            if (left == 0f) gaps++;
+        }
+        Assert.True(gaps > 80, gaps.ToString());
+        feel.oversteer!.sens = 0f;
+        Assert.Equal(800, LiveXbox.SampleMs(XboxEffect.Oversteer, feel));
+        Assert.Equal(0.7f, LiveXbox.Sample(XboxEffect.Oversteer, feel, 0f, 0).LeftMotor);
+        Assert.True(LiveXbox.Sample(XboxEffect.Oversteer, feel, 1f, 800).IsOff);
         // The cue: three bumps on the grips by default.
         Assert.Equal(new XboxMotors(0.8f, 0.8f, 0f, 0f), LiveXbox.Sample(XboxEffect.ShiftCue, feel, 0f, 0));
         Assert.True(LiveXbox.Sample(XboxEffect.ShiftCue, feel, 0f, 400).IsOff);
@@ -501,15 +716,11 @@ public class XboxFeelTests
         Assert.Equal(1400, LiveXbox.SampleMs(XboxEffect.ShiftCue));
         feel.cuePlace = nameof(CuePlace.Trigger);
         Assert.Equal(new XboxMotors(0f, 0f, 0f, Trigger(0.8f)), LiveXbox.Sample(XboxEffect.ShiftCue, feel, 0f, 0));
-        Assert.Equal(new XboxMotors(0f, 0.55f, 0f, 0f), LiveXbox.Sample(XboxEffect.Understeer, feel, 1f, 0));
-        Assert.Equal(new XboxMotors(0.7f, 0f, 0f, 0f), LiveXbox.Sample(XboxEffect.Oversteer, feel, 1f, 0));
         Assert.Equal(0.7f, LiveXbox.Sample(XboxEffect.Kerbs, feel, 0f, 0, side: -1).LeftMotor, 2);
         Assert.Equal(0.7f, LiveXbox.Sample(XboxEffect.Kerbs, feel, 0f, 0, side: 1).RightMotor, 2);
         Assert.Equal(0.9f, LiveXbox.Sample(XboxEffect.Impacts, feel, 0f, 0).LeftMotor, 2);
         Assert.True(LiveXbox.Sample(XboxEffect.Impacts, feel, 0f, LiveXbox.HitMs).IsOff);
-        // A climbing test never drops to nothing between its beats.
-        for (long t = 0; t < 2500; t += 15)
-            Assert.True(LiveXbox.Sample(XboxEffect.Oversteer, feel, t / 2500f, t).LeftMotor > 0f);
+        Assert.Equal(2500, LiveXbox.SampleMs(XboxEffect.Kerbs, feel));
     }
 
     [Fact]
@@ -570,12 +781,18 @@ public class XboxFeelTests
         Assert.Equal(CuePlace.Body, old.Cue);
         Assert.Equal(XboxFeel.Steady, old.shiftCue!.hz);
         Assert.True(old.kerbsFollowSpeed);
+        Assert.True(old.kerbsFade);
+        Assert.Equal(XboxFeel.KerbFadeDefaultMs, old.kerbsFadeAfterMs);
         Assert.Equal(0.45f, old.brakeLock!.strengthStart, 3);
         Assert.Equal(0.35f, old.wheelspin!.strengthStart, 3);
         foreach (var e in new[] { XboxEffect.BrakeWeight, XboxEffect.Kerbs, XboxEffect.Impacts, XboxEffect.Engine })
             Assert.Equal(XboxFeel.Steady, old[e].hz);
         Assert.True(old.understeer!.on && old.oversteer!.on);
         Assert.Equal(XboxFeel.Default(XboxEffect.Understeer).strength, old.understeer.strength);
+        // The two stages: the default sensitivity, and the brake's gate at half the pedal.
+        Assert.Equal(SlipScale.DefaultSens, old.brakeLock.sens);
+        Assert.Equal(XboxFeel.BrakePedal, old.brakeLock.pedal);
+        Assert.Equal(0.15f, old.wheelspin.pedal);
 
         // Written and read back, nothing changes.
         var again = Read(Write(old));
@@ -583,8 +800,96 @@ public class XboxFeelTests
         Assert.Contains("\"strengthStart\"", Write(old));
     }
 
+    /// <summary>The Xbox part of the settings as beta 5 wrote them with its defaults.</summary>
+    private const string Beta5 = "{\"live\":false,\"overall\":1,"
+        + "\"brakeLock\":{\"on\":true,\"strength\":1,\"hz\":5,\"hzTop\":15,\"slipStart\":0.25,\"slipFull\":6.2,\"pedal\":0.03,\"slipStartRear\":0.25,\"strengthStart\":0.45},"
+        + "\"brakeWeight\":{\"on\":false,\"strength\":0.25,\"hz\":15,\"hzTop\":0,\"slipStart\":0,\"slipFull\":0,\"pedal\":0,\"slipStartRear\":0},"
+        + "\"wheelspin\":{\"on\":true,\"strength\":0.8,\"hz\":6,\"hzTop\":15,\"slipStart\":3.3,\"slipFull\":3.4,\"pedal\":0.15,\"slipStartRear\":0.25,\"strengthStart\":0.35},"
+        + "\"shiftCue\":{\"on\":true,\"strength\":0.8,\"hz\":15,\"hzTop\":0,\"slipStart\":0,\"slipFull\":0,\"pedal\":0,\"slipStartRear\":0},"
+        + "\"kerbs\":{\"on\":true,\"strength\":0.7,\"hz\":15,\"hzTop\":0,\"slipStart\":0,\"slipFull\":0,\"pedal\":0,\"slipStartRear\":0},"
+        + "\"impacts\":{\"on\":true,\"strength\":0.9,\"hz\":15,\"hzTop\":0,\"slipStart\":0,\"slipFull\":0,\"pedal\":0,\"slipStartRear\":0},"
+        + "\"engine\":{\"on\":false,\"strength\":0.2,\"hz\":15,\"hzTop\":0,\"slipStart\":0,\"slipFull\":0,\"pedal\":0,\"slipStartRear\":0},"
+        + "\"foldTriggers\":true,\"cuePlace\":\"Body\",\"kerbsFollowSpeed\":true,"
+        + "\"understeer\":{\"on\":true,\"strength\":0.55,\"hz\":9,\"hzTop\":13,\"slipStart\":0,\"slipFull\":0,\"pedal\":0,\"slipStartRear\":0,\"strengthStart\":0.25},"
+        + "\"oversteer\":{\"on\":true,\"strength\":0.7,\"hz\":4,\"hzTop\":7,\"slipStart\":0,\"slipFull\":0,\"pedal\":0,\"slipStartRear\":0,\"strengthStart\":0.35}}";
+
     [Fact]
-    public void TheDualSenseIgnoresTheStartIntensity()
+    public void ABeta5FileGetsTheSensitivityOnceAndKeepsItsOldNumbers()
+    {
+        var f = Read(Beta5);
+        foreach (var e in new[] { XboxEffect.BrakeLock, XboxEffect.Wheelspin, XboxEffect.Understeer, XboxEffect.Oversteer })
+            Assert.Equal(SlipScale.DefaultSens, f[e].sens);
+        foreach (var e in new[] { XboxEffect.BrakeWeight, XboxEffect.ShiftCue, XboxEffect.Kerbs, XboxEffect.Impacts, XboxEffect.Engine })
+            Assert.Null(f[e].sens);
+        Assert.Equal(XboxFeel.BrakePedal, f.brakeLock!.pedal);
+        Assert.Equal(0.15f, f.wheelspin!.pedal);
+        // Kept for beta 5, even if no longer read.
+        Assert.Equal(0.25f, f.brakeLock.slipStart);
+        Assert.Equal(0.25f, f.brakeLock.slipStartRear);
+        Assert.Equal(6.2f, f.brakeLock.slipFull);
+        Assert.Equal(5f, f.brakeLock.hz);
+        Assert.Equal(XboxFeel.Steady, f.brakeLock.hzTop);
+        Assert.Equal(0.45f, f.brakeLock.strengthStart);
+        Assert.Equal(3.3f, f.wheelspin.slipStart);
+        Assert.Equal(9f, f.understeer!.hz);
+        Assert.Equal(13f, f.understeer.hzTop);
+        Assert.True(f.kerbsFade);
+        Assert.Equal(3000, f.kerbsFadeAfterMs);
+        // The same as a fresh feel, and the same again after another clean or a trip through the file.
+        Assert.Equal(Write(new XboxFeel()), Write(f));
+        var text = Write(f);
+        Assert.Equal(text, Write(f.Clean()));
+        Assert.Equal(text, Write(Read(text)));
+        Assert.Equal(4, text.Split("\"sens\":").Length - 1);
+    }
+
+    [Fact]
+    public void TheOwnersFileGetsTheSensitivityAndTheBrakeGateAtHalfOnce()
+    {
+        // His Xbox brake as it was on 2026-12-17: an early start, a quick top and no pedal gate.
+        var f = Read("{\"overall\":0.1,\"brakeLock\":{\"on\":true,\"strength\":1,\"strengthStart\":0.1,\"hz\":2,\"hzTop\":15,"
+            + "\"slipStart\":0.05,\"slipStartRear\":0.05,\"slipFull\":0.25,\"pedal\":0},"
+            + "\"wheelspin\":{\"on\":true,\"strength\":1,\"strengthStart\":0.45,\"hz\":6,\"hzTop\":15,\"slipStart\":3.3,\"slipStartRear\":0.25,\"slipFull\":3.4,\"pedal\":0.15}}");
+        var brake = f.brakeLock!;
+        Assert.Equal(0.3f, brake.sens);
+        Assert.Equal(0.5f, brake.pedal);
+        Assert.Equal(1f, brake.strength);
+        Assert.Equal(0.1f, brake.strengthStart);
+        Assert.Equal(2f, brake.hz);
+        Assert.Equal(15f, brake.hzTop);
+        Assert.Equal(0.05f, brake.slipStart);
+        Assert.Equal(0.05f, brake.slipStartRear);
+        Assert.Equal(0.25f, brake.slipFull);
+        Assert.Equal(0.3f, f.wheelspin!.sens);
+        Assert.Equal(0.15f, f.wheelspin.pedal);
+        Assert.Equal(0.1f, f.overall);
+        var text = Write(f);
+        Assert.Equal(text, Write(Read(text)));
+
+        // Once moved, his choices stay: a gate of 0 now means it, and any gate up to the whole pedal.
+        brake.pedal = 0f;
+        brake.sens = 0f;
+        var back = Read(Write(f));
+        Assert.Equal(0f, back.brakeLock!.pedal);
+        Assert.Equal(0f, back.brakeLock.sens);
+        Assert.Equal(1f, Read("{\"brakeLock\":{\"on\":true,\"strength\":1,\"pedal\":1.5,\"sens\":0.3}}").brakeLock!.pedal);
+        Assert.Equal(0.8f, Read("{\"brakeLock\":{\"on\":true,\"strength\":1,\"pedal\":0.8}}").brakeLock!.pedal);
+        Assert.Equal(1f, Read("{\"brakeLock\":{\"on\":true,\"strength\":1,\"sens\":7}}").brakeLock!.sens);
+        // A file without the slip effects gets their defaults; one with a fade delay out of range gets it pulled in.
+        var bare = Read("{\"kerbsFade\":false,\"kerbsFadeAfterMs\":20000}");
+        Assert.Equal(XboxFeel.BrakePedal, bare.brakeLock!.pedal);
+        Assert.Equal(SlipScale.DefaultSens, bare.oversteer!.sens);
+        Assert.False(bare.kerbsFade);
+        Assert.Equal(XboxFeel.KerbFadeMaxMs, bare.kerbsFadeAfterMs);
+        Assert.Equal(XboxFeel.KerbFadeMinMs, Read("{\"kerbsFadeAfterMs\":200}").kerbsFadeAfterMs);
+        Assert.Equal(XboxFeel.KerbFadeDefaultMs, Read("{\"kerbsFadeAfterMs\":0}").kerbsFadeAfterMs);
+        // A hand-edited delay lands on the page's half-second steps, so what the page shows is what is used.
+        Assert.Equal(1000, Read("{\"kerbsFadeAfterMs\":1234}").kerbsFadeAfterMs);
+        Assert.Equal(3500, Read("{\"kerbsFadeAfterMs\":3400}").kerbsFadeAfterMs);
+    }
+
+    [Fact]
+    public void TheDualSenseIgnoresTheStartIntensityAndTheSensitivity()
     {
         var pad = new PadFeel();
         Assert.DoesNotContain("strengthStart", Write(pad));
@@ -592,6 +897,12 @@ public class XboxFeelTests
         // A DualSense slip shake keeps one strength whatever the start intensity says.
         pad.wheelspin!.strengthStart = 0.1f;
         Assert.Equal(LiveTriggers.SlipShake(new PadFeel().wheelspin!, 0.5f), LiveTriggers.SlipShake(pad.wheelspin, 0.5f));
+        // The Xbox's two stages are not the DualSense's: no sensitivity there, never written, and its gate stays.
+        var read = (PadFeel)new DataContractJsonSerializer(typeof(PadFeel)).ReadObject(new MemoryStream(Encoding.UTF8.GetBytes(Write(new PadFeel()))))!;
+        read.Clean();
+        foreach (FeelEffect e in System.Enum.GetValues(typeof(FeelEffect))) Assert.Null(read[e].sens);
+        Assert.DoesNotContain("\"sens\"", Write(read));
+        Assert.Equal(0.03f, read.brakeLock!.pedal);
     }
 
     [Fact]

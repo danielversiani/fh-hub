@@ -25,12 +25,29 @@ namespace ForzaPaddock.App.Overlay
         /// </summary>
         public static readonly IReadOnlyList<(string Name, Func<FontFamily?> Family)> Bundled = new (string, Func<FontFamily?>)[]
         {
+            // The cards' four first (the owner, 2026-12-19: "Essas fontes que foram usadas aqui nesses mockups tem que ficar com
+            // destaque na caixa de seleção"): the picker shows them in a highlighted group of their own (CardsCount).
+            (Dots, () => EmbeddedFonts.Named("Doto Black")),
+            ("Barlow Condensed SemiBold", () => EmbeddedFonts.Named("Barlow Condensed SemiBold")),
+            ("Space Mono", () => EmbeddedFonts.Named("Space Mono")),
             ("Barlow Medium", EmbeddedFonts.Barlow),
             ("Rajdhani SemiBold", () => EmbeddedFonts.Named("Rajdhani SemiBold")),
             ("Orbitron Medium", () => EmbeddedFonts.Named("Orbitron Medium")),
             ("Oswald Medium", () => EmbeddedFonts.Named("Oswald Medium")),
             ("Saira SemiBold", () => EmbeddedFonts.Named("Saira SemiBold")),
         };
+
+        /// <summary>
+        /// The dot-matrix typeface's name in the picker and the files. A box that takes it draws its numbers in dots; its words,
+        /// and the figures too small for dots, stay in the box's usual typefaces (<see cref="BoxPainter"/>, CardFonts).
+        /// </summary>
+        public const string Dots = "Doto";
+
+        /// <summary>How many of <see cref="Bundled"/>, from the start, are the cards' own, highlighted in the picker.</summary>
+        public const int CardsCount = 4;
+
+        /// <summary>Whether a style's font name is the dot matrix.</summary>
+        public static bool IsDots(string? name) => string.Equals(name?.Trim(), Dots, StringComparison.OrdinalIgnoreCase);
 
         private static readonly object Lock = new object();
         /// <summary>Each name asked for, found or not (a missing font is not looked for again at every picture).</summary>

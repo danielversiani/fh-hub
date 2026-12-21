@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using ForzaPaddock.App.Overlay;
 using ForzaPaddock.App.Pad;
@@ -17,8 +19,9 @@ namespace ForzaPaddock.App
 {
     /// <summary>
     /// The app's window (the owner's layout of 2026-12-03): the main menu on the left, a header with the
-    /// part and page shown, what the app is receiving and the "turn overlays on" button; the page; the
-    /// part's tabs floating at the bottom, like a phone app's; and a footer.
+    /// part and page shown, what the app is receiving and the "turn overlays on" button; under it the overlay
+    /// presets as chips (2026-12-19); the page; the part's tabs floating at the bottom, like a phone app's; and
+    /// a footer.
     /// It also holds what the pages share: the telemetry, the overlays, the presets and the stores.
     /// </summary>
     internal sealed partial class MainForm : Form
@@ -27,13 +30,23 @@ namespace ForzaPaddock.App
         /// <summary>Closing for good (the tray's Exit, a restart): the X's trip to the tray does not apply.</summary>
         private bool _exiting;
         private readonly Timer _timer = new Timer { Interval = 100 };
+        /// <summary>Builds the window again a moment after the text size changed (<see cref="RebuildSoon"/>).</summary>
+        private readonly Timer _rebuildTimer = new Timer { Interval = 350 };
         private readonly NotifyIcon _tray;
-        private readonly Header _header;
-        private readonly Panel _main = new Panel { Dock = DockStyle.Fill };
-        private readonly Panel _body = new Panel { Dock = DockStyle.Fill };
-        private readonly SideNav _side = new SideNav();
-        private readonly TabBar _tabs = new TabBar();
-        private readonly Footer _footer = new Footer();
+        /// <summary>The tray's "Editar caixas" / "Terminar edição" (A5 of the 2026-12-21 sweep).</summary>
+        private ToolStripMenuItem? _trayEdit;
+        // The window's parts: made by BuildUi, and made again on another scale or text size (RebuildUi, 2026-12-18).
+        private Header _header;
+        private Panel _main;
+        private Panel _body;
+        private SideNav _side;
+        private TabBar _tabs;
+        private Footer _footer;
+        /// <summary>The settings search (A6, 2026-12-18): a box over the page, opened by Ctrl+F or the header's magnifier.</summary>
+        private SettingsSearch _search;
+        /// <summary>The overlay presets as chips under the header (the owner, 2026-12-19), one click to switch.</summary>
+        private PresetChips _chips;
+        private bool _rebuilding;
         /// <summary>Every page, by its tab's key.</summary>
         private readonly Dictionary<string, Page> _pages = new Dictionary<string, Page>();
         private readonly List<Section> _sections = new List<Section>();
@@ -72,9 +85,6 @@ namespace ForzaPaddock.App
             Settings.Look.Clean();
             // The pictures of --preview keep the site's look, whatever the player chose.
             Look = preview ? new Core.Look.AppLook() : Settings.Look;
-            _header = new Header(() => SetLoaded(!(Overlay?.Loaded ?? false)), () => Go("creator"));
-            _body.BackColor = Theme.Bg;
-            _main.BackColor = Theme.Bg;
             Speedo = new SpeedoStore(Settings, saves: !preview);
             DeltaBar = new DeltaBarStore(Settings, saves: !preview);
             // The G-force radar's records per car: read in --preview too, never written there.
@@ -142,6 +152,11 @@ namespace ForzaPaddock.App
 #endif
             // The box's own button changed an option: kept like any other.
             Overlay.OptionsChanged += (s, e) => SaveSettings();
+            // Esc on a box while editing ends the editing (A5 of the 2026-12-21 sweep), after the key is handled.
+            Overlay.EndEditingAsked += (s, e) => BeginInvoke(new Action(() =>
+            {
+                if (Overlay.Editing) ToggleEditing(fromGame: true);
+            }));
             ApplyBoxOptions();
             // Presets as a snapshot (the owner's decision of 2026-12-14): a move, a resize or a box added or removed changes
             // the setup on screen at once and marks the preset changed; the preset keeps its snapshot until "Atualizar
@@ -200,20 +215,82 @@ namespace ForzaPaddock.App
             var menu = new ContextMenuStrip();
             menu.Items.Add(T.Get("tray.open"), null, (s, e) => ShowFromTray());
             menu.Items.Add(T.Get("button.overlaysOn"), null, (s, e) => SetLoaded(!Overlay.Loaded));
+            // The edit mode from the tray too (A5 of the 2026-12-21 sweep): a player over the game ends it without the window.
+            _trayEdit = (ToolStripMenuItem)menu.Items.Add(T.Get("button.edit"), null, (s, e) => ToggleEditing(fromGame: !Visible || WindowState == FormWindowState.Minimized));
             menu.Items.Add(T.Get("tray.exit"), null, (s, e) => Exit());
             _tray.ContextMenuStrip = menu;
             _tray.DoubleClick += (s, e) => ShowFromTray();
 
+            BuildUi();
+            Go("home");
+            _rebuildTimer.Tick += (s, e) => RebuildTick();
+
+            if (preview) return;
+            Hub.PacketSink = (p, shiftNow) =>
+            {
+                Controller.OnPacket(p, shiftNow);
+                Xbox.OnPacket(p, shiftNow);
+                Tablet.OnPacket(p, shiftNow);
+            };
+            Xbox.Start();
+            // Only the owner's edition sends to the tablet (the owner, 2026-12-15: "É algo bem nichado que faz sentido pra mim
+            // só"); the other editions never turn it on, even with a settings file that has it on.
+            Tablet.Configure(Edition.Owner && Settings.TabletOn, Settings.TabletAddress, Settings.TabletPort, Settings.TabletCode);
+            // Every finished lap goes to the records list (recorded or not); a rewind across the line takes one back.
+            Hub.LapDone += LapRecords.OnLapDone;
+            Hub.LapTakenBack += LapRecords.OnLapTakenBack;
+            LapRecords.Start();
+            Hub.Start(Settings.ListenPort, Settings.RelayPort);
+            ApplyObs();
+            if (Settings.LoadPresetOnStart || loadPreset) SetLoaded(true);
+            // A key field waiting for keys: the app's own keys are let go until it is done (see ApplyHotkey).
+            HotkeyField.CapturingChanged += ApplyHotkey;
+            // The presets' controller shortcuts (2026-12-14): the field waiting for the controller, a shortcut pressed,
+            // a shortcut taken from the player's hands.
+            PadShortcutField.CapturingChanged += PadCapturingChanged;
+            PadShortcuts.Pressed += PresetFromPad;
+            PadShortcuts.Taken += shortcut => PadShortcutField.Capturing?.Take(shortcut);
+            _timer.Tick += (s, e) => Tick();
+            _timer.Start();
+        }
+
+        /// <summary>
+        /// Makes the window's parts, the main menu, the header, the page area, the floating tabs and the footer, then
+        /// every part of the app with its tabs and pages (the owner's list of 2026-12-03; "Laps" became LABS). The
+        /// constructor calls it once; <see cref="RebuildUi"/> calls it again, since the controls take their sizes and
+        /// fonts when they are made (Theme.S, Theme.Body) and another screen scale or text size needs new ones.
+        /// </summary>
+        [MemberNotNull(nameof(_header), nameof(_main), nameof(_body), nameof(_side), nameof(_tabs), nameof(_footer), nameof(_search), nameof(_chips))]
+        private void BuildUi()
+        {
+            _header = new Header(() => SetLoaded(!(Overlay?.Loaded ?? false)), () => Go("creator"), OpenSearch);
+            _main = new Panel { Dock = DockStyle.Fill, BackColor = Theme.Bg };
+            _body = new Panel { Dock = DockStyle.Fill, BackColor = Theme.Bg };
+            _side = new SideNav();
+            _tabs = new TabBar();
+            _footer = new Footer();
+            // The preset chips (the owner, 2026-12-19: "trazer pra cima os presets de overlay pra facilitar a troca quando
+            // for fazer pelo app e não pelos atalhos"): docked at the top like the header, and added before it, so they
+            // sit under it (docked controls stack in the reverse of the order added).
+            _chips = new PresetChips(this);
             _main.Controls.Add(_body);
             _main.Controls.Add(_footer);
+            _main.Controls.Add(_chips);
             _main.Controls.Add(_header);
             _main.Controls.Add(_tabs);
             _tabs.BringToFront();
+            // The chips hear of presets added, renamed, deleted or chosen, and of the "alterado" mark flipping (the tick
+            // raises it too). Subscribed here only: RebuildUi clears the event before building the window again.
+            PresetsChanged += _chips.Refresh;
+            // Over everything in the page area; it places itself under the preset chips when opened.
+            _search = new SettingsSearch(SearchableTabs, Go);
+            _main.Controls.Add(_search);
+            _search.BringToFront();
             _main.Layout += (s, e) => LayoutTabs();
             Controls.Add(_main);
             Controls.Add(_side);
 
-            // The main menu and each part's tabs (the owner's list of 2026-12-03; "Laps" became LABS).
+            // The main menu and each part's tabs.
             var home = AddSection("home", Theme.Glyph.Home, T.Get("nav.home"));
             AddTab(home, "home", Theme.Glyph.Home, T.Get("nav.home"), new HomePage(this));
             var overlays = AddSection("overlays", Theme.Glyph.Layers, T.Get("nav.overlays"));
@@ -276,33 +353,84 @@ namespace ForzaPaddock.App
             _side.Chosen += Go;
             _tabs.Chosen += Go;
             _side.Names = Look.menuNames;
-            Go("home");
+        }
 
-            if (preview) return;
-            Hub.PacketSink = (p, shiftNow) =>
+        /// <summary>
+        /// Builds the window again at the scale and text size of the moment (2026-12-18: the scale of the monitor the
+        /// window is on, and the text size live). The controls take Theme.S sizes and Theme fonts
+        /// when they are made, and the pages are many, so measuring every one again would mean touching each of them:
+        /// instead the code that builds the window at the start builds it again (<see cref="BuildUi"/>), and what runs
+        /// stays as it is: the telemetry, the overlays, the settings, the presets, the stores. What goes is the pages'
+        /// own moment (a design being arranged; the 3D analysis, which loads its laps again when its tab is shown) and
+        /// their scroll, except the page shown, which comes back to the same place.
+        /// </summary>
+        /// <param name="scrollScale">How much the page grew (the new scale over the old), for its scroll.</param>
+        public void RebuildUi(float scrollScale = 1f)
+        {
+            if (IsDisposed || Disposing || _rebuilding) return;
+            _rebuilding = true;
+            try
             {
-                Controller.OnPacket(p, shiftNow);
-                Xbox.OnPacket(p, shiftNow);
-                Tablet.OnPacket(p, shiftNow);
-            };
-            Xbox.Start();
-            Tablet.Configure(Settings.TabletOn, Settings.TabletAddress, Settings.TabletPort, Settings.TabletCode);
-            // Every finished lap goes to the records list (recorded or not); a rewind across the line takes one back.
-            Hub.LapDone += LapRecords.OnLapDone;
-            Hub.LapTakenBack += LapRecords.OnLapTakenBack;
-            LapRecords.Start();
-            Hub.Start(Settings.ListenPort, Settings.RelayPort);
-            ApplyObs();
-            if (Settings.LoadPresetOnStart || loadPreset) SetLoaded(true);
-            // A key field waiting for keys: the app's own keys are let go until it is done (see ApplyHotkey).
-            HotkeyField.CapturingChanged += ApplyHotkey;
-            // The presets' controller shortcuts (2026-12-14): the field waiting for the controller, a shortcut pressed,
-            // a shortcut taken from the player's hands.
-            PadShortcutField.CapturingChanged += PadCapturingChanged;
-            PadShortcuts.Pressed += PresetFromPad;
-            PadShortcuts.Taken += shortcut => PadShortcutField.Capturing?.Take(shortcut);
-            _timer.Tick += (s, e) => Tick();
-            _timer.Start();
+                var tab = "home";
+                foreach (var p in _pages) if (p.Value == _page) tab = p.Key;
+                var lasts = _sections.ToDictionary(s => s.Key, s => s.Last);
+                var scroll = _page == null ? 0 : -_page.AutoScrollPosition.Y;
+                SuspendLayout();
+                HelpTip.HideAll();
+                var old = Controls.Cast<Control>().ToList();
+                Controls.Clear();
+                // The pages hear of changes through these events and are about to go; the new ones subscribe again.
+                // Every subscriber lives in the window (checked 2026-12-18): one outside it would have to subscribe
+                // again after a rebuild.
+                PresetsChanged = null;
+                RecordingChanged = null;
+                GhostsChanged = null;
+                FeelPresetsChanged = null;
+                FeelApplied = null;
+                FeelListChanged = null;
+                foreach (var c in old) c.Dispose();
+                _pages.Clear();
+                _sections.Clear();
+                _sectionOf.Clear();
+                _page = null;
+                _analysis = null;
+                _pageStale = false;
+                // The text size the player chose since (Theme.Apply) takes effect now.
+                Theme.Commit();
+                Font = Theme.Body();
+                BackColor = Theme.Bg;
+                if (IsHandleCreated) Theme.DarkTitleBar(this);
+                BuildUi();
+                foreach (var s in _sections)
+                    if (lasts.TryGetValue(s.Key, out var last)) s.Last = last;
+                MinimumSize = new Size(Theme.S(760), Theme.S(620));
+                ResumeLayout(true);
+                Go(_pages.ContainsKey(tab) ? tab : "home");
+                if (scroll > 0 && _page != null) _page.AutoScrollPosition = new Point(0, (int)Math.Round(scroll * scrollScale));
+            }
+            finally
+            {
+                _rebuilding = false;
+            }
+        }
+
+        /// <summary>
+        /// The text size changed (Appearance): the window is built again a moment after the last
+        /// change, never with the mouse button down, so the steps of a slider become one rebuild, and the page that
+        /// asked is not disposed inside its own click (its slider keeps the mouse until the button is up).
+        /// </summary>
+        private void RebuildSoon()
+        {
+            _rebuildTimer.Stop();
+            _rebuildTimer.Start();
+        }
+
+        private void RebuildTick()
+        {
+            // Still dragging: the timer tries again at its next tick.
+            if ((Control.MouseButtons & MouseButtons.Left) != 0) return;
+            _rebuildTimer.Stop();
+            RebuildUi();
         }
 
         // What the pages share.
@@ -339,6 +467,9 @@ namespace ForzaPaddock.App
         public NewsStore News { get; } = new NewsStore();
         /// <summary>Whether a newer version of the app is out (the site's /data/app.json).</summary>
         public UpdateStore Updates { get; } = new UpdateStore();
+
+        /// <summary>The beta's term ended while the app was open: its window is up, the app closes after it.</summary>
+        private bool _betaOver;
         public GarageStore Garage { get; } = new GarageStore();
         public ScreenWatcher? Screens { get; }
         public SpeedoStore Speedo { get; }
@@ -435,17 +566,57 @@ namespace ForzaPaddock.App
             Tick();
         }
 
-        /// <summary>Puts the player's look on the window at once (colours, corners, shadows, glow, menu).</summary>
+        /// <summary>Every tab with its part's name, for the settings search (<see cref="SettingsSearch"/>).</summary>
+        private IEnumerable<(string section, string tabKey, string tab, Page page)> SearchableTabs()
+        {
+            foreach (var section in _sections)
+                foreach (var (key, _, label) in section.Tabs)
+                    if (_pages.TryGetValue(key, out var page)) yield return (section.Label, key, label, page);
+        }
+
+        /// <summary>Opens the settings search under the preset chips (Ctrl+F anywhere in the window, or the header's magnifier).</summary>
+        private void OpenSearch()
+        {
+            if (_rebuilding || IsDisposed) return;
+            _search.Open(_chips.Bottom);
+        }
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            // Ctrl+F anywhere in the window (A6, 2026-12-18). A key field waiting for keys takes them before the window
+            // sees them (HotkeyField.ProcessCmdKey), so a shortcut being recorded is not read as this.
+            if (keyData == (Keys.Control | Keys.F))
+            {
+                OpenSearch();
+                return true;
+            }
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
+
+        /// <summary>
+        /// Puts the player's look on the window at once (colours, background, corners, shadows, glow, menu). The text size was
+        /// taken by the controls when they were made: the window is built again a moment later
+        /// (<see cref="RebuildSoon"/>; until 2026-12-18 it waited for the app to open again).
+        /// </summary>
         public void ApplyLook()
         {
             Look.Clean();
-            Theme.Apply(Look, starting: false);
+            Color page = Theme.Bg, accent = Theme.Accent, accentText = Theme.AccentText;
+            var rebuild = Theme.Apply(Look, starting: false);
+            if (page != Theme.Bg || accent != Theme.Accent)
+            {
+                SuspendLayout();
+                rebuild |= !Theme.Recolour(this, page, accent, accentText);
+                ResumeLayout(false);
+                if (IsHandleCreated) Theme.DarkTitleBar(this);
+            }
             _side.Names = Look.menuNames;
             _tabs.Reshape();
             LookChanged?.Invoke();
             PerformLayout();
             Invalidate(true);
             LayoutTabs();
+            if (rebuild) RebuildSoon();
         }
 
         /// <summary>Raised after the player changes the look (the 3D analysis takes the colours too).</summary>
@@ -483,10 +654,21 @@ namespace ForzaPaddock.App
             _header.Loaded = Overlay.Loaded;
             if (Hub.Error != null) _header.Status.Set(T.Get("status.busyShort"), Theme.Bad);
             else if (Hub.DemoOn) _header.Status.Set(T.Get("status.demoShort"), Theme.Accent);
-            else if (f.Fresh) _header.Status.Set(f.Driving ? T.Format("status.receivingShort", f.PacketsPerSecond) : T.Get("status.menuShort"), Theme.Ok);
+            else if (f.Fresh) _header.Status.Set(f.Driving ? T.Format("status.receivingShort", f.PacketsPerSecond) : T.Get("status.menuShort"), Theme.Accent);
             else _header.Status.Set(T.Format("status.waitingShort", Settings.ListenPort), Theme.Faint);
             _footer.Status = Overlay.Loaded ? T.Format("footer.loaded", Current.Name) : T.Get("footer.unloaded");
             if (!IsPreview) Updates.RefreshIfOld();
+            // A beta whose term ends while it is open (2026-12-21): it says so and closes; nothing keeps running.
+            if (!IsPreview && !_betaOver && Updates.Term.Is == Core.BetaTerm.State.Over)
+            {
+                _betaOver = true;
+                var term = Updates.Term;
+                BeginInvoke(new Action(() =>
+                {
+                    Ui.BetaOver.Show(Visible ? this : null, term);
+                    Exit();
+                }));
+            }
             var newer = Updates.Newer;
             _footer.NewVersion = newer == null ? "" : T.Format("footer.update", newer);
             Controller.Tick();
@@ -512,15 +694,85 @@ namespace ForzaPaddock.App
         protected override void OnHandleCreated(EventArgs e)
         {
             base.OnHandleCreated(e);
+            // Opened on a monitor with another scale than the primary's (the window centres on the mouse's screen, and
+            // Theme.Init read the primary): its scale from the start, before the first paint. No WM_DPICHANGED comes
+            // for a window made where it is.
+            // Not for the site's pictures (--preview lays the window out off screen, where "its monitor" is whichever
+            // is nearest): they keep the primary's scale, the same on every PC.
+            var before = Theme.K;
+            if (!IsPreview && Theme.SetDpi(WindowDpi()))
+            {
+                RebuildUi(Theme.K / before);
+                ClientSize = new Size(Theme.S(1080), Theme.S(760));
+                CenterToScreen();
+            }
             Theme.DarkTitleBar(this);
             if (!IsPreview) ApplyHotkey();
         }
 
+        /// <summary>WM_DPICHANGED: the window is on a monitor with another scale (the app is per-monitor aware, app.manifest).</summary>
+        private const int WM_DPICHANGED = 0x02E0;
+
+        [DllImport("user32.dll")]
+        private static extern uint GetDpiForWindow(IntPtr hwnd);
+
+        /// <summary>The DPI of the monitor the window is on (Windows 10 1607+), or 0 when Windows cannot say.</summary>
+        private int WindowDpi()
+        {
+            try
+            {
+                return (int)GetDpiForWindow(Handle);
+            }
+            catch (EntryPointNotFoundException)
+            {
+                return 0;
+            }
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct RECT
+        {
+            public int Left;
+            public int Top;
+            public int Right;
+            public int Bottom;
+
+            public Rectangle ToRectangle() => Rectangle.FromLTRB(Left, Top, Right, Bottom);
+        }
+
+        /// <summary>
+        /// Takes the scale of the monitor the window moved to (A4, 2026-12-18): Theme.K follows it, the window is built
+        /// again and takes the bounds Windows suggests (the same size in inches, so the window neither grows nor
+        /// shrinks on the way). The overlays are left alone: they follow the game's screen on their own.
+        /// </summary>
+        private void TakeMonitorScale(int dpi, Rectangle suggested)
+        {
+            var before = Theme.K;
+            if (Theme.SetDpi(dpi)) RebuildUi(Theme.K / before);
+            if (!suggested.IsEmpty) Bounds = suggested;
+        }
+
         protected override void WndProc(ref Message m)
         {
+            if (m.Msg == WM_DPICHANGED && !IsPreview)
+            {
+                // LOWORD(wParam) is the new DPI; lParam points at the bounds Windows suggests for the window there.
+                // Handled here, not left to WinForms: on .NET Framework it scales nothing without an app.config
+                // opt-in, and the controls are made again anyway (RebuildUi). DefWndProc keeps Windows' own bookkeeping.
+                DefWndProc(ref m);
+                var dpi = (int)((long)m.WParam & 0xffff);
+                var suggested = m.LParam == IntPtr.Zero ? Rectangle.Empty : Marshal.PtrToStructure<RECT>(m.LParam).ToRectangle();
+                TakeMonitorScale(dpi, suggested);
+                return;
+            }
             if (m.Msg == Hotkey.WM_HOTKEY && m.WParam.ToInt32() == RecordHotkeyId)
             {
                 ToggleRecording(fromHotkey: true);
+                return;
+            }
+            if (m.Msg == Hotkey.WM_HOTKEY && m.WParam.ToInt32() == EditHotkeyId)
+            {
+                ToggleEditing(fromGame: true);
                 return;
             }
 #if OWNER
@@ -546,6 +798,13 @@ namespace ForzaPaddock.App
 
         /// <summary>Why the recording keys could not be set ("" when they work, or there are none).</summary>
         public string HotkeyError { get; private set; } = "";
+
+        /// <summary>The edit mode's key (A5 of the 2026-12-21 sweep; <see cref="AppSettings.EditHotkey"/>).</summary>
+        private const int EditHotkeyId = 0x4652;
+        private bool _editHotkeyOn;
+
+        /// <summary>Why the edit mode's key could not be set ("" when it works, or there is none).</summary>
+        public string EditHotkeyError { get; private set; } = "";
 
 #if OWNER
         /// <summary>The owner's sheet mode (ADR-0033), or null in --preview or without the OCR.</summary>
@@ -579,6 +838,8 @@ namespace ForzaPaddock.App
             if (IsPreview || !IsHandleCreated) return;
             if (_hotkeyOn) Hotkey.Unregister(Handle, RecordHotkeyId);
             _hotkeyOn = false;
+            if (_editHotkeyOn) Hotkey.Unregister(Handle, EditHotkeyId);
+            _editHotkeyOn = false;
 #if OWNER
             if (_sheetHotkeyOn) Hotkey.Unregister(Handle, SheetHotkeyId);
             _sheetHotkeyOn = false;
@@ -586,6 +847,12 @@ namespace ForzaPaddock.App
             ApplyPresetHotkeys();
             if (HotkeyField.Capturing != null) return;
             HotkeyError = "";
+            EditHotkeyError = "";
+            if (Hotkey.TryParse(Settings.EditHotkey, out var editKeys))
+            {
+                _editHotkeyOn = Hotkey.Register(Handle, EditHotkeyId, editKeys);
+                if (!_editHotkeyOn) EditHotkeyError = T.Format("laps.hotkey.taken", Hotkey.Text(editKeys));
+            }
 #if OWNER
             SheetHotkeyError = "";
             if (SheetMode != null && Hotkey.TryParse(Settings.SheetHotkey, out var sheetKeys))
@@ -665,7 +932,9 @@ namespace ForzaPaddock.App
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
             _timer.Dispose();
+            _rebuildTimer.Dispose();
             if (_hotkeyOn) Hotkey.Unregister(Handle, RecordHotkeyId);
+            if (_editHotkeyOn) Hotkey.Unregister(Handle, EditHotkeyId);
 #if OWNER
             if (_sheetHotkeyOn) Hotkey.Unregister(Handle, SheetHotkeyId);
 #endif
@@ -732,9 +1001,6 @@ namespace ForzaPaddock.App
             Overlay.Radar = Settings.Radar;
             // The player's controller box: the controller itself, or what the game receives.
             Hub.PadSource = options.PadSource;
-            // The Xbox's understeer/oversteer grips follow the Slip tab's sensitivity (ADR-0035).
-            Xbox.BalanceSensitivity = options.SlipSensitivity;
-            Tablet.BalanceSensitivity = options.SlipSensitivity;
             _liveDirty = true;
         }
 
@@ -931,6 +1197,15 @@ namespace ForzaPaddock.App
             PresetsChanged?.Invoke();
         }
 
+        /// <summary>Puts a box of the setup at a place in shares of the screen (its centre and width), turned on if it was off.</summary>
+        public void PlaceBox(BoxKind kind, double centreX, double centreY, double width)
+        {
+            if (IsPreview) return;
+            Overlay.PlaceBox(kind, centreX, centreY, width);
+            LiveBoxesChanged();
+            PresetsChanged?.Invoke();
+        }
+
         /// <summary>
         /// Closes the app and opens it again (a new language), with the boxes on if they were. The new
         /// copy waits for this one to let go of the Data Out port.
@@ -952,10 +1227,36 @@ namespace ForzaPaddock.App
             Tick();
         }
 
-        public void ToggleEditing()
+        /// <param name="fromGame">
+        /// Asked from over the game (Esc on a box, the edit key, the tray with the window away): a notice over the game says
+        /// what happened, as for the recording key.
+        /// </param>
+        public void ToggleEditing(bool fromGame = false)
         {
             Overlay.Editing = !Overlay.Editing;
+            // The Home's first steps (item A10 of the UX pass, 2026-12-18): the edit mode opened once is remembered. This
+            // is the only place the edit mode is turned on or off: the Layout's button, the tray, the edit key and Esc on a
+            // box (A5 of the 2026-12-21 sweep).
+            if (Overlay.Editing && (Settings.FirstSteps ??= new FirstSteps()).MarkEditOpened()) SaveSettings();
+            if (_trayEdit != null) _trayEdit.Text = T.Get(Overlay.Editing ? "button.editDone" : "button.edit");
+            // The edit button first in the presets row (2026-12-21) says the same.
+            _chips?.Refresh();
+            if (fromGame) Overlay.Notice(T.Get(Overlay.Editing ? "edit.notice.on" : "edit.notice.off"), Overlay.Editing ? Theme.Accent : Color.FromArgb(0x9a, 0xa1, 0xa9));
             Tick();
+        }
+
+        /// <summary>
+        /// Gives the edit mode its key ("" = none), the same way as <see cref="SetNextPresetHotkey"/>: refused, with the reason
+        /// given back, when another of the app's keys already is that key; "" when it was set.
+        /// </summary>
+        public string SetEditHotkey(string keys)
+        {
+            var holder = KeyHolder(EditOwner, Hotkey.Canonical(keys), ShortcutSide.App);
+            if (holder.Length > 0) return holder;
+            Settings.EditHotkey = keys;
+            SaveSettings();
+            ApplyHotkey();
+            return "";
         }
 
         public void ToggleDemo()
@@ -1349,7 +1650,7 @@ namespace ForzaPaddock.App
             var named = new List<LapInfo> { lap };
             NameLaps(named);
             var track = lap.trackName.Length > 0 ? lap.trackName : lap.route.Length > 0 ? lap.route : T.Get(lap.isLap ? "laps.circuit" : "laps.sprint");
-            var suggested = track + " " + HomePage.LapTime((float)lap.time).Replace(':', '.') + " " + LapsPage.CarOf(this, lap);
+            var suggested = track + " " + Core.Delta.DeltaText.LapTime((float)lap.time, System.Globalization.CultureInfo.InvariantCulture).Replace(':', '.') + " " + LapsPage.CarOf(this, lap);
             foreach (var bad in Path.GetInvalidFileNameChars()) suggested = suggested.Replace(bad, ' ');
             using (var dialog = new SaveFileDialog
             {
@@ -1404,11 +1705,15 @@ namespace ForzaPaddock.App
             Process.Start("explorer.exe", "\"" + folder + "\"");
         }
 
+        /// <summary>The window of the pictures never takes the focus from the game (or from what the player is typing in).</summary>
+        protected override bool ShowWithoutActivation => IsPreview;
+
         /// <summary>Draws every page to a PNG (for --preview).</summary>
-        public void RenderPages(string folder, string prefix = "main-")
+        public void RenderPages(string folder, string prefix = "main-", string[]? only = null)
         {
             foreach (var key in _pages.Keys.ToList())
             {
+                if (only != null && !only.Contains(key)) continue;
                 // A key naming both a menu part and one of its tabs would open the part's last tab: show that tab.
                 var part = _sections.Find(s => s.Key == key);
                 if (part != null && part.Tabs.Any(t => t.key == key)) part.Last = key;
@@ -1560,6 +1865,15 @@ namespace ForzaPaddock.App
             page.AutoScrollPosition = Point.Empty;
         }
 
+        /// <summary>The speedometer's page set to a design by its name, for the pictures of --preview-window.</summary>
+        internal void ShowDesign(string name, bool inGame, string? scene)
+        {
+            var bench = ((Ui.SpeedoPage)_pages["speedo"]).Bench;
+            if (Core.Speedo.SpeedoStyles.Find(name) is Core.Speedo.SpeedoDesign d) bench.ShowForPicture(d, false, null);
+            bench.View.InGame = inGame;
+            if (scene != null) bench.View.Scene = scene;
+        }
+
         /// <summary>For --preview: the speedometer's designs, scrolled into view, after <paramref name="setUp"/>.</summary>
         internal void RenderSpeedoBench(string path, Action<Ui.Workbench> setUp)
         {
@@ -1568,14 +1882,25 @@ namespace ForzaPaddock.App
             setUp(page.Bench);
             page.PerformLayout();
             Application.DoEvents();
-            // Its bottom above the tabs that float over the page.
-            var top = 0;
-            for (Control? c = page.Bench; c != null && c != page.Content; c = c.Parent) top += c.Top;
-            page.AutoScrollPosition = new Point(0, Math.Max(0, top + page.Bench.Height + Ui.Theme.S(100) - page.ClientSize.Height));
+            // The stage is pinned over the settings, which show from their top.
+            page.AutoScrollPosition = Point.Empty;
             page.PerformLayout();
             Application.DoEvents();
             Shoot(path);
             page.AutoScrollPosition = Point.Empty;
+        }
+
+        /// <summary>A page by its tab's key (--preview-window's clicks).</summary>
+        internal Page PageOf(string key) => _pages[key];
+
+        /// <summary>The settings search open over the page, with a text typed (--preview-window).</summary>
+        internal void RenderSearch(string folder, string text)
+        {
+            OpenSearch();
+            _search.Type(text);
+            Application.DoEvents();
+            Shoot(System.IO.Path.Combine(folder, "search.png"));
+            _search.Dismiss();
         }
 
         private void Shoot(string path)
@@ -1587,7 +1912,30 @@ namespace ForzaPaddock.App
                 for (var i = _main.Controls.Count - 1; i >= 0; i--)
                 {
                     var c = _main.Controls[i];
-                    if (c.Visible) c.DrawToBitmap(shot, new Rectangle(_main.Left + c.Left, _main.Top + c.Top, c.Width, c.Height));
+                    if (!c.Visible) continue;
+                    if (c == _body)
+                    {
+                        // Same for a page and the scroll bar over it.
+                        for (var p = c.Controls.Count - 1; p >= 0; p--)
+                            if (c.Controls[p].Visible) c.Controls[p].DrawToBitmap(shot, new Rectangle(_main.Left + c.Left + c.Controls[p].Left, _main.Top + c.Top + c.Controls[p].Top, c.Controls[p].Width, c.Controls[p].Height));
+                        continue;
+                    }
+                    var at = new Rectangle(_main.Left + c.Left, _main.Top + c.Top, c.Width, c.Height);
+                    if (c.Region == null)
+                    {
+                        c.DrawToBitmap(shot, at);
+                        continue;
+                    }
+                    // A control of another shape (the tabs): only its region, as on the screen.
+                    using (var alone = new Bitmap(c.Width, c.Height))
+                    using (var g = Graphics.FromImage(shot))
+                    using (var shape = c.Region.Clone())
+                    {
+                        c.DrawToBitmap(alone, new Rectangle(Point.Empty, c.Size));
+                        shape.Translate(at.Left, at.Top);
+                        g.Clip = shape;
+                        g.DrawImageUnscaled(alone, at.Location);
+                    }
                 }
                 shot.Save(path, System.Drawing.Imaging.ImageFormat.Png);
             }
@@ -1601,7 +1949,9 @@ namespace ForzaPaddock.App
 
         /// <summary>
         /// The part and the page on the left; on the right the button that backs the project, what the app is
-        /// receiving and the button that turns the overlays on and off (the owner: "Ligar overlays").
+        /// receiving and the button that turns the overlays on and off (the owner: "Ligar overlays"). Since 2026-12-19, as in the
+        /// demo: the app's name in spaced capitals with "APP · BETA" in the accent over the page's title, and everything as
+        /// pills. It sits on the page, so on the sand it is written in dark ink.
         /// </summary>
         private sealed class Header : Surface
         {
@@ -1616,7 +1966,7 @@ namespace ForzaPaddock.App
             /// <summary>Where the title's room ends, to draw the title again when it moves.</summary>
             private int _roomRight = -1;
 
-            public Header(Action toggle, Action support)
+            public Header(Action toggle, Action support, Action search)
             {
                 Dock = DockStyle.Top;
                 Load = new PillButton(T.Get("button.overlaysOn"), PillKind.Primary, Theme.Glyph.Play, (s, e) => toggle());
@@ -1632,6 +1982,13 @@ namespace ForzaPaddock.App
                 };
                 Support.MouseLeave += (s, e) => HelpTip.Hide(Support);
                 Support.MouseDown += (s, e) => HelpTip.Hide(Support);
+                // The settings search (A6, 2026-12-18): a magnifier alone, left of the heart, its name on hover.
+                var searchLabel = T.Get("search.button");
+                Search = new PillButton("", PillKind.Ghost, Theme.Glyph.Search, (s, e) => search()) { AccessibleName = searchLabel };
+                Search.MouseEnter += (s, e) => HelpTip.Show(Search, Search.ClientRectangle, searchLabel);
+                Search.MouseLeave += (s, e) => HelpTip.Hide(Search);
+                Search.MouseDown += (s, e) => HelpTip.Hide(Search);
+                Controls.Add(Search);
                 Controls.Add(Support);
                 Controls.Add(Status);
                 Controls.Add(Load);
@@ -1643,6 +2000,9 @@ namespace ForzaPaddock.App
             public PillButton Load { get; }
 
             public PillButton Support { get; }
+
+            /// <summary>The magnifier that opens the settings search; always shown, a square button like the heart alone.</summary>
+            public PillButton Search { get; }
 
             public bool Loaded
             {
@@ -1668,17 +2028,19 @@ namespace ForzaPaddock.App
                 var right = Width - Theme.S(24);
                 var bw = Load.PreferredWidth;
                 var bh = Load.HeightFor(bw);
-                Load.SetBounds(right - bw, (Height - bh) / 2 + Theme.ButtonShadow / 2, bw, bh);
-                var sw = Math.Max(Theme.S(150), Math.Min(Theme.S(320), Status.PreferredWidth));
+                Load.SetBounds(right - bw + Theme.ButtonShadow, (Height - bh) / 2 + Theme.ButtonShadow / 2, bw, bh);
+                // What the app receives gives in before the title does: its words are drawn closer, then smaller.
+                var sw = Math.Max(Status.TightestWidth, Math.Min(Math.Min(Theme.S(340), Status.PreferredWidth), right - bw - Theme.S(12) - _supportIcon - Theme.S(48) - Theme.S(170)));
                 Status.SetBounds(right - bw - Theme.S(12) - sw, (Height - Theme.S(30)) / 2, sw, Theme.S(30));
 
                 // "Back the project", left of the pill: with its name while the title keeps room for the longest
                 // page names, its heart alone while it keeps room for most, and none in the narrowest window
                 // with the menu's names on (the menu's own entry is right there). Decided on the pill's longest
                 // usual text, so the button does not change each time the pill does (a pause, back to the race).
-                var steady = right - bw - Theme.S(12) - Math.Max(sw, Theme.S(220));
+                // The magnifier (a square button, like the heart alone) always stays: its room is taken off first.
+                var steady = right - bw - Theme.S(12) - Math.Max(sw, Theme.S(220)) - Theme.S(12) - _supportIcon;
                 var wide = steady - Theme.S(12) - _supportWide - Theme.S(36) >= Theme.S(200);
-                _supportShown = wide || steady - Theme.S(12) - _supportIcon - Theme.S(36) >= Theme.S(120);
+                _supportShown = wide || steady - Theme.S(12) - _supportIcon - Theme.S(36) >= Theme.S(96);
                 var text = wide ? _supportLabel : "";
                 if (Support.Text != text)
                 {
@@ -1691,57 +2053,66 @@ namespace ForzaPaddock.App
                 var supportWidth = wide ? _supportWide : _supportIcon;
                 var supportHeight = Support.HeightFor(supportWidth);
                 Support.SetBounds(Status.Left - Theme.S(12) - supportWidth, (Height - supportHeight) / 2 + Theme.ButtonShadow / 2, supportWidth, supportHeight);
-                var roomRight = _supportShown ? Support.Left : Status.Left;
+                var searchHeight = Search.HeightFor(_supportIcon);
+                Search.SetBounds((_supportShown ? Support.Left : Status.Left) - Theme.S(12) - _supportIcon, (Height - searchHeight) / 2 + Theme.ButtonShadow / 2, _supportIcon, searchHeight);
+                var roomRight = Search.Left;
                 if (roomRight == _roomRight) return;
                 _roomRight = roomRight;
                 Invalidate();
             }
 
+            /// <summary>What follows the app's name: the collaborators' copy says so, the others "APP · BETA" while it is one.</summary>
+            private static string Badge => Edition.Collaborator ? T.Get("edition.collab").ToUpper(T.Culture)
+                : T.Get(Application.ProductVersion.IndexOf("beta", StringComparison.OrdinalIgnoreCase) >= 0 ? "window.badge.beta" : "window.badge");
+
             protected override void OnPaint(PaintEventArgs e)
             {
                 var g = e.Graphics;
                 Theme.Smooth(g);
-                using (var b = new SolidBrush(Theme.Bg)) g.FillRectangle(b, ClientRectangle);
-                // The title stops before the heart button, or before the pill when the button is away.
-                var room = new Rectangle(Theme.S(24), 0, Math.Max(0, (_supportShown ? Support.Left : Status.Left) - Theme.S(36)), Height);
-                var flags = TextFormatFlags.NoPadding | TextFormatFlags.EndEllipsis | TextFormatFlags.SingleLine;
+                // The title stops before the magnifier (which sits before the heart, or before the pill when the heart is away).
+                var room = new Rectangle(Theme.S(24), 0, Math.Max(0, Search.Left - Theme.S(36)), Height);
+                const TextFormatFlags flags = TextFormatFlags.NoPadding | TextFormatFlags.EndEllipsis | TextFormatFlags.SingleLine;
                 var titleFont = Theme.Display(21f);
-                var eyebrow = _eyebrow.ToUpper(T.Culture);
-                // The collaborators' app says so beside the title, in the accent. When a long title leaves no
-                // room for it (English titles in the narrowest window), it goes on the eyebrow's line instead,
-                // or, with no eyebrow, the title gives way to it.
-                var badge = Edition.Collaborator ? T.Get("edition.collab").ToUpper(T.Culture) : "";
+                // With the largest texts the title gives in a little, so both lines keep to the header.
+                var tall = titleFont.GetHeight(g);
+                if (tall > Theme.S(37)) titleFont = Theme.Display(21f * Theme.S(37) / tall);
+                var middle = Height / 2;
+                // The name, then the badge while there is room for both.
+                var brand = new Rectangle(room.Left, middle - Theme.S(23), room.Width, Theme.S(18));
+                const TextFormatFlags line = TextFormatFlags.SingleLine | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis;
+                var name = T.Get("window.brand");
+                var brandFont = Theme.Mono(9f);
+                var spacing = Track.WidthOf(name, brandFont, Track.Wide) <= room.Width ? Track.Wide : 0;
+                var brandWidth = Track.WidthOf(name, brandFont, spacing);
+                Track.Draw(g, name, brandFont, brand, Theme.Ink, spacing, line);
+                var badge = Badge;
                 var gap = Theme.S(14);
-                var badgeWidth = badge.Length > 0 ? TextRenderer.MeasureText(g, badge, Theme.Eyebrow, Size.Empty, TextFormatFlags.NoPadding).Width : 0;
-                var titleWidth = TextRenderer.MeasureText(g, _title, titleFont, Size.Empty, TextFormatFlags.NoPadding).Width;
-                var eyebrowWidth = _eyebrow.Length > 0 ? TextRenderer.MeasureText(g, eyebrow, Theme.Eyebrow, Size.Empty, TextFormatFlags.NoPadding).Width : 0;
-                var besideTitle = badge.Length == 0 || titleWidth + gap + badgeWidth <= room.Width;
-                var onEyebrow = !besideTitle && _eyebrow.Length > 0 && eyebrowWidth + gap + badgeWidth <= room.Width;
-                var titleRoom = besideTitle || onEyebrow ? room.Width : Math.Max(0, room.Width - gap - badgeWidth);
+                if (brandWidth + gap + Track.WidthOf(badge, Theme.Eyebrow, Track.Normal) <= room.Width)
+                    Track.Draw(g, badge, Theme.Eyebrow, new Rectangle(brand.Left + brandWidth + gap, brand.Top, room.Width, brand.Height), Theme.PageAccent, Track.Normal, line);
+                // "Overlays / Layout", or the page alone when there is no room for the part (the menu shows which it is).
+                // Tall enough for the descenders ("p", "g") of the condensed display font.
+                var title = new Rectangle(room.Left, middle - Theme.S(5), room.Width, Theme.S(42));
                 if (_eyebrow.Length > 0)
                 {
-                    var middle = Height / 2;
-                    TextRenderer.DrawText(g, eyebrow, Theme.Eyebrow, new Rectangle(room.Left, middle - Theme.S(22), room.Width, Theme.S(16)), Theme.Muted, flags);
-                    // Tall enough for the descenders ("p", "g") of the condensed display font.
-                    TextRenderer.DrawText(g, _title, titleFont, new Rectangle(room.Left, middle - Theme.S(6), titleRoom, Theme.S(36)), Theme.Text, flags);
-                    if (onEyebrow)
-                        TextRenderer.DrawText(g, badge, Theme.Eyebrow, new Rectangle(room.Left + eyebrowWidth + gap, middle - Theme.S(22), badgeWidth + Theme.S(4), Theme.S(16)), Theme.Accent, flags);
+                    var part = _eyebrow + " / ";
+                    var partWidth = TextRenderer.MeasureText(g, part, titleFont, Size.Empty, TextFormatFlags.NoPadding).Width;
+                    if (partWidth + TextRenderer.MeasureText(g, _title, titleFont, Size.Empty, TextFormatFlags.NoPadding).Width <= room.Width)
+                    {
+                        TextRenderer.DrawText(g, part, titleFont, title, Theme.InkMuted, flags);
+                        title.X += partWidth;
+                        title.Width -= partWidth;
+                    }
                 }
-                else
-                {
-                    TextRenderer.DrawText(g, _title, titleFont, new Rectangle(room.Left, room.Top, titleRoom, room.Height), Theme.Text, flags | TextFormatFlags.VerticalCenter);
-                }
-                if (badge.Length > 0 && !onEyebrow)
-                {
-                    var x = room.Left + Math.Min(titleWidth, titleRoom) + gap;
-                    TextRenderer.DrawText(g, badge, Theme.Eyebrow,
-                                          new Rectangle(x, _eyebrow.Length > 0 ? Height / 2 + Theme.S(2) : 0, badgeWidth + Theme.S(4), _eyebrow.Length > 0 ? Theme.S(20) : Height), Theme.Accent, flags | TextFormatFlags.VerticalCenter);
-                }
-                using (var p = new Pen(Theme.Border)) g.DrawLine(p, Theme.S(24), Height - 1, Width - Theme.S(24), Height - 1);
+                TextRenderer.DrawText(g, _title, titleFont, title, Theme.Ink, flags);
+                using (var p = new Pen(Theme.PageLine)) g.DrawLine(p, 0, Height - 1, Width, Height - 1);
             }
         }
 
-        /// <summary>The small print at the bottom: data stays here, and whether the boxes are on.</summary>
+        /// <summary>
+        /// The small print at the bottom, the demo's line (2026-12-19) with what it always told: the version, where the data goes
+        /// and a newer version at the left; whether the boxes are on, and that this is a fan project, at the right. What does not
+        /// fit goes first from the general (the game's name, the fan note, which About has too).
+        /// </summary>
         private sealed class Footer : Surface
         {
             private string _right = "";
@@ -1779,16 +2150,31 @@ namespace ForzaPaddock.App
             protected override void OnPaint(PaintEventArgs e)
             {
                 var g = e.Graphics;
-                using (var b = new SolidBrush(Theme.Bg)) g.FillRectangle(b, ClientRectangle);
-                var flags = TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding;
-                var left = T.Get(Edition.Collaborator ? "footer.local.collab" : "footer.local") + "  ·  v" + Application.ProductVersion;
-                TextRenderer.DrawText(g, left, Theme.Body(8f), new Rectangle(Theme.S(24), 0, Width / 2, Height - Theme.S(2)), Theme.Faint, flags);
-                if (_update.Length > 0)
-                {
-                    var x = Theme.S(24) + TextRenderer.MeasureText(g, left, Theme.Body(8f), Size.Empty, flags).Width;
-                    TextRenderer.DrawText(g, "  ·  " + _update, Theme.BodySemibold(8f), new Rectangle(x, 0, Math.Max(0, Width / 2 - x), Height - Theme.S(2)), Theme.Accent, flags);
-                }
-                TextRenderer.DrawText(g, _right, Theme.Body(8f), new Rectangle(Width / 2, 0, Width / 2 - Theme.S(24), Height - Theme.S(2)), Theme.Faint, TextFormatFlags.VerticalCenter | TextFormatFlags.Right | TextFormatFlags.NoPadding);
+                using (var p = new Pen(Theme.PageLine)) g.DrawLine(p, 0, 0, Width, 0);
+                const TextFormatFlags flags = TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis;
+                const string dot = " · ";
+                var font = Theme.Mono(7.5f);
+                int Wide(string s) => Track.WidthOf(s, font, Track.Normal);
+                var version = Application.ProductVersion.ToUpper(T.Culture);
+                var data = T.Get(Edition.Collaborator ? "footer.local.collab" : "footer.local").ToUpper(T.Culture);
+                var status = _right.ToUpper(T.Culture);
+                var update = _update.Length > 0 ? dot + _update.ToUpper(T.Culture) : "";
+                var lefts = new[] { version + dot + T.Get("window.footer.game") + dot + data, version + dot + data, version };
+                var rights = new[] { status + (status.Length > 0 ? dot : "") + T.Get("window.footer.fan"), status };
+                var room = Width - Theme.S(48) - Theme.S(24) - (update.Length > 0 ? Wide(update) : 0);
+                // The longest pair that fits: the fan note goes first, then the game's name, then where the data goes.
+                string left = lefts[2], right = rights[1];
+                foreach (var (l, r) in new[] { (lefts[0], rights[0]), (lefts[1], rights[0]), (lefts[0], rights[1]), (lefts[1], rights[1]) })
+                    if (Wide(l) + Wide(r) <= room)
+                    {
+                        left = l;
+                        right = r;
+                        break;
+                    }
+                var area = new Rectangle(Theme.S(24), 1, Width - Theme.S(48), Height - 1);
+                Track.Draw(g, left, font, area, Theme.InkMuted, Track.Normal, flags);
+                if (update.Length > 0) Track.Draw(g, update, font, new Rectangle(area.Left + Wide(left), area.Top, area.Width, area.Height), Theme.PageAccent, Track.Normal, flags);
+                Track.Draw(g, right, font, area, Theme.InkMuted, Track.Normal, flags | TextFormatFlags.Right);
             }
         }
     }

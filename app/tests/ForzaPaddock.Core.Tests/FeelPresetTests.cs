@@ -109,6 +109,45 @@ public class FeelPresetTests
 
         xbox.cuePlace = nameof(CuePlace.Trigger);
         Assert.NotEqual(saved, FeelSnapshot.Key(pad, xbox));
+
+        // The Xbox's slip sensitivity and the kerbs' fade are kept settings too.
+        xbox.cuePlace = nameof(CuePlace.Body);
+        Assert.Equal(saved, FeelSnapshot.Key(pad, xbox));
+        xbox.understeer!.sens = 0.6f;
+        Assert.NotEqual(saved, FeelSnapshot.Key(pad, xbox));
+        xbox.understeer.sens = 0.3f;
+        xbox.kerbsFadeAfterMs = 5000;
+        Assert.NotEqual(saved, FeelSnapshot.Key(pad, xbox));
+    }
+
+    [Fact]
+    public void A_preset_from_before_the_two_stages_moves_like_the_settings_and_leaves_the_DualSense_alone()
+    {
+        // A preset saved with beta 5: the Xbox brake at the old gate (3%) and no sensitivity or kerbs' fade.
+        var file = "{\"Name\":\"Terra\",\"DualSense\":{\"live\":false,\"body\":0.8,"
+            + "\"brakeLock\":{\"on\":true,\"strength\":1,\"hz\":3,\"hzTop\":87,\"slipStart\":0.25,\"slipFull\":6.2,\"pedal\":0.03,\"slipStartRear\":0.25}},"
+            + "\"Xbox\":{\"live\":false,\"overall\":0.3,"
+            + "\"brakeLock\":{\"on\":true,\"strength\":1,\"hz\":2,\"hzTop\":15,\"slipStart\":0.05,\"slipFull\":0.25,\"pedal\":0,\"slipStartRear\":0.05,\"strengthStart\":0.1},"
+            + "\"understeer\":{\"on\":true,\"strength\":0.55,\"hz\":9,\"hzTop\":13,\"strengthStart\":0.25}}}";
+        var preset = Json.Read<FeelPreset>(file)!.Clean();
+        Assert.Equal(0.3f, preset.Xbox!.brakeLock!.sens);
+        Assert.Equal(0.5f, preset.Xbox.brakeLock.pedal);
+        Assert.Equal(0.05f, preset.Xbox.brakeLock.slipStart);
+        Assert.Equal(0.3f, preset.Xbox.understeer!.sens);
+        Assert.True(preset.Xbox.kerbsFade);
+        Assert.Equal(3000, preset.Xbox.kerbsFadeAfterMs);
+        Assert.Null(preset.DualSense!.brakeLock!.sens);
+        Assert.Equal(0.03f, preset.DualSense.brakeLock.pedal);
+
+        // Put on, the live feel gets the same; taking it back and cleaning again changes nothing.
+        var (pad, xbox) = Feel();
+        FeelSnapshot.Apply(preset, pad, xbox);
+        Assert.Equal(0.3f, xbox.brakeLock!.sens);
+        Assert.Equal(0.5f, xbox.brakeLock.pedal);
+        Assert.Equal(FeelSnapshot.Key(preset), FeelSnapshot.Key(pad, xbox));
+        var again = Json.Read<FeelPreset>(Json.Write(preset))!.Clean();
+        Assert.Equal(FeelSnapshot.Key(preset), FeelSnapshot.Key(again));
+        Assert.DoesNotContain("\"sens\"", Json.Write(pad));
     }
 
     // --- Shortcuts an overlay preset and a feel preset may share ---
