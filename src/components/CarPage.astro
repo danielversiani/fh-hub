@@ -44,7 +44,8 @@ const builds = buildsFor(
     )}
     <div class="relative">
       <p class="label">
-        <a href={localePath(locale, '/tunes/')} class="hover:text-text">
+        {/* py + negative my: a ≥ 24 px hit area without moving the line (S3, 2026-12-18). */}
+        <a href={localePath(locale, '/tunes/')} class="-my-1 inline-block py-1 hover:text-text">
           {t(locale, 'nav.tunes')}
         </a>
       </p>

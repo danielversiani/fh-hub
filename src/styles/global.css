@@ -92,18 +92,29 @@ body {
   line-height: 1;
 }
 
-/* Small uppercase labels. `.eyebrow` = coloured section kicker; `.label` = quiet field name. */
+/* Small uppercase labels. `.eyebrow` = coloured section kicker; `.label` = quiet field name.
+   No text on the site goes under 12 px (0.75rem) since 2026-12-18: these were 11.5 and 10.9 px. */
 .eyebrow,
 .label {
   font-family: var(--font-display);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
 }
 .label {
   color: var(--color-muted);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
+}
+
+/* Menu links (Base.astro): a little bigger than other eyebrows and a 44 px tall hit area (WCAG 2.2
+   target size; comfortable on phones), centred so the row's horizontal rhythm does not change.
+   The two mode buttons get the same height in `.mode-toggle` (their display comes from utilities). */
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 0.85rem;
 }
 
 .card {
@@ -129,10 +140,11 @@ body {
   border-left-color: var(--color-accent);
 }
 
-/* Filter buttons. */
+/* Filter buttons (at least 2rem tall, so they can be tapped). */
 .pill {
   border: 1px solid var(--color-border);
   border-radius: 2px;
+  min-height: 2rem;
   padding: 0.28rem 0.7rem;
   font-size: 0.82rem;
   color: var(--color-muted);
@@ -143,6 +155,13 @@ body {
 .pill:hover {
   color: var(--color-text);
   border-color: var(--color-muted);
+}
+/* A pressed filter also says so with a tick, not only with its colour (islands set aria-pressed).
+   The second declaration keeps the tick out of screen readers (they already hear "pressed");
+   browsers that do not know the alternative-text syntax keep the first. */
+.pill[aria-pressed='true']::before {
+  content: '✓ ';
+  content: '✓ ' / '';
 }
 .pill-on,
 .pill-on:hover {
@@ -175,7 +194,7 @@ body {
   border-radius: 2px;
   padding: 0.05rem 0.45rem;
   font-family: var(--font-display);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.03em;
   color: var(--color-accent);
@@ -198,7 +217,7 @@ body {
 .chip-outline {
   border: 1px solid currentColor;
   padding: 0 0.35rem;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
 }
 
 /* One build (class × surface) inside an open car. */
@@ -286,6 +305,8 @@ body {
   background: rgb(255 255 255 / 0.025);
 }
 .guide-body summary {
+  /* Block, not the flex of the generic summary: Markdown summaries mix inline elements and text. */
+  display: block;
   cursor: pointer;
   list-style: none;
   padding: 0.65rem 0.9rem;
@@ -493,7 +514,7 @@ body {
   margin: 0;
 }
 .guide-body .deck-shot figcaption {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   color: var(--color-muted);
 }
@@ -665,6 +686,81 @@ details > summary {
 }
 details > summary::-webkit-details-marker {
   display: none;
+}
+
+/* Touch targets (2026-12-18). In the `components` layer so that Tailwind utilities on the element
+   (`block`, `flex`, `py-*`…) keep winning, as in the rest of the site. */
+@layer components {
+  /* Summaries: at least 2rem tall, text centred. Guide summaries stay blocks (see .guide-body);
+     the "brain off" chip (.brain-afk, a summary since 2026-12-18) keeps its own inline size. */
+  details > summary:not(.brain-afk) {
+    display: flex;
+    align-items: center;
+    min-height: 2rem;
+  }
+  /* Text links inside rows, cards and tables: a taller hit area without moving a pixel
+     (the padding is paid back by the margin). Anchors that are boxes of their own (cards, rows,
+     buttons, chips, anything laid out by utilities) are left alone. */
+  :where(.row, .card, table, .news-head, footer)
+    a:not(
+      .card,
+      .row,
+      .btn-accent,
+      .alt-row,
+      .alt-card,
+      .chip,
+      .lap-chip,
+      .fp-pick,
+      .pill,
+      .nav-link,
+      [class*='block'],
+      [class*='flex'],
+      [class*='grid'],
+      [class*='p-'],
+      [class*='py-'],
+      [class*='pt-'],
+      [class*='pb-']
+    ) {
+    display: inline-block;
+    padding-block: 0.3rem;
+    margin-block: -0.3rem;
+  }
+  /* Rows that scroll sideways (menu sections on phones, filter rows, table tabs). */
+  .scroll-x {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+}
+
+/* External links show a small arrow; Base.astro adds "(opens in a new tab)" for screen readers.
+   Links that only wrap a picture, and links marked .no-ext, get no arrow. */
+a[target='_blank']:not(.no-ext, :has(img, svg, video, picture))::after {
+  content: '\00a0↗';
+  content: '\00a0↗' / '';
+  font-size: 0.75em;
+  opacity: 0.75;
+}
+
+/* Scrolling rows: Base.astro sets data-scroll (start | middle | end | none) and the edge with more
+   content fades out over 32 px. The mask sits on the element's own box, so it stays put while the
+   content scrolls under it; without JavaScript there is no attribute and no mask. */
+.scroll-x[data-scroll='start'],
+.filter-row[data-scroll='start'] {
+  mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+}
+.scroll-x[data-scroll='end'],
+.filter-row[data-scroll='end'] {
+  mask-image: linear-gradient(to right, transparent, #000 32px);
+}
+.scroll-x[data-scroll='middle'],
+.filter-row[data-scroll='middle'] {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 32px,
+    #000 calc(100% - 32px),
+    transparent
+  );
 }
 
 /* Playlist tiles: an open tile takes the whole row to show its suggestions. */
@@ -895,7 +991,7 @@ details > summary::-webkit-details-marker {
   border-radius: 2px;
   padding: 0 0.35rem;
   font-family: var(--font-display);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -918,15 +1014,19 @@ details > summary::-webkit-details-marker {
 .brain-afk {
   display: inline-block;
   border-radius: 2px;
+  /* A tap target of 24 px (it opens its note since 2026-12-18). */
+  min-height: 1.5rem;
+  line-height: 1.5rem;
   padding: 0 0.4rem;
   font-family: var(--font-display);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: #ff8fd2;
   border: 1px dashed #ff8fd2;
-  cursor: help;
+  cursor: pointer;
+  list-style: none;
   white-space: nowrap;
 }
 .alt-tag-rivals {
@@ -1173,8 +1273,11 @@ body > div:not(#world) {
   z-index: 1;
 }
 
-/* Menu button: track mode ⇄ normal mode. */
+/* Menu button: track mode ⇄ normal mode (44 px tall like the menu links; Base.astro gives it
+   `inline-flex`/`hidden` per breakpoint, so no display here). */
 .mode-toggle {
+  align-items: center;
+  min-height: 2.75rem;
   color: var(--color-muted);
   border: 1px solid var(--color-border);
   border-radius: 2px;

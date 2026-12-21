@@ -866,7 +866,8 @@ export function createWorld(container: HTMLElement, options: { season: string })
 
   // --- animation -------------------------------------------------------------------------------
 
-  const clock = new THREE.Clock();
+  // Timer (not the deprecated Clock): update() once per frame, then getDelta() is stable.
+  const timer = new THREE.Timer();
   const v = new THREE.Vector3();
   const tangent = new THREE.Vector3();
 
@@ -1112,7 +1113,8 @@ export function createWorld(container: HTMLElement, options: { season: string })
   };
 
   const tick = () => {
-    const dt = Math.min(clock.getDelta(), 0.05);
+    timer.update();
+    const dt = Math.min(timer.getDelta(), 0.05);
     desired(v);
     if (flight) {
       const k = Math.min(1, (performance.now() - flight.start) / flight.duration);
@@ -1186,7 +1188,8 @@ export function createWorld(container: HTMLElement, options: { season: string })
     },
     resize,
     start() {
-      clock.getDelta();
+      // Swallow the time spent stopped, so the first frame does not jump.
+      timer.update();
       renderer.setAnimationLoop(tick);
     },
     stop() {
