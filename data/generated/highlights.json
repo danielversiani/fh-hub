@@ -1,6 +1,19 @@
 {
-  "generatedAt": "2026-12-20T18:25:45.608Z",
+  "generatedAt": "2026-12-22T16:49:13.667Z",
   "items": [
+    {
+      "carId": "2017-ford-25-brocky-ultra4-bronco-rtr",
+      "class": "S1",
+      "date": "2026-12-22",
+      "id": "changelog--noa-miyako|2017-ford-25-brocky-ultra4-bronco-rtr|S1|cross-country--2026-12-22T16:49:13.667Z",
+      "kind": "tier-up",
+      "magnitude": 10,
+      "previousTier": "t2",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country",
+      "tier": "t1",
+      "tunerIds": []
+    },
     {
       "carId": "2011-ford-f-150-svt-raptor",
       "class": "B",
@@ -27,7 +40,8 @@
       "surface": "cross-country",
       "tier": "meta-plus",
       "tunerIds": [
-        "caigou-yyy"
+        "caigou-yyy",
+        "noa-seako"
       ]
     },
     {
@@ -439,6 +453,20 @@
       "tunerIds": []
     },
     {
+      "carId": "2017-ford-25-brocky-ultra4-bronco-rtr",
+      "class": "S1",
+      "date": "2026-12-18",
+      "id": "noa-miyako--updates--25",
+      "kind": "tune-update",
+      "magnitude": 4,
+      "sourceId": "noa-miyako",
+      "surface": "cross-country",
+      "tier": "t1",
+      "tunerIds": [
+        "noa-seako"
+      ]
+    },
+    {
       "carId": "2010-ford-crown-victoria-police-interceptor",
       "class": "B",
       "date": "2026-12-18",
@@ -461,20 +489,6 @@
       "surface": "cross-country",
       "tier": "t2",
       "tunerIds": []
-    },
-    {
-      "carId": "2017-ford-25-brocky-ultra4-bronco-rtr",
-      "class": "S1",
-      "date": "2026-12-18",
-      "id": "noa-miyako--updates--25",
-      "kind": "tune-update",
-      "magnitude": 2,
-      "sourceId": "noa-miyako",
-      "surface": "cross-country",
-      "tier": "t2",
-      "tunerIds": [
-        "noa-seako"
-      ]
     },
     {
       "carId": "1970-gmc-jimmy",
@@ -1548,20 +1562,6 @@
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tier": "t0.5",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "1998-nissan-silvia-ks-aero",
-      "class": "B",
-      "date": "2026-12-09",
-      "id": "noa-miyako--updates--73",
-      "kind": "tune-update",
-      "magnitude": 4,
-      "sourceId": "noa-miyako",
-      "surface": "dirt",
-      "tier": "t1",
       "tunerIds": [
         "caigou-yyy"
       ]
