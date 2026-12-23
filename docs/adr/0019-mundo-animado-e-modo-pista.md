@@ -1,6 +1,6 @@
 # 0019. Dar ao site um mundo animado de blocos (modo pista), com um modo normal
 
-- **Status:** Aceita (decisões do dono, 2026-11-09 e 2026-11-10)
+- **Status:** Substituída pelo [ADR-0041](0041-vidro-e-luz-por-baixo.md) (2026-12-22)
 - **Data:** 2026-11-10
 
 ## Contexto
@@ -58,3 +58,5 @@ O dono quis tirar o site do visual estático e dar a ele personalidade, de acord
 
 - **2026-11-10, qualidade "de jogo de verdade"** (pedido do dono): sombras de contato em tudo; grama cortada em faixas; linhas brancas de borda, linha de corrida borrachada e marcas de frenagem na pista; alambrados nas curvas; carros refeitos (carroceria, rodas com aro, asa, faróis), que freiam e inclinam nas curvas, acendem as luzes de freio e soltam fumaça de pneu; equipes de box que correm até o carro no pit stop; pessoas com braços; fiscais de pista acenando bandeira; arquibancada com assentos e "ola", mudada para trás da reta oposta (na frente da reta principal ela escondia o grid); balão sobre o circuito; 12 carros em comboio.
 - **2026-11-14, torre mais legível** (pedido do dono): a torre passou de 440 px para quase metade da tela (até 720 px), com a foto do carro em cada novidade e textos e selos maiores. Uma novidade abre as tunes dentro da própria torre; a rota é recalculada sem mover o card clicado.
+- **Nota (2026-12-18), modo normal por padrão no celular** (sugestão do agente, passada de UX e acessibilidade): sem escolha guardada, o site começa no modo normal também quando o aparelho parece um celular ou tablet (`pointer: coarse`), quando a conexão pede economia de dados (`saveData`) ou quando há 4 GB de memória ou menos (`deviceMemory`), além de quem reduz animações. Motivo: o 3D (three.js 0.187) mede 581 KB brutos, bem acima dos ~140 KB estimados acima, e começava ligado no celular. O botão do menu continua trocando e a escolha guardada sempre vence. O relógio da animação passou de `THREE.Clock` (obsoleto) para `THREE.Timer`, sem mudar o comportamento. Não verificado em aparelho real.
+- **Nota (2026-12-22):** o dono decidiu tirar o mundo animado do site (_"O conceito é legal, mas está infantil demais"_). O [ADR-0041](0041-vidro-e-luz-por-baixo.md) substitui este.

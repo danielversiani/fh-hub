@@ -92,18 +92,29 @@ body {
   line-height: 1;
 }
 
-/* Small uppercase labels. `.eyebrow` = coloured section kicker; `.label` = quiet field name. */
+/* Small uppercase labels. `.eyebrow` = coloured section kicker; `.label` = quiet field name.
+   No text on the site goes under 12 px (0.75rem) since 2026-12-18: these were 11.5 and 10.9 px. */
 .eyebrow,
 .label {
   font-family: var(--font-display);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
 }
 .label {
   color: var(--color-muted);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
+}
+
+/* Menu links (Base.astro): a little bigger than other eyebrows and a 44 px tall hit area (WCAG 2.2
+   target size; comfortable on phones), centred so the row's horizontal rhythm does not change.
+*/
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 0.85rem;
 }
 
 .card {
@@ -129,10 +140,11 @@ body {
   border-left-color: var(--color-accent);
 }
 
-/* Filter buttons. */
+/* Filter buttons (at least 2rem tall, so they can be tapped). */
 .pill {
   border: 1px solid var(--color-border);
   border-radius: 2px;
+  min-height: 2rem;
   padding: 0.28rem 0.7rem;
   font-size: 0.82rem;
   color: var(--color-muted);
@@ -143,6 +155,13 @@ body {
 .pill:hover {
   color: var(--color-text);
   border-color: var(--color-muted);
+}
+/* A pressed filter also says so with a tick, not only with its colour (islands set aria-pressed).
+   The second declaration keeps the tick out of screen readers (they already hear "pressed");
+   browsers that do not know the alternative-text syntax keep the first. */
+.pill[aria-pressed='true']::before {
+  content: '✓ ';
+  content: '✓ ' / '';
 }
 .pill-on,
 .pill-on:hover {
@@ -175,7 +194,7 @@ body {
   border-radius: 2px;
   padding: 0.05rem 0.45rem;
   font-family: var(--font-display);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.03em;
   color: var(--color-accent);
@@ -198,7 +217,7 @@ body {
 .chip-outline {
   border: 1px solid currentColor;
   padding: 0 0.35rem;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
 }
 
 /* One build (class × surface) inside an open car. */
@@ -286,6 +305,8 @@ body {
   background: rgb(255 255 255 / 0.025);
 }
 .guide-body summary {
+  /* Block, not the flex of the generic summary: Markdown summaries mix inline elements and text. */
+  display: block;
   cursor: pointer;
   list-style: none;
   padding: 0.65rem 0.9rem;
@@ -493,7 +514,7 @@ body {
   margin: 0;
 }
 .guide-body .deck-shot figcaption {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   color: var(--color-muted);
 }
@@ -667,6 +688,81 @@ details > summary::-webkit-details-marker {
   display: none;
 }
 
+/* Touch targets (2026-12-18). In the `components` layer so that Tailwind utilities on the element
+   (`block`, `flex`, `py-*`…) keep winning, as in the rest of the site. */
+@layer components {
+  /* Summaries: at least 2rem tall, text centred. Guide summaries stay blocks (see .guide-body);
+     the "brain off" chip (.brain-afk, a summary since 2026-12-18) keeps its own inline size. */
+  details > summary:not(.brain-afk) {
+    display: flex;
+    align-items: center;
+    min-height: 2rem;
+  }
+  /* Text links inside rows, cards and tables: a taller hit area without moving a pixel
+     (the padding is paid back by the margin). Anchors that are boxes of their own (cards, rows,
+     buttons, chips, anything laid out by utilities) are left alone. */
+  :where(.row, .card, table, .news-head, footer)
+    a:not(
+      .card,
+      .row,
+      .btn-accent,
+      .alt-row,
+      .alt-card,
+      .chip,
+      .lap-chip,
+      .fp-pick,
+      .pill,
+      .nav-link,
+      [class*='block'],
+      [class*='flex'],
+      [class*='grid'],
+      [class*='p-'],
+      [class*='py-'],
+      [class*='pt-'],
+      [class*='pb-']
+    ) {
+    display: inline-block;
+    padding-block: 0.3rem;
+    margin-block: -0.3rem;
+  }
+  /* Wide tables scroll sideways. */
+  .scroll-x {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+}
+
+/* External links show a small arrow; Base.astro adds "(opens in a new tab)" for screen readers.
+   Links that only wrap a picture, and links marked .no-ext, get no arrow. */
+a[target='_blank']:not(.no-ext, :has(img, svg, video, picture))::after {
+  content: '\00a0↗';
+  content: '\00a0↗' / '';
+  font-size: 0.75em;
+  opacity: 0.75;
+}
+
+/* Scrolling rows: Base.astro sets data-scroll (start | middle | end | none) and the edge with more
+   content fades out over 32 px. The mask sits on the element's own box, so it stays put while the
+   content scrolls under it; without JavaScript there is no attribute and no mask. */
+.scroll-x[data-scroll='start'],
+.filter-row[data-scroll='start'] {
+  mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+}
+.scroll-x[data-scroll='end'],
+.filter-row[data-scroll='end'] {
+  mask-image: linear-gradient(to right, transparent, #000 32px);
+}
+.scroll-x[data-scroll='middle'],
+.filter-row[data-scroll='middle'] {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 32px,
+    #000 calc(100% - 32px),
+    transparent
+  );
+}
+
 /* Playlist tiles: an open tile takes the whole row to show its suggestions. */
 .tile-grid > details[open] {
   grid-column: 1 / -1;
@@ -721,26 +817,6 @@ details > summary::-webkit-details-marker {
   }
 }
 
-/* Home: the featured car's photo behind the text, fading into the card. */
-.feature-photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.45;
-  mask-image: linear-gradient(to top, transparent 15%, black 75%);
-  transition:
-    opacity 300ms,
-    transform 600ms;
-}
-.group:hover .feature-photo {
-  opacity: 0.6;
-  transform: scale(1.02);
-}
-.feature-photo ~ * {
-  position: relative;
-}
 .news-photo {
   position: absolute;
   right: 0;
@@ -748,7 +824,7 @@ details > summary::-webkit-details-marker {
   height: 100%;
   width: 55%;
   object-fit: cover;
-  opacity: 0.22;
+  opacity: 0.4;
   mask-image: linear-gradient(to left, black 30%, transparent);
   pointer-events: none;
 }
@@ -895,7 +971,7 @@ details > summary::-webkit-details-marker {
   border-radius: 2px;
   padding: 0 0.35rem;
   font-family: var(--font-display);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -918,15 +994,19 @@ details > summary::-webkit-details-marker {
 .brain-afk {
   display: inline-block;
   border-radius: 2px;
+  /* A tap target of 24 px (it opens its note since 2026-12-18). */
+  min-height: 1.5rem;
+  line-height: 1.5rem;
   padding: 0 0.4rem;
   font-family: var(--font-display);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: #ff8fd2;
   border: 1px dashed #ff8fd2;
-  cursor: help;
+  cursor: pointer;
+  list-style: none;
   white-space: nowrap;
 }
 .alt-tag-rivals {
@@ -1092,340 +1172,4 @@ details > summary::-webkit-details-marker {
   border: 1px solid var(--color-border);
   background: var(--color-surface-2);
   color: var(--color-text);
-}
-
-/* ---------------------------------------------------------------------------------------------
- * Track mode (ADR-0019): the voxel world behind every page, the home page scrolling along the
- * route, page changes sliding on the diagonal. Normal mode (html[data-mode='normal']) is the same
- * site without any of it.
- * ------------------------------------------------------------------------------------------- */
-
-#world {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 600ms ease;
-  /* Dot grid behind the world, like an old screen. */
-  background-image: radial-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1.2px);
-  background-size: 7px 7px;
-}
-#world.world-on {
-  opacity: 1;
-}
-/* Pages with lists: the world stays behind a veil so the text reads well. */
-#world.world-on::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgb(13 13 13 / 0.74);
-  transition: background-color 600ms ease;
-}
-#world.world-home::after {
-  background: rgb(13 13 13 / 0.08);
-}
-.world-canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  image-rendering: pixelated;
-}
-/* Normal mode: the same place as a still picture (public/world/<spot>.webp), no animation. */
-html[data-mode='normal'] #world {
-  opacity: 1;
-  background-size: cover;
-  background-position: center;
-}
-html[data-mode='normal'] #world::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgb(13 13 13 / 0.74);
-}
-html[data-mode='normal'] body[data-spot='home'] #world {
-  background-image: url('/world/home.webp');
-}
-html[data-mode='normal'] body[data-spot='tunes'] #world {
-  background-image: url('/world/tunes.webp');
-}
-html[data-mode='normal'] body[data-spot='tuners'] #world {
-  background-image: url('/world/tuners.webp');
-}
-html[data-mode='normal'] body[data-spot='car'] #world {
-  background-image: url('/world/car.webp');
-}
-html[data-mode='normal'] body[data-spot='meta'] #world {
-  background-image: url('/world/meta.webp');
-}
-html[data-mode='normal'] body[data-spot='playlist'] #world {
-  background-image: url('/world/playlist.webp');
-}
-html[data-mode='normal'] body[data-spot='stands'] #world {
-  background-image: url('/world/stands.webp');
-}
-
-/* Content above the world. */
-.site-main,
-body > footer,
-body > div:not(#world) {
-  position: relative;
-  z-index: 1;
-}
-
-/* Menu button: track mode ⇄ normal mode. */
-.mode-toggle {
-  color: var(--color-muted);
-  border: 1px solid var(--color-border);
-  border-radius: 2px;
-  padding: 0.15rem 0.5rem;
-}
-.mode-toggle:hover {
-  color: var(--color-text);
-  border-color: var(--color-muted);
-}
-html[data-mode='normal'] .mode-when-track,
-html:not([data-mode='normal']) .mode-when-normal {
-  display: none;
-}
-
-/* Home page along the route: <main> becomes a fixed plane; its boards are placed by JS. */
-html.route-on .site-main {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 0;
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  will-change: transform;
-}
-html.route-on .site-main .route-wrap {
-  display: contents;
-}
-html.route-on
-  .site-main
-  :not(
-    [data-stop],
-    [data-stop] *,
-    [data-source],
-    [data-source] *,
-    [data-panel],
-    [data-panel] *,
-    [data-cap],
-    [data-cap] *,
-    .route-wrap
-  ) {
-  display: none;
-}
-html.route-on [data-stop]:not([data-source] [data-stop], [data-panel] [data-stop]) {
-  position: absolute !important;
-  top: 0;
-  left: 0;
-  margin: 0 !important;
-}
-/* Boards without a card of their own get a panel, so the text never floats on the scenery. */
-html.route-on [data-stop='head'],
-html.route-on [data-stop='footer'] {
-  background: rgb(13 13 13 / 0.88);
-  border: 1px solid var(--color-border);
-  padding: 1.25rem 1.4rem;
-  box-shadow: 6px 6px 0 rgb(0 0 0 / 0.55);
-  backdrop-filter: blur(3px);
-}
-html.route-on [data-stop='footer'] {
-  border-top: 1px solid var(--color-border);
-}
-
-/* Page changes: a short slide along the diagonal (both directions). */
-@keyframes fp-out {
-  to {
-    opacity: 0;
-    transform: translate(-56px, -30px);
-  }
-}
-@keyframes fp-in {
-  from {
-    opacity: 0;
-    transform: translate(56px, 30px);
-  }
-}
-@keyframes fp-out-back {
-  to {
-    opacity: 0;
-    transform: translate(56px, 30px);
-  }
-}
-@keyframes fp-in-back {
-  from {
-    opacity: 0;
-    transform: translate(-56px, -30px);
-  }
-}
-html[data-mode='normal']::view-transition-old(*),
-html[data-mode='normal']::view-transition-new(*),
-html[data-mode='normal']::view-transition-group(*) {
-  animation: none !important;
-}
-
-/* The manifesto over the scenery, no box (like the owner's reference): crisp white text with a
-   hard pixel shadow so it reads on any part of the world. */
-html.route-on [data-stop='hero'] {
-  text-shadow:
-    2px 2px 0 rgb(0 0 0 / 0.85),
-    0 0 14px rgb(0 0 0 / 0.6);
-}
-html.route-on [data-stop='hero'] .btn-accent {
-  text-shadow: none;
-}
-html.route-on [data-stop='hero'] h1 {
-  font-size: clamp(2rem, 4.2vw, 3.4rem);
-}
-
-/* Home in track mode: the timing tower (owner's choice, ADR-0019). Panels ([data-source] per
-   reference list, [data-panel] for the playlist) are fixed boxes whose list scrolls inside
-   (--news-scroll); the section header ([data-cap]) sits fixed above them. --src is the source's
-   colour (the playlist uses the season colour). */
-html.route-on [data-source],
-html.route-on [data-panel],
-html.route-on [data-cap] {
-  position: fixed !important;
-  z-index: 5;
-  margin: 0 !important;
-  opacity: 0;
-  pointer-events: none;
-}
-html.route-on [data-source].is-active,
-html.route-on [data-panel].is-active,
-html.route-on [data-cap].is-active {
-  pointer-events: auto;
-}
-html.route-on [data-cap] {
-  background: rgb(10 10 10 / 0.96);
-  border: 1px solid var(--color-border);
-  border-bottom: 0;
-  padding: 0.9rem 1.1rem 0.8rem;
-}
-html.route-on [data-cap] h2 {
-  font-size: 1.7rem;
-}
-html.route-on [data-cap] p {
-  margin-top: 0.3rem;
-  font-size: 0.85rem;
-}
-html.route-on [data-source],
-html.route-on [data-panel] {
-  overflow: hidden;
-  background: rgb(12 12 12 / 0.94);
-  border: 1px solid var(--color-border);
-  border-top: 4px solid var(--src, var(--season));
-  box-shadow: 6px 6px 0 rgb(0 0 0 / 0.55);
-  padding: 1rem 1.1rem;
-}
-html.route-on [data-source] > :not(:first-child),
-html.route-on [data-panel] > * {
-  transform: translateY(var(--news-scroll, 0px));
-}
-/* The source's name stays on top while its list scrolls under it. */
-html.route-on [data-source] > :first-child {
-  position: relative;
-  z-index: 1;
-  margin: -1rem -1.1rem 0;
-  padding: 0.75rem 1.1rem;
-  background: rgb(10 10 10 / 0.97);
-  border-bottom: 1px solid var(--color-border);
-}
-/* Rows like a broadcast timing tower: one per update, wide and legible, with the car's photo on
-   the right (owner, 2026-11-14: the narrow rows made cars and classes hard to tell apart). */
-html.route-on [data-source] .grid,
-html.route-on [data-panel] {
-  display: block !important;
-}
-html.route-on [data-source] .grid {
-  margin-top: 0.6rem !important;
-}
-html.route-on [data-source] .news-bg,
-html.route-on [data-panel] a.card > span[aria-hidden] {
-  display: none;
-}
-html.route-on [data-source] .news-card {
-  margin-bottom: 0.6rem;
-  background: rgb(22 22 22 / 0.85);
-  border: 1px solid var(--color-border);
-  border-left: 4px solid var(--src, var(--season));
-  border-radius: 0;
-  box-shadow: none;
-}
-html.route-on [data-source] .news-card[data-open] {
-  border-color: var(--src, var(--season));
-}
-html.route-on [data-source] .news-head {
-  min-height: 0 !important;
-  justify-content: center;
-  gap: 0.3rem;
-  padding: 0.9rem 1.1rem !important;
-}
-html.route-on [data-source] .feature-photo,
-html.route-on [data-source] .news-photo {
-  inset: 0 0 auto auto;
-  width: 46%;
-  height: 100%;
-  opacity: 0.5;
-  transform: none;
-  mask-image: linear-gradient(to left, black 35%, transparent);
-}
-html.route-on [data-source] .news-name {
-  margin-top: 0.1rem;
-  font-size: 1.75rem;
-  line-height: 1.05;
-}
-html.route-on [data-source] .news-chips .chip {
-  padding: 0.15rem 0.55rem;
-  font-size: 0.92rem;
-}
-html.route-on [data-source] .news-chips {
-  font-size: 0.95rem;
-}
-html.route-on [data-source] .news-tunes {
-  background: rgb(12 12 12 / 0.96);
-}
-html.route-on [data-panel] a.card {
-  display: flex;
-  min-height: 0 !important;
-  padding: 0.55rem 0.75rem !important;
-  background: transparent;
-  border: 0;
-  border-left: 3px solid var(--src, var(--season));
-  border-bottom: 1px solid var(--color-border);
-  border-radius: 0;
-  box-shadow: none;
-}
-html.route-on [data-panel] a.card {
-  display: block;
-}
-html.route-on [data-panel] a.card .text-2xl {
-  font-size: 1.15rem;
-}
-html.route-on [data-cap] .text-right {
-  text-align: left;
-}
-/* Phones: the header keeps only its title, to leave room for the list. */
-@media (max-width: 699px) {
-  html.route-on [data-cap] h2 + p {
-    display: none;
-  }
-}
-
-/* The manifesto and the footer: fixed boxes too (shown by src/world/route.ts). */
-html.route-on [data-stop='hero'],
-html.route-on [data-stop='footer'] {
-  position: fixed !important;
-  z-index: 5;
-  opacity: 0;
-  pointer-events: none;
-}
-html.route-on [data-stop='hero'].is-active,
-html.route-on [data-stop='footer'].is-active {
-  pointer-events: auto;
 }

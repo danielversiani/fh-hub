@@ -183,7 +183,12 @@ const reasonText = (pick: Suggestion) => {
             {backupLinks.map((l, i) => (
               <>
                 {i > 0 && ' · '}
-                <a href={l.href} target="_blank" rel="noopener" class="underline hover:text-text">
+                <a
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener"
+                  class="-my-1 inline-block py-1 underline hover:text-text"
+                >
                   {l.label}
                 </a>
               </>
@@ -192,25 +197,19 @@ const reasonText = (pick: Suggestion) => {
         </aside>
       )}
 
-      <nav class="mt-6 flex flex-wrap gap-1 border-b border-border">
+      <nav class="mt-6 flex flex-wrap items-center gap-2">
         {seriesSeasons.map((s) => (
           <a
             href={localePath(locale, s.current ? '/playlist/' : `/playlist/${s.id}/`)}
-            class:list={[
-              'eyebrow -mb-px border-b-2 px-4 py-2 text-sm',
-              s.id === season.id
-                ? 'border-season text-text'
-                : 'border-transparent text-muted hover:text-text',
-            ]}
+            aria-current={s.id === season.id ? 'page' : undefined}
+            class:list={['pill inline-flex items-center', s.id === season.id && 'pill-on']}
           >
             {t(locale, `season.${s.season}`)}
             {s.current && <span class="ml-1 text-season">●</span>}
           </a>
         ))}
         <details class="relative ml-auto">
-          <summary class="eyebrow px-4 py-2 text-sm text-muted hover:text-text">
-            {t(locale, 'playlist.history')} ▾
-          </summary>
+          <summary class="pill">{t(locale, 'playlist.history')} ▾</summary>
           <div class="card absolute right-0 z-10 mt-1 max-h-80 w-64 overflow-auto p-2 text-sm">
             {pastSeries.map((seriesId) => {
               const list = seasons.filter((s) => s.seriesId === seriesId);
@@ -322,9 +321,10 @@ const reasonText = (pick: Suggestion) => {
                             return (
                               <div class="build-card flex flex-col gap-2">
                                 <div>
+                                  {/* py + negative my: ≥ 24 px hit areas without moving the lines (S3). */}
                                   <a
                                     href={localePath(locale, `/cars/${p.carId}/`)}
-                                    class="text-lg font-semibold leading-tight hover:text-accent"
+                                    class="-my-0.5 inline-block py-0.5 text-lg font-semibold leading-tight hover:text-accent"
                                   >
                                     {car?.model ?? p.carId}
                                   </a>
@@ -354,7 +354,7 @@ const reasonText = (pick: Suggestion) => {
                                     <span class="label mr-1.5">{t(locale, 'card.tuneBy')}</span>
                                     <a
                                       href={localePath(locale, `/tuners/${p.tunerId}/`)}
-                                      class="font-semibold hover:text-accent"
+                                      class="-my-1 inline-block py-1 font-semibold hover:text-accent"
                                     >
                                       {tunerName}
                                     </a>
@@ -428,7 +428,7 @@ const reasonText = (pick: Suggestion) => {
                                     <div>
                                       <a
                                         href={localePath(locale, `/cars/${pick.carId}/`)}
-                                        class="text-lg font-semibold leading-tight hover:text-accent"
+                                        class="-my-0.5 inline-block py-0.5 text-lg font-semibold leading-tight hover:text-accent"
                                       >
                                         {car?.model ?? pick.carId}
                                       </a>
@@ -455,18 +455,19 @@ const reasonText = (pick: Suggestion) => {
                                       <span class="label mr-1.5">{t(locale, 'card.tuneBy')}</span>
                                       <a
                                         href={localePath(locale, `/tuners/${tune?.tunerId}/`)}
-                                        class="font-semibold hover:text-accent"
+                                        class="-my-1 inline-block py-1 font-semibold hover:text-accent"
                                       >
                                         {tunerName}
                                       </a>
                                     </p>
+                                    {/* A div, not a p: the chip is a <details> (not phrasing content). */}
                                     {tune?.brainAfk && (
-                                      <p>
+                                      <div>
                                         <BrainAfkChip
                                           label={t(locale, 'card.brainAfk')}
                                           help={t(locale, 'card.brainAfkHelp')}
                                         />
-                                      </p>
+                                      </div>
                                     )}
                                     {(specs.length > 0 || tune?.difficulty) && (
                                       <p class="text-sm">
@@ -542,7 +543,7 @@ const reasonText = (pick: Suggestion) => {
           href="https://forza.net/fh6playlists"
           target="_blank"
           rel="noopener"
-          class="hover:text-text"
+          class="-my-1 inline-block py-1 hover:text-text"
         >
           {t(locale, 'playlist.source')}
         </a>

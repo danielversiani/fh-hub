@@ -68,7 +68,7 @@ e os guias que o próprio jogo não oferece.
 ### 5.3 Ajustes de produto (2026-11-08, revisão visual do dono)
 
 - **Carros + Tunes viraram uma aba só ("Tunes")**: lista de carros que se expande mostrando as tunes; a página própria de cada carro continua existindo para links diretos.
-- **Página inicial = novidades** (carros com tunes atualizadas e que subiram de tier; quanto maior o salto, maior o destaque) e a playlist da semana. Os números do catálogo saíram do destaque e foram para o rodapé.
+- **Página inicial = novidades** (carros com tunes atualizadas e que subiram de tier; quanto maior o salto, mais no começo) e a playlist da semana. Os números do catálogo saíram do destaque e foram para o rodapé.
 - **Visual** (revisto em 2026-11-08): segue as páginas do FH6 em forza.net (fundo preto e grafite, verde-limão como cor de destaque, linhas com uma faixa verde à esquerda, títulos em maiúsculas), mas mais discreto: títulos e rótulos menores, bordas finas. A cor de detalhe muda com a estação ao vivo da playlist.
 - **Lista de tunes** (2026-11-08):
   - cada linha mostra tier, modelo, raridade, marca, ano e **como obter o carro** em português (Concessionária, Roleta, Exclusivo da playlist, Diário de coleção, Tesouro…). Carro de Roleta ou da playlist que não está na concessionária ganha "também no Leilão";
@@ -93,7 +93,7 @@ e os guias que o próprio jogo não oferece.
 
 ### 5.4 Foco em alternativas ao meta (2026-11-09)
 
-- **Missão do site** (manifesto no topo da página inicial): o online do FH6 está cheio de meta-abusers. O site existe para mostrar **alternativas competitivas ao meta atual** e sugestões divertidas da comunidade e da equipe do Forza Paddock, e para aproveitar a enorme lista de carros do jogo.
+- **Missão do site** (manifesto no topo da página inicial): _"O online do FH6 está cheio de meta-abusers. Você não precisa ser mais um."_ (o fim é do dono, 2026-12-23: menos agressivo que "Não seja mais um", com a mesma mensagem). O site existe para mostrar **alternativas competitivas ao meta atual** e sugestões divertidas da comunidade e da equipe do Forza Paddock, e para aproveitar a enorme lista de carros do jogo.
 - **Ranking próprio** ([ADR-0017](adr/0017-ranking-proprio-e-alternativas.md)): Meta+, Meta, Off-meta, Nicho e Outros, calculados a partir de todas as fontes, com as evidências de cada carro ("Noa Miyako: T0.5 · fhstats: Meta"). A tabela de Noa Miyako continua como referência creditada, mas não é mais o ranking do site.
 - **"Alternativas competitivas ao meta atual"** na aba Tunes, ao escolher uma classe:
   - a lista completa, numerada da mais forte para a menos forte (10 primeiras e "Ver todas");
@@ -106,21 +106,20 @@ e os guias que o próprio jogo não oferece.
   - quando uma planilha registra uma versão nova depois da data do código, o cartão e as listas avisam que o código pode ser da versão anterior.
 - **Novidades por fonte** na página inicial:
   - cada fonte tem o seu bloco, só quando há atualização detectada;
-  - **todas as fontes têm o mesmo visual** (2026-11-09): o maior destaque num card grande com a foto do carro e os outros em cards menores, também com foto;
-  - **as mesmas regras de ordem para todas:** últimos 14 dias da fonte; **toda atualização entra, para melhor ou para pior** (subiu, caiu, entrou, saiu, tune nova ou removida); maiores mudanças primeiro (mudança de nível > entrada ou saída da lista > tune atualizada > tune nova ou removida); um card por carro × classe × piso, com a mudança mais recente; as anteriores do mesmo carro ficam num **histórico** em linhas finas, embaixo dos cards da fonte; **sem limite por fonte** (a página inicial pode ficar longa); as fontes vêm da atualização mais recente para a mais antiga;
+  - **todas as fontes têm o mesmo visual** (2026-11-09): cards com a foto do carro. Desde 2026-12-23 todos têm o mesmo tamanho, com a maior mudança primeiro (o dono pediu para tirar o card grande);
+  - **as mesmas regras de ordem para todas:** últimos 14 dias da fonte; **toda atualização entra, para melhor ou para pior** (subiu, caiu, entrou, saiu, tune nova ou removida); maiores mudanças primeiro (mudança de nível > entrada ou saída da lista > tune atualizada > tune nova ou removida); um card por carro × classe × piso, com a mudança mais recente; as anteriores do mesmo carro ficam num **histórico** em linhas finas, embaixo dos cards da fonte; **sem limite por fonte**, mas a página mostra só as 30 primeiras novidades e a capa de cada fonte; as outras ficam atrás de um botão "Mostrar mais novidades" por fonte (2026-12-18, sugestão do agente); as fontes vêm da atualização mais recente para a mais antiga;
   - as mudanças usam a escala e as palavras da própria fonte (tier de Noa Miyako colorido; nível ou nome da tune das outras fontes num selo neutro);
   - **clicar numa novidade abre as tunes ali mesmo** (2026-11-14), em vez de ir para a página do carro: primeiro a tune da atualização, depois as outras tunes **daquela mesma lista** para o mesmo carro e classe (o mesmo piso primeiro). Assim dá para seguir pelas novidades sem recomeçar. O link para a página do carro fica no fim.
     - **só as tunes da lista** (dono, 2026-11-22): a novidade da planilha da Noa mostra só as tunes que a Noa lista; a do kleis, só as do kleis; e assim por diante. As tunes de outras fontes aparecem na página do carro e no catálogo. Como a tabela da Noa cita tunadores e não tunes, as tunes dela são as que ela credita, mesmo quando o código vem de outra fonte.
-- **Navegação:** o menu fica fixo no topo e fica translúcido ao rolar. Os filtros da aba Tunes e os atalhos de classe da página Meta ficam fixos logo abaixo dele, como no fhstats.
+- **Navegação:** o menu fica fixo no topo, e o conteúdo rola por dentro do painel. Os filtros da aba Tunes e os atalhos de classe da página Meta ficam fixos logo abaixo dele, como no fhstats.
 - **Página do carro:** a foto fica atrás do nome, esmaecendo em degradê para a esquerda e para baixo.
 
-### 5.5 Modo pista (2026-11-10)
+### 5.5 Identidade visual (2026-12-22)
 
-Ver [ADR-0019](adr/0019-mundo-animado-e-modo-pista.md).
-- **Mundo de blocos ao fundo:** um paddock e um circuito animados atrás de todo o site.
-- **Página inicial:** dá uma volta no circuito ao rolar, com as novidades e a playlist numa torre de cronometragem. A torre ocupa quase metade da tela (até 720 px) e cada novidade mostra a foto do carro, o nome grande, marca e ano, e a classe e a mudança em selos maiores (2026-11-14).
-- **Outras páginas:** a câmera estaciona num lugar próprio e voa até ele quando se troca de página.
-- **"Modo normal" no menu:** o mesmo site sobre uma imagem parada.
+Ver [ADR-0041](adr/0041-vidro-e-luz-por-baixo.md).
+- **Menu e página numa peça de vidro:** a aba aberta faz parte do painel e desliza até a próxima, com o conteúdo entrando pelo mesmo lado.
+- **Fundo cinza-esverdeado** com uma pista discreta; dados em blocos escuros; luz por baixo só no que está escolhido e na ação principal.
+- **Página inicial:** uma página comum. O mundo de blocos, o modo pista e a torre de cronometragem saíram.
 
 ### 5.6 Paddock Lab (2026-11-14)
 

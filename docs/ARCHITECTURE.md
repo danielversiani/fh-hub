@@ -96,11 +96,10 @@ fh-hub/
 ├─ src/                          # site Astro
 │  ├─ pages/                     # rotas (PT-BR na raiz, EN em /en/)
 │  ├─ components/                # páginas e componentes estáticos (.astro)
-│  ├─ layouts/                   # Base.astro (cabeçalho, idioma, rodapé)
+│  ├─ layouts/                   # Base.astro (cabeçalho, idioma, rodapé) e glass.ts (a aba e o painel de vidro, ADR-0041)
 │  ├─ lib/data.ts                # leitura dos JSON gerados no build
 │  ├─ i18n/                      # pt-br.json, en.json + helpers
 │  ├─ islands/                   # componentes interativos (Preact): TuneSearch
-│  ├─ world/                     # modo pista (ADR-0019): mundo 3D (three.js), rota da página inicial, imagens do modo normal
 │  ├─ tracks/                    # modelo 3D das pistas (ADR-0021): scene3d.ts (pista, cenário, câmera) e guides.ts (checkpoints, linhas)
 │  ├─ telemetry3d/               # análise 3D das voltas (ADR-0025): cortina de telemetria em three.js; `pnpm app:viewer` gera o script que o app embute
 │  └─ content/guides/            # guias para iniciantes (ADR-0024): um .md por guia e idioma, cabeçalho validado em lib/guide-header.ts

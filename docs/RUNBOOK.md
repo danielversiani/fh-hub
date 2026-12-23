@@ -95,13 +95,6 @@ Todos ficam em `data/manual/`, valem na próxima sincronização e têm instruç
 
 Depois de editar, rode `pnpm validate` (o id do carro precisa existir em `data/generated/cars.json`).
 
-## 3d. Imagens paradas do modo normal
-
-O modo normal mostra fotos do mundo animado (`public/world/<lugar>.webp`, [ADR-0019](adr/0019-mundo-animado-e-modo-pista.md)). Quando o mundo mudar (modelos, logo, cores):
-1. Rode `pnpm dev` e abra `http://localhost:4321/?snapshots` no modo pista.
-2. As imagens são salvas em `public/world/` em alguns segundos.
-3. Confira as imagens e faça o commit junto com a mudança.
-
 ## 3e. Gravar pistas pela telemetria ([ADR-0021](adr/0021-pistas-pela-telemetria.md))
 
 1. **No jogo:** o Data Out deve mandar para o SimHub. **No SimHub**, ligue o repasse de UDP (UDP forwarding) para `127.0.0.1`, porta **5301**.
@@ -276,7 +269,7 @@ O modo normal mostra fotos do mundo animado (`public/world/<lugar>.webp`, [ADR-0
   - No Google, a pesquisa `site:forzapaddock.racing` mostra as páginas indexadas.
   - Para ver a prévia de um link, cole o endereço numa conversa do WhatsApp ou do Discord.
 - **Se o Cloudflare passar a bloquear robôs de IA** (opções "AI Crawl Control" ou "Block AI bots"): deixe os assistentes liberados, senão o site some das respostas deles.
-- **Imagem de prévia:** `public/og.jpg` (1200×630). Se a identidade visual mudar, refaça a imagem.
+- **Imagem de prévia:** `public/og.jpg` (1200×630). Se a identidade visual mudar, edite `scripts/og.html`, abra no navegador numa janela de 1200×630 e salve a captura como JPG.
 
 ## 11. O sync parou de rodar sozinho
 

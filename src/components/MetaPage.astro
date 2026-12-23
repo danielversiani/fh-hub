@@ -33,6 +33,18 @@ const sections = [...groups.entries()]
       SURFACES.indexOf(a.surface as Surface) - SURFACES.indexOf(b.surface as Surface),
   );
 const anchor = (s: { cls: string; surface: string }) => `${s.cls.toLowerCase()}-${s.surface}`;
+/** Column names: the header row on wide screens, each cell's label on phones (data-label). */
+const col = {
+  rank: t(locale, 'meta.rank'),
+  tier: t(locale, 'meta.tier'),
+  car: t(locale, 'meta.car'),
+  drivetrain: t(locale, 'common.drivetrain'),
+  difficulty: t(locale, 'common.difficulty'),
+  profile: t(locale, 'common.profile'),
+  tuners: t(locale, 'meta.tuners'),
+};
+/** Links in the table rows: a taller hit area (≥ 24 px) without moving the row. */
+const rowLink = 'inline-block py-1 -my-1 hover:underline';
 ---
 
 <Base
@@ -49,11 +61,12 @@ const anchor = (s: { cls: string; surface: string }) => `${s.cls.toLowerCase()}-
     <p class="mt-8 text-muted">{t(locale, 'meta.empty')}</p>
   ) : (
     <>
-      <nav class="sticky-filters mt-6 flex gap-2 overflow-x-auto text-sm">
+      {/* Every choice in sight, in as many rows as it takes (owner, 2026-12-23): no side scroll. */}
+      <nav class="sticky-filters choices mt-6 flex flex-wrap gap-2 text-sm">
         {sections.map((s) => (
           <a
             href={`#${anchor(s)}`}
-            class="flex shrink-0 items-center gap-1.5 rounded-xs border border-border bg-surface px-2.5 py-1 hover:border-accent"
+            class="flex items-center gap-1.5 rounded-xs border border-border bg-surface px-2.5 py-1.5 hover:border-accent"
           >
             <ClassBadge value={s.cls as (typeof CLASS_ORDER)[number]} />
             {t(locale, `surface.${s.surface}` as MessageKey)}
@@ -67,59 +80,97 @@ const anchor = (s: { cls: string; surface: string }) => `${s.cls.toLowerCase()}-
             {t(locale, `surface.${s.surface}` as MessageKey)}
           </h2>
           <p class="mt-1 text-xs text-muted">
-            <a
-              href={sources.get(s.sourceId)?.url}
-              target="_blank"
-              rel="noopener"
-              class="hover:underline"
-            >
+            <a href={sources.get(s.sourceId)?.url} target="_blank" rel="noopener" class={rowLink}>
               {t(locale, 'meta.credit', { source: sources.get(s.sourceId)?.name ?? s.sourceId })}
             </a>
           </p>
-          <div class="mt-3 overflow-x-auto rounded-xs border border-border bg-surface">
-            <table class="w-full text-left text-sm">
-              <thead class="border-b border-border text-muted">
-                <tr>
-                  <th class="px-3 py-2 font-medium">{t(locale, 'meta.rank')}</th>
-                  <th class="px-3 py-2 font-medium">{t(locale, 'meta.tier')}</th>
-                  <th class="px-3 py-2 font-medium">{t(locale, 'meta.car')}</th>
-                  <th class="px-3 py-2 font-medium">{t(locale, 'common.drivetrain')}</th>
-                  <th class="px-3 py-2 font-medium">{t(locale, 'common.difficulty')}</th>
-                  <th class="px-3 py-2 font-medium">{t(locale, 'common.profile')}</th>
-                  <th class="px-3 py-2 font-medium">{t(locale, 'meta.tuners')}</th>
+          {/*
+            Wide screens: a table that scrolls sideways (scroll-x fades). Phones: one card per row
+            (the scoped style below). The ARIA roles keep the table semantics for screen readers
+            where the display changes.
+          */}
+          <div class="scroll-x mt-3 overflow-x-auto rounded-xs border border-border bg-surface">
+            <table class="meta-table w-full text-left text-sm" role="table">
+              <thead class="border-b border-border text-muted" role="rowgroup">
+                <tr role="row">
+                  <th class="px-3 py-2 font-medium" role="columnheader" scope="col">
+                    {col.rank}
+                  </th>
+                  <th class="px-3 py-2 font-medium" role="columnheader" scope="col">
+                    {col.tier}
+                  </th>
+                  <th class="px-3 py-2 font-medium" role="columnheader" scope="col">
+                    {col.car}
+                  </th>
+                  <th class="px-3 py-2 font-medium" role="columnheader" scope="col">
+                    {col.drivetrain}
+                  </th>
+                  <th class="px-3 py-2 font-medium" role="columnheader" scope="col">
+                    {col.difficulty}
+                  </th>
+                  <th class="px-3 py-2 font-medium" role="columnheader" scope="col">
+                    {col.profile}
+                  </th>
+                  <th class="px-3 py-2 font-medium" role="columnheader" scope="col">
+                    {col.tuners}
+                  </th>
                 </tr>
               </thead>
-              <tbody>
-                {s.rows.map((m) => (
-                  <tr class="border-b border-border last:border-0">
-                    <td class="px-3 py-2 text-muted tabular-nums">{m.rank}</td>
-                    <td class="px-3 py-2">
-                      <TierBadge value={m.tier} />
-                    </td>
-                    <td class="px-3 py-2">
-                      <a href={localePath(locale, `/cars/${m.carId}/`)} class="hover:underline">
-                        {cars.get(m.carId)?.displayName ?? m.carId}
-                      </a>
-                    </td>
-                    <td class="px-3 py-2">{m.drivetrain ?? ''}</td>
-                    <td class="px-3 py-2">
-                      {m.difficulty ? t(locale, `difficulty.${m.difficulty}` as MessageKey) : ''}
-                    </td>
-                    <td class="px-3 py-2">
-                      {m.role ? t(locale, `role.${m.role}` as MessageKey) : ''}
-                    </td>
-                    <td class="px-3 py-2 text-muted">
-                      {m.tunerIds.map((id, i) => (
-                        <>
-                          {i > 0 && ', '}
-                          <a href={localePath(locale, `/tuners/${id}/`)} class="hover:underline">
-                            {tuners.get(id)?.displayName ?? id}
-                          </a>
-                        </>
+              <tbody role="rowgroup">
+                {s.rows.map((m) => {
+                  const plain: [string, string][] = [
+                    [col.drivetrain, m.drivetrain ?? ''],
+                    [
+                      col.difficulty,
+                      m.difficulty ? t(locale, `difficulty.${m.difficulty}` as MessageKey) : '',
+                    ],
+                    [col.profile, m.role ? t(locale, `role.${m.role}` as MessageKey) : ''],
+                  ];
+                  return (
+                    <tr class="border-b border-border last:border-0" role="row">
+                      <td
+                        class="meta-rank px-3 py-2 text-muted tabular-nums"
+                        role="cell"
+                        data-label={col.rank}
+                      >
+                        {m.rank}
+                      </td>
+                      <td class="meta-tier px-3 py-2" role="cell" data-label={col.tier}>
+                        <TierBadge value={m.tier} />
+                      </td>
+                      <td class="meta-car px-3 py-2" role="cell" data-label={col.car}>
+                        <a href={localePath(locale, `/cars/${m.carId}/`)} class={rowLink}>
+                          {cars.get(m.carId)?.displayName ?? m.carId}
+                        </a>
+                      </td>
+                      {plain.map(([label, value]) => (
+                        <td
+                          class="px-3 py-2"
+                          role="cell"
+                          data-label={label}
+                          data-empty={value === '' || undefined}
+                        >
+                          {value}
+                        </td>
                       ))}
-                    </td>
-                  </tr>
-                ))}
+                      <td
+                        class="meta-tuners px-3 py-2 text-muted"
+                        role="cell"
+                        data-label={col.tuners}
+                        data-empty={m.tunerIds.length === 0 || undefined}
+                      >
+                        {m.tunerIds.map((id, i) => (
+                          <>
+                            {i > 0 && ', '}
+                            <a href={localePath(locale, `/tuners/${id}/`)} class={rowLink}>
+                              {tuners.get(id)?.displayName ?? id}
+                            </a>
+                          </>
+                        ))}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
@@ -128,3 +179,76 @@ const anchor = (s: { cls: string; surface: string }) => `${s.cls.toLowerCase()}-
     </>
   )}
 </Base>
+
+<style>
+  /*
+    Phones (under 40rem = Tailwind's `sm`): each ranking row becomes a card (2026-12-18 UX pass,
+    S16: six columns in 360 px wrapped the car's name over four lines). Rank, tier and car on the
+    first line; the other values in two columns, each under its column name (data-label). The
+    header row stays in the page for screen readers only.
+  */
+  @media (width < 40rem) {
+    .meta-table,
+    .meta-table tbody {
+      display: block;
+    }
+    .meta-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .meta-table tr {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.55rem 1rem;
+      padding: 0.75rem;
+    }
+    .meta-table td {
+      flex: 1 1 calc(50% - 0.5rem);
+      min-width: 0;
+      padding: 0;
+    }
+    .meta-table td::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 0.1rem;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+    }
+    .meta-table td[data-empty] {
+      display: none;
+    }
+    .meta-table .meta-rank,
+    .meta-table .meta-tier {
+      flex: 0 0 auto;
+    }
+    /* "#1": the rank's column name is the sign itself, kept on the same line. */
+    .meta-table .meta-rank::before {
+      display: inline;
+      margin: 0;
+      font: inherit;
+      letter-spacing: 0;
+      color: inherit;
+    }
+    .meta-table .meta-tier::before,
+    .meta-table .meta-car::before {
+      display: none;
+    }
+    .meta-table .meta-car {
+      flex: 1 1 60%;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .meta-table .meta-tuners {
+      flex-basis: 100%;
+    }
+  }
+</style>

@@ -25,14 +25,14 @@ const entries = [
 {entries.length > 1 && (
   <nav aria-label={t(locale, 'mirror.nav')} class="mb-6 text-sm">
     <p class="eyebrow text-xs text-muted">{t(locale, 'mirror.nav')}</p>
-    <ul class="mt-2 flex gap-2 overflow-x-auto pb-1" data-meta-nav>
+    <ul class="mt-2 flex flex-wrap gap-2" data-meta-nav>
       {entries.map((e) => (
-        <li class="shrink-0">
+        <li>
           <a
             href={localePath(locale, e.href)}
             aria-current={e.id === current ? 'page' : undefined}
             class:list={[
-              'block whitespace-nowrap rounded-xs border px-2.5 py-1',
+              'block whitespace-nowrap rounded-xs border px-2.5 py-1.5',
               e.id === current
                 ? 'border-accent text-text'
                 : 'border-border bg-surface text-muted hover:border-accent hover:text-text',
@@ -45,15 +45,3 @@ const entries = [
     </ul>
   </nav>
 )}
-
-<script>
-  /** On a phone the submenu scrolls sideways: bring the current table's entry into view. */
-  document.addEventListener('astro:page-load', () => {
-    const list = document.querySelector<HTMLElement>('[data-meta-nav]');
-    const current = list?.querySelector<HTMLElement>('[aria-current="page"]');
-    if (!list || !current) return;
-    const box = list.getBoundingClientRect();
-    const item = current.getBoundingClientRect();
-    if (item.right > box.right) list.scrollLeft += item.left - box.left - 16;
-  });
-</script>
