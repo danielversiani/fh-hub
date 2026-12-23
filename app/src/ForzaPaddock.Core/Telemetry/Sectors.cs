@@ -91,6 +91,8 @@ namespace ForzaPaddock.Core.Telemetry
         /// <summary>A lap or run of the route, to know it again by its path.</summary>
         public LapReference Route = new LapReference();
         public float Length;
+        /// <summary>The track's condition its laps were driven in: each has sectors of its own (ADR-0042).</summary>
+        public TrackSurface Surface;
         public readonly float[] Best = { float.NaN, float.NaN, float.NaN };
         public readonly int[] BestLap = new int[SectorState.Count];
         /// <summary>The last finished lap's sector times (NaN: none) and colours.</summary>

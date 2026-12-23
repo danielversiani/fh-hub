@@ -73,6 +73,8 @@ namespace ForzaPaddock.Core.Speedo.Light
         public double? Delta;
         /// <summary>Which reference <see cref="Delta"/> is against; null with no delta.</summary>
         public GhostRef? DeltaRef;
+        /// <summary>That reference gets the "!": its track's condition is not known, or is another (ADR-0042).</summary>
+        public bool DeltaUnsure;
         public double? LapTime;
         /// <summary>The drift angle and the body's pitch and bank, in degrees.</summary>
         public double Drift, Pitch, Bank;

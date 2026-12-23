@@ -273,8 +273,8 @@ namespace ForzaPaddock.App.Overlay
             var faces = new[] { "", BoxFonts.Dots, "Barlow Condensed SemiBold", "Space Mono", "Orbitron Medium", "Rajdhani SemiBold", "Oswald Medium", "Georgia" };
             var older = new[] { DeltaModel.Ruler, DeltaModel.TwoRulers, DeltaModel.Marker, DeltaModel.Fill, DeltaModel.Compact };
             var reading = DeltaBarDemo.Still(DeltaTop.CarBest);
-            var imported = DeltaBarReading.Of(DeltaTop.Imported, new RefGap { Delta = -0.734f, Time = 100.874f, IsLap = true, Source = new LapReference { Driver = "Tunador 1 com um nome bem comprido" } },
-                                              new RefGap { Delta = 0.215f, Time = 103.12f, IsLap = true });
+            var imported = DeltaBarReading.Of(DeltaTop.Imported, new RefGap { Delta = -0.734f, Time = 100.874f, IsLap = true, Source = new LapReference { Driver = "Tunador 1 com um nome bem comprido" }, Mark = ConditionMark.NotKnown },
+                                              new RefGap { Delta = 0.215f, Time = 103.12f, IsLap = true, Mark = ConditionMark.Other });
             const int gap = 16, caption = 20, normal = 576;
             var rows = new System.Collections.Generic.List<(string name, DeltaBarDesign design, DeltaBarReading reading)>();
             foreach (var face in faces)

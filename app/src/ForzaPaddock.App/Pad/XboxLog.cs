@@ -176,6 +176,7 @@ namespace ForzaPaddock.App.Pad
                 return e + " sensitivity " + SlipScale.Rounded(SlipScale.SensOf(s)) + (XboxFeel.FollowsSlip(e) ? " pedal " + Pct(s.pedal) : "");
             });
             return "settings: overall " + Pct(feel.Overall) + ", " + string.Join(", ", parts) + ", " + string.Join(", ", slips) + ", shift cue on " + feel.Cue
+                + ", understeer on " + feel.UndersteerOn + ", oversteer on " + feel.OversteerOn
                 + ", kerbs follow the speed " + (feel.kerbsFollowSpeed ? "on" : "off")
                 + ", kerbs fade " + (feel.kerbsFade ? "after " + feel.KerbsFadeAfter.ToString(CultureInfo.InvariantCulture) + " ms" : "off")
                 + ", triggers on the grips with XInput " + (feel.foldTriggers ? "on" : "off");

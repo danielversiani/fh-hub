@@ -923,4 +923,70 @@ public class XboxFeelTests
         Assert.False(Read("{\"foldTriggers\":false}").foldTriggers);
         Assert.False(Read("{\"kerbsFollowSpeed\":false}").kerbsFollowSpeed);
     }
+
+    [Fact]
+    public void TheSlidesGoToTheGripThePlayerPicks()
+    {
+        // A file from before the choice, or with a name nobody knows, keeps the motor each always had.
+        foreach (var old in new[] { new XboxFeel(), Read("{\"live\":true}"), Read("{\"understeerPlace\":\"Up\",\"oversteerPlace\":\"7\"}") })
+        {
+            Assert.Equal(GripPlace.Right, old.UndersteerOn);
+            Assert.Equal(GripPlace.Left, old.OversteerOn);
+        }
+
+        var slide = Driving(throttle: 255);
+        slide.TireSlipRatio = new WheelSet(0f, 0f, 1.5f, 1.5f);
+        slide.TireSlipAngle = new WheelSet(0.2f, 0.2f, 1.6f, 1.6f);
+        slide.TireCombinedSlip = new WheelSet(0.2f, 0.2f, 2.2f, 2.2f);
+        foreach (var place in new[] { GripPlace.Left, GripPlace.Right, GripPlace.Both })
+        {
+            var feel = Read("{\"understeerPlace\":\"" + place + "\",\"oversteerPlace\":\"" + place + "\"}");
+            feel.live = true;
+            feel.wheelspin!.on = feel.impacts!.on = false;
+            bool left = place != GripPlace.Right, right = place != GripPlace.Left;
+            foreach (var effect in new[] { XboxEffect.Understeer, XboxEffect.Oversteer })
+            {
+                var where = feel.Where(effect);
+                Assert.Equal((left, right), (where.LeftMotor > 0f, where.RightMotor > 0f));
+                var m = LiveXbox.Sample(effect, feel, 0.75f, 1500);
+                Assert.Equal((left, right), (m.LeftMotor > 0f, m.RightMotor > 0f));
+                if (left && right) Assert.Equal(m.LeftMotor, m.RightMotor);
+            }
+            // On the road, the same.
+            var road = Run(new LiveXbox(), slide, feel, 0, 400);
+            Assert.Equal((left, right), (road.LeftMotor > 0f, road.RightMotor > 0f));
+            Assert.Equal(place, FeelSnapshot.Copy(feel).Clean().OversteerOn);
+        }
+
+        // A preset keeps the choice: another grip is another feel.
+        var one = new XboxFeel();
+        var two = new XboxFeel { oversteerPlace = nameof(GripPlace.Both) };
+        Assert.NotEqual(FeelSnapshot.Key(new PadFeel(), one), FeelSnapshot.Key(new PadFeel(), two));
+        FeelSnapshot.Apply(FeelSnapshot.Take("x", new PadFeel(), two), new PadFeel(), one);
+        Assert.Equal(GripPlace.Both, one.OversteerOn);
+    }
+
+    [Fact]
+    public void WhereSaysTheMotorsEachEffectMoves()
+    {
+        var feel = new XboxFeel();
+        Assert.Equal(new XboxMotors(0f, 0f, 1f, 0f), feel.Where(XboxEffect.BrakeLock));
+        Assert.Equal(new XboxMotors(0f, 0f, 0f, 1f), feel.Where(XboxEffect.Wheelspin));
+        Assert.Equal(new XboxMotors(1f, 1f, 0f, 0f), feel.Where(XboxEffect.ShiftCue));
+        feel.cuePlace = nameof(CuePlace.Both);
+        Assert.Equal(new XboxMotors(1f, 1f, 0f, 1f), feel.Where(XboxEffect.ShiftCue));
+        // Every motor a test moves is one the page lights.
+        foreach (XboxEffect effect in System.Enum.GetValues(typeof(XboxEffect)))
+        {
+            feel[effect].on = true;
+            var where = feel.Where(effect);
+            for (var side = -1; side <= 1; side += 2)
+                for (var t = 0L; t < LiveXbox.SampleMs(effect, feel); t += 10)
+                {
+                    var m = LiveXbox.Sample(effect, feel, 0.5f, t, side);
+                    Assert.True((m.LeftMotor == 0f || where.LeftMotor > 0f) && (m.RightMotor == 0f || where.RightMotor > 0f)
+                        && (m.LeftTrigger == 0f || where.LeftTrigger > 0f) && (m.RightTrigger == 0f || where.RightTrigger > 0f), effect.ToString());
+                }
+        }
+    }
 }

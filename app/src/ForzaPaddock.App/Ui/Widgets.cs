@@ -268,6 +268,12 @@ namespace ForzaPaddock.App.Ui
         }
     }
 
+    /// <summary>A page that shows a part of itself at a time: it brings the one with this control out (the settings search).</summary>
+    internal interface IReveal
+    {
+        void Reveal(Control target);
+    }
+
     /// <summary>A page of the app: cards one under another, scrolling when taller than the window.</summary>
     internal class Page : Panel
     {
@@ -279,7 +285,31 @@ namespace ForzaPaddock.App.Ui
             AutoScroll = true;
             Theme.DarkScroll(this);
             _ = new SlimScroll(this, Content);
+            // The glass stays where it is while the page moves over it.
+            Content.LocationChanged += (s, e) =>
+            {
+                Glass.Renew(Content);
+                // Through cards that are not solid too, once it stops: drawing them all at every step would make it heavy.
+                if (Theme.CardAlpha == 255) return;
+                _still.Stop();
+                _still.Start();
+            };
+            _still.Tick += (s, e) =>
+            {
+                _still.Stop();
+                Glass.Renew(Content, through: true);
+            };
         }
+
+        private readonly Timer _still = new Timer { Interval = 90 };
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing) _still.Dispose();
+            base.Dispose(disposing);
+        }
+
+        protected override void OnPaintBackground(PaintEventArgs e) => CardGround.Paint(e.Graphics, this, e.ClipRectangle);
 
         public string Title { get; }
 
@@ -301,7 +331,10 @@ namespace ForzaPaddock.App.Ui
         /// docked at the top, and shows and goes with it.
         /// </summary>
         /// <param name="height">How tall it is in the room the page and it share.</param>
-        protected void Pin(Control head, Func<Size, int> height)
+        protected void Pin(Control head, Func<Size, int> height) => Pin(head, room => (DockStyle.Top, height(room)));
+
+        /// <summary>The same, docked at the top or at the left as the room asks. The action given back fits it again.</summary>
+        protected Action Pin(Control head, Func<Size, (DockStyle side, int size)> place)
         {
             head.Dock = DockStyle.Top;
             head.BackColor = BackColor;
@@ -309,8 +342,11 @@ namespace ForzaPaddock.App.Ui
             void Fit()
             {
                 if (head.IsDisposed || head.Parent == null) return;
-                var h = Math.Max(1, height(head.Parent.ClientSize));
-                if (head.Height != h) head.Height = h;
+                var (side, size) = place(head.Parent.ClientSize);
+                size = Math.Max(1, size);
+                if (head.Dock != side) head.Dock = side;
+                if (side == DockStyle.Top && head.Height != size) head.Height = size;
+                if (side == DockStyle.Left && head.Width != size) head.Width = size;
             }
             EventHandler fit = (s, e) => Fit();
             Control? watched = null;
@@ -331,7 +367,11 @@ namespace ForzaPaddock.App.Ui
                 head.Visible = Visible;
             };
             Disposed += (s, e) => head.Dispose();
+            return Fit;
         }
+
+        /// <summary>The parts pinned beside the page that hold settings (the settings search reads them too).</summary>
+        public virtual IEnumerable<Control> Beside => Enumerable.Empty<Control>();
 
         /// <summary>
         /// Numbers the page's cards in the order they show ("01", "02"…, the demo's labels): those with an eyebrow whose
@@ -358,6 +398,12 @@ namespace ForzaPaddock.App.Ui
         public virtual void Tick()
         {
         }
+
+        /// <summary>
+        /// Its values can be read before it is shown (<see cref="MainForm"/>, "Warm"): <see cref="Entered"/> only loads, and
+        /// starts nothing.
+        /// </summary>
+        public virtual bool ReadsAhead => true;
 
         /// <summary>Called when the page comes to the front.</summary>
         public virtual void Entered()
@@ -502,7 +548,8 @@ namespace ForzaPaddock.App.Ui
         {
             Eyebrow = eyebrow;
             Title = title;
-            Description = description;
+            _hint = new HelpSpot(this) { Text = description, OnCard = true };
+            AccessibleDescription = description;
             BackColor = Theme.Bg;
             // The right and bottom padding also hold the card's shadow.
             Padding = new Padding(Theme.S(20), Theme.S(18), Theme.S(20) + Theme.CardShadow, Theme.S(18) + Theme.CardShadow);
@@ -512,7 +559,20 @@ namespace ForzaPaddock.App.Ui
         /// <summary>The label's name, written in capitals after the number ("" = no label, and the card is not counted).</summary>
         public string Eyebrow { get; set; } = "";
         public string Title { get; set; } = "";
-        public string Description { get; set; } = "";
+
+        /// <summary>
+        /// What the card is for. The one the card is made with waits behind the "i" beside its name (the owner, 2026-12-22:
+        /// "enxugar ao máximo as coisas pro app ficar o mais minimalista possível sem sofrer perda de funcionalidades"); one
+        /// given later says how things are now, and is written out.
+        /// </summary>
+        public string Description
+        {
+            get => _said.Length > 0 ? _said : _hint.Text;
+            set => _said = value;
+        }
+
+        private readonly HelpSpot _hint;
+        private string _said = "";
 
         /// <summary>The number before the label: counted by the page (<see cref="AutoNumber"/>, the default), one of its own, or 0 for none.</summary>
         public int Number { get; set; } = AutoNumber;
@@ -547,6 +607,9 @@ namespace ForzaPaddock.App.Ui
 
         private bool LabelShown => Eyebrow.Length > 0 && _labelWriter == null;
 
+        /// <summary>The card's one name: its title, or its label when it has none.</summary>
+        private string Head => Title.Length > 0 ? Title : LabelShown ? Eyebrow : "";
+
         private Control? _corner;
 
         /// <summary>Puts a small part at the label's right, in the card's corner (a state pill, a small button): it takes no line of its own.</summary>
@@ -563,12 +626,12 @@ namespace ForzaPaddock.App.Ui
         {
             base.OnLayout(e);
             if (_corner == null || ClientSize.Width <= 0) return;
-            var room = ClientSize.Width - Padding.Horizontal - Track.WidthOf(Label, Theme.Eyebrow, Track.Normal) - Theme.S(8);
+            var room = ClientSize.Width - Padding.Horizontal - TextRenderer.MeasureText(Head, Theme.Display(15f), Size.Empty, TextFormatFlags.NoPadding).Width - Theme.S(_hint.Text.Length > 0 ? 34 : 12);
             var w = Math.Max(0, Math.Min(Sizing.WidthOf(_corner), room));
             var h = Sizing.HeightFor(_corner, w);
             // A button keeps free room at its right and bottom: its edge lines up with the pills' all the same.
             var free = _corner is PillButton ? Theme.ButtonShadow : 0;
-            _corner.SetBounds(ClientSize.Width - Padding.Right - w + free, Padding.Top + Theme.S(7) - (h - free) / 2, w, h);
+            _corner.SetBounds(ClientSize.Width - Padding.Right - w + free, Padding.Top + Theme.S(12) - (h - free) / 2, w, h);
         }
 
         /// <summary>The page counts its cards (<see cref="Page.NumberCards"/>).</summary>
@@ -578,34 +641,25 @@ namespace ForzaPaddock.App.Ui
             if (_counted == ++n) return;
             _counted = n;
             _labelWriter?.Invoke(Label);
-            Invalidate(new Rectangle(0, 0, Width, Padding.Top + LabelHeight));
+            
         }
 
-        /// <summary>The label as written: "02 OVERLAYS".</summary>
-        public string Label
-        {
-            get
-            {
-                var n = Number == AutoNumber ? _counted : Number;
-                var name = Eyebrow.ToUpper(T.Culture);
-                return n > 0 ? n.ToString("00", System.Globalization.CultureInfo.InvariantCulture) + " " + name : name;
-            }
-        }
+        /// <summary>The label, as a card of one line writes it (<see cref="WriteLabel"/>).</summary>
+        public string Label => Eyebrow.ToUpper(T.Culture);
 
         protected override Color Fill => Theme.Surface;
 
-        private static int LabelHeight => Theme.S(18);
+        /// <summary>The room kept at the name's right for the "i" and the card's mark.</summary>
+        private int HeadRoom(int width) => Math.Max(Theme.S(40), width - (_hint.Text.Length > 0 ? Theme.S(26) : 0) - (Highlight ? Theme.S(20) : 0));
 
-        private int TitleHeight(int width) => Title.Length == 0 ? 0 : TextRenderer.MeasureText(Title, Theme.Display(15f), new Size(width, int.MaxValue), TextFormatFlags.WordBreak | TextFormatFlags.NoPadding).Height;
+        private int TitleHeight(int width) => Head.Length == 0 ? 0 : TextRenderer.MeasureText(Head, Theme.Display(15f), new Size(HeadRoom(width), int.MaxValue), TextFormatFlags.WordBreak | TextFormatFlags.NoPadding).Height;
 
-        private int DescriptionHeight(int width) => Description.Length == 0 ? 0 : TextRenderer.MeasureText(Description, Theme.Body(9f), new Size(width, int.MaxValue), TextFormatFlags.WordBreak | TextFormatFlags.NoPadding).Height;
+        private int DescriptionHeight(int width) => _said.Length == 0 ? 0 : TextRenderer.MeasureText(_said, Theme.Body(9f), new Size(width, int.MaxValue), TextFormatFlags.WordBreak | TextFormatFlags.NoPadding).Height;
 
         protected override int HeaderHeight(int width)
         {
-            var h = 0;
-            if (LabelShown) h += LabelHeight;
-            h += TitleHeight(width);
-            if (Description.Length > 0) h += Theme.S(2) + DescriptionHeight(width);
+            var h = TitleHeight(width);
+            if (_said.Length > 0) h += Theme.S(2) + DescriptionHeight(width);
             return h == 0 ? 0 : h + HeadGap;
         }
 
@@ -622,6 +676,20 @@ namespace ForzaPaddock.App.Ui
         {
             base.OnControlAdded(e);
             CardGround.Watch(e.Control);
+        }
+
+        /// <summary>The card's rim, where what is behind it shows: the corners and the shadow's strips.</summary>
+        public Region Rim()
+        {
+            var c = (int)Math.Ceiling(Theme.CardCorner) + 1;
+            int w = Width - Theme.CardShadow, h = Height - Theme.CardShadow;
+            var rim = new Region(new Rectangle(0, 0, c, c));
+            rim.Union(new Rectangle(w - c, 0, c, c));
+            rim.Union(new Rectangle(0, h - c, c, c));
+            rim.Union(new Rectangle(w - c, h - c, c, c));
+            rim.Union(new Rectangle(w, 0, Theme.CardShadow, Height));
+            rim.Union(new Rectangle(0, h, Width, Theme.CardShadow));
+            return rim;
         }
 
         private int _groundHeight;
@@ -644,34 +712,35 @@ namespace ForzaPaddock.App.Ui
         {
             var g = e.Graphics;
             Theme.Smooth(g);
-            CardGround.Card(g, new Rectangle(0, 0, Width - Theme.CardShadow, Height - Theme.CardShadow), Parent?.BackColor ?? Theme.Bg, Highlight);
+            CardGround.Card(g, new Rectangle(0, 0, Width - Theme.CardShadow, Height - Theme.CardShadow), Parent?.BackColor ?? Theme.Bg, Highlight, this);
             var x = Padding.Left;
             var y = Padding.Top;
             var width = Width - Padding.Horizontal;
-            if (LabelShown)
+            if (Head.Length > 0)
             {
-                var label = Label;
-                var room = width - (Highlight ? Theme.S(22) : 0);
-                Track.Draw(g, label, Theme.Eyebrow, new Rectangle(x, y, room, LabelHeight), Theme.Muted, Track.Normal, TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis);
+                var h = TitleHeight(width);
+                var room = HeadRoom(width);
+                var font = Theme.Display(15f);
+                TextRenderer.DrawText(g, Head, font, new Rectangle(x, y, room, h), Theme.Text, TextFormatFlags.WordBreak | TextFormatFlags.NoPadding);
+                // After the last line's words.
+                var line = TextRenderer.MeasureText("Ag", font, Size.Empty, TextFormatFlags.NoPadding).Height;
+                var end = x + (h > line * 1.5f ? room : Math.Min(room, TextRenderer.MeasureText(g, Head, font, Size.Empty, TextFormatFlags.NoPadding).Width)) + Theme.S(9);
+                _hint.Paint(g, end, y + h - line, line);
                 if (Highlight)
                 {
                     var d = Theme.Sf(7);
-                    var at = new RectangleF(x + Math.Min(room, Track.WidthOf(label, Theme.Eyebrow, Track.Normal)) + Theme.Sf(11), y + Track.Measure(label, Theme.Eyebrow, Track.Normal).Height / 2f - d / 2f, d, d);
+                    var at = new RectangleF(end + (_hint.Text.Length > 0 ? Theme.S(24) : Theme.S(4)), y + h - line / 2f - d / 2f, d, d);
                     Theme.GlowDot(g, new PointF(at.Left + d / 2f, at.Top + d / 2f), d / 2f, Theme.Accent);
+                    // On a light card the accent alone would not show.
+                    if (Theme.LightCards) Theme.Fill(g, RectangleF.Inflate(at, Theme.Sf(2.5f), Theme.Sf(2.5f)), d, Theme.KeyFoot);
                     Theme.FillAccent(g, at, d / 2f);
                 }
-                y += LabelHeight;
-            }
-            if (Title.Length > 0)
-            {
-                var h = TitleHeight(width);
-                TextRenderer.DrawText(g, Title, Theme.Display(15f), new Rectangle(x, y, width, h), Theme.Text, TextFormatFlags.WordBreak | TextFormatFlags.NoPadding);
                 y += h;
             }
-            if (Description.Length > 0)
+            if (_said.Length > 0)
             {
                 y += Theme.S(2);
-                TextRenderer.DrawText(g, Description, Theme.Body(9f), new Rectangle(x, y, width, DescriptionHeight(width)), Theme.Muted, TextFormatFlags.WordBreak | TextFormatFlags.NoPadding);
+                TextRenderer.DrawText(g, _said, Theme.Body(9f), new Rectangle(x, y, width, DescriptionHeight(width)), Theme.Muted, TextFormatFlags.WordBreak | TextFormatFlags.NoPadding);
             }
             PaintRules(g);
         }
@@ -986,16 +1055,16 @@ namespace ForzaPaddock.App.Ui
 
         public string? Glyph { get; set; }
 
-        private string Shown => Text.ToUpper(T.Culture);
+        private string Shown => Text;
 
         /// <summary>What is not the text: the ends of the pill, the icon and the shadow's room.</summary>
         private int Around => (Glyph != null ? Theme.S(52) : Theme.S(30)) + Theme.ButtonShadow;
 
         // An icon with no text (the header's "Back the project" in a narrow window): a round button.
         public int PreferredWidth => Text.Length == 0 && Glyph != null ? Theme.S(40) + Theme.ButtonShadow
-            : Track.WidthOf(Shown, Theme.Mono(), Track.Normal) + Around;
+            : Track.NameWidth(Shown) + Around;
 
-        public int TightestWidth => Text.Length == 0 ? PreferredWidth : Track.Tightest(Shown) + Around - Theme.S(8);
+        public int TightestWidth => Text.Length == 0 ? PreferredWidth : Track.NameTightest(Shown) + Around - Theme.S(8);
 
         /// <summary>As low as a state pill, for a card's corner (<see cref="Card.AddCorner"/>).</summary>
         public bool Small { get; set; }
@@ -1084,9 +1153,11 @@ namespace ForzaPaddock.App.Ui
             switch (Kind)
             {
                 case PillKind.Primary:
-                    fill = _down ? Theme.Mix(Theme.Light, Color.Black, 0.18f) : _hover ? Color.White : Theme.Light;
+                    var pill = Theme.PillOn(BackColor);
+                    var bright = pill.GetBrightness() > 0.5f;
+                    fill = _down ? Theme.Mix(pill, bright ? Color.Black : Color.White, 0.18f) : _hover ? Theme.Mix(pill, Color.White, bright ? 1f : 0.1f) : pill;
                     border = fill.Value;
-                    text = Theme.OnLight;
+                    text = Theme.OnPillOn(BackColor);
                     break;
                 case PillKind.Danger:
                     fill = _hover ? Color.FromArgb(0x3a, 0x1d, 0x1d) : (Color?)null;
@@ -1109,7 +1180,7 @@ namespace ForzaPaddock.App.Ui
             else Theme.Line(g, r, Theme.PillCorner, border);
             var box = Rectangle.Round(r);
             if (Focused && ShowFocusCues)
-                Theme.Line(g, RectangleF.Inflate(r, -Theme.Sf(3), -Theme.Sf(3)), Theme.PillCorner, Kind == PillKind.Primary && Enabled ? Theme.OnLight : Theme.On(BackColor, Theme.Accent), 2f);
+                Theme.Line(g, RectangleF.Inflate(r, -Theme.Sf(3), -Theme.Sf(3)), Theme.PillCorner, Kind == PillKind.Primary && Enabled ? Theme.OnPillOn(BackColor) : Theme.On(BackColor, Theme.Accent), 2f);
             if (Text.Length == 0)
             {
                 if (Glyph != null)
@@ -1119,7 +1190,7 @@ namespace ForzaPaddock.App.Ui
             var shown = Shown;
             var icon = Glyph != null ? Theme.S(24) : 0;
             var most = box.Width - icon - Theme.S(Width < PreferredWidth ? 16 : 22);
-            var wide = Math.Min(most, Track.WidthOf(shown, Theme.Mono(), Track.Normal));
+            var wide = Math.Min(most, Track.NameWidth(shown));
             var x = box.Left + (box.Width - wide - icon) / 2;
             if (Glyph != null)
             {
@@ -1135,7 +1206,7 @@ namespace ForzaPaddock.App.Ui
                 else TextRenderer.DrawText(g, Glyph, Theme.Icon(10f), at, text, TextFormatFlags.VerticalCenter | TextFormatFlags.HorizontalCenter | TextFormatFlags.NoPadding);
                 x += icon;
             }
-            Track.Fit(g, shown, new Rectangle(x, box.Top, Math.Max(wide, most) + 2, box.Height), text, TextFormatFlags.Left);
+            Track.Name(g, shown, new Rectangle(x, box.Top, Math.Max(wide, most) + 2, box.Height), text, TextFormatFlags.Left);
         }
     }
 
@@ -1270,12 +1341,14 @@ namespace ForzaPaddock.App.Ui
         {
             var r = new RectangleF(track.Left + 0.5f, track.Top + 0.5f, track.Width - 1f, track.Height - 1f);
             if (hover) Theme.Fill(g, r, Theme.PillCorner, Theme.SoftOn(back));
-            Theme.Line(g, r, Theme.PillCorner, on ? Theme.On(back, Theme.Faint) : Theme.LineOn(back));
+            var light = Theme.OnPage(back) ? Theme.LightGround : Theme.LightCards;
+            // On something light the accent alone would not show: it lies on a dark track.
+            if (on && light) Theme.Fill(g, r, Theme.PillCorner, Theme.KeyFoot);
+            else Theme.Line(g, r, Theme.PillCorner, on ? Theme.On(back, Theme.Faint) : Theme.LineOn(back));
             var knob = Theme.Sf(14);
             var inset = (track.Height - knob) / 2f;
             var dot = new RectangleF(on ? track.Right - knob - inset : track.Left + inset, track.Top + inset, knob, knob);
-            if (on && Theme.OnPage(back) && Theme.LightGround) Theme.Fill(g, dot, knob / 2f, Theme.Ink);
-            else if (on) Theme.FillAccent(g, dot, knob / 2f);
+            if (on) Theme.FillAccent(g, dot, knob / 2f);
             else Theme.Fill(g, dot, knob / 2f, Theme.Mix(back, Theme.On(back, Theme.Faint), 0.8f));
         }
     }
@@ -1303,11 +1376,11 @@ namespace ForzaPaddock.App.Ui
         /// <summary>Wider than it needs (in a stack): the pill sits in the middle, or at the left.</summary>
         public bool AlignLeft { get; set; }
 
-        private string Shown => Text.ToUpper(T.Culture);
+        private string Shown => Text;
 
-        public int PreferredWidth => Track.WidthOf(Shown, Theme.Mono(), Track.Normal) + Theme.S(45);
+        public int PreferredWidth => Track.NameWidth(Shown) + Theme.S(45);
 
-        public int TightestWidth => Track.Tightest(Shown) + Theme.S(43);
+        public int TightestWidth => Track.NameTightest(Shown) + Theme.S(43);
 
         public int HeightFor(int width) => Theme.S(30);
 
@@ -1336,7 +1409,7 @@ namespace ForzaPaddock.App.Ui
             // Live (receiving, or the demo): the dot glows, if the player keeps the glow on.
             if (_dot == Theme.Ok || _dot == Theme.Accent) Theme.GlowDot(g, centre, d / 2f, dot);
             using (var b = new SolidBrush(dot)) g.FillEllipse(b, centre.X - d / 2f, centre.Y - d / 2f, d, d);
-            Track.Fit(g, Shown, new Rectangle((int)r.Left + Theme.S(32), 0, (int)r.Width - Theme.S(41), Height), Theme.On(BackColor, Theme.Text), TextFormatFlags.Left);
+            Track.Name(g, Shown, new Rectangle((int)r.Left + Theme.S(32), 0, (int)r.Width - Theme.S(41), Height), Theme.On(BackColor, Theme.Text), TextFormatFlags.Left);
         }
     }
 

@@ -291,7 +291,8 @@ namespace ForzaPaddock.App.Pad
             return Play(_ => m, MotorTestMs);
         }
 
-        private static XboxMotors Motor(int which) => which switch
+        /// <summary>The motors of one motor's test (the tablet plays the same).</summary>
+        internal static XboxMotors Motor(int which) => which switch
         {
             0 => new XboxMotors(0f, 0f, TestLevel, 0f),
             1 => new XboxMotors(0f, 0f, 0f, TestLevel),

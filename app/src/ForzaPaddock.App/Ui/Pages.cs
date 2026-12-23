@@ -12,14 +12,12 @@ namespace ForzaPaddock.App.Ui
     internal sealed class OverlaysPage : Page
     {
         private readonly MainForm _app;
-        private readonly Card _current = new Card(T.Get("layout.now")) { Highlight = true };
+        private readonly Card _current = new Card(T.Get("layout.now"));
         private readonly StatusPill _state = new StatusPill();
         /// <summary>How many boxes the preset has, of all the app has ("13/26", the demo of 2026-12-19).</summary>
         private readonly BigNumber _count = new BigNumber(label: T.Get("layout.now.label"));
         private readonly TextBlock _name = Parts.Number("", points: 15f);
         private readonly TextBlock _about = new TextBlock("", Theme.Body(9.25f), Theme.TextSoft);
-        private readonly PillButton _load;
-        private readonly PillButton _edit;
         private readonly PillButton _demo;
         private readonly TextBlock _editHelp = new TextBlock(T.Get("help.edit"), Theme.Body(9f), Theme.Accent);
         /// <summary>The arrow keys while editing (item A8 of the UX pass, 2026-12-18).</summary>
@@ -88,17 +86,14 @@ namespace ForzaPaddock.App.Ui
             preset.Add(_name);
             preset.Add(_about);
             now.Add(preset, Theme.S(300));
-            var row = _current.Add(new Row());
-            // One name for the same switch as the window's top and the tray (A8 of the 2026-12-21 sweep): "Ligar overlays".
-            _load = row.Add(new PillButton(T.Get("button.overlaysOn"), PillKind.Primary, Theme.Glyph.Play, (s, e) => _app.SetLoaded(!_app.Overlay.Loaded)));
-            _edit = row.Add(new PillButton(T.Get("button.edit"), PillKind.Secondary, Theme.Glyph.Edit, (s, e) => _app.ToggleEditing()));
-            _demo = row.Add(new PillButton(T.Get("button.demo"), PillKind.Ghost, Theme.Glyph.Game, (s, e) => _app.ToggleDemo()));
-            // The edit mode's key (A5 of the 2026-12-21 sweep, none by default): starts and ends the editing from the game.
-            var editKey = _current.Add(new Row { Gap = Theme.S(10) });
+            // The switch and the edit mode are on the bar at the window's top (PresetChips, 2026-12-22): here, the edit mode's key
+            // (A5 of the 2026-12-21 sweep, none by default: it starts and ends the editing from the game) and the test.
+            var editKey = _current.Add(new Row { Gap = Theme.S(10), Wrap = true });
             editKey.Add(new TextBlock(T.Get("edit.hotkey"), Theme.Body(9f), Theme.Muted) { SingleLine = true });
             editKey.Add(_editKey);
             editKey.Add(new HelpIcon(T.Get("edit.hotkey.help")));
-            editKey.Add(_editKeyStatus, fill: true);
+            _demo = editKey.Add(new PillButton(T.Get("button.demo"), PillKind.Ghost, Theme.Glyph.Game, (s, e) => _app.ToggleDemo()));
+            _current.Add(_editKeyStatus);
             _editKey.Value = _app.Settings.EditHotkey;
             _editKey.ValueChanged += (s, e) =>
             {
@@ -184,9 +179,9 @@ namespace ForzaPaddock.App.Ui
                 Content.Show(panel, kind == _picture);
             }
 
-            _app.PresetsChanged += Rebuild;
+            _app.PresetsChanged += Follow;
             // The feel presets' names, for each preset's link (2026-12-15).
-            _app.FeelListChanged += Rebuild;
+            _app.FeelListChanged += Follow;
             Rebuild();
         }
 
@@ -266,6 +261,7 @@ namespace ForzaPaddock.App.Ui
             LoadGrid();
             _loading = false;
             _pictures[_picture].Entered();
+            if (_stale) Rebuild();
             Links();
             Tick();
         }
@@ -368,9 +364,9 @@ namespace ForzaPaddock.App.Ui
         public override void Tick()
         {
             var loaded = _app.Overlay.Loaded;
-            _load.Set(loaded ? T.Get("button.overlaysOff") : T.Get("button.overlaysOn"), loaded ? PillKind.Secondary : PillKind.Primary, loaded ? Theme.Glyph.Stop : Theme.Glyph.Play);
             var editing = _app.Overlay.Editing;
-            _edit.Set(editing ? T.Get("button.editDone") : T.Get("button.edit"), editing ? PillKind.Primary : PillKind.Secondary, editing ? Theme.Glyph.Check : Theme.Glyph.Edit);
+            // The light is for what is on, not for the page's first card (2026-12-22).
+            _current.Highlight = loaded || editing;
             if (_editHelp.Visible != editing) _current.Show(_editHelp, editing);
             if (_editKeys.Visible != editing) _current.Show(_editKeys, editing);
             if (_gridRows.Visible != editing) _current.Show(_gridRows, editing);
@@ -476,7 +472,44 @@ namespace ForzaPaddock.App.Ui
         }
 
         /// <summary>The preset list and the switches, after a preset is added, renamed, deleted or chosen.</summary>
+        private bool _stale;
+
+        /// <summary>
+        /// The presets changed: the list is made again now when it is seen, else when the page is next shown (2026-12-22: out of
+        /// sight it took most of the 0.3 s a preset took to come on screen).
+        /// </summary>
+        private void Follow()
+        {
+            if (Visible) Rebuild();
+            else _stale = true;
+        }
+
         private void Rebuild()
+        {
+            _stale = false;
+            // Laid out once, at the end, and not after every row.
+            _presets.SuspendLayout();
+            try
+            {
+                Fill();
+            }
+            finally
+            {
+                _presets.ResumeLayout(true);
+            }
+            _presets.Refresh();
+            RefreshKeys();
+            PerformLayout();
+            Tick();
+        }
+
+        protected override void OnVisibleChanged(EventArgs e)
+        {
+            base.OnVisibleChanged(e);
+            if (Visible && _stale) Rebuild();
+        }
+
+        private void Fill()
         {
             foreach (var pair in _toggles) pair.Value.SetQuietly(_app.Setup.Find(pair.Key) != null);
             Links();
@@ -571,9 +604,6 @@ namespace ForzaPaddock.App.Ui
             _pads.Add((null, nextPad, nextPadStatus));
             _presets.Add(new TextBlock(T.Get("presets.hotkey.help"), Theme.Body(9f), Theme.Muted));
             _presets.Add(new TextBlock(T.Get("presets.pad.help"), Theme.Body(9f), Theme.Muted));
-            RefreshKeys();
-            PerformLayout();
-            Tick();
         }
     }
 
@@ -595,7 +625,19 @@ namespace ForzaPaddock.App.Ui
         private readonly Columns _filters = new Columns { Gap = Theme.S(20), StackBelow = Theme.S(620) };
         private readonly ChoiceRow _track = new ChoiceRow(T.Get("laps.filter.track"), new (string, string)[0]) { LabelShare = 0.24f };
         private readonly ChoiceRow _car = new ChoiceRow(T.Get("laps.filter.car"), new (string, string)[0]) { LabelShare = 0.24f };
+        private readonly ChoiceRow _surface = new ChoiceRow(T.Get("laps.filter.condition"), new[]
+        {
+            ("", T.Get("laps.filter.allConditions")), (nameof(TrackSurface.Dry), T.Get("track.Dry")), (nameof(TrackSurface.Wet), T.Get("track.Wet")),
+            (nameof(TrackSurface.Snow), T.Get("track.Snow")), (nameof(TrackSurface.Unknown), T.Get("track.Unknown")),
+        }) { LabelShare = 0.24f };
         private readonly CheckRow _onlyFavorites = new CheckRow(T.Get("laps.filter.favorites"));
+        // The track's condition (ADR-0042): what the app knows now, the player's pick and the reading's switch.
+        private readonly TextBlock _conditionNow = new TextBlock("", Theme.BodySemibold(9.5f), Theme.Muted);
+        private readonly Segmented _conditionPick = new Segmented(new[]
+        {
+            ("", T.Get("track.auto")), (nameof(TrackSurface.Dry), T.Get("track.Dry")), (nameof(TrackSurface.Wet), T.Get("track.Wet")), (nameof(TrackSurface.Snow), T.Get("track.Snow")),
+        });
+        private readonly CheckRow _conditionReading = new CheckRow(T.Get("track.reading")) { Help = T.Get("track.reading.help") };
         private readonly TextBlock _empty = new TextBlock("", Theme.Body(9.5f), Theme.Muted);
         private readonly LapList _laps;
         /// <summary>Other players' laps (2026-12-04): imported, with the driver's name.</summary>
@@ -614,7 +656,7 @@ namespace ForzaPaddock.App.Ui
 #if COLLABORATOR
             Content.Add(Collab.CollabUi.MakeCard(app, () => Rebuild()));
 #endif
-            var hero = Content.Add(new Card(T.Get("laps.hero.eyebrow"), T.Get("laps.hero.title"), T.Get("laps.hero.description")) { Highlight = true });
+            var hero = Content.Add(new Card(T.Get("laps.hero.eyebrow"), T.Get("laps.hero.title"), T.Get("laps.hero.description")));
             var row = hero.Add(new Row());
             _record = row.Add(new PillButton(T.Get("laps.record.start"), PillKind.Primary, Theme.Glyph.Record, (s, e) => _app.ToggleRecording()));
             row.Add(new PillButton(T.Get("button.analysisShort"), PillKind.Secondary, Theme.Glyph.Chart, (s, e) => _app.OpenAnalysis(null)));
@@ -632,6 +674,25 @@ namespace ForzaPaddock.App.Ui
                 RefreshRecording();
             };
             _app.RecordingChanged += RefreshRecording;
+            var condition = Content.Add(new Card(T.Get("track.eyebrow"), T.Get("track.title"), T.Get("track.description")));
+            condition.Add(_conditionNow);
+            _conditionPick.AccessibleName = T.Get("track.title");
+            _conditionPick.SetQuietly("");
+            _conditionPick.ValueChanged += (s, e) =>
+            {
+                _app.Races.Condition.Pick(TrackState.Of(null, null, _conditionPick.Value)?.Surface ?? TrackSurface.Unknown, DateTime.UtcNow);
+                RefreshCondition();
+            };
+            condition.Add(_conditionPick);
+            _conditionReading.SetQuietly(!_app.Settings.ConditionReadingOff);
+            _conditionReading.CheckedChanged += (s, e) =>
+            {
+                _app.Settings.ConditionReadingOff = !_conditionReading.Checked;
+                _app.Overlay.ReadsCondition = _conditionReading.Checked;
+                _app.SaveSettings();
+                RefreshCondition();
+            };
+            condition.Add(_conditionReading);
             Content.Add(_list);
             _head = _list.Add(new Row());
             _head.Add(_count, fill: true);
@@ -639,6 +700,7 @@ namespace ForzaPaddock.App.Ui
             _list.Add(_filters);
             _filters.Add(_track);
             _filters.Add(_car);
+            _filters.Add(_surface);
             _filters.Add(_onlyFavorites);
             _list.Add(_empty);
             _laps = _list.Add(new LapList(app));
@@ -678,6 +740,8 @@ namespace ForzaPaddock.App.Ui
                 Filter();
             };
             _car.ValueChanged += (s, e) => Filter();
+            _surface.SetQuietly("");
+            _surface.ValueChanged += (s, e) => Filter();
             _onlyFavorites.CheckedChanged += (s, e) => Filter();
             _onLaps = () =>
             {
@@ -705,10 +769,30 @@ namespace ForzaPaddock.App.Ui
         {
             _hotkey.Value = _app.Settings.RecordHotkey;
             RefreshRecording();
+            RefreshCondition();
             Rebuild();
         }
 
-        public override void Tick() => RefreshRecording();
+        public override void Tick()
+        {
+            RefreshRecording();
+            RefreshCondition();
+        }
+
+        /// <summary>What the app knows of the track now, and from where; the pick goes back to Automatic once its event is over.</summary>
+        private void RefreshCondition()
+        {
+            var picked = _app.Races.Condition.Picked;
+            var pick = picked == TrackSurface.Unknown ? "" : picked.ToString();
+            if (_conditionPick.Value != pick) _conditionPick.SetQuietly(pick);
+            var track = _app.IsPreview ? null : _app.Races.Track();
+            var text = track != null ? T.Format(track.Picked ? "track.now.picked" : "track.now.read", TrackText.Of(track))
+                : T.Get(_app.Settings.ConditionReadingOff ? "track.now.off" : _app.Screens != null && !_app.Screens.Available ? "track.now.noOcr" : "track.now.none");
+            if (_conditionNow.Text == text) return;
+            _conditionNow.Text = text;
+            _conditionNow.ForeColor = track != null ? Theme.AccentText : Theme.Muted;
+            PerformLayout();
+        }
 
         private void RefreshRecording()
         {
@@ -787,7 +871,8 @@ namespace ForzaPaddock.App.Ui
 
         private bool Matches(LapInfo lap) =>
             (!_onlyFavorites.Checked || lap.favorite) &&
-            (_car.Value.Length == 0 || lap.carOrdinal.ToString(CultureInfo.InvariantCulture) == _car.Value);
+            (_car.Value.Length == 0 || lap.carOrdinal.ToString(CultureInfo.InvariantCulture) == _car.Value) &&
+            (_surface.Value.Length == 0 || (lap.Track?.Surface ?? TrackSurface.Unknown).ToString() == _surface.Value);
 
         /// <summary>"Circuito 3 · 4,7 km", as the 3D analysis names it.</summary>
         /// <summary>
@@ -836,7 +921,7 @@ namespace ForzaPaddock.App.Ui
     internal sealed class ConnectionPage : Page
     {
         private readonly MainForm _app;
-        private readonly Card _status = new Card(T.Get("connection.status.eyebrow")) { Highlight = true };
+        private readonly Card _status = new Card(T.Get("connection.status.eyebrow"));
         private readonly StatusPill _state = new StatusPill();
         private readonly BigNumber _port = new BigNumber(label: T.Get("label.listen"));
         private readonly BigNumber _rate = new BigNumber(label: T.Get("connection.rate"));
@@ -1074,7 +1159,10 @@ namespace ForzaPaddock.App.Ui
     {
         public AboutPage() : base(T.Get("tab.about"))
         {
-            var about = Content.Add(new Card(T.Get("settings.about.eyebrow"), Edition.Title + " " + Application.ProductVersion, T.Get("settings.about.description")));
+            var about = Content.Add(new Card(T.Get("settings.about.eyebrow"), Edition.Title + " " + Application.ProductVersion));
+            about.Description = T.Get("settings.about.description");
+            // What the window's footer said until 2026-12-22.
+            about.Add(new TextBlock(T.Get("settings.about.fan") + " " + T.Get(Edition.Collaborator ? "footer.local.collab" : "footer.local") + ".", Theme.Body(9f), Theme.Muted));
             var links = about.Add(new Row());
             links.Add(new PillButton("forzapaddock.racing", PillKind.Secondary, Theme.Glyph.Open, (s, e) => System.Diagnostics.Process.Start("https://forzapaddock.racing")));
 

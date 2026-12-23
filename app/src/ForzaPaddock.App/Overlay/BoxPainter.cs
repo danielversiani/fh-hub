@@ -746,12 +746,22 @@ namespace ForzaPaddock.App.Overlay
                 Paragraph(g, T.Get("notes.none"), small, Muted, x, y, width, r.Bottom - pad - y);
                 return;
             }
-            if (carText.Length > 0) y += Paragraph(g, carText, normal, Text, x, y, width, r.Bottom - pad - y) + lineH * 0.3f;
-            if (tuneText != null && y < r.Bottom - pad - lineH)
+            // The tune's note first, by its tune's name: the player can have several of this car, each with its own (ADR-0042).
+            if (tuneText != null)
             {
-                DrawText(g, T.Get("notes.onTune"), small, Accent, x, y);
+                Line(g, T.Get("notes.onTune") + ": " + screen.Applied!.Name.Trim(), small, Accent, x, y, width);
                 y += lineH * 0.9f;
-                Paragraph(g, tuneText, normal, Text, x, y, width, r.Bottom - pad - y);
+                var kept = carText.Length > 0 ? lineH * 2f : 0f;
+                y += Paragraph(g, tuneText, normal, Text, x, y, width, r.Bottom - pad - y - kept) + lineH * 0.3f;
+            }
+            if (carText.Length > 0 && y < r.Bottom - pad - lineH)
+            {
+                if (tuneText != null)
+                {
+                    DrawText(g, T.Get("notes.onCarAll"), small, Accent, x, y);
+                    y += lineH * 0.9f;
+                }
+                Paragraph(g, carText, normal, Text, x, y, width, r.Bottom - pad - y);
             }
         }
 

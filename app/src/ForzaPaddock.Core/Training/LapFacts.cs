@@ -30,6 +30,11 @@ namespace ForzaPaddock.Core.Training
         public bool? Rewound;
         /// <summary>The biggest wall or car hit the app estimated (<see cref="RecordedLap.Hit"/>); None in files from before 2026-12-15.</summary>
         public Hud.HitSize Hit;
+        /// <summary>The track's condition; null when not known (every file from before 2026-12-22).</summary>
+        public TrackState? Track;
+        /// <summary>The tune's name; null when not known.</summary>
+        public string? Tune;
+        public bool TuneGuess;
         /// <summary>Its file in the laps folder; "" when it was not recorded.</summary>
         public string File = "";
         /// <summary>The line: rows of [d, x, z] (d in DistanceTraveled units from the lap's start, x and z in m).</summary>
@@ -57,6 +62,9 @@ namespace ForzaPaddock.Core.Training
                 Metres = lap.Metres,
                 Rewound = lap.Rewound,
                 Hit = HitOf(lap.Hit),
+                Track = lap.Track,
+                Tune = lap.TuneName,
+                TuneGuess = lap.TuneGuess,
                 File = file ?? "",
                 Line = Thin(rows, d, x, z, MaxLinePoints),
             };

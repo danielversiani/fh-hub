@@ -55,6 +55,42 @@ public class RecordBookTests
         Assert.Single(book.Rows);
     }
 
+    private static LapFacts In(LapFacts lap, TrackSurface surface)
+    {
+        lap.Track = new TrackState(null, null, surface);
+        return lap;
+    }
+
+    [Fact]
+    public void Each_condition_of_the_track_has_records_of_its_own()
+    {
+        var book = new RecordBook();
+        book.Add(In(Lap(62f, 0), TrackSurface.Dry));
+        // Snow: far slower, and a base of its own, not a record.
+        Assert.Null(book.Add(In(Lap(80f, 3600), TrackSurface.Snow)));
+        var snow = book.Add(In(Lap(78f, 7200), TrackSurface.Snow))!;
+        Assert.All(snow.kinds!, k => Assert.Equal(80f, k.previous));
+        Assert.All(snow.kinds!, k => Assert.False(k.unsure));
+        Assert.Equal("Snow", snow.surface);
+        var dry = book.Add(In(Lap(61f, 10800), TrackSurface.Dry))!;
+        Assert.All(dry.kinds!, k => Assert.Equal(62f, k.previous));
+    }
+
+    [Fact]
+    public void A_record_from_before_the_conditions_is_compared_and_marked()
+    {
+        var book = new RecordBook();
+        book.Add(Lap(62f, 0));
+        var first = book.Add(In(Lap(61f, 3600), TrackSurface.Dry))!;
+        Assert.All(first.kinds!, k => Assert.True(k.unsure));
+        // From then on, dry against dry: no mark.
+        var second = book.Add(In(Lap(60f, 7200), TrackSurface.Dry))!;
+        Assert.All(second.kinds!, k => Assert.Equal((61f, false), (k.previous, k.unsure)));
+        // A lap with no condition is a record only when faster than all of them.
+        Assert.Null(book.Add(Lap(60.5f, 10800)));
+        Assert.All(book.Add(Lap(59f, 14400))!.kinds!, k => Assert.Equal((60f, true), (k.previous, k.unsure)));
+    }
+
     [Fact]
     public void Another_car_breaks_only_the_class_and_any_records_and_another_class_only_any()
     {

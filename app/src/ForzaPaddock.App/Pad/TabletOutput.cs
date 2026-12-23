@@ -37,9 +37,10 @@ namespace ForzaPaddock.App.Pad
     /// status; one thread of its own ("Tablet vibration") sends, so neither of the others touches the
     /// network. It sleeps until the next datagram is due, and for good when the output is off. In
     /// --preview nothing is sent.</para>
-    /// <para>Independent of a controller on the PC and of the page's "live effects" switch (that one is
-    /// for a controller on the PC): with Moonlight, the only pad on the PC is Sunshine's virtual one, which
-    /// <see cref="XboxDevices"/> skips.</para>
+    /// <para>Independent of a controller on the PC: with Moonlight, the only pad on the PC is Sunshine's
+    /// virtual one, which <see cref="XboxDevices"/> skips. The page's switch ("Vibração ligada",
+    /// <see cref="XboxFeel.live"/>) stops this output's effects too since ADR-0043, and its tests of the
+    /// effects and of the motors play here as well.</para>
     /// </remarks>
     internal sealed class TabletOutput : IDisposable
     {
@@ -194,6 +195,30 @@ namespace ForzaPaddock.App.Pad
         {
             bool started;
             lock (_gate) started = !_preview && !_closing && _state == TabletState.Sending && _feed.Test();
+            if (started) Wake();
+            Interlocked.Increment(ref _changes);
+            return started;
+        }
+
+        /// <summary>One effect with the player's settings on the tablet's controller, away from the road (ADR-0043). False when the output is not sending.</summary>
+        public bool TestEffect(XboxEffect effect, int side = -1)
+        {
+            var feel = _feel;
+            var length = LiveXbox.SampleMs(effect, feel);
+            return Play(t => LiveXbox.Sample(effect, feel, Math.Min(1f, t / (float)length), t, side), length);
+        }
+
+        /// <summary>One motor of the tablet's controller, numbered as in <see cref="XboxLab.TestMotor"/>.</summary>
+        public bool TestMotor(int which)
+        {
+            var m = XboxLab.Motor(which);
+            return Play(_ => m, XboxLab.MotorTestMs);
+        }
+
+        private bool Play(Func<long, XboxMotors> at, long length)
+        {
+            bool started;
+            lock (_gate) started = !_preview && !_closing && _state == TabletState.Sending && _feed.Play(at, length);
             if (started) Wake();
             Interlocked.Increment(ref _changes);
             return started;

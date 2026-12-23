@@ -261,6 +261,58 @@ namespace ForzaPaddock.Core.Pad
     }
 
     /// <summary>
+    /// The DualSense's two slip effects in the words of the Xbox's "when to warn" (the owner, 2026-12-23: the same look, each
+    /// controller working its own way): 0 to 100 from only when it is lost to where the effect comes set, a quarter of the
+    /// grip limit. Nothing new is kept and the shake's rule does not change: the number is read from where the shake starts
+    /// and writes there. In between, the start falls by equal shares (3 → 0.25 for the brake, 1.5 → 0.25 for the throttle).
+    /// </summary>
+    public static class PadWarn
+    {
+        /// <summary>The start at 100: what Race Element used with the owner's settings.</summary>
+        public const float Earliest = 0.25f;
+
+        /// <summary>The slip where the tyre is lost, as for the Xbox: a wheel locked or a driven wheel spinning.</summary>
+        public static float Lost(FeelEffect effect) => effect == FeelEffect.BrakeLock ? SlipScale.LockLost : SlipScale.SpinLost;
+
+        /// <summary>The slip where the shake starts at <paramref name="sens"/> (0–1).</summary>
+        public static float Line(FeelEffect effect, float sens)
+        {
+            if (float.IsNaN(sens) || sens <= 0f) return Lost(effect);
+            if (sens >= 1f) return Earliest;
+            return Lost(effect) * (float)Math.Pow(Earliest / Lost(effect), sens);
+        }
+
+        /// <summary>Where the effect stands on the scale now (0–1); the numbers set by hand past its ends read as the end.</summary>
+        public static float SensOf(FeelEffect effect, FeelSetting s)
+        {
+            var line = effect == FeelEffect.BrakeLock ? Math.Min(s.slipStart, s.slipStartRear) : s.slipStartRear;
+            if (!(line > Earliest)) return 1f;
+            var lost = Lost(effect);
+            return line >= lost ? 0f : (float)(Math.Log(lost / line) / Math.Log(lost / Earliest));
+        }
+
+        /// <summary>
+        /// Moves the start: both axles under braking; on the throttle the rear alone, since the front there counts only when
+        /// it slips a lot (3.3, or what the player set by hand).
+        /// </summary>
+        public static void Set(FeelEffect effect, FeelSetting s, float sens)
+        {
+            s.slipStartRear = Line(effect, sens);
+            if (effect == FeelEffect.BrakeLock) s.slipStart = s.slipStartRear;
+        }
+
+        /// <summary>The start in words, by how far it is from the grip limit (1).</summary>
+        public static SlipBand Band(FeelEffect effect, float sens)
+        {
+            var line = Line(effect, sens);
+            if (line >= Lost(effect)) return SlipBand.OnlyWhenLost;
+            if (line > 1.2f) return SlipBand.RightBefore;
+            if (line >= 0.9f) return SlipBand.AtTheLimit;
+            return line >= 0.5f ? SlipBand.ABitBefore : SlipBand.BeforeTheLimit;
+        }
+    }
+
+    /// <summary>
     /// The triggers from the telemetry (ADR-0026, stage 2). L2: the pedal's weight along a curve (the
     /// controller does the curve itself, zone by zone, so it follows the finger without delay), and a
     /// shake while the braked tyres slip. R2: a light weight, a shake while the driven tyres slip, and

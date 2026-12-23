@@ -1,6 +1,7 @@
 # 0038. Vibração completa do controle no tablet durante o streaming, por um app Android pequeno
 
 - **Status:** Aceita. O dono escolheu o escopo (a) em 2026-12-14: *"De acordo a respeito do app de vibração pro tablet."* O que está marcado como sugestão continua sugestão.
+- **Mudou em 2026-12-23:** o interruptor geral da vibração e o Testar de cada efeito passaram a valer também para o tablet ([ADR-0043](0043-uma-pagina-de-vibracao.md)).
 - **Data:** 2026-12-14
 - **Relacionada a:**
   - [ADR-0025](0025-app-de-overlays-no-jogo.md): o app. O item 1 diz "só para Windows" e deixa o console para depois.

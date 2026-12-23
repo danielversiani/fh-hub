@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Text;
@@ -25,16 +26,28 @@ namespace ForzaPaddock.App.Ui
     {
         // ---- On the page (the ground the player picked: Core.Look.WindowGround) ----
 
-        private static Core.Look.WindowGround _ground = Core.Look.WindowGround.Of("warm");
+        private static Core.Look.WindowGround _ground = Core.Look.WindowGround.Of("slate");
 
         /// <summary>The page behind the cards.</summary>
         public static Color Bg { get; private set; } = Rgb(_ground.Back);
+
+        /// <summary>The ground around the glass and the glass' own tint (<see cref="Glass"/>).</summary>
+        public static Core.Look.WindowGround Ground => _ground;
+        public static string GroundName => _ground.Name;
+        public static Color FromRgb(int rgb) => Rgb(rgb);
 
         /// <summary>The page is light (sand): what is written straight on it is dark.</summary>
         public static bool LightGround => _ground.Light;
 
         /// <summary>Titles written straight on the page.</summary>
         public static Color Ink => Rgb(_ground.Ink);
+
+        /// <summary>The ground itself is light at the window's top (<see cref="TopStrip"/>).</summary>
+        public static bool LightTop => Core.Look.AppLook.Luminance(Core.Look.AppLook.Hex(_ground.Middle)) > 0.18;
+
+        /// <summary>The solid pill on the page or in a card (the main button, the choice made), and the text on it.</summary>
+        public static Color PillOn(Color back) => !OnPage(back) ? Light : LightGround ? KeyFoot : Color.FromArgb(0xf3, 0xf6, 0xf5);
+        public static Color OnPillOn(Color back) => !OnPage(back) ? OnLight : LightGround ? KeyText : Color.FromArgb(0x0f, 0x13, 0x16);
 
         /// <summary>Labels written straight on the page.</summary>
         public static Color InkMuted => Rgb(_ground.Muted);
@@ -52,42 +65,80 @@ namespace ForzaPaddock.App.Ui
         public static Color PageAccent => LightGround ? Ink : Readable(Accent, Bg);
 
         /// <summary>A dark ground whatever the page's: the 3D analysis, whose panels are white on dark.</summary>
-        public static Color Stage => LightGround ? Rgb(Core.Look.WindowGround.Of("warm").Back) : Bg;
+        public static Color Stage => LightGround ? Rgb(Core.Look.WindowGround.Of("graphite").Back) : Bg;
 
-        // ---- In the cards (the same on every ground) ----
+        // ---- In the cards (slate on the slate ground, black on the others) ----
 
         /// <summary>A card's colour at its top and at its foot (the demo's gradient; <see cref="CardGround"/> draws it).</summary>
-        public static readonly Color CardTop = Color.FromArgb(0x16, 0x15, 0x14);
-        public static readonly Color CardFoot = Color.FromArgb(0x0a, 0x0a, 0x0a);
+        public static Color CardTop { get; private set; } = Color.FromArgb(0x16, 0x15, 0x14);
+        public static Color CardFoot { get; private set; } = Color.FromArgb(0x0a, 0x0a, 0x0a);
 
         /// <summary>
         /// A card's colour as one flat tone, the middle of its gradient. A control with this BackColor inside a card shows the
         /// card's own gradient when it fills itself with <see cref="CardGround.Paint(Graphics, System.Windows.Forms.Control)"/>,
         /// so nothing seams.
         /// </summary>
-        public static readonly Color Surface = Color.FromArgb(0x10, 0x0f, 0x0e);
+        public static Color Surface { get; private set; } = Color.FromArgb(0x10, 0x0f, 0x0e);
         /// <summary>A lighter fill inside a card: what the mouse is on, a list, a menu.</summary>
-        public static readonly Color Surface2 = Color.FromArgb(0x1c, 0x1a, 0x18);
-        public static readonly Color Raised = Color.FromArgb(0x2a, 0x27, 0x24);
+        public static Color Surface2 { get; private set; } = Color.FromArgb(0x1c, 0x1a, 0x18);
+        public static Color Raised { get; private set; } = Color.FromArgb(0x2a, 0x27, 0x24);
         /// <summary>Where the player types or chooses: darker than the card (the demo's black box).</summary>
-        public static readonly Color Well = Color.FromArgb(0x05, 0x05, 0x05);
+        public static Color Well { get; private set; } = Color.FromArgb(0x05, 0x05, 0x05);
         /// <summary>The hairline (the demo's 14% white).</summary>
-        public static readonly Color Border = Color.FromArgb(0x2f, 0x2d, 0x2b);
+        public static Color Border { get; private set; } = Color.FromArgb(0x2f, 0x2d, 0x2b);
         /// <summary>The outline of a pill or a switch (the demo's 22–28% white).</summary>
-        public static readonly Color BorderStrong = Color.FromArgb(0x4b, 0x48, 0x44);
-        public static readonly Color Text = Color.FromArgb(0xf2, 0xef, 0xe9);
+        public static Color BorderStrong { get; private set; } = Color.FromArgb(0x4b, 0x48, 0x44);
+        public static Color Text { get; private set; } = Color.FromArgb(0xf2, 0xef, 0xe9);
         /// <summary>Running text in a card, a step under the titles.</summary>
-        public static readonly Color TextSoft = Color.FromArgb(0xd6, 0xd1, 0xc9);
-        public static readonly Color Muted = Color.FromArgb(0xa3, 0x9d, 0x95);
-        public static readonly Color Faint = Color.FromArgb(0x8a, 0x84, 0x7c);
+        public static Color TextSoft { get; private set; } = Color.FromArgb(0xd6, 0xd1, 0xc9);
+        public static Color Muted { get; private set; } = Color.FromArgb(0xa3, 0x9d, 0x95);
+        public static Color Faint { get; private set; } = Color.FromArgb(0x8a, 0x84, 0x7c);
         /// <summary>A dot that is not lit.</summary>
-        public static readonly Color Unlit = Color.FromArgb(0x4a, 0x45, 0x3f);
+        public static Color Unlit { get; private set; } = Color.FromArgb(0x4a, 0x45, 0x3f);
         /// <summary>The solid pill (the main button, the choice made) and the text on it.</summary>
-        public static readonly Color Light = Color.FromArgb(0xf2, 0xef, 0xe9);
-        public static readonly Color OnLight = Color.FromArgb(0x0b, 0x0b, 0x0b);
+        public static Color Light { get; private set; } = Color.FromArgb(0xf2, 0xef, 0xe9);
+        public static Color OnLight { get; private set; } = Color.FromArgb(0x0b, 0x0b, 0x0b);
         public static readonly Color Ok = Color.FromArgb(0x4a, 0xde, 0x80);
         public static readonly Color Warn = Color.FromArgb(0xfb, 0xbf, 0x24);
         public static readonly Color Bad = Color.FromArgb(0xf8, 0x71, 0x71);
+
+        private static Core.Look.WindowCards _cards = Core.Look.WindowCards.Of(new Core.Look.AppLook(), _ground);
+
+        /// <summary>How solid the cards are: 255, or less with the glass showing through (<see cref="CardGround"/>).</summary>
+        public static int CardAlpha => _cards.Alpha;
+
+        /// <summary>The foot of what floats over the page and is always solid (the tabs).</summary>
+        public static Color BarFoot => CardAlpha == 255 ? CardFoot : Mix(Surface, LightCards ? Color.White : Color.Black, 0.22f);
+
+        /// <summary>The cards are light: their texts are dark.</summary>
+        public static bool LightCards => _cards.Light;
+
+        /// <summary>The block lit from below (<see cref="Glass.Lit"/>), dark on any look, and what is written on it.</summary>
+        public static Color KeyTop => Rgb(_cards.KeyTop);
+        public static Color KeyFoot => Rgb(_cards.KeyFoot);
+        public static Color KeyText => Rgb(_cards.KeyText);
+        public static Color KeyMuted => Rgb(_cards.KeyMuted);
+        public static Color KeyAccent => Readable(Accent, KeyTop);
+
+        private static void TakeCards(Core.Look.AppLook look)
+        {
+            _cards = Core.Look.WindowCards.Of(look, _ground);
+            CardTop = Rgb(_cards.Top);
+            CardFoot = Rgb(_cards.Foot);
+            Surface = Rgb(_cards.Surface);
+            Surface2 = Rgb(_cards.Surface2);
+            Raised = Rgb(_cards.Raised);
+            Well = Rgb(_cards.Well);
+            Border = Rgb(_cards.Border);
+            BorderStrong = Rgb(_cards.BorderStrong);
+            Text = Rgb(_cards.Text);
+            TextSoft = Rgb(_cards.TextSoft);
+            Muted = Rgb(_cards.Muted);
+            Faint = Rgb(_cards.Faint);
+            Unlit = Rgb(_cards.Unlit);
+            Light = Rgb(_cards.Pill);
+            OnLight = Rgb(_cards.OnPill);
+        }
 
         /// <summary>The site's lime, the accent until the player picks another (Appearance).</summary>
         public static readonly Color Lime = Color.FromArgb(0xca, 0xff, 0x02);
@@ -122,7 +173,10 @@ namespace ForzaPaddock.App.Ui
         public static bool Dots { get; private set; } = true;
 
         /// <summary>A soft glow on what is lit or live.</summary>
-        public static bool Glow { get; private set; } = true;
+        public static bool Glow => GlowPower > 0;
+
+        /// <summary>How strong it is: 1 is the look's own (0 to 1.6, the player's).</summary>
+        public static float GlowPower { get; private set; } = 1f;
 
         /// <summary>The player's text size (1 = 100%), live since 2026-12-18.</summary>
         public static float TextScale { get; private set; } = 1f;
@@ -143,10 +197,11 @@ namespace ForzaPaddock.App.Ui
             OnAccent = look.DarkText ? Color.FromArgb(0x0d, 0x0d, 0x0d) : Color.White;
             SoftCorners = look.softCorners;
             Shadows = look.shadows;
-            Glow = look.glow;
+            GlowPower = look.glowStrength / 100f;
             Dots = look.dots;
-            _ground = Core.Look.WindowGround.Of(look.ground);
+            _ground = Core.Look.WindowGround.From(look);
             Bg = Rgb(_ground.Back);
+            TakeCards(look);
             _pendingScale = look.textSize / 100f;
             if (starting)
             {
@@ -172,29 +227,54 @@ namespace ForzaPaddock.App.Ui
             Fonts.Clear();
         }
 
+        /// <summary>The colours the controls may have been given, as they are now (<see cref="Recolour"/>).</summary>
+        public static Color[] Given() => new[]
+        {
+            Accent, AccentText, Text, TextSoft, Muted, Faint, Unlit, OnLight, Border, BorderStrong,
+            Bg, Surface, Surface2, Raised, Well,
+        };
+        private const int FirstBack = 10;
+
         /// <summary>
         /// Replaces colours the controls were given when they were made or filled (2026-12-19: a step's number and "Em uso" kept
-        /// the accent of before, and another background built the whole window again): the backs, the texts and what a control
-        /// keeps of its own (<see cref="IRecolour"/>). A colour the same as one of the app's fixed ones cannot be told from it:
-        /// false, and the window is built again instead.
+        /// the accent of before, and another background built the whole window again; since 2026-12-22 the cards' too, so a
+        /// slider or a colour picker is followed live): the backs, the texts and what a control keeps of its own
+        /// (<see cref="IRecolour"/>). An accent the same as one of the app's fixed colours cannot be told from it: false, and
+        /// the window is built again instead.
         /// </summary>
-        public static bool Recolour(Control root, Color page, Color accent, Color accentText)
+        /// <param name="before">What <see cref="Given"/> said before the change.</param>
+        public static bool Recolour(Control root, Color[] before)
         {
-            var same = accent.ToArgb() == Accent.ToArgb();
-            if (!same)
-                foreach (var own in new[] { Text, TextSoft, Muted, Faint, Ok, Warn, Bad })
+            ScrollThemes();
+            var now = Given();
+            Color accent = before[0], accentText = before[1];
+            if (accent.ToArgb() != Accent.ToArgb())
+                foreach (var own in new[] { before[2], before[3], before[4], before[5], Ok, Warn, Bad })
                     if (own.ToArgb() == accent.ToArgb() || own.ToArgb() == accentText.ToArgb()) return false;
-            Color To(Color c) => same ? c : c.ToArgb() == accent.ToArgb() ? Accent : c.ToArgb() == accentText.ToArgb() ? AccentText : c;
+            var texts = new System.Collections.Generic.Dictionary<int, Color>();
+            var backs = new System.Collections.Generic.Dictionary<int, Color>();
+            for (var i = 0; i < before.Length; i++)
+            {
+                var to = i < FirstBack ? texts : backs;
+                if (!to.ContainsKey(before[i].ToArgb())) to[before[i].ToArgb()] = now[i];
+            }
+            Color To(Color c) => texts.TryGetValue(c.ToArgb(), out var other) ? other : c;
             void Walk(Control c)
             {
-                // From the window down: what takes its parent's colours has the new ones by the time it is read.
-                if (c.BackColor.ToArgb() == page.ToArgb() && page.ToArgb() != Bg.ToArgb()) c.BackColor = Bg;
-                var text = To(c.ForeColor);
-                if (text.ToArgb() != c.ForeColor.ToArgb()) c.ForeColor = text;
+                // Each control's own, read before its parent hands it a new one.
+                Color back = c.BackColor, text = c.ForeColor;
+                if (backs.TryGetValue(back.ToArgb(), out var under) && under.ToArgb() != back.ToArgb()) c.BackColor = under;
+                var other = To(text);
+                if (other.ToArgb() != text.ToArgb()) c.ForeColor = other;
                 (c as IRecolour)?.Recolour(To);
-                foreach (Control child in c.Controls) Walk(child);
             }
-            Walk(root);
+            void All(Control c)
+            {
+                // From the leaves up: a control that takes its parent's colours would be changed twice from the window down.
+                foreach (Control child in c.Controls) All(child);
+                Walk(c);
+            }
+            All(root);
             return true;
         }
 
@@ -469,8 +549,8 @@ namespace ForzaPaddock.App.Ui
         // The corners (2026-12-19, the demo's): round everywhere, and rounder with the soft corners of Appearance. The buttons
         // and the choices are whole pills either way (PillCorner).
 
-        /// <summary>A card: the demo's 16 px.</summary>
-        public static float CardCorner => Sf(SoftCorners ? 22 : 16);
+        /// <summary>A card: 20 px since the glass (the demo's 16 before).</summary>
+        public static float CardCorner => Sf(SoftCorners ? 24 : 20);
 
         /// <summary>A small part inside a card: a check box, a picture, a chip.</summary>
         public static float Corner => Sf(SoftCorners ? 9 : 5);
@@ -479,10 +559,10 @@ namespace ForzaPaddock.App.Ui
         public static float FieldCorner => Sf(SoftCorners ? 14 : 10);
 
         /// <summary>A tab inside the bottom bar, an item of the side menu.</summary>
-        public static float TabCorner => Sf(SoftCorners ? 14 : 10);
+        public static float TabCorner => Sf(SoftCorners ? 18 : 15);
 
         /// <summary>The bottom bar, like a phone app's tab bar.</summary>
-        public static float BarCorner => Sf(SoftCorners ? 20 : 16);
+        public static float BarCorner => Sf(SoftCorners ? 26 : 22);
 
         /// <summary>A whole pill of any height (<see cref="Round"/> stops at half the box).</summary>
         public const float PillCorner = 9999f;
@@ -667,7 +747,8 @@ namespace ForzaPaddock.App.Ui
                 var light = LightGround && OnPage(form.BackColor);
                 var on = light ? 0 : 1;
                 DwmSetWindowAttribute(form.Handle, 20, ref on, sizeof(int));
-                var back = form.BackColor;
+                // The window's own bar is the ground the glass lies on, as it is at the window's top.
+                var back = OnPage(form.BackColor) ? Rgb(_ground.Top) : form.BackColor;
                 var caption = back.R | (back.G << 8) | (back.B << 16);
                 DwmSetWindowAttribute(form.Handle, 35, ref caption, sizeof(int));
             }
@@ -694,18 +775,30 @@ namespace ForzaPaddock.App.Ui
         /// <summary>Dark scroll bars on a scrolling control (Windows 10 1809+). A page's is covered by the app's own (<see cref="SlimScroll"/>).</summary>
         public static void DarkScroll(Control control)
         {
-            void Apply()
+            Scrolls.RemoveAll(w => !w.TryGetTarget(out var c) || c.IsDisposed);
+            Scrolls.Add(new WeakReference<Control>(control));
+            if (control.IsHandleCreated) ScrollTheme(control);
+            control.HandleCreated += (s, e) => ScrollTheme(control);
+        }
+
+        private static readonly List<WeakReference<Control>> Scrolls = new List<WeakReference<Control>>();
+
+        /// <summary>Windows' own scroll bars follow the cards, dark or light, when their colour changes.</summary>
+        private static void ScrollThemes()
+        {
+            foreach (var w in Scrolls)
+                if (w.TryGetTarget(out var c) && !c.IsDisposed && c.IsHandleCreated) ScrollTheme(c);
+        }
+
+        private static void ScrollTheme(Control control)
+        {
+            try
             {
-                try
-                {
-                    SetWindowTheme(control.Handle, "DarkMode_Explorer", null);
-                }
-                catch (DllNotFoundException)
-                {
-                }
+                SetWindowTheme(control.Handle, LightCards ? "Explorer" : "DarkMode_Explorer", null);
             }
-            if (control.IsHandleCreated) Apply();
-            else control.HandleCreated += (s, e) => Apply();
+            catch (DllNotFoundException)
+            {
+            }
         }
     }
 }

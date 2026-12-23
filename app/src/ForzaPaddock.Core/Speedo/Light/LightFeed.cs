@@ -378,6 +378,7 @@ namespace ForzaPaddock.Core.Speedo.Light
             {
                 t.Delta = main.Delta;
                 t.DeltaRef = KindOf(s, main);
+                t.DeltaUnsure = main.Mark != ConditionMark.None;
             }
             // The ghost on the map and the radar is the first one, as on the classic speedometers and the radar box.
             var gap = Usable(Ghosts.First(s, kind));

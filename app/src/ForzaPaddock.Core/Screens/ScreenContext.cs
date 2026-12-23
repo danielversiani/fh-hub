@@ -21,6 +21,24 @@ namespace ForzaPaddock.Core.Screens
         public CarNotes Notes { get; }
         /// <summary>The game's save folder was found on this PC.</summary>
         public bool SaveFound { get; }
+
+        /// <summary>Which tune is on which build (ADR-0042); null where only the save counts.</summary>
+        public TuneBuilds? Builds;
+        /// <summary>The build driven last (<see cref="Speedo.EngineCurve.KeyOf"/>), or null.</summary>
+        public string? Build;
+
+        /// <summary>
+        /// The tune on a car, as far as known: on the copy with this PI when a screen showed one, else on the one driven last.
+        /// </summary>
+        public SavedTune? Applied(int ordinal, int? pi = null)
+        {
+            if (Builds == null) return SavedTune.LikelyApplied(Saved, ordinal);
+            var car = ordinal.ToString(System.Globalization.CultureInfo.InvariantCulture) + "/";
+            var mine = Build != null && Build.StartsWith(car, System.StringComparison.Ordinal) ? Build : null;
+            if (pi == null || (mine != null && mine.StartsWith(car + pi.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) + "/", System.StringComparison.Ordinal)))
+                return Builds.Resolve(Saved, ordinal, mine, System.DateTime.Now, out _);
+            return Builds.OfCard(Saved, ordinal, pi.Value);
+        }
     }
 
     /// <summary>A screen read, with what the Forza Paddock and the player's garage know about its car and tune.</summary>
@@ -82,7 +100,8 @@ namespace ForzaPaddock.Core.Screens
             context.Ordinal = garage.Ordinals.OrdinalOf(car.id);
             if (context.Ordinal.HasValue)
             {
-                context.Applied = SavedTune.LikelyApplied(garage.Saved, context.Ordinal.Value);
+                // The copy on the card, by its PI: the player can have several of one model, each with its tune (ADR-0042).
+                context.Applied = garage.Applied(context.Ordinal.Value, info.Kind == ScreenKind.Tunes ? info.CurrentPi : info.CardPi);
                 if (context.Applied != null)
                     context.AppliedVerdict = catalog.Judge(car.id, context.Applied.Name, context.Applied.Creator);
             }

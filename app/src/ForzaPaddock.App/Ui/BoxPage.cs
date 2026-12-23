@@ -76,7 +76,7 @@ namespace ForzaPaddock.App.Ui
             _kind = kind;
             // The same gap as between a page's cards.
             Gap = Theme.S(16);
-            var game = Add(new Card(T.Get("boxpage.game.eyebrow"), T.Get("box." + kind), T.Get("boxpage.game.description")) { Highlight = true });
+            var game = Add(new Card(T.Get("boxpage.game.eyebrow"), T.Get("box." + kind), T.Get("boxpage.game.description")));
             _show = game.Add(new Toggle(T.Get("boxpage.show"), T.Get("boxinfo." + kind)));
             _show.CheckedChanged += (s, e) =>
             {

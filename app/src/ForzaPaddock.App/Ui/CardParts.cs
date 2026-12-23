@@ -300,8 +300,10 @@ namespace ForzaPaddock.App.Ui
     /// off (Appearance) the number is plain Space Mono. Narrower than the number, the control draws it smaller, whole. For a few
     /// digits that change little; a running time is <see cref="Parts.Number"/>.
     /// </summary>
-    internal sealed class BigNumber : CardPart, IMeasureWidth
+    internal sealed class BigNumber : CardPart, IMeasureWidth, IRecolour
     {
+        public void Recolour(Func<Color, Color> to) => _colour = to(_colour);
+
         private string _value;
         private Color _colour = Theme.Text;
 
@@ -411,8 +413,13 @@ namespace ForzaPaddock.App.Ui
     }
 
     /// <summary>A progress in dots, or a solid bar with the dots off.</summary>
-    internal sealed class DotProgress : CardPart
+    internal sealed class DotProgress : CardPart, IRecolour
     {
+        public void Recolour(Func<Color, Color> to)
+        {
+            if (_colour.HasValue) _colour = to(_colour.Value);
+        }
+
         private float _value;
         private Color? _colour;
 

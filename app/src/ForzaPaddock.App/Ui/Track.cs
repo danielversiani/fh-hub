@@ -133,6 +133,23 @@ namespace ForzaPaddock.App.Ui
             Draw(g, text, font, r, colour, spacing, flags | TextFormatFlags.EndEllipsis);
         }
 
+        /// <summary>What buttons, choices, states and tabs are written in since 2026-12-22 (the approved concept): the text's own letters, no capitals.</summary>
+        private static Font NameFont(float points = 9.25f) => Theme.BodySemibold(points);
+
+        /// <summary>How wide a button's name is.</summary>
+        public static int NameWidth(string text) => WidthOf(text, NameFont(), 0) + 1;
+
+        /// <summary>The least width <see cref="Name"/> keeps it whole in.</summary>
+        public static int NameTightest(string text) => WidthOf(text, NameFont(9.25f * 0.88f), 0) + 1;
+
+        /// <summary>Writes a button's name on one line: smaller when it has to, and at last cut with "…".</summary>
+        public static void Name(Graphics g, string text, Rectangle r, Color colour, TextFormatFlags flags)
+        {
+            var points = 9.25f;
+            while (points > 9.25f * 0.89f && WidthOf(text, NameFont(points), 0) > r.Width) points -= 0.3f;
+            Draw(g, text, NameFont(points), r, colour, 0, flags | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis);
+        }
+
         /// <summary>The width a line of capitals can be squeezed to by <see cref="Fit"/> and still be whole.</summary>
         public static int Tightest(string text, float points = Theme.LabelPoints) => WidthOf(text, Theme.Mono(points * 0.85f), 0) + 1;
 

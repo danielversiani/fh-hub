@@ -15,7 +15,7 @@ namespace ForzaPaddock.App.Collab
         /// <summary>The card on top of the Laps page: the code, or who is signed in.</summary>
         public static Card MakeCard(MainForm app, Action changed)
         {
-            var card = new Card(T.Get("collab.card.eyebrow"), T.Get("collab.card.title")) { Highlight = true };
+            var card = new Card(T.Get("collab.card.eyebrow"), T.Get("collab.card.title"));
             Fill(card, app, changed);
             return card;
         }
@@ -155,6 +155,9 @@ namespace ForzaPaddock.App.Collab
                 Dialogs.Tell(owner, T.Get("collab.send.title"), T.Get("collab.send.missing"));
                 return;
             }
+            // The tune's name stays on this PC (ADR-0042); the track's condition goes with the lap.
+            var whole = Core.Presets.Json.Read<RecordedLap>(text);
+            if (whole?.TuneId != null) text = Core.Presets.Json.Write(whole.ForOthers(), indent: false);
             sent.Sending.Add(lap.file);
             app.Laps.NotifyChanged();
             CollabClient.Answer answer;

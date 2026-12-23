@@ -66,7 +66,7 @@ namespace ForzaPaddock.Core.Look
         [DataMember(Order = 5)] public bool softCorners;
         /// <summary>The site's hard shadows.</summary>
         [DataMember(Order = 6)] public bool shadows = true;
-        /// <summary>A soft glow only on what is lit or live (the status dot, the lap line).</summary>
+        /// <summary>A soft glow only on what is lit or live (the status dot, the chosen thing); how much: <see cref="glowStrength"/>.</summary>
         [DataMember(Order = 7)] public bool glow = true;
         /// <summary>The 3D analysis' floating panels show, blurred, what is behind them.</summary>
         [DataMember(Order = 8)] public bool glass = true;
@@ -85,11 +85,29 @@ namespace ForzaPaddock.Core.Look
         /// <summary>The window's big numbers and progress in dots (the cards' dot matrix); off: plain numbers and solid bars.</summary>
         [DataMember(Order = 13)] public bool dots = true;
 
-        /// <summary>The grounds, in the order the Appearance page shows them: warm charcoal (the demo's), the site's graphite, black, sand.</summary>
-        public static readonly IReadOnlyList<string> Grounds = new[] { "warm", "graphite", "black", "sand" };
+        /// <summary>The grounds, in the order the Appearance page shows them: slate (the glass look's), warm charcoal, graphite, black, sand.</summary>
+        public static readonly IReadOnlyList<string> Grounds = new[] { "slate", "warm", "graphite", "black", "sand" };
 
-        /// <summary>The ground is light: what is written on it, outside the cards, is dark.</summary>
-        public bool LightGround => ground == "sand";
+        /// <summary>
+        /// The look the file was written with: <see cref="GlassEdition"/> since the glass and the slate ground (2026-12-22); 0 in
+        /// a file from before, which moves to the slate once. Another ground picked after that stays.
+        /// </summary>
+        [DataMember(Order = 14)] public int edition = GlassEdition;
+        public const int GlassEdition = 2;
+
+        /// <summary><see cref="ground"/> when it is a colour of the player's (<see cref="groundColour"/>).</summary>
+        public const string CustomGround = "custom";
+        /// <summary>The player's own ground, "#rrggbb"; kept while a ready one is in use.</summary>
+        [DataMember(Order = 15)] public string groundColour = "";
+        /// <summary>The cards' colour, "#rrggbb", or "" for the ground's own cards.</summary>
+        [DataMember(Order = 16)] public string cardColour = "";
+        /// <summary>How much of the glass shows through the cards: 0 solid, 100 all glass.</summary>
+        [DataMember(Order = 17)] public int cardGlass;
+        /// <summary>The menu's and the page's glass: "dark", "light", or "" for the ground's own.</summary>
+        [DataMember(Order = 18)] public string glassTone = "";
+        /// <summary>The light under what is chosen, in percent; 0 is <see cref="glow"/> off.</summary>
+        [DataMember(Order = 19)] public int glowStrength = 100;
+        public const int MaxGlowStrength = 160;
 
         public const int MinTextSize = 90;
         public const int MaxTextSize = 130;
@@ -99,7 +117,9 @@ namespace ForzaPaddock.Core.Look
         {
             var fresh = new AppLook();
             foreach (var field in typeof(AppLook).GetFields(BindingFlags.Instance | BindingFlags.Public))
-                field.SetValue(this, field.GetValue(fresh));
+                if (!field.IsStatic) field.SetValue(this, field.GetValue(fresh));
+            // Said by the file, or it is from before.
+            edition = 0;
         }
 
         /// <summary>A file written by hand or by an older version comes back usable.</summary>
@@ -108,9 +128,21 @@ namespace ForzaPaddock.Core.Look
             accent = TryParse(accent, out var a) ? Hex(a) : DefaultAccent;
             accent2 = TryParse(accent2, out var b) ? Hex(b) : "";
             if (accent2 == accent) accent2 = "";
-            // A file from before the grounds: black stays black, the rest takes the cards' own ground.
-            if (!Known(ground)) ground = blackBackground ? "black" : "warm";
+            // A file from before the glass: black (OLED) stays black, the rest moves to the slate, once.
+            if (edition < GlassEdition)
+            {
+                ground = ground == "black" || (ground.Length == 0 && blackBackground) ? "black" : "slate";
+                edition = GlassEdition;
+            }
+            if (!Known(ground)) ground = blackBackground ? "black" : "slate";
             blackBackground = ground == "black";
+            groundColour = TryParse(groundColour, out var c) ? Hex(c) : "";
+            if (ground == CustomGround && groundColour.Length == 0) ground = "slate";
+            cardColour = TryParse(cardColour, out var d) ? Hex(d) : "";
+            cardGlass = Math.Max(0, Math.Min(100, cardGlass));
+            if (glassTone != "dark" && glassTone != "light") glassTone = "";
+            glowStrength = glow ? Math.Max(0, Math.Min(MaxGlowStrength, glowStrength)) : 0;
+            glow = glowStrength > 0;
             if (textOnAccent != "dark" && textOnAccent != "light") textOnAccent = "auto";
             textSize = Math.Max(MinTextSize, Math.Min(MaxTextSize, (int)Math.Round(textSize / 5.0) * 5));
             var known = Find(preset);
@@ -119,6 +151,7 @@ namespace ForzaPaddock.Core.Look
 
         private static bool Known(string? name)
         {
+            if (name == CustomGround) return true;
             foreach (var g in Grounds) if (g == name) return true;
             return false;
         }

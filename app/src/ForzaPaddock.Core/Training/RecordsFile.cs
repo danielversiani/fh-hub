@@ -35,7 +35,8 @@ namespace ForzaPaddock.Core.Training
     public sealed class RecordsFile
     {
         public const string FormatName = "forza-paddock-records";
-        public const int CurrentVersion = 1;
+        /// <summary>2 since 2026-12-22 (the track's condition, ADR-0042): an older app must not mix the conditions again.</summary>
+        public const int CurrentVersion = 2;
 
         [DataMember(Order = 1)] public string format = FormatName;
         [DataMember(Order = 2)] public int version = CurrentVersion;
@@ -96,8 +97,10 @@ namespace ForzaPaddock.Core.Training
         [DataMember(Order = 5)] public float time;
         [DataMember(Order = 6)] public float distance;
         [DataMember(Order = 7)] public string at = "";
+        /// <summary>The track's condition ("Dry", "Wet", "Snow"): each has records of its own; left out when not known.</summary>
+        [DataMember(Order = 8, EmitDefaultValue = false)] public string? surface;
 
-        public RecordBest Copy() => new RecordBest { route = route, kind = kind, car = car, carClass = carClass, time = time, distance = distance, at = at };
+        public RecordBest Copy() => new RecordBest { route = route, kind = kind, car = car, carClass = carClass, time = time, distance = distance, at = at, surface = surface };
 
         public void Take(RecordBest other)
         {
@@ -128,6 +131,13 @@ namespace ForzaPaddock.Core.Training
         [DataMember(Order = 8)] public bool unknownRewind;
         /// <summary>The kinds that fell, the highest first, each with the time it had before (before the event, when merged).</summary>
         [DataMember(Order = 9)] public List<RecordFall>? kinds = new List<RecordFall>();
+        /// <summary>The track's condition by the app's names, each part only when known (ADR-0042).</summary>
+        [DataMember(Order = 10, EmitDefaultValue = false)] public string? season;
+        [DataMember(Order = 11, EmitDefaultValue = false)] public string? weather;
+        [DataMember(Order = 12, EmitDefaultValue = false)] public string? surface;
+        /// <summary>The tune's name, when known.</summary>
+        [DataMember(Order = 13, EmitDefaultValue = false)] public string? tune;
+        [DataMember(Order = 14, EmitDefaultValue = false)] public bool tuneGuess;
 
         [OnDeserializing]
         private void Defaults(StreamingContext context)
@@ -153,6 +163,7 @@ namespace ForzaPaddock.Core.Training
             {
                 at = at, route = route, car = car, carClass = carClass, time = time, file = file, laps = laps, unknownRewind = unknownRewind,
                 kinds = new List<RecordFall>(),
+                season = season, weather = weather, surface = surface, tune = tune, tuneGuess = tuneGuess,
             };
             foreach (var k in kinds ?? new List<RecordFall>()) copy.kinds.Add(k.Copy());
             return copy;
@@ -168,6 +179,11 @@ namespace ForzaPaddock.Core.Training
             file = other.file;
             laps = other.laps;
             unknownRewind = other.unknownRewind;
+            season = other.season;
+            weather = other.weather;
+            surface = other.surface;
+            tune = other.tune;
+            tuneGuess = other.tuneGuess;
             kinds = other.Copy().kinds;
         }
     }
@@ -181,8 +197,10 @@ namespace ForzaPaddock.Core.Training
         [DataMember(Order = 3)] public string previousAt = "";
         [DataMember(Order = 4)] public int previousCar;
         [DataMember(Order = 5)] public int previousClass;
+        /// <summary>One of the two laps has no condition: compared all the same, and marked with a "!" (the owner, 2026-12-22).</summary>
+        [DataMember(Order = 6, EmitDefaultValue = false)] public bool unsure;
 
-        public RecordFall Copy() => new RecordFall { kind = kind, previous = previous, previousAt = previousAt, previousCar = previousCar, previousClass = previousClass };
+        public RecordFall Copy() => new RecordFall { kind = kind, previous = previous, previousAt = previousAt, previousCar = previousCar, previousClass = previousClass, unsure = unsure };
     }
 
     /// <summary>Why records.json could not be used.</summary>

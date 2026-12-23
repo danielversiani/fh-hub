@@ -1141,7 +1141,7 @@ namespace ForzaPaddock.App.Speedo.Light
             double u = Math.Min(w, h), size = Math.Min(h * .4, w * .3), wide = Math.Min(w * .84, h * 1.5), x = w / 2, y0 = h / 2 - u * .11, y = h / 2 + u * .22;
             if (none) PieceInk.Number(c, text, x, y0, size, o, fit: w * .88);
             else PieceInk.Number(c, text, x, y0, size, o, 400, PieceInk.Lite(colour, .78), PieceInk.Lite(colour, .5), w * .88);
-            var tag = Kit.RefTag(t.DeltaRef);
+            var tag = Kit.RefTag(t);
             if (tag.Length > 0) PieceInk.Word(c, tag, x, y + u * .19, u * .1, o);
 
             // The lit ticks grow to the value.

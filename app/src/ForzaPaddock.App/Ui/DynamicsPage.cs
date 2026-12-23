@@ -35,7 +35,7 @@ namespace ForzaPaddock.App.Ui
         public DynamicsPage(MainForm app) : base(T.Get("dynamics.page.name"))
         {
             _app = app;
-            Content.Add(new Card(T.Get("dynamics.page.eyebrow"), T.Get("dynamics.page.title"), T.Get("dynamics.page.description")) { Highlight = true });
+            Content.Add(new Card(T.Get("dynamics.page.eyebrow"), T.Get("dynamics.page.title"), T.Get("dynamics.page.description")));
 
             // The three boxes: one at a time, with its tab's content under the chips.
             var pick = Content.Add(new Row { Gap = Theme.S(12) });

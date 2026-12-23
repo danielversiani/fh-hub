@@ -26,7 +26,7 @@ namespace ForzaPaddock.App.Ui
         public HudPage(MainForm app) : base(T.Get("hud.page.name"))
         {
             _app = app;
-            _hero = Content.Add(new Card(T.Get("hud.page.eyebrow"), T.Get("hud.page.title"), T.Get("hud.page.description")) { Highlight = true });
+            _hero = Content.Add(new Card(T.Get("hud.page.eyebrow"), T.Get("hud.page.title"), T.Get("hud.page.description")));
             var make = _hero.Add(new Row { Gap = Theme.S(8) });
             make.Add(new PillButton(T.Get("hud.page.create"), PillKind.Primary, Theme.Glyph.Add, (s, e) => Create()));
             // Which game settings to turn off, and what cannot be replaced.

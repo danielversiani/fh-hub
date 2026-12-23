@@ -54,6 +54,13 @@ export const lapMetaSchema = z.object({
   imported: z.boolean().default(false),
   /** The name its driver put on an imported lap. */
   by: z.string().default(''),
+  /** The track's condition (ADR-0042), empty when the lap does not say: "Summer", "Clear" and "Dry", "Wet" or "Snow". */
+  season: z.string().default(''),
+  weather: z.string().default(''),
+  surface: z.string().default(''),
+  /** The tune's name, and whether it is only the likeliest one. */
+  tune: z.string().default(''),
+  tuneGuess: z.boolean().default(false),
 });
 
 export type LapMeta = z.infer<typeof lapMetaSchema>;

@@ -28,7 +28,7 @@ namespace ForzaPaddock.App.Sheet
             _mode = mode;
             var hero = Content.Add(new Card(S("Só no app do dono", "Owner's app only"), S("Preencher a planilha do Forza Paddock", "Fill in the Forza Paddock sheet"),
                 S("Com o modo ligado, abra uma tune no jogo, role a tabela até \"Drivetrain\" e aperte P para mostrar o código. Quando você fechar a janela do código, o app escreve a linha na aba da classe e do piso (o piso vem do nome da tune). Dificuldade e notas ficam com você: a linha só vai para o site depois que você põe a dificuldade.",
-                  "With the mode on, open a tune in the game, scroll the table down to \"Drivetrain\" and press P to show the code. When you close the code window, the app writes the row into the class and surface tab (the surface comes from the tune's name). Difficulty and notes stay yours: the row only goes to the site after you set the difficulty.")) { Highlight = true });
+                  "With the mode on, open a tune in the game, scroll the table down to \"Drivetrain\" and press P to show the code. When you close the code window, the app writes the row into the class and surface tab (the surface comes from the tune's name). Difficulty and notes stay yours: the row only goes to the site after you set the difficulty.")));
             var row = hero.Add(new Row());
             _toggle = row.Add(new PillButton(S("Ligar", "Turn on"), PillKind.Primary, Theme.Glyph.Play, (s, e) => _mode.Toggle()));
             hero.Add(_state);

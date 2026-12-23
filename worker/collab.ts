@@ -48,6 +48,10 @@ export const RecordedLapSchema = z
     Metres: z.number().nonnegative().optional(),
     /** Whether a rewind took the car back during the lap (laps since 2026-12-13; absent in older ones). */
     Rewound: z.boolean().optional(),
+    /** The track's condition (laps since 2026-12-22, ADR-0042): "Summer", "Clear", and "Dry", "Wet" or "Snow". */
+    Season: z.string().max(20).optional(),
+    Weather: z.string().max(20).optional(),
+    Surface: z.string().max(20).optional(),
   })
   .refine((lap) => lap.Samples.every((row) => row.length === lap.Channels.length), {
     message: 'every row needs one value per channel',

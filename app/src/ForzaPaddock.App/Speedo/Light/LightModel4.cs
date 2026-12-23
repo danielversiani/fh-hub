@@ -675,7 +675,7 @@ namespace ForzaPaddock.App.Speedo.Light
             {
                 var zero = t.Delta == null || Kit.GapIsZero(t.Delta.Value, o);
                 Cells(c, Kit.Gap(t.Delta, o), Mid, Mid - 103, 30, zero ? soft : Kit.Mix(Kit.GapColour(t.Delta, o, soft), White, .4));
-                var tag = Kit.RefTag(t.DeltaRef);
+                var tag = Kit.RefTag(t);
                 if (tag.Length > 0) Write(c, tag, Mid, Mid - 131, 20 * o.TextScale, soft, max: 150);
             }
             Speed(c, t.Speed * o.Unit, o);

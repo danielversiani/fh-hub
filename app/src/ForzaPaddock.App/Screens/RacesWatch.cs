@@ -75,6 +75,7 @@ namespace ForzaPaddock.App.Screens
         {
             _log = log;
             Tracker.Log = Note;
+            Condition.Log = Note;
             _laps = laps;
             _routes = routes;
             _garage = garage;
@@ -87,6 +88,16 @@ namespace ForzaPaddock.App.Screens
         }
 
         public ChampionshipTracker Tracker { get; } = new ChampionshipTracker();
+
+        /// <summary>The track's condition from the Rivals page, an event's card or the player's pick (ADR-0042).</summary>
+        public ConditionWatch Condition { get; } = new ConditionWatch();
+
+        /// <summary>The condition of the event on now or about to start, the championship's race included; null when nothing said it.</summary>
+        public TrackState? Track()
+        {
+            var now = DateTime.UtcNow;
+            return Condition.Now(Tracker.View(now), now);
+        }
 
         /// <summary>The app's routes by id.</summary>
         public IReadOnlyDictionary<string, RouteShape> Routes => _routes.Matcher.Routes;
@@ -179,14 +190,14 @@ namespace ForzaPaddock.App.Screens
         /// <summary>A line for the races log (route ids and numbers only).</summary>
         public void Note(string text) => _log?.Note(text);
 
-        /// <summary>Set each tick by the overlay: the races box is in the layout, so the log is kept.</summary>
+        /// <summary>Set each tick by the overlay: the races box is in the layout or the track's condition is read, so the log is kept.</summary>
         public bool Logging
         {
             set
             {
                 _wanted = value;
                 if (value == _logging || _log == null) return;
-                if (!value) Note("log paused: the races box is not in the layout, or the overlays are off");
+                if (!value) Note("log paused: no races box and the track's condition is not read");
                 _log.On = _logging = value;
                 if (!value) return;
                 // Back on: the state of things is written again, not taken as already said.
@@ -232,7 +243,7 @@ namespace ForzaPaddock.App.Screens
         /// From the screen reading thread: the lines just read, the picture for the class card, and the
         /// kind of screen the tunes box saw (the tunes screen, like the garage, ends a started championship).
         /// </summary>
-        public void Screen(IReadOnlyList<OcrLine> lines, byte[] bgra, int width, int height, int stride, ScreenKind kind)
+        public void Screen(IReadOnlyList<OcrLine> lines, byte[] bgra, int width, int height, int stride, ScreenKind kind, Box? highlight = null)
         {
             var now = DateTime.UtcNow;
             var carMenus = kind == ScreenKind.Tunes || ScreenParser.IsGarage(lines, height);
@@ -246,6 +257,14 @@ namespace ForzaPaddock.App.Screens
             var screen = RaceReader.Read(lines, width, height, Names);
             if (screen == null)
             {
+                // The other events' own screens (ADR-0042). A car list's lime frame is a car's card.
+                var ev = carMenus ? null : EventReader.Read(lines, bgra, width, height, stride, kind == ScreenKind.CarList ? null : highlight);
+                if (ev != null)
+                {
+                    Condition.Seen(ev, now);
+                    Hurry(now, false);
+                    return;
+                }
                 var looks = RaceReader.LooksLikeOne(lines);
                 Hurry(now, looks);
                 if (looks) Logged("a length and a race number, read as no championship screen", now);
@@ -272,7 +291,12 @@ namespace ForzaPaddock.App.Screens
         }
 
         /// <summary>Each tick, with the last packet when it is fresh (else null: the menus or no game).</summary>
-        public void Packet(Packet? fresh) => Tracker.Packet(fresh ?? new Packet(), DateTime.UtcNow);
+        public void Packet(Packet? fresh)
+        {
+            var now = DateTime.UtcNow;
+            Tracker.Packet(fresh ?? new Packet(), now);
+            Condition.Packet(fresh, now);
+        }
 
         /// <summary>What the box draws now, or null when there is no championship. On the window's thread.</summary>
         public RacesBoard? Board(Packet? lastCar, BoxOptions options)
@@ -444,7 +468,7 @@ namespace ForzaPaddock.App.Screens
             known.TuneRoute = nowRoute?.id ?? "";
             var carId = car == 0 ? null : garage.Ordinals.CarOf(car);
             if (carId != null && CarLinkSource.IsGuess(garage.Ordinals.SourceOf(car)) && check?.Doubtful(car, carId) == true) carId = null;
-            known.Tune = RaceTune.Of(catalog, carId, SavedTune.LikelyApplied(garage.Saved, car), letter, RaceSurfaces.Of(nowRoute));
+            known.Tune = RaceTune.Of(catalog, carId, garage.Applied(car), letter, RaceSurfaces.Of(nowRoute));
             foreach (var ordinal in known.Times.Select(t => t.CarOrdinal).Distinct())
                 if (IsMeta(ordinal)) known.Meta.Add(ordinal);
             known.Picks = CarPick.Rank(known.Times, slots, classNumber, offMeta ? known.Meta.Contains : (Func<int, bool>?)null);

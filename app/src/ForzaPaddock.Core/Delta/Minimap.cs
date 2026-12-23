@@ -32,6 +32,8 @@ namespace ForzaPaddock.Core.Delta
         public GhostRef Kind = GhostRef.Session;
         /// <summary>The first ghost is one the player chose for this track, not the radar's reference.</summary>
         public bool Chosen;
+        /// <summary>The first ghost's lap gets the "!" (<see cref="RefGap.Mark"/>).</summary>
+        public bool GhostUnsure;
         public SectorState? Sectors;
         /// <summary>
         /// The lap clock, the estimated lap and its gap (the app's main delta, <see cref="EstimateOf"/>: the sweep of 2026-12-20
@@ -42,6 +44,8 @@ namespace ForzaPaddock.Core.Delta
         public float? Estimate, EstimateGap, Last, SessionBest, CarBest;
         /// <summary>The reference the estimate is from (for its small tag); null without an estimate.</summary>
         public DeltaRef? EstimateRef;
+        /// <summary>That reference gets the "!" (<see cref="RefGap.Mark"/>).</summary>
+        public bool EstimateUnsure;
         /// <summary>
         /// A circuit (true) or a sprint (false), from a whole lap or run of this route; null while none is known (a route
         /// driven for the first time, still on its first lap). A sprint's times are named as a run's, like the Times box and
@@ -91,6 +95,7 @@ namespace ForzaPaddock.Core.Delta
                 source.PositionAt(source.DistanceAtTime(s.LapTime), out var gx, out var gz);
                 ghosts.Add(new MapGhost { X = gx, Z = gz });
                 if (ghosts.Count > 1) continue;
+                r.GhostUnsure = gap.Mark != ConditionMark.None;
                 r.GhostX = gx;
                 r.GhostZ = gz;
                 r.HasGhost = true;
@@ -111,6 +116,7 @@ namespace ForzaPaddock.Core.Delta
             r.Estimate = Math.Max(0f, main.Gap.Time + main.Delta);
             r.EstimateGap = main.Delta;
             r.EstimateRef = main.Reference;
+            r.EstimateUnsure = main.Gap.Mark != ConditionMark.None;
         }
     }
 

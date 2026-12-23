@@ -68,6 +68,41 @@ namespace ForzaPaddock.Core.Telemetry
         /// medium or strong hit (<see cref="Training.RecordBook"/>). <see cref="Version"/> stays 2, as for <see cref="Rewound"/>.
         /// </summary>
         [DataMember(Order = 16, EmitDefaultValue = false)] public int? Hit;
+        /// <summary>
+        /// The track's condition as the game's screens said it (ADR-0042), by the app's own names ("Summer", "Clear",
+        /// "Dry"): each part only when it was known; all three left out in laps recorded before 2026-12-22. The player's own
+        /// pick has the surface alone. <see cref="Version"/> stays 2, as for <see cref="Rewound"/>.
+        /// </summary>
+        [DataMember(Order = 17, EmitDefaultValue = false)] public string? Season;
+        [DataMember(Order = 18, EmitDefaultValue = false)] public string? Weather;
+        [DataMember(Order = 19, EmitDefaultValue = false)] public string? Surface;
+        /// <summary>The tune on the car (<see cref="Garage.TuneStamp"/>): its id and its name, never its creator; not in exported or sent laps.</summary>
+        [DataMember(Order = 20, EmitDefaultValue = false)] public string? TuneId;
+        [DataMember(Order = 21, EmitDefaultValue = false)] public string? TuneName;
+        /// <summary>The tune is only the likeliest one (the app did not see it put on the car).</summary>
+        [DataMember(Order = 22, EmitDefaultValue = false)] public bool TuneGuess;
+
+        /// <summary>The condition, or null when the file does not say it.</summary>
+        public TrackState? Track
+        {
+            get => TrackState.Of(Season, Weather, Surface);
+            set
+            {
+                Season = value?.Season?.ToString();
+                Weather = value?.Weather?.ToString();
+                Surface = value == null || value.Surface == TrackSurface.Unknown ? null : value.Surface.ToString();
+            }
+        }
+
+        /// <summary>The lap without what only its player's own list needs (the tune): for a lap that leaves this PC.</summary>
+        public RecordedLap ForOthers()
+        {
+            var copy = (RecordedLap)MemberwiseClone();
+            copy.TuneId = null;
+            copy.TuneName = null;
+            copy.TuneGuess = false;
+            return copy;
+        }
 
         /// <summary>Metres driven along rows of channels (a jump of 50 m or more is not driving).</summary>
         public static float PathMetres(List<float[]> rows)
@@ -119,22 +154,25 @@ namespace ForzaPaddock.Core.Telemetry
                 ? at.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture)
                 : "00000000-000000";
             var start = Samples.Count > 0 ? Samples[0] : new float[5];
-            return string.Format(CultureInfo.InvariantCulture, "{0}_{1}-{2}_{3}_{4:0.000}_d{5:0}_m{6:0}_s{7:0}_{8:0}.json",
-                stamp, CarOrdinal, CarClass, IsLap ? "lap" : "run", Time, Distance, Metres, start[2], start[4]);
+            return string.Format(CultureInfo.InvariantCulture, "{0}_{1}-{2}_{3}_{4:0.000}_d{5:0}_m{6:0}_s{7:0}_{8:0}{9}{10}.json",
+                stamp, CarOrdinal, CarClass, IsLap ? "lap" : "run", Time, Distance, Metres, start[2], start[4],
+                Track is TrackState track ? "_c" + track.Code() : "",
+                Garage.TuneStamp.IsId(TuneId) ? "_u" + TuneId + (TuneGuess ? "q" : "") : "");
         }
 
         /// <summary>
         /// What <see cref="FileName"/> says, or null for a name it did not make. Files from before
-        /// 2026-11-27 have no length in metres (0).
+        /// 2026-11-27 have no length in metres (0); those from before 2026-12-22 no condition nor tune.
         /// </summary>
         public static LapInfo? Describe(string fileName)
         {
             var m = System.Text.RegularExpressions.Regex.Match(fileName,
-                @"^(\d{8})-(\d{6})_(-?\d+)-(\d+)_(lap|run)_(\d+(?:\.\d+)?)_d(\d+)(?:_m(\d+))?_s(-?\d+)_(-?\d+)\.json$");
+                @"^(\d{8})-(\d{6})_(-?\d+)-(\d+)_(lap|run)_(\d+(?:\.\d+)?)_d(\d+)(?:_m(\d+))?_s(-?\d+)_(-?\d+)(?:_c([0-9a-f]{3}))?(?:_u([0-9a-f]{8})(q)?)?\.json$");
             if (!m.Success) return null;
             DateTime at;
             if (!DateTime.TryParseExact(m.Groups[1].Value + m.Groups[2].Value, "yyyyMMddHHmmss", CultureInfo.InvariantCulture,
                     DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out at)) return null;
+            var track = m.Groups[11].Success ? TrackState.FromCode(m.Groups[11].Value) : null;
             return new LapInfo
             {
                 file = fileName,
@@ -147,6 +185,11 @@ namespace ForzaPaddock.Core.Telemetry
                 metres = m.Groups[8].Success ? double.Parse(m.Groups[8].Value, CultureInfo.InvariantCulture) : 0,
                 startX = double.Parse(m.Groups[9].Value, CultureInfo.InvariantCulture),
                 startZ = double.Parse(m.Groups[10].Value, CultureInfo.InvariantCulture),
+                season = track?.Season?.ToString() ?? "",
+                weather = track?.Weather?.ToString() ?? "",
+                surface = track?.Surface.ToString() ?? "",
+                TuneId = m.Groups[12].Value,
+                tuneGuess = m.Groups[13].Success,
             };
         }
 
@@ -192,7 +235,20 @@ namespace ForzaPaddock.Core.Telemetry
         [DataMember(Order = 17)] public bool imported;
         /// <summary>The name its driver put on an imported lap ("" = none).</summary>
         [DataMember(Order = 18)] public string by = "";
+        /// <summary>The track's condition by the app's names ("Summer", "Clear", "Dry"); "" = not known (ADR-0042).</summary>
+        [DataMember(Order = 19)] public string season = "";
+        [DataMember(Order = 20)] public string weather = "";
+        [DataMember(Order = 21)] public string surface = "";
+        /// <summary>The tune's name, when known; filled from <see cref="TuneId"/> for the lists and the 3D view.</summary>
+        [DataMember(Order = 22)] public string tune = "";
+        /// <summary>The tune is only the likeliest one.</summary>
+        [DataMember(Order = 23)] public bool tuneGuess;
 #pragma warning restore IDE1006
+
+        /// <summary>The tune's id from the file's name ("" = none; not sent to the 3D view).</summary>
+        public string TuneId = "";
+
+        public TrackState? Track => TrackState.Of(season, weather, surface);
 
         /// <summary>The file's size (not sent to the 3D view).</summary>
         public long Bytes;

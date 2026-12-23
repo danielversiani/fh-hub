@@ -76,6 +76,13 @@ namespace ForzaPaddock.App.Speedo.Light
         /// <summary>The delta rounds to zero as written: it has no sign and no colour.</summary>
         public static bool GapIsZero(double delta, LightInk o) => DeltaText.IsZero((float)delta, HudStrip.GapDecimals((float)delta, o.Decimals));
 
+        /// <summary>The delta's tag as the model draws it: the reference's name, and the "!" of a lap in another or unknown condition.</summary>
+        public static string RefTag(LightState t)
+        {
+            var tag = RefTag(t.DeltaRef);
+            return tag.Length > 0 && t.DeltaUnsure ? tag + " !" : tag;
+        }
+
         /// <summary>
         /// The short name of the reference the delta is against, for the small tag beside it; "" without one. The shared tag
         /// every box writes (delta.tag.*, <see cref="DeltaMainRule.TagKey"/>) without its "vs.", so the words are the same.

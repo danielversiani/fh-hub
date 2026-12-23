@@ -124,6 +124,30 @@ namespace ForzaPaddock.Core.Telemetry
         [DataMember(Order = 4)] public float Distance;
         [DataMember(Order = 5)] public string RecordedAt = "";
         [DataMember(Order = 6)] public List<LapSample> Samples = new List<LapSample>();
+        /// <summary>The track's condition, as in <see cref="RecordedLap.Season"/>; left out when not known (all laps from before 2026-12-22).</summary>
+        [DataMember(Order = 7, EmitDefaultValue = false)] public string? Season;
+        [DataMember(Order = 8, EmitDefaultValue = false)] public string? Weather;
+        [DataMember(Order = 9, EmitDefaultValue = false)] public string? SurfaceName;
+        /// <summary>The event it was driven in since the app opened (0 = before): laps of one event ran on the same track.</summary>
+        internal int Event;
+
+        public TrackState? Track
+        {
+            get => TrackState.Of(Season, Weather, SurfaceName);
+            set
+            {
+                Season = value?.Season?.ToString();
+                Weather = value?.Weather?.ToString();
+                SurfaceName = value == null || value.Surface == TrackSurface.Unknown ? null : value.Surface.ToString();
+                _surface = null;
+            }
+        }
+
+        private TrackSurface? _surface;
+
+        /// <summary>The surface, worked out once (it is asked at every packet).</summary>
+        public TrackSurface Surface => _surface ?? (_surface = Track?.Surface ?? TrackSurface.Unknown).Value;
+
         /// <summary>For a lap another player exported (<see cref="SharedLap"/>): the name they put on it; not kept with the player's own.</summary>
         public string Driver = "";
 
@@ -487,6 +511,8 @@ namespace ForzaPaddock.Core.Telemetry
         public LapReference? Source;
         /// <summary>Where the car is on this lap (lap distance), as the gap was taken.</summary>
         public float At;
+        /// <summary>The "!" beside the reference: its track's condition is not known, or is not this lap's (ADR-0042).</summary>
+        public ConditionMark Mark;
     }
 
     /// <summary>
@@ -567,6 +593,12 @@ namespace ForzaPaddock.Core.Telemetry
         private readonly IReferenceStore? _store;
         /// <summary>The sector times of each car and route since the app opened (in memory only; ADR-0029).</summary>
         private readonly List<SectorRecord> _sectorBook = new List<SectorRecord>();
+        /// <summary>The track's condition now, from the screens or the player (any thread; <see cref="Races.ConditionWatch"/>).</summary>
+        private volatile TrackState? _track;
+        /// <summary>The tune on each build driven (<see cref="SetTune"/>), under this tracker's own lock-step (the hub locks).</summary>
+        private readonly Dictionary<string, Garage.TuneStamp?> _tunes = new Dictionary<string, Garage.TuneStamp?>(StringComparer.Ordinal);
+        /// <summary>Counts the events since the app opened (<see cref="LapReference.Event"/>).</summary>
+        private int _event;
         private Segment? _segment;
         /// <summary>The lap just finished, in case a rewind takes the car back across the line.</summary>
         private Segment? _previous;
@@ -604,6 +636,19 @@ namespace ForzaPaddock.Core.Telemetry
         }
 
         public IReadOnlyList<LapReference> References => _references;
+
+        /// <summary>
+        /// The condition of the track of the event on now or about to start; null while nothing said it. A lap takes it as it
+        /// starts, or later when it was not known then; only the player's own pick changes a lap's condition midway.
+        /// </summary>
+        public TrackState? Track
+        {
+            get => _track;
+            set => _track = value;
+        }
+
+        /// <summary>The tune on a build (<see cref="Speedo.EngineCurve.KeyOf"/>), for the laps recorded with it; null = not known.</summary>
+        public void SetTune(string build, Garage.TuneStamp? tune) => _tunes[build] = tune;
 
         /// <summary>The laps of other players the delta bar can compare with (any thread).</summary>
         public void SetImported(IEnumerable<LapReference> laps) =>
@@ -729,9 +774,13 @@ namespace ForzaPaddock.Core.Telemetry
                 _previous = null;
                 // Joined midway (the app started during the lap): no reference from this part.
                 _segment = new Segment(p, complete: clock < RestartClock);
+                _event++;
             }
 
             var s = _segment;
+            s.Event = _event;
+            var track = _track;
+            if (track != null && (s.Track == null || track.Picked)) s.Track = track;
             if (hit > s.Hit) s.Hit = hit;
             if (!s.Complete && s.Locked == null) LockOn(s, p);
             var d = p.DistanceTraveled - s.Anchor;
@@ -739,13 +788,13 @@ namespace ForzaPaddock.Core.Telemetry
 
             var reference = Match(s, d, p.PositionX, p.PositionZ);
             var refTime = reference?.TimeAt(d);
-            var carBest = Gap(reference, d, clock);
+            var carBest = Gap(reference, d, clock, s);
             // "Any car" is any car of this car's class (the owner, 2026-12-08: a lap in another class
             // says nothing about this one).
-            var anyCar = Gap(MatchIn(_references, s, d, p.PositionX, p.PositionZ, anyCar: true, carClass: ClassOf(s.CarKey)), d, clock);
-            var session = Gap(MatchIn(_session, s, d, p.PositionX, p.PositionZ, anyCar: false), d, clock);
-            var previous = Gap(MatchIn(_latest, s, d, p.PositionX, p.PositionZ, anyCar: false), d, clock);
-            var imported = Gap(MatchImported(s, d, p.PositionX, p.PositionZ), d, clock);
+            var anyCar = Gap(MatchIn(_references, s, d, p.PositionX, p.PositionZ, anyCar: true, carClass: ClassOf(s.CarKey)), d, clock, s);
+            var session = Gap(MatchIn(_session, s, d, p.PositionX, p.PositionZ, anyCar: false), d, clock, s);
+            var previous = Gap(MatchIn(_latest, s, d, p.PositionX, p.PositionZ, anyCar: false, anySurface: true), d, clock, s);
+            var imported = Gap(MatchImported(s, d, p.PositionX, p.PositionZ), d, clock, s);
             var chosen = ChosenHere(s, d, p.PositionX, p.PositionZ, clock);
             // A lap of this route: its length cuts the sectors, and the minimap draws its path.
             var route = session?.Source ?? previous?.Source ?? carBest?.Source ?? anyCar?.Source ?? imported?.Source
@@ -793,10 +842,10 @@ namespace ForzaPaddock.Core.Telemetry
             if (s.Record == null && s.Samples.Count != s.SearchedAt)
             {
                 s.SearchedAt = s.Samples.Count;
-                var found = FindRecord(s.CarKey, s.Samples);
+                var found = FindRecord(s.CarKey, s.Samples, s.Surface);
                 if (found == null && route != null)
                 {
-                    found = new SectorRecord { CarKey = s.CarKey, Route = route, Length = route.Distance };
+                    found = new SectorRecord { CarKey = s.CarKey, Route = route, Length = route.Distance, Surface = s.Surface };
                     _sectorBook.Add(found);
                 }
                 s.Record = found;
@@ -852,26 +901,27 @@ namespace ForzaPaddock.Core.Telemetry
         {
             if (SectorBasis != SectorBasis.SessionBestLap) return null;
             foreach (var r in _session)
-                if (r.CarKey == carKey && SameRoute(r, record.Route.Samples)) return SectorTimes.Of(r.Samples, r.Time, record.Length);
+                if (r.CarKey == carKey && r.Surface == record.Surface && SameRoute(r, record.Route.Samples)) return SectorTimes.Of(r.Samples, r.Time, record.Length);
             return null;
         }
 
-        private SectorRecord? FindRecord(string carKey, List<LapSample> samples)
+        private SectorRecord? FindRecord(string carKey, List<LapSample> samples, TrackSurface surface)
         {
             if (samples.Count == 0) return null;
             foreach (var r in _sectorBook)
-                if (r.CarKey == carKey && r.Route.Samples.Count >= 2 && SameRoute(r.Route, samples)) return r;
+                if (r.CarKey == carKey && r.Surface == surface && r.Route.Samples.Count >= 2 && SameRoute(r.Route, samples)) return r;
             return null;
         }
 
         /// <summary>A finished lap or run: its sectors count for the session (ADR-0029).</summary>
         private void CountSectors(Segment seg, float time, bool isLap, float distance)
         {
-            var record = seg.Record != null && SameRoute(seg.Record.Route, seg.Samples) ? seg.Record : FindRecord(seg.CarKey, seg.Samples);
+            var record = seg.Record != null && seg.Record.Surface == seg.Surface && SameRoute(seg.Record.Route, seg.Samples)
+                ? seg.Record : FindRecord(seg.CarKey, seg.Samples, seg.Surface);
             if (record == null)
             {
                 var route = new LapReference { CarKey = seg.CarKey, IsLap = isLap, Time = time, Distance = distance, Samples = new List<LapSample>(seg.Samples) };
-                record = new SectorRecord { CarKey = seg.CarKey, Route = route, Length = distance };
+                record = new SectorRecord { CarKey = seg.CarKey, Route = route, Length = distance, Surface = seg.Surface };
                 _sectorBook.Add(record);
             }
             // An abandoned run is not a whole route: its last sector would be too short.
@@ -895,10 +945,13 @@ namespace ForzaPaddock.Core.Telemetry
             };
         }
 
-        private static RefGap? Gap(LapReference? r, float d, float clock)
+        private static RefGap? Gap(LapReference? r, float d, float clock, Segment seg)
         {
             var t = r?.TimeAt(d);
-            return t.HasValue ? new RefGap { Delta = clock - t.Value, Time = r!.Time, IsLap = r.IsLap, Source = r, At = d } : null;
+            if (!t.HasValue) return null;
+            // Laps of one event ran on the same track, whether the app knows which or not.
+            var mark = r!.Event != 0 && r.Event == seg.Event ? ConditionMark.None : ConditionMarks.Of(seg.Surface, r.Surface);
+            return new RefGap { Delta = clock - t.Value, Time = r.Time, IsLap = r.IsLap, Source = r, At = d, Mark = mark };
         }
 
         /// <summary>Metres driven since the last packet with a car (jumps do not count).</summary>
@@ -952,7 +1005,7 @@ namespace ForzaPaddock.Core.Telemetry
             _previous = seg;
             if (next)
             {
-                _segment = new Segment(p, complete: true);
+                _segment = new Segment(p, complete: true) { Track = seg.Track };
                 return;
             }
             // The clock stopped at the line: the next lap starts when it runs again, or that was the last.
@@ -991,7 +1044,7 @@ namespace ForzaPaddock.Core.Telemetry
                 {
                     // Some finishes do not change the lap number: accept the last lap when it is
                     // as long as the laps already finished on this route.
-                    var lap = FindSameRoute(_references, seg.CarKey, true, seg.Samples);
+                    var lap = FindSameRoute(_references, seg.CarKey, true, seg.Samples, null);
                     if (lap != null && Math.Abs(last.D - lap.Distance) <= lap.Distance * 0.03f)
                         Finish(seg, last.T, isLap: true);
                 }
@@ -1009,6 +1062,9 @@ namespace ForzaPaddock.Core.Telemetry
             if (!seg.Complete || seg.Samples.Count < 10 || seg.Samples[0].D > 15f || time <= 0f) return false;
             var distance = seg.Samples[seg.Samples.Count - 1].D;
             if (!isLap && (distance < MinRunDistance || time < MinRunSeconds || RecordedLap.PathMetres(seg.Rows) < MinRunMetres)) return false;
+            // A screen that said another length was not this event's: the lap has no condition then (ADR-0042).
+            if (seg.Track != null && !seg.Track.Fits(RecordedLap.PathMetres(seg.Rows))) seg.Track = null;
+            _tunes.TryGetValue(seg.Build, out var tune);
             CountSectors(seg, time, isLap, distance);
             var kept = Keep(seg, time, isLap, distance);
             var lap = new RecordedLap
@@ -1029,6 +1085,10 @@ namespace ForzaPaddock.Core.Telemetry
                 Rewound = seg.Rewound,
                 // Since 2026-12-15, the biggest wall or car hit the app estimated (HitJudge; 0 = none).
                 Hit = (int)seg.Hit,
+                Track = seg.Track,
+                TuneId = tune?.Id,
+                TuneName = tune?.Name,
+                TuneGuess = tune != null && !tune.Sure,
             };
             seg.Emitted = lap;
             LapFinished?.Invoke(lap);
@@ -1045,17 +1105,24 @@ namespace ForzaPaddock.Core.Telemetry
                 Distance = distance,
                 RecordedAt = DateTime.UtcNow.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
                 Samples = new List<LapSample>(seg.Samples),
+                Track = seg.Track,
+                Event = seg.Event,
             };
+            var surface = candidate.Surface;
             // Best or not, it is the previous lap for the next one; and maybe the best since the app opened.
-            Replace(_latest, FindSameRoute(_latest, seg.CarKey, isLap, candidate.Samples), candidate);
-            var inSession = FindSameRoute(_session, seg.CarKey, isLap, candidate.Samples);
+            Replace(_latest, FindSameRoute(_latest, seg.CarKey, isLap, candidate.Samples, null), candidate);
+            var inSession = FindSameRoute(_session, seg.CarKey, isLap, candidate.Samples, surface);
             if (inSession == null || Beats(candidate, inSession)) Replace(_session, inSession, candidate);
 
-            var existing = FindSameRoute(_references, seg.CarKey, isLap, candidate.Samples);
+            // One best per condition (ADR-0042): the snow's never takes the place of the dry's.
+            var existing = FindSameRoute(_references, seg.CarKey, isLap, candidate.Samples, surface);
             if (existing != null && !Beats(candidate, existing)) return false;
             Replace(_references, existing, candidate);
             _store?.Save(candidate, existing);
-            return true;
+            // The first of its condition is kept to compare with, but it is the player's best only when no lap from before the
+            // conditions was faster.
+            var before = existing == null && surface != TrackSurface.Unknown ? FindSameRoute(_references, seg.CarKey, isLap, candidate.Samples, TrackSurface.Unknown) : null;
+            return before == null || Beats(candidate, before);
         }
 
         /// <summary>As long (within 3%) and faster, or a clearly longer run (the old one was abandoned).</summary>
@@ -1071,11 +1138,12 @@ namespace ForzaPaddock.Core.Telemetry
             list.Add(fresh);
         }
 
-        private static LapReference? FindSameRoute(List<LapReference> list, string carKey, bool isLap, List<LapSample> samples)
+        /// <param name="surface">Only laps of this condition; null = any.</param>
+        private static LapReference? FindSameRoute(List<LapReference> list, string carKey, bool isLap, List<LapSample> samples, TrackSurface? surface)
         {
             foreach (var r in list)
             {
-                if (r.CarKey != carKey || r.IsLap != isLap) continue;
+                if (r.CarKey != carKey || r.IsLap != isLap || (surface.HasValue && r.Surface != surface.Value)) continue;
                 if (SameRoute(r, samples)) return r;
             }
             return null;
@@ -1132,7 +1200,7 @@ namespace ForzaPaddock.Core.Telemetry
             foreach (var r in chosen)
             {
                 if (!OnPath(r, seg, d, x, z)) continue;
-                var gap = Gap(r, d, clock);
+                var gap = Gap(r, d, clock, seg);
                 if (gap == null) continue;
                 (here ??= new List<RefGap>()).Add(gap);
             }
@@ -1149,10 +1217,13 @@ namespace ForzaPaddock.Core.Telemetry
         /// <summary>
         /// The fastest reference of a list (of this car, or of any car; of one class when given) whose path
         /// matches the segment so far. Joined midway and locked onto a reference, the lap's start is
-        /// unknown: only the place counts.
+        /// unknown: only the place counts. One driven in this lap's condition comes before a faster one of another (ADR-0042);
+        /// without one, the fastest of all is compared all the same, and its gap is marked (<see cref="RefGap.Mark"/>).
         /// </summary>
-        private static LapReference? MatchIn(List<LapReference> list, Segment seg, float d, float x, float z, bool anyCar, string? carClass = null)
+        /// <param name="anySurface">The conditions do not choose (the previous lap is the last one driven).</param>
+        private static LapReference? MatchIn(List<LapReference> list, Segment seg, float d, float x, float z, bool anyCar, string? carClass = null, bool anySurface = false)
         {
+            var surface = anySurface ? TrackSurface.Unknown : seg.Surface;
             if (seg.Samples.Count == 0 || (!seg.Complete && seg.Locked == null)) return null;
             LapReference? best = null;
             foreach (var r in list)
@@ -1161,7 +1232,13 @@ namespace ForzaPaddock.Core.Telemetry
                 if (carClass != null && ClassOf(r.CarKey) != carClass) continue;
                 if (!OnPath(r, seg, d, x, z)) continue;
                 // Laps first: an abandoned first lap can also be stored as a short run.
-                if (best == null || (r.IsLap && !best.IsLap) || (r.IsLap == best.IsLap && r.Time < best.Time)) best = r;
+                if (best == null || (r.IsLap && !best.IsLap)) best = r;
+                else if (r.IsLap == best.IsLap)
+                {
+                    var here = surface != TrackSurface.Unknown && r.Surface == surface;
+                    var there = surface != TrackSurface.Unknown && best.Surface == surface;
+                    if (here == there ? r.Time < best.Time : here) best = r;
+                }
             }
             return best;
         }
@@ -1237,6 +1314,12 @@ namespace ForzaPaddock.Core.Telemetry
             public readonly List<float[]> Rows = new List<float[]>();
             public readonly int CarOrdinal, CarClass, PerformanceIndex, Drivetrain;
             public readonly float FirstX, FirstZ;
+            /// <summary>The build driven (<see cref="Speedo.EngineCurve.KeyOf"/>), for the tune's name.</summary>
+            public readonly string Build;
+            /// <summary>The track's condition, once known.</summary>
+            public TrackState? Track;
+            public TrackSurface Surface => Track?.Surface ?? TrackSurface.Unknown;
+            public int Event;
             /// <summary>DistanceTraveled at the lap's start: the lap's place is DistanceTraveled minus this.</summary>
             public float Anchor { get; private set; }
             /// <summary>Joined midway and found on this reference.</summary>
@@ -1277,6 +1360,7 @@ namespace ForzaPaddock.Core.Telemetry
                 PerformanceIndex = p.CarPerformanceIndex;
                 Drivetrain = p.DrivetrainType;
                 CarKey = CarKeyOf(p);
+                Build = Speedo.EngineCurve.KeyOf(p);
                 LapNumber = p.LapNumber;
                 Anchor = anchor ?? p.DistanceTraveled;
                 FirstX = p.PositionX;

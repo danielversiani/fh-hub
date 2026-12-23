@@ -29,8 +29,6 @@ namespace ForzaPaddock.App.Ui
         private readonly Action _onUpdates;
         private readonly Card _update = new Card(T.Get("update.eyebrow")) { Highlight = true };
         private bool _updateShown = true;
-        /// <summary>The cards at the top: three side by side at most, so the list under them keeps its place.</summary>
-        private readonly CardGrid _cards = new CardGrid { MaxColumns = 3, Stretch = true };
         private readonly Card _newsCard = new Card(T.Get("news.eyebrow"), T.Get("news.title"), T.Get("news.description"));
         private readonly NewsList _news = new NewsList();
 
@@ -40,24 +38,29 @@ namespace ForzaPaddock.App.Ui
             Content.Add(_update);
             _update.Add(new Row()).Add(new PillButton(T.Get("update.download"), PillKind.Primary, Theme.Glyph.Open, (s, e) => System.Diagnostics.Process.Start(Edition.DownloadUrl)));
 
-            Content.Add(_cards);
-            foreach (var low in new[] { _steps, _overlays, _lap, _connection })
+            foreach (var low in new[] { _steps, _overlays, _lap })
             {
-                low.Padding = new Padding(Theme.S(20), Theme.S(14), Theme.S(20) + Theme.CardShadow, Theme.S(14) + Theme.CardShadow);
+                low.Padding = new Padding(Theme.S(20), Theme.S(16), Theme.S(20) + Theme.CardShadow, Theme.S(16) + Theme.CardShadow);
                 low.HeadGap = Theme.S(10);
             }
-            _cards.Add(_steps, CardGrid.WholeRow);
+            Content.Add(_steps);
             BuildSteps();
-            _cards.Add(_overlays);
-            _look = new BoxLookSwitch(app, small: true);
+            Content.Add(_numbers);
+            BuildNumbers();
+            // The presets on the glass; beside them, what there is to do and the last lap.
+            var halves = Content.Add(new Columns { Gap = Theme.S(22), StackBelow = Theme.S(620) });
+            var left = halves.Add(new Stack { Gap = Theme.S(10) });
+            left.Add(new TextBlock(T.Get("home.presets"), Theme.Display(17f), Theme.Text) { SingleLine = true });
+            _presets = left.Add(new PresetList(app));
+            left.Add(new Row()).Add(new PillButton(T.Get("home.adjust"), PillKind.Ghost, null, (s, e) => _app.Open("layout")));
+            var right = halves.Add(new Stack { Gap = Theme.S(16) });
             // The same name as the window's top and the tray (A8 of the 2026-12-21 sweep): "Ligar overlays".
             _load = new PillButton(T.Get("button.overlaysOn"), PillKind.Primary, Theme.Glyph.Play, (s, e) => _app.SetLoaded(!_app.Overlay.Loaded));
-            BuildOverlays();
-            _cards.Add(_lap);
+            right.Add(_overlays);
+            _overlays.Add(new Row()).Add(_load);
+            right.Add(_lap);
             BuildLap();
-            _cards.Add(_connection);
-            BuildConnection();
-            _cards.Add(_car, CardGrid.WholeRow);
+            Content.Add(_car);
             BuildCar();
 
             _newsCard.HeadGap = Theme.S(8);
@@ -140,7 +143,6 @@ namespace ForzaPaddock.App.Ui
 
         public override void Entered()
         {
-            _look.Load();
             RefreshLap();
             RefreshNews();
             RefreshUpdate();
@@ -152,7 +154,7 @@ namespace ForzaPaddock.App.Ui
         {
             var f = _app.Live();
             RefreshOverlays();
-            RefreshConnection(f);
+            RefreshNumbers(f);
             RefreshSteps(f);
             if (_app.Game.InFront && !_app.IsPreview) return;
             // What reads files waits for the game to be out of the way.
@@ -214,7 +216,7 @@ namespace ForzaPaddock.App.Ui
             }
             if (_stepsShown == shown) return;
             _stepsShown = shown;
-            _cards.Show(_steps, shown);
+            Content.Show(_steps, shown);
         }
 
         private void SetSteps(params bool[] done)
@@ -229,7 +231,7 @@ namespace ForzaPaddock.App.Ui
             var next = Array.IndexOf(done, false);
             _next.Text = next == 0 ? T.Get("home.steps.dataOut.help")
                 : next == 1 ? T.Format("home.steps.overlays.help", T.Get("button.overlaysOn"))
-                : next == 2 ? T.Format("home.steps.edit.help", T.Get("button.edit")) : "";
+                : next == 2 ? T.Format("home.steps.edit.help", T.Get("presets.bar.edit")) : "";
             _share.Text = Math.Floor(_track.Share * 100f).ToString("0", T.Culture) + "%";
         }
 
@@ -240,52 +242,57 @@ namespace ForzaPaddock.App.Ui
             RefreshSteps(_app.Live());
         }
 
-        // ---- 02 Overlays ----
+        // ---- The day in three numbers, and the overlays ----
 
-        /// <summary>The big numbers' height here: under the demo's 52, so the list below starts higher.</summary>
+        /// <summary>The big numbers' height.</summary>
         private const float Big = 40f;
 
-        private static readonly BoxKind[] Kinds = (BoxKind[])Enum.GetValues(typeof(BoxKind));
-
-        private readonly Card _overlays = new Card(T.Get("home.overlays.eyebrow")) { PinLast = true, Gap = Theme.S(8) };
-        private readonly BigNumber _count = new BigNumber(pixels: Big);
-        private readonly DotCount _dots = new DotCount { Small = true };
-        private readonly StatusPill _overlayState = new StatusPill();
-        private readonly TextBlock _preset = new TextBlock("", Theme.BodySemibold(9.75f)) { SingleLine = true, TipWhenCut = true };
-        private readonly BoxLookSwitch _look;
+        /// <summary>Straight on the glass, no card (the approved concept).</summary>
+        private readonly Flow _numbers = new Flow { Centred = true, Gap = Theme.S(30) };
+        private readonly BigNumber _count = new BigNumber("0", pixels: Big);
+        private readonly BigNumber _rate = new BigNumber("0", pixels: Big);
+        private readonly BigNumber _today = new BigNumber("0", pixels: Big);
+        private readonly Card _overlays = new Card(T.Get("footer.unloaded")) { Gap = Theme.S(12) };
+        private readonly PresetList _presets;
         private readonly PillButton _load;
+        private bool? _loadedShown;
 
-        private void BuildOverlays()
+        private void BuildNumbers()
         {
-            var top = _overlays.Add(new Row { Gap = Theme.S(16) });
-            top.Add(_count);
-            // The preset's name and a dot for each box, lit for those in it, beside their number.
-            var beside = new Stack { Gap = Theme.S(2) };
-            top.Add(beside, fill: true);
-            beside.Add(_preset);
-            beside.Add(_dots);
-            _overlays.AddCorner(_overlayState);
-            _overlays.Add(_look);
-            var row = _overlays.Add(new Row());
-            row.Add(_load);
-            row.Add(new PillButton(T.Get("home.adjust"), PillKind.Secondary, null, (s, e) => _app.Go("overlays")));
+            foreach (var (number, label) in new[] { (_count, "home.number.overlays"), (_rate, "home.number.rate"), (_today, "home.number.laps") })
+            {
+                var part = new Row { Gap = Theme.S(12) };
+                part.Add(number);
+                part.Add(new TextBlock(T.Get(label), Theme.Body(9.5f), Theme.Muted), fill: true);
+                _numbers.Add(part, Theme.S(185));
+            }
+        }
+
+        private static void Put(BigNumber number, int value)
+        {
+            var text = value.ToString("00", CultureInfo.InvariantCulture);
+            if (number.Value == text) return;
+            var other = number.Value.Length != text.Length;
+            number.Value = text;
+            if (other) number.Parent?.PerformLayout();
+        }
+
+        private void RefreshNumbers(Frame f)
+        {
+            Put(_count, _app.Setup.Boxes.Where(b => b.KindValue.HasValue).Select(b => b.KindValue!.Value).Distinct().Count());
+            Put(_rate, f.Fresh && _app.Hub.Error == null ? (int)f.PacketsPerSecond : 0);
+            var today = DateTime.Now.Date;
+            Put(_today, _laps.Count(l => DateTime.TryParse(l.recordedAt, CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out var at) && at.ToLocalTime().Date == today));
         }
 
         private void RefreshOverlays()
         {
-            var kinds = new HashSet<BoxKind>(_app.Setup.Boxes.Where(b => b.KindValue.HasValue).Select(b => b.KindValue!.Value));
-            var count = kinds.Count.ToString(CultureInfo.InvariantCulture);
-            if (_count.Value != count)
-            {
-                _count.Value = count;
-                _count.AccessibleName = T.Format("home.overlays.description", kinds.Count);
-                _count.Parent?.PerformLayout();
-            }
-            _dots.Set(Array.ConvertAll(Kinds, kinds.Contains));
+            _presets.Look();
             var loaded = _app.Overlay.Loaded;
-            _overlayState.Set(T.Get(_app.Overlay.Editing ? "home.overlays.edit" : loaded ? "home.overlays.on" : "home.overlays.off"), loaded || _app.Overlay.Editing ? Theme.Accent : Theme.Faint);
-            var preset = T.Format("home.overlays.preset", _app.Setup.Name) + (_app.CurrentModified ? " · " + T.Get("presets.modified") : "");
-            if (_preset.Text != preset) _preset.Text = preset;
+            if (_loadedShown == loaded) return;
+            _loadedShown = loaded;
+            _overlays.Highlight = loaded;
+            _overlays.Refresh(T.Get(loaded ? "home.overlays.isOn" : "footer.unloaded"), T.Get(loaded ? "home.overlays.isOn.description" : "home.overlays.isOff.description"));
             _load.Set(loaded ? T.Get("button.overlaysOff") : T.Get("button.overlaysOn"), loaded ? PillKind.Secondary : PillKind.Primary, loaded ? Theme.Glyph.Stop : Theme.Glyph.Play);
         }
 
@@ -471,46 +478,6 @@ namespace ForzaPaddock.App.Ui
         /// </summary>
         internal static string LapTime(float seconds) => Core.Delta.DeltaText.LapTime(seconds, T.Culture);
 
-        // ---- 04 Data Out ----
-
-        private readonly Card _connection = new Card(T.Get("home.connection.eyebrow")) { PinLast = true, Gap = Theme.S(8) };
-        private readonly BigNumber _port = new BigNumber(pixels: Big);
-        private readonly StatusPill _connectionState = new StatusPill();
-        private readonly DotPulse _pulse = new DotPulse { Pixels = 40 };
-        private int _portShown;
-        private readonly TextBlock _rate = Parts.Number("", points: 15f);
-
-        private void BuildConnection()
-        {
-            _connection.AddCorner(_connectionState);
-            var top = _connection.Add(new Row { Gap = Theme.S(18) });
-            top.Add(_port);
-            top.Add(_pulse, fill: true);
-            _connection.Add(new TextBlock(T.Get("home.connection.label"), Theme.Body(9.25f), Theme.TextSoft) { SingleLine = true, TipWhenCut = true });
-            var foot = _connection.Add(new Row());
-            var rate = foot.Add(Parts.Lines(T.Get("home.connection.rate")), fill: true);
-            rate.Add(_rate);
-            foot.Add(new PillButton(T.Get("home.connectionButton"), PillKind.Secondary, Theme.Glyph.Plug, (s, e) => _app.Go("connection")));
-        }
-
-        private void RefreshConnection(Frame f)
-        {
-            if (_portShown != _app.Settings.ListenPort)
-            {
-                _portShown = _app.Settings.ListenPort;
-                _port.Value = _portShown.ToString(CultureInfo.InvariantCulture);
-                _port.AccessibleName = T.Format("home.connection.title", _portShown);
-                _port.Parent?.PerformLayout();
-            }
-            var busy = _app.Hub.Error != null;
-            var live = f.Fresh && !busy;
-            _connectionState.Set(T.Get(busy ? "status.busyShort" : live ? "home.connection.live" : "home.connection.idle"), busy ? Theme.Bad : live ? Theme.Accent : Theme.Faint);
-            _pulse.Live = live;
-            var rate = live ? f.PacketsPerSecond.ToString("0", T.Culture) : "0";
-            if (_rate.Text != rate) _rate.Text = rate;
-            _rate.ForeColor = live ? Theme.Text : Theme.Faint;
-        }
-
         // ---- 05 The car recognized ----
 
         /// <summary>How often the garage is read again while the page shows (a tune downloaded, a car learned).</summary>
@@ -670,10 +637,12 @@ namespace ForzaPaddock.App.Ui
         {
             if (_carShown == shown) return;
             _carShown = shown;
-            _cards.Show(_car, shown);
+            Content.Show(_car, shown);
         }
 
         // ---- 06 News ----
+
+        private string _newsSaid = "";
 
         private void RefreshNews()
         {
@@ -688,9 +657,12 @@ namespace ForzaPaddock.App.Ui
                 state = built.HasValue ? T.Format("news.built", built.Value.ToLocalTime().ToString("d MMM, HH:mm", T.Culture)) : "";
                 if (busy) state += (state.Length > 0 ? "  ·  " : "") + T.Get("news.refreshing");
             }
-            // One text under the title: what the list is, then how fresh it is.
-            var description = T.Get("news.description") + (state.Length > 0 ? " " + state : "");
-            if (_newsCard.Description != description) _newsCard.Refresh(description: description);
+            // What the list is waits behind the "i"; how fresh it is stays written.
+            if (_newsSaid != state)
+            {
+                _newsSaid = state;
+                _newsCard.Refresh(description: state);
+            }
             _news.Show(feed);
             Sizing.Relayout(Content);
         }

@@ -41,7 +41,7 @@ namespace ForzaPaddock.App
         private Panel _body;
         private SideNav _side;
         private TabBar _tabs;
-        private Footer _footer;
+        private TopStrip _top;
         /// <summary>The settings search (A6, 2026-12-18): a box over the page, opened by Ctrl+F or the header's magnifier.</summary>
         private SettingsSearch _search;
         /// <summary>The overlay presets as chips under the header (the owner, 2026-12-19), one click to switch.</summary>
@@ -134,6 +134,7 @@ namespace ForzaPaddock.App
             Overlay = new OverlayManager(Hub, Game, Screens, Catalog, Speedo, DeltaBar)
             {
                 OnlyWithGameInFront = Settings.OnlyWithGameInFront,
+                ReadsCondition = !Settings.ConditionReadingOff,
                 OnScreen = Settings.BoxesOnScreen,
                 BoxStyle = Settings.Boxes,
             };
@@ -205,9 +206,8 @@ namespace ForzaPaddock.App
             ForeColor = Theme.Text;
             Font = Theme.Body();
             AutoScaleMode = AutoScaleMode.None;
-            ClientSize = new Size(Theme.S(1080), Theme.S(760));
-            // 620 since the Treino part (2026-12-13): with an eighth part, the menu's last top item met Settings at 600.
-            MinimumSize = new Size(Theme.S(760), Theme.S(620));
+            ClientSize = FirstSize;
+            MinimumSize = SmallestWindow;
             StartPosition = FormStartPosition.CenterScreen;
             DoubleBuffered = true;
 
@@ -239,6 +239,8 @@ namespace ForzaPaddock.App
             // Every finished lap goes to the records list (recorded or not); a rewind across the line takes one back.
             Hub.LapDone += LapRecords.OnLapDone;
             Hub.LapTakenBack += LapRecords.OnLapTakenBack;
+            // Which tune is on the car driven (ADR-0042), for the laps and the rev counter's curve.
+            Garage.TuneDriven += Hub.SetTune;
             LapRecords.Start();
             Hub.Start(Settings.ListenPort, Settings.RelayPort);
             ApplyObs();
@@ -252,6 +254,8 @@ namespace ForzaPaddock.App
             PadShortcuts.Taken += shortcut => PadShortcutField.Capturing?.Take(shortcut);
             _timer.Tick += (s, e) => Tick();
             _timer.Start();
+            _warmTimer.Tick += WarmTick;
+            WarmLater();
         }
 
         /// <summary>
@@ -260,22 +264,19 @@ namespace ForzaPaddock.App
         /// constructor calls it once; <see cref="RebuildUi"/> calls it again, since the controls take their sizes and
         /// fonts when they are made (Theme.S, Theme.Body) and another screen scale or text size needs new ones.
         /// </summary>
-        [MemberNotNull(nameof(_header), nameof(_main), nameof(_body), nameof(_side), nameof(_tabs), nameof(_footer), nameof(_search), nameof(_chips))]
+        [MemberNotNull(nameof(_header), nameof(_main), nameof(_body), nameof(_side), nameof(_tabs), nameof(_top), nameof(_search), nameof(_chips))]
         private void BuildUi()
         {
-            _header = new Header(() => SetLoaded(!(Overlay?.Loaded ?? false)), () => Go("creator"), OpenSearch);
-            _main = new Panel { Dock = DockStyle.Fill, BackColor = Theme.Bg };
-            _body = new Panel { Dock = DockStyle.Fill, BackColor = Theme.Bg };
+            _header = new Header();
+            _main = new Surface();
+            _body = new Surface { Dock = DockStyle.Fill };
             _side = new SideNav();
             _tabs = new TabBar();
-            _footer = new Footer();
-            // The preset chips (the owner, 2026-12-19: "trazer pra cima os presets de overlay pra facilitar a troca quando
-            // for fazer pelo app e não pelos atalhos"): docked at the top like the header, and added before it, so they
-            // sit under it (docked controls stack in the reverse of the order added).
-            _chips = new PresetChips(this);
+            // The presets, the edit mode, the search and the overlays' switch, in one bar over the glass (2026-12-22).
+            _chips = new PresetChips(this, OpenSearch, () => SetLoaded(!(Overlay?.Loaded ?? false)));
+            _top = new TopStrip(_chips, () => Open("connection"));
+            Controls.Add(_top);
             _main.Controls.Add(_body);
-            _main.Controls.Add(_footer);
-            _main.Controls.Add(_chips);
             _main.Controls.Add(_header);
             _main.Controls.Add(_tabs);
             _tabs.BringToFront();
@@ -332,11 +333,8 @@ namespace ForzaPaddock.App
             var connection = AddSection("connection", Theme.Glyph.Plug, T.Get("nav.connection"));
             AddTab(connection, "connection", Theme.Glyph.Plug, T.Get("nav.connection"), new ConnectionPage(this));
             var pad = AddSection("pad", Theme.Glyph.Game, T.Get("nav.pad"));
-            // The tab's key differs from the part's ("pad"): Go takes a part's key as the part, so a tab with
-            // the same key opened the part's last tab instead (the owner, 2026-12-12: after Xbox, DualSense
-            // could not be chosen again).
-            AddTab(pad, "dualsense", Theme.Glyph.Game, T.Get("tab.dualsense"), new PadPage(this, Controller, SaveFeel));
-            AddTab(pad, "xbox", Theme.Glyph.Game, T.Get("tab.xbox"), new XboxPage(this, Xbox, Tablet, Settings, SaveFeel));
+            // One page for both controllers since 2026-12-23 (ADR-0043).
+            AddTab(pad, "feel", Theme.Glyph.Game, T.Get("page.feel"), new FeelPage(this, Xbox, Tablet, Controller, Settings, SaveFeel));
             // Backing the project (the owner, 2026-12-12): who makes the app, his contacts and the donation
             // pages, one page; the header's heart button opens it too.
             var creator = AddSection("creator", Theme.Glyph.Heart, T.Get("nav.creator"));
@@ -350,8 +348,8 @@ namespace ForzaPaddock.App
             AddTab(settings, "language", Theme.Glyph.Globe, T.Get("tab.language"), new LanguagePage(this));
             AddTab(settings, "support", Theme.Glyph.Repair, T.Get("tab.support"), new SupportPage(this));
             AddTab(settings, "about", Theme.Glyph.Info, T.Get("tab.about"), new AboutPage());
-            _side.Chosen += Go;
-            _tabs.Chosen += Go;
+            _side.Chosen += Open;
+            _tabs.Chosen += Open;
             _side.Names = Look.menuNames;
         }
 
@@ -403,13 +401,14 @@ namespace ForzaPaddock.App
                 BuildUi();
                 foreach (var s in _sections)
                     if (lasts.TryGetValue(s.Key, out var last)) s.Last = last;
-                MinimumSize = new Size(Theme.S(760), Theme.S(620));
+                MinimumSize = SmallestWindow;
                 ResumeLayout(true);
                 Go(_pages.ContainsKey(tab) ? tab : "home");
                 if (scroll > 0 && _page != null) _page.AutoScrollPosition = new Point(0, (int)Math.Round(scroll * scrollScale));
             }
             finally
             {
+                WarmLater();
                 _rebuilding = false;
             }
         }
@@ -541,29 +540,56 @@ namespace ForzaPaddock.App
             _body.Controls.Add(page);
         }
 
-        /// <summary>Shows a part of the app (its last tab) or a tab.</summary>
+        /// <summary>
+        /// The page of a tab, or a part of the app at the tab it was last on. The page is there when this returns (a link, the
+        /// settings search); only the menu moves. The menu and the tabs themselves use <see cref="Open"/>.
+        /// </summary>
         public void Go(string key)
         {
-            var section = _sections.Find(s => s.Key == key);
-            string tab;
+            if (!Find(key, out var section, out var tab, out var page)) return;
+            _opening = null;
+            _turn?.Stop();
+            var moves = Moves;
+            Swap(section, tab, page);
+            AimNeck(jump: !moves);
+            if (moves) StartMoving();
+            else _side.Invalidate();
+        }
+
+        private bool Find(string key, out Section section, out string tab, out Page page)
+        {
+            section = _sections.Find(s => s.Key == key)!;
+            page = null!;
+            tab = key;
             if (section != null) tab = section.Last.Length > 0 ? section.Last : section.Tabs[0].key;
-            else if (_sectionOf.TryGetValue(key, out section)) tab = key;
-            else return;
-            if (!_pages.TryGetValue(tab, out var page)) return;
+            else if (!_sectionOf.TryGetValue(key, out section)) return false;
+            return _pages.TryGetValue(tab, out page);
+        }
+
+        /// <summary>One page in the place of another, with the menu, the tabs and the header.</summary>
+        private void Swap(Section section, string tab, Page page)
+        {
+            Lap("before");
             if (_page != null && _page != page) _page.Visible = false;
             _page = page;
             _pageStale = false;
             section.Last = tab;
             page.Visible = true;
+            Lap("shown");
             _side.Select(section.Key);
             _tabs.SetItems(section.Tabs, tab);
             _tabs.Visible = section.Tabs.Count > 1;
             // One page alone has no tabs: its name is enough.
             _header.Set(section.Tabs.Count > 1 ? section.Label : "", page.Title);
+            _chips.PowerShown = !(page is HomePage);
+            Lap("bars");
             page.Entered();
+            Lap("entered");
             page.PerformLayout();
+            Lap("layout");
             LayoutTabs();
             Tick();
+            Lap("tick");
         }
 
         /// <summary>Every tab with its part's name, for the settings search (<see cref="SettingsSearch"/>).</summary>
@@ -578,7 +604,7 @@ namespace ForzaPaddock.App
         private void OpenSearch()
         {
             if (_rebuilding || IsDisposed) return;
-            _search.Open(_chips.Bottom);
+            _search.Open(0);
         }
 
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
@@ -601,16 +627,18 @@ namespace ForzaPaddock.App
         public void ApplyLook()
         {
             Look.Clean();
-            Color page = Theme.Bg, accent = Theme.Accent, accentText = Theme.AccentText;
+            var before = Theme.Given();
             var rebuild = Theme.Apply(Look, starting: false);
-            if (page != Theme.Bg || accent != Theme.Accent)
+            if (!before.SequenceEqual(Theme.Given()))
             {
                 SuspendLayout();
-                rebuild |= !Theme.Recolour(this, page, accent, accentText);
+                rebuild |= !Theme.Recolour(this, before);
                 ResumeLayout(false);
                 if (IsHandleCreated) Theme.DarkTitleBar(this);
             }
             _side.Names = Look.menuNames;
+            // Another ground, accent or glow is another picture of the glass.
+            PerformLayout();
             _tabs.Reshape();
             LookChanged?.Invoke();
             PerformLayout();
@@ -648,15 +676,20 @@ namespace ForzaPaddock.App
             return name ?? "";
         }
 
+        private bool? _loadedShown;
+
         private void Tick()
         {
             var f = Live();
-            _header.Loaded = Overlay.Loaded;
-            if (Hub.Error != null) _header.Status.Set(T.Get("status.busyShort"), Theme.Bad);
-            else if (Hub.DemoOn) _header.Status.Set(T.Get("status.demoShort"), Theme.Accent);
-            else if (f.Fresh) _header.Status.Set(f.Driving ? T.Format("status.receivingShort", f.PacketsPerSecond) : T.Get("status.menuShort"), Theme.Accent);
-            else _header.Status.Set(T.Format("status.waitingShort", Settings.ListenPort), Theme.Faint);
-            _footer.Status = Overlay.Loaded ? T.Format("footer.loaded", Current.Name) : T.Get("footer.unloaded");
+            if (_loadedShown != Overlay.Loaded)
+            {
+                _loadedShown = Overlay.Loaded;
+                _chips.Refresh();
+            }
+            if (Hub.Error != null) _top.Set(T.Get("status.busyShort"), Theme.Bad);
+            else if (Hub.DemoOn) _top.Set(T.Get("status.demoShort"), Theme.Accent);
+            else if (f.Fresh) _top.Set(f.Driving ? T.Format("status.receivingShort", f.PacketsPerSecond) : T.Get("status.menuShort"), Theme.Ok);
+            else _top.Set(T.Format("status.waitingShort", Settings.ListenPort), Theme.Warn);
             if (!IsPreview) Updates.RefreshIfOld();
             // A beta whose term ends while it is open (2026-12-21): it says so and closes; nothing keeps running.
             if (!IsPreview && !_betaOver && Updates.Term.Is == Core.BetaTerm.State.Over)
@@ -670,7 +703,8 @@ namespace ForzaPaddock.App
                 }));
             }
             var newer = Updates.Newer;
-            _footer.NewVersion = newer == null ? "" : T.Format("footer.update", newer);
+            _top.More = newer == null ? "" : T.Format("footer.update", newer);
+            if (!IsPreview && !Hub.DemoOn && f.Fresh && f.Packet != null && f.Packet.HasCar && f.Packet.SpeedKmh >= 5f) Garage.Follow(f.Packet);
             Controller.Tick();
             Xbox.Tick(Game.InFront);
             Tablet.Tick();
@@ -703,7 +737,7 @@ namespace ForzaPaddock.App
             if (!IsPreview && Theme.SetDpi(WindowDpi()))
             {
                 RebuildUi(Theme.K / before);
-                ClientSize = new Size(Theme.S(1080), Theme.S(760));
+                ClientSize = FirstSize;
                 CenterToScreen();
             }
             Theme.DarkTitleBar(this);
@@ -892,7 +926,7 @@ namespace ForzaPaddock.App
             _tabs.FitTo(room - Theme.S(24));
             var width = _tabs.PreferredWidth;
             var height = _tabs.PreferredHeight;
-            _tabs.SetBounds((room - width) / 2, _main.ClientSize.Height - _footer.Height - height - Theme.S(8), width, height);
+            _tabs.SetBounds((room - width) / 2, _main.ClientSize.Height - height - Theme.S(12), width, height);
         }
 
         protected override void SetVisibleCore(bool value)
@@ -933,6 +967,8 @@ namespace ForzaPaddock.App
         {
             _timer.Dispose();
             _rebuildTimer.Dispose();
+            _warmTimer.Dispose();
+            Glass.Leave(this);
             if (_hotkeyOn) Hotkey.Unregister(Handle, RecordHotkeyId);
             if (_editHotkeyOn) Hotkey.Unregister(Handle, EditHotkeyId);
 #if OWNER
@@ -1456,6 +1492,7 @@ namespace ForzaPaddock.App
         /// <summary>The route's name, the "custom" mark and the player's name for the track, on each lap.</summary>
         public void NameLaps(List<LapInfo> laps)
         {
+            foreach (var lap in laps) lap.tune = Garage.TuneName(lap.TuneId);
             Routes.Name(laps, Settings.TrackNames ?? new List<TrackName>());
             // Laps not worked out yet: in the background, then the lists show their names. The pictures of
             // --preview only on a copy of the laps.
@@ -1907,7 +1944,10 @@ namespace ForzaPaddock.App
         {
             using (var shot = new Bitmap(ClientSize.Width, ClientSize.Height))
             {
+                using (var g = Graphics.FromImage(shot)) CardGround.Paint(g, this);
                 _side.DrawToBitmap(shot, _side.Bounds);
+                _top.DrawToBitmap(shot, _top.Bounds);
+                _chips.DrawToBitmap(shot, new Rectangle(_top.Left + _chips.Left, _top.Top + _chips.Top, _chips.Width, _chips.Height));
                 // The right side part by part, back to front: drawn whole, the tabs would end up under the page.
                 for (var i = _main.Controls.Count - 1; i >= 0; i--)
                 {
@@ -1957,224 +1997,47 @@ namespace ForzaPaddock.App
         {
             private string _eyebrow = "";
             private string _title = "";
-            private bool _loaded;
-            private readonly string _supportLabel = T.Get("nav.creator");
-            /// <summary>"Back the project" with its name, and with its heart only.</summary>
-            private readonly int _supportWide;
-            private readonly int _supportIcon;
-            private bool _supportShown = true;
-            /// <summary>Where the title's room ends, to draw the title again when it moves.</summary>
-            private int _roomRight = -1;
 
-            public Header(Action toggle, Action support, Action search)
+            public Header()
             {
                 Dock = DockStyle.Top;
-                Load = new PillButton(T.Get("button.overlaysOn"), PillKind.Primary, Theme.Glyph.Play, (s, e) => toggle());
-                // "Apoie o projeto" (the owner, 2026-12-12: "um botão pra isso, levar para doações (apoie o projeto,
-                // em vez de apoie o criador)"): it opens the part of the menu with the same name. In a narrow
-                // window only its heart, with the name on hover.
-                Support = new PillButton(_supportLabel, PillKind.Ghost, Theme.Glyph.Heart, (s, e) => support()) { AccessibleName = _supportLabel };
-                _supportWide = Support.PreferredWidth;
-                _supportIcon = Theme.S(40) + Theme.ButtonShadow;
-                Support.MouseEnter += (s, e) =>
-                {
-                    if (Support.Text.Length == 0) HelpTip.Show(Support, Support.ClientRectangle, _supportLabel);
-                };
-                Support.MouseLeave += (s, e) => HelpTip.Hide(Support);
-                Support.MouseDown += (s, e) => HelpTip.Hide(Support);
-                // The settings search (A6, 2026-12-18): a magnifier alone, left of the heart, its name on hover.
-                var searchLabel = T.Get("search.button");
-                Search = new PillButton("", PillKind.Ghost, Theme.Glyph.Search, (s, e) => search()) { AccessibleName = searchLabel };
-                Search.MouseEnter += (s, e) => HelpTip.Show(Search, Search.ClientRectangle, searchLabel);
-                Search.MouseLeave += (s, e) => HelpTip.Hide(Search);
-                Search.MouseDown += (s, e) => HelpTip.Hide(Search);
-                Controls.Add(Search);
-                Controls.Add(Support);
-                Controls.Add(Status);
-                Controls.Add(Load);
-                Height = Theme.S(76);
-            }
-
-            public StatusPill Status { get; } = new StatusPill();
-
-            public PillButton Load { get; }
-
-            public PillButton Support { get; }
-
-            /// <summary>The magnifier that opens the settings search; always shown, a square button like the heart alone.</summary>
-            public PillButton Search { get; }
-
-            public bool Loaded
-            {
-                get => _loaded;
-                set
-                {
-                    if (_loaded == value && Load.Text.Length > 0) return;
-                    _loaded = value;
-                    Load.Set(value ? T.Get("button.overlaysOff") : T.Get("button.overlaysOn"), value ? PillKind.Secondary : PillKind.Primary, value ? Theme.Glyph.Stop : Theme.Glyph.Play);
-                    PerformLayout();
-                }
+                Height = Theme.S(62);
+                AccessibleRole = AccessibleRole.StaticText;
             }
 
             public void Set(string eyebrow, string title)
             {
+                if (_eyebrow == eyebrow && _title == title) return;
                 _eyebrow = eyebrow;
                 _title = title;
+                AccessibleName = title;
                 Invalidate();
             }
-
-            protected override void OnLayout(LayoutEventArgs levent)
-            {
-                var right = Width - Theme.S(24);
-                var bw = Load.PreferredWidth;
-                var bh = Load.HeightFor(bw);
-                Load.SetBounds(right - bw + Theme.ButtonShadow, (Height - bh) / 2 + Theme.ButtonShadow / 2, bw, bh);
-                // What the app receives gives in before the title does: its words are drawn closer, then smaller.
-                var sw = Math.Max(Status.TightestWidth, Math.Min(Math.Min(Theme.S(340), Status.PreferredWidth), right - bw - Theme.S(12) - _supportIcon - Theme.S(48) - Theme.S(170)));
-                Status.SetBounds(right - bw - Theme.S(12) - sw, (Height - Theme.S(30)) / 2, sw, Theme.S(30));
-
-                // "Back the project", left of the pill: with its name while the title keeps room for the longest
-                // page names, its heart alone while it keeps room for most, and none in the narrowest window
-                // with the menu's names on (the menu's own entry is right there). Decided on the pill's longest
-                // usual text, so the button does not change each time the pill does (a pause, back to the race).
-                // The magnifier (a square button, like the heart alone) always stays: its room is taken off first.
-                var steady = right - bw - Theme.S(12) - Math.Max(sw, Theme.S(220)) - Theme.S(12) - _supportIcon;
-                var wide = steady - Theme.S(12) - _supportWide - Theme.S(36) >= Theme.S(200);
-                _supportShown = wide || steady - Theme.S(12) - _supportIcon - Theme.S(36) >= Theme.S(96);
-                var text = wide ? _supportLabel : "";
-                if (Support.Text != text)
-                {
-                    // Not PillButton.Set, which would lay the header out again from inside its layout.
-                    Support.Text = text;
-                    Support.Invalidate();
-                }
-                Support.Visible = _supportShown;
-                if (!_supportShown || wide) HelpTip.Hide(Support);
-                var supportWidth = wide ? _supportWide : _supportIcon;
-                var supportHeight = Support.HeightFor(supportWidth);
-                Support.SetBounds(Status.Left - Theme.S(12) - supportWidth, (Height - supportHeight) / 2 + Theme.ButtonShadow / 2, supportWidth, supportHeight);
-                var searchHeight = Search.HeightFor(_supportIcon);
-                Search.SetBounds((_supportShown ? Support.Left : Status.Left) - Theme.S(12) - _supportIcon, (Height - searchHeight) / 2 + Theme.ButtonShadow / 2, _supportIcon, searchHeight);
-                var roomRight = Search.Left;
-                if (roomRight == _roomRight) return;
-                _roomRight = roomRight;
-                Invalidate();
-            }
-
-            /// <summary>What follows the app's name: the collaborators' copy says so, the others "APP · BETA" while it is one.</summary>
-            private static string Badge => Edition.Collaborator ? T.Get("edition.collab").ToUpper(T.Culture)
-                : T.Get(Application.ProductVersion.IndexOf("beta", StringComparison.OrdinalIgnoreCase) >= 0 ? "window.badge.beta" : "window.badge");
 
             protected override void OnPaint(PaintEventArgs e)
             {
                 var g = e.Graphics;
                 Theme.Smooth(g);
-                // The title stops before the magnifier (which sits before the heart, or before the pill when the heart is away).
-                var room = new Rectangle(Theme.S(24), 0, Math.Max(0, Search.Left - Theme.S(36)), Height);
-                const TextFormatFlags flags = TextFormatFlags.NoPadding | TextFormatFlags.EndEllipsis | TextFormatFlags.SingleLine;
-                var titleFont = Theme.Display(21f);
-                // With the largest texts the title gives in a little, so both lines keep to the header.
-                var tall = titleFont.GetHeight(g);
-                if (tall > Theme.S(37)) titleFont = Theme.Display(21f * Theme.S(37) / tall);
-                var middle = Height / 2;
-                // The name, then the badge while there is room for both.
-                var brand = new Rectangle(room.Left, middle - Theme.S(23), room.Width, Theme.S(18));
-                const TextFormatFlags line = TextFormatFlags.SingleLine | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis;
-                var name = T.Get("window.brand");
-                var brandFont = Theme.Mono(9f);
-                var spacing = Track.WidthOf(name, brandFont, Track.Wide) <= room.Width ? Track.Wide : 0;
-                var brandWidth = Track.WidthOf(name, brandFont, spacing);
-                Track.Draw(g, name, brandFont, brand, Theme.Ink, spacing, line);
-                var badge = Badge;
-                var gap = Theme.S(14);
-                if (brandWidth + gap + Track.WidthOf(badge, Theme.Eyebrow, Track.Normal) <= room.Width)
-                    Track.Draw(g, badge, Theme.Eyebrow, new Rectangle(brand.Left + brandWidth + gap, brand.Top, room.Width, brand.Height), Theme.PageAccent, Track.Normal, line);
-                // "Overlays / Layout", or the page alone when there is no room for the part (the menu shows which it is).
-                // Tall enough for the descenders ("p", "g") of the condensed display font.
-                var title = new Rectangle(room.Left, middle - Theme.S(5), room.Width, Theme.S(42));
+                var room = new Rectangle(Theme.S(24), 0, Math.Max(0, Width - Theme.S(48)), Height);
+                const TextFormatFlags flags = TextFormatFlags.NoPadding | TextFormatFlags.EndEllipsis | TextFormatFlags.SingleLine | TextFormatFlags.VerticalCenter;
+                var font = Theme.Display(23f);
+                // With the largest texts the title gives in a little, so it keeps to its line.
+                var tall = font.GetHeight(g);
+                if (tall > Theme.S(42)) font = Theme.Display(23f * Theme.S(42) / tall);
+                var title = new Rectangle(room.Left, Theme.S(6), room.Width, room.Height - Theme.S(6));
                 if (_eyebrow.Length > 0)
                 {
+                    // "Overlays / Layout", or the page alone when there is no room for the part (the menu shows which it is).
                     var part = _eyebrow + " / ";
-                    var partWidth = TextRenderer.MeasureText(g, part, titleFont, Size.Empty, TextFormatFlags.NoPadding).Width;
-                    if (partWidth + TextRenderer.MeasureText(g, _title, titleFont, Size.Empty, TextFormatFlags.NoPadding).Width <= room.Width)
+                    var partWidth = TextRenderer.MeasureText(g, part, font, Size.Empty, TextFormatFlags.NoPadding).Width;
+                    if (partWidth + TextRenderer.MeasureText(g, _title, font, Size.Empty, TextFormatFlags.NoPadding).Width <= room.Width)
                     {
-                        TextRenderer.DrawText(g, part, titleFont, title, Theme.InkMuted, flags);
+                        TextRenderer.DrawText(g, part, font, title, Theme.InkMuted, flags);
                         title.X += partWidth;
                         title.Width -= partWidth;
                     }
                 }
-                TextRenderer.DrawText(g, _title, titleFont, title, Theme.Ink, flags);
-                using (var p = new Pen(Theme.PageLine)) g.DrawLine(p, 0, Height - 1, Width, Height - 1);
-            }
-        }
-
-        /// <summary>
-        /// The small print at the bottom, the demo's line (2026-12-19) with what it always told: the version, where the data goes
-        /// and a newer version at the left; whether the boxes are on, and that this is a fan project, at the right. What does not
-        /// fit goes first from the general (the game's name, the fan note, which About has too).
-        /// </summary>
-        private sealed class Footer : Surface
-        {
-            private string _right = "";
-            private string _update = "";
-
-            public Footer()
-            {
-                Dock = DockStyle.Bottom;
-                Height = Theme.S(30);
-            }
-
-            public string Status
-            {
-                get => _right;
-                set
-                {
-                    if (_right == value) return;
-                    _right = value;
-                    Invalidate();
-                }
-            }
-
-            /// <summary>"new version: 0.1.1-beta.3" after this copy's version, or empty.</summary>
-            public string NewVersion
-            {
-                get => _update;
-                set
-                {
-                    if (_update == value) return;
-                    _update = value;
-                    Invalidate();
-                }
-            }
-
-            protected override void OnPaint(PaintEventArgs e)
-            {
-                var g = e.Graphics;
-                using (var p = new Pen(Theme.PageLine)) g.DrawLine(p, 0, 0, Width, 0);
-                const TextFormatFlags flags = TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis;
-                const string dot = " · ";
-                var font = Theme.Mono(7.5f);
-                int Wide(string s) => Track.WidthOf(s, font, Track.Normal);
-                var version = Application.ProductVersion.ToUpper(T.Culture);
-                var data = T.Get(Edition.Collaborator ? "footer.local.collab" : "footer.local").ToUpper(T.Culture);
-                var status = _right.ToUpper(T.Culture);
-                var update = _update.Length > 0 ? dot + _update.ToUpper(T.Culture) : "";
-                var lefts = new[] { version + dot + T.Get("window.footer.game") + dot + data, version + dot + data, version };
-                var rights = new[] { status + (status.Length > 0 ? dot : "") + T.Get("window.footer.fan"), status };
-                var room = Width - Theme.S(48) - Theme.S(24) - (update.Length > 0 ? Wide(update) : 0);
-                // The longest pair that fits: the fan note goes first, then the game's name, then where the data goes.
-                string left = lefts[2], right = rights[1];
-                foreach (var (l, r) in new[] { (lefts[0], rights[0]), (lefts[1], rights[0]), (lefts[0], rights[1]), (lefts[1], rights[1]) })
-                    if (Wide(l) + Wide(r) <= room)
-                    {
-                        left = l;
-                        right = r;
-                        break;
-                    }
-                var area = new Rectangle(Theme.S(24), 1, Width - Theme.S(48), Height - 1);
-                Track.Draw(g, left, font, area, Theme.InkMuted, Track.Normal, flags);
-                if (update.Length > 0) Track.Draw(g, update, font, new Rectangle(area.Left + Wide(left), area.Top, area.Width, area.Height), Theme.PageAccent, Track.Normal, flags);
-                Track.Draw(g, right, font, area, Theme.InkMuted, Track.Normal, flags | TextFormatFlags.Right);
+                TextRenderer.DrawText(g, _title, font, title, Theme.Ink, flags);
             }
         }
     }

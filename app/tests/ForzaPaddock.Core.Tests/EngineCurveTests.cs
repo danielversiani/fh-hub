@@ -349,4 +349,63 @@ public class EngineCurveTests
         r.Rpm = 6640f;
         Assert.Equal(10, SpeedoMath.ShiftLightsOn(r, 0.5f, 10));
     }
+
+    // ---- One curve per tune (ADR-0042; the owner, 2026-12-20) ------------------------------------------------------------
+
+    private static string Build(int pi = 800) => EngineCurve.KeyOf(Pull(3000f, 1, LowDown, pi: pi));
+
+    [Fact]
+    public void TwoTunesWithTheSamePiHaveACurveEach()
+    {
+        var tracker = new SpeedoTracker();
+        tracker.Engines.SetTune(Build(), "aaaaaaaa");
+        var now = Drive(tracker, LowDown);
+        var low = tracker.Engines.Current!.PeakPowerRpm;
+        tracker.Engines.SetTune(Build(), "bbbbbbbb");
+        now = Drive(tracker, Peaky, now);
+        var peaky = tracker.Engines.Current!;
+        Assert.Equal("bbbbbbbb", peaky.Tune);
+        Assert.Null(peaky.StandsInAt);
+        Assert.True(peaky.PeakPowerRpm > low + 1500f, $"{peaky.PeakPowerRpm} {low}");
+        // Back to the first: its own again, at once.
+        tracker.Engines.SetTune(Build(), "aaaaaaaa");
+        tracker.Update(Pull(3000f, 2, LowDown), now + 16);
+        Assert.Equal(low, tracker.Engines.Current!.PeakPowerRpm);
+    }
+
+    [Fact]
+    public void WhileATuneIsNewTheSameEnginesCurveStandsIn()
+    {
+        var tracker = new SpeedoTracker();
+        tracker.Engines.SetTune(Build(), "aaaaaaaa");
+        var now = Drive(tracker, LowDown);
+        var known = tracker.Engines.Current!.PeakPowerRpm;
+        tracker.Engines.SetTune(Build(780), "bbbbbbbb");
+        for (var rpm = 3000f; rpm < 4000f; rpm += 10f) tracker.Update(Pull(rpm, 2, LowDown, pi: 780), now += 16);
+        var standIn = tracker.Engines.Current!;
+        Assert.InRange(standIn.StandsInAt!.Value, 0f, 0.99f);
+        Assert.Equal(known, standIn.PeakPowerRpm);
+        Assert.Equal(Build(780) + "#bbbbbbbb", standIn.Key);
+        // The other tune's gears are not taken for this one's.
+        Assert.False(standIn.KnowsGear(4));
+        Drive(tracker, LowDown, now, pi: 780);
+        Assert.Null(tracker.Engines.Current!.StandsInAt);
+    }
+
+    [Fact]
+    public void AMixedCurveIsLearnedAgainWhenTheEngineGivesClearlyLess()
+    {
+        // Tunes the app could not tell apart: the kept curve has the stronger one's power.
+        var tracker = new SpeedoTracker();
+        var now = Drive(tracker, rpm => LowDown(rpm) * 1.25f);
+        var strong = tracker.Engines.Current!.PeakPower;
+        for (var i = 0; i < 80; i++) tracker.Update(new Packet(), now += 16);
+        now = Drive(tracker, LowDown, now);
+        Assert.InRange(tracker.Engines.Current!.PeakPower, strong / 1.25f * 0.97f, strong / 1.25f * 1.03f);
+        // The same engine again after a menu: nothing starts over.
+        for (var i = 0; i < 80; i++) tracker.Update(new Packet(), now += 16);
+        var kept = tracker.Engines.Current;
+        Drive(tracker, LowDown, now);
+        Assert.Same(kept, tracker.Engines.Current);
+    }
 }

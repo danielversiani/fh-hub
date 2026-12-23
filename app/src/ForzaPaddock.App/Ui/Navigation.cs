@@ -8,9 +8,9 @@ namespace ForzaPaddock.App.Ui
     /// <summary>
     /// The main menu on the left (the owner, 2026-12-03): the site's logo, then one icon per part of the
     /// app, with Settings at the bottom. The name shows on hover; when the player asks for the names (Settings ›
-    /// Appearance) the menu becomes the demo's numbered list ("02 OVERLAYS", 2026-12-19). The chosen part is lit by the
-    /// accent and a dot. It sits on the page, so on the sand it is written in dark ink. Tab reaches it, the arrows move along
-    /// it and Enter opens.
+    /// Appearance) the menu becomes the demo's numbered list ("02 OVERLAYS", 2026-12-19). Since 2026-12-22 it is a rail of
+    /// glass (<see cref="Glass"/>): the chosen part sits on a dark block lit from below, where the neck to the page opens, and
+    /// both slide to the next one (MainForm.Glass.cs moves them). Tab reaches it, the arrows move along it and Enter opens.
     /// </summary>
     internal sealed class SideNav : Control
     {
@@ -23,8 +23,7 @@ namespace ForzaPaddock.App.Ui
         {
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw | ControlStyles.Selectable, true);
             AccessibleRole = AccessibleRole.PageTabList;
-            Dock = DockStyle.Left;
-            Width = PreferredWidth;
+            BackColor = Theme.Bg;
             Cursor = Cursors.Hand;
         }
 
@@ -40,14 +39,28 @@ namespace ForzaPaddock.App.Ui
             {
                 if (_names == value) return;
                 _names = value;
-                Width = PreferredWidth;
+                Parent?.PerformLayout();
                 Invalidate();
             }
         }
 
         private bool _names;
 
-        public int PreferredWidth => Theme.S(_names ? 184 : 72);
+        /// <summary>The rail of glass; the control also has the window's margin at its left and the gap the neck crosses.</summary>
+        public int RailWidth => Theme.S(_names ? 176 : 64);
+
+        /// <summary>The middle of the lit block, which slides from part to part.</summary>
+        public float KeyMiddle { get; set; }
+
+        /// <summary>Where a part's button is, in the window.</summary>
+        public Rectangle KeyOf(string key)
+        {
+            var i = _items.FindIndex(item => item.key == key);
+            if (i < 0) return Rectangle.Empty;
+            var r = ItemRect(i);
+            r.Offset(Left, Top);
+            return r;
+        }
 
         public void Add(string key, string glyph, string label, bool bottom = false)
         {
@@ -65,18 +78,19 @@ namespace ForzaPaddock.App.Ui
 
         private Rectangle ItemRect(int i)
         {
-            var w = _names ? Width - Theme.S(24) : ItemSize;
-            var x = (Width - w) / 2;
+            var pad = Theme.S(8);
+            var w = RailWidth - pad * 2;
+            var x = Glass.Margin + pad;
+            var step = ItemSize + Theme.S(6);
             if (_items[i].bottom)
             {
                 var fromEnd = 0;
                 for (var j = _items.Count - 1; j > i; j--) if (_items[j].bottom) fromEnd++;
-                return new Rectangle(x, Height - Theme.S(16) - (fromEnd + 1) * (ItemSize + Theme.S(6)) + Theme.S(6), w, ItemSize);
+                return new Rectangle(x, Height - Glass.Margin - Theme.S(9) - fromEnd * step - ItemSize, w, ItemSize);
             }
-            var top = Theme.S(16) + Theme.S(36) + Theme.S(22);
             var n = 0;
             for (var j = 0; j < i; j++) if (!_items[j].bottom) n++;
-            return new Rectangle(x, top + n * (ItemSize + Theme.S(6)), w, ItemSize);
+            return new Rectangle(x, Theme.S(62) + n * step, w, ItemSize);
         }
 
         protected override void OnMouseMove(MouseEventArgs e)
@@ -153,39 +167,39 @@ namespace ForzaPaddock.App.Ui
         {
             var g = e.Graphics;
             Theme.Smooth(g);
-            CardGround.Flat(g, ClientRectangle, Theme.Bg);
-            using (var p = new Pen(Theme.PageLine)) g.DrawLine(p, Width - 1, 0, Width - 1, Height);
+            CardGround.Paint(g, this);
 
             // The site's logo, with the name when the menu is wide.
-            var logo = new RectangleF(_names ? Theme.S(24) : (Width - Theme.S(36)) / 2f, Theme.S(16), Theme.S(36), Theme.S(36));
+            var logo = new RectangleF(Glass.Margin + Theme.S(14), Theme.S(14), Theme.S(36), Theme.S(36));
             Theme.Logo(g, logo);
             if (_names)
-                Track.Fit(g, "PADDOCK", new Rectangle((int)logo.Right + Theme.S(12), (int)logo.Top, Width - (int)logo.Right - Theme.S(20), (int)logo.Height), Theme.Ink, TextFormatFlags.Left, 9f);
+                Track.Fit(g, "PADDOCK", new Rectangle((int)logo.Right + Theme.S(12), (int)logo.Top, Glass.Margin + RailWidth - (int)logo.Right - Theme.S(20), (int)logo.Height), Theme.Ink, TextFormatFlags.Left, 9f);
 
+            var chosen = _items.FindIndex(item => item.key == Selected);
+            if (chosen >= 0)
+            {
+                var at = ItemRect(chosen);
+                var middle = KeyMiddle > 0 ? KeyMiddle - Top : at.Top + at.Height / 2f;
+                Glass.Lit(g, new RectangleF(at.Left, middle - at.Height / 2f, at.Width, at.Height), Theme.TabCorner);
+            }
             for (var i = 0; i < _items.Count; i++)
             {
-                var (key, glyph, label, _) = _items[i];
+                var (_, glyph, label, _) = _items[i];
                 var r = ItemRect(i);
-                var on = key == Selected;
-                if (on || i == _hover) Theme.Fill(g, r, Theme.TabCorner, on ? Theme.PageSoft : Theme.Mix(Theme.Bg, Theme.PageSoft, 0.6f));
-                if (Focused && ShowFocusCues && i == _focus) Theme.FocusRing(g, RectangleF.Inflate(r, -1.5f, -1.5f), Theme.TabCorner - 1f, Theme.Bg);
-                var ink = on || i == _hover ? Theme.Ink : Theme.InkMuted;
-                var lit = on ? Theme.PageAccent : ink;
-                var d = Theme.Sf(_names ? 7 : 5);
-                if (_names)
+                var on = i == chosen;
+                if (!on && i == _hover) Theme.Fill(g, r, Theme.TabCorner, Color.FromArgb(Theme.LightGround ? 26 : 20, Theme.LightGround ? Color.Black : Color.White));
+                if (Focused && ShowFocusCues && i == _focus) Theme.FocusRing(g, RectangleF.Inflate(r, -1.5f, -1.5f), Theme.TabCorner - 1f, on ? Theme.KeyTop : Theme.Bg);
+                // The chosen one lies on the dark block, whatever the ground.
+                var ink = on ? Theme.KeyText : i == _hover ? Theme.Ink : Theme.InkMuted;
+                var lit = on ? Theme.KeyAccent : ink;
+                if (!_names)
                 {
-                    // The demo's numbered list; the number takes the accent on the chosen part.
-                    var number = (i + 1).ToString("00", System.Globalization.CultureInfo.InvariantCulture);
-                    Track.Draw(g, number, Theme.Mono(), new Rectangle(r.Left + Theme.S(12), r.Top, Theme.S(40), r.Height), on ? lit : Theme.InkMuted, Track.Normal, TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine);
-                    var x = r.Left + Theme.S(12) + Math.Max(Theme.S(24), Track.WidthOf(number, Theme.Mono(), Track.Normal) + Theme.S(8));
-                    Track.Fit(g, label.ToUpper(T.Culture), new Rectangle(x, r.Top, r.Right - Theme.S(on ? 22 : 4) - x, r.Height), ink, TextFormatFlags.Left);
+                    TextRenderer.DrawText(g, glyph, Theme.Icon(15f), r, lit, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+                    continue;
                 }
-                else TextRenderer.DrawText(g, glyph, Theme.Icon(15f), r, lit, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
-                if (!on) continue;
-                var dot = new PointF(r.Right - Theme.S(_names ? 13 : 6), r.Top + r.Height / 2f);
-                if (!Theme.LightGround) Theme.GlowDot(g, dot, d / 2f, Theme.Accent);
-                if (Theme.LightGround) Theme.Fill(g, new RectangleF(dot.X - d / 2f, dot.Y - d / 2f, d, d), d / 2f, Theme.Ink);
-                else Theme.FillAccent(g, new RectangleF(dot.X - d / 2f, dot.Y - d / 2f, d, d), d / 2f, vertical: true);
+                TextRenderer.DrawText(g, glyph, Theme.Icon(15f), new Rectangle(r.Left + Theme.S(4), r.Top, Theme.S(40), r.Height), lit, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+                var x = r.Left + Theme.S(48);
+                Track.Name(g, label, new Rectangle(x, r.Top, r.Right - Theme.S(6) - x, r.Height), ink, TextFormatFlags.Left);
             }
         }
     }
@@ -193,7 +207,7 @@ namespace ForzaPaddock.App.Ui
     /// <summary>
     /// The tabs of a part of the app, floating at the bottom (the owner, 2026-12-03: "mantendo a cara de
     /// menu de app de celular, com bordas um pouco arredondadas, mas não muito"; round as the cards since
-    /// 2026-12-19). The chosen tab is filled with the accent. Tab reaches the bar, the arrows change tabs.
+    /// 2026-12-19). The chosen tab sits on a dark block lit from below, as in the menu (2026-12-22). Tab reaches the bar, the arrows change tabs.
     /// </summary>
     internal sealed class TabBar : Control
     {
@@ -337,32 +351,34 @@ namespace ForzaPaddock.App.Ui
             var g = e.Graphics;
             Theme.Smooth(g);
             // The region cuts the corners to the pixel; what is left of their edge goes between the page and the black cards.
-            CardGround.Flat(g, ClientRectangle, Theme.LightGround ? Theme.Mix(Theme.Bg, Color.Black, 0.45f) : Theme.Bg);
+            if (!Glass.Slice(g, this, ClientRectangle)) CardGround.Flat(g, ClientRectangle, Theme.LightGround ? Theme.Mix(Theme.Bg, Color.Black, 0.45f) : Theme.Bg);
             var s = ShadowOffset;
             var bar = new RectangleF(0.5f, 0.5f, Width - 1f - s, Height - 1f - s);
             // On the sand the bar is the dark thing already; a shadow would be a light rim over the cards.
             if (s > 0 && !Theme.LightGround) Theme.Fill(g, new RectangleF(bar.Left + s, bar.Top + s, bar.Width, bar.Height), Theme.BarCorner, Theme.Mix(Theme.Bg, Color.Black, 0.45f));
             using (var path = Theme.Round(bar, Theme.BarCorner))
-            using (var b = new System.Drawing.Drawing2D.LinearGradientBrush(new RectangleF(0, -1, Width, Height + 2), Theme.Surface2, Theme.CardFoot, 90f))
+            using (var b = new System.Drawing.Drawing2D.LinearGradientBrush(new RectangleF(0, -1, Width, Height + 2), Theme.Surface2, Theme.BarFoot, 90f))
                 g.FillPath(b, path);
             Theme.Line(g, bar, Theme.BarCorner, Theme.BorderStrong);
-            // The names in the labels' capitals when every one of them fits its tab, else as they were.
-            var font = Theme.Mono(7.5f);
-            var mono = true;
-            foreach (var item in _items) mono &= Track.WidthOf(item.label.ToUpper(T.Culture), font, 0) <= ItemWidth - Theme.S(8);
             for (var i = 0; i < _items.Count; i++)
             {
                 var (key, glyph, label) = _items[i];
                 var r = ItemRect(i);
                 var on = key == Selected;
-                if (on) Theme.FillAccent(g, r, Theme.TabCorner);
+                if (on)
+                {
+                    // The light stays inside the bar.
+                    var clip = g.Clip;
+                    using (var inside = Theme.Round(RectangleF.Inflate(bar, -0.5f, -0.5f), Theme.BarCorner)) g.SetClip(inside, System.Drawing.Drawing2D.CombineMode.Intersect);
+                    Glass.Lit(g, new RectangleF(r.Left, r.Top - Theme.S(1), r.Width, r.Height - Theme.S(4)), Theme.TabCorner);
+                    g.Clip = clip;
+                }
                 else if (i == _hover) Theme.Fill(g, r, Theme.TabCorner, Theme.Raised);
-                if (on && Focused && ShowFocusCues) Theme.Line(g, RectangleF.Inflate(r, -Theme.Sf(3), -Theme.Sf(3)), Theme.TabCorner - Theme.Sf(3), Theme.OnAccent, 2f);
-                var colour = on ? Theme.OnAccent : (i == _hover ? Theme.Text : Theme.Muted);
-                TextRenderer.DrawText(g, glyph, Theme.Icon(13f), new Rectangle(r.Left, r.Top + Theme.S(8), r.Width, Theme.S(22)), colour, TextFormatFlags.HorizontalCenter | TextFormatFlags.NoPadding);
-                var line = new Rectangle(r.Left + Theme.S(2), r.Top + Theme.S(32), r.Width - Theme.S(4), r.Height - Theme.S(32));
-                if (mono) Track.Fit(g, label.ToUpper(T.Culture), line, colour, TextFormatFlags.HorizontalCenter, 7.5f);
-                else TextRenderer.DrawText(g, label, on ? Theme.BodySemibold(8.25f) : Theme.Body(8.25f), line, colour,
+                if (on && Focused && ShowFocusCues) Theme.Line(g, RectangleF.Inflate(r, -Theme.Sf(3), -Theme.Sf(3)), Theme.TabCorner - Theme.Sf(3), Theme.KeyAccent, 2f);
+                var colour = on ? Theme.KeyText : i == _hover ? Theme.Text : Theme.Muted;
+                TextRenderer.DrawText(g, glyph, Theme.Icon(13f), new Rectangle(r.Left, r.Top + Theme.S(6), r.Width, Theme.S(22)), on ? Theme.KeyAccent : colour, TextFormatFlags.HorizontalCenter | TextFormatFlags.NoPadding);
+                var line = new Rectangle(r.Left, r.Top + Theme.S(29), r.Width, r.Height - Theme.S(32));
+                TextRenderer.DrawText(g, label, on ? Theme.BodySemibold(8.25f) : Theme.Body(8.25f), line, colour,
                                            TextFormatFlags.HorizontalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
             }
         }

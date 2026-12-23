@@ -13,7 +13,7 @@ namespace ForzaPaddock.App.Ui
     {
         public CreatorPage() : base(T.Get("nav.creator"))
         {
-            var who = Content.Add(new Card(T.Get("creator.who.eyebrow"), T.Get("creator.who.title")) { Highlight = true });
+            var who = Content.Add(new Card(T.Get("creator.who.eyebrow"), T.Get("creator.who.title")));
             who.Add(new TextBlock(T.Get("creator.who.text"), Theme.Body(9.75f)));
 
             // The owner's own contacts, at his request (Creator.cs).

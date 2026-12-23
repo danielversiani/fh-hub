@@ -460,4 +460,50 @@ public class LiveFeelTests
         var high = Water(240f);
         Assert.InRange(low / high, 0.7, 1.4);
     }
+
+    [Theory]
+    [InlineData(FeelEffect.BrakeLock)]
+    [InlineData(FeelEffect.Wheelspin)]
+    public void WhenToWarnReadsTheShakeAsItComesSetWithoutChangingIt(FeelEffect effect)
+    {
+        var fresh = PadFeel.Default(effect);
+        Assert.Equal(1f, PadWarn.SensOf(effect, fresh));
+        var set = PadFeel.Default(effect);
+        PadWarn.Set(effect, set, 1f);
+        Assert.Equal((fresh.slipStart, fresh.slipStartRear, fresh.slipFull), (set.slipStart, set.slipStartRear, set.slipFull));
+    }
+
+    [Theory]
+    [InlineData(FeelEffect.BrakeLock, 3f)]
+    [InlineData(FeelEffect.Wheelspin, 1.5f)]
+    public void WhenToWarnGoesFromLostToEarlyAndBack(FeelEffect effect, float lost)
+    {
+        Assert.Equal(lost, PadWarn.Line(effect, 0f));
+        Assert.Equal(SlipBand.OnlyWhenLost, PadWarn.Band(effect, 0f));
+        Assert.Equal(SlipBand.BeforeTheLimit, PadWarn.Band(effect, 1f));
+        var before = float.MaxValue;
+        for (var v = 0; v <= 100; v += 5)
+        {
+            var s = PadFeel.Default(effect);
+            var front = s.slipStart;
+            PadWarn.Set(effect, s, v / 100f);
+            Assert.True(s.slipStartRear < before);
+            before = s.slipStartRear;
+            Assert.Equal(v, SlipScale.Rounded(PadWarn.SensOf(effect, s)));
+            // Nothing the file would pull back into range.
+            Assert.InRange(s.slipStartRear, PadFeel.SlipMin, PadFeel.SlipMax);
+            Assert.Equal(effect == FeelEffect.BrakeLock ? s.slipStartRear : front, s.slipStart);
+        }
+    }
+
+    [Fact]
+    public void WhenToWarnHoldsAtTheEndsForNumbersSetByHand()
+    {
+        var s = PadFeel.Default(FeelEffect.BrakeLock);
+        s.slipStart = 4f;
+        s.slipStartRear = 0.05f;
+        Assert.Equal(1f, PadWarn.SensOf(FeelEffect.BrakeLock, s));
+        s.slipStartRear = 4f;
+        Assert.Equal(0f, PadWarn.SensOf(FeelEffect.BrakeLock, s));
+    }
 }

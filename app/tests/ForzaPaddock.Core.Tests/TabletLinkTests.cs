@@ -290,7 +290,7 @@ public class TabletLinkTests
     /// <summary>The engine's rumble on the right grip only: a level that stays on while the throttle is down.</summary>
     private static XboxFeel EngineOnly()
     {
-        var feel = new XboxFeel();
+        var feel = new XboxFeel { live = true };
         foreach (var effect in Enum.GetValues<XboxEffect>()) feel[effect].on = false;
         feel.engine!.on = true;
         feel.engine.strength = 1f;
@@ -438,5 +438,69 @@ public class TabletLinkTests
         clock.Now += 1;
         Assert.Equal(TabletSendKind.Heartbeat, Step(feed)!.Value.kind);
         Assert.True(feed.Running);
+    }
+
+    [Fact]
+    public void The_master_switch_stops_the_tablet_and_the_link_stays()
+    {
+        var clock = new FakeClock();
+        var feed = new TabletFeed(9, clock.Read);
+        feed.Start();
+        Step(feed);
+        var feel = EngineOnly();
+        clock.Now += 16;
+        feed.OnPacket(Driving(), feel, false);
+        Assert.True(Step(feed)!.Value.datagram.RightGrip > 0);
+
+        feel.live = false;
+        clock.Now += 16;
+        Assert.True(feed.OnPacket(Driving(), feel, false));
+        Assert.Equal(TabletSendKind.ZeroNow, Step(feed)!.Value.kind);
+        // The heartbeat goes on, so the tablet still says the PC is connected.
+        for (var i = 0; i < 200; i++)
+        {
+            clock.Now += 16;
+            feed.OnPacket(Driving(), feel, false);
+            var sent = Step(feed);
+            if (sent != null) Assert.Equal(0, sent.Value.datagram.RightGrip);
+        }
+        Assert.True(feed.Running);
+
+        feel.live = true;
+        clock.Now += 16;
+        feed.OnPacket(Driving(), feel, false);
+        Assert.True(Step(feed)!.Value.datagram.RightGrip > 0);
+    }
+
+    [Fact]
+    public void An_effect_is_tried_on_the_tablet_with_the_master_switch_off()
+    {
+        var clock = new FakeClock();
+        var feed = new TabletFeed(9, clock.Read);
+        var feel = new XboxFeel();
+        Assert.False(feel.live);
+        Func<long, XboxMotors> spin = t => LiveXbox.Sample(XboxEffect.Oversteer, feel, 0f, t);
+        Assert.False(feed.Play(spin, 2000));
+        feed.Start();
+        Step(feed);
+
+        Assert.True(feed.Play(spin, 2000));
+        Assert.True(feed.Testing);
+        var first = Step(feed)!.Value;
+        Assert.Equal(TabletSendKind.Levels, first.kind);
+        Assert.True(first.datagram.LeftGrip > 0);
+        Assert.Equal(0, first.datagram.RightGrip);
+        // The taps come and go as the effect plays: more than one level, silences between, then it ends by itself.
+        var levels = new HashSet<byte>();
+        for (var i = 0; i < 1000 && feed.Testing; i++)
+        {
+            clock.Now = Math.Max(clock.Now + 1, Math.Min(feed.NextDue, clock.Now + 10));
+            var sent = Step(feed);
+            if (sent != null) levels.Add(sent.Value.datagram.LeftGrip);
+        }
+        Assert.False(feed.Testing);
+        Assert.Contains((byte)0, levels);
+        Assert.True(levels.Count > 2);
+        Assert.Equal(0, feed.Sent.LeftMotor);
     }
 }

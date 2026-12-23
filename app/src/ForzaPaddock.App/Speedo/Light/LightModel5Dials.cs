@@ -287,7 +287,7 @@ namespace ForzaPaddock.App.Speedo.Light
                 {
                     // Without a lap to compare: the scale with "–", never another value (the owner, 2026-12-21).
                     d.Scale = Scale(Seconds, 1, .5, 5);
-                    var tag = Kit.RefTag(t.DeltaRef);
+                    var tag = Kit.RefTag(t);
                     var text = Kit.Gap(t.Delta, o);
                     if (t.Delta is double delta && !Kit.GapIsZero(delta, o))
                     {

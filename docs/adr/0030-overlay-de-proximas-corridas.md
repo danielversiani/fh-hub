@@ -144,3 +144,12 @@ Feito no mesmo dia, ainda sem teste no jogo. O que o código decidiu além do te
   - **o registro da caixa** (`races-<data>.txt`) ganha uma linha com os carros sugeridos: o número, o id do carro do site e a origem da ligação.
 
   O nome certo vem da lista de carros, no [ADR-0025](0025-app-de-overlays-no-jogo.md) na mesma data. Conferido com testes novos; falta ver no jogo.
+- **2026-12-19, o desenho da pista, a estação, o clima e o horário** (pedido do dono: *"o de próximas corridas tem que ter opção de ver o desenho da pista, e aproveitar pra adicionar aqui através da leitura da tela qual o estado da pista (inverno, primavera, verão. Se vai ter chuva, neblina, etc... o jogo usa icones pra essas coisas)"*):
+  - **de onde vem:** da linha de palavras que a inscrição mostra sob cada rota ("Summer / Late Afternoon / Clear"), lida numa faixa estreita logo abaixo dos km daquela rota, para não cair na corrida errada quando uma linha se perde. Os ícones do jogo não são lidos nem copiados: os do app são desenhos próprios. A cor do quadrinho da estação só desempata verão e inverno quando a palavra não foi lida. Esta é a primeira leitura da caixa que depende das palavras do jogo: aceita inglês e português, e o que não reconhece fica vazio;
+  - **quanto dura:** até o fim do campeonato. Uma leitura posterior sem as condições não apaga nada; duas leituras iguais corrigem uma parte já mostrada; as de um campeonato mais velho não passam para o novo;
+  - **o que não há:** o jogo não diz ali se a pista está seca ou molhada, então a caixa também não diz;
+  - **opções:** `racesTrack` e `racesConditions`, ligadas por padrão, nos dois estilos. Numa linha baixa do Clássico, as condições viram só ícones, para o melhor tempo não sair;
+  - **no estilo Cartões:** a corrida de agora mostra o desenho da rota em pontos e, quando o app conhece um, um tune que serve nela. Os formatos A e C se arrumam na vertical numa caixa estreita;
+  - **registro:** o `races-<data>.txt` ganha as palavras das condições; continua sem texto da tela e sem nomes de pilotos.
+
+  Conferido com testes e nos prints do dono: as seis corridas de duas inscrições saíram certas, e nenhuma outra tela foi tomada por uma. Vistos em prints: verão e inverno; nascer do sol, manhã, começo e fim de tarde, noite; limpo e nublado. Chuva, neblina, neve, primavera, outono e as palavras em português são palpite: falta um print de cada. Nada visto no jogo.
