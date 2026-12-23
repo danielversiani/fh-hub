@@ -1355,21 +1355,34 @@ As imagens da página `/app/` do site (`public/app/shots/<idioma>/<nome>.webp`) 
 | `share`, `pad`, `home` | `main-laps.png`, `main-pad.png` e `main-home.png` |
 | `obs` | `obs-frame.png` |
 
-Os vídeos (`public/app/clips/<nome>.mp4`, com a imagem de capa `<nome>.webp`) são trechos de gravações do jogo feitas pelo dono em 2026-12-05, com o app ligado ([ADR-0010](../docs/adr/0010-politica-de-fontes.md), atualização de 2026-12-05), e, no caso da `analysis`, de uma gravação da própria janela do app feita por ele em 2026-12-07. Servem aos dois idiomas, porque o jogo e o app estavam em inglês. Os vídeos do app levam o selo "No app", como as imagens (`APP_CLIPS_IN_APP` em `src/lib/app-shots.ts`).
-- **Gravações:** 3440 × 1440 a 60 quadros, com o jogo em 16:9 no meio (recorte `crop=2560:1440:440:0`). O contador "GPU:%" do canto, de outro programa, sai com `delogo=x=2390:y=1:w=168:h=38`.
-- **Edição (ffmpeg):** `zoompan` com aproximação suave (smoothstep), cortes com `concat`, e saída em 1280 × 720, 30 quadros, H.264 com qualidade por cena (CRF 21) e teto de 3,5 Mbit/s, sem som e com `+faststart`. Até 2026-12-06 era uma taxa fixa de 1,5 Mbit/s, e o jogo em movimento saía borrado e quadriculado (o dono achou "um pouco pixelizada"). As gravações intermediárias, sem perda visível (CRF 12, 60 quadros), ficam guardadas para refazer só essa etapa. A capa é um quadro do próprio vídeo.
-- **Loop sem emenda** (pedido do dono, 2026-12-06): os vídeos tocam em loop infinito na página. Cada um começa e termina no mesmo enquadramento, parado por pelo menos 0,6 s, e o último meio segundo se funde (`xfade`) com o primeiro, que então sai do começo. Assim a volta do fim para o início não pula.
-- **Gamertags:** nenhum pode aparecer, nem de outros jogadores nem do dono. Nos trechos online, o enquadramento fica só nas caixas do app.
+Os vídeos (`public/app/clips/<nome>.mp4`, com a imagem de capa `<nome>.webp`) são trechos de gravações feitas pelo dono, com o app ligado ([ADR-0010](../docs/adr/0010-politica-de-fontes.md), atualização de 2026-12-05). Há dois grupos:
+
+- **`hero`, `delta`, `ghost`, `speedo`, `inputs` e `races`** foram refeitos em 2026-12-23, a pedido do dono (letras pequenas e enquadramento ruim nos antigos). Têm uma frase curta na imagem, por isso existe um arquivo por idioma: `<nome>.pt-br.mp4` e `<nome>.en.mp4` (`APP_CLIPS_WITH_TEXT` em `src/lib/app-shots.ts`). Os textos dos overlays estão em inglês nos dois, porque o app estava em inglês nas gravações.
+- **`tunes`, `custom` e `analysis`** ainda são os de 2026-12-05 e 2026-12-07, um arquivo para os dois idiomas. Os vídeos da janela do app levam o selo "No app", como as imagens (`APP_CLIPS_IN_APP`).
+
+Regras que valem para todos:
+
+- **Saída:** 1280 × 720, 30 quadros, H.264 com qualidade por cena (CRF 21), sem som e com `+faststart`. O teto é de 2,7 Mbit/s nos de 2026-12-23 e de 3,5 Mbit/s nos antigos. Com uma taxa fixa de 1,5 Mbit/s o jogo em movimento saía borrado (o dono achou "um pouco pixelizada"). A capa é um quadro do próprio vídeo.
+- **Loop sem emenda** (pedido do dono, 2026-12-06): cada vídeo começa e termina no mesmo enquadramento, e o último meio segundo se funde com o começo.
+- **Gamertags:** nenhum pode aparecer, nem de outros jogadores nem do dono. O nome da tune e do tunador, na caixa do carro, também sai borrado.
+- **Só o que está na versão pública:** as gravações da noite têm um velocímetro redondo que só existe na versão do dono; o recorte do `delta` deixa ele de fora.
+
+**Os de 2026-12-23.** O jogo fica com a câmera parada, sem zoom nem deslize, e o overlay do assunto cresce a partir do lugar dele até ficar grande. É um recorte da própria gravação (3440 × 1440, 60 quadros), só ampliado; nada é redesenhado. As cenas são compostas quadro a quadro num canvas (Edge sem janela) e codificadas pelo ffmpeg. Gravações de 2026-12-22, tempos em segundos:
+
+| Vídeo | Gravação | Trecho | O que cresce |
+|---|---|---|---|
+| `hero` | `14-21-37` (voltas sozinho, Mazda RX-3) | 127,5–140,5 | os tempos e o minimapa entram pela esquerda, o velocímetro e o controle pela direita. Na gravação eles ficam nas pontas da tela ultrawide; aqui foram trazidos para dentro do 16:9 |
+| `delta` | `14-40-07` (voltas sozinho, Mustang Boss 302) | 890–903,6 | a barra de delta, de +0,55 até ficar na frente |
+| `ghost` | `14-21-37` | 149,3–162,9 | o minimapa, com o fantasma separado e o setor 1 fechando |
+| `speedo` | `14-21-37` | 452,5–465,9 | o velocímetro |
+| `inputs` | `14-21-37` | 309–319,4 | o aviso de escorregamento, só enquanto ele existe, e o controle |
+| `races` | `13-18-22` (corridas online) | 2375,5–2382,5, inscrição; 2691,7–2698,8, carregamento entre a 1ª e a 2ª prova do mesmo campeonato | os carros sugeridos; depois a prova feita, a de agora e a próxima. O dono pediu esses dois momentos: a sugestão pelos resultados do próprio jogador e o lembrete no carregamento |
+
+**Os antigos.** Gravações de 3440 × 1440 a 60 quadros, com o jogo em 16:9 no meio (recorte `crop=2560:1440:440:0`); o contador "GPU:%" do canto, de outro programa, sai com `delogo=x=2390:y=1:w=168:h=38`. Aproximação com `zoompan`, cortes com `concat`:
 
 | Vídeo | Gravação | Trechos (s) e enquadramento |
 |---|---|---|
-| `hero` | `18-04-43` (voltas sozinho, Murciélago) | 1157,5–1161; 427–430; 1203–1206; tela inteira com leve aproximação, começando e terminando um pouco mais perto do velocímetro |
-| `delta` | `18-04-43` | 426–432,5, aproxima na barra; 483–487, afasta |
-| `ghost` | `18-04-43` | 425–436, aproxima no minimapa e volta |
-| `speedo` | `18-04-43` | 1194,5–1200,5 e 1213–1216,5, no painel digital, abrindo e fechando na tela inteira |
-| `inputs` | `18-04-43` | 1208,6–1217, da caixa dos pedais para o aviso de escorregamento, e de volta à tela inteira |
 | `tunes` | `18-47-03` (corridas online) | 46,6–55,6, só a caixa de tunes, na escolha de carro, aproximando e voltando; capa em 1,7 s |
-| `races` | `18-47-03` | 32,5–38, inscrição; 457,8–461,6, fim da corrida, só a caixa e depois a tela preta do fim (sem nomes até cerca de 462,3) |
 | `custom` | `18-04-43` | 885,5–895,5, a caixa de próximas corridas arrastada no modo de edição |
 | `analysis` | `Recording 2026-12-07 112314.mp4` (a janela do app, 1726 × 1114 a 30 quadros, recorte `crop=1653:930:70:75`, sem a barra lateral e o título) | 12,3–18,3, a câmera desce da pista inteira até uma freada (pedais), aproximando na vista 3D; 57–60,5, lado a lado numa curva fechada (yaw rate), o app inteiro; 145,5–150,5, o deslize numa curva, voltando ao app inteiro; capa no lado a lado |
 

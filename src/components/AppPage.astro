@@ -6,6 +6,7 @@ import {
   APP_CLIP_SIZE,
   APP_CLIPS,
   APP_CLIPS_IN_APP,
+  APP_CLIPS_WITH_TEXT,
   APP_SHOTS,
   type AppClipId,
   type AppShotId,
@@ -27,11 +28,10 @@ const shot = (id: AppShotId) => ({
   src: `/app/shots/${locale}/${id}.webp`,
   ...APP_SHOTS[locale][id],
 });
-const clip = (id: AppClipId) => ({
-  src: `/app/clips/${id}.mp4`,
-  poster: `/app/clips/${id}.webp`,
-  ...APP_CLIP_SIZE,
-});
+const clip = (id: AppClipId) => {
+  const file = `/app/clips/${APP_CLIPS_WITH_TEXT.includes(id) ? `${id}.${locale}` : id}`;
+  return { src: `${file}.mp4`, poster: `${file}.webp`, ...APP_CLIP_SIZE };
+};
 const isClip = (id: string): id is AppClipId => (APP_CLIPS as readonly string[]).includes(id);
 const inApp = (id: AppClipId) => APP_CLIPS_IN_APP.includes(id);
 

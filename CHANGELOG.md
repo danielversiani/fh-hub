@@ -6,6 +6,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### Alterado
+- 2026-12-23: **Página do app: seis vídeos refeitos** (pedido do dono: *"As letras estão pequenas, o zoom vai pra um enquadramento não muito bom"*). Abertura, delta, fantasma, velocímetro, escorregões e corridas agora têm a câmera parada, o overlay do assunto grande e uma frase curta em português ou inglês. A parte de corridas passou a dizer o que importa para o dono: carros sugeridos pelos seus próprios resultados e o lembrete das próximas provas no carregamento. Os de tunes, personalização e análise 3D continuam os antigos.
+
 ### Corrigido
 - 2026-12-21: **App: caixas somem nas telas de carregamento** (o dono, com foto: *"velocimetro, overlay de carro estão ficando visiveis nas telas de loading"*). O jogo manda o carro parado durante o carregamento; agora números idênticos por 0,7 s contam como mundo parado e as caixas de direção (velocímetros, carro, controle, HUD) somem até o carro se mexer. A caixa de próximas corridas continua nessas telas. Não visto no jogo.
 - 2026-12-21: **App: velocímetros, varredura e pedido do dono** (sugestões do agente, a confirmar com ele; não visto no jogo):

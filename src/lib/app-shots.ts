@@ -45,9 +45,9 @@ export type AppShotId = keyof (typeof APP_SHOTS)['pt-br'];
 
 /**
  * Short muted loops cut from the owner's own recordings (public/app/clips/<id>.mp4 and a <id>.webp
- * poster, 1280×720, the same in both languages, since the game and the app were in English): of the
- * game (ADR-0010, update of 2026-12-05) and, for APP_CLIPS_IN_APP, of the app's own window.
- * app/README.md says where each one comes from.
+ * poster, 1280×720): of the game (ADR-0010, update of 2026-12-05) and, for APP_CLIPS_IN_APP, of the
+ * app's own window. Those in APP_CLIPS_WITH_TEXT carry a short sentence, so they have one file per
+ * language (<id>.<locale>.mp4). app/README.md says where each one comes from.
  */
 export const APP_CLIPS = [
   'hero',
@@ -65,5 +65,15 @@ export type AppClipId = (typeof APP_CLIPS)[number];
 
 /** Clips recorded in the app rather than in the game: their caption says "No app", like the pictures. */
 export const APP_CLIPS_IN_APP: readonly AppClipId[] = ['analysis'];
+
+/** Clips with a sentence on the picture: one file per language. */
+export const APP_CLIPS_WITH_TEXT: readonly AppClipId[] = [
+  'hero',
+  'delta',
+  'ghost',
+  'speedo',
+  'inputs',
+  'races',
+];
 
 export const APP_CLIP_SIZE = { w: 1280, h: 720 } as const;
