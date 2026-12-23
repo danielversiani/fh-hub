@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T16:49:13.667Z",
+  "generatedAt": "2026-12-23T17:44:55.377Z",
   "items": [
     {
       "buildTags": [
@@ -35020,6 +35020,22 @@
     },
     {
       "buildTags": [],
+      "carId": "1997-porsche-911-gt1-strassenversion",
+      "categories": [],
+      "class": "S1",
+      "id": "nc-6180ec96d0",
+      "name": "S1 Allround",
+      "score": 0.446,
+      "sourceIds": [
+        "attax-johnson"
+      ],
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "letzelu-letzelu"
+    },
+    {
+      "buildTags": [],
       "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
       "categories": [
         "off-meta"
@@ -56614,6 +56630,22 @@
       "tunerId": "drx-q3"
     },
     {
+      "buildTags": [],
+      "carId": "1971-datsun-46-v-sport-1600-wtac",
+      "categories": [],
+      "class": "S1",
+      "id": "nc-9d1d6c6d99",
+      "name": "S1 Allround Handling",
+      "score": 0.552,
+      "sourceIds": [
+        "attax-johnson"
+      ],
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "letzelu-gtz-liquid"
+    },
+    {
       "buildTags": [
         "purist",
         "stock-look"
@@ -63356,6 +63388,25 @@
     },
     {
       "buildTags": [],
+      "carId": "1993-schuppan-962cr",
+      "categories": [
+        "meta"
+      ],
+      "class": "S1",
+      "id": "nc-af76a2d9bb",
+      "metaRank": 28,
+      "name": "S1 Allround",
+      "score": 0.594,
+      "sourceIds": [
+        "attax-johnson"
+      ],
+      "surface": "road",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tunerId": "nalak28-letzelu"
+    },
+    {
+      "buildTags": [],
       "carId": "2008-dodge-viper-srt-10-acr",
       "categories": [
         "meta"
@@ -69445,6 +69496,22 @@
       "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "k1z-bard"
+    },
+    {
+      "buildTags": [],
+      "carId": "1971-datsun-46-v-sport-1600-wtac",
+      "categories": [],
+      "class": "S2",
+      "id": "nc-beb87513ee",
+      "name": "S2 Acceleration-Handling Full Handling",
+      "score": 0.552,
+      "sourceIds": [
+        "attax-johnson"
+      ],
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "letzelu-letzelu"
     },
     {
       "buildTags": [],
@@ -80341,42 +80408,6 @@
       "tunerId": "msr-sam"
     },
     {
-      "buildTags": [],
-      "carId": "2019-porsche-911-carrera-s",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "A",
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-dd91941369",
-      "lapRefs": [
-        {
-          "time": "1:00.5",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川 1:00.5 善用循迹刹车",
-      "metaNotesI18n": {
-        "en": "Make good use of trail braking.",
-        "pt-br": "Use bem o trail braking."
-      },
-      "metaRank": 109,
-      "name": "A road AWD",
-      "role": "allround",
-      "score": 0.62,
-      "sourceIds": [
-        "noa-miyako"
-      ],
-      "surface": "road",
-      "tier": "t1",
-      "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "k1z-bard"
-    },
-    {
       "buildTags": [
         "stock-look"
       ],
@@ -83178,6 +83209,22 @@
       "tier": "meta",
       "tierSource": "meta-table",
       "tunerId": "sr1-rain"
+    },
+    {
+      "buildTags": [],
+      "carId": "2022-porsche-718-cayman-gt4-rs",
+      "categories": [],
+      "class": "A",
+      "id": "nc-e624709c29",
+      "name": "A Allround",
+      "score": 0.446,
+      "sourceIds": [
+        "attax-johnson"
+      ],
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "k1z-bard-k1z-bard"
     },
     {
       "buildTags": [],
@@ -92863,6 +92910,42 @@
       "tunerId": "caigou-yyy"
     },
     {
+      "buildTags": [],
+      "carId": "2019-porsche-911-carrera-s",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "id": "sc-106390218",
+      "lapRefs": [
+        {
+          "time": "1:00.5",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 1:00.5 善用循迹刹车",
+      "metaNotesI18n": {
+        "en": "Make good use of trail braking.",
+        "pt-br": "Use bem o trail braking."
+      },
+      "metaRank": 109,
+      "name": "A Allround",
+      "role": "allround",
+      "score": 0.607,
+      "shareCode": "106390218",
+      "sourceIds": [
+        "attax-johnson"
+      ],
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "k1z-bard"
+    },
+    {
       "brainAfk": "auto",
       "buildTags": [],
       "carId": "1991-mazda-55-mazda-787b",
@@ -95470,26 +95553,6 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "rocklxd"
-    },
-    {
-      "buildTags": [],
-      "carId": "1993-schuppan-962cr",
-      "categories": [
-        "meta"
-      ],
-      "class": "S1",
-      "id": "sc-136005060",
-      "metaRank": 28,
-      "name": "S1 Allround",
-      "score": 0.594,
-      "shareCode": "136005060",
-      "sourceIds": [
-        "attax-johnson"
-      ],
-      "surface": "road",
-      "tier": "t0.5",
-      "tierSource": "meta-table",
-      "tunerId": "nalak28"
     },
     {
       "buildTags": [],
@@ -100783,6 +100846,26 @@
     },
     {
       "buildTags": [],
+      "carId": "2019-porsche-70-porsche-motorsport-935",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "S1",
+      "id": "sc-261431990",
+      "metaRank": 90,
+      "name": "S1 Allround",
+      "score": 0.529,
+      "shareCode": "261431990",
+      "sourceIds": [
+        "attax-johnson"
+      ],
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tunerId": "letzelu"
+    },
+    {
+      "buildTags": [],
       "carId": "1932-ford-de-luxe-five-window-coupe",
       "categories": [
         "off-meta"
@@ -101148,9 +101231,10 @@
       "name": "Road Handling 54.8 Shira Clean (buffed meta)",
       "recommended": true,
       "role": "allround",
-      "score": 0.652,
+      "score": 0.724,
       "shareCode": "316031945",
       "sourceIds": [
+        "attax-johnson",
         "forza-paddock"
       ],
       "surface": "road",
@@ -102923,23 +103007,6 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "logikj"
-    },
-    {
-      "buildTags": [],
-      "carId": "1997-porsche-911-gt1-strassenversion",
-      "categories": [],
-      "class": "S1",
-      "id": "sc-494813262",
-      "name": "S1 Allround",
-      "score": 0.446,
-      "shareCode": "494813262",
-      "sourceIds": [
-        "attax-johnson"
-      ],
-      "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
-      "tunerId": "letzelu"
     },
     {
       "buildTags": [],
@@ -108196,23 +108263,6 @@
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "noa-miyako"
-    },
-    {
-      "buildTags": [],
-      "carId": "2022-porsche-718-cayman-gt4-rs",
-      "categories": [],
-      "class": "A",
-      "id": "sc-984638493",
-      "name": "A Allround",
-      "score": 0.446,
-      "shareCode": "984638493",
-      "sourceIds": [
-        "attax-johnson"
-      ],
-      "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
-      "tunerId": "k1z-bard"
     },
     {
       "buildTags": [],

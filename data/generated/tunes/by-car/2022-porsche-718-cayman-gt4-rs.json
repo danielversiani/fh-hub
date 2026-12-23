@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T19:00:15.648Z",
+  "generatedAt": "2026-12-23T17:44:55.377Z",
   "items": [
     {
       "buildTags": [],
@@ -240,32 +240,9 @@
       "buildTags": [],
       "carId": "2022-porsche-718-cayman-gt4-rs",
       "categories": [],
-      "class": "S1",
-      "confidence": 0.35,
-      "id": "sc-448337325",
-      "name": "S1 Allround",
-      "observations": [
-        {
-          "raw": {},
-          "row": 215,
-          "sourceId": "attax-johnson",
-          "tab": "horizon-6"
-        }
-      ],
-      "score": 0.446,
-      "shareCode": "448337325",
-      "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
-      "tunerId": "letzelu"
-    },
-    {
-      "buildTags": [],
-      "carId": "2022-porsche-718-cayman-gt4-rs",
-      "categories": [],
       "class": "A",
       "confidence": 0.35,
-      "id": "sc-984638493",
+      "id": "nc-e624709c29",
       "name": "A Allround",
       "observations": [
         {
@@ -276,11 +253,33 @@
         }
       ],
       "score": 0.446,
-      "shareCode": "984638493",
       "surface": "road",
       "tier": "t3",
       "tierSource": "default",
-      "tunerId": "k1z-bard"
+      "tunerId": "k1z-bard-k1z-bard"
+    },
+    {
+      "buildTags": [],
+      "carId": "2022-porsche-718-cayman-gt4-rs",
+      "categories": [],
+      "class": "S1",
+      "confidence": 0.35,
+      "id": "sc-448337325",
+      "name": "S1 Allround",
+      "observations": [
+        {
+          "raw": {},
+          "row": 217,
+          "sourceId": "attax-johnson",
+          "tab": "horizon-6"
+        }
+      ],
+      "score": 0.446,
+      "shareCode": "448337325",
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "letzelu"
     }
   ],
   "schemaVersion": 1

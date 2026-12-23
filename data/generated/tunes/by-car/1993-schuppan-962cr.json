@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T19:00:15.648Z",
+  "generatedAt": "2026-12-23T17:44:55.377Z",
   "items": [
     {
       "buildTags": [],
@@ -403,6 +403,31 @@
       ],
       "class": "S1",
       "confidence": 0.95,
+      "id": "nc-af76a2d9bb",
+      "metaRank": 28,
+      "name": "S1 Allround",
+      "observations": [
+        {
+          "raw": {},
+          "row": 226,
+          "sourceId": "attax-johnson",
+          "tab": "horizon-6"
+        }
+      ],
+      "score": 0.594,
+      "surface": "road",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tunerId": "nalak28-letzelu"
+    },
+    {
+      "buildTags": [],
+      "carId": "1993-schuppan-962cr",
+      "categories": [
+        "meta"
+      ],
+      "class": "S1",
+      "confidence": 0.95,
       "drivetrain": "AWD",
       "id": "nc-b409a4a4b9",
       "metaRank": 28,
@@ -459,32 +484,6 @@
       "tier": "meta",
       "tierSource": "meta-table",
       "tunerId": "aions580pio"
-    },
-    {
-      "buildTags": [],
-      "carId": "1993-schuppan-962cr",
-      "categories": [
-        "meta"
-      ],
-      "class": "S1",
-      "confidence": 0.95,
-      "id": "sc-136005060",
-      "metaRank": 28,
-      "name": "S1 Allround",
-      "observations": [
-        {
-          "raw": {},
-          "row": 221,
-          "sourceId": "attax-johnson",
-          "tab": "horizon-6"
-        }
-      ],
-      "score": 0.594,
-      "shareCode": "136005060",
-      "surface": "road",
-      "tier": "t0.5",
-      "tierSource": "meta-table",
-      "tunerId": "nalak28"
     },
     {
       "buildTags": [],

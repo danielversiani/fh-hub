@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T19:00:15.648Z",
+  "generatedAt": "2026-12-23T17:44:55.377Z",
   "items": [
     {
       "buildTags": [],
@@ -203,48 +203,6 @@
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "fromMeta": true,
-      "id": "nc-dd91941369",
-      "lapRefs": [
-        {
-          "time": "1:00.5",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川 1:00.5 善用循迹刹车",
-      "metaNotesI18n": {
-        "en": "Make good use of trail braking.",
-        "pt-br": "Use bem o trail braking."
-      },
-      "metaRank": 109,
-      "name": "A road AWD",
-      "observations": [
-        {
-          "raw": {},
-          "row": 222,
-          "sourceId": "noa-miyako",
-          "tab": "a-road"
-        }
-      ],
-      "role": "allround",
-      "score": 0.62,
-      "surface": "road",
-      "tier": "t1",
-      "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "k1z-bard"
-    },
-    {
-      "buildTags": [],
-      "carId": "2019-porsche-911-carrera-s",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "A",
-      "confidence": 0.8,
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
       "id": "nc-e340da1f9a",
       "lapRefs": [
         {
@@ -274,6 +232,48 @@
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "msr-hokaze"
+    },
+    {
+      "buildTags": [],
+      "carId": "2019-porsche-911-carrera-s",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "id": "sc-106390218",
+      "lapRefs": [
+        {
+          "time": "1:00.5",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 1:00.5 善用循迹刹车",
+      "metaNotesI18n": {
+        "en": "Make good use of trail braking.",
+        "pt-br": "Use bem o trail braking."
+      },
+      "metaRank": 109,
+      "name": "A Allround",
+      "observations": [
+        {
+          "raw": {},
+          "row": 136,
+          "sourceId": "attax-johnson",
+          "tab": "horizon-6"
+        }
+      ],
+      "role": "allround",
+      "score": 0.607,
+      "shareCode": "106390218",
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "k1z-bard"
     }
   ],
   "schemaVersion": 1

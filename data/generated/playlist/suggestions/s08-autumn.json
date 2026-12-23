@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T17:49:15.797Z",
+  "generatedAt": "2026-12-23T17:44:55.377Z",
   "items": [
     {
       "carId": "2024-nissan-z-nismo",
@@ -109,9 +109,15 @@
             "source": "noa-miyako",
             "tier": "t1"
           }
+        },
+        {
+          "key": "reason.sources",
+          "params": {
+            "count": 2
+          }
         }
       ],
-      "score": 0.652,
+      "score": 0.724,
       "seasonId": "s08-autumn",
       "tuneId": "sc-316031945"
     },
@@ -243,6 +249,25 @@
       "tuneId": "nc-5557b7e7f7"
     },
     {
+      "carId": "2019-porsche-911-carrera-s",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s08-autumn--championship--sports-day",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.607,
+      "seasonId": "s08-autumn",
+      "tuneId": "sc-106390218"
+    },
+    {
       "carId": "2014-alfa-romeo-4c",
       "category": "off-meta",
       "confidence": 0.8,
@@ -281,26 +306,6 @@
       "score": 0.526,
       "seasonId": "s08-autumn",
       "tuneId": "nc-d4665f99fd"
-    },
-    {
-      "carId": "2024-nissan-z-nismo",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s08-autumn--championship--sports-day",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.62,
-      "seasonId": "s08-autumn",
-      "tuneId": "nc-1d5b7c511c"
     },
     {
       "carId": "2022-toyota-gr86",
