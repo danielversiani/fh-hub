@@ -7,6 +7,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 ## [Não lançado]
 
 ### Adicionado
+- 2026-12-23: **Página do app: a vibração vale para DualSense e Xbox** (o dono: *"Pode atualizar. Eu já testei com o controle do Xbox"*): o texto de "Sinta o limite" e a pergunta sobre o controle, em português e inglês, com as ligações que funcionam no Xbox.
 - 2026-12-23: **App 0.1.1-beta.7** (o dono: *"Atualiza a versão do site com essa daí que tem o controle mais bonito"*): o visual novo, a página de vibração e a condição da pista, tudo descrito nos itens abaixo. O prazo dos betas não muda (45 dias a partir da montagem), e a beta 6 continua valendo até o fim do dela. As três imagens da janela na página do app mostram a versão nova.
 - 2026-12-23: **App: uma página só para a vibração** ([ADR-0043](docs/adr/0043-uma-pagina-de-vibracao.md); desenho aprovado pelo dono; não sentida no jogo):
   - as abas DualSense e Xbox viraram uma página, com a foto do controle acendendo a parte que vibra, uma linha por efeito e o Testar junto do ajuste; clicar numa parte da foto mostra o que vibra nela;
