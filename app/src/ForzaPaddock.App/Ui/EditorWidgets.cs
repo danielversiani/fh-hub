@@ -621,6 +621,9 @@ namespace ForzaPaddock.App.Ui
 
         protected override void OnPaintBackground(PaintEventArgs e) => CardGround.Paint(e.Graphics, this);
 
+        /// <summary>Without the line over it (a card with only this section).</summary>
+        public bool Bare { get; set; }
+
         /// <summary>Raised after the section opened or closed (the pane scrolls to fit).</summary>
         public event EventHandler? Toggled;
 
@@ -658,7 +661,8 @@ namespace ForzaPaddock.App.Ui
         protected override void OnPaint(PaintEventArgs e)
         {
             var g = e.Graphics;
-            using (var p = new Pen(Theme.HairlineOn(BackColor))) g.DrawLine(p, 0, Theme.S(4), Width, Theme.S(4));
+            if (!Bare)
+                using (var p = new Pen(Theme.HairlineOn(BackColor))) g.DrawLine(p, 0, Theme.S(4), Width, Theme.S(4));
             TextRenderer.DrawText(g, _open ? "" : "", Theme.Icon(8f), new Rectangle(0, Theme.S(4), Theme.S(16), Height - Theme.S(4)), Theme.On(BackColor, Theme.Accent),
                                   TextFormatFlags.VerticalCenter | TextFormatFlags.HorizontalCenter | TextFormatFlags.NoPadding);
             Track.Fit(g, Text.ToUpper(T.Culture), new Rectangle(Theme.S(22), Theme.S(4), Width - Theme.S(22), Height - Theme.S(4)),
@@ -716,9 +720,9 @@ namespace ForzaPaddock.App.Ui
 
         private static int Pad => Theme.S(24);
 
-        private string Shown(int i) => _options[i].label.ToUpper(T.Culture);
+        private string Shown(int i) => _options[i].label;
 
-        private int WidthOf(int i, bool tight) => Math.Max(Theme.S(40), (tight ? Track.Tightest(Shown(i)) + Theme.S(14) : Track.WidthOf(Shown(i), Theme.Mono(), Track.Normal) + Pad));
+        private int WidthOf(int i, bool tight) => Math.Max(Theme.S(40), (tight ? Track.NameTightest(Shown(i)) + Theme.S(14) : Track.NameWidth(Shown(i)) + Pad));
 
         private int Total(bool tight)
         {
@@ -823,7 +827,7 @@ namespace ForzaPaddock.App.Ui
                 var on = _options[i].value == _value;
                 Choice(g, RectOf(i), Shown(i), on, i == _hover && Enabled, Enabled, BackColor);
                 if (on && Focused && ShowFocusCues)
-                    Theme.Line(g, RectangleF.Inflate(RectOf(i), -Theme.Sf(3.5f), -Theme.Sf(3.5f)), Theme.PillCorner, Theme.OnLight, 1.5f);
+                    Theme.Line(g, RectangleF.Inflate(RectOf(i), -Theme.Sf(3.5f), -Theme.Sf(3.5f)), Theme.PillCorner, Theme.OnPillOn(BackColor), 1.5f);
             }
         }
 
@@ -831,14 +835,14 @@ namespace ForzaPaddock.App.Ui
         public static void Choice(Graphics g, Rectangle r, string text, bool on, bool hover, bool enabled, Color back)
         {
             var box = new RectangleF(r.Left + 0.5f, r.Top + 0.5f, r.Width - 1f, r.Height - 1f);
-            if (on) Theme.Fill(g, box, Theme.PillCorner, enabled ? Theme.Light : Theme.Mix(back, Theme.Light, 0.45f));
+            if (on) Theme.Fill(g, box, Theme.PillCorner, enabled ? Theme.PillOn(back) : Theme.Mix(back, Theme.PillOn(back), 0.45f));
             else
             {
                 if (hover) Theme.Fill(g, box, Theme.PillCorner, Theme.SoftOn(back));
                 Theme.Line(g, box, Theme.PillCorner, Theme.LineOn(back));
             }
-            var ink = on ? Theme.OnLight : Theme.On(back, hover ? Theme.Text : enabled ? Theme.Muted : Theme.Faint);
-            Track.Fit(g, text, new Rectangle(r.Left + Theme.S(6), r.Top, r.Width - Theme.S(12), r.Height), ink, TextFormatFlags.HorizontalCenter);
+            var ink = on ? Theme.OnPillOn(back) : Theme.On(back, hover ? Theme.Text : enabled ? Theme.Muted : Theme.Faint);
+            Track.Name(g, text, new Rectangle(r.Left + Theme.S(6), r.Top, r.Width - Theme.S(12), r.Height), ink, TextFormatFlags.HorizontalCenter);
         }
     }
 }

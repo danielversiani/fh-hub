@@ -14,9 +14,46 @@ namespace ForzaPaddock.Core.Tests
                 Assert.Equal(name, ground.Name);
                 Assert.True(WindowGround.Contrast(ground.Ink, ground.Back) >= 4.5, name + " ink");
                 Assert.True(WindowGround.Contrast(ground.Muted, ground.Back) >= 4.5, name + " muted");
-                Assert.Equal(new AppLook { ground = name }.LightGround, ground.Light);
+                Assert.Equal(name == "sand", ground.Light);
             }
-            Assert.Equal("warm", WindowGround.Of("").Name);
+            Assert.Equal("slate", WindowGround.Of("").Name);
+        }
+
+        [Theory]
+        [InlineData("{}", "slate")]
+        [InlineData("{\"ground\":\"warm\"}", "slate")]
+        [InlineData("{\"ground\":\"sand\"}", "slate")]
+        [InlineData("{\"ground\":\"black\"}", "black")]
+        [InlineData("{\"ground\":\"\",\"blackBackground\":true}", "black")]
+        [InlineData("{\"ground\":\"sand\",\"edition\":2}", "sand")]
+        [InlineData("{\"ground\":\"nope\",\"edition\":2}", "slate")]
+        public void AFileFromBeforeTheGlassMovesToTheSlateOnce(string file, string ground)
+        {
+            var look = Read(file);
+            Assert.Equal(ground, look.ground);
+            Assert.Equal(AppLook.GlassEdition, look.edition);
+            // Another ground picked after that is kept.
+            look.ground = "sand";
+            Assert.Equal("sand", Read(Write(look)).ground);
+        }
+
+        private static AppLook Read(string file)
+        {
+            using (var s = new System.IO.MemoryStream(System.Text.Encoding.UTF8.GetBytes(file)))
+            {
+                var look = (AppLook)new System.Runtime.Serialization.Json.DataContractJsonSerializer(typeof(AppLook)).ReadObject(s)!;
+                look.Clean();
+                return look;
+            }
+        }
+
+        private static string Write(AppLook look)
+        {
+            using (var s = new System.IO.MemoryStream())
+            {
+                new System.Runtime.Serialization.Json.DataContractJsonSerializer(typeof(AppLook)).WriteObject(s, look);
+                return System.Text.Encoding.UTF8.GetString(s.ToArray());
+            }
         }
 
         [Fact]

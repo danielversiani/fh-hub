@@ -280,8 +280,8 @@ namespace ForzaPaddock.App.Overlay
                     var size = Math.Max(MapMinText, l.Row * (_cards ? 0.54f : 0.56f));
                     var name = TimeName(i, reading.Circuit);
                     // The estimate says which reference it is from ("vs. sessão") where its cell has room at full size (the sweep of 2026-12-20).
-                    if (i == 1 && reading.EstimateRef is DeltaRef from && MapFits(g, name + " " + T.Get(DeltaMainRule.TagKey(from)), size, room))
-                        name += " " + T.Get(DeltaMainRule.TagKey(from));
+                    if (i == 1 && reading.EstimateRef is DeltaRef from && MapFits(g, name + " " + T.Get(DeltaMainRule.TagKey(from)) + (reading.EstimateUnsure ? " !" : ""), size, room))
+                        name += " " + T.Get(DeltaMainRule.TagKey(from)) + (reading.EstimateUnsure ? " !" : "");
                     if (_cards) MapMono(g, name, size, CardMuted, cell.Left + l.LabelFont.Size / 6f, cell.Top + l.LabelFont.Size, room);
                     else MapWord(g, name, size, false, Muted, cell.Left, cell.Top, room);
                 }
@@ -312,7 +312,7 @@ namespace ForzaPaddock.App.Overlay
         {
             var follow = design.View == MapView.Follow;
             var marks = reading.Sectors == null ? "" : string.Join(",", reading.Sectors.Marks) + "@" + reading.Sectors.RouteLength.ToString(CultureInfo.InvariantCulture);
-            var still = string.Join("|", reading.PathKey == null ? 0 : RuntimeHelpers.GetHashCode(reading.PathKey), reading.Path.Count, reading.Whole, follow ? "" : marks, RefLabel(reading), reading.Circuit, reading.EstimateRef,
+            var still = string.Join("|", reading.PathKey == null ? 0 : RuntimeHelpers.GetHashCode(reading.PathKey), reading.Path.Count, reading.Whole, follow ? "" : marks, RefLabel(reading), reading.Circuit, reading.EstimateRef, reading.EstimateUnsure,
                                     design.View, design.fitTurn, design.showSectors, design.showTimes, design.showPossibleBest, design.ghostColour, look.fasterColour, look.slowerColour,
                                     _shadow, T.Get("minimap.title"), Options.timesDecimals);
             DrawKept(g, "minimap", r, still, kg => MinimapStill(kg, r, design, look, reading));
@@ -581,8 +581,8 @@ namespace ForzaPaddock.App.Overlay
         /// <summary>Whose ghost: the radar's reference, or the ghosts chosen for the track.</summary>
         private static string RefLabel(MinimapReading reading)
         {
-            if (!reading.Chosen) return T.Get("radar.ref." + reading.Kind);
-            return reading.Ghosts.Length > 1 ? T.Format("radar.ref.ChosenN", reading.Ghosts.Length) : T.Get("radar.ref.Chosen");
+            if (reading.Ghosts.Length > 1 && reading.Chosen) return T.Format("radar.ref.ChosenN", reading.Ghosts.Length);
+            return T.Get(reading.Chosen ? "radar.ref.Chosen" : "radar.ref." + reading.Kind) + (reading.GhostUnsure ? " !" : "");
         }
 
         /// <summary>

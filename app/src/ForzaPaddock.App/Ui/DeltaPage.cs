@@ -29,7 +29,6 @@ namespace ForzaPaddock.App.Ui
         {
             _app = app;
             var game = Content.Add(new Card(T.Get("deltabar.game.eyebrow"), T.Get("deltabar.game.title"), T.Get("deltabar.game.description")));
-            game.Highlight = true;
             game.Add(_show);
             _show.CheckedChanged += (s, e) =>
             {
@@ -74,7 +73,7 @@ namespace ForzaPaddock.App.Ui
         public RadarPage(MainForm app) : base(T.Get("box.Radar"))
         {
             _app = app;
-            var game = Content.Add(new Card(T.Get("deltabar.game.eyebrow"), T.Get("radar.cardTitle"), T.Get("radar.description")) { Highlight = true });
+            var game = Content.Add(new Card(T.Get("deltabar.game.eyebrow"), T.Get("radar.cardTitle"), T.Get("radar.description")));
             game.Add(_show);
             _show.CheckedChanged += (s, e) =>
             {

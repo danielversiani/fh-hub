@@ -1118,7 +1118,7 @@ namespace ForzaPaddock.App.Speedo.Light
                     var colour = Kit.GapColour(delta, o, o.Ink);
                     Cells(c, pictures, Kit.Gap(delta, o), x, 403, 60, colour);
                     Track(c, o, x0, .5, .5 + Kit.Clamp(delta ?? 0, -1, 1) / 2, colour, true);
-                    var tag = Kit.RefTag(t.DeltaRef);
+                    var tag = Kit.RefTag(t);
                     if (tag.Length > 0) pictures.Draw(c, tag, x, BoxY + 18, 25 * o.TextScale, 600, new Coat { Rim = Rim, Fill = Unit(o), Max = BoxW });
                     break;
                 }

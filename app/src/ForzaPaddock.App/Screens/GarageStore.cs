@@ -42,12 +42,19 @@ namespace ForzaPaddock.App.Screens
         public const int SaveCheckSeconds = 10;
 
         private static string OrdinalsFile => Path.Combine(Paths.Root, CarOrdinals.FileName);
+        private static string BuildsFile => Path.Combine(Paths.Root, TuneBuilds.FileName);
         private static string NotesFile => Path.Combine(Paths.Root, "notes.json");
 
         private readonly object _lock = new object();
         private readonly Dictionary<string, SavedTune> _byFolder = new Dictionary<string, SavedTune>(StringComparer.OrdinalIgnoreCase);
         private CarOrdinals _ordinals;
         private CarNotes _notes;
+        /// <summary>Which tune is on which build (ADR-0042); like the links, never changed once in use.</summary>
+        private TuneBuilds _builds;
+        private volatile string? _build;
+        // The window thread's, for Follow: when the car last moved, when this drive began, when the tune was last looked up.
+        private int _movedAt, _droveFrom, _followedAt;
+        private int _following;
         private List<SavedTune> _saved = new List<SavedTune>();
         private string? _root;
         private DateTime _checkedAt = DateTime.MinValue;
@@ -68,7 +75,71 @@ namespace ForzaPaddock.App.Screens
             _ordinals = Read<CarOrdinals>(OrdinalsFile) ?? new CarOrdinals();
             _backup = _ordinals.NeedsCleanUp ? CarOrdinals.BackupName(_ordinals.version) : null;
             _notes = Read<CarNotes>(NotesFile) ?? new CarNotes();
+            _builds = Read<TuneBuilds>(BuildsFile) ?? new TuneBuilds();
         }
+
+        /// <summary>Which tune is on the build driven now (null: none known), told on a pool thread at each look.</summary>
+        public event Action<string, TuneStamp?>? TuneDriven;
+
+        /// <summary>
+        /// From the window's thread, each tick the car moves: which tune is on it (ADR-0042). The game writes a tune when it is
+        /// put on, in the menus, so the save is looked at as a drive begins and seldom after; on a pool thread.
+        /// </summary>
+        public void Follow(Packet p)
+        {
+            var now = Environment.TickCount;
+            var build = Core.Speedo.EngineCurve.KeyOf(p);
+            var another = build != _build;
+            if (another || now - _movedAt > 1500) _droveFrom = now;
+            _movedAt = now;
+            var every = now - _droveFrom < 30_000 ? 10_000 : 60_000;
+            if (!another && _droveFrom != now && now - _followedAt < every) return;
+            if (Interlocked.Exchange(ref _following, 1) == 1) return;
+            _followedAt = now;
+            _build = build;
+            var ordinal = p.CarOrdinal;
+            ThreadPool.QueueUserWorkItem(_ =>
+            {
+                try
+                {
+                    TuneStamp? stamp;
+                    lock (_lock)
+                    {
+                        ReadSave();
+                        var at = DateTime.Now;
+                        var tune = _builds.Resolve(_saved, ordinal, build, at, out var sure);
+                        stamp = TuneStamp.Of(tune, sure);
+                        if (stamp != null)
+                        {
+                            var copy = Clone(_builds);
+                            var changed = copy.Learn(build, tune!, sure, at);
+                            if (!copy.names.TryGetValue(stamp.Id, out var name) || name != stamp.Name)
+                            {
+                                copy.names[stamp.Id] = stamp.Name;
+                                changed = true;
+                            }
+                            if (changed)
+                            {
+                                _builds = copy;
+                                if (Saves) Paths.WriteText(BuildsFile, Json.Write(copy));
+                            }
+                        }
+                    }
+                    TuneDriven?.Invoke(build, stamp);
+                }
+                catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+                {
+                    // Kept in memory: written with the next change.
+                }
+                finally
+                {
+                    _following = 0;
+                }
+            });
+        }
+
+        /// <summary>A tune's name by its id (<see cref="TuneStamp.Id"/>), or "" when this PC never saw it.</summary>
+        public string TuneName(string id) => id.Length > 0 && Volatile.Read(ref _builds).names.TryGetValue(id, out var name) ? name : "";
 
         /// <summary>A line for the cars log (ids and numbers only), when one is kept.</summary>
         public Action<string>? Log { get; set; }
@@ -142,7 +213,7 @@ namespace ForzaPaddock.App.Screens
             lock (_lock)
             {
                 if ((DateTime.UtcNow - _checkedAt).TotalSeconds >= SaveCheckSeconds) ReadSave();
-                return new GarageView(_saved, _ordinals, _notes, _root != null);
+                return new GarageView(_saved, _ordinals, _notes, _root != null) { Builds = _builds, Build = _build };
             }
         }
 
@@ -309,15 +380,15 @@ namespace ForzaPaddock.App.Screens
             }
         }
 
-        /// <summary>The tunes saved for a car, newest written first (for the notes window).</summary>
+        /// <summary>The tunes saved for a car, the one on the copy driven last first, then the last used (for the notes window).</summary>
         public List<SavedTune> TunesOf(string carId)
         {
             lock (_lock)
             {
                 var ordinal = _ordinals.OrdinalOf(carId);
-                return ordinal == null
-                    ? new List<SavedTune>()
-                    : _saved.Where(t => t.Ordinal == ordinal.Value).OrderByDescending(t => t.WrittenAt).ToList();
+                if (ordinal == null) return new List<SavedTune>();
+                var applied = new GarageView(_saved, _ordinals, _notes, _root != null) { Builds = _builds, Build = _build }.Applied(ordinal.Value);
+                return _saved.Where(t => t.Ordinal == ordinal.Value).OrderByDescending(t => t == applied).ThenByDescending(t => t.UsedAt).ToList();
             }
         }
 
@@ -382,6 +453,7 @@ namespace ForzaPaddock.App.Screens
                     tune.WrittenAt = written;
                     list.Add(tune);
                 }
+                TuneBuilds.MarkCopies(list);
                 _saved = list;
             }
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)

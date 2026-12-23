@@ -20,6 +20,9 @@ namespace ForzaPaddock.Core.Training
     ///   <see cref="LapTracker.PathMatch"/> (40 m) at a quarter, half and three quarters of the shorter line, circuit with
     ///   circuit and sprint with sprint.
     /// - The kinds: the car in its class (the same car in A and in S1 counts apart, like the delta), the class, any car.
+    /// - Each condition of the track (dry, wet, snow) has records of its own (ADR-0042; the owner, 2026-12-22). A condition
+    ///   with no record yet is compared with the one from before the conditions, and a lap whose condition is not known with
+    ///   the fastest of all; those rows are marked (<see cref="RecordFall.unsure"/>).
     /// - The length rule is the delta's too (LapTracker.Beats): within 3% of the holder's length it is a record only when
     ///   faster; more than 3% longer it replaces the holder silently (the holder was an abandoned run); more than 3%
     ///   shorter it is ignored (an unfinished sprint never counts).
@@ -121,31 +124,41 @@ namespace ForzaPaddock.Core.Training
             if (lap.Rewound == true || Hud.HitJudge.Flags(lap.Hit, HitLevel)) return null;
 
             var falls = new List<RecordFall>();
+            var surface = lap.Track == null ? null : lap.Track.Surface.ToString();
             foreach (var kind in RecordKinds.Ranked)
             {
-                var best = FindBest(route.id, kind, lap);
+                var best = FindBest(route.id, kind, lap, surface, any: false);
+                var rival = surface == null ? FindBest(route.id, kind, lap, null, any: true) : best ?? FindBest(route.id, kind, lap, null, any: false);
                 var fresh = new RecordBest
                 {
                     route = route.id, kind = RecordKinds.Name(kind), car = lap.Car, carClass = lap.CarClass,
-                    time = lap.Time, distance = lap.Distance, at = lap.At,
+                    time = lap.Time, distance = lap.Distance, at = lap.At, surface = surface,
                 };
-                if (best == null)
+                if (rival == null)
                 {
                     // The first of its kind here: the base, nothing broken.
                     _bests.Add(fresh);
                     undo.Bests.Add((fresh, null));
                     continue;
                 }
-                var sameLength = Math.Abs(lap.Distance - best.distance) <= best.distance * SameLength;
-                if (sameLength && lap.Time < best.time)
+                // Too short: an unfinished run, neither a record nor a base.
+                var sameLength = Math.Abs(lap.Distance - rival.distance) <= rival.distance * SameLength;
+                if (!sameLength && lap.Distance < rival.distance) continue;
+                if (sameLength && lap.Time < rival.time)
+                    falls.Add(new RecordFall
+                    {
+                        kind = fresh.kind, previous = rival.time, previousAt = rival.at, previousCar = rival.car, previousClass = rival.carClass,
+                        unsure = !ReferenceEquals(rival, best) || surface == null,
+                    });
+                if (best == null)
                 {
-                    falls.Add(new RecordFall { kind = fresh.kind, previous = best.time, previousAt = best.at, previousCar = best.car, previousClass = best.carClass });
-                    undo.Bests.Add((best, best.Copy()));
-                    best.Take(fresh);
+                    // The first of its condition here: its base, whatever the one it was compared with.
+                    _bests.Add(fresh);
+                    undo.Bests.Add((fresh, null));
                 }
-                else if (!sameLength && lap.Distance > best.distance)
+                else if (Math.Abs(lap.Distance - best.distance) <= best.distance * SameLength ? lap.Time < best.time : lap.Distance > best.distance)
                 {
-                    // The holder stopped short (an abandoned run): this one is the base now, silently.
+                    // Faster, or the holder stopped short (an abandoned run): this one holds it now.
                     undo.Bests.Add((best, best.Copy()));
                     best.Take(fresh);
                 }
@@ -171,6 +184,7 @@ namespace ForzaPaddock.Core.Training
                 row.file = lap.File;
                 row.laps++;
                 row.unknownRewind |= lap.Rewound == null;
+                Say(row, lap);
                 _rows.RemoveAt(index);
                 _rows.Insert(0, row);
             }
@@ -181,6 +195,7 @@ namespace ForzaPaddock.Core.Training
                     at = lap.At, route = route.id, car = lap.Car, carClass = lap.CarClass, time = lap.Time, file = lap.File,
                     laps = 1, unknownRewind = lap.Rewound == null, kinds = falls,
                 };
+                Say(row, lap);
                 _rows.Insert(0, row);
                 undo.Added = row;
             }
@@ -250,17 +265,35 @@ namespace ForzaPaddock.Core.Training
             return true;
         }
 
-        private RecordBest? FindBest(int route, RecordKind kind, LapFacts lap)
+        private static void Say(RecordRow row, LapFacts lap)
         {
+            row.season = lap.Track?.Season?.ToString();
+            row.weather = lap.Track?.Weather?.ToString();
+            row.surface = lap.Track?.Surface.ToString();
+            row.tune = lap.Tune;
+            row.tuneGuess = lap.TuneGuess;
+        }
+
+        /// <summary>The holder of a kind in one condition (null = not known), or with <paramref name="any"/> the fastest of the longest whatever the condition.</summary>
+        private RecordBest? FindBest(int route, RecordKind kind, LapFacts lap, string? surface, bool any)
+        {
+            RecordBest? found = null;
             var name = RecordKinds.Name(kind);
             foreach (var b in _bests)
             {
                 if (b.route != route || b.kind != name) continue;
                 if (kind == RecordKind.Car && (b.car != lap.Car || b.carClass != lap.CarClass)) continue;
                 if (kind == RecordKind.Class && b.carClass != lap.CarClass) continue;
-                return b;
+                if (!any)
+                {
+                    if (b.surface == surface) return b;
+                    continue;
+                }
+                var longer = found != null && b.distance > found.distance * (1f + SameLength);
+                var shorter = found != null && b.distance < found.distance * (1f - SameLength);
+                if (found == null || longer || (!shorter && b.time < found.time)) found = b;
             }
-            return null;
+            return found;
         }
 
         private int NextId()

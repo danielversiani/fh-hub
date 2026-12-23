@@ -143,7 +143,7 @@ namespace ForzaPaddock.App.Overlay
             private RefGap? Upper => _d.CardTwoRows ? _r.Top : _r.Main;
 
             /// <summary>"vs. melhor da sessão", the name of the second row.</summary>
-            private string SessionName() => T.Get(_r.Session == null || _r.Session.IsLap ? "deltabar.vs.Session" : "deltabar.vs.SessionRun").ToUpper(T.Culture);
+            private string SessionName() => Marked(T.Get(_r.Session == null || _r.Session.IsLap ? "deltabar.vs.Session" : "deltabar.vs.SessionRun"), _r.Session).ToUpper(T.Culture);
 
             /// <summary>The second row's gap: in the sectors' condensed figures, in its colour, "—" greyed before the session's first lap.</summary>
             private void SmallGap(RefGap? gap, float x, float middle, float size, Align align)
@@ -261,7 +261,9 @@ namespace ForzaPaddock.App.Overlay
             }
 
             /// <summary>"vs. melhor volta": the reference the gap is to, or that there is none yet.</summary>
-            private string ReferenceName()
+            private string ReferenceName() => Marked(ReferenceNameAlone(), Upper);
+
+            private string ReferenceNameAlone()
             {
                 var main = Upper;
                 // With two references the upper row keeps its name while it waits for a lap: the session's row says the rest.
@@ -373,8 +375,11 @@ namespace ForzaPaddock.App.Overlay
             private string Fit(string text, float room)
             {
                 if (LabelWidth(text) <= room) return text;
-                while (text.Length > 1 && LabelWidth(text + "…") > room) text = text.Substring(0, text.Length - 1).TrimEnd();
-                return text + "…";
+                // The "!" of another condition stays when the name does not (as in Cut).
+                var end = text.EndsWith(" !", StringComparison.Ordinal) ? "… !" : "…";
+                if (end.Length > 1) text = text.Substring(0, text.Length - 2);
+                while (text.Length > 1 && LabelWidth(text + end) > room) text = text.Substring(0, text.Length - 1).TrimEnd();
+                return text + end;
             }
 
             private void Disc(float x, float y, float size, Color colour)

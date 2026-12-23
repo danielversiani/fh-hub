@@ -70,12 +70,13 @@ namespace ForzaPaddock.Core.Telemetry
 
         /// <summary>
         /// The files of the best laps: the fastest of each car, in each class it was driven in, on each
-        /// track (the older one when two have the same time).
+        /// track and in each condition of it (ADR-0042: dry, wet and snow apart, and the laps that do not
+        /// say it), the older one when two have the same time.
         /// </summary>
         public static HashSet<string> Best(IEnumerable<LapInfo> laps)
         {
             var best = Tracks(laps)
-                .SelectMany(t => t.Laps.GroupBy(l => (l.carOrdinal, l.carClass)))
+                .SelectMany(t => t.Laps.GroupBy(l => (l.carOrdinal, l.carClass, l.Track?.Surface ?? TrackSurface.Unknown)))
                 .Select(car => car.OrderBy(l => l.time).ThenBy(l => l.recordedAt, StringComparer.Ordinal).First().file);
             return new HashSet<string>(best, StringComparer.Ordinal);
         }

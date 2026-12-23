@@ -49,7 +49,7 @@ namespace ForzaPaddock.App.Ui
             _store = store;
             var cues = store.Cues;
 
-            _status = Content.Add(new Card(T.Get("training.eyebrow"), T.Get("training.cues.title"), T.Get("training.cues.description")) { Highlight = true });
+            _status = Content.Add(new Card(T.Get("training.eyebrow"), T.Get("training.cues.title"), T.Get("training.cues.description")));
             var stats = _status.Add(new Columns { StackBelow = 0, Gap = Theme.S(12) });
             stats.Add(_outputStat);
             stats.Add(_voiceStat);

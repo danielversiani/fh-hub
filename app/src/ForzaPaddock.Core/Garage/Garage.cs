@@ -26,6 +26,14 @@ namespace ForzaPaddock.Core.Garage
         public DateTime WrittenAt;
         public string Name = "";
         public string Creator = "";
+        /// <summary>
+        /// <see cref="WrittenAt"/> is the hour the whole save was copied (put back, synced), not of a use of this tune
+        /// (<see cref="TuneBuilds.MarkCopies"/>).
+        /// </summary>
+        public bool Copied;
+
+        /// <summary>When the tune was last used, as far as known: the last writing, or the saving when that was a copy of the save.</summary>
+        public DateTime UsedAt => Copied || WrittenAt < SavedAt ? SavedAt : WrittenAt;
 
         /// <summary>A container's name and header, or null for another kind of container.</summary>
         public static SavedTune? Parse(string folder, byte[] header, DateTime writtenAt)
@@ -69,7 +77,7 @@ namespace ForzaPaddock.Core.Garage
         /// applying a tune writes its container, so the last one written is the best guess.
         /// </summary>
         public static SavedTune? LikelyApplied(IEnumerable<SavedTune> tunes, int ordinal) =>
-            tunes.Where(t => t.Ordinal == ordinal).OrderByDescending(t => t.WrittenAt).ThenByDescending(t => t.SavedAt).FirstOrDefault();
+            tunes.Where(t => t.Ordinal == ordinal).OrderByDescending(t => t.UsedAt).ThenByDescending(t => t.SavedAt).FirstOrDefault();
     }
 
     /// <summary>
@@ -630,7 +638,7 @@ namespace ForzaPaddock.Core.Garage
                 info.Confirmed = garage.Ordinals.IsConfirmed(ordinal);
                 info.Source = garage.Ordinals.SourceOf(ordinal);
             }
-            var tune = SavedTune.LikelyApplied(garage.Saved, ordinal);
+            var tune = garage.Applied(ordinal);
             if (tune != null && (tune.Name.Length > 0 || tune.Creator.Length > 0))
             {
                 info.TuneName = tune.Name.Trim();

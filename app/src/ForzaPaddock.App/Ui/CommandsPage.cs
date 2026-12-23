@@ -27,7 +27,7 @@ namespace ForzaPaddock.App.Ui
         public CommandsPage(MainForm app) : base(T.Get("commands.page.name"))
         {
             _app = app;
-            Content.Add(new Card(T.Get("commands.page.eyebrow"), T.Get("commands.page.title"), T.Get("commands.page.description")) { Highlight = true });
+            Content.Add(new Card(T.Get("commands.page.eyebrow"), T.Get("commands.page.title"), T.Get("commands.page.description")));
 
             // The three boxes: one at a time, with its tab's content under the chips.
             var pick = Content.Add(new Row { Gap = Theme.S(12) });

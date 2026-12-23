@@ -1706,7 +1706,7 @@ namespace ForzaPaddock.App.Speedo.Light
                 var colour = Kit.GapColour(t.Delta, o, o.Ink);
                 double middle = x + 256, d = Kit.Clamp(delta, -1, 1) * half;
                 Kit.Text(c, Kit.Gap(t.Delta, o), x + 130, y, 48, Face, 700, colour == o.Ink ? o.Ink : Kit.Mix(colour, White, .4), "right", max: 148);
-                var tag = Kit.RefTag(t.DeltaRef);
+                var tag = Kit.RefTag(t);
                 if (tag.Length > 0) Kit.Text(c, tag, middle, y - 27, 20 * o.TextScale, Face, 500, o.Ink, alpha: .7, max: 2 * half);
                 Kit.Line(c, middle - half, y, middle + half, y, 12, o.Ink, .13, 0, "round");
                 for (var i = -2; i <= 2; i++)

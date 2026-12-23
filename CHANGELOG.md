@@ -6,6 +6,32 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### Adicionado
+- 2026-12-23: **App 0.1.1-beta.7** (o dono: *"Atualiza a versão do site com essa daí que tem o controle mais bonito"*): o visual novo, a página de vibração e a condição da pista, tudo descrito nos itens abaixo. O prazo dos betas não muda (45 dias a partir da montagem), e a beta 6 continua valendo até o fim do dela. As três imagens da janela na página do app mostram a versão nova.
+- 2026-12-23: **App: uma página só para a vibração** ([ADR-0043](docs/adr/0043-uma-pagina-de-vibracao.md); desenho aprovado pelo dono; não sentida no jogo):
+  - as abas DualSense e Xbox viraram uma página, com a foto do controle acendendo a parte que vibra, uma linha por efeito e o Testar junto do ajuste; clicar numa parte da foto mostra o que vibra nela;
+  - **saindo de frente e saindo de traseira:** o jogador escolhe o cabo esquerdo, o direito ou os dois (pedido do dono);
+  - uma faixa desenha a partir de quando cada escorregamento avisa, no Xbox e no DualSense (a mesma cara nos dois, a pedido do dono; a vibração do DualSense continua a mesma);
+  - "Vibração ligada" agora para o tablet também, e o Testar chega a ele.
+- 2026-12-23: **App: mais fundo em volta do menu e da página** (pedido do dono): a margem dos lados e de baixo passou de 12 para 22 px e depois para 30, e a de cima cresceu junto (sugestão).
+- 2026-12-22: **App: janela mais limpa, cores livres e troca na hora** (pedidos do dono; os detalhes são sugestões do agente):
+  - **o clique responde na hora:** o menu e a página velha se mexem antes de a nova ficar pronta, e as outras páginas são preparadas com o app parado; trocar de preset não refaz mais a página Layout escondida;
+  - **cor livre** no fundo da janela e nos cards, vidro escuro ou claro, controle de sólido a vidro e brilho do destaque de 0% a 160%, em Ajustes › Aparência. O texto continua legível em qualquer escolha;
+  - **menos coisas na janela:** o estado do jogo e uma barra só (Editar, presets, lupa, Ligar overlays) soltos em cima; saem o nome do app, o botão de apoio do alto, o rodapé e as linhas; cada card tem um nome só, com a explicação no "i"; botões sem maiúsculas;
+  - **Início** como na imagem do conceito: três números grandes, a lista de presets, ligar os overlays e a última volta.
+- 2026-12-22: **App: moldura de vidro com luz por baixo**, primeira etapa do visual novo que o dono aprovou para o site e o app (os detalhes são sugestões do agente, a confirmar):
+  - fundo ardósia com uma pista discreta; o menu e a página num vidro fosco, ligados por uma abertura que desliza e estica até a parte escolhida, e a página entra junto;
+  - o item e a aba abertos num bloco escuro com a luz da cor de destaque por baixo; cartões em ardósia;
+  - Ardósia é o fundo padrão; quem vem de uma versão anterior passa uma vez para ela (o Preto fica), e os outros quatro fundos continuam em Aparência;
+  - sem movimento com as animações do Windows desligadas ou o jogo na frente.
+- 2026-12-22: **App: condição da pista e tunagem em cada volta** ([ADR-0042](docs/adr/0042-condicao-da-pista-e-tunagem-em-cada-volta.md); não visto no jogo):
+  - **condição da pista:** cada volta guarda a estação, o clima e o estado (seco, chuva ou neve), lidos na inscrição do campeonato, na página do Rivals ou no cartão do EventLab, ou escolhidos em LABS › Voltas. Recordes, melhores voltas e setores são separados por estado;
+  - **"!" ao lado da referência:** o app sempre compara, e avisa quando a outra volta é de outra condição ou não diz a condição (voltas de antes desta versão), na barra de delta, na faixa de HUD, no minimapa, no radar, nos velocímetros de luz, nos recordes e na análise 3D;
+  - **tunagem:** cada volta e cada recorde mostram a tunagem usada ("?" quando é só a mais provável). O novo `tune-builds.json` guarda qual tunagem está em qual configuração do carro;
+  - **uma curva de motor por tunagem,** para o conta-giros não errar ao trocar a tunagem no mesmo carro; enquanto a nova é aprendida, vale a mais parecida do mesmo motor;
+  - **notas por tunagem:** nas caixas, a nota da tunagem vem primeiro, com o nome dela, e a do carro diz que vale para todas as cópias;
+  - **a tela passa a ser lida nos menus mesmo sem overlays,** só para a condição da pista, com um ajuste para desligar.
+
 ### Alterado
 - 2026-12-23: **Página do app: seis vídeos refeitos** (pedido do dono: *"As letras estão pequenas, o zoom vai pra um enquadramento não muito bom"*). Abertura, delta, fantasma, velocímetro, escorregões e corridas agora têm a câmera parada, o overlay do assunto grande e uma frase curta em português ou inglês. A parte de corridas passou a dizer o que importa para o dono: carros sugeridos pelos seus próprios resultados e o lembrete das próximas provas no carregamento. Os de tunes, personalização e análise 3D continuam os antigos. O texto do velocímetro dizia 18 modelos prontos; são 21 desde a beta 6.
 

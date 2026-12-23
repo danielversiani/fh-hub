@@ -2149,10 +2149,23 @@ namespace ForzaPaddock.App
             using (var form = new MainForm(startHidden: false, preview: true, lapsFolder: Value("laps")))
             {
                 var look = form.Look;
-                if (Value("ground") is string ground) look.ground = ground;
+                if (Value("ground") is string ground)
+                {
+                    look.ground = ground[0] == '#' ? Core.Look.AppLook.CustomGround : ground;
+                    if (ground[0] == '#') look.groundColour = ground;
+                }
+                if (Value("glasstone") is string tone) look.glassTone = tone;
+                if (Value("cards") is string cards) look.cardColour = cards;
+                if (Value("through") is string through) look.cardGlass = int.Parse(through, CultureInfo.InvariantCulture);
+                if (Value("power") is string power)
+                {
+                    look.glowStrength = int.Parse(power, CultureInfo.InvariantCulture);
+                    look.glow = look.glowStrength > 0;
+                }
                 if (Value("accent") is string accent) look.UseCustom(accent, Value("accent2") ?? "");
                 if (Value("text") is string text) look.textSize = int.Parse(text, CultureInfo.InvariantCulture);
                 look.menuNames = options.Contains("names");
+                if (Value("lang") is string lang) T.Use(lang);
                 look.dots = !options.Contains("plain");
                 Ui.HomePage.StepsInPictures = options.Contains("steps");
                 var news = Path.Combine(folder, "news.json");
@@ -2164,8 +2177,10 @@ namespace ForzaPaddock.App
                 form.Show();
                 // "dpi=144": as on a monitor at 150%.
                 if (Value("dpi") is string dpi) Ui.Theme.SetDpi(int.Parse(dpi, CultureInfo.InvariantCulture));
+                // "live": the look changed with the pages already made, as in Settings › Appearance; else a window made in it.
+                if (options.Contains("live")) form.OpenAll();
                 form.ApplyLook();
-                form.RebuildUi();
+                if (!options.Contains("live")) form.RebuildUi();
                 var size = (Value("size") ?? "1280x860").Split('x').Select(n => int.Parse(n, CultureInfo.InvariantCulture)).ToArray();
                 form.ClientSize = new Size(Ui.Theme.S(size[0]), Ui.Theme.S(size[1]));
                 Application.DoEvents();
@@ -2174,8 +2189,40 @@ namespace ForzaPaddock.App
                     WindowClicks.Run(form, folder, part);
                     return;
                 }
+                // "motion=home-overlays,overlays-delta": the changes of page in pictures, and how long each takes to draw.
+                if (options.Contains("open"))
+                {
+                    form.RenderOpenings(folder, options.Contains("warm"));
+                    return;
+                }
+                if (options.Contains("glass"))
+                {
+                    form.CheckGlass(folder);
+                    return;
+                }
+                if (Value("motion") is string turns)
+                {
+                    foreach (var turn in turns.Split(',')) form.RenderMotion(folder, turn.Split('-')[0], turn.Split('-')[1]);
+                    return;
+                }
                 // "design=Monocelha": the speedometer's page with this one shown; "game": where it goes on the game's screen.
                 if (Value("design") is string named) form.ShowDesign(named, options.Contains("game"), Value("scene"));
+                // "feel=dualsense:2": the vibration page with this controller and this effect open; "link": its closed part too; "lit": the photo as in a test.
+                if (Value("feel") is string feel)
+                {
+                    form.Go("feel");
+                    var vibration = (Ui.FeelPage)form.PageOf("feel");
+                    vibration.Pose(feel.Split(':')[0], int.Parse(feel.Split(':')[1], CultureInfo.InvariantCulture), options.Contains("link"));
+                    if (options.Contains("lit")) vibration.PoseLit();
+                    vibration.PoseTop(options.Contains("changed"), options.Contains("presets"));
+                    if (options.Contains("changed"))
+                        for (var i = 0; i < 12; i++)
+                        {
+                            // The window's tick works out that the preset changed.
+                            System.Threading.Thread.Sleep(60);
+                            Application.DoEvents();
+                        }
+                }
                 form.RenderPages(folder, "", Value("pages")?.Split(','));
                 if (Value("search") is string sought) form.RenderSearch(folder, sought);
                 if (!options.Contains("parts")) return;

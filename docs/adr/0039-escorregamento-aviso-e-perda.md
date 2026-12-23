@@ -254,6 +254,7 @@ Nenhuma respondida ainda. A versão de teste usa as escolhas marcadas abaixo, pa
 - **E6. O DualSense muda agora?**
   - (a) Muda junto.
   - (b) Fica como você aprovou em 2026-12-03 ("ficou bom") até você testar o novo no Xbox, pelo tablet. **Sugestão do agente, usada nas duas versões de teste.**
+  - **Resposta do dono (2026-12-23):** a mesma linguagem visual nos dois, com cada um funcionando do seu jeito. O DualSense ganhou o "Quando avisar" e a faixa e manteve a regra dele ([ADR-0043](0043-uma-pagina-de-vibracao.md), item 4).
 - **E7. Saindo de traseira: o aviso fica?** (segunda rodada) As saídas de traseira são súbitas: nem a primeira versão nem a segunda avisam antes delas (3% das 145 saídas das gravações, nenhuma das 7 das voltas), e em 30 o aviso liga em 4,7% do tempo em curva, 77% dele sem perda em seguida.
   - (a) Fica, em 30 como os outros. **Usada na segunda versão de teste.**
   - (b) Padrão de 0 a 10 só nesse cartão (a sensibilidade já é de cada efeito).

@@ -155,8 +155,11 @@ namespace ForzaPaddock.App.Ui
                 if (page.IsDisposed) continue;
                 // A section title's rows are its siblings in the stack, not its children: mapped first.
                 var headers = new Dictionary<Control, SectionHeader>();
-                CollectHeaders(page, headers);
-                Walk(page, "", headers, section, tabKey, tab, entries);
+                foreach (var part in page.Beside.Prepend(page))
+                {
+                    CollectHeaders(part, headers);
+                    Walk(part, "", headers, section, tabKey, tab, entries);
+                }
             }
             return entries;
         }
@@ -182,6 +185,10 @@ namespace ForzaPaddock.App.Ui
                 if (header != null && header.Text.Length > 0) childPlace = Join(place, header.Text);
                 switch (child)
                 {
+                    case FeelRow effect:
+                        into.Add(new Entry(effect.FullName, effect.Head.Help, place, section, tabKey, tab, effect.Head, header));
+                        childPlace = Join(place, effect.FullName);
+                        break;
                     case Card card:
                         var title = card.Title.Length > 0 ? card.Title : card.Eyebrow;
                         if (title.Length > 0)
@@ -209,6 +216,10 @@ namespace ForzaPaddock.App.Ui
                             var label = (string.IsNullOrEmpty(block?.AccessibleName) ? block?.Text : block!.AccessibleName) ?? row.Controls.OfType<PillButton>().FirstOrDefault()?.Text ?? "";
                             if (label.Length > 0) into.Add(new Entry(label, icon.Help, childPlace, section, tabKey, tab, row, header));
                         }
+                        break;
+                    case Stack side when side.Tag is string name:
+                        // The controller, on the vibration page.
+                        childPlace = Join(place, name);
                         break;
                 }
                 Walk(child, childPlace, headers, section, tabKey, tab, into);
@@ -332,6 +343,7 @@ namespace ForzaPaddock.App.Ui
             }
             Dismiss();
             _go(entry.TabKey);
+            (_tabs().FirstOrDefault(t => t.tabKey == entry.TabKey).page as IReveal)?.Reveal(entry.Target);
             if (entry.Header != null && !entry.Header.IsDisposed && !entry.Header.Open) entry.Header.SetOpen(true);
             // After the tab is shown and laid out, so the row has its place.
             var form = FindForm();
@@ -487,7 +499,7 @@ namespace ForzaPaddock.App.Ui
             var g = e.Graphics;
             Theme.Smooth(g);
             // A card over the page, its edge lit by the accent; flat inside, for the list and the text box on it.
-            CardGround.Flat(g, ClientRectangle, Parent?.BackColor ?? Theme.Bg);
+            if (!Glass.Slice(g, this, ClientRectangle)) CardGround.Flat(g, ClientRectangle, Parent?.BackColor ?? Theme.Bg);
             var r = new RectangleF(0.5f, 0.5f, Width - 1.5f - Theme.CardShadow, Height - 1.5f - Theme.CardShadow);
             Theme.Shadow(g, r, Theme.CardShadow, Theme.CardCorner);
             Theme.Fill(g, r, Theme.CardCorner, Theme.Surface);

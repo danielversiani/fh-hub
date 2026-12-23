@@ -514,7 +514,7 @@ namespace ForzaPaddock.App.Screens
             var lines = ocr.Read(stride == width * 4 ? bgra : Repack(bgra, width, height, stride), width, height);
             read = lines;
             var info = ScreenParser.Read(lines, width, height, highlight);
-            races?.Screen(lines, bgra, width, height, stride, info.Kind);
+            races?.Screen(lines, bgra, width, height, stride, info.Kind, highlight);
             // The chosen card's name was missed: the card alone, larger (a short "M2" comes out so).
             if (info.CardUnread && info.Card.HasValue)
                 ScreenParser.ReadCard(ocr.ReadPart(bgra, width, height, stride, info.Card.Value), info);

@@ -321,6 +321,10 @@ namespace ForzaPaddock.App.Ui
             TextRenderer.DrawText(g, HomePage.LapTime((float)lap.time), Theme.Display(14f), p.Time, Theme.Text, OneLine);
             var car = LapsPage.CarOf(_app, lap);
             if (_imported) car = (lap.by.Length > 0 ? lap.by : T.Get("laps.imported.noName")) + "  ·  " + car;
+            // The track's condition and the tune, when the lap has them (ADR-0042).
+            var condition = TrackText.Of(lap.Track);
+            if (condition.Length > 0) car += "  ·  " + condition;
+            if (lap.tune.Length > 0) car += "  ·  " + lap.tune + (lap.tuneGuess ? "?" : "");
             TextRenderer.DrawText(g, car, Theme.Body(9.25f), p.Car, Theme.Text, OneLine);
             if (line.Best)
             {

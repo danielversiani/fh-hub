@@ -186,7 +186,7 @@ namespace ForzaPaddock.App.Overlay
             var box = d.Box;
             if (box != null) foreach (var f in _boxFields) key.Append(f.GetValue(box)).Append('|');
             key.Append(r.TopKind).Append('|').Append(r.Top != null).Append(r.Top?.IsLap).Append(r.Top?.Time).Append(r.Top?.Source?.Driver).Append('|')
-               .Append(r.Session != null).Append(r.Session?.Time).Append('|').Append(r.EstimateIsLap).Append(r.EstimateFrom);
+               .Append(r.Session != null).Append(r.Session?.Time).Append('|').Append(r.EstimateIsLap).Append(r.EstimateFrom).Append(r.Top?.Mark).Append(r.Session?.Mark);
             // The cards' still parts: what the one reference is, the window's accent, and the sector the car is in.
             if (d.IsCard) key.Append('|').Append(r.Session?.IsLap).Append(BoxPainter.CardAccent.ToArgb());
             if (d.Model == DeltaModel.CardWide) key.Append('|').Append(r.Sectors.Current).Append(r.Sectors.Finished);
@@ -446,7 +446,7 @@ namespace ForzaPaddock.App.Overlay
                 X1 = _d.showNames ? 716f : 700f;
                 var rows = new List<(Side side, string name)>();
                 if (_d.HasTop) rows.Add((new Side { Y = _d.TopSpine, Dir = -1, Gap = _r.Top }, TopName()));
-                rows.Add((new Side { Y = _d.SessionSpine, Dir = -1, Gap = _r.Session }, T.Get("deltabar.ref.Session")));
+                rows.Add((new Side { Y = _d.SessionSpine, Dir = -1, Gap = _r.Session }, Marked(T.Get("deltabar.ref.Session"), _r.Session)));
                 foreach (var (s, _) in rows) s.Colour = ColourOf(s.Gap);
                 if (Still)
                 {
@@ -504,6 +504,8 @@ namespace ForzaPaddock.App.Overlay
                 var s = new Side { Y = _d.CompactBar + 5f, Dir = -1, Gap = main };
                 s.Colour = ColourOf(main);
                 if (Moving) Text(DeltaText.Gap(main?.Delta, _d.decimals, T.Culture), Numbers(40f), 40f, Mid, _d.CompactNumber, Align.Centre, s.Colour, 0f, glow: main != null, backed: main != null);
+                // This model does not name its main reference: the "!" stands beside the number.
+                if (Moving && main != null && main.Mark != ConditionMark.None) Text("!", _labels, 15f, X1, _d.CompactNumber, Align.Right, WithAlpha(_text, 0.86f), 0f);
                 FillBar(s, 5f, marks: false);
                 var y = _d.CompactBar + 8f;
                 var label = WithAlpha(_text, 0.86f);
@@ -511,7 +513,7 @@ namespace ForzaPaddock.App.Overlay
                 {
                     y += 18f;
                     var other = fromTop ? _r.Session : _r.Top;
-                    var name = fromTop ? T.Get("deltabar.ref.Session") : TopName();
+                    var name = fromTop ? Marked(T.Get("deltabar.ref.Session"), _r.Session) : TopName();
                     // The name has the room the number on its right leaves (measured: any typeface, any name).
                     var number = other == null ? Advance(T.Get("deltabar.none"), _labels, 10f, 0.12f) : Advance("−0.000", Numbers(16f), 16f, 0f);
                     if (Still) Text(Cut(name, _labels, 10.5f, 0.12f, X1 - number - 12f - X0), _labels, 10.5f, X0, y, Align.Left, label, 0.12f);
@@ -534,7 +536,12 @@ namespace ForzaPaddock.App.Overlay
                 }
             }
 
-            private string TopName()
+            /// <summary>A reference's name with the "!" of a lap in another or unknown condition of the track (ADR-0042; the owner, 2026-12-22).</summary>
+            private static string Marked(string name, RefGap? gap) => gap != null && gap.Mark != ConditionMark.None ? name + " !" : name;
+
+            private string TopName() => Marked(TopNameAlone(), _r.Top);
+
+            private string TopNameAlone()
             {
                 if (_r.TopKind == DeltaTop.Imported && _r.Top?.Source != null && _r.Top.Source.Driver.Length > 0)
                     return T.Format("deltabar.ref.ImportedBy", _r.Top.Source.Driver.ToUpper(T.Culture));
@@ -856,7 +863,7 @@ namespace ForzaPaddock.App.Overlay
                         : 7f;
                     var left = X0 - 6f;
                     Marker(left + 3f, labelLine, down: _d.Model == DeltaModel.Ruler);
-                    Text(Cut(T.Get("deltabar.ref.Session"), _labels, 10.5f, 0.12f, Mid - middle - left - 12f), _labels, 10.5f, left + 12f, labelLine, Align.Left, label, 0.12f);
+                    Text(Cut(Marked(T.Get("deltabar.ref.Session"), _r.Session), _labels, 10.5f, 0.12f, Mid - middle - left - 12f), _labels, 10.5f, left + 12f, labelLine, Align.Left, label, 0.12f);
                     Value(_r.Session, left + 12f, valueLine, Align.Left);
                     if (_d.HasTop)
                     {
@@ -880,15 +887,18 @@ namespace ForzaPaddock.App.Overlay
             {
                 room = Math.Max(30f, room);
                 if (Advance(text, family, size, tracking) <= room) return text;
-                while (text.Length > 1 && Advance(text + "…", family, size, tracking) > room) text = text.Substring(0, text.Length - 1).TrimEnd();
-                return text + "…";
+                // The "!" of another condition stays when the name does not.
+                var end = text.EndsWith(" !", StringComparison.Ordinal) ? "… !" : "…";
+                if (end.Length > 1) text = text.Substring(0, text.Length - 2);
+                while (text.Length > 1 && Advance(text + end, family, size, tracking) > room) text = text.Substring(0, text.Length - 1).TrimEnd();
+                return text + end;
             }
 
             /// <summary>A title centred on the bar clears the bottom row's names (as <see cref="Bottom"/> places them) by a small gap.</summary>
             private bool FitsBetweenNames(string title)
             {
                 const float gap = 14f;
-                var leftEnd = X0 + 6f + Advance(T.Get("deltabar.ref.Session"), _labels, 10.5f, 0.12f);
+                var leftEnd = X0 + 6f + Advance(Marked(T.Get("deltabar.ref.Session"), _r.Session), _labels, 10.5f, 0.12f);
                 var rightStart = _d.HasTop ? X1 - 6f - Advance(TopName(), _labels, 10.5f, 0.12f) : X1;
                 var half = Advance(title, _labels, 10.5f, 0.12f) / 2f;
                 return Mid - half >= leftEnd + gap && Mid + half <= rightStart - gap;

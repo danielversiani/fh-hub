@@ -193,7 +193,7 @@ namespace ForzaPaddock.App.Speedo.Light
                 var colour = none ? TextTint(o, .8) : Kit.Mix(Kit.GapColour(delta, o, o.Ink), White, .45);
                 var text = Kit.Gap(delta, o);
                 Cells(c, text, Cx, DeltaY + 30, 42, 500, colour, colour);
-                var tag = Kit.RefTag(t.DeltaRef);
+                var tag = Kit.RefTag(t);
                 var unit2 = TextTint(o, .5);
                 if (tag.Length > 0) Write(c, tag, Cx - DeltaHalf - 64, DeltaY + 30, 24 * o.TextScale, 500, unit2, unit2, .9, 1, 150);
             }

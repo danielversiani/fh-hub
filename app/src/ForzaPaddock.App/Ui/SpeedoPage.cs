@@ -75,7 +75,6 @@ namespace ForzaPaddock.App.Ui
 
             // In the game: shown or not, the units and the frame rate.
             Content.Add(_game);
-            _game.Highlight = true;
             _game.Add(_show);
             _show.CheckedChanged += (s, e) =>
             {
@@ -239,8 +238,12 @@ namespace ForzaPaddock.App.Ui
             var name = _app.IsPreview ? T.Get("speedo.engine.demo") : _app.CarName(curve.CarOrdinal);
             if (name.Length == 0) name = T.Format("car.number", curve.CarOrdinal);
             name += " · PI " + curve.PerformanceIndex.ToString(CultureInfo.InvariantCulture);
+            // Each tune has its own curve (ADR-0042).
+            var tune = curve.Tune == null ? "" : _app.Garage.TuneName(curve.Tune);
+            if (tune.Length > 0) name += " · " + tune;
             var n0 = T.Culture;
-            if (!curve.Ready) Tell(T.Format("speedo.engine.learning", name, ((int)Math.Round(curve.Coverage * 100f)).ToString(n0)), "");
+            if (curve.StandsInAt.HasValue) Tell(T.Format("speedo.engine.standIn", name, ((int)Math.Round(curve.StandsInAt.Value * 100f)).ToString(n0)), "");
+            else if (!curve.Ready) Tell(T.Format("speedo.engine.learning", name, ((int)Math.Round(curve.Coverage * 100f)).ToString(n0)), "");
             else
             {
                 var unit = units.Power;
@@ -1409,7 +1412,15 @@ namespace ForzaPaddock.App.Ui
             using (var corners = Theme.Round(new RectangleF(0f, 0f, Width, Height), Theme.CardCorner))
             {
                 corners.AddRectangle(new RectangleF(-1f, -1f, Width + 2f, Height + 2f));
-                using (var b = new SolidBrush(Parent?.BackColor ?? Theme.Bg)) g.FillPath(b, corners);
+                if (Parent != null && Theme.OnPage(Parent.BackColor) && Glass.Backdrop != null)
+                {
+                    var clip = g.Clip;
+                    g.SetClip(corners, System.Drawing.Drawing2D.CombineMode.Intersect);
+                    Glass.Slice(g, this, ClientRectangle, cut: true);
+                    g.Clip = clip;
+                }
+                else
+                    using (var b = new SolidBrush(Parent?.BackColor ?? Theme.Bg)) g.FillPath(b, corners);
             }
         }
 

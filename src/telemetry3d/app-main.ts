@@ -73,6 +73,9 @@ const TEXT = {
     customHelp: 'Nenhuma rota do jogo tem este formato: uma rota do EventLab.',
     rename: 'Dar nome à pista',
     best: 'melhor',
+    surface: { Dry: 'seco', Wet: 'chuva', Snow: 'neve' },
+    otherCondition: '! As duas voltas são de condições de pista diferentes.',
+    noCondition: '! Uma das voltas não diz a condição da pista.',
     empty:
       'Nenhuma volta gravada ainda. Termine uma volta (ou uma corrida de ponto a ponto) com o app aberto.',
     delta: 'Diferença no ponto',
@@ -150,6 +153,9 @@ const TEXT = {
     customHelp: 'No route of the game has this shape: an EventLab route.',
     rename: 'Name the track',
     best: 'best',
+    surface: { Dry: 'dry', Wet: 'wet', Snow: 'snow' },
+    otherCondition: '! The two laps were on tracks in different conditions.',
+    noCondition: "! One of the laps does not say the track's condition.",
     empty: 'No laps recorded yet. Finish a lap (or a sprint) with the app open.',
     delta: 'Gap at this point',
     ahead: 'B ahead',
@@ -1176,7 +1182,10 @@ function start() {
       (best ? ` · ${TEXT[lang].best}` : '') +
       (m.sent ? ` · ${sentText(m)}` : '') +
       (m.imported ? ` · ${m.by ? `${TEXT[lang].by} ${m.by}` : TEXT[lang].imported}` : '');
-    return `${star}${when} · ${kind} ${formatTime(m.time)}${marks}`;
+    const surface = (TEXT[lang].surface as Record<string, string>)[m.surface];
+    const track = surface ? ` · ${surface}` : '';
+    const tune = m.tune ? ` · ${m.tune}${m.tuneGuess ? '?' : ''}` : '';
+    return `${star}${when} · ${kind} ${formatTime(m.time)}${track}${tune}${marks}`;
   }
 
   function sentText(m: LapMeta): string {
@@ -1204,19 +1213,20 @@ function start() {
     const tracks = groupTracks(metas);
     const t = m ? tracks.find((x) => x.laps.some((y) => y.file === m.file)) : undefined;
     const name = t ? trackLabel(t) : undefined;
+    const mark = m && pick === pickB ? conditionMark(m) : '';
     pick.replaceChildren(
       el('b', { style: `color:${colour}` }, label),
       el(
         'span',
         {},
         m
-          ? `${name && pick === pickA ? `${name.name} · ` : ''}${formatTime(m.time)} · ${carName(m)}`
+          ? `${name && pick === pickA ? `${name.name} · ` : ''}${formatTime(m.time)}${mark ? ' !' : ''} · ${carName(m)}`
           : TEXT[lang].none,
       ),
       icon('down'),
     );
     pick.title = m
-      ? `${name ? `${name.name}${name.km ? ` · ${name.km}` : ''} · ` : ''}${describe(m, isBest(m))} · ${carName(m)}`
+      ? `${name ? `${name.name}${name.km ? ` · ${name.km}` : ''} · ` : ''}${describe(m, isBest(m))} · ${carName(m)}${mark ? `\n${mark}` : ''}`
       : '';
     box.replaceChildren(pick);
     if (name?.custom && pick === pickA) box.append(customPill());
@@ -1267,20 +1277,34 @@ function start() {
     box.append(remove);
   }
 
-  /** B: the one chosen if it is on A's track, or else the best of A's car there, or of any car. */
+  /** B: the one chosen if it is on A's track, or else the best of A's car there (in A's condition first), or of any car. */
   function chooseB(): string {
     const a = metas.find((m) => m.file === fileA);
     if (!a) return '';
     const others = metas.filter((m) => m.file !== fileA && sameTrack(m, a));
     if (fileB && others.some((m) => m.file === fileB)) return fileB;
     const fastest = (list: LapMeta[]) => [...list].sort((x, y) => x.time - y.time)[0]?.file;
-    return fastest(others.filter((m) => sameRoute(m, a))) ?? fastest(others) ?? '';
+    const own = others.filter((m) => sameRoute(m, a));
+    // In A's condition of the track first (ADR-0042); without one, compared all the same, and marked.
+    return (
+      fastest(own.filter((m) => m.surface === a.surface)) ?? fastest(own) ?? fastest(others) ?? ''
+    );
   }
 
-  /** The player's best on this route with this car (other players' laps do not count). */
+  /** Why B gets the "!": the two laps' tracks were not in the same condition, or one of them does not say. */
+  function conditionMark(b: LapMeta): string {
+    const a = metas.find((m) => m.file === fileA);
+    if (!a || a === b || (a.surface && a.surface === b.surface)) return '';
+    return a.surface && b.surface ? TEXT[lang].otherCondition : TEXT[lang].noCondition;
+  }
+
+  /** The player's best on this route with this car, in this condition of the track (other players' laps do not count). */
   function isBest(m: LapMeta): boolean {
     if (m.imported) return false;
-    return !metas.some((o) => o !== m && !o.imported && sameRoute(o, m) && o.time < m.time);
+    return !metas.some(
+      (o) =>
+        o !== m && !o.imported && sameRoute(o, m) && o.surface === m.surface && o.time < m.time,
+    );
   }
 
   function renderLaps() {
@@ -1926,6 +1950,11 @@ async function loadFromUrl(receive: (data: unknown) => void) {
       trackName: '',
       imported: false,
       by: '',
+      season: '',
+      weather: '',
+      surface: '',
+      tune: '',
+      tuneGuess: false,
     });
     files.push({ file: url, data });
   }

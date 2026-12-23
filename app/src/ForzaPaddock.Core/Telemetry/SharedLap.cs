@@ -56,7 +56,7 @@ namespace ForzaPaddock.Core.Telemetry
 
         /// <summary>The file's text for this lap (the driver's name cleaned and cut).</summary>
         public static string Write(RecordedLap lap, string driver, string appVersion) =>
-            Json.Write(new SharedLap { driver = CleanName(driver), app = appVersion ?? "", lap = lap }, indent: false);
+            Json.Write(new SharedLap { driver = CleanName(driver), app = appVersion ?? "", lap = lap.ForOthers() }, indent: false);
 
         /// <summary>
         /// The lap in a file another player made, checked as data from outside: only the known fields,
@@ -93,6 +93,9 @@ namespace ForzaPaddock.Core.Telemetry
             problem = Problem.Damaged;
             if (!Valid(lap)) return null;
             lap.IsBest = false;
+            // The condition only in the words the app knows (as data from outside), and never a tune (ADR-0042).
+            lap = lap.ForOthers();
+            lap.Track = lap.Track;
             lap.Metres = RecordedLap.PathMetres(lap.Samples);
             driver = CleanName(shared.driver);
             problem = Problem.None;
@@ -151,6 +154,7 @@ namespace ForzaPaddock.Core.Telemetry
                 Distance = lap.Distance,
                 RecordedAt = lap.RecordedAt,
                 Driver = driver,
+                Track = lap.Track,
             };
             int d = lap.Channels.IndexOf("d"), t = lap.Channels.IndexOf("t"), x = lap.Channels.IndexOf("x"), z = lap.Channels.IndexOf("z");
             if (d < 0 || t < 0 || x < 0 || z < 0) return r;

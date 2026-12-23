@@ -1,6 +1,8 @@
 # 0035. Ajustar a vibração do Xbox: aviso de troca no controle todo, intensidade e frequência em cada efeito
 
 - **Status:** Aceita (pedido do dono em 2026-12-12; os detalhes marcados como sugestão aguardam o teste no jogo)
+- **Na tela:** desde 2026-12-23, os ajustes ficam na página "Vibração" ([ADR-0043](0043-uma-pagina-de-vibracao.md)).
+- **Em teste:** o [ADR-0039](0039-escorregamento-aviso-e-perda.md) (Proposta, em teste desde 2026-12-17) substituiria, nos quatro escorregamentos, o item (a)2 e as sugestões (b)2, (b)3, (b)4, (b)6 e o teste da (b)8, e muda o que (a)3 e (a)4 dão na prática. A versão de teste já usa o modelo novo; o status desta decisão só muda com o sim do dono.
 - **Data:** 2026-12-12
 - **Relacionada a:** [ADR-0028](0028-vibracao-do-controle-xbox.md) (amplia o item 4 da decisão dele), [ADR-0034](0034-vibracao-xbox-pelo-relatorio-do-controle.md) (o caminho até o controle, que não muda) e [ADR-0026](0026-gatilhos-e-vibracao-do-dualsense.md) (o DualSense, que não muda).
 

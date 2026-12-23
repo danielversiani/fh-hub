@@ -59,13 +59,21 @@ namespace ForzaPaddock.Core.Pad
         BrakeWeight,
         Wheelspin,
         ShiftCue,
-        /// <summary>"Saindo de frente": the front slides sideways more than the rear (the slip box's numbers), on the light right grip.</summary>
+        /// <summary>"Saindo de frente": the front slides sideways more than the rear (the slip box's numbers), on the light right grip unless the player picks another (<see cref="XboxFeel.understeerPlace"/>).</summary>
         Understeer,
-        /// <summary>"Saindo de traseira": the rear slides sideways more than the front, never with the handbrake pulled, on the heavy left grip.</summary>
+        /// <summary>"Saindo de traseira": the rear slides sideways more than the front, never with the handbrake pulled, on the heavy left grip unless the player picks another (<see cref="XboxFeel.oversteerPlace"/>).</summary>
         Oversteer,
         Kerbs,
         Impacts,
         Engine,
+    }
+
+    /// <summary>Which grip an effect is felt on (ADR-0043): the left motor is the heavy one, the right motor the light one.</summary>
+    public enum GripPlace
+    {
+        Left,
+        Right,
+        Both,
     }
 
     /// <summary>
@@ -139,6 +147,14 @@ namespace ForzaPaddock.Core.Pad
         [DataMember(Order = 15)] public bool kerbsFade = true;
         /// <summary>How long the rough surface goes on before the fade starts, in ms (<see cref="KerbFadeMinMs"/>–<see cref="KerbFadeMaxMs"/>).</summary>
         [DataMember(Order = 16)] public int kerbsFadeAfterMs = KerbFadeDefaultMs;
+        /// <summary>
+        /// Which grip understeer and oversteer are felt on, <see cref="GripPlace"/> names (the owner, 2026-12-23: "é bom
+        /// deixar a pessoa escolher qual motor ela quer que ative. Esquerdo, Direito, ambos"). Files from before the
+        /// choice get the motor each always had: the right (light) and the left (heavy) one.
+        /// </summary>
+        [DataMember(Order = 17)] public string understeerPlace = nameof(GripPlace.Right);
+        /// <inheritdoc cref="understeerPlace"/>
+        [DataMember(Order = 18)] public string oversteerPlace = nameof(GripPlace.Left);
 
         public XboxFeel()
         {
@@ -219,6 +235,33 @@ namespace ForzaPaddock.Core.Pad
 
         public bool CueOnBody => Cue != CuePlace.Trigger;
 
+        /// <summary>The grip understeer is felt on.</summary>
+        public GripPlace UndersteerOn => Place(understeerPlace, GripPlace.Right);
+
+        /// <summary>The grip oversteer is felt on.</summary>
+        public GripPlace OversteerOn => Place(oversteerPlace, GripPlace.Left);
+
+        private static GripPlace Place(string? name, GripPlace fresh) =>
+            Enum.TryParse<GripPlace>(name, out var place) && Enum.IsDefined(typeof(GripPlace), place) ? place : fresh;
+
+        /// <summary>The motors an effect can move with the choices now, 1 for each and 0 for the others (the page lights them on the controller).</summary>
+        public XboxMotors Where(XboxEffect effect)
+        {
+            switch (effect)
+            {
+                case XboxEffect.BrakeLock:
+                case XboxEffect.BrakeWeight: return new XboxMotors(0f, 0f, 1f, 0f);
+                case XboxEffect.Wheelspin: return new XboxMotors(0f, 0f, 0f, 1f);
+                case XboxEffect.ShiftCue: return new XboxMotors(CueOnBody ? 1f : 0f, CueOnBody ? 1f : 0f, 0f, CueOnTrigger ? 1f : 0f);
+                case XboxEffect.Understeer: return On(UndersteerOn);
+                case XboxEffect.Oversteer: return On(OversteerOn);
+                case XboxEffect.Engine: return On(GripPlace.Right);
+                default: return On(GripPlace.Both);
+            }
+        }
+
+        private static XboxMotors On(GripPlace place) => new XboxMotors(place == GripPlace.Right ? 0f : 1f, place == GripPlace.Left ? 0f : 1f, 0f, 0f);
+
         /// <summary>Fills what an older or hand-edited file lacks and pulls numbers into range.</summary>
         public XboxFeel Clean()
         {
@@ -236,6 +279,8 @@ namespace ForzaPaddock.Core.Pad
             // default, the grips' bump, and its cue's rhythm, if still the old default, the new firm one.
             if (string.IsNullOrEmpty(cuePlace) && shiftCue.hz == OldCueRate) shiftCue.hz = Steady;
             cuePlace = Cue.ToString();
+            understeerPlace = UndersteerOn.ToString();
+            oversteerPlace = OversteerOn.ToString();
             // On the page's half-second steps, so a hand-edited 1234 is not shown as "1 s" while 1.234 s is used.
             kerbsFadeAfterMs = (int)(Math.Round(KerbsFadeAfter / (double)KerbFadeStepMs) * KerbFadeStepMs);
             return this;
@@ -315,7 +360,7 @@ namespace ForzaPaddock.Core.Pad
     /// <summary>
     /// The four motors from the telemetry (ADR-0028, ADR-0035): the left trigger for a wheel locking under the
     /// brake, the right trigger for a driven wheel spinning, the shift cue on the right trigger, a bump on both
-    /// grips or both, and the grips for understeer (right) and oversteer (left), kerbs and rough edges on their
+    /// grips or both, and the grips for understeer and oversteer (right and left unless the player picks others, ADR-0043), kerbs and rough edges on their
     /// own side, and hits and landings on both, leaning to the side of the hit. Deterministic: time comes in.
     /// </summary>
     /// <remarks>
@@ -436,8 +481,8 @@ namespace ForzaPaddock.Core.Pad
             var spinLevel = TriggerTap(_spinPulse.Level(spinStage, _spin.Progress, spin.Use, nowMs), spin.Use, feel.Overall);
             var rightTrigger = cueOnTrigger ? cueLevel : spinLevel;
 
-            // The grips: kerbs on their side, fading on a surface that stays rough; understeer on the light
-            // motor, oversteer on the heavy one.
+            // The grips: kerbs on their side, fading on a surface that stays rough; understeer and oversteer
+            // on the grips the player chose (the light and the heavy motor unless changed).
             var s = p.SurfaceRumble;
             var kerbLeft = LiveHaptics.KerbLevel(Math.Max(s.FrontLeft, s.RearLeft));
             var kerbRight = LiveHaptics.KerbLevel(Math.Max(s.FrontRight, s.RearRight));
@@ -453,10 +498,10 @@ namespace ForzaPaddock.Core.Pad
 
             var under = feel.understeer!;
             var underStage = _under.Update(SlipSignals.SlideGate(p, under), SlipSignals.Understeer(p), SlipScale.SlideWarnLine(SlipScale.SensOf(under)), nowMs);
-            rightMotor = Math.Max(rightMotor, GripTap(_underPulse.Level(underStage, _under.Progress, under.Use, nowMs), under.Use, feel.Overall));
+            Slide(feel.UndersteerOn, GripTap(_underPulse.Level(underStage, _under.Progress, under.Use, nowMs), under.Use, feel.Overall), ref leftMotor, ref rightMotor);
             var over = feel.oversteer!;
             var overStage = _over.Update(SlipSignals.SlideGate(p, over), SlipSignals.Oversteer(p), SlipScale.SlideWarnLine(SlipScale.SensOf(over)), nowMs);
-            leftMotor = Math.Max(leftMotor, GripTap(_overPulse.Level(overStage, _over.Progress, over.Use, nowMs), over.Use, feel.Overall));
+            Slide(feel.OversteerOn, GripTap(_overPulse.Level(overStage, _over.Progress, over.Use, nowMs), over.Use, feel.Overall), ref leftMotor, ref rightMotor);
             Slip = new SlipReading(lockStage, spinStage, underStage, overStage, Math.Max(lockFront, lockRear), spinning);
 
             // Hits and landings on both, buzzing at their rhythm inside the fade.
@@ -561,6 +606,13 @@ namespace ForzaPaddock.Core.Pad
             return Math.Max(level, Math.Min(Math.Min(1f, strength), GripTapFloor / overall));
         }
 
+        /// <summary>A slide's level on the grips chosen for it, never lowering what is already there.</summary>
+        private static void Slide(GripPlace place, float level, ref float left, ref float right)
+        {
+            if (place != GripPlace.Right) left = Math.Max(left, level);
+            if (place != GripPlace.Left) right = Math.Max(right, level);
+        }
+
         /// <summary>
         /// Whether a motor pulsing <paramref name="rate"/> times a second is on <paramref name="sinceMs"/> into
         /// its beat (the first half of each beat; on for good from <see cref="XboxFeel.Steady"/>).
@@ -602,8 +654,11 @@ namespace ForzaPaddock.Core.Pad
                     if (feel.CueOnTrigger) rightTrigger = cue;
                     if (feel.CueOnBody) left = right = cue;
                     break;
-                case XboxEffect.Understeer: right = GripTap(SlipPulse.Sample(SlipBeat.Grip, s.Use, SlipScale.SensOf(s), elapsedMs), s.Use, feel.Overall); break;
-                case XboxEffect.Oversteer: left = GripTap(SlipPulse.Sample(SlipBeat.Grip, s.Use, SlipScale.SensOf(s), elapsedMs), s.Use, feel.Overall); break;
+                case XboxEffect.Understeer:
+                case XboxEffect.Oversteer:
+                    Slide(effect == XboxEffect.Understeer ? feel.UndersteerOn : feel.OversteerOn,
+                        GripTap(SlipPulse.Sample(SlipBeat.Grip, s.Use, SlipScale.SensOf(s), elapsedMs), s.Use, feel.Overall), ref left, ref right);
+                    break;
                 case XboxEffect.Kerbs:
                     var knock = Beat(KerbRateAt(s, feel.kerbsFollowSpeed, 25f), elapsedMs) ? s.Use : 0f;
                     if (side < 0) left = knock;

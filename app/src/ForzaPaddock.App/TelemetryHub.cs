@@ -261,6 +261,29 @@ namespace ForzaPaddock.App
             }
         }
 
+        private volatile TrackState? _track;
+
+        /// <summary>The condition of the track of the event on now or about to start (ADR-0042), for the laps; none during the demo.</summary>
+        public TrackState? Track
+        {
+            get => _track;
+            set
+            {
+                _track = value;
+                _session.Laps.Track = _demoOn ? null : value;
+            }
+        }
+
+        /// <summary>The tune on a build (ADR-0042): the laps driven with it are marked with it; its engine curve is its own only when the app is sure.</summary>
+        public void SetTune(string build, Core.Garage.TuneStamp? tune)
+        {
+            lock (_lock)
+            {
+                _session.Laps.SetTune(build, tune);
+                _session.Speedo.Engines.SetTune(build, tune != null && tune.Sure ? tune.Id : null);
+            }
+        }
+
         /// <summary>The demo's race: three laps of the made-up circuit, which counts metres (<see cref="SyntheticDrive.LapLength"/>).</summary>
         private static readonly Core.Hud.HudRace DemoRace = new Core.Hud.HudRace(3, true, SyntheticDrive.LapLength);
 
@@ -271,6 +294,7 @@ namespace ForzaPaddock.App
             _demoOn = on;
             // A plain value the session reads under its lock (HudRace is immutable).
             _session.HudRace = on ? DemoRace : _race;
+            _session.Laps.Track = on ? null : _track;
             if (!on) return;
             _demo = new Thread(DemoLoop) { IsBackground = true, Name = "Demo" };
             _demo.Start();

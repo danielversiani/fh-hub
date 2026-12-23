@@ -737,17 +737,18 @@ namespace ForzaPaddock.App.Overlay
                 CarCardCaps(g, T.Get(key).ToUpper(T.Culture), tagFont, CarCardQuiet, left, y, tagFont.Size * 0.1f);
                 y += tagH;
             }
-            if (carText.Length > 0)
+            // The tune's note first (ADR-0042: several copies of one car, each with its tune).
+            if (tuneText.Length > 0)
             {
-                // Both notes share a small box: the car's leaves the tune's its room, or takes about half.
-                var until = noteH > 0f ? Math.Max(bottom - noteH - gap * 1.5f, y + (bottom - y) * 0.5f) : bottom;
-                if (!none) Tag("carcard.notes.car");
-                y += CarCardWords(g, carText, textFont, none ? CarCardQuiet : CardText, left, y, width, until - y) + gap * 1.5f + spare;
-            }
-            if (tuneText.Length > 0 && y + tagH + textFont.GetHeight(g) <= bottom + 1f)
-            {
+                // Both notes share a small box: the tune's leaves the car's its room, or takes about half.
+                var until = carH > 0f ? Math.Max(bottom - carH - gap * 1.5f, y + (bottom - y) * 0.5f) : bottom;
                 Tag("carcard.notes.tune");
-                CarCardWords(g, tuneText, textFont, CardText, left, y, width, bottom + 1f - y);
+                y += CarCardWords(g, tuneText, textFont, CardText, left, y, width, until - y) + gap * 1.5f + spare;
+            }
+            if (carText.Length > 0 && (none || y + tagH + textFont.GetHeight(g) <= bottom + 1f))
+            {
+                if (!none) Tag("carcard.notes.car");
+                CarCardWords(g, carText, textFont, none ? CarCardQuiet : CardText, left, y, width, bottom + 1f - y);
             }
         }
     }

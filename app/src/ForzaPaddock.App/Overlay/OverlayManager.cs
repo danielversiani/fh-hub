@@ -125,6 +125,23 @@ namespace ForzaPaddock.App.Overlay
         /// <summary>The upcoming races box's data (ADR-0030), or null.</summary>
         public Screens.RacesWatch? Races { get; set; }
 
+        /// <summary>The game's menus are read for the track's condition of the next event, whatever boxes are on (ADR-0042; the player can turn it off).</summary>
+        public bool ReadsCondition { get; set; } = true;
+
+        private int _idleTicks;
+
+        /// <summary>The races' packets, and the track's condition for the laps (ADR-0042): with any box on or none.</summary>
+        private void FollowTrack(Frame frame)
+        {
+            if (Races == null) return;
+            Races.Packet(frame.Fresh ? frame.Packet : null);
+            if (_ticks % 8 == 0 || _windows.Count == 0) _hub.Track = Races.Track();
+        }
+
+        /// <summary>The screens to read for the condition: the menus, and the sign-ups over the world with the car standing.</summary>
+        private bool ConditionReading(Frame frame) =>
+            ReadsCondition && Races != null && !_editing && !_hub.DemoOn && _game.InFront && (frame.Standing || !frame.Driving);
+
         /// <summary>Raised when the player changed an option on a box itself (the races box's button): to save it.</summary>
         public event EventHandler? OptionsChanged;
 
@@ -811,11 +828,20 @@ namespace ForzaPaddock.App.Overlay
             {
                 UpdateGrid();
                 _padReader.Want(false);
-                if (Races != null) Races.Logging = false;
                 _hub.HudRace = null;
                 _hudSlot = 0;
-                // The owner's sheet mode reads the tune screens even with no box (ADR-0033).
-                _screens?.Want(SheetReading && !_hub.DemoOn && _game.InFront && !_hub.Snapshot().Driving ? _game.ScreenBounds : (Rectangle?)null);
+                // Nothing to draw: four looks a second are enough.
+                if (_idleTicks++ % 8 != 0) return;
+                var idle = _hub.Snapshot();
+                FollowTrack(idle);
+                var condition = ConditionReading(idle);
+                if (Races != null)
+                {
+                    Races.Logging = ReadsCondition;
+                    if (ReadsCondition) Races.Reading(condition && _screens != null && _screens.Available, WhyNotRead());
+                }
+                // The owner's sheet mode reads the tune screens even with no box (ADR-0033); so does the track's condition (ADR-0042).
+                _screens?.Want(condition || (SheetReading && !_hub.DemoOn && _game.InFront && !idle.Driving) ? _game.ScreenBounds : (Rectangle?)null);
                 return;
             }
             var frame = _hub.Snapshot();
@@ -836,14 +862,12 @@ namespace ForzaPaddock.App.Overlay
             if (padBoxes && PadBoxes.MayShowXboxPhoto(Options, white: false)) ForzaPaddock.App.Pad.XboxPhotoArt.Warm(white: false);
             if (padBoxes && PadBoxes.MayShowXboxPhoto(Options, white: true)) ForzaPaddock.App.Pad.XboxPhotoArt.Warm(white: true);
             // The championship follows the races even while the box is hidden (ADR-0030), and only with
-            // the races box in the layout (item 7: the screen is read only with that box).
+            // the races box in the layout (item 7), or for the laps' condition (ADR-0042).
             var racesBox = _loaded && Races != null && _preset?.Find(BoxKind.Races) != null;
-            if (Races != null) Races.Logging = racesBox;
-            if (racesBox)
-            {
-                Races!.Packet(frame.Fresh ? frame.Packet : null);
-                frame.Races = Races.Board(_hub.LastCar(), Options);
-            }
+            var conditionReading = ConditionReading(frame);
+            if (Races != null) Races.Logging = racesBox || ReadsCondition;
+            FollowTrack(frame);
+            if (racesBox) frame.Races = Races!.Board(_hub.LastCar(), Options);
             // The HUD boxes take the race's laps and kind from it (2026-12-10): the Data Out has no lap
             // count. Without the races box there is none, and the laps box shows "2/–". They read it from
             // the next packet on (a tick late at most).
@@ -854,7 +878,7 @@ namespace ForzaPaddock.App.Overlay
             // The car box names the car picked on a car list (2026-12-12): its menus are read too.
             var carReading = !frame.Driving && _preset?.Find(BoxKind.Car) != null;
             var sheetReading = SheetReading && !frame.Driving && !_editing && !_hub.DemoOn && _game.InFront;
-            var readScreen = sheetReading || (_loaded && !_editing && !_hub.DemoOn && _game.InFront && (tunesReading || carReading || (racesBox && frame.Standing)));
+            var readScreen = sheetReading || conditionReading || (_loaded && !_editing && !_hub.DemoOn && _game.InFront && (tunesReading || carReading || (racesBox && frame.Standing)));
             // The game is read behind the boxes only for the tunes and notes, whose cards a box can cover.
             // The races box lives beside the game's lists: it is only blanked out, never left out of the
             // captures, or it blinks in Moonlight and OBS (owner, 2026-12-04).
@@ -863,12 +887,7 @@ namespace ForzaPaddock.App.Overlay
                 .Select(p => new OwnBox(p.Value.Bounds, p.Value.Handle, (tunesReading || sheetReading) && p.Key.KindValue != BoxKind.Races))
                 .ToList();
             _screens?.Want(readScreen ? _game.ScreenBounds : (Rectangle?)null, shown);
-            if (racesBox)
-            {
-                var ocr = _screens != null && _screens.Available;
-                Races!.Reading(readScreen && ocr, !ocr ? "no Windows OCR" : !_game.InFront ? "game not in front" : _editing ? "placing the boxes"
-                    : _hub.DemoOn ? "test without the game" : "car moving or race on");
-            }
+            if (racesBox || (ReadsCondition && Races != null)) Races!.Reading(readScreen && _screens != null && _screens.Available, WhyNotRead());
             frame.Screen = readScreen && _loaded ? _screens?.State : null;
             // A new car number after a car list, or the car moving after the menus: the screen reading learns
             // which car it is (ADR-0025, item 5; 2026-12-12).
@@ -972,6 +991,9 @@ namespace ForzaPaddock.App.Overlay
             var gridUp = UpdateGrid();
             if (keepOnTop || gridUp) Stack();
         }
+
+        private string WhyNotRead() => _screens == null || !_screens.Available ? "no Windows OCR" : !_game.InFront ? "game not in front" : _editing ? "placing the boxes"
+            : _hub.DemoOn ? "test without the game" : "car moving or race on";
 
         /// <summary>
         /// Puts the boxes back over the game, which can take the top spot when it gets focus, and the edit grid right under
@@ -1240,7 +1262,7 @@ namespace ForzaPaddock.App.Overlay
             var blinking = (reading.Top != null && Math.Abs(reading.Top.Delta) > design.range) ||
                            (reading.Session != null && Math.Abs(reading.Session.Delta) > design.range);
             var key = string.Join("|", Thousandths(reading.Top?.Delta), Thousandths(reading.Session?.Delta), Thousandths(reading.Estimate),
-                                  reading.EstimateFrom?.ToString() ?? "", blinking ? (int)(time * 30.0) : 0) +
+                                  reading.EstimateFrom?.ToString() ?? "", reading.Top?.Mark, reading.Session?.Mark, blinking ? (int)(time * 30.0) : 0) +
                       // The card the boxes' look may have put in the design's place, and the wide one's sectors (2026-12-19).
                       (design.IsCard ? CardKey(design, reading) : "") +
                       // Its background picture (2026-12-14): another frame of an animation is another picture.

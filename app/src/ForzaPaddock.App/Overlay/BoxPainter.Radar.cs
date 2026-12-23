@@ -135,16 +135,16 @@ namespace ForzaPaddock.App.Overlay
         private static float RingStep(float range) => ShownUnits.InMiles ? (range > 50f ? 50f : 25f) * MetresPerFoot : range > 50f ? 20f : 10f;
 
         /// <summary>What does not move on the radar: the title, the reference's name, the rings and the line over the numbers.</summary>
-        private static void RadarStill(Graphics g, Rectangle r, GhostRadarDesign design, GhostRef kind, bool chosen)
+        private static void RadarStill(Graphics g, Rectangle r, GhostRadarDesign design, GhostRef kind, bool chosen, bool unsure)
         {
             var l = RadarLayout.Of(r, design);
             if (_cards)
             {
-                RadarCardStill(g, r, l, design, kind, chosen);
+                RadarCardStill(g, r, l, design, kind, chosen, unsure);
                 return;
             }
             DrawText(g, T.Get("radar.title"), l.TitleFont, Muted, r.Left + l.Pad, r.Top + l.Pad * 0.6f);
-            GhostRefLabel(g, r, l.Pad, r.Left + l.Pad + g.MeasureString(T.Get("radar.title"), l.TitleFont).Width, T.Get(chosen ? "radar.ref.Chosen" : "radar.ref." + kind),
+            GhostRefLabel(g, r, l.Pad, r.Left + l.Pad + g.MeasureString(T.Get("radar.title"), l.TitleFont).Width, T.Get(chosen ? "radar.ref.Chosen" : "radar.ref." + kind) + (unsure ? " !" : ""),
                           SpeedoPainter.ColourOf(design.ghostColour), l.TitleSize);
             if (!l.Fits) return;
             // The rings: a line every 10 m (20 m when the radar sees far), named on the right; feet with mph.
@@ -180,12 +180,12 @@ namespace ForzaPaddock.App.Overlay
         /// the right, the distance lines and the axis as faint dots, and no line over the numbers. The places come from
         /// the same <see cref="RadarLayout"/>, so the radar reads exactly as the classic one.
         /// </summary>
-        private static void RadarCardStill(Graphics g, Rectangle r, RadarLayout l, GhostRadarDesign design, GhostRef kind, bool chosen)
+        private static void RadarCardStill(Graphics g, Rectangle r, RadarLayout l, GhostRadarDesign design, GhostRef kind, bool chosen, bool unsure)
         {
             // The reference, tracked and in capitals like the label (the agent's suggestion), in the room the label leaves
             // (the review of 2026-12-19: "ref: qualquer carro da classe" ran into the label at the default size); drawn as the
             // minimap draws it, in the ghost's colour (GhostRefLabel, the sweep of 2026-12-20).
-            GhostRefLabel(g, r, l.Pad, CardLabel(g, r), T.Get(chosen ? "radar.ref.Chosen" : "radar.ref." + kind), SpeedoPainter.ColourOf(design.ghostColour), 0f);
+            GhostRefLabel(g, r, l.Pad, CardLabel(g, r), T.Get(chosen ? "radar.ref.Chosen" : "radar.ref." + kind) + (unsure ? " !" : ""), SpeedoPainter.ColourOf(design.ghostColour), 0f);
             if (!l.Fits || !design.showRings) return;
             // The axis through the car (both ways: the classic skips the 0 m line) and a dotted line every 10 m (20 m when
             // the radar sees far; 25 or 50 ft with mph), named on the right, at the same places as the classic rings.
@@ -217,8 +217,8 @@ namespace ForzaPaddock.App.Overlay
         {
             var kind = reading.Kind;
             var chosen = reading.Chosen;
-            var still = string.Join("|", design.range, design.showRings, design.showNumbers, kind, chosen, _shadow, T.Get("radar.title"), design.ghostColour, ShownUnits.distance);
-            DrawKept(g, "radar", r, still, kg => RadarStill(kg, r, design, kind, chosen));
+            var still = string.Join("|", design.range, design.showRings, design.showNumbers, kind, chosen, reading.Unsure, _shadow, T.Get("radar.title"), design.ghostColour, ShownUnits.distance);
+            DrawKept(g, "radar", r, still, kg => RadarStill(kg, r, design, kind, chosen, reading.Unsure));
             var l = RadarLayout.Of(r, design);
             if (!l.Fits) return;
             var pad = l.Pad;

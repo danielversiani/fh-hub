@@ -132,6 +132,8 @@ namespace ForzaPaddock.Core.Delta
         public GhostRef Kind = GhostRef.CarBest;
         /// <summary>The ghost is one the player chose for this track (its first), not <see cref="Kind"/>.</summary>
         public bool Chosen;
+        /// <summary>The ghost's lap gets the "!" (<see cref="RefGap.Mark"/>).</summary>
+        public bool Unsure;
         /// <summary>The reference is a lap (false: a whole sprint run).</summary>
         public bool IsLap = true;
         /// <summary>Seconds you are behind (positive) or ahead (negative) of it: the delta.</summary>
@@ -164,6 +166,7 @@ namespace ForzaPaddock.Core.Delta
                 HasGhost = true,
                 Kind = kind,
                 Chosen = s.Chosen.Length > 0,
+                Unsure = gap.Mark != ConditionMark.None,
                 IsLap = gap.IsLap,
                 Gap = gap.Delta,
                 Ahead = along,

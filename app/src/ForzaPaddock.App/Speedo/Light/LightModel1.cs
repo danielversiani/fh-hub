@@ -1322,7 +1322,7 @@ namespace ForzaPaddock.App.Speedo.Light
                     // Without a lap to compare, an empty delta in the main colour (the owner, 2026-12-21).
                     s = Kit.Gap(t.Delta, o);
                     model = t.Delta == null ? " – " : Kit.GapModel(s);
-                    var tag = Kit.RefTag(t.DeltaRef);
+                    var tag = Kit.RefTag(t);
                     unit = tag.Length > 0 ? tag : "delta";
                     if (t.Delta is double delta && !Kit.GapIsZero(delta, o)) colour = Kit.GapColour(delta, o, o.Ink);
                     break;

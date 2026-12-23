@@ -48,7 +48,13 @@ namespace ForzaPaddock.App.Ui
         private readonly ColourRow _cold = new ColourRow(T.Get("look.cb.cold")) { Help = T.Get("look.cb.cold.help"), LabelShare = 0.4f };
         private readonly Toggle _soft = new Toggle(T.Get("look.soft"), T.Get("look.corners.help"));
         private readonly Toggle _shadows = new Toggle(T.Get("look.shade"), T.Get("look.shade.help"));
-        private readonly Toggle _glow = new Toggle(T.Get("look.glow"), T.Get("look.glow.help"));
+        // The player's own ground, glass and cards, and the light under what is chosen (the owner, 2026-12-22).
+        private readonly ColourRow _groundColour = new ColourRow(T.Get("look.ground.own")) { Help = T.Get("look.ground.own.help"), LabelShare = 0.4f };
+        private readonly Segmented _tone = new Segmented(new[] { ("dark", T.Get("look.tone.dark")), ("light", T.Get("look.tone.light")) }) { AccessibleName = T.Get("look.tone") };
+        private readonly ColourRow _cardColour = new ColourRow(T.Get("look.cards.colour")) { Help = T.Get("look.cards.colour.help"), LabelShare = 0.4f };
+        private readonly PillButton _cardFollow = new PillButton(T.Get("look.cards.follow"), PillKind.Ghost);
+        private readonly SliderRow _cardGlass = new SliderRow(T.Get("look.cards.glass"), 0f, 100f, 5f, v => v <= 0f ? T.Get("look.cards.solid") : v.ToString("0", T.Culture) + "%") { Help = T.Get("look.cards.glass.help"), LabelShare = 0.4f };
+        private readonly SliderRow _glow = new SliderRow(T.Get("look.glow"), 0f, AppLook.MaxGlowStrength, 5f, v => v.ToString("0", T.Culture) + "%") { Help = T.Get("look.glow.help"), LabelShare = 0.4f };
         private readonly Toggle _glass = new Toggle(T.Get("look.glass"), T.Get("look.glass.help"));
         private readonly SliderRow _size = new SliderRow(T.Get("look.size"), AppLook.MinTextSize, AppLook.MaxTextSize, 5f, v => v.ToString("0", T.Culture) + "%") { Help = T.Get("look.size.help") };
         private readonly Toggle _names = new Toggle(T.Get("look.names"), T.Get("look.names.help"));
@@ -72,14 +78,24 @@ namespace ForzaPaddock.App.Ui
             colour.Add(_second);
             colour.Add(_text);
 
-            var ground = grid.Add(new Card(T.Get("look.ground"), "", T.Get("look.ground.description")));
+            var ground = grid.Add(new Card(T.Get("look.ground"), "", T.Get("look.ground.help")));
             // A row with an "i": the settings search finds "preto" and "OLED" by it, as it did when this was a switch.
-            var which = ground.Add(new Row { Gap = Theme.S(8) });
-            which.Add(new TextBlock(T.Get("look.ground.pick"), Theme.BodySemibold()) { SingleLine = true });
-            which.Add(new HelpIcon(T.Get("look.ground.help")));
             ground.Add(_ground);
-            ground.Add(_names);
-            ground.Add(_size);
+            ground.Add(_groundColour);
+            var tone = ground.Add(new Row { Gap = Theme.S(10), Wrap = true });
+            tone.Add(new TextBlock(T.Get("look.tone"), Theme.BodySemibold()) { SingleLine = true });
+            tone.Group();
+            tone.Add(_tone);
+            tone.Add(new HelpIcon(T.Get("look.tone.help")));
+
+            var cards = grid.Add(new Card(T.Get("look.cards")));
+            cards.Add(_cardColour);
+            cards.Add(new Row()).Add(_cardFollow);
+            cards.Add(_cardGlass);
+            cards.Add(_glow);
+            cards.Add(_soft);
+            cards.Add(_shadows);
+            cards.Add(_glass);
 
             // The meanings' colours on the overlays (2026-12-18, item A7 of the UX pass): a ready palette for
             // colour-blind players, and the shipped colours back. Each asks first, like the other changes that
@@ -106,11 +122,8 @@ namespace ForzaPaddock.App.Ui
             style.Group();
             style.Add(_dots);
             style.Add(new HelpIcon(T.Get("look.dots.help")));
-            dots.Add(Parts.Heading(T.Get("look.shape.title")));
-            dots.Add(_soft);
-            dots.Add(_shadows);
-            dots.Add(_glow);
-            dots.Add(_glass);
+            dots.Add(_size);
+            dots.Add(_names);
 
             var preview = Content.Add(new Card(T.Get("look.preview.eyebrow"), "", T.Get("look.preview.description")));
             preview.Add(_preview);
@@ -122,7 +135,22 @@ namespace ForzaPaddock.App.Ui
                 var p = AppLook.Find(_swatches.Value);
                 if (p != null) Change(() => _app.Look.Use(p));
             };
-            _ground.ValueChanged += (s, e) => Change(() => _app.Look.ground = _ground.Value);
+            _ground.ValueChanged += (s, e) => Change(() =>
+            {
+                var look = _app.Look;
+                // The first time, the colour of their own starts as the ground in use.
+                if (_ground.Value == AppLook.CustomGround && look.groundColour.Length == 0) look.groundColour = AppLook.Hex(WindowGround.From(look).Middle);
+                look.ground = _ground.Value;
+            });
+            _groundColour.ColourChanged += (s, e) => Change(() =>
+            {
+                _app.Look.groundColour = Hex(_groundColour.Colour);
+                _app.Look.ground = AppLook.CustomGround;
+            });
+            _tone.ValueChanged += (s, e) => Change(() => _app.Look.glassTone = _tone.Value);
+            _cardColour.ColourChanged += (s, e) => Change(() => _app.Look.cardColour = Hex(_cardColour.Colour));
+            _cardFollow.Click += (s, e) => Change(() => _app.Look.cardColour = "");
+            _cardGlass.ValueChanged += (s, e) => Change(() => _app.Look.cardGlass = (int)_cardGlass.Value);
             _dots.ValueChanged += (s, e) => Change(() => _app.Look.dots = _dots.Value == "dots");
             _first.ColourChanged += (s, e) => Change(() => _app.Look.UseCustom(Hex(_first.Colour), _app.Look.accent2));
             _second.ColourChanged += (s, e) => Change(() => _app.Look.UseCustom(_app.Look.accent, Hex(_second.Colour)));
@@ -136,7 +164,11 @@ namespace ForzaPaddock.App.Ui
             _text.ValueChanged += (s, e) => Change(() => _app.Look.textOnAccent = _text.Value);
             _soft.CheckedChanged += (s, e) => Change(() => _app.Look.softCorners = _soft.Checked);
             _shadows.CheckedChanged += (s, e) => Change(() => _app.Look.shadows = _shadows.Checked);
-            _glow.CheckedChanged += (s, e) => Change(() => _app.Look.glow = _glow.Checked);
+            _glow.ValueChanged += (s, e) => Change(() =>
+            {
+                _app.Look.glow = _glow.Value > 0f;
+                _app.Look.glowStrength = (int)_glow.Value;
+            });
             _glass.CheckedChanged += (s, e) => Change(() => _app.Look.glass = _glass.Checked);
             _names.CheckedChanged += (s, e) => Change(() => _app.Look.menuNames = _names.Checked);
             _size.ValueChanged += (s, e) => Change(() => _app.Look.textSize = (int)_size.Value);
@@ -164,7 +196,14 @@ namespace ForzaPaddock.App.Ui
             _swatches.SetQuietly(look.preset);
             _inUse.Text = T.Get("look.accent." + look.preset);
             _inUse.ForeColor = Theme.Accent;
+            var now = WindowGround.From(look);
+            _ground.Own = look.groundColour;
             _ground.SetQuietly(look.ground);
+            _groundColour.SetQuietly(look.groundColour.Length > 0 ? Theme.FromHex(look.groundColour, Theme.Bg) : Theme.FromRgb(now.Middle));
+            _tone.SetQuietly(now.Light ? "light" : "dark");
+            _cardColour.SetQuietly(Theme.FromHex(look.cardColour, Theme.CardTop));
+            _cardFollow.Enabled = look.cardColour.Length > 0;
+            _cardGlass.SetQuietly(look.cardGlass);
             _dots.SetQuietly(look.dots ? "dots" : "plain");
             _first.SetQuietly(Theme.FromHex(look.accent, Theme.Lime));
             _twoTone.SetQuietly(look.TwoTone);
@@ -173,7 +212,7 @@ namespace ForzaPaddock.App.Ui
             _text.SetQuietly(look.textOnAccent);
             _soft.SetQuietly(look.softCorners);
             _shadows.SetQuietly(look.shadows);
-            _glow.SetQuietly(look.glow);
+            _glow.SetQuietly(look.glowStrength);
             _glass.SetQuietly(look.glass);
             _names.SetQuietly(look.menuNames);
             _size.SetQuietly(look.textSize);
@@ -228,6 +267,10 @@ namespace ForzaPaddock.App.Ui
                 look.menuNames = fresh.menuNames;
                 // "" and not black: the cards' own ground (AppLook.Clean).
                 look.ground = fresh.ground;
+                look.glassTone = fresh.glassTone;
+                look.cardColour = fresh.cardColour;
+                look.cardGlass = fresh.cardGlass;
+                look.glowStrength = fresh.glowStrength;
                 look.blackBackground = fresh.blackBackground;
                 look.dots = fresh.dots;
                 look.textSize = fresh.textSize;
@@ -352,6 +395,12 @@ namespace ForzaPaddock.App.Ui
         private string _value = "warm";
         private int _hover = -1;
 
+        /// <summary>The ready grounds and, last, the player's own.</summary>
+        private static readonly IReadOnlyList<string> All = AppLook.Grounds.Concat(new[] { AppLook.CustomGround }).ToList();
+
+        /// <summary>The player's own colour, "" before the first pick.</summary>
+        public string Own { get; set; } = "";
+
         public GroundPicker()
         {
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw | ControlStyles.Selectable, true);
@@ -385,9 +434,9 @@ namespace ForzaPaddock.App.Ui
 
         private static int NameHeight => Theme.S(34);
 
-        private static int PerRow(int width) => width >= Theme.S(340) ? AppLook.Grounds.Count : 2;
+        private static int PerRow(int width) => width >= Theme.S(520) ? All.Count : width >= Theme.S(240) ? 3 : 2;
 
-        public int HeightFor(int width) => (AppLook.Grounds.Count + PerRow(width) - 1) / PerRow(width) * (Tile + NameHeight) + Theme.S(4);
+        public int HeightFor(int width) => (All.Count + PerRow(width) - 1) / PerRow(width) * (Tile + NameHeight) + Theme.S(4);
 
         private Rectangle Cell(int i)
         {
@@ -398,7 +447,7 @@ namespace ForzaPaddock.App.Ui
 
         private int At(Point p)
         {
-            for (var i = 0; i < AppLook.Grounds.Count; i++)
+            for (var i = 0; i < All.Count; i++)
             {
                 var r = Cell(i);
                 if (new Rectangle(r.Left, r.Top, r.Width, r.Height + NameHeight - Theme.S(6)).Contains(p)) return i;
@@ -427,7 +476,7 @@ namespace ForzaPaddock.App.Ui
         protected override void OnMouseClick(MouseEventArgs e)
         {
             var i = At(e.Location);
-            if (e.Button == MouseButtons.Left && i >= 0) Value = AppLook.Grounds[i];
+            if (e.Button == MouseButtons.Left && i >= 0) Value = All[i];
             base.OnMouseClick(e);
         }
 
@@ -438,8 +487,8 @@ namespace ForzaPaddock.App.Ui
             base.OnKeyDown(e);
             var way = Keyboard.Arrow(e);
             if (way == 0) return;
-            var i = AppLook.Grounds.ToList().IndexOf(_value);
-            Value = AppLook.Grounds[Math.Max(0, Math.Min(AppLook.Grounds.Count - 1, i + way))];
+            var i = All.ToList().IndexOf(_value);
+            Value = All[Math.Max(0, Math.Min(All.Count - 1, i + way))];
         }
 
         protected override void OnGotFocus(EventArgs e)
@@ -460,19 +509,21 @@ namespace ForzaPaddock.App.Ui
         {
             var g = e.Graphics;
             Theme.Smooth(g);
-            for (var i = 0; i < AppLook.Grounds.Count; i++)
+            for (var i = 0; i < All.Count; i++)
             {
-                var name = AppLook.Grounds[i];
-                var back = WindowGround.Of(name).Back;
+                var name = All[i];
+                var ground = name == AppLook.CustomGround && Own.Length > 0 ? WindowGround.From(new AppLook { ground = name, groundColour = Own }) : WindowGround.Of(name);
                 RectangleF r = Cell(i);
                 var corner = Theme.FieldCorner;
                 var on = name == _value;
-                Theme.Fill(g, r, corner, Color.FromArgb(255, (back >> 16) & 0xff, (back >> 8) & 0xff, back & 0xff));
+                using (var path = Theme.Round(r, corner))
+                using (var b = new System.Drawing.Drawing2D.LinearGradientBrush(RectangleF.Inflate(r, 1f, 1f), Theme.FromRgb(ground.Top), Theme.FromRgb(ground.Foot), 60f)) g.FillPath(b, path);
                 Theme.Line(g, RectangleF.Inflate(r, -0.5f, -0.5f), corner, Color.FromArgb(60, 255, 255, 255));
-                // The card, black on any ground.
-                var card = new RectangleF(r.Left + r.Width * 0.2f, r.Top + r.Height * 0.26f, r.Width * 0.6f, r.Height * 0.52f);
-                Theme.Fill(g, card, Theme.Sf(6), Color.FromArgb(0x0c, 0x0b, 0x0a), Color.FromArgb(46, 255, 255, 255));
-                Theme.DotTrack(g, new RectangleF(card.Left + Theme.Sf(8), card.Top, card.Width - Theme.Sf(16), card.Height), 0.5f);
+                // The panel of glass on it; a "+" for a colour not picked yet.
+                if (name == AppLook.CustomGround && Own.Length == 0)
+                    TextRenderer.DrawText(g, Theme.Glyph.Palette, Theme.Icon(14f), Rectangle.Round(r), Color.White, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+                else
+                    Theme.Fill(g, new RectangleF(r.Left + r.Width * 0.2f, r.Top + r.Height * 0.26f, r.Width * 0.6f, r.Height * 0.48f), Theme.Sf(6), Theme.FromRgb(ground.Back), Color.FromArgb(70, 255, 255, 255));
                 if (on) Theme.Line(g, RectangleF.Inflate(r, Theme.Sf(3), Theme.Sf(3)), corner + Theme.Sf(3), Theme.On(BackColor, Theme.Text), 2f);
                 else if (i == _hover) Theme.Line(g, RectangleF.Inflate(r, Theme.Sf(3), Theme.Sf(3)), corner + Theme.Sf(3), Theme.LineOn(BackColor));
                 TextRenderer.DrawText(g, T.Get("look.ground." + name), on ? Theme.BodySemibold(9f) : Theme.Body(9f), new Rectangle((int)r.Left - Theme.S(4), (int)r.Bottom + Theme.S(6), (int)r.Width + Theme.S(8), NameHeight - Theme.S(8)),
@@ -595,13 +646,13 @@ namespace ForzaPaddock.App.Ui
             var h = Theme.S(36);
             float Pill(string text, bool main, bool go)
             {
-                var label = text.ToUpper(T.Culture);
-                var wide = Track.WidthOf(label, Theme.Mono(), Track.Normal) + Theme.S(main ? 58 : 32);
+                var label = text;
+                var wide = Track.NameWidth(label) + Theme.S(main ? 58 : 32);
                 var r = new RectangleF(next, y, wide, h);
                 if (r.Right > w) return 0;
                 if (main)
                 {
-                    Theme.Fill(g, r, Theme.PillCorner, Theme.Light);
+                    Theme.Fill(g, r, Theme.PillCorner, Theme.PillOn(BackColor));
                     var disc = new RectangleF(r.Left + Theme.S(7), r.Top + (h - Theme.S(22)) / 2f, Theme.S(22), Theme.S(22));
                     Theme.FillAccent(g, disc, disc.Width / 2f);
                     TextRenderer.DrawText(g, Theme.Glyph.Play, Theme.Icon(8f), Rectangle.Round(disc), Theme.OnAccent, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
@@ -614,7 +665,7 @@ namespace ForzaPaddock.App.Ui
                     Theme.Fill(g, new RectangleF(at.X - Theme.Sf(4), at.Y - Theme.Sf(4), Theme.Sf(8), Theme.Sf(8)), Theme.Sf(4), Theme.Accent);
                 }
                 var from = (int)r.Left + Theme.S(main ? 37 : go ? 28 : 16);
-                Track.Fit(g, label, new Rectangle(from, (int)y, (int)(r.Right - from), h), main ? Theme.OnLight : Theme.Text, TextFormatFlags.Left);
+                Track.Name(g, label, new Rectangle(from, (int)y, (int)(r.Right - from), h), main ? Theme.OnPillOn(BackColor) : Theme.Text, TextFormatFlags.Left);
                 next = r.Right + Theme.S(12);
                 return wide;
             }

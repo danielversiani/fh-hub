@@ -6,8 +6,7 @@ using ForzaPaddock.Core.Pad;
 namespace ForzaPaddock.App.Ui
 {
     /// <summary>
-    /// The feel presets' card (2026-12-15), the same on the DualSense page and on the Xbox page: the preset in use and its
-    /// "Atualizar"/"Descartar" buttons, the list (use, rename, delete, the keyboard shortcut and the controller button of
+    /// The feel presets' card (2026-12-15), which the preset's button on the vibration page opens: the list (use, rename, delete, the keyboard shortcut and the controller button of
     /// each), "Novo preset de vibração", the next-preset shortcuts and the automatic switch by race. Made again after a
     /// change only once its page shows with the game behind, never on a shortcut's path.
     /// </summary>
@@ -40,6 +39,13 @@ namespace ForzaPaddock.App.Ui
         /// <summary>The page came to the front: the refusals said before are dropped and the list is made again.</summary>
         public void Entered()
         {
+            // Made again only when it would show something else: it is a hundred controls, and took a third of a second at
+            // every visit (measured 2026-12-22).
+            if (_refused.Count + _padRefused.Count + _nextRefused.Length + _nextPadRefused.Length == 0 && !_stale && _shape == Shape())
+            {
+                RefreshKeys();
+                return;
+            }
             _refused.Clear();
             _padRefused.Clear();
             _nextRefused = "";
@@ -54,9 +60,38 @@ namespace ForzaPaddock.App.Ui
             RefreshKeys();
         }
 
+        /// <summary>What the list was made from.</summary>
+        private string _shape = "";
+
+        private string Shape()
+        {
+            var s = _app.Settings;
+            return string.Join("\n", _app.FeelPresets.Select(p => p.Name + "|" + p.Hotkey + "|" + p.PadShortcut + "|" + _app.IsFeelModified(p)))
+                   + "\n" + _app.CurrentFeel.Name + "|" + _app.FeelModified + "|" + s.NextFeelHotkey + "|" + s.NextFeelPadShortcut
+                   + "|" + s.FeelAuto + "|" + s.FeelAutoGlobal + "|" + s.FeelAutoAsphalt + "|" + s.FeelAutoDirt + "|" + s.FeelAutoCrossCountry;
+        }
+
         private void Rebuild()
         {
             _stale = false;
+            _shape = Shape();
+            // Laid out once, at the end, and not after every row.
+            Card.SuspendLayout();
+            try
+            {
+                Fill();
+            }
+            finally
+            {
+                Card.ResumeLayout(true);
+            }
+            Card.Refresh();
+            RefreshKeys();
+            _page.PerformLayout();
+        }
+
+        private void Fill()
+        {
             var card = Card;
             card.Clear();
             _keys.Clear();
@@ -69,13 +104,7 @@ namespace ForzaPaddock.App.Ui
             var modified = _app.FeelModified;
             card.Title = current.Name + (modified ? " · " + T.Get("presets.modified") : "");
 
-            // The preset in use against the feel now: update it, or put its saved feel back.
-            var state = card.Add(new Row { Gap = Theme.S(10) });
-            var update = state.Add(new PillButton(T.Get("presets.update"), modified ? PillKind.Primary : PillKind.Secondary, Theme.Glyph.Check, (s, e) => _app.UpdateFeelPreset()));
-            update.Enabled = modified;
-            var discard = state.Add(new PillButton(T.Get("presets.discard"), PillKind.Secondary, Theme.Glyph.Undo, (s, e) => _app.DiscardFeelChanges()));
-            discard.Enabled = modified;
-            state.Add(new HelpIcon(T.Get("feelpreset.update.help")));
+            // Updating the preset in use, or dropping the changes, is on the page itself, over this card.
             card.Add(new TextBlock(T.Format(modified ? "feelpreset.state.modified" : "feelpreset.state.saved", current.Name), Theme.Body(9f), modified ? Theme.Warn : Theme.Muted));
             card.Add(new Divider());
 
@@ -140,9 +169,6 @@ namespace ForzaPaddock.App.Ui
             card.Add(new TextBlock(T.Get("feelpreset.shortcuts.help"), Theme.Body(9f), Theme.Muted));
 
             AddAuto(card);
-            card.Refresh();
-            RefreshKeys();
-            _page.PerformLayout();
         }
 
         /// <summary>The automatic switch by race: its mode, the global preset and, for "one per category", each category's.</summary>

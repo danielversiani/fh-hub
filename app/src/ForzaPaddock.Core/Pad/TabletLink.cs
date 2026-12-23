@@ -363,6 +363,8 @@ namespace ForzaPaddock.Core.Pad
         /// <summary>The test pulse: the four motors at half strength for half a second (ADR-0038's test button, as on the tablet).</summary>
         public const long TestMs = 500;
         public static readonly XboxMotors TestMotors = new XboxMotors(0.5f, 0.5f, 0.5f, 0.5f);
+        /// <summary>An effect's or a motor's test reads its levels this often, as the tests of a controller on the PC do.</summary>
+        public const long TestStepMs = 10;
 
         private const long NoTime = long.MinValue;
 
@@ -372,6 +374,9 @@ namespace ForzaPaddock.Core.Pad
         private XboxMotors _fromCar = XboxMotors.Off;
         private long _lastPacket = NoTime;
         private long _testUntil = NoTime;
+        /// <summary>The levels of the test playing, by the time into it; null for the link's pulse, which stays the same.</summary>
+        private Func<long, XboxMotors>? _test;
+        private long _testFrom, _testStepAt;
         private uint _sequence;
 
         /// <param name="session">Drawn at random once per app run: datagrams of a new session replace the old ones on the tablet.</param>
@@ -423,7 +428,8 @@ namespace ForzaPaddock.Core.Pad
             if (!Running) return false;
             var now = _clock();
             _lastPacket = now;
-            _fromCar = _live.Update(p, feel, now, shiftNow);
+            // The page's master switch stops the tablet too (ADR-0043); the heartbeat goes on, so it still shows the PC connected.
+            _fromCar = feel.live ? _live.Update(p, feel, now, shiftNow) : XboxMotors.Off;
             return !Testing && _pacer!.Want(_fromCar);
         }
 
@@ -431,8 +437,24 @@ namespace ForzaPaddock.Core.Pad
         public bool Test()
         {
             if (!Running || _pacer!.Stopping) return false;
+            _test = null;
             _testUntil = _clock() + TestMs;
             _pacer!.Want(TestMotors);
+            return true;
+        }
+
+        /// <summary>
+        /// Plays an effect or a motor on the tablet's controller for <paramref name="lengthMs"/>, its levels read every
+        /// <see cref="TestStepMs"/> (ADR-0043). Another test playing gives way. False when the output is not running or is stopping.
+        /// </summary>
+        public bool Play(Func<long, XboxMotors> at, long lengthMs)
+        {
+            if (!Running || _pacer!.Stopping) return false;
+            _test = at ?? throw new ArgumentNullException(nameof(at));
+            _testFrom = _clock();
+            _testStepAt = _testFrom + TestStepMs;
+            _testUntil = _testFrom + lengthMs;
+            _pacer!.Want(at(0));
             return true;
         }
 
@@ -443,7 +465,7 @@ namespace ForzaPaddock.Core.Pad
             {
                 if (!Running) return long.MaxValue;
                 var due = _pacer!.NextDue;
-                if (Testing) due = Math.Min(due, _testUntil);
+                if (Testing) due = Math.Min(due, _test == null ? _testUntil : Math.Min(_testUntil, _testStepAt));
                 else if (_lastPacket != NoTime) due = Math.Min(due, _lastPacket + StaleMs);
                 return due;
             }
@@ -463,7 +485,13 @@ namespace ForzaPaddock.Core.Pad
             if (Testing && now >= _testUntil)
             {
                 _testUntil = NoTime;
+                _test = null;
                 pacer.Want(Fresh(now) ? _fromCar : XboxMotors.Off);
+            }
+            else if (Testing && _test != null && now >= _testStepAt)
+            {
+                _testStepAt = now + TestStepMs;
+                pacer.Want(_test(now - _testFrom));
             }
             if (!Testing && _lastPacket != NoTime && !Fresh(now))
             {

@@ -224,10 +224,16 @@ namespace ForzaPaddock.App.Ui
 
         public string Text { get; set; } = "";
 
+        /// <summary>The row is a card itself: its BackColor is what is behind it.</summary>
+        public bool OnCard { get; set; }
+
         /// <summary>Where the "i" is drawn now (empty when the row has no help).</summary>
         public Rectangle Bounds { get; private set; }
 
         public bool Over(Point p) => Text.Length > 0 && Bounds.Contains(p);
+
+        /// <summary>The "i" is not drawn now.</summary>
+        public void Gone() => Bounds = Rectangle.Empty;
 
         /// <summary>Draws the "i" with its left edge at x, centred on the line from top to bottom.</summary>
         public void Paint(Graphics g, int x, int top, int height)
@@ -238,7 +244,7 @@ namespace ForzaPaddock.App.Ui
                 return;
             }
             Bounds = new Rectangle(x, top + (height - HelpTip.Size) / 2, HelpTip.Size, HelpTip.Size);
-            HelpTip.Draw(g, Bounds, _hot, _row.BackColor);
+            HelpTip.Draw(g, Bounds, _hot, OnCard ? Theme.Surface : _row.BackColor);
         }
 
         private void Track(Point p)
@@ -246,7 +252,7 @@ namespace ForzaPaddock.App.Ui
             var hot = Over(p);
             if (hot == _hot) return;
             _hot = hot;
-            _row.Cursor = hot ? Cursors.Help : (_row is EditorRow || _row is Toggle ? Cursors.Hand : Cursors.Default);
+            _row.Cursor = hot ? Cursors.Help : (_row is EditorRow || _row is Toggle || _row is FeelHead ? Cursors.Hand : Cursors.Default);
             _row.Invalidate(Bounds);
             if (hot) HelpTip.Show(_row, Bounds, Text);
             else HelpTip.Hide(_row);

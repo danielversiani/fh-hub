@@ -237,7 +237,7 @@ namespace ForzaPaddock.App.Overlay
                         v.Text = DeltaText.None;
                         break;
                     }
-                    v.LongTag = v.Tag + " " + T.Get(DeltaMainRule.TagKey(main.Reference));
+                    v.LongTag = v.Tag + " " + T.Get(DeltaMainRule.TagKey(main.Reference)) + (main.Gap.Mark != ForzaPaddock.Core.Telemetry.ConditionMark.None ? " !" : "");
                     var places = Math.Abs(gap) >= 99.95f ? Core.Hud.HudStrip.GapDecimals(gap, rule.Decimals) : rule.Decimals;
                     v.Text = DeltaText.Gap(gap, places, T.Culture);
                     if (!DeltaText.IsZero(gap, places)) v.Colour = SpeedoPainter.ColourOf(gap < 0f ? look.fasterColour : look.slowerColour);

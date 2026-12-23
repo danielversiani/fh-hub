@@ -30,7 +30,7 @@ namespace ForzaPaddock.Core.Speedo
         /// <summary>A gear's ratio counts after this many samples.</summary>
         public const int RatioReady = 20;
 
-        /// <summary>Car, PI, drivetrain, cylinders and max rpm: a new tune that changes the engine is a new curve.</summary>
+        /// <summary>Car, PI, drivetrain, cylinders and max rpm (<see cref="KeyOf"/>), then "#" and the tune's id when it is known (ADR-0042).</summary>
         [DataMember(Order = 1)] public string Key = "";
         [DataMember(Order = 2)] public int CarOrdinal;
         [DataMember(Order = 3)] public int PerformanceIndex;
@@ -51,6 +51,14 @@ namespace ForzaPaddock.Core.Speedo
         /// up to <see cref="CutReady"/>).
         /// </summary>
         [DataMember(Order = 13)] public int CutSamples;
+        /// <summary>The tune this curve is of (<see cref="Garage.TuneStamp.Id"/>); left out when not known (all curves from before 2026-12-22).</summary>
+        [DataMember(Order = 14, EmitDefaultValue = false)] public string? Tune;
+
+        /// <summary>
+        /// How much of the engine driven now is learned, while this is another tune's curve of the same engine standing in for
+        /// it (<see cref="EngineLearner"/>); null for the engine's own curve.
+        /// </summary>
+        public float? StandsInAt { get; set; }
 
         /// <summary>The cut counts as seen after this many packets.</summary>
         public const int CutReady = 5;
@@ -87,9 +95,24 @@ namespace ForzaPaddock.Core.Speedo
             p.DrivetrainType.ToString(CultureInfo.InvariantCulture), p.NumCylinders.ToString(CultureInfo.InvariantCulture),
             ((int)Math.Round(p.EngineMaxRpm)).ToString(CultureInfo.InvariantCulture));
 
-        public static EngineCurve For(Packet p) => new EngineCurve
+        /// <summary>The build of a curve's key, without the tune.</summary>
+        internal static string BuildOf(string key)
         {
-            Key = KeyOf(p),
+            var at = key.IndexOf('#');
+            return at < 0 ? key : key.Substring(0, at);
+        }
+
+        /// <summary>The same car with the same cylinders and max rpm: most likely the same engine, whatever the PI.</summary>
+        internal static bool SameEngine(string build, string other)
+        {
+            string[] a = build.Split('/'), b = other.Split('/');
+            return a.Length == 5 && b.Length == 5 && a[0] == b[0] && a[3] == b[3] && a[4] == b[4];
+        }
+
+        public static EngineCurve For(Packet p, string? tune = null) => new EngineCurve
+        {
+            Key = tune == null ? KeyOf(p) : KeyOf(p) + "#" + tune,
+            Tune = tune,
             CarOrdinal = p.CarOrdinal,
             PerformanceIndex = p.CarPerformanceIndex,
             MaxRpm = p.EngineMaxRpm,
@@ -494,14 +517,39 @@ namespace ForzaPaddock.Core.Speedo
     /// The curve of the car being driven, learned packet by packet, and kept: written when the car
     /// changes, every 30 s while learning, and when the app closes. Not thread-safe (the hub locks).
     /// </summary>
+    /// <remarks>
+    /// Each tune has its own curve (ADR-0042; the owner, 2026-12-20: "quando eu troco a tunagem no mesmo carro o conta-giros
+    /// fica errado"). Until 2026-12-22 the build alone named it, so two tunes with the same PI and max rpm shared one curve,
+    /// the highest power of both. Two more things keep the rev counter right:
+    /// - While a tune's own curve is not learned yet, a learned one of the same engine stands in (the same tune with another
+    ///   PI first, then the same PI, then the newest), with the gears seen now; not when its shape does not fit.
+    /// - A curve that no longer fits is learned again: the tune edited, or two tunes the app could not tell apart. What is
+    ///   driven since the last menu is also learned apart, and takes the kept curve's place when it shows clearly less power
+    ///   (a curve only keeps the most it saw, so it can never come down by itself) or other gears.
+    /// </remarks>
     public sealed class EngineLearner
     {
+        /// <summary>This many packets without a car (about 1 s) are a menu: the tune may be another one after it.</summary>
+        private const int MenuPackets = 60;
+        /// <summary>What was driven since the menu speaks against the kept curve from this many full-throttle packets on (about 15 s), in this many bands.</summary>
+        private const int FreshPackets = 900, FreshBands = 12;
+        /// <summary>The engine gives clearly less than its kept curve (the middle band's share of it).</summary>
+        private const float Weaker = 0.95f;
+        /// <summary>A gear is another one past this share.</summary>
+        private const float OtherGear = 0.025f;
+        private const long CheckMs = 1000;
+
         private readonly IEngineStore? _store;
         private readonly Dictionary<string, EngineCurve> _curves = new Dictionary<string, EngineCurve>();
-        private EngineCurve? _current;
+        /// <summary>The curve being learned, what was learned since the last menu, and the other curve standing in for it.</summary>
+        private EngineCurve? _own, _fresh, _standIn;
+        private string _tunedBuild = "";
+        private string? _tune;
+        private int _off;
         private int _gear = -1;
         private long _gearSince;
         private long _savedAt;
+        private long _checkedAt = long.MinValue / 2;
         private bool _dirty;
 
         public EngineLearner(IEngineStore? store = null)
@@ -512,31 +560,126 @@ namespace ForzaPaddock.Core.Speedo
                 if (c != null && c.Key.Length > 0) _curves[c.Key] = c;
         }
 
-        /// <summary>The curve of the last car driven, or null.</summary>
-        public EngineCurve? Current => _current;
+        /// <summary>The curve to go by for the last car driven: its own, or another standing in (<see cref="EngineCurve.StandsInAt"/>); null before the first car.</summary>
+        public EngineCurve? Current => _own == null || _own.Ready ? _own : _standIn ?? _own;
+
+        /// <summary>The tune on a build (null = not known); it goes for that build until told otherwise.</summary>
+        public void SetTune(string build, string? tune)
+        {
+            _tunedBuild = build;
+            _tune = tune;
+        }
 
         public void Update(Packet p, long nowMs)
         {
-            if (!p.HasCar || p.EngineMaxRpm < 1000f) return;
-            var key = EngineCurve.KeyOf(p);
-            if (_current == null || _current.Key != key)
+            if (!p.HasCar)
+            {
+                _off++;
+                return;
+            }
+            if (p.EngineMaxRpm < 1000f) return;
+            var build = EngineCurve.KeyOf(p);
+            var tune = _tunedBuild == build ? _tune : null;
+            var key = tune == null ? build : build + "#" + tune;
+            if (_own == null || _own.Key != key)
             {
                 Flush(nowMs);
                 if (!_curves.TryGetValue(key, out var curve))
                 {
-                    curve = EngineCurve.For(p);
+                    curve = EngineCurve.For(p, tune);
                     _curves[key] = curve;
                 }
-                _current = curve;
+                _own = curve;
+                _fresh = null;
+                _standIn = null;
                 _gear = -1;
+                _checkedAt = long.MinValue / 2;
             }
+            if (_fresh == null || _off >= MenuPackets) _fresh = EngineCurve.For(p, tune);
+            _off = 0;
             if (p.Gear != _gear)
             {
                 _gear = p.Gear;
                 _gearSince = nowMs;
             }
-            if (_current.Learn(p, steadyGear: nowMs - _gearSince >= 300)) _dirty = true;
+            var steady = nowMs - _gearSince >= 300;
+            if (_own.Learn(p, steady)) _dirty = true;
+            if (!ReferenceEquals(_fresh, _own)) _fresh.Learn(p, steady);
+            if (nowMs - _checkedAt >= CheckMs)
+            {
+                _checkedAt = nowMs;
+                if (!ReferenceEquals(_fresh, _own) && NoLongerFits(_own, _fresh))
+                {
+                    _curves[key] = _own = _fresh;
+                    _dirty = true;
+                }
+                _standIn = _own.Ready ? null : StandIn(_own);
+            }
             if (_dirty && nowMs - _savedAt >= 30_000) Flush(nowMs);
+        }
+
+        /// <summary>What was driven since the menu is of another engine or gearbox than the kept curve.</summary>
+        private static bool NoLongerFits(EngineCurve kept, EngineCurve fresh)
+        {
+            var gears = 0;
+            for (var i = 0; i < Math.Min(kept.Ratios.Count, fresh.Ratios.Count); i++)
+                if (kept.RatioSamples[i] >= EngineCurve.RatioReady && fresh.RatioSamples[i] >= 3 * EngineCurve.RatioReady
+                    && Math.Abs(fresh.Ratios[i] - kept.Ratios[i]) > kept.Ratios[i] * OtherGear) gears++;
+            if (gears >= 2) return true;
+            var shares = Shares(kept, fresh, out var packets);
+            return packets >= FreshPackets && shares.Count >= FreshBands && shares[shares.Count / 2] < Weaker;
+        }
+
+        /// <summary>The power seen now over a curve's, in each band both know well, smallest first.</summary>
+        private static List<float> Shares(EngineCurve curve, EngineCurve now, out int packets)
+        {
+            var shares = new List<float>();
+            packets = 0;
+            for (var i = 0; i < Math.Min(curve.Power.Count, now.Power.Count); i++)
+            {
+                if (now.Samples[i] < 5 || curve.Samples[i] < 2 || curve.Power[i] <= 0f) continue;
+                packets += now.Samples[i];
+                shares.Add(now.Power[i] / curve.Power[i]);
+            }
+            shares.Sort();
+            return shares;
+        }
+
+        /// <summary>A learned curve of the same engine for one still being learned, with the gears this one has seen; null when there is none that fits.</summary>
+        private EngineCurve? StandIn(EngineCurve own)
+        {
+            var build = EngineCurve.BuildOf(own.Key);
+            EngineCurve? best = null;
+            var bestRank = 0;
+            foreach (var c in _curves.Values)
+            {
+                if (ReferenceEquals(c, own) || !EngineCurve.SameEngine(EngineCurve.BuildOf(c.Key), build) || !c.Ready) continue;
+                var rank = own.Tune != null && c.Tune == own.Tune ? 3 : c.PerformanceIndex == own.PerformanceIndex ? 2 : 1;
+                if (rank < bestRank || (rank == bestRank && string.CompareOrdinal(c.UpdatedAt, best!.UpdatedAt) <= 0)) continue;
+                // Another shape (a swapped cam, a turbo): the shift points would be another engine's.
+                var shares = Shares(c, own, out _);
+                if (shares.Count >= 6 && shares[shares.Count * 3 / 4] - shares[shares.Count / 4] > 0.08f * shares[shares.Count / 2]) continue;
+                best = c;
+                bestRank = rank;
+            }
+            if (best == null) return null;
+            var standIn = best.Copy();
+            standIn.Key = own.Key;
+            standIn.StandsInAt = own.Coverage;
+            for (var i = 0; i < EngineCurve.MaxGears; i++)
+            {
+                var known = own.KnowsGear(i + 1);
+                // The other tune's gears are not this one's: a gear not seen yet has none.
+                if (!known && bestRank == 3) continue;
+                while (standIn.Ratios.Count <= i)
+                {
+                    standIn.Ratios.Add(0f);
+                    standIn.RatioSamples.Add(0);
+                }
+                standIn.Ratios[i] = known ? own.Ratios[i] : 0f;
+                standIn.RatioSamples[i] = known ? own.RatioSamples[i] : 0;
+            }
+            return standIn;
         }
 
         /// <summary>Writes the curves if something was learned.</summary>
@@ -552,7 +695,7 @@ namespace ForzaPaddock.Core.Speedo
         public void Forget(string key)
         {
             if (!_curves.Remove(key)) return;
-            if (_current != null && _current.Key == key) _current = null;
+            if (_own != null && _own.Key == key) _own = _fresh = _standIn = null;
             _dirty = true;
             Flush();
         }

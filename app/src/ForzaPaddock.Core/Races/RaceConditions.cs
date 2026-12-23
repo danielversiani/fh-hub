@@ -80,6 +80,18 @@ namespace ForzaPaddock.Core.Races
             ("Autumn", RaceSeason.Autumn), ("Fall", RaceSeason.Autumn), ("Outono", RaceSeason.Autumn),
             ("Winter", RaceSeason.Winter), ("Inverno", RaceSeason.Winter));
 
+        /// <summary>The season a word of the line names ("Summer Season", "Temporada de verão"), or null (ADR-0042: the Rivals page).</summary>
+        public static RaceSeason? SeasonIn(string line)
+        {
+            foreach (var word in line.Split(new[] { ' ', '/', '|', '\\', ',', '.', ':', ';', '-', '(', ')' }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                var text = Fold(word);
+                foreach (var (season, value) in Seasons)
+                    if (text == season || (season.Length >= 6 && Math.Abs(text.Length - season.Length) <= 1 && RouteNames.Distance(text, season) == 1)) return value;
+            }
+            return null;
+        }
+
         private static readonly (string word, RaceTime value)[] Times = Folded(
             ("Sunrise", RaceTime.Sunrise), ("Dawn", RaceTime.Sunrise), ("Amanhecer", RaceTime.Sunrise), ("Nascer do sol", RaceTime.Sunrise), ("Alvorada", RaceTime.Sunrise),
             ("Morning", RaceTime.Morning), ("Early Morning", RaceTime.Morning), ("Late Morning", RaceTime.Morning), ("Mid Morning", RaceTime.Morning),

@@ -48,6 +48,8 @@ Eles explicam o *porquê* do projeto ser como é. Ver [ADR-0001](0001-registrar-
 | [0039](0039-escorregamento-aviso-e-perda.md) | Separar o aviso da perda nas vibrações de escorregamento do Xbox e do tablet | Proposta (em teste desde 2026-12-17; o DualSense não muda; perguntas E1 a E6 em aberto) |
 | [0040](0040-velocimetros-de-luz-com-skia.md) | Velocímetros de luz desenhados com a Skia | Aceita |
 | [0041](0041-vidro-e-luz-por-baixo.md) | Identidade "vidro e luz por baixo", sem o mundo animado | Aceita |
+| [0042](0042-condicao-da-pista-e-tunagem-em-cada-volta.md) | Condição da pista e tunagem em cada volta | Aceita |
+| [0043](0043-uma-pagina-de-vibracao.md) | Uma página só para a vibração dos controles | Aceita |
 
 ## Como escrever um novo ADR
 

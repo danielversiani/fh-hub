@@ -247,6 +247,8 @@ namespace ForzaPaddock.App
         /// saw (Core.Measure.UnitChoice.FromSpeedometer, from SpeedUnit and PowerUnit).
         /// </summary>
         [DataMember(Order = 71)] public ForzaPaddock.Core.Measure.UnitChoice? Units = new ForzaPaddock.Core.Measure.UnitChoice();
+        /// <summary>The player turned off the reading of the track's condition in the game's menus (ADR-0042; on for everyone else, old files too).</summary>
+        [DataMember(Order = 72)] public bool ConditionReadingOff;
 
         /// <summary>
         /// Where the boxes are on screen now, and the preset they were taken from (2026-12-14, presets as a snapshot): moves,
@@ -576,6 +578,8 @@ namespace ForzaPaddock.App
             var s = r.Samples[0];
             var name = string.Format(CultureInfo.InvariantCulture, "{0}_{1}_{2:0}_{3:0}_{4:0}.json",
                 r.CarKey.Replace('/', '-'), r.IsLap ? "lap" : "run", s.X, s.Z, r.Distance);
+            // One best per condition of the track (ADR-0042); the files from before it keep their names.
+            if (r.Surface != TrackSurface.Unknown) name = name.Substring(0, name.Length - 5) + "_" + r.Surface.ToString().ToLowerInvariant() + ".json";
             return Path.Combine(Paths.References, name);
         }
     }

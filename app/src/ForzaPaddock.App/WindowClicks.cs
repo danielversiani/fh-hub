@@ -23,7 +23,7 @@ namespace ForzaPaddock.App
     /// </summary>
     internal static class WindowClicks
     {
-        private static readonly string[] Pages = { "home", "layout", "appearance", "connection", "speedo", "dualsense", "records" };
+        private static readonly string[] Pages = { "home", "layout", "appearance", "connection", "speedo", "feel", "records" };
 
         public static void Run(MainForm form, string folder, string part)
         {
@@ -65,6 +65,96 @@ namespace ForzaPaddock.App
                     for (var i = 1; i < options.Count; i++) Call(choice, "OnKeyDown", new KeyEventArgs(Keys.Left));
                     Say(choice.Value == options[0].value, key + ": the left arrow back to \"" + options[0].label + "\"");
                     choice.Value = was;
+                }
+            }
+
+            // The presets on the bar at the top and on the Home, by the mouse and by the keys (2026-12-22). The edit mode and the
+            // overlays' switch are left alone: they would put boxes on the player's screen.
+            if (part == "bar")
+            {
+                form.Go("home");
+                var bar = All(form).OfType<PresetChips>().Single();
+                var list = All(form.PageOf("home")).OfType<PresetList>().Single();
+                var items = (System.Collections.IList)typeof(PresetChips).GetField("_items", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(bar);
+                Rectangle Box(int i) => (Rectangle)items[i].GetType().GetField("Box")!.GetValue(items[i]);
+                for (var i = 0; i < form.Presets.Count; i++)
+                {
+                    Click(bar, Box(i + 1));
+                    Say(form.Current == form.Presets[i], "bar: a click on preset " + i + " (" + watch.ElapsedMilliseconds + " ms)");
+                }
+                for (var i = 0; i < form.Presets.Count; i++)
+                {
+                    Click(list, Place(list, "RowOf", i));
+                    Say(form.Current == form.Presets[i], "Home: a click on preset " + i + " (" + watch.ElapsedMilliseconds + " ms)");
+                }
+                var last = form.Presets.Count - 1;
+                Call(list, "OnKeyDown", new KeyEventArgs(Keys.Up));
+                Call(list, "OnKeyDown", new KeyEventArgs(Keys.Enter));
+                Say(form.Current == form.Presets[Math.Max(0, last - 1)], "Home: up and Enter");
+                Say(!string.IsNullOrEmpty(bar.AccessibleName) && !string.IsNullOrEmpty(list.AccessibleName), "both have a name");
+                for (var i = 0; i < items.Count; i++) Say(Box(i).Right <= bar.Width && Box(i).Width > 0, "      item " + i + " is inside the bar");
+            }
+
+            // The vibration page (2026-12-23): its lines, switches, photo and pills by the mouse and by the keys. "Testar" and the
+            // switch over everything are left alone: they would reach a controller.
+            if (part == "feel")
+            {
+                form.Go("feel");
+                var page = (FeelPage)form.PageOf("feel");
+                foreach (var side in new[] { "xbox", "dualsense" })
+                {
+                    page.Pose(side, -1, false);
+                    foreach (var row in page.RowsShown)
+                    {
+                        var head = row.Head;
+                        Click(head, new Rectangle(Theme.S(60), 0, Theme.S(20), head.Height));
+                        var ms = watch.ElapsedMilliseconds;
+                        Say(row.IsOpen && page.RowsShown.Count(r => r.IsOpen) == 1, side + ": a click opens \"" + row.FullName + "\" alone (" + ms + " ms)");
+                        var top = 0;
+                        for (Control? c = head; c != page; c = c!.Parent) top += c!.Top;
+                        Say(top >= 0 && top + head.Height <= page.ClientSize.Height, "      its line stays in sight (" + top + ")");
+                        var was = row.On;
+                        Click(head, new Rectangle(head.Width - Theme.S(68), 0, Theme.S(42), head.Height));
+                        Say(row.On != was && row.IsOpen, "      a click on the switch turns it " + (row.On ? "on" : "off"));
+                        Call(head, "OnKeyDown", new KeyEventArgs(Keys.Space));
+                        Say(row.On == was, "      Space turns it back");
+                        foreach (var choice in All(row).OfType<Segmented>())
+                        {
+                            var options = (List<(string value, string label)>)typeof(Segmented).GetField("_options", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(choice);
+                            var first = choice.Value;
+                            for (var i = 0; i < options.Count; i++)
+                            {
+                                Click(choice, Place(choice, "RectOf", i));
+                                var w = row.Where;
+                                Say(choice.Value == options[i].value, "      \"" + options[i].label + "\": LT " + w.LeftTrigger + " RT " + w.RightTrigger + " LG " + w.LeftMotor + " RG " + w.RightMotor);
+                            }
+                            choice.Value = first;
+                        }
+                        foreach (var c in All(row).Where(c => c.Visible && c.Width > 0 && c.Parent != null && c.Right > c.Parent.ClientSize.Width)) Say(false, "      " + c.GetType().Name + " \"" + c.Text + "\" passes its parent's edge");
+                        Call(head, "OnKeyDown", new KeyEventArgs(Keys.Enter));
+                        Say(!row.IsOpen, "      Enter closes it");
+                    }
+                    // The settings search: a row of the other controller, in an effect that is closed.
+                    page.Pose(side == "xbox" ? "dualsense" : "xbox", -1, false);
+                    var hidden = (Control)All(page).OfType<FeelRow>().Last(r => r.FindForm() != null && !page.RowsShown.Contains(r));
+                    page.Reveal(All(hidden).OfType<SliderRow>().First());
+                    Say(page.RowsShown.Contains(hidden) && ((FeelRow)hidden).IsOpen, side + ": the search brings out \"" + ((FeelRow)hidden).FullName + "\"");
+                    page.Pose(side, -1, false);
+                    Application.DoEvents();
+                    form.Refresh();
+                    page.Stage.DrawToBitmap(new Bitmap(page.Stage.Width, page.Stage.Height), new Rectangle(Point.Empty, page.Stage.Size));
+                    var zones = (System.Drawing.Drawing2D.GraphicsPath[])typeof(FeelStage).GetField("_zones", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(page.Stage);
+                    for (var i = 0; i < 4; i++)
+                    {
+                        var b = zones[i].GetBounds();
+                        // The middle of a grip is off its shape's box middle: the outer third.
+                        var at = new Rectangle((int)(b.Left + b.Width * (i % 2 == 0 ? 0.3f : 0.7f)), (int)(b.Top + b.Height * 0.6f), 0, 0);
+                        if (i < 2) at = new Rectangle((int)(b.Left + b.Width / 2), (int)(b.Top + b.Height / 3), 0, 0);
+                        Click(page.Stage, at);
+                        Say(page.RowsShown.All(r => r.Head.Dim == FeelStage.Lights(r.Where)[i] <= 0f), side + ": part " + i + " leaves " + page.RowsShown.Count(r => !r.Head.Dim) + " lit, \"" + page.Stage.AccessibleName + "\"");
+                        Click(page.Stage, at);
+                        Say(page.RowsShown.All(r => !r.Head.Dim), "      and again, all");
+                    }
                 }
             }
 

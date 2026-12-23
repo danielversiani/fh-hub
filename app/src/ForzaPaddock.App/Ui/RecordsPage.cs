@@ -39,7 +39,7 @@ namespace ForzaPaddock.App.Ui
         {
             _app = app;
             _store = store;
-            var card = Content.Add(new Card(T.Get("training.eyebrow"), T.Get("training.records.title"), T.Get("training.records.description")) { Highlight = true });
+            var card = Content.Add(new Card(T.Get("training.eyebrow"), T.Get("training.records.title"), T.Get("training.records.description")));
             card.Add(_state);
             var filters = card.Add(new Row { Gap = Theme.S(10), Wrap = true });
             _kind = filters.Add(new Segmented(new[]
@@ -72,7 +72,7 @@ namespace ForzaPaddock.App.Ui
             end.Add(_count, fill: true);
 
             var rules = Content.Add(new Card(T.Get("training.records.rules.eyebrow"), T.Get("training.records.rules.title")));
-            for (var i = 1; i <= 6; i++)
+            for (var i = 1; i <= 7; i++)
                 rules.Add(Parts.Step(i, T.Get("training.records.rules." + i)));
         }
 
@@ -171,6 +171,9 @@ namespace ForzaPaddock.App.Ui
             var details = new List<string> { RouteName(row.route), CarName(row.car) + " " + Packet.ClassName(row.carClass) };
             var when = LapsPage.When(new LapInfo { recordedAt = row.at });
             if (when.Length > 0) details.Add(when);
+            var condition = TrackText.Of(TrackState.Of(row.season, row.weather, row.surface));
+            if (condition.Length > 0) details.Insert(1, condition);
+            if (!string.IsNullOrEmpty(row.tune)) details.Insert(condition.Length > 0 ? 3 : 2, row.tune + (row.tuneGuess ? "?" : ""));
             if (row.laps > 1) details.Add(T.Format("training.records.laps", row.laps));
             if (row.unknownRewind) details.Add(T.Get("training.records.old"));
             _list.Better = Theme.FromHex(_app.Settings.BoxOptions?.goodColour ?? "", Theme.Text);
@@ -178,7 +181,7 @@ namespace ForzaPaddock.App.Ui
             {
                 Row = row,
                 Gain = "−" + gain.ToString("0.000", T.Culture) + " s",
-                Times = HomePage.LapTime(row.time) + "   " + T.Format("training.records.before", HomePage.LapTime(fall.previous)),
+                Times = HomePage.LapTime(row.time) + "   " + T.Format("training.records.before", HomePage.LapTime(fall.previous) + (fall.unsure ? " !" : "")),
                 Kinds = string.Join(" · ", kinds),
                 Details = string.Join("  ·  ", details),
                 Opens = row.file.Length > 0,

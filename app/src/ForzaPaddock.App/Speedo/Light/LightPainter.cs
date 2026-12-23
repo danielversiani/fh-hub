@@ -130,6 +130,6 @@ namespace ForzaPaddock.App.Speedo.Light
         public static string Signature(LightState t) => string.Join("/", (int)(t.Prog * 4000), (int)((t.Delta ?? -99) * 200), (int)((t.LapTime ?? -1) * 20), (int)(t.Gx * 60), (int)(t.Gz * 60),
             (int)(t.Drift * 4), (int)(t.Bank * 4), (int)(t.Pitch * 4), (int)(t.Steer * 40), (int)(t.Shift * 60), t.ShiftNow, t.Tc, t.Abs, t.Stab, t.Handbrake, (int)t.Mode, t.Cls, t.Pi,
             (int)((t.Ghost?.Ahead ?? 999) * 4), (int)((t.Ghost?.Side ?? 0) * 8), (int)((t.Ghost?.Gap ?? 0) * 100), System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(t.Track),
-            (int)(t.DeltaRef ?? (Core.Delta.GhostRef)(-1)), (int)((t.Marks?.Rpm ?? -1) / 25), (int)((t.Marks?.Speed ?? -1) * 2), t.Marks?.Gear ?? "");
+            (int)(t.DeltaRef ?? (Core.Delta.GhostRef)(-1)), t.DeltaUnsure, (int)((t.Marks?.Rpm ?? -1) / 25), (int)((t.Marks?.Speed ?? -1) * 2), t.Marks?.Gear ?? "");
     }
 }
