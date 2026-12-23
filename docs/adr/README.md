@@ -25,7 +25,7 @@ Eles explicam o *porquê* do projeto ser como é. Ver [ADR-0001](0001-registrar-
 | [0016](0016-fontes-publicas-com-opcao-de-saida.md) | Publicar fontes públicas com crédito, e tirar quem pedir para sair | Aceita |
 | [0017](0017-ranking-proprio-e-alternativas.md) | Ranking próprio a partir de todas as fontes, com destaque para as alternativas ao meta | Aceita |
 | [0018](0018-cerebro-desligado.md) | Marcar tunes fortes demais e fáceis demais como "Cérebro desligado" | Aceita |
-| [0019](0019-mundo-animado-e-modo-pista.md) | Mundo animado de blocos (modo pista) com um modo normal | Aceita |
+| [0019](0019-mundo-animado-e-modo-pista.md) | Mundo animado de blocos (modo pista) com um modo normal | Substituída pelo 0041 |
 | [0020](0020-recomendacoes-do-forza-paddock.md) | Recomendações do Forza Paddock, escala de dificuldade de 6 níveis e recomendações por evento | Aceita (substituída em parte por 0033) |
 | [0021](0021-pistas-pela-telemetria.md) | Páginas de pista a partir da telemetria do jogo | Aceita (substituída em parte por 0025) |
 | [0022](0022-busca-e-assistentes-de-ia.md) | Abrir o site para buscadores e assistentes de IA | Aceita |
@@ -47,6 +47,7 @@ Eles explicam o *porquê* do projeto ser como é. Ver [ADR-0001](0001-registrar-
 | [0038](0038-vibracao-no-tablet-durante-o-streaming.md) | Vibração completa do controle no tablet durante o streaming, por um app Android pequeno | Aceita (escopo (a), só o app de vibração; o que é sugestão segue como sugestão) |
 | [0039](0039-escorregamento-aviso-e-perda.md) | Separar o aviso da perda nas vibrações de escorregamento do Xbox e do tablet | Proposta (em teste desde 2026-12-17; o DualSense não muda; perguntas E1 a E6 em aberto) |
 | [0040](0040-velocimetros-de-luz-com-skia.md) | Velocímetros de luz desenhados com a Skia | Aceita |
+| [0041](0041-vidro-e-luz-por-baixo.md) | Identidade "vidro e luz por baixo", sem o mundo animado | Aceita |
 
 ## Como escrever um novo ADR
 

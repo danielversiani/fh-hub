@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
+import '../styles/glass.css';
 import {
   formatNumber,
   htmlLang,
@@ -12,7 +13,6 @@ import {
 } from '../i18n';
 import { currentSeason, loadStats } from '../lib/data';
 import { loadGuides } from '../lib/guides';
-import { spotFor } from '../world/spots';
 import { MICROSOFT_NOTICE, MICROSOFT_RULES_URL } from '../lib/site';
 
 interface Props {
@@ -53,7 +53,7 @@ const other = otherLocale(locale);
 // Windows app has its own section, though the Lab still links to it).
 const nav: [MessageKey, string, string[]?][] = [
   ['nav.playlist', '/playlist/'],
-  ['nav.tunes', '/tunes/'],
+  ['nav.tunes', '/tunes/', ['/cars/']],
   ['nav.meta', '/meta/'],
   ['nav.tuners', '/tuners/'],
   // Guides show in the menu once one is live (drafts only in development).
@@ -66,8 +66,11 @@ const current = Astro.url.pathname;
 const season = currentSeason()?.season;
 const stats = loadStats();
 
-// Page changes slide along the diagonal (track mode); normal mode turns them off in CSS.
-const diagonal = {
+// <html data-newtab> carries the "(opens in a new tab)" note that the inline script in <head>
+// appends, for screen readers, to every external link (2026-12-18).
+
+// Page changes: the content slides the way the menu's tab goes (glass.ts); keyframes in glass.css.
+const slide = {
   forwards: {
     old: { name: 'fp-out', duration: '0.32s', easing: 'ease-in', fillMode: 'both' },
     new: { name: 'fp-in', duration: '0.42s', easing: 'ease-out', fillMode: 'both' },
@@ -77,10 +80,35 @@ const diagonal = {
     new: { name: 'fp-in-back', duration: '0.42s', easing: 'ease-out', fillMode: 'both' },
   },
 };
+
+// The track drawn on the ground (curb, white line, asphalt, racing line), so the glass has
+// something to blur.
+const TRACK = [
+  { stroke: '#aeb8b6', 'stroke-width': 236 },
+  { stroke: '#96504a', 'stroke-width': 236, 'stroke-dasharray': '46 46' },
+  { stroke: '#8f9b9b', 'stroke-width': 206 },
+  { stroke: '#2c3338', 'stroke-width': 196 },
+  { stroke: '#20262a', 'stroke-width': 54, opacity: 0.6 },
+];
+const ICONS: Record<string, string> = {
+  'nav.playlist':
+    '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+  'nav.tunes': '<path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.500-5.500a4 4 0 0 0 5-5L15 12l-3-3z"/>',
+  'nav.meta':
+    '<path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 3 1.500 5 4 5M16 6h4c0 3-1.500 5-4 5M12 14v5M8 20h8"/>',
+  'nav.tuners':
+    '<circle cx="9" cy="8" r="3.500"/><path d="M3 20c0-4 2.500-6 6-6s6 2 6 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2 .8 3 2.700 3 5.500"/>',
+  'nav.guides':
+    '<path d="M12 6c-2-1.500-5-2-8-1.500v14c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500v-14c-3-.5-6 0-8 1.500zM12 6v14"/>',
+  'nav.app': '<rect x="3" y="4" width="18" height="12" rx="2.500"/><path d="M9 20h6M12 16v4"/>',
+  'nav.lab': '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.500 15h9"/>',
+  heart:
+    '<path d="M12 20S4 15 4 9.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.500C20 15 12 20 12 20z"/>',
+};
 ---
 
 <!doctype html>
-<html lang={htmlLang(locale)} data-season={season}>
+<html lang={htmlLang(locale)} data-season={season} data-newtab={t(locale, 'common.newTab')}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -108,99 +136,189 @@ const diagonal = {
     {structured && (
       <script type="application/ld+json" is:inline set:html={JSON.stringify(structured)} />
     )}
-    {/* Track mode (animated world) or normal mode, before the first paint (ADR-0019). */}
+    {/* Accessibility helpers, on the first load and after every client-side navigation: external
+        links get "(opens in a new tab)" for screen readers, and rows that scroll sideways get
+        data-scroll so the CSS can fade the edge with more content (styles/global.css). */}
     <script is:inline>
       (() => {
-        const apply = () => {
-          let mode = null;
-          try {
-            mode = localStorage.getItem('fp-mode');
-          } catch {
-            /* storage blocked: use the default */
+        if (window.fpA11yReady) return;
+        window.fpA11yReady = true;
+        const markExternal = () => {
+          const note = document.documentElement.dataset.newtab;
+          if (!note) return;
+          for (const a of document.querySelectorAll('a[target="_blank"]:not([data-newtab-done])')) {
+            a.dataset.newtabDone = '';
+            const span = document.createElement('span');
+            span.className = 'sr-only';
+            span.textContent = ` (${note})`;
+            a.append(span);
           }
-          if (mode !== 'track' && mode !== 'normal') {
-            mode = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'normal' : 'track';
-          }
-          document.documentElement.dataset.mode = mode;
         };
-        apply();
-        document.addEventListener('astro:after-swap', apply);
+        const SCROLLERS = '.scroll-x, .filter-row';
+        const update = (el) => {
+          const max = el.scrollWidth - el.clientWidth;
+          let state = 'none';
+          if (max > 1) {
+            if (el.scrollLeft <= 1) state = 'start';
+            else if (el.scrollLeft >= max - 1) state = 'end';
+            else state = 'middle';
+          }
+          if (el.dataset.scroll !== state) el.dataset.scroll = state;
+        };
+        const updateAll = () => document.querySelectorAll(SCROLLERS).forEach(update);
+        // One listener for every scroller, present now or added later (an island, "show more"):
+        // scroll events do not bubble, but they can be caught on the way down.
+        document.addEventListener(
+          'scroll',
+          (event) => {
+            const el = event.target;
+            if (el instanceof Element && el.matches(SCROLLERS)) update(el);
+          },
+          { capture: true, passive: true },
+        );
+        // A scroller that changes size (the window, a filter row that wraps) is measured again.
+        const sizes =
+          'ResizeObserver' in window
+            ? new ResizeObserver((entries) => entries.forEach((entry) => update(entry.target)))
+            : null;
+        const watch = () => {
+          for (const el of document.querySelectorAll(SCROLLERS)) {
+            if (sizes && !('scrollBound' in el.dataset)) {
+              el.dataset.scrollBound = '';
+              sizes.observe(el);
+            }
+            update(el);
+          }
+        };
+        // Scrollers that arrive after the page (an island's rows, a mirror table): measured on the next frame.
+        let queued = 0;
+        const later = () => {
+          if (queued) return;
+          queued = requestAnimationFrame(() => {
+            queued = 0;
+            markExternal();
+            watch();
+          });
+        };
+        window.addEventListener('resize', updateAll, { passive: true });
+        // Widths change once the web fonts arrive.
+        if (document.fonts) document.fonts.ready.then(updateAll);
+        document.addEventListener('astro:page-load', () => {
+          markExternal();
+          watch();
+          new MutationObserver(later).observe(document.body, { childList: true, subtree: true });
+        });
       })();
     </script>
     <ClientRouter />
   </head>
-  <body class="min-h-screen" data-spot={spotFor(path)}>
-    {/* The voxel world behind every page (track mode); kept alive between pages. */}
-    <div id="world" transition:persist="world" aria-hidden="true"></div>
-    {/* Fixed on top; turns translucent once the page scrolls (see the script below). */}
-    <header
-      class="site-header border-b border-border/70"
-      data-site-header
-      transition:animate="none"
-    >
-      <nav class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3 sm:py-4">
-        <a href={localePath(locale, '/')} class="display text-2xl text-accent">
+  <body class="min-h-screen">
+    {/* Slate ground and the page's glass panel, still behind the scrolling page (glass.ts). */}
+    <div class="ground" aria-hidden="true" transition:animate="none">
+      <div class="slate">
+        <svg>
+          <use href="#fp-track"></use>
+        </svg>
+      </div>
+    </div>
+    <div class="plate" aria-hidden="true" transition:animate="none">
+      <div class="frost">
+        <div class="slate">
+          <svg>
+            <use href="#fp-track"></use>
+          </svg>
+        </div>
+      </div>
+      <div class="pool"></div>
+    </div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="fp-edge" x1="0" y1="0" x2="0.35" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity="0.6"></stop>
+          <stop offset="0.4" stop-color="#fff" stop-opacity="0.16"></stop>
+          <stop offset="1" stop-color="#fff" stop-opacity="0.08"></stop>
+        </linearGradient>
+        <symbol id="fp-track" viewBox="0 0 1240 760" preserveAspectRatio="xMidYMid slice">
+          <g fill="none" transform="translate(1240 0) scale(-1 1)">
+            {TRACK.map((line) => (
+              <path
+                d="M-120 640C180 700 330 560 420 390S700 40 980 130s240 420 420 420"
+                {...line}
+              />
+            ))}
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+    <header class="site-header" data-site-header transition:animate="none">
+      <div class="hide" aria-hidden="true">
+        <div class="slate">
+          <svg>
+            <use href="#fp-track"></use>
+          </svg>
+        </div>
+      </div>
+      <div class="cap" aria-hidden="true">
+        <div class="frost">
+          <div class="slate">
+            <svg>
+              <use href="#fp-track"></use>
+            </svg>
+          </div>
+        </div>
+        <div class="pool"></div>
+      </div>
+      <svg class="edge" aria-hidden="true">
+        <path></path>
+      </svg>
+      <span class="beam" aria-hidden="true"></span>
+      <nav class="mx-auto flex max-w-[76rem] flex-wrap items-center gap-x-4 px-4 pt-2 md:pt-3">
+        <a
+          href={localePath(locale, '/')}
+          aria-current={
+            current.replace(/\/+$/, '') === localePath(locale, '/').replace(/\/+$/, '')
+              ? 'page'
+              : undefined
+          }
+          class="brand display text-2xl text-accent"
+        >
           {t(locale, 'site.name')}
         </a>
-        {/* Phone: the sections get a row of their own, below the logo; wider: inline. */}
-        <div class="order-last -mx-4 flex w-[calc(100%+2rem)] gap-6 overflow-x-auto border-t border-border/70 px-4 pt-3 sm:order-none sm:mx-0 sm:w-auto sm:border-0 sm:p-0">
+        <div class="tabs" data-tabs>
           {nav.map(([key, href, also = []]) => {
-            const target = localePath(locale, href);
             const active = [href, ...also].some((p) => current.startsWith(localePath(locale, p)));
             return (
               <a
-                href={target}
-                class:list={[
-                  'eyebrow whitespace-nowrap text-sm hover:text-text',
-                  active ? 'text-season' : 'text-muted',
-                ]}
+                href={localePath(locale, href)}
+                aria-current={active ? 'page' : undefined}
+                aria-label={t(locale, key)}
+                title={t(locale, key)}
+                class="tab"
               >
-                {t(locale, key)}
+                <svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[key]} />
+                <span>{t(locale, key)}</span>
               </a>
             );
           })}
-          {/* Phone: the mode button sits at the end of the sections row. */}
-          <button
-            type="button"
-            data-mode-toggle
-            class="mode-toggle eyebrow ml-auto shrink-0 text-sm sm:hidden"
-            title={t(locale, 'mode.help')}
-          >
-            <span class="mode-when-track">{t(locale, 'mode.toNormalShort')}</span>
-            <span class="mode-when-normal">{t(locale, 'mode.toTrackShort')}</span>
-          </button>
         </div>
-        <button
-          type="button"
-          data-mode-toggle
-          class="mode-toggle eyebrow ml-auto hidden text-sm sm:inline-block"
-          title={t(locale, 'mode.help')}
-        >
-          <span class="mode-when-track">
-            <span class="hidden lg:inline">{t(locale, 'mode.toNormal')}</span>
-            <span class="lg:hidden">{t(locale, 'mode.toNormalShort')}</span>
-          </span>
-          <span class="mode-when-normal">
-            <span class="hidden lg:inline">{t(locale, 'mode.toTrack')}</span>
-            <span class="lg:hidden">{t(locale, 'mode.toTrackShort')}</span>
-          </span>
-        </button>
-        <a
-          href={localePath(locale, '/apoie/')}
-          class="eyebrow ml-auto text-sm text-accent hover:text-text sm:ml-0"
-        >
-          ♥ {t(locale, 'nav.donate')}
-        </a>
-        <a
-          href={localePath(other, path)}
-          hreflang={htmlLang(other)}
-          class="eyebrow text-sm text-muted hover:text-text"
-        >
-          {t(locale, 'nav.language')}
-        </a>
+        <span class="ml-auto flex items-center">
+          <a href={localePath(locale, '/apoie/')} class="tool" title={t(locale, 'nav.donate')}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS.heart} />
+            <span class="sr-only">{t(locale, 'nav.donate')}</span>
+          </a>
+          <a
+            href={localePath(other, path)}
+            hreflang={htmlLang(other)}
+            class="tool"
+            aria-label={t(locale, 'nav.language')}
+            title={t(locale, 'nav.language')}
+          >
+            {locale === 'en' ? 'PT' : 'EN'}
+          </a>
+        </span>
       </nav>
     </header>
-    <main class="site-main mx-auto max-w-6xl px-4 py-10" transition:animate={diagonal}>
+    <main class="site-main mx-auto" transition:animate={slide}>
       <slot />
     </main>
     <footer class="mx-auto max-w-6xl border-t border-border/70 px-4 py-8 text-xs text-muted">
@@ -251,7 +369,7 @@ const diagonal = {
       </p>
     </footer>
     <script>
-      import '../world/client';
+      import './glass';
 
       // Runs once per visit (the client router keeps the page alive between pages).
       // Copy share codes: any element with data-copy (cards, playlist suggestions).
@@ -271,21 +389,11 @@ const diagonal = {
           .querySelector('[data-site-header]')
           ?.toggleAttribute('data-scrolled', window.scrollY > 8);
       window.addEventListener('scroll', onScroll, { passive: true });
-      let headerObserver: ResizeObserver | undefined;
       let countdown = 0;
 
       // Runs on every page (first load and each client-side navigation).
       document.addEventListener('astro:page-load', () => {
         onScroll();
-        const header = document.querySelector<HTMLElement>('[data-site-header]');
-        headerObserver?.disconnect();
-        if (header) {
-          headerObserver = new ResizeObserver(() =>
-            document.documentElement.style.setProperty('--header-h', `${header.offsetHeight}px`),
-          );
-          headerObserver.observe(header);
-        }
-
         // "Ends in" countdowns (home and playlist; weekly reset on Thursdays).
         clearInterval(countdown);
         const tick = () => {

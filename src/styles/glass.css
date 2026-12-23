@@ -1,0 +1,449 @@
+/*
+ * "Vidro e luz por baixo" (trial of 2026-12-22, not published): slate ground, frosted glass for the
+ * menu tab and the page's panel (one single shape, drawn by src/layouts/glass.ts), opaque dark
+ * blocks for data, and light from below for the ONE thing that is chosen or the main action.
+ * Loaded after global.css and only overrides it, so the trial can be dropped or merged at will.
+ */
+:root,
+:root[data-season] {
+  --color-bg: #14191d;
+  --color-surface: #1b2126;
+  --color-surface-2: #262e34;
+  --color-text: #f3f6f5;
+  --color-muted: #b9c3c6;
+  --color-border: #38434a;
+  --lit: 202 255 2;
+  --panel-pad: 2rem;
+  --slate: linear-gradient(160deg, #5b686a, #465154 45%, #343c42);
+  --under:
+    inset 0 -20px 22px -20px rgb(var(--lit) / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 7px 9px -6px rgb(var(--lit) / 0.9), 0 18px 24px -13px rgb(var(--lit) / 0.65);
+  --under-sm:
+    inset 0 -12px 12px -12px rgb(var(--lit) / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 5px 7px -4px rgb(var(--lit) / 0.9), 0 11px 14px -8px rgb(var(--lit) / 0.7);
+  --block: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 10px 24px rgb(0 0 0 / 0.24);
+}
+.rounded-xs {
+  border-radius: 14px;
+}
+html {
+  background: #465154;
+}
+body {
+  background: none;
+}
+
+/* ---- ground and glass (fixed; the page scrolls between the plate and the menu) ---- */
+body > div:is(.ground, .plate),
+.site-header .hide,
+.site-header .cap,
+.site-header .edge {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  pointer-events: none;
+}
+body > div:is(.ground, .plate) {
+  z-index: 0;
+}
+/* Until glass.ts places it: only the band behind the menu. */
+.site-header .hide {
+  clip-path: inset(0 0 calc(100% - 60px) 0);
+}
+.slate {
+  position: absolute;
+  inset: 0;
+  background: var(--slate);
+}
+.slate svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.38;
+}
+.frost {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.frost .slate {
+  inset: -40px;
+  filter: blur(20px) saturate(1.3);
+}
+.frost::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(165deg, rgb(255 255 255 / 0.09), transparent 45%), rgb(24 30 34 / 0.62);
+}
+.pool {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 420px;
+  height: 260px;
+  z-index: 1;
+  opacity: 0.22;
+  background: radial-gradient(
+    closest-side,
+    rgb(var(--lit) / 0.75),
+    rgb(var(--lit) / 0.22) 45%,
+    transparent
+  );
+}
+.site-header .edge {
+  overflow: visible;
+}
+.site-header .edge path {
+  fill: none;
+  stroke: url(#fp-edge);
+  stroke-width: 1.4;
+}
+
+/* ---- menu ---- */
+.site-header,
+.site-header[data-scrolled] {
+  background: none;
+  backdrop-filter: none;
+  border: 0;
+  transition: none;
+}
+.site-header nav {
+  position: relative;
+}
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 44px;
+  min-width: 44px;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #eef2f1;
+  background: rgb(46 56 61 / 0.86);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2);
+  transition:
+    margin 420ms cubic-bezier(0.3, 1.1, 0.4, 1),
+    background-color 200ms;
+}
+.tab:hover {
+  background: rgb(70 83 88 / 0.95);
+}
+.tab svg,
+.tool svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tab[aria-current='page'] {
+  background: none;
+  box-shadow: none;
+  margin: 0 26px;
+  padding: 0 0.4rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.tab[aria-current='page'] svg {
+  display: none;
+}
+.beam {
+  position: fixed;
+  left: 0;
+  height: 2.5px;
+  width: 60px;
+  border-radius: 9px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(var(--lit)) 28%,
+    #fff 50%,
+    rgb(var(--lit)) 72%,
+    transparent
+  );
+  filter: blur(0.5px);
+  pointer-events: none;
+}
+.tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 0.6rem;
+  border-radius: 999px;
+  font-weight: 500;
+  color: #eef2f1;
+}
+.tool:hover {
+  background: rgb(46 56 61 / 0.7);
+}
+/* One row on wide screens; on phones the logo's row, then icons, with only the open tab named. */
+.brand {
+  padding-inline: 0.25rem;
+}
+@media (max-width: 1099px) {
+  .tab:not([aria-current='page']) span {
+    display: none;
+  }
+  .tab:not([aria-current='page']) {
+    padding: 0;
+  }
+}
+@media (max-width: 767px) {
+  :root,
+  :root[data-season] {
+    --panel-pad: 1rem;
+  }
+  .tabs {
+    order: 9;
+    width: 100%;
+    justify-content: space-between;
+    gap: 2px;
+  }
+  .tab {
+    min-width: 38px;
+    width: auto;
+  }
+  .tab:not([aria-current='page']) {
+    width: 40px;
+  }
+  .tab[aria-current='page'] {
+    margin: 0 14px;
+  }
+}
+
+/* ---- page ---- */
+.site-main,
+body > footer {
+  position: relative;
+  z-index: 1;
+}
+.site-main {
+  max-width: 76rem;
+  padding: 2rem calc(var(--panel-pad) + 1rem) 3rem;
+}
+body > footer {
+  max-width: 76rem;
+  padding-inline: calc(var(--panel-pad) + 1rem);
+}
+@media (max-width: 767px) {
+  .site-main,
+  body > footer {
+    padding-inline: calc(var(--panel-pad) + 0.4rem);
+  }
+}
+.sticky-filters {
+  background: rgb(35 43 48 / 0.97);
+  backdrop-filter: none;
+  border: 0;
+  border-radius: 20px;
+  box-shadow: 0 14px 18px -14px rgb(0 0 0 / 0.5);
+}
+
+/* ---- opaque blocks ---- */
+.card,
+.alt-box,
+.donate {
+  border: 0;
+  border-radius: 22px;
+  background: linear-gradient(#20272c, #161b1f);
+  box-shadow: var(--block);
+}
+a.card:hover {
+  background: linear-gradient(#2a3238, #1c2226);
+}
+.row {
+  border: 0;
+  border-radius: 18px;
+  background: linear-gradient(#20272c, #191f23);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+.row[data-open='true'] {
+  background: linear-gradient(#20272c, #161b1f);
+  box-shadow: var(--under);
+}
+.build-card,
+.alt-card {
+  border: 0;
+  border-radius: 16px;
+  background: #0f1316;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+.alt-row {
+  border-radius: 12px;
+}
+.car-photo,
+.guide-body .deck-card,
+.guide-body .tune-picks,
+.guide-body details {
+  border-radius: 14px;
+}
+.code-box {
+  border: 0;
+  border-radius: 14px;
+  background: #0a0d0f;
+}
+.lap-chip,
+.chip,
+.fp-pick,
+.alt-tag,
+.brain-afk {
+  border-radius: 7px;
+}
+
+/* ---- buttons and choices ---- */
+.pill {
+  border: 0;
+  border-radius: 999px;
+  min-height: 2.25rem;
+  padding: 0.28rem 0.95rem;
+  font-size: 0.875rem;
+  color: #e4eaea;
+  background: rgb(255 255 255 / 0.08);
+}
+.pill:hover {
+  background: rgb(255 255 255 / 0.15);
+}
+/* Chosen without light: "Todos" (no filter at all). Three rows all lit would light nothing. */
+.pill-on,
+.pill-on:hover {
+  color: var(--color-text);
+  background: #14191d;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
+}
+.pill-on:not(.pill-all),
+.pill-on:not(.pill-all):hover {
+  color: var(--color-accent);
+  box-shadow: var(--under-sm);
+}
+.filter-row {
+  padding-block: 0 0.7rem;
+  margin-bottom: -0.55rem;
+}
+.filter-select,
+.sticky-filters input,
+.site-main input[type='search'] {
+  border: 0;
+  border-radius: 999px;
+}
+.filter-select {
+  min-height: 2.25rem;
+  padding-inline: 0.9rem;
+  background: #14191d;
+}
+/* The search bar of the owner's reference: opaque and light, lit from below while in use. */
+.site-main input[type='search'] {
+  color: #12171a;
+  background: linear-gradient(#f3f5f4, #dfe4e3);
+  box-shadow: 0 8px 18px rgb(0 0 0 / 0.22);
+}
+.site-main input[type='search']::placeholder {
+  color: #4b565b;
+}
+.site-main input[type='search']:focus {
+  outline: none;
+  box-shadow:
+    0 7px 9px -5px rgb(var(--lit) / 0.95),
+    0 18px 26px -10px rgb(var(--lit) / 0.7);
+}
+.btn-accent {
+  border-radius: 999px;
+  padding: 0.75rem 1.5rem;
+  box-shadow:
+    0 7px 9px -6px rgb(var(--lit) / 0.9),
+    0 18px 24px -12px rgb(var(--lit) / 0.6);
+}
+.btn-accent:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 8px 11px -6px rgb(var(--lit)),
+    0 22px 28px -12px rgb(var(--lit) / 0.75);
+}
+.btn-secondary,
+.btn-secondary:hover {
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+[data-meta-nav] {
+  padding-bottom: 1.4rem;
+}
+[data-meta-nav] a {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  color: #e4eaea;
+  background: rgb(255 255 255 / 0.08);
+}
+[data-meta-nav] a[aria-current] {
+  color: var(--color-accent);
+  background: #14191d;
+  box-shadow: var(--under-sm);
+}
+
+/* ---- page changes: the content is pulled sideways by the tab ---- */
+@keyframes fp-out {
+  to {
+    opacity: 0;
+    transform: translateX(-90px);
+  }
+}
+@keyframes fp-in {
+  from {
+    opacity: 0;
+    transform: translateX(90px) scale(0.97);
+  }
+}
+@keyframes fp-out-back {
+  to {
+    opacity: 0;
+    transform: translateX(90px);
+  }
+}
+@keyframes fp-in-back {
+  from {
+    opacity: 0;
+    transform: translateX(-90px) scale(0.97);
+  }
+}
+
+.scroll-x {
+  scrollbar-width: thin;
+  scrollbar-color: #56646b transparent;
+}
+
+/* Rows of links to a page's sections (owner, 2026-12-23): all in sight, wrapping, never scrolling
+   sideways. On small screens they take many rows, so they stay at the top instead of following. */
+.choices {
+  padding-block: 0.7rem;
+}
+.choices a {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  color: #e4eaea;
+  background: rgb(255 255 255 / 0.08);
+}
+.choices a:hover {
+  background: rgb(255 255 255 / 0.15);
+}
+@media (width < 64rem) {
+  .choices {
+    position: static;
+  }
+}

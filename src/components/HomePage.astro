@@ -28,11 +28,24 @@ const dateFmt = new Intl.DateTimeFormat(htmlLang(locale), {
   timeZone: 'UTC',
 });
 const fmt = (iso: string) => dateFmt.format(new Date(iso));
-const blocks = buildNews(today).map((b) => ({
-  ...b,
-  items: b.items.map((n) => ({ ...n, date: fmt(n.date) })),
-  history: b.history.map((n) => ({ ...n, date: fmt(n.date) })),
-}));
+/**
+ * Cards shown before a "show more" button (2026-12-18 UX pass, S8): the first 30 of the page,
+ * source by source, and at least one card of every source, so no list opens empty (so a few
+ * more than 30 when the first source alone fills the budget). The rest get the `hidden` attribute
+ * and their photos wait (loading="lazy") until shown.
+ */
+const VISIBLE_CARDS = 30;
+let budget = VISIBLE_CARDS;
+const blocks = buildNews(today).map((b) => {
+  const visible = Math.max(1, Math.min(b.items.length, budget));
+  budget = Math.max(0, budget - visible);
+  return {
+    ...b,
+    visible,
+    items: b.items.map((n) => ({ ...n, date: fmt(n.date) })),
+    history: b.history.map((n) => ({ ...n, date: fmt(n.date) })),
+  };
+});
 
 const season = currentSeason();
 const tiles = season
@@ -43,9 +56,11 @@ const tiles = season
 ---
 
 <Base locale={locale} path="/">
-  {/* data-stop: boards laid along the route in track mode (src/world/route.ts). */}
-  <section class="manifesto" data-stop="hero">
-    <h1 class="display max-w-4xl text-4xl sm:text-6xl">{t(locale, 'home.title')}</h1>
+  <section class="manifesto">
+    <h1 class="display max-w-4xl text-4xl sm:text-6xl">
+      {/* A word joiner after the hyphen keeps "meta-abusers" on one line. */}
+      {t(locale, 'home.title').replace('meta-', 'meta-\u2060')}
+    </h1>
     <p class="mt-4 max-w-2xl text-lg">{t(locale, 'home.lead')}</p>
     <a href={localePath(locale, '/tunes/')} class="btn-accent mt-6">
       {t(locale, 'home.cta')} →
@@ -53,16 +68,13 @@ const tiles = season
   </section>
 
   <section class="mt-16">
-    {/* data-cap: in track mode, the fixed header above the tower (src/world/route.ts). */}
-    <div data-cap="news">
+    <div>
       <h2 class="display text-4xl sm:text-5xl">{t(locale, 'home.listsTitle')}</h2>
       <p class="mt-2 max-w-2xl text-muted">{t(locale, 'home.listsLead')}</p>
     </div>
 
     {blocks.length === 0 ? (
-      <p class="mt-8 text-muted" data-stop="head">
-        {t(locale, 'home.noHighlights')}
-      </p>
+      <p class="mt-8 text-muted">{t(locale, 'home.noHighlights')}</p>
     ) : (
       blocks.map((b) => (
         <SourceNews
@@ -73,6 +85,7 @@ const tiles = season
           checked={b.checkedAt ? fmt(b.checkedAt) : undefined}
           items={b.items}
           history={b.history}
+          visible={b.visible}
         />
       ))
     )}
@@ -80,14 +93,13 @@ const tiles = season
 
   {season && (
     <section class="mt-16">
-      <div class="flex flex-wrap items-end justify-between gap-3" data-cap="playlist">
+      <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p class="eyebrow text-season">
             S{String(season.series).padStart(2, '0')} {season.seriesName} ·{' '}
             {t(locale, `season.${season.season}`)}
           </p>
           <h2 class="display mt-1 text-4xl sm:text-5xl">{t(locale, 'home.playlistTitle')}</h2>
-          {/* Inside the header so it also shows in track mode, where only [data-cap] stays. */}
           {season.backup && (
             <p class="mt-2 max-w-xl text-sm text-muted" role="note">
               {season.backup.events
@@ -107,17 +119,16 @@ const tiles = season
           />
           <a
             href={localePath(locale, '/playlist/')}
-            class="eyebrow text-sm text-accent hover:underline"
+            class="eyebrow inline-block py-1 -my-1 text-sm text-accent hover:underline"
           >
             {t(locale, 'common.viewAll')} →
           </a>
         </div>
       </div>
-      <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-panel="playlist">
+      <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {tiles.map((event) => (
           <a
             href={`${localePath(locale, '/playlist/')}#${event.id}`}
-            data-stop="tile"
             class="card group relative block min-h-44 overflow-hidden p-5 hover:border-season"
           >
             <span

@@ -1,0 +1,96 @@
+---
+import { htmlLang, localePath, t, type Locale } from '../i18n';
+import Base from '../layouts/Base.astro';
+
+/**
+ * The site's own "page not found" (2026-12-18 UX pass, S7). Astro writes it as dist/404.html and
+ * Cloudflare serves that file for any missing path (wrangler.jsonc: not_found_handling
+ * "404-page"), in both languages: the page carries a PT-BR block and an EN block, and the inline
+ * script below keeps only the one the address asks for before the first paint. Known limit: the
+ * header and footer come from one Base render, so they stay in PT-BR under /en/ too.
+ */
+const LOCALES: Locale[] = ['pt-br', 'en'];
+const links = (locale: Locale) => [
+  { href: localePath(locale, '/'), label: t(locale, 'notFound.home'), primary: true },
+  { href: localePath(locale, '/tunes/'), label: t(locale, 'notFound.tunes') },
+  { href: localePath(locale, '/playlist/'), label: t(locale, 'notFound.playlist') },
+  { href: localePath(locale, '/meta/'), label: t(locale, 'notFound.meta') },
+];
+---
+
+<Base locale="pt-br" path="/404/" title={t('pt-br', 'notFound.title')} noindex>
+  {LOCALES.map((locale) => (
+    <section
+      class="not-found max-w-2xl"
+      lang={htmlLang(locale)}
+      data-lang={locale}
+      data-title={`${t(locale, 'notFound.title')} · ${t(locale, 'site.name')}`}
+    >
+      <p class="eyebrow text-season">{t(locale, 'notFound.eyebrow')}</p>
+      <h1 class="display mt-2 text-4xl sm:text-6xl">{t(locale, 'notFound.title')}</h1>
+      <p class="mt-4 text-lg text-muted">{t(locale, 'notFound.lead')}</p>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+        {links(locale).map((link) => (
+          <a href={link.href} class:list={['not-found-link', link.primary && 'is-primary']}>
+            <span>{link.label}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+  {/* Before the first paint: the language of the missing address decides which block stays. */}
+  <script is:inline>
+    (() => {
+      const en = /^\/en(\/|$)/.test(location.pathname);
+      for (const block of document.querySelectorAll('[data-lang]')) {
+        block.hidden = (block.getAttribute('data-lang') === 'en') !== en;
+      }
+      if (!en) return;
+      document.documentElement.lang = 'en';
+      const title = document.querySelector('[data-lang="en"]')?.getAttribute('data-title');
+      if (title) document.title = title;
+    })();
+  </script>
+</Base>
+
+<style>
+  /* Big link buttons (≥ 48 px tall) in the site's look: 2 px corners and a hard offset shadow. */
+  .not-found-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 3rem;
+    padding: 0.7rem 1.1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 2px;
+    background: var(--color-surface);
+    box-shadow: 4px 4px 0 rgb(0 0 0 / 0.5);
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition:
+      color 120ms,
+      border-color 120ms,
+      transform 120ms,
+      box-shadow 120ms;
+  }
+  .not-found-link:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 rgb(0 0 0 / 0.5);
+  }
+  .not-found-link.is-primary {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+  .not-found-link.is-primary:hover {
+    color: var(--color-on-accent);
+    filter: brightness(1.08);
+  }
+</style>

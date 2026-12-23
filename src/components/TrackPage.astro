@@ -47,7 +47,10 @@ const sketch = track.source === 'map';
 >
   {/* The 3D tracks are a Paddock Lab prototype: say so, and ask for feedback. */}
   <p class="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-l-4 border-l-warn bg-surface px-3 py-2 text-xs">
-    <a href={localePath(locale, '/lab/')} class="eyebrow text-warn hover:text-text">
+    <a
+      href={localePath(locale, '/lab/')}
+      class="eyebrow inline-block py-1 -my-1 text-warn hover:text-text"
+    >
       ← Paddock Lab · WIP
     </a>
     <span class="text-muted">{t(locale, sketch ? 'track.wipSketch' : 'track.wip')}</span>
@@ -55,7 +58,7 @@ const sketch = track.source === 'map';
       href={labFeedbackUrl(`${track.name}: `)}
       target="_blank"
       rel="noopener"
-      class="font-semibold text-accent hover:underline"
+      class="inline-block py-1 -my-1 font-semibold text-accent hover:underline"
     >
       {t(locale, 'lab.feedback')} ▸
     </a>
@@ -103,8 +106,7 @@ const sketch = track.source === 'map';
     )}
   </dl>
 
-  {/* data-still-world: the site's animated background holds still here (one 3D view at a time). */}
-  <div class="card relative mt-6 overflow-hidden" data-track-3d data-still-world>
+  <div class="card relative mt-6 overflow-hidden" data-track-3d>
     {/* Compare mode: the reference video and the model side by side (stacked on phones). */}
     <div class="gap-1 bg-black" data-stage>
       {scene.lapVideo && (
@@ -123,7 +125,7 @@ const sketch = track.source === 'map';
       <div class="relative">
         <canvas class="block h-[62vh] min-h-[360px] w-full"></canvas>
         <p
-          class="pointer-events-none absolute top-3 left-3 max-w-[calc(100%-1.5rem)] bg-black/60 px-2 py-1 text-[11px] leading-snug text-white/90"
+          class="pointer-events-none absolute top-3 left-3 max-w-[calc(100%-1.5rem)] bg-black/60 px-2 py-1 text-xs leading-snug text-white/90"
           data-orbit-hint
         >
           <span class="[@media(hover:none)]:hidden">{t(locale, 'track.view.hint')}</span>
@@ -134,10 +136,10 @@ const sketch = track.source === 'map';
       </div>
     </div>
     <div class="flex flex-wrap items-center gap-3 border-t border-border px-4 py-3 text-sm">
-      <button type="button" class="pill pill-on" data-mode="orbit">
+      <button type="button" class="pill pill-on" data-mode="orbit" aria-pressed="true">
         {t(locale, 'track.view.orbit')}
       </button>
-      <button type="button" class="pill" data-mode="drive">
+      <button type="button" class="pill" data-mode="drive" aria-pressed="false">
         {t(locale, 'track.view.drive')}
       </button>
       <input
@@ -145,7 +147,7 @@ const sketch = track.source === 'map';
         min="0"
         max="1000"
         value="0"
-        class="min-w-40 flex-1"
+        class="h-6 min-w-40 flex-1"
         data-distance
         aria-label={t(locale, 'track.view.position')}
       />
@@ -154,7 +156,13 @@ const sketch = track.source === 'map';
       </span>
       {scene.lapVideo && (
         <>
-          <button type="button" class="pill" data-compare title={t(locale, 'track.compare.note')}>
+          <button
+            type="button"
+            class="pill"
+            data-compare
+            aria-pressed="false"
+            title={t(locale, 'track.compare.note')}
+          >
             {t(locale, 'track.compare.on')}
           </button>
           <button
@@ -175,6 +183,7 @@ const sketch = track.source === 'map';
           <button
             type="button"
             class:list={['pill inline-flex items-center gap-1.5', line.visible && 'pill-on']}
+            aria-pressed={line.visible ? 'true' : 'false'}
             data-line={line.id}
           >
             <span
@@ -203,7 +212,7 @@ const sketch = track.source === 'map';
           <li class="build-card flex flex-col gap-1.5">
             <button
               type="button"
-              class="self-start text-xs text-accent hover:underline"
+              class="self-start py-1 -my-1 text-xs text-accent hover:underline"
               data-goto={n.from}
             >
               {n.from}–{n.to} m ▸
@@ -320,7 +329,7 @@ const sketch = track.source === 'map';
 </Base>
 
 <script>
-  // The 3D model loads only on this page (three.js is already split out for the world).
+  // The 3D model loads only on this page (three.js is split out).
   let stop: (() => void) | undefined;
   const boot = async () => {
     const box = document.querySelector<HTMLElement>('[data-track-3d]');
@@ -338,6 +347,7 @@ const sketch = track.source === 'map';
       b.addEventListener('click', () => {
         const on = !b.classList.contains('pill-on');
         b.classList.toggle('pill-on', on);
+        b.setAttribute('aria-pressed', String(on));
         view.setLine(b.dataset.line!, on);
       }),
     );
@@ -348,7 +358,10 @@ const sketch = track.source === 'map';
     let playing = false;
     const setMode = (m: 'orbit' | 'drive') => {
       view.setMode(m);
-      modes.forEach((b) => b.classList.toggle('pill-on', b.dataset.mode === m));
+      modes.forEach((b) => {
+        b.classList.toggle('pill-on', b.dataset.mode === m);
+        b.setAttribute('aria-pressed', String(b.dataset.mode === m));
+      });
       if (hint) hint.hidden = m === 'drive';
       playing = m === 'drive';
     };
@@ -456,6 +469,7 @@ const sketch = track.source === 'map';
       canvas.classList.toggle('min-h-[360px]', !on);
       canvas.classList.toggle('aspect-[2.39/1]', on);
       button.classList.toggle('pill-on', on);
+      button.setAttribute('aria-pressed', String(on));
       button.textContent = on ? labels.off : labels.on;
     };
     button.addEventListener('click', () => {

@@ -7,6 +7,7 @@ import type {
   BrowseRole,
   BrowseTune,
 } from '../lib/browse';
+import { thumbUrl } from '../lib/thumb';
 import { CLASS_ORDER } from '../lib/ui';
 import CarCard, {
   buildsFor,
@@ -252,10 +253,12 @@ export default function TuneBrowser({ labels, base, dataUrl, tuner }: Props) {
 
   return (
     <div>
+      {/* The placeholder is the only visible label, so it doubles as the accessible name. */}
       <input
         type="search"
         class="w-full rounded-xs border border-border bg-surface px-4 py-2.5"
         placeholder={labels.search}
+        aria-label={labels.search}
         value={query}
         onInput={(e) => {
           setQuery(e.currentTarget.value);
@@ -263,16 +266,23 @@ export default function TuneBrowser({ labels, base, dataUrl, tuner }: Props) {
         }}
       />
       {/* Fixed under the menu while scrolling (like fhstats); one scrolling line each on phones. */}
+      {/* Every pill is a toggle: aria-pressed tells its state beyond the colour (S5, 2026-12-18). */}
       <div class="sticky-filters mt-3 flex flex-col gap-2">
         <div class="filter-row">
           <span class="label mr-2">{labels.classLabel}</span>
-          <button type="button" class={pill(!cls)} onClick={() => setCls('')}>
+          <button
+            type="button"
+            class={`${pill(!cls)} pill-all`}
+            aria-pressed={!cls}
+            onClick={() => setCls('')}
+          >
             {labels.all}
           </button>
           {CLASS_ORDER.map((c) => (
             <button
               type="button"
               class={pill(cls === c)}
+              aria-pressed={cls === c}
               onClick={() => setCls(cls === c ? '' : c)}
             >
               {c}
@@ -281,13 +291,19 @@ export default function TuneBrowser({ labels, base, dataUrl, tuner }: Props) {
         </div>
         <div class="filter-row">
           <span class="label mr-2">{labels.surfaceLabel}</span>
-          <button type="button" class={pill(!surface)} onClick={() => setSurface('')}>
+          <button
+            type="button"
+            class={`${pill(!surface)} pill-all`}
+            aria-pressed={!surface}
+            onClick={() => setSurface('')}
+          >
             {labels.all}
           </button>
           {['road', 'dirt', 'cross-country'].map((s) => (
             <button
               type="button"
               class={pill(surface === s)}
+              aria-pressed={surface === s}
               onClick={() => setSurface(surface === s ? '' : s)}
             >
               {labels.surfaces[s]}
@@ -298,6 +314,7 @@ export default function TuneBrowser({ labels, base, dataUrl, tuner }: Props) {
             <button
               type="button"
               class={pill(category === value)}
+              aria-pressed={category === value}
               onClick={() => setCategory(category === value ? '' : value)}
             >
               {label}
@@ -325,6 +342,7 @@ export default function TuneBrowser({ labels, base, dataUrl, tuner }: Props) {
             <button
               type="button"
               class={pill(drive === d)}
+              aria-pressed={drive === d}
               onClick={() => setDrive(drive === d ? '' : d)}
             >
               {d}
@@ -335,6 +353,7 @@ export default function TuneBrowser({ labels, base, dataUrl, tuner }: Props) {
             <button
               type="button"
               class={pill(rarity === value)}
+              aria-pressed={rarity === value}
               onClick={() => setRarity(rarity === value ? '' : value)}
             >
               {label}
@@ -460,9 +479,10 @@ export default function TuneBrowser({ labels, base, dataUrl, tuner }: Props) {
               const obtain = obtainText(car.obtain, labels);
               return (
                 <li id={`car-${car.id}`} class="row relative overflow-hidden" data-open={isOpen}>
+                  {/* A 3.25 rem-tall decoration: the wiki's 320 px copy is plenty (S8, 2026-12-18). */}
                   {car.image && (
                     <img
-                      src={car.image}
+                      src={thumbUrl(car.image, 320)}
                       alt=""
                       class="row-photo"
                       loading="lazy"

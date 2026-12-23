@@ -1,0 +1,153 @@
+<!doctype html>
+<!-- Source of public/og.jpg (1200×630), the picture shown when a link to the site is shared. -->
+<meta charset="utf-8" />
+<style>
+  @font-face {
+    font-family: C;
+    font-weight: 700;
+    src: url(../node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2);
+  }
+  @font-face {
+    font-family: B;
+    font-weight: 600;
+    src: url(../node_modules/@fontsource/barlow/files/barlow-latin-600-normal.woff2);
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+  }
+  body {
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    position: relative;
+    color: #f3f6f5;
+    font: 600 38px/1.35 B;
+  }
+  .slate,
+  .slate svg {
+    position: absolute;
+    inset: 0;
+    width: 1200px;
+    height: 630px;
+  }
+  .slate {
+    background: linear-gradient(160deg, #5b686a, #465154 45%, #343c42);
+  }
+  .slate svg {
+    opacity: 0.38;
+  }
+  .glass {
+    position: absolute;
+    inset: 0;
+    clip-path: path(
+      'M56 660V146A34 34 0 0 1 90 112H100C122 112 128 44 154 44H396C422 44 428 112 450 112H1110A34 34 0 0 1 1144 146V660Z'
+    );
+  }
+  .glass .slate {
+    inset: -40px;
+    filter: blur(20px);
+  }
+  .glass::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(260px 190px at 275px 112px, rgb(202 255 2 / 0.24), transparent),
+      linear-gradient(165deg, rgb(255 255 255 / 0.09), transparent 45%), rgb(24 30 34 / 0.62);
+  }
+  .edge {
+    position: absolute;
+    inset: 0;
+    fill: none;
+    stroke: rgb(255 255 255 / 0.4);
+    stroke-width: 2;
+  }
+  .url {
+    position: absolute;
+    left: 154px;
+    width: 242px;
+    top: 54px;
+    text-align: center;
+    font-size: 25px;
+  }
+  .beam {
+    position: absolute;
+    left: 205px;
+    width: 140px;
+    top: 99px;
+    height: 4px;
+    border-radius: 9px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      #caff02 28%,
+      #fff 50%,
+      #caff02 72%,
+      transparent
+    );
+  }
+  h1 {
+    position: absolute;
+    left: 110px;
+    top: 190px;
+    font: 700 168px/1 C;
+    color: #caff02;
+    letter-spacing: -1px;
+  }
+  p {
+    position: absolute;
+    left: 114px;
+    top: 400px;
+    font-size: 46px;
+  }
+  p + p {
+    top: 468px;
+    font-size: 34px;
+    color: #b9c3c6;
+  }
+</style>
+<svg width="0" height="0" style="position: absolute">
+  <symbol id="t" viewBox="0 0 1240 760" preserveAspectRatio="xMidYMid slice">
+    <g fill="none" transform="translate(1240 0) scale(-1 1)">
+      <path
+        d="M-120 640C180 700 330 560 420 390S700 40 980 130s240 420 420 420"
+        stroke="#aeb8b6"
+        stroke-width="236"
+      />
+      <path
+        d="M-120 640C180 700 330 560 420 390S700 40 980 130s240 420 420 420"
+        stroke="#96504a"
+        stroke-width="236"
+        stroke-dasharray="46 46"
+      />
+      <path
+        d="M-120 640C180 700 330 560 420 390S700 40 980 130s240 420 420 420"
+        stroke="#8f9b9b"
+        stroke-width="206"
+      />
+      <path
+        d="M-120 640C180 700 330 560 420 390S700 40 980 130s240 420 420 420"
+        stroke="#2c3338"
+        stroke-width="196"
+      />
+    </g>
+  </symbol>
+</svg>
+<div class="slate">
+  <svg><use href="#t" /></svg>
+</div>
+<div class="glass">
+  <div class="slate">
+    <svg><use href="#t" /></svg>
+  </div>
+</div>
+<svg class="edge" width="1200" height="630">
+  <path
+    d="M56 660V146A34 34 0 0 1 90 112H100C122 112 128 44 154 44H396C422 44 428 112 450 112H1110A34 34 0 0 1 1144 146V660Z"
+  />
+</svg>
+<span class="url">forzapaddock.racing</span><span class="beam"></span>
+<h1>FORZA PADDOCK</h1>
+<p>Tunes, meta e off-meta do Forza Horizon 6</p>
+<p>Tunes, meta and off-meta for Forza Horizon 6</p>
