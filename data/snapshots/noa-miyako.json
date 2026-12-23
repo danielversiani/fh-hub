@@ -12495,13 +12495,44 @@
       },
       {
         "car": {
+          "make": "Ford",
+          "text": "2017 #25 'Brocky' Ultra4 Bronco RTR"
+        },
+        "carClass": "S1",
+        "difficulty": "简单",
+        "drivetrain": "AWD",
+        "notes": "敏感肌 落地都挺稳的",
+        "rank": 7,
+        "raw": {
+          "制造商": "Ford 福特",
+          "备注": "敏感肌 落地都挺稳的",
+          "定位": "全能",
+          "竞争力": "T1",
+          "调校师": "Noa Seako",
+          "车辆型号": "2017 #25 'Brocky' Ultra4 Bronco RTR",
+          "轮胎": "越野胎",
+          "难度": "简单",
+          "驱动": "AWD"
+        },
+        "role": "全能",
+        "row": 17,
+        "surface": "cross-country",
+        "tab": "s1-cross-country",
+        "tier": "T1",
+        "tires": "越野胎",
+        "tuners": [
+          "Noa Seako"
+        ]
+      },
+      {
+        "car": {
           "make": "Subaru",
           "text": "2022 Subaru BRZ Forza Edition"
         },
         "carClass": "S1",
         "difficulty": "简单",
         "drivetrain": "AWD",
-        "rank": 7,
+        "rank": 8,
         "raw": {
           "制造商": "Subaru 斯巴鲁",
           "备注": "",
@@ -12514,7 +12545,7 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 17,
+        "row": 19,
         "surface": "cross-country",
         "tab": "s1-cross-country",
         "tier": "T1",
@@ -12532,7 +12563,7 @@
         "difficulty": "稍微困难",
         "drivetrain": "AWD",
         "notes": "过水稍差一些 加速、烂路抓地力viper之下第一车",
-        "rank": 8,
+        "rank": 9,
         "raw": {
           "制造商": "Alfa Romeo 阿尔法罗密欧",
           "备注": "过水稍差一些 加速、烂路抓地力viper之下第一车",
@@ -12545,7 +12576,7 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 19,
+        "row": 21,
         "surface": "cross-country",
         "tab": "s1-cross-country",
         "tier": "T1",
@@ -12563,7 +12594,7 @@
         "difficulty": "困难",
         "drivetrain": "AWD",
         "notes": "比33S加速更快 但抓地力稍差 过水依然很差",
-        "rank": 9,
+        "rank": 10,
         "raw": {
           "制造商": "Alfa Romeo 阿尔法罗密欧",
           "备注": "比33S加速更快 但抓地力稍差 过水依然很差",
@@ -12576,44 +12607,13 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 21,
+        "row": 23,
         "surface": "cross-country",
         "tab": "s1-cross-country",
         "tier": "T1",
         "tires": "越野胎",
         "tuners": [
           "lphanhan"
-        ]
-      },
-      {
-        "car": {
-          "make": "Ford",
-          "text": "2017 #25 'Brocky' Ultra4 Bronco RTR"
-        },
-        "carClass": "S1",
-        "difficulty": "简单",
-        "drivetrain": "AWD",
-        "notes": "敏感肌 落地都挺稳的",
-        "rank": 10,
-        "raw": {
-          "制造商": "Ford 福特",
-          "备注": "敏感肌 落地都挺稳的",
-          "定位": "全能",
-          "竞争力": "T2",
-          "调校师": "Noa Seako",
-          "车辆型号": "2017 #25 'Brocky' Ultra4 Bronco RTR",
-          "轮胎": "越野胎",
-          "难度": "简单",
-          "驱动": "AWD"
-        },
-        "role": "全能",
-        "row": 24,
-        "surface": "cross-country",
-        "tab": "s1-cross-country",
-        "tier": "T2",
-        "tires": "越野胎",
-        "tuners": [
-          "Noa Seako"
         ]
       },
       {
@@ -35235,7 +35235,8 @@
         "tab": "updates",
         "tier": "Meta+",
         "tuners": [
-          "CaiGou YYY"
+          "CaiGou YYY",
+          "Noa Seako"
         ]
       },
       {
@@ -35409,7 +35410,7 @@
         "row": 25,
         "surface": "cross-country",
         "tab": "updates",
-        "tier": "T2",
+        "tier": "T1",
         "tuners": [
           "Noa Seako"
         ]
@@ -50269,6 +50270,25 @@
               "row": 3
             },
             {
+              "cells": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "Noa Seako",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "row": 4
+            },
+            {
               "car": {
                 "make": "Nissan",
                 "text": "1987 Nissan Skyline GTS-R"
@@ -50508,7 +50528,7 @@
                 "2017 #25 'Brocky' Ultra4 Bronco RTR",
                 "S1 800",
                 "越野",
-                "T2",
+                "T1",
                 "AWD",
                 "简单",
                 "越野胎",
@@ -61720,6 +61740,26 @@
             },
             {
               "car": {
+                "make": "Ford",
+                "text": "2017 #25 'Brocky' Ultra4 Bronco RTR"
+              },
+              "cells": [
+                "T1",
+                "Ford",
+                "2017 #25 'Brocky' Ultra4 Bronco RTR",
+                "AWD",
+                "简单",
+                "越野胎",
+                "全能",
+                "Noa Seako",
+                "",
+                "敏感肌 落地都挺稳的",
+                "车展"
+              ],
+              "row": 17
+            },
+            {
+              "car": {
                 "make": "Subaru",
                 "text": "2022 Subaru BRZ Forza Edition"
               },
@@ -61736,7 +61776,7 @@
                 "",
                 "改装车辆"
               ],
-              "row": 17
+              "row": 19
             },
             {
               "car": {
@@ -61756,7 +61796,7 @@
                 "过水稍差一些 加速、烂路抓地力viper之下第一车",
                 "车展"
               ],
-              "row": 19
+              "row": 21
             },
             {
               "car": {
@@ -61776,27 +61816,7 @@
                 "比33S加速更快 但抓地力稍差 过水依然很差",
                 ""
               ],
-              "row": 21
-            },
-            {
-              "car": {
-                "make": "Ford",
-                "text": "2017 #25 'Brocky' Ultra4 Bronco RTR"
-              },
-              "cells": [
-                "T2",
-                "Ford",
-                "2017 #25 'Brocky' Ultra4 Bronco RTR",
-                "AWD",
-                "简单",
-                "越野胎",
-                "全能",
-                "Noa Seako",
-                "",
-                "敏感肌 落地都挺稳的",
-                "车展"
-              ],
-              "row": 24
+              "row": 23
             },
             {
               "car": {
