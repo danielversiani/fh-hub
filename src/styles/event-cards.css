@@ -1,0 +1,474 @@
+/*
+ * Playlist event cards in the format of the game's Festival Playlist (owner's request,
+ * 2026-12-23): white frame, coloured ground, lime title, car in the middle, white strip at the
+ * bottom. Drawn by us; no asset of the game.
+ */
+.ev-board {
+  display: grid;
+  gap: 0 0.9rem;
+}
+.ev-group > .tile-grid {
+  flex: 1;
+}
+.ev-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ev-group > .group-title > .display {
+  font-size: 1.35rem;
+}
+
+.ev-card {
+  --tone: #2c3942;
+  --lite: #6a7d8a;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 3px solid #fff;
+  border-radius: 5px;
+  background: var(--tone);
+  color: #fff;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.28);
+  scroll-margin-top: 5.5rem;
+}
+.ev-card[data-kind='weekly-challenge'] {
+  --tone: #5e0d17;
+  --lite: #c5163f;
+}
+.ev-card[data-kind='championship'] {
+  --tone: #0f2f63;
+  --lite: #2a6fd0;
+}
+.ev-card[data-kind='trial'] {
+  --tone: #121619;
+  --lite: #59656d;
+}
+.ev-card[data-kind='rivals'] {
+  --tone: #0a4046;
+  --lite: #16939a;
+}
+.ev-card[data-kind='horizon-life'] {
+  --tone: #5f0f45;
+  --lite: #c42a86;
+}
+.ev-card[data-kind='pr-stunt'] {
+  --tone: #6a2c04;
+  --lite: #d9720f;
+}
+.ev-card[data-kind='photo'] {
+  --tone: #3f1757;
+  --lite: #8d43b8;
+}
+.ev-card[data-kind='treasure-hunt'] {
+  --tone: #0f4427;
+  --lite: #1f8f55;
+}
+.ev-card[data-kind='online'] {
+  --tone: #0b3f66;
+  --lite: #1a86c7;
+}
+
+/* Lime ring with a black line inside, as the game marks the chosen card. */
+details.ev-card:hover,
+details.ev-card[open],
+.ev-card:has(> summary:focus-visible) {
+  border-color: #0b0d0e;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 0;
+}
+.ev-card > summary {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  cursor: pointer;
+  outline: none;
+  list-style: none;
+}
+.ev-card > summary::-webkit-details-marker {
+  display: none;
+}
+details.ev-card:not([open]) > summary {
+  height: 100%;
+}
+
+.ev-art {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 16.5rem;
+  overflow: hidden;
+  background: radial-gradient(85% 52% at 50% 50%, var(--lite), transparent), var(--tone);
+}
+.ev-small > .ev-art {
+  min-height: 8.5rem;
+  background: radial-gradient(90% 90% at 100% 0, var(--lite), transparent 75%), var(--tone);
+}
+.ev-head {
+  padding: 0.7rem 0.9rem 0;
+}
+.ev-type {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--color-accent);
+}
+.ev-name {
+  margin-top: 0.1rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.ev-stage {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 8.5rem;
+}
+/* The photos are cut-outs, so the car stands on the card's own colour. */
+.ev-stage img {
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+  filter: drop-shadow(0 10px 10px rgb(0 0 0 / 0.35));
+}
+.ev-glyph {
+  width: 6rem;
+  height: 6rem;
+  opacity: 0.9;
+}
+.ev-small .ev-stage {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.7rem;
+  min-height: 0;
+}
+.ev-small .ev-glyph {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+.ev-small .ev-head {
+  padding-right: 3.6rem;
+}
+.ev-small .ev-text {
+  margin-top: auto;
+}
+.ev-text {
+  padding: 0 0.9rem 1.35rem;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+.ev-car {
+  font-weight: 700;
+  color: var(--color-accent);
+}
+.ev-car span {
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.85);
+}
+.ev-req {
+  font-weight: 600;
+}
+.ev-routes {
+  font-size: 0.8rem;
+  color: rgb(255 255 255 / 0.85);
+}
+
+.ev-text-tag {
+  padding-bottom: 1.95rem;
+}
+/* The Trial's races, one white row each, as in the game's event page. */
+.ev-races {
+  display: grid;
+  gap: 3px;
+  margin: 0 0.9rem 1rem;
+  counter-reset: race;
+}
+.ev-races li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.5rem 0.7rem;
+  background: #fff;
+  color: #101010;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.2;
+  counter-increment: race;
+}
+.ev-races li::before {
+  color: #6b7378;
+  content: counter(race, decimal-leading-zero);
+}
+.ev-routes-tall {
+  display: none;
+}
+
+.ev-tag {
+  display: inline-block;
+  padding: 0.08rem 0.55rem;
+  background: #ffe600;
+  color: #101010;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.ev-art > .ev-tag {
+  position: absolute;
+  right: 0.7rem;
+  bottom: 0;
+}
+.ev-tag-common {
+  background: #187a2b;
+  color: #fff;
+}
+.ev-tag-rare {
+  background: #0b72b5;
+  color: #fff;
+}
+.ev-tag-epic {
+  background: #a92fc4;
+  color: #fff;
+}
+.ev-tag-legendary {
+  background: #f08a00;
+}
+.ev-tag-forza-edition {
+  background: #d3196f;
+  color: #fff;
+}
+
+.ev-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  min-height: 2.6rem;
+  padding: 0.3rem 0.6rem;
+  background: #fff;
+  color: #101010;
+  font-weight: 700;
+}
+.ev-pill {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 1.7rem;
+  padding: 0.15rem 0.7rem 0.15rem 0.35rem;
+  border-radius: 99px;
+  background: #101010;
+  color: #fff;
+  font-size: 0.8rem;
+}
+.ev-pill > svg:only-child {
+  margin: 0 -0.15rem 0 0.2rem;
+}
+.ev-class {
+  min-width: 1.6rem;
+  padding: 0 0.35rem;
+  border-radius: 99px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  text-align: center;
+}
+.ev-reward {
+  min-width: 0;
+  font-size: 0.95rem;
+  line-height: 1.15;
+  text-align: right;
+}
+.ev-cr {
+  display: inline-block;
+  margin-right: 0.3rem;
+  padding: 0.12rem 0.24rem;
+  border-radius: 99px;
+  background: #ffe600;
+  color: #101010;
+  font-size: 0.7rem;
+  line-height: 1.2;
+}
+.ev-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 0.6rem;
+  padding: 0.4rem 0.7rem;
+  background: #0b0d0e;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+.ev-more small {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.8);
+}
+.ev-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.1rem;
+  background: #161b1f;
+}
+
+/* Daily challenges: one dark card with a list, as in the game. */
+.ev-dailies {
+  padding: 0.7rem 0.9rem 0.9rem;
+  border-color: transparent;
+  background: linear-gradient(#2d353a, #171b1e);
+}
+.ev-dailies ul {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+.ev-dailies li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 0.8rem;
+  align-items: center;
+  padding: 0.45rem 0.7rem;
+  border: 2px solid rgb(255 255 255 / 0.22);
+  background: rgb(0 0 0 / 0.35);
+  font-size: 0.88rem;
+  line-height: 1.3;
+}
+.ev-dailies strong {
+  color: var(--color-accent);
+}
+.ev-dailies li > span {
+  grid-row: 2;
+  color: rgb(255 255 255 / 0.88);
+}
+.ev-dailies b {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  white-space: nowrap;
+}
+
+/* The cars that points unlock: yellow bar, name and photo, like the game's season panel. */
+.ev-rewards {
+  padding: 1.1rem 1.2rem 1.2rem;
+  border-left: 7px solid var(--season);
+  border-radius: 5px;
+  background: linear-gradient(120deg, #566168, #2a3136 70%);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.28);
+}
+.ev-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.15rem 0.6rem;
+  background: #ffe600;
+  color: #101010;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.ev-prize {
+  display: grid;
+  grid-template-columns: 1fr 7.75rem;
+  gap: 0.6rem;
+  align-items: center;
+  margin-top: 0.6rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.ev-prize a span {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.85);
+}
+.ev-prize .ev-tag {
+  margin-top: 0.4rem;
+}
+.ev-prize img {
+  width: 100%;
+  border-radius: 3px;
+}
+
+@media (min-width: 40rem) {
+  .ev-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ev-group-2,
+  .ev-group-3,
+  .ev-group-4,
+  .ev-group:has(details[open]) {
+    grid-column: 1 / -1;
+  }
+  .ev-group-1 > .tile-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ev-dailies {
+    grid-row: span 3;
+  }
+  .ev-art {
+    min-height: 19rem;
+  }
+  .ev-small > .ev-art {
+    min-height: 11rem;
+  }
+  /* Open: the car goes to the right and the texts stay on the left. */
+  .ev-card[open] .ev-art {
+    min-height: 13rem;
+  }
+  .ev-card[open] .ev-stage {
+    position: absolute;
+    top: 0;
+    right: 2rem;
+    bottom: 0;
+    width: 24rem;
+  }
+  .ev-card[open] .ev-head,
+  .ev-card[open] .ev-text {
+    max-width: calc(100% - 27rem);
+  }
+  .ev-card[open] .ev-text {
+    margin-top: auto;
+  }
+  .ev-card[open] .ev-races {
+    display: none;
+  }
+  .ev-card[open] .ev-routes-tall {
+    display: block;
+  }
+}
+@media (min-width: 64rem) {
+  .ev-board {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .ev-group-1:not(:has(details[open])) {
+    grid-column: span 4;
+  }
+  .ev-group-2:not(:has(details[open])) {
+    grid-column: span 8;
+  }
+  .ev-quarter.ev-group-1:not(:has(details[open])) {
+    grid-column: span 3;
+  }
+  .ev-quarter.ev-group-3:not(:has(details[open])) {
+    grid-column: span 9;
+  }
+  .ev-group-2 > .tile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ev-group-4 > .tile-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  /* The Trial is the tall card, two rows high, as in the game. */
+  .ev-group[data-kind='trial']:not(:has(details[open])) {
+    grid-row: span 2;
+  }
+}

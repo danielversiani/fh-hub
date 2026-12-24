@@ -47,6 +47,12 @@ const EASE_VALUE: Readonly<Record<Difficulty, number>> = {
 };
 
 const CATEGORY_ORDER: readonly Category[] = ['meta', 'off-meta', 'purist', 'meme'];
+/**
+ * Events the community lists cannot serve: their tunes are for racing, and a fast lap car is a poor
+ * choice for drifting or a drag strip (owner's correction, 2026-12-23: a Mazda 787B was suggested
+ * for a Drift Attack). Only the sheets that recommend cars for the event itself count there.
+ */
+const NOT_RACING: ReadonlySet<string> = new Set(['drift', 'drag']);
 const round = (n: number) => Math.round(n * 1000) / 1000;
 
 interface Evidence {
@@ -258,6 +264,7 @@ function suggest(
     // cannot be checked with the data we have, so they get no suggestions (owner's rule).
     if (!inWindow(event) || req.status !== 'parsed') continue;
     if (!req.class && !req.carIds) continue;
+    if (event.discipline && NOT_RACING.has(event.discipline)) continue;
     const allowed = req.carIds ? new Set(req.carIds) : undefined;
     const candidates = tunes
       .filter(

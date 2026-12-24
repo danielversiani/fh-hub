@@ -1,0 +1,112 @@
+---
+/**
+ * The face of a playlist event, laid out like the event cards of the game's Festival Playlist
+ * (owner's request, 2026-12-23): kind of event in lime on top, name in white, a car in the
+ * middle, and a white strip at the bottom with the class and the reward. Everything is ours:
+ * layout in CSS, our own glyphs and the car photos the site already shows (ADR-0013); no event
+ * art, logos or icons of the game (ADR-0009).
+ */
+import type { PlaylistEvent } from '../../pipeline/schema/entities';
+import type { Rarity } from '../../pipeline/schema/enums';
+import { t, type Locale } from '../i18n';
+import {
+  challengeText,
+  eventName,
+  formatTarget,
+  requirementText,
+  rewardParts,
+  shortTypeLabel,
+} from '../lib/playlist';
+import { CLASS_COLORS } from '../lib/ui';
+import EventIcon from './EventIcon.astro';
+
+interface Props {
+  locale: Locale;
+  event: PlaylistEvent;
+  /** The car in the picture: the one the event asks for, or one recommended for it. */
+  car?: { name: string; image: string; required: boolean } | undefined;
+  /** Rarity of the car given as the reward. */
+  rewardRarity?: Rarity | undefined;
+}
+
+const { locale, event, car, rewardRarity } = Astro.props;
+const req = event.requirement;
+const reward = rewardParts(locale, event.reward);
+const tag = rewardRarity ? t(locale, `rarity.${rewardRarity}`) : reward?.tag;
+// The Trial is the tall card: its races are listed in rows, like the game's event page.
+const tall = event.category === 'trial' && event.routes.length > 0;
+const condition = [
+  !car?.required && requirementText(locale, event),
+  req.target && `${t(locale, 'playlist.target')}: ${formatTarget(locale, req.target)}`,
+]
+  .filter(Boolean)
+  .join(' · ');
+const playable = req.status !== 'no-car';
+---
+
+<div class="ev-art">
+  <div class="ev-head">
+    <p class="ev-type">{shortTypeLabel(locale, event.type)}</p>
+    <h3 class="ev-name">{eventName(locale, event)}</h3>
+  </div>
+  <div class="ev-stage">
+    {car ? (
+      <img src={car.image} alt="" loading="lazy" decoding="async" width="480" height="269" />
+    ) : (
+      <EventIcon
+        category={event.discipline === 'drift' ? 'drift' : event.category}
+        class="ev-glyph"
+      />
+    )}
+  </div>
+  {tall && (
+    <ol class="ev-races">
+      {event.routes.map((r) => (
+        <li>{r.name}</li>
+      ))}
+    </ol>
+  )}
+  <div class:list={['ev-text', tag && 'ev-text-tag']}>
+    {car && (
+      <p class="ev-car">
+        {!car.required && <span>{t(locale, 'playlist.cardRecommended')} </span>}
+        {car.name}
+      </p>
+    )}
+    {playable && condition && <p class="ev-req">{condition}</p>}
+    {!playable && <p class="ev-req">{challengeText(locale, event)}</p>}
+    {event.routes.length > 0 && (
+      <p class:list={['ev-routes', tall && 'ev-routes-tall']}>
+        {event.surface && `${t(locale, `surface.${event.surface}`)}: `}
+        {event.routes.map((r) => r.name).join(', ')}
+      </p>
+    )}
+  </div>
+  {tag && <span class:list={['ev-tag', rewardRarity && `ev-tag-${rewardRarity}`]}>{tag}</span>}
+</div>
+<div class="ev-foot">
+  <span class="ev-pill">
+    {req.class ? (
+      <>
+        <span class="ev-class" style={{ background: CLASS_COLORS[req.class] }}>
+          {req.class}
+        </span>
+        {t(locale, 'playlist.cardClass')}
+      </>
+    ) : (
+      <EventIcon category={event.category} class="h-4 w-4" />
+    )}
+  </span>
+  {reward && (
+    <span class="ev-reward">
+      <span class="sr-only">{t(locale, 'playlist.reward')}: </span>
+      {reward.credits && (
+        <span class="ev-cr" aria-hidden="true">
+          CR
+        </span>
+      )}
+      {reward.text}
+      {reward.credits && <span class="sr-only"> CR</span>}
+    </span>
+  )}
+</div>
