@@ -3,6 +3,73 @@
     "backupEvents": [
       {
         "kind": "weekly-challenge",
+        "name": "Winning Carrera",
+        "requirement": "2019 Porsche 911 Carrera S; Speed; Road Racing; Time Attack",
+        "row": 2,
+        "season": "spring",
+        "series": 8,
+        "tab": "Series 8 Spring"
+      },
+      {
+        "kind": "trial",
+        "name": "Toying Around",
+        "requirement": "Toyota - B Class",
+        "row": 5,
+        "season": "spring",
+        "series": 8,
+        "surfaceText": "Road",
+        "tab": "Series 8 Spring"
+      },
+      {
+        "kind": "championship",
+        "name": "Yule Ready for This!",
+        "requirement": "Pickups & 4x4's - B Class",
+        "row": 16,
+        "season": "spring",
+        "series": 8,
+        "surfaceText": "CC",
+        "tab": "Series 8 Spring"
+      },
+      {
+        "kind": "championship",
+        "name": "Make it Rein",
+        "requirement": "BMW - A Class",
+        "row": 22,
+        "season": "spring",
+        "series": 8,
+        "surfaceText": "Street",
+        "tab": "Series 8 Spring"
+      },
+      {
+        "kind": "trailblazer",
+        "name": "Nachi Falls",
+        "requirement": "Japan - B Class - 38 seconds",
+        "row": 28,
+        "season": "spring",
+        "series": 8,
+        "tab": "Series 8 Spring"
+      },
+      {
+        "kind": "danger-sign",
+        "name": "Alpine Heights",
+        "requirement": "Japan - B Class - 656.2ft",
+        "row": 32,
+        "season": "spring",
+        "series": 8,
+        "tab": "Series 8 Spring"
+      },
+      {
+        "kind": "drift-zone",
+        "name": "Nukabira Turn",
+        "requirement": "Japan - B Class - 55,000 points",
+        "row": 36,
+        "season": "spring",
+        "series": 8,
+        "surfaceText": "Dirt",
+        "tab": "Series 8 Spring"
+      },
+      {
+        "kind": "weekly-challenge",
         "name": "Rallying Challenge",
         "requirement": "2011 Subaru WRX STI; Wreckage Skills; Dirt Racing; Danger Signs",
         "row": 2,
@@ -150,73 +217,6 @@
         "season": "summer",
         "series": 8,
         "tab": "Series 8 Summer"
-      },
-      {
-        "kind": "weekly-challenge",
-        "name": "Winning Carrera",
-        "requirement": "2019 Porsche 911 Carrera S; Speed; Road Racing; Time Attack",
-        "row": 3,
-        "season": "spring",
-        "series": 8,
-        "tab": "Series 8 Spring (WIP)"
-      },
-      {
-        "kind": "trial",
-        "name": "Toying Around",
-        "requirement": "Toyota - B Class",
-        "row": 6,
-        "season": "spring",
-        "series": 8,
-        "surfaceText": "Road",
-        "tab": "Series 8 Spring (WIP)"
-      },
-      {
-        "kind": "championship",
-        "name": "Yule Ready for This!",
-        "requirement": "Pickups & 4x4's - B Class",
-        "row": 16,
-        "season": "spring",
-        "series": 8,
-        "surfaceText": "CC",
-        "tab": "Series 8 Spring (WIP)"
-      },
-      {
-        "kind": "championship",
-        "name": "Make it Rein",
-        "requirement": "BMW - A Class",
-        "row": 22,
-        "season": "spring",
-        "series": 8,
-        "surfaceText": "Street",
-        "tab": "Series 8 Spring (WIP)"
-      },
-      {
-        "kind": "trailblazer",
-        "name": "Nachi Falls",
-        "requirement": "Japan - B Class - 38 seconds",
-        "row": 28,
-        "season": "spring",
-        "series": 8,
-        "tab": "Series 8 Spring (WIP)"
-      },
-      {
-        "kind": "danger-sign",
-        "name": "Alpine Heights",
-        "requirement": "Japan - B Class - 656.2ft",
-        "row": 32,
-        "season": "spring",
-        "series": 8,
-        "tab": "Series 8 Spring (WIP)"
-      },
-      {
-        "kind": "drift-zone",
-        "name": "Nukabira Turn",
-        "requirement": "Japan - B Class - 55,000 points",
-        "row": 36,
-        "season": "spring",
-        "series": 8,
-        "surfaceText": "Road",
-        "tab": "Series 8 Spring (WIP)"
       },
       {
         "kind": "weekly-challenge",
@@ -2245,6 +2245,515 @@
     "eventPicks": [
       {
         "car": {
+          "make": "Porsche",
+          "model": "911 Carrera S",
+          "text": "2019 Porsche 911 Carrera S",
+          "year": 2019
+        },
+        "eventName": "Winning Carrera",
+        "kind": "weekly-challenge",
+        "row": 2,
+        "season": "spring",
+        "series": 8,
+        "shareCode": "134015183",
+        "tab": "Series 8 Spring",
+        "tuneName": "Road Allround GT3",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Porsche",
+          "model": "911 Carrera S",
+          "text": "2019 Porsche 911 Carrera S",
+          "year": 2019
+        },
+        "eventName": "Winning Carrera",
+        "kind": "weekly-challenge",
+        "row": 3,
+        "season": "spring",
+        "series": 8,
+        "shareCode": "960972207",
+        "tab": "Series 8 Spring",
+        "tuneName": "S1 Road AWD",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Toyota",
+          "model": "Supra RZ",
+          "text": "1998 Toyota Supra RZ",
+          "year": 1998
+        },
+        "eventName": "Toying Around",
+        "kind": "trial",
+        "row": 5,
+        "season": "spring",
+        "series": 8,
+        "shareCode": "266086881",
+        "tab": "Series 8 Spring",
+        "tuneName": "Road AWD Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Toyota",
+          "model": "Celica Sport Specialty II",
+          "text": "2003 Toyota Celica Sport Specialty II",
+          "year": 2003
+        },
+        "eventName": "Toying Around",
+        "kind": "trial",
+        "row": 6,
+        "season": "spring",
+        "series": 8,
+        "shareCode": "167684563",
+        "tab": "Series 8 Spring",
+        "tuneName": "Road AWD Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Toyota",
+          "model": "Chaser 2.5 Tourer V",
+          "text": "Toyota Chaser 2.5 Tourer V"
+        },
+        "eventName": "Toying Around",
+        "kind": "trial",
+        "row": 7,
+        "season": "spring",
+        "series": 8,
+        "shareCode": "137303249",
+        "tab": "Series 8 Spring",
+        "tuneName": "Road Widebody Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Toyota",
+          "model": "GR Supra",
+          "text": "2020 Toyota GR Supra",
+          "year": 2020
+        },
+        "eventName": "Toying Around",
+        "kind": "trial",
+        "row": 8,
+        "season": "spring",
+        "series": 8,
+        "shareCode": "107116772",
+        "tab": "Series 8 Spring",
+        "tuneName": "Road or Dirt Easy Grip",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Toyota",
+          "model": "Celica GT-Four ST205",
+          "text": "1994 Toyota Celica GT-Four ST205",
+          "year": 1994
+        },
+        "eventName": "Toying Around",
+        "kind": "trial",
+        "row": 9,
+        "season": "spring",
+        "series": 8,
+        "shareCode": "475458593",
+        "tab": "Series 8 Spring",
+        "tuneName": "Road Stock Look",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Toyota",
+          "model": "Supra RZ",
+          "text": "1998 Toyota Supra RZ",
+          "year": 1998
+        },
+        "eventName": "Toying Around",
+        "kind": "trial",
+        "row": 10,
+        "season": "spring",
+        "series": 8,
+        "shareCode": "123744040",
+        "tab": "Series 8 Spring",
+        "tuneName": "Road Purist",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Toyota",
+          "model": "Celica Sport Specialty II",
+          "text": "2003 Toyota Celica Sport Specialty II",
+          "year": 2003
+        },
+        "eventName": "Toying Around",
+        "kind": "trial",
+        "row": 11,
+        "season": "spring",
+        "series": 8,
+        "shareCode": "182893646",
+        "tab": "Series 8 Spring",
+        "tuneName": "Road Purist Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Toyota",
+          "model": "GR Yaris",
+          "text": "2021 Toyota GR Yaris",
+          "year": 2021
+        },
+        "eventName": "Toying Around",
+        "kind": "trial",
+        "row": 12,
+        "season": "spring",
+        "series": 8,
+        "shareCode": "717037001",
+        "tab": "Series 8 Spring",
+        "tuneName": "Road Allround Stock Look",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Toyota",
+          "model": "JPN Taxi",
+          "text": "2017 Toyota JPN Taxi",
+          "year": 2017
+        },
+        "eventName": "Toying Around",
+        "kind": "trial",
+        "row": 13,
+        "season": "spring",
+        "series": 8,
+        "shareCode": "712830691",
+        "tab": "Series 8 Spring",
+        "tuneName": "B Road Stock Look",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Toyota",
+          "model": "Sera",
+          "text": "1991 Toyota Sera",
+          "year": 1991
+        },
+        "eventName": "Toying Around",
+        "kind": "trial",
+        "row": 14,
+        "season": "spring",
+        "series": 8,
+        "shareCode": "110997038",
+        "tab": "Series 8 Spring",
+        "tuneName": "Road Purist Grip",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Toyota",
+          "model": "4Runner TRD Pro",
+          "text": "2025 Toyota 4Runner TRD Pro",
+          "year": 2025
+        },
+        "eventName": "Yule Ready for This!",
+        "kind": "championship",
+        "row": 16,
+        "season": "spring",
+        "series": 8,
+        "shareCode": "350753156",
+        "tab": "Series 8 Spring",
+        "tuneName": "Dirt/CC Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Toyota",
+          "model": "Land Cruiser",
+          "text": "2025 Toyota Land Cruiser",
+          "year": 2025
+        },
+        "eventName": "Yule Ready for This!",
+        "kind": "championship",
+        "row": 17,
+        "season": "spring",
+        "series": 8,
+        "shareCode": "761625671",
+        "tab": "Series 8 Spring",
+        "tuneName": "Dirt/CC Updated Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Toyota",
+          "model": "Tacoma TRD Pro",
+          "text": "2019 Toyota Tacoma TRD Pro",
+          "year": 2019
+        },
+        "eventName": "Yule Ready for This!",
+        "kind": "championship",
+        "row": 18,
+        "season": "spring",
+        "series": 8,
+        "shareCode": "152108944",
+        "tab": "Series 8 Spring",
+        "tuneName": "Dirt/CC Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Toyota",
+          "model": "4Runner TRD Pro",
+          "text": "2019 Toyota 4Runner TRD Pro",
+          "year": 2019
+        },
+        "eventName": "Yule Ready for This!",
+        "kind": "championship",
+        "row": 19,
+        "season": "spring",
+        "series": 8,
+        "shareCode": "878807582",
+        "tab": "Series 8 Spring",
+        "tuneName": "Dirt/CC Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Mitsubishi",
+          "model": "Montero Exceed 2800 TD",
+          "text": "1995 Mitsubishi Montero Exceed 2800 TD",
+          "year": 1995
+        },
+        "eventName": "Yule Ready for This!",
+        "kind": "championship",
+        "row": 20,
+        "season": "spring",
+        "series": 8,
+        "shareCode": "211206738",
+        "tab": "Series 8 Spring",
+        "tuneName": "B Dirt/CC Updated Power",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "BMW",
+          "model": "i8",
+          "text": "2015 BMW i8",
+          "year": 2015
+        },
+        "eventName": "Make it Rein",
+        "kind": "championship",
+        "row": 22,
+        "season": "spring",
+        "series": 8,
+        "shareCode": "169577189",
+        "tab": "Series 8 Spring",
+        "tuneName": "Road Allround Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "BMW",
+          "model": "Z4 Roadster",
+          "text": "2019 BMW Z4 Roadster",
+          "year": 2019
+        },
+        "eventName": "Make it Rein",
+        "kind": "championship",
+        "row": 23,
+        "season": "spring",
+        "series": 8,
+        "shareCode": "145349420",
+        "tab": "Series 8 Spring",
+        "tuneName": "Road Purist",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "BMW",
+          "model": "M2 Competition Coupé",
+          "text": "2020 BMW M2 Competition Coupé",
+          "year": 2020
+        },
+        "eventName": "Make it Rein",
+        "kind": "championship",
+        "row": 24,
+        "season": "spring",
+        "series": 8,
+        "shareCode": "190574593",
+        "tab": "Series 8 Spring",
+        "tuneName": "A Road AWD No Aero",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "BMW",
+          "model": "M4 Competition Coupé",
+          "text": "2021 BMW M4 Competition Coupé",
+          "year": 2021
+        },
+        "eventName": "Make it Rein",
+        "kind": "championship",
+        "row": 25,
+        "season": "spring",
+        "series": 8,
+        "shareCode": "614514261",
+        "tab": "Series 8 Spring",
+        "tuneName": "A Road AWD Grip",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "BMW",
+          "model": "M4 Competition Coupé Welcome Pack",
+          "text": "2021 BMW M4 Competition Coupé Welcome Pack",
+          "year": 2021
+        },
+        "eventName": "Make it Rein",
+        "kind": "championship",
+        "row": 26,
+        "season": "spring",
+        "series": 8,
+        "shareCode": "712003608",
+        "tab": "Series 8 Spring",
+        "tuneName": "Road AWD Grip",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Toyota",
+          "model": "4Runner TRD Pro",
+          "text": "2025 Toyota 4Runner TRD Pro",
+          "year": 2025
+        },
+        "eventName": "Nachi Falls",
+        "kind": "trailblazer",
+        "row": 28,
+        "season": "spring",
+        "series": 8,
+        "shareCode": "350753156",
+        "tab": "Series 8 Spring",
+        "tuneName": "Dirt/CC Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Toyota",
+          "model": "Land Cruiser",
+          "text": "2025 Toyota Land Cruiser",
+          "year": 2025
+        },
+        "eventName": "Nachi Falls",
+        "kind": "trailblazer",
+        "row": 29,
+        "season": "spring",
+        "series": 8,
+        "shareCode": "761625671",
+        "tab": "Series 8 Spring",
+        "tuneName": "Dirt/CC Updated Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Toyota",
+          "model": "Tacoma TRD Pro",
+          "text": "2019 Toyota Tacoma TRD Pro",
+          "year": 2019
+        },
+        "eventName": "Nachi Falls",
+        "kind": "trailblazer",
+        "row": 30,
+        "season": "spring",
+        "series": 8,
+        "shareCode": "152108944",
+        "tab": "Series 8 Spring",
+        "tuneName": "Dirt/CC Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Toyota",
+          "model": "4Runner TRD Pro",
+          "text": "2025 Toyota 4Runner TRD Pro",
+          "year": 2025
+        },
+        "eventName": "Alpine Heights",
+        "kind": "danger-sign",
+        "row": 32,
+        "season": "spring",
+        "series": 8,
+        "shareCode": "350753156",
+        "tab": "Series 8 Spring",
+        "tuneName": "Dirt/CC Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Toyota",
+          "model": "Land Cruiser",
+          "text": "2025 Toyota Land Cruiser",
+          "year": 2025
+        },
+        "eventName": "Alpine Heights",
+        "kind": "danger-sign",
+        "row": 33,
+        "season": "spring",
+        "series": 8,
+        "shareCode": "761625671",
+        "tab": "Series 8 Spring",
+        "tuneName": "Dirt/CC Updated Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Toyota",
+          "model": "Tacoma TRD Pro",
+          "text": "2019 Toyota Tacoma TRD Pro",
+          "year": 2019
+        },
+        "eventName": "Alpine Heights",
+        "kind": "danger-sign",
+        "row": 34,
+        "season": "spring",
+        "series": 8,
+        "shareCode": "152108944",
+        "tab": "Series 8 Spring",
+        "tuneName": "Dirt/CC Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Subaru",
+          "model": "BRAT GL",
+          "text": "1980 Subaru BRAT GL",
+          "year": 1980
+        },
+        "eventName": "Nukabira Turn",
+        "kind": "drift-zone",
+        "row": 36,
+        "season": "spring",
+        "series": 8,
+        "shareCode": "110969579",
+        "tab": "Series 8 Spring",
+        "tuneName": "AWD Dirt Drift",
+        "tuner": "OxGRIDRUNR"
+      },
+      {
+        "car": {
+          "make": "Nissan",
+          "model": "Skyline 2000GT-R",
+          "text": "1973 Nissan Skyline 2000GT-R",
+          "year": 1973
+        },
+        "eventName": "Nukabira Turn",
+        "kind": "drift-zone",
+        "row": 37,
+        "season": "spring",
+        "series": 8,
+        "shareCode": "131499883",
+        "tab": "Series 8 Spring",
+        "tuneName": "AWD Dirt Drift",
+        "tuner": "OxGRIDRUNR"
+      },
+      {
+        "car": {
           "make": "Subaru",
           "model": "WRX STI",
           "text": "2011 Subaru WRX STI",
@@ -3260,278 +3769,6 @@
         "shareCode": "173122801",
         "tab": "Series 8 Summer",
         "tuneName": "Cross Country Allround",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Porsche",
-          "model": "911 Carrera S",
-          "text": "2019 Porsche 911 Carrera S",
-          "year": 2019
-        },
-        "eventName": "Winning Carrera",
-        "kind": "weekly-challenge",
-        "row": 3,
-        "season": "spring",
-        "series": 8,
-        "shareCode": "134015183",
-        "tab": "Series 8 Spring (WIP)",
-        "tuneName": "Road Allround GT3",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Porsche",
-          "model": "911 Carrera S",
-          "text": "2019 Porsche 911 Carrera S",
-          "year": 2019
-        },
-        "eventName": "Winning Carrera",
-        "kind": "weekly-challenge",
-        "row": 4,
-        "season": "spring",
-        "series": 8,
-        "shareCode": "960972207",
-        "tab": "Series 8 Spring (WIP)",
-        "tuneName": "S1 Road AWD",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Toyota",
-          "model": "Celica Sport Specialty II",
-          "text": "2003 Toyota Celica Sport Specialty II",
-          "year": 2003
-        },
-        "eventName": "Toying Around",
-        "kind": "trial",
-        "row": 6,
-        "season": "spring",
-        "series": 8,
-        "shareCode": "182893646",
-        "tab": "Series 8 Spring (WIP)",
-        "tuneName": "Road Purist Strong",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Toyota",
-          "model": "GR Yaris",
-          "text": "2021 Toyota GR Yaris",
-          "year": 2021
-        },
-        "eventName": "Toying Around",
-        "kind": "trial",
-        "row": 7,
-        "season": "spring",
-        "series": 8,
-        "shareCode": "717037001",
-        "tab": "Series 8 Spring (WIP)",
-        "tuneName": "Road Allround Stock Look",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Toyota",
-          "model": "JPN Taxi",
-          "text": "2017 Toyota JPN Taxi",
-          "year": 2017
-        },
-        "eventName": "Toying Around",
-        "kind": "trial",
-        "row": 8,
-        "season": "spring",
-        "series": 8,
-        "shareCode": "712830691",
-        "tab": "Series 8 Spring (WIP)",
-        "tuneName": "B Road Stock Look",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Toyota",
-          "model": "Sera",
-          "text": "1991 Toyota Sera",
-          "year": 1991
-        },
-        "eventName": "Toying Around",
-        "kind": "trial",
-        "row": 9,
-        "season": "spring",
-        "series": 8,
-        "shareCode": "110997038",
-        "tab": "Series 8 Spring (WIP)",
-        "tuneName": "Road Purist Grip",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Toyota",
-          "model": "4Runner TRD Pro",
-          "text": "2025 Toyota 4Runner TRD Pro",
-          "year": 2025
-        },
-        "eventName": "Yule Ready for This!",
-        "kind": "championship",
-        "row": 16,
-        "season": "spring",
-        "series": 8,
-        "shareCode": "350753156",
-        "tab": "Series 8 Spring (WIP)",
-        "tuneName": "Dirt/CC Strong",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Ford",
-          "model": "Super Duty F-450 DRW PLATINUM",
-          "text": "2020 Ford Super Duty F-450 DRW PLATINUM",
-          "year": 2020
-        },
-        "eventName": "Yule Ready for This!",
-        "kind": "championship",
-        "row": 18,
-        "season": "spring",
-        "series": 8,
-        "shareCode": "260362006",
-        "tab": "Series 8 Spring (WIP)",
-        "tuneName": "B Dirt/CC Meta Stock Look",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Chevrolet",
-          "model": "K-10 Custom",
-          "text": "1972 Chevrolet K-10 Custom",
-          "year": 1972
-        },
-        "eventName": "Yule Ready for This!",
-        "kind": "championship",
-        "row": 19,
-        "season": "spring",
-        "series": 8,
-        "shareCode": "118026798",
-        "tab": "Series 8 Spring (WIP)",
-        "tuneName": "Dirt/CC Offmeta Strong",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "GMC",
-          "model": "Jimmy",
-          "text": "1970 GMC Jimmy",
-          "year": 1970
-        },
-        "eventName": "Yule Ready for This!",
-        "kind": "championship",
-        "row": 20,
-        "season": "spring",
-        "series": 8,
-        "shareCode": "118439850",
-        "tab": "Series 8 Spring (WIP)",
-        "tuneName": "Cross Country Power Rivals",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "BMW",
-          "model": "Z4 Roadster",
-          "text": "2019 BMW Z4 Roadster",
-          "year": 2019
-        },
-        "eventName": "Make it Rein",
-        "kind": "championship",
-        "row": 22,
-        "season": "spring",
-        "series": 8,
-        "shareCode": "145349420",
-        "tab": "Series 8 Spring (WIP)",
-        "tuneName": "Road Purist",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "BMW",
-          "model": "M2 Competition Coupé",
-          "text": "2020 BMW M2 Competition Coupé",
-          "year": 2020
-        },
-        "eventName": "Make it Rein",
-        "kind": "championship",
-        "row": 23,
-        "season": "spring",
-        "series": 8,
-        "shareCode": "190574593",
-        "tab": "Series 8 Spring (WIP)",
-        "tuneName": "A Road AWD No Aero",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "BMW",
-          "model": "M4 Competition Coupé",
-          "text": "2021 BMW M4 Competition Coupé",
-          "year": 2021
-        },
-        "eventName": "Make it Rein",
-        "kind": "championship",
-        "row": 24,
-        "season": "spring",
-        "series": 8,
-        "shareCode": "614514261",
-        "tab": "Series 8 Spring (WIP)",
-        "tuneName": "A Road AWD Grip",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "BMW",
-          "model": "M4 Competition Coupé Welcome Pack",
-          "text": "2021 BMW M4 Competition Coupé Welcome Pack",
-          "year": 2021
-        },
-        "eventName": "Make it Rein",
-        "kind": "championship",
-        "row": 25,
-        "season": "spring",
-        "series": 8,
-        "shareCode": "712003608",
-        "tab": "Series 8 Spring (WIP)",
-        "tuneName": "Road AWD Grip",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Toyota",
-          "model": "4Runner TRD Pro",
-          "text": "2025 Toyota 4Runner TRD Pro",
-          "year": 2025
-        },
-        "eventName": "Nachi Falls",
-        "kind": "trailblazer",
-        "row": 28,
-        "season": "spring",
-        "series": 8,
-        "shareCode": "350753156",
-        "tab": "Series 8 Spring (WIP)",
-        "tuneName": "Dirt/CC Strong",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Toyota",
-          "model": "4Runner TRD Pro",
-          "text": "2025 Toyota 4Runner TRD Pro",
-          "year": 2025
-        },
-        "eventName": "Alpine Heights",
-        "kind": "danger-sign",
-        "row": 32,
-        "season": "spring",
-        "series": 8,
-        "shareCode": "350753156",
-        "tab": "Series 8 Spring (WIP)",
-        "tuneName": "Dirt/CC Strong",
         "tuner": "LogikJ"
       },
       {
@@ -4756,23 +4993,6 @@
         "shareCode": "260362006",
         "tab": "Series 5 Winter",
         "tuneName": "B Dirt/CC Meta Stock Look",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Mitsubishi",
-          "model": "Montero Exceed 2800 TD",
-          "text": "1995 Mitsubishi Montero Exceed 2800 TD",
-          "year": 1995
-        },
-        "eventName": "Country Pickups",
-        "kind": "championship",
-        "row": 16,
-        "season": "winter",
-        "series": 5,
-        "shareCode": "827402544",
-        "tab": "Series 5 Winter",
-        "tuneName": "B700 Dirt/CC Strong V8",
         "tuner": "LogikJ"
       },
       {
@@ -12512,23 +12732,6 @@
       },
       {
         "car": {
-          "make": "Mitsubishi",
-          "model": "Montero Exceed 2800 TD",
-          "text": "1995 Mitsubishi Montero Exceed 2800 TD",
-          "year": 1995
-        },
-        "eventName": "Out of the Loop",
-        "kind": "championship",
-        "row": 27,
-        "season": "spring",
-        "series": 3,
-        "shareCode": "827402544",
-        "tab": "Series 3 Spring",
-        "tuneName": "B700 Dirt/CC Strong V8",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
           "make": "Ferrari",
           "model": "Dino 246 GT",
           "text": "1969 Ferrari Dino 246 GT",
@@ -15334,23 +15537,6 @@
       },
       {
         "car": {
-          "make": "Mitsubishi",
-          "model": "Montero Exceed 2800 TD",
-          "text": "1995 Mitsubishi Montero Exceed 2800 TD",
-          "year": 1995
-        },
-        "eventName": "Kudarizaka",
-        "kind": "trailblazer",
-        "row": 31,
-        "season": "autumn",
-        "series": 2,
-        "shareCode": "827402544",
-        "tab": "Series 2 AutumnFall",
-        "tuneName": "B700 Dirt/CC Strong V8",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
           "make": "GMC",
           "model": "Syclone",
           "text": "1991 GMC Syclone",
@@ -16146,23 +16332,6 @@
         "shareCode": "632734871",
         "tab": "Series 1 Spring",
         "tuneName": "Dirt/CC Strong",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Mitsubishi",
-          "model": "Montero Exceed 2800 TD",
-          "text": "1995 Mitsubishi Montero Exceed 2800 TD",
-          "year": 1995
-        },
-        "eventName": "Spring Into Action",
-        "kind": "championship",
-        "row": 14,
-        "season": "spring",
-        "series": 1,
-        "shareCode": "827402544",
-        "tab": "Series 1 Spring",
-        "tuneName": "B700 Dirt/CC Strong V8",
         "tuner": "LogikJ"
       },
       {
@@ -17081,74 +17250,6 @@
         "shareCode": "653682935",
         "tab": "Series 1 AutumnFall",
         "tuneName": "B700 Strong Dirt Rally",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Mitsubishi",
-          "model": "Montero Exceed 2800 TD",
-          "text": "1995 Mitsubishi Montero Exceed 2800 TD",
-          "year": 1995
-        },
-        "eventName": "Highway Jump",
-        "kind": "danger-sign",
-        "row": 24,
-        "season": "autumn",
-        "series": 1,
-        "shareCode": "827402544",
-        "tab": "Series 1 AutumnFall",
-        "tuneName": "B700 Dirt/CC Strong V8",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Toyota",
-          "model": "Land Cruiser",
-          "text": "2025 Toyota Land Cruiser",
-          "year": 2025
-        },
-        "eventName": "Highway Jump",
-        "kind": "danger-sign",
-        "row": 25,
-        "season": "autumn",
-        "series": 1,
-        "shareCode": "388213018",
-        "tab": "Series 1 AutumnFall",
-        "tuneName": "B Dirt/CC V8",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Toyota",
-          "model": "Land Cruiser",
-          "text": "2025 Toyota Land Cruiser",
-          "year": 2025
-        },
-        "eventName": "On Par",
-        "kind": "trailblazer",
-        "row": 26,
-        "season": "autumn",
-        "series": 1,
-        "shareCode": "388213018",
-        "tab": "Series 1 AutumnFall",
-        "tuneName": "B Dirt/CC V8",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Mitsubishi",
-          "model": "Montero Exceed 2800 TD",
-          "text": "1995 Mitsubishi Montero Exceed 2800 TD",
-          "year": 1995
-        },
-        "eventName": "On Par",
-        "kind": "trailblazer",
-        "row": 27,
-        "season": "autumn",
-        "series": 1,
-        "shareCode": "827402544",
-        "tab": "Series 1 AutumnFall",
-        "tuneName": "B700 Dirt/CC Strong V8",
         "tuner": "LogikJ"
       },
       {
@@ -18272,6 +18373,991 @@
             "Share Code",
             "Result"
           ],
+          "id": "series-8-spring",
+          "name": "Series 8 Spring",
+          "rowPerTune": true,
+          "rows": [
+            {
+              "car": {
+                "make": "Porsche",
+                "model": "911 Carrera S",
+                "text": "2019 Porsche 911 Carrera S",
+                "year": 2019
+              },
+              "cells": [
+                "Weekly Challenge: Winning Carrera\nReward: 150k credits",
+                "2019 Porsche 911 Carrera S\n\nSpeed\nRoad Racing\nTime Attack",
+                "2019",
+                "Porsche",
+                "911 Carrera S",
+                "Modern Sports Cars",
+                "A",
+                "AWD",
+                "4.0L F6",
+                "AWD Stock Look",
+                "Rally",
+                "Road",
+                "Online, Seasonal Modern Sports Cars - Decent allround pace and very easy and pleasant to drive",
+                "LogikJ",
+                "Road Allround GT3",
+                "22 Dec 26",
+                "134 015 183",
+                ""
+              ],
+              "row": 2
+            },
+            {
+              "car": {
+                "make": "Porsche",
+                "model": "911 Carrera S",
+                "text": "2019 Porsche 911 Carrera S",
+                "year": 2019
+              },
+              "cells": [
+                "",
+                "",
+                "2019",
+                "Porsche",
+                "911 Carrera S",
+                "Modern Sports Cars",
+                "S1",
+                "AWD",
+                "4.0L F6",
+                "AWD Full Aero Stock Rims",
+                "Rally",
+                "Road",
+                "Online, Seasonal Modern Sports Cars - Decent allround, strong top end",
+                "LogikJ",
+                "S1 Road AWD",
+                "23 Dec 26",
+                "960 972 207",
+                ""
+              ],
+              "row": 3
+            },
+            {
+              "car": {
+                "make": "Toyota",
+                "model": "Supra RZ",
+                "text": "1998 Toyota Supra RZ",
+                "year": 1998
+              },
+              "cells": [
+                "The Trial (Road) - Toying Around\nReward: 1964 Jaguar Lightweight E-Type",
+                "Toyota - B Class\n\nYukimi Circuit\nHighway Circuit\nElectric Town Circuit",
+                "1998",
+                "Toyota",
+                "Supra RZ",
+                "Retro Sports Cars",
+                "B",
+                "AWD",
+                "4.8L V10",
+                "AWD Full Aero Stock Rims",
+                "Stock",
+                "Road",
+                "Online, Seasonal Retro Sports Cars - Strong allaround LFA v10",
+                "LogikJ",
+                "Road AWD Strong",
+                "23 Dec 26",
+                "266 086 881",
+                ""
+              ],
+              "row": 5
+            },
+            {
+              "car": {
+                "make": "Toyota",
+                "model": "Celica Sport Specialty II",
+                "text": "2003 Toyota Celica Sport Specialty II",
+                "year": 2003
+              },
+              "cells": [
+                "",
+                "",
+                "2003",
+                "Toyota",
+                "Celica Sport Specialty II",
+                "Retro Sports Cars",
+                "B",
+                "AWD",
+                "Stock",
+                "AWD Stock Look",
+                "Rally",
+                "Road",
+                "Online, Seasonal Retro Sports - Strong allround AWD stock look",
+                "LogikJ",
+                "Road AWD Strong",
+                "23 Dec 26",
+                "167 684 563",
+                ""
+              ],
+              "row": 6
+            },
+            {
+              "car": {
+                "make": "Toyota",
+                "model": "Chaser 2.5 Tourer V",
+                "text": "Toyota Chaser 2.5 Tourer V"
+              },
+              "cells": [
+                "",
+                "",
+                "",
+                "Toyota",
+                "Chaser 2.5 Tourer V",
+                "",
+                "B",
+                "AWD",
+                "4.8L V10",
+                "AWD Widebody Full Aero VN205 Rims",
+                "Street",
+                "Road",
+                "Online, Seasonal Retro Super Saloons - Strong allaround LFA v10",
+                "LogikJ",
+                "Road Widebody Strong",
+                "23 Dec 26",
+                "137 303 249",
+                ""
+              ],
+              "row": 7
+            },
+            {
+              "car": {
+                "make": "Toyota",
+                "model": "GR Supra",
+                "text": "2020 Toyota GR Supra",
+                "year": 2020
+              },
+              "cells": [
+                "",
+                "",
+                "2020",
+                "Toyota",
+                "GR Supra",
+                "Modern Sports Cars",
+                "B",
+                "AWD",
+                "3.5L V6-PDSC",
+                "AWD Full Aero Stock Rims",
+                "Rally",
+                "Offroad",
+                "Online, Seasonal Toyota - Usable on either dirt or road very easy grip AWD",
+                "LogikJ",
+                "Road or Dirt Easy Grip",
+                "23 Dec 26",
+                "107 116 772",
+                ""
+              ],
+              "row": 8
+            },
+            {
+              "car": {
+                "make": "Toyota",
+                "model": "Celica GT-Four ST205",
+                "text": "1994 Toyota Celica GT-Four ST205",
+                "year": 1994
+              },
+              "cells": [
+                "",
+                "",
+                "1994",
+                "Toyota",
+                "Celica GT-Four ST205",
+                "Retro Rally",
+                "B",
+                "AWD",
+                "2.4L F4",
+                "Stock Look",
+                "Street",
+                "Road",
+                "Online, Seasonal Toyota - Decent allround",
+                "LogikJ",
+                "Road Stock Look",
+                "23 Dec 26",
+                "475 458 593",
+                ""
+              ],
+              "row": 9
+            },
+            {
+              "car": {
+                "make": "Toyota",
+                "model": "Supra RZ",
+                "text": "1998 Toyota Supra RZ",
+                "year": 1998
+              },
+              "cells": [
+                "",
+                "",
+                "1998",
+                "Toyota",
+                "Supra RZ",
+                "Retro Sports Cars",
+                "B",
+                "RWD",
+                "Stock",
+                "Purist",
+                "Stock",
+                "Road",
+                "Online + Seasonal",
+                "LogikJ",
+                "Road Purist",
+                "",
+                "123 744 040",
+                ""
+              ],
+              "row": 10
+            },
+            {
+              "car": {
+                "make": "Toyota",
+                "model": "Celica Sport Specialty II",
+                "text": "2003 Toyota Celica Sport Specialty II",
+                "year": 2003
+              },
+              "cells": [
+                "",
+                "",
+                "2003",
+                "Toyota",
+                "Celica Sport Specialty II",
+                "Retro Sports Cars",
+                "B",
+                "FWD",
+                "Stock",
+                "Purist",
+                "Rally",
+                "Road",
+                "Online Very Strong, Seasonal",
+                "LogikJ",
+                "Road Purist Strong",
+                "3 Jun 26",
+                "182 893 646",
+                ""
+              ],
+              "row": 11
+            },
+            {
+              "car": {
+                "make": "Toyota",
+                "model": "GR Yaris",
+                "text": "2021 Toyota GR Yaris",
+                "year": 2021
+              },
+              "cells": [
+                "",
+                "",
+                "2021",
+                "Toyota",
+                "GR Yaris",
+                "Modern Rally, High Performance Dailies",
+                "B",
+                "AWD",
+                "2.0L I4 VVT",
+                "Stock Look",
+                "Stock",
+                "Road",
+                "Online, Seasonal Modern Rally - Easy to use for road, average pace",
+                "LogikJ",
+                "Road Allround Stock Look",
+                "3 Dec 26",
+                "717 037 001",
+                ""
+              ],
+              "row": 12
+            },
+            {
+              "car": {
+                "make": "Toyota",
+                "model": "JPN Taxi",
+                "text": "2017 Toyota JPN Taxi",
+                "year": 2017
+              },
+              "cells": [
+                "",
+                "",
+                "2017",
+                "Toyota",
+                "JPN Taxi",
+                "Eclectic Domestics",
+                "B",
+                "AWD",
+                "2.4L F4",
+                "AWD Stock Look",
+                "Rally",
+                "Road",
+                "Online, Weekly Forzathon, Seasonal - Easy allround road car, good for online",
+                "LogikJ",
+                "B Road Stock Look",
+                "12 Aug 26",
+                "712 830 691",
+                ""
+              ],
+              "row": 13
+            },
+            {
+              "car": {
+                "make": "Toyota",
+                "model": "Sera",
+                "text": "1991 Toyota Sera",
+                "year": 1991
+              },
+              "cells": [
+                "",
+                "",
+                "1991",
+                "Toyota",
+                "Sera",
+                "Eclectic Domestics",
+                "B",
+                "FWD",
+                "Stock",
+                "Purist",
+                "Rally",
+                "Road",
+                "Online, Seasonal Eclectic Domestics - Good on grip circuits",
+                "LogikJ",
+                "Road Purist Grip",
+                "4 Nov 26",
+                "110 997 038",
+                ""
+              ],
+              "row": 14
+            },
+            {
+              "car": {
+                "make": "Toyota",
+                "model": "4Runner TRD Pro",
+                "text": "2025 Toyota 4Runner TRD Pro",
+                "year": 2025
+              },
+              "cells": [
+                "Seasonal Championship (CC) - Yule Ready for This!\nReward: 2013 Lamborghini Veneno",
+                "Pickups & 4x4's - B Class\n\nSnow Forest CC Circuit\nTateyama Alpine CC\nTakashiro CC",
+                "2025",
+                "Toyota",
+                "4Runner TRD Pro (2025)",
+                "Pickups & 4x4's",
+                "B",
+                "AWD",
+                "4.8L V10",
+                "Stock Look + Rear Rim Profile",
+                "Offroad",
+                "Offroad",
+                "Online, Seasonal, Rivals - Offmeta place on some cc tracks, strong",
+                "LogikJ",
+                "Dirt/CC Strong",
+                "17 Dec 26",
+                "350 753 156",
+                ""
+              ],
+              "row": 16
+            },
+            {
+              "car": {
+                "make": "Toyota",
+                "model": "Land Cruiser",
+                "text": "2025 Toyota Land Cruiser",
+                "year": 2025
+              },
+              "cells": [
+                "",
+                "",
+                "2025",
+                "Toyota",
+                "Land Cruiser",
+                "Sports Utility Heroes",
+                "B",
+                "AWD",
+                "4.8L V10",
+                "Stock Rims + Rear Rim Profile + Bigger Rims",
+                "Offroad",
+                "Offroad",
+                "Online, Seasonal SUVS - Strong overall, almost offmeta pace. Lots of accel",
+                "LogikJ",
+                "Dirt/CC Updated Strong",
+                "24 Dec 26",
+                "761 625 671",
+                ""
+              ],
+              "row": 17
+            },
+            {
+              "car": {
+                "make": "Toyota",
+                "model": "Tacoma TRD Pro",
+                "text": "2019 Toyota Tacoma TRD Pro",
+                "year": 2019
+              },
+              "cells": [
+                "",
+                "",
+                "2019",
+                "Toyota",
+                "Tacoma TRD Pro",
+                "Pickups & 4x4's",
+                "B",
+                "AWD",
+                "4.8L V10",
+                "Stock Look",
+                "Offroad",
+                "Offroad",
+                "Online, Seasonal SUVS - Strong overall, easy to use",
+                "LogikJ",
+                "Dirt/CC Strong",
+                "24 Dec 26",
+                "152 108 944",
+                ""
+              ],
+              "row": 18
+            },
+            {
+              "car": {
+                "make": "Toyota",
+                "model": "4Runner TRD Pro",
+                "text": "2019 Toyota 4Runner TRD Pro",
+                "year": 2019
+              },
+              "cells": [
+                "",
+                "",
+                "2019",
+                "Toyota",
+                "4Runner TRD Pro (2019)",
+                "Pickups & 4x4's",
+                "B",
+                "AWD",
+                "4.8L V10",
+                "Stock Look + Rear Rim Profile",
+                "Offroad",
+                "Offroad",
+                "Online, Seasonal SUV - Quite strong overall pace",
+                "LogikJ",
+                "Dirt/CC Strong",
+                "24 Dec 26",
+                "878 807 582",
+                ""
+              ],
+              "row": 19
+            },
+            {
+              "car": {
+                "make": "Mitsubishi",
+                "model": "Montero Exceed 2800 TD",
+                "text": "1995 Mitsubishi Montero Exceed 2800 TD",
+                "year": 1995
+              },
+              "cells": [
+                "",
+                "",
+                "1995",
+                "Mitsubishi",
+                "Montero Exceed 2800 TD",
+                "Pickups & 4x4's",
+                "B",
+                "AWD",
+                "2.0L I4 T",
+                "Stock Lock",
+                "Offroad",
+                "Offroad",
+                "Online + Seasonal Pickups + Suvs - Average pace easy to drive",
+                "LogikJ",
+                "B Dirt/CC Updated Power",
+                "23 Dec 26",
+                "211 206 738",
+                ""
+              ],
+              "row": 20
+            },
+            {
+              "car": {
+                "make": "BMW",
+                "model": "i8",
+                "text": "2015 BMW i8",
+                "year": 2015
+              },
+              "cells": [
+                "Seasonal Championship (Street) - Make it Rein\nReward: 2019 Porsche 911 Carrera S",
+                "BMW - A Class",
+                "2015",
+                "BMW",
+                "i8",
+                "Modern Sports Cars",
+                "A",
+                "AWD",
+                "4.0L V8",
+                "AWD Full Aero Stock Rims",
+                "Rally",
+                "Road",
+                "Online, Seasonal Modern Sports - Easy to use and quite fast",
+                "LogikJ",
+                "Road Allround Strong",
+                "24 Dec 26",
+                "169 577 189",
+                ""
+              ],
+              "row": 22
+            },
+            {
+              "car": {
+                "make": "BMW",
+                "model": "Z4 Roadster",
+                "text": "2019 BMW Z4 Roadster",
+                "year": 2019
+              },
+              "cells": [
+                "",
+                "",
+                "2019",
+                "BMW",
+                "Z4 Roadster",
+                "Modern Sports Cars",
+                "A",
+                "RWD",
+                "Stock",
+                "Purist",
+                "Rally",
+                "Road",
+                "Online, Seasonal Modern Sports - Purist slow but easy and nice to drive",
+                "LogikJ",
+                "Road Purist",
+                "23 Aug 26",
+                "145 349 420",
+                ""
+              ],
+              "row": 23
+            },
+            {
+              "car": {
+                "make": "BMW",
+                "model": "M2 Competition Coupé",
+                "text": "2020 BMW M2 Competition Coupé",
+                "year": 2020
+              },
+              "cells": [
+                "",
+                "",
+                "2020",
+                "BMW",
+                "M2 Competition Coupé",
+                "Modern Super Saloons, High Performance Dailies",
+                "A",
+                "AWD",
+                "4.0L V8",
+                "AWD Stock Look",
+                "Rally",
+                "Road",
+                "Online, Seasonal - Easy to drive",
+                "LogikJ",
+                "A Road AWD No Aero",
+                "3 Jun 26",
+                "190 574 593",
+                ""
+              ],
+              "row": 24
+            },
+            {
+              "car": {
+                "make": "BMW",
+                "model": "M4 Competition Coupé",
+                "text": "2021 BMW M4 Competition Coupé",
+                "year": 2021
+              },
+              "cells": [
+                "",
+                "",
+                "2021",
+                "BMW",
+                "M4 Competition Coupé",
+                "Modern Super Saloons, High Performance Dailies",
+                "A",
+                "AWD",
+                "4.0L V8",
+                "AWD Stock Look No Aero",
+                "Rally",
+                "Road",
+                "Online grip very easy",
+                "LogikJ",
+                "A Road AWD Grip",
+                "23 May 26",
+                "614 514 261",
+                ""
+              ],
+              "row": 25
+            },
+            {
+              "car": {
+                "make": "BMW",
+                "model": "M4 Competition Coupé Welcome Pack",
+                "text": "2021 BMW M4 Competition Coupé Welcome Pack",
+                "year": 2021
+              },
+              "cells": [
+                "",
+                "",
+                "2021",
+                "BMW",
+                "M4 Competition Coupé Welcome Pack",
+                "Modern Super Saloons",
+                "A",
+                "AWD",
+                "4.0L V8",
+                "AWD Full Aero",
+                "Rally",
+                "Road",
+                "Online, Rivals, Seasonal - Lots of grip, easy to drive",
+                "LogikJ",
+                "Road AWD Grip",
+                "4 Jul 26",
+                "712 003 608",
+                ""
+              ],
+              "row": 26
+            },
+            {
+              "car": {
+                "make": "Toyota",
+                "model": "4Runner TRD Pro",
+                "text": "2025 Toyota 4Runner TRD Pro",
+                "year": 2025
+              },
+              "cells": [
+                "Trailblazer - Nachi Falls\nReward: Wheelspin",
+                "Japan - B Class - 38 seconds",
+                "2025",
+                "Toyota",
+                "4Runner TRD Pro (2025)",
+                "Pickups & 4x4's",
+                "B",
+                "AWD",
+                "4.8L V10",
+                "Stock Look + Rear Rim Profile",
+                "Offroad",
+                "Offroad",
+                "Online, Seasonal, Rivals - Offmeta place on some cc tracks, strong",
+                "LogikJ",
+                "Dirt/CC Strong",
+                "17 Dec 26",
+                "350 753 156",
+                ""
+              ],
+              "row": 28
+            },
+            {
+              "car": {
+                "make": "Toyota",
+                "model": "Land Cruiser",
+                "text": "2025 Toyota Land Cruiser",
+                "year": 2025
+              },
+              "cells": [
+                "",
+                "",
+                "2025",
+                "Toyota",
+                "Land Cruiser",
+                "Sports Utility Heroes",
+                "B",
+                "AWD",
+                "4.8L V10",
+                "Stock Rims + Rear Rim Profile + Bigger Rims",
+                "Offroad",
+                "Offroad",
+                "Online, Seasonal SUVS - Strong overall, almost offmeta pace. Lots of accel",
+                "LogikJ",
+                "Dirt/CC Updated Strong",
+                "24 Dec 26",
+                "761 625 671",
+                ""
+              ],
+              "row": 29
+            },
+            {
+              "car": {
+                "make": "Toyota",
+                "model": "Tacoma TRD Pro",
+                "text": "2019 Toyota Tacoma TRD Pro",
+                "year": 2019
+              },
+              "cells": [
+                "",
+                "",
+                "2019",
+                "Toyota",
+                "Tacoma TRD Pro",
+                "Pickups & 4x4's",
+                "B",
+                "AWD",
+                "4.8L V10",
+                "Stock Look",
+                "Offroad",
+                "Offroad",
+                "Online, Seasonal SUVS - Strong overall, easy to use",
+                "LogikJ",
+                "Dirt/CC Strong",
+                "24 Dec 26",
+                "152 108 944",
+                ""
+              ],
+              "row": 30
+            },
+            {
+              "car": {
+                "make": "Toyota",
+                "model": "4Runner TRD Pro",
+                "text": "2025 Toyota 4Runner TRD Pro",
+                "year": 2025
+              },
+              "cells": [
+                "Danger Sign - Alpine Heights\nReward: Wheelspin",
+                "Japan - B Class\n\n656.2ft",
+                "2025",
+                "Toyota",
+                "4Runner TRD Pro (2025)",
+                "Pickups & 4x4's",
+                "B",
+                "AWD",
+                "4.8L V10",
+                "Stock Look + Rear Rim Profile",
+                "Offroad",
+                "Offroad",
+                "Online, Seasonal, Rivals - Offmeta place on some cc tracks, strong",
+                "LogikJ",
+                "Dirt/CC Strong",
+                "17 Dec 26",
+                "350 753 156",
+                ""
+              ],
+              "row": 32
+            },
+            {
+              "car": {
+                "make": "Toyota",
+                "model": "Land Cruiser",
+                "text": "2025 Toyota Land Cruiser",
+                "year": 2025
+              },
+              "cells": [
+                "",
+                "",
+                "2025",
+                "Toyota",
+                "Land Cruiser",
+                "Sports Utility Heroes",
+                "B",
+                "AWD",
+                "4.8L V10",
+                "Stock Rims + Rear Rim Profile + Bigger Rims",
+                "Offroad",
+                "Offroad",
+                "Online, Seasonal SUVS - Strong overall, almost offmeta pace. Lots of accel",
+                "LogikJ",
+                "Dirt/CC Updated Strong",
+                "24 Dec 26",
+                "761 625 671",
+                ""
+              ],
+              "row": 33
+            },
+            {
+              "car": {
+                "make": "Toyota",
+                "model": "Tacoma TRD Pro",
+                "text": "2019 Toyota Tacoma TRD Pro",
+                "year": 2019
+              },
+              "cells": [
+                "",
+                "",
+                "2019",
+                "Toyota",
+                "Tacoma TRD Pro",
+                "Pickups & 4x4's",
+                "B",
+                "AWD",
+                "4.8L V10",
+                "Stock Look",
+                "Offroad",
+                "Offroad",
+                "Online, Seasonal SUVS - Strong overall, easy to use",
+                "LogikJ",
+                "Dirt/CC Strong",
+                "24 Dec 26",
+                "152 108 944",
+                ""
+              ],
+              "row": 34
+            },
+            {
+              "car": {
+                "make": "Subaru",
+                "model": "BRAT GL",
+                "text": "1980 Subaru BRAT GL",
+                "year": 1980
+              },
+              "cells": [
+                "Drift Zone (Dirt) - Nukabira Turn\nReward: Wheelspin",
+                "Japan - B Class\n\n55,000 points",
+                "1980",
+                "Subaru",
+                "BRAT GL",
+                "Utility Heroes",
+                "B",
+                "AWD",
+                "4.0L F6",
+                "",
+                "Stock",
+                "Dirt",
+                "Dirt Drift Zone Tune / Online Drift Tune",
+                "OxGRIDRUNR",
+                "AWD Dirt Drift",
+                "",
+                "110 969 579",
+                ""
+              ],
+              "row": 36
+            },
+            {
+              "car": {
+                "make": "Nissan",
+                "model": "Skyline 2000GT-R",
+                "text": "1973 Nissan Skyline 2000GT-R",
+                "year": 1973
+              },
+              "cells": [
+                "",
+                "",
+                "1973",
+                "Nissan",
+                "Skyline 2000GT-R",
+                "Classic Sports Cars",
+                "B",
+                "AWD",
+                "3.2 I6",
+                "",
+                "Stock",
+                "Dirt",
+                "Dirt Drift Zone Tune / Online Drift Tune",
+                "OxGRIDRUNR",
+                "AWD Dirt Drift",
+                "",
+                "131 499 883",
+                ""
+              ],
+              "row": 37
+            },
+            {
+              "cells": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "OxGRIDRUNR",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "row": 38
+            },
+            {
+              "car": {
+                "make": "Mazda",
+                "model": "Mazdaspeed 3",
+                "text": "2010 Mazda Mazdaspeed 3",
+                "year": 2010
+              },
+              "cells": [
+                "Horizon Life - Drift Attack - Yukimi\nReward: Wheelspin",
+                "Mazda - S1 Class\n\n140,000 pts",
+                "2010",
+                "Mazda",
+                "Mazdaspeed 3",
+                "Hot Hatch, High Performance Dailies",
+                "S1",
+                "AWD",
+                "2.0L R3 Racing",
+                "",
+                "Snow",
+                "Road",
+                "Road Drift Zone / Online Drift Tune, can be used on dirt",
+                "OxGRIDRUNR",
+                "AWD Drift",
+                "",
+                "120 399 519",
+                ""
+              ],
+              "row": 40
+            },
+            {
+              "car": {
+                "make": "Mazda",
+                "model": "MX-5 Cup",
+                "text": "2017 Mazda MX-5 Cup",
+                "year": 2017
+              },
+              "cells": [
+                "",
+                "",
+                "2017",
+                "Mazda",
+                "MX-5 Cup",
+                "Track Toys, Track Life",
+                "S1",
+                "AWD",
+                "2.0L R3 Racing",
+                "",
+                "Drag",
+                "Road",
+                "Road Drift Zone Tune",
+                "OxGRIDRUNR",
+                "AWD Drift",
+                "",
+                "538 188 915",
+                ""
+              ],
+              "row": 41
+            }
+          ],
+          "tunerColumns": [
+            13
+          ]
+        },
+        {
+          "blockColumns": [
+            0,
+            1
+          ],
+          "carColumn": 4,
+          "columns": [
+            "Event",
+            "Restrictions / Car Type",
+            "Year",
+            "Make",
+            "Model",
+            "Car Type",
+            "Class",
+            "Drivetrain",
+            "Engine",
+            "Build",
+            "Tires",
+            "Road Surface",
+            "Notes",
+            "Tuner",
+            "Tune Name",
+            "Tune Date",
+            "Share Code",
+            "Result"
+          ],
           "id": "series-8-winter",
           "name": "Series 8 Winter",
           "rowPerTune": true,
@@ -19052,897 +20138,6 @@
                 "722 ft"
               ],
               "row": 35
-            }
-          ],
-          "tunerColumns": [
-            13
-          ]
-        },
-        {
-          "blockColumns": [
-            0,
-            1
-          ],
-          "carColumn": 4,
-          "columns": [
-            "Event",
-            "Restrictions / Car Type",
-            "Year",
-            "Make",
-            "Model",
-            "Car Type",
-            "Class",
-            "Drivetrain",
-            "Engine",
-            "Build",
-            "Tires",
-            "Road Surface",
-            "Notes",
-            "Tuner",
-            "Tune Name",
-            "Tune Date",
-            "Share Code",
-            "Result"
-          ],
-          "id": "series-8-spring-wip",
-          "name": "Series 8 Spring (WIP)",
-          "rowPerTune": true,
-          "rows": [
-            {
-              "cells": [
-                "WORK IN PROGRESS - NOT FINAL",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                ""
-              ],
-              "heading": true,
-              "row": 1
-            },
-            {
-              "car": {
-                "make": "Porsche",
-                "model": "911 Carrera S",
-                "text": "2019 Porsche 911 Carrera S",
-                "year": 2019
-              },
-              "cells": [
-                "Weekly Challenge: Winning Carrera\nReward: 150k credits",
-                "2019 Porsche 911 Carrera S\n\nSpeed\nRoad Racing\nTime Attack",
-                "2019",
-                "Porsche",
-                "911 Carrera S",
-                "Modern Sports Cars",
-                "A",
-                "AWD",
-                "4.0L F6",
-                "AWD Stock Look",
-                "Rally",
-                "Road",
-                "Online, Seasonal Modern Sports Cars - Decent allround pace and very easy and pleasant to drive",
-                "LogikJ",
-                "Road Allround GT3",
-                "22 Dec 26",
-                "134 015 183",
-                ""
-              ],
-              "row": 3
-            },
-            {
-              "car": {
-                "make": "Porsche",
-                "model": "911 Carrera S",
-                "text": "2019 Porsche 911 Carrera S",
-                "year": 2019
-              },
-              "cells": [
-                "",
-                "",
-                "2019",
-                "Porsche",
-                "911 Carrera S",
-                "Modern Sports Cars",
-                "S1",
-                "AWD",
-                "4.0L F6",
-                "AWD Full Aero Stock Rims",
-                "Rally",
-                "Road",
-                "Online, Seasonal Modern Sports Cars - Decent allround, strong top end",
-                "LogikJ",
-                "S1 Road AWD",
-                "23 Dec 26",
-                "960 972 207",
-                ""
-              ],
-              "row": 4
-            },
-            {
-              "car": {
-                "make": "Toyota",
-                "model": "Celica Sport Specialty II",
-                "text": "2003 Toyota Celica Sport Specialty II",
-                "year": 2003
-              },
-              "cells": [
-                "The Trial (Road) - Toying Around\nReward: 1964 Jaguar Lightweight E-Type",
-                "Toyota - B Class\n\nYukimi Circuit\nHighway Circuit\nElectric Town Circuit",
-                "2003",
-                "Toyota",
-                "Celica Sport Specialty II",
-                "Retro Sports Cars",
-                "B",
-                "FWD",
-                "Stock",
-                "Purist",
-                "Rally",
-                "Road",
-                "Online Very Strong, Seasonal",
-                "LogikJ",
-                "Road Purist Strong",
-                "3 Jun 26",
-                "182 893 646",
-                ""
-              ],
-              "row": 6
-            },
-            {
-              "car": {
-                "make": "Toyota",
-                "model": "GR Yaris",
-                "text": "2021 Toyota GR Yaris",
-                "year": 2021
-              },
-              "cells": [
-                "",
-                "",
-                "2021",
-                "Toyota",
-                "GR Yaris",
-                "Modern Rally, High Performance Dailies",
-                "B",
-                "AWD",
-                "2.0L I4 VVT",
-                "Stock Look",
-                "Stock",
-                "Road",
-                "Online, Seasonal Modern Rally - Easy to use for road, average pace",
-                "LogikJ",
-                "Road Allround Stock Look",
-                "3 Dec 26",
-                "717 037 001",
-                ""
-              ],
-              "row": 7
-            },
-            {
-              "car": {
-                "make": "Toyota",
-                "model": "JPN Taxi",
-                "text": "2017 Toyota JPN Taxi",
-                "year": 2017
-              },
-              "cells": [
-                "",
-                "",
-                "2017",
-                "Toyota",
-                "JPN Taxi",
-                "Eclectic Domestics",
-                "B",
-                "AWD",
-                "2.4L F4",
-                "AWD Stock Look",
-                "Rally",
-                "Road",
-                "Online, Weekly Forzathon, Seasonal - Easy allround road car, good for online",
-                "LogikJ",
-                "B Road Stock Look",
-                "12 Aug 26",
-                "712 830 691",
-                ""
-              ],
-              "row": 8
-            },
-            {
-              "car": {
-                "make": "Toyota",
-                "model": "Sera",
-                "text": "1991 Toyota Sera",
-                "year": 1991
-              },
-              "cells": [
-                "",
-                "",
-                "1991",
-                "Toyota",
-                "Sera",
-                "Eclectic Domestics",
-                "B",
-                "FWD",
-                "Stock",
-                "Purist",
-                "Rally",
-                "Road",
-                "Online, Seasonal Eclectic Domestics - Good on grip circuits",
-                "LogikJ",
-                "Road Purist Grip",
-                "4 Nov 26",
-                "110 997 038",
-                ""
-              ],
-              "row": 9
-            },
-            {
-              "cells": [
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "LogikJ",
-                "",
-                "",
-                "",
-                ""
-              ],
-              "row": 10
-            },
-            {
-              "cells": [
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "LogikJ",
-                "",
-                "",
-                "",
-                ""
-              ],
-              "row": 11
-            },
-            {
-              "cells": [
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "LogikJ",
-                "",
-                "",
-                "",
-                ""
-              ],
-              "row": 12
-            },
-            {
-              "cells": [
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "LogikJ",
-                "",
-                "",
-                "",
-                ""
-              ],
-              "row": 13
-            },
-            {
-              "cells": [
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "LogikJ",
-                "",
-                "",
-                "",
-                ""
-              ],
-              "row": 14
-            },
-            {
-              "car": {
-                "make": "Toyota",
-                "model": "4Runner TRD Pro",
-                "text": "2025 Toyota 4Runner TRD Pro",
-                "year": 2025
-              },
-              "cells": [
-                "Seasonal Championship (CC) - Yule Ready for This!\nReward: 2013 Lamborghini Veneno",
-                "Pickups & 4x4's - B Class\n\nSnow Forest CC Circuit\nTateyama Alpine CC\nTakashiro CC",
-                "2025",
-                "Toyota",
-                "4Runner TRD Pro (2025)",
-                "Pickups & 4x4's",
-                "B",
-                "AWD",
-                "4.8L V10",
-                "Stock Look + Rear Rim Profile",
-                "Offroad",
-                "Offroad",
-                "Online, Seasonal, Rivals - Offmeta place on some cc tracks, strong",
-                "LogikJ",
-                "Dirt/CC Strong",
-                "17 Dec 26",
-                "350 753 156",
-                ""
-              ],
-              "row": 16
-            },
-            {
-              "cells": [
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "LogikJ",
-                "",
-                "",
-                "260 728 282",
-                ""
-              ],
-              "row": 17
-            },
-            {
-              "car": {
-                "make": "Ford",
-                "model": "Super Duty F-450 DRW PLATINUM",
-                "text": "2020 Ford Super Duty F-450 DRW PLATINUM",
-                "year": 2020
-              },
-              "cells": [
-                "",
-                "",
-                "2020",
-                "Ford",
-                "Super Duty F-450 DRW PLATINUM",
-                "Pickups & 4x4's, Heavy Hitter",
-                "B",
-                "AWD",
-                "8.4L V10",
-                "Stock Look",
-                "Offroad",
-                "Offroad",
-                "Online, Rivals Meta - Very strong on circuits, has Oka CC wr currently",
-                "LogikJ",
-                "B Dirt/CC Meta Stock Look",
-                "29 Jun 26",
-                "260 362 006",
-                ""
-              ],
-              "row": 18
-            },
-            {
-              "car": {
-                "make": "Chevrolet",
-                "model": "K-10 Custom",
-                "text": "1972 Chevrolet K-10 Custom",
-                "year": 1972
-              },
-              "cells": [
-                "",
-                "",
-                "1972",
-                "Chevrolet",
-                "K-10 Custom",
-                "Pickups & 4x4's",
-                "B",
-                "AWD",
-                "8.4L V10",
-                "Biggest Rims + Rear Rim Profile",
-                "Offroad",
-                "Offroad",
-                "Online, Rivals, Seasonal - Very strong offmeta for CC rivals",
-                "LogikJ",
-                "Dirt/CC Offmeta Strong",
-                "6 Aug 26",
-                "118 026 798",
-                ""
-              ],
-              "row": 19
-            },
-            {
-              "car": {
-                "make": "GMC",
-                "model": "Jimmy",
-                "text": "1970 GMC Jimmy",
-                "year": 1970
-              },
-              "cells": [
-                "",
-                "",
-                "1970",
-                "GMC",
-                "Jimmy",
-                "Pickups & 4x4's",
-                "B",
-                "AWD",
-                "Racing 7.2L V8",
-                "Stock Look + Rear Rim",
-                "Stock",
-                "Offroad",
-                "Best for Cross Country instead of dirt",
-                "LogikJ",
-                "Cross Country Power Rivals",
-                "13 Jun 26",
-                "118 439 850",
-                ""
-              ],
-              "row": 20
-            },
-            {
-              "car": {
-                "make": "BMW",
-                "model": "Z4 Roadster",
-                "text": "2019 BMW Z4 Roadster",
-                "year": 2019
-              },
-              "cells": [
-                "Seasonal Championship (Street) - Make it Rein\nReward: 2019 Porsche 911 Carrera S",
-                "BMW - A Class",
-                "2019",
-                "BMW",
-                "Z4 Roadster",
-                "Modern Sports Cars",
-                "A",
-                "RWD",
-                "Stock",
-                "Purist",
-                "Rally",
-                "Road",
-                "Online, Seasonal Modern Sports - Purist slow but easy and nice to drive",
-                "LogikJ",
-                "Road Purist",
-                "23 Aug 26",
-                "145 349 420",
-                ""
-              ],
-              "row": 22
-            },
-            {
-              "car": {
-                "make": "BMW",
-                "model": "M2 Competition Coupé",
-                "text": "2020 BMW M2 Competition Coupé",
-                "year": 2020
-              },
-              "cells": [
-                "",
-                "",
-                "2020",
-                "BMW",
-                "M2 Competition Coupé",
-                "Modern Super Saloons, High Performance Dailies",
-                "A",
-                "AWD",
-                "4.0L V8",
-                "AWD Stock Look",
-                "Rally",
-                "Road",
-                "Online, Seasonal - Easy to drive",
-                "LogikJ",
-                "A Road AWD No Aero",
-                "3 Jun 26",
-                "190 574 593",
-                ""
-              ],
-              "row": 23
-            },
-            {
-              "car": {
-                "make": "BMW",
-                "model": "M4 Competition Coupé",
-                "text": "2021 BMW M4 Competition Coupé",
-                "year": 2021
-              },
-              "cells": [
-                "",
-                "",
-                "2021",
-                "BMW",
-                "M4 Competition Coupé",
-                "Modern Super Saloons, High Performance Dailies",
-                "A",
-                "AWD",
-                "4.0L V8",
-                "AWD Stock Look No Aero",
-                "Rally",
-                "Road",
-                "Online grip very easy",
-                "LogikJ",
-                "A Road AWD Grip",
-                "23 May 26",
-                "614 514 261",
-                ""
-              ],
-              "row": 24
-            },
-            {
-              "car": {
-                "make": "BMW",
-                "model": "M4 Competition Coupé Welcome Pack",
-                "text": "2021 BMW M4 Competition Coupé Welcome Pack",
-                "year": 2021
-              },
-              "cells": [
-                "",
-                "",
-                "2021",
-                "BMW",
-                "M4 Competition Coupé Welcome Pack",
-                "Modern Super Saloons",
-                "A",
-                "AWD",
-                "4.0L V8",
-                "AWD Full Aero",
-                "Rally",
-                "Road",
-                "Online, Rivals, Seasonal - Lots of grip, easy to drive",
-                "LogikJ",
-                "Road AWD Grip",
-                "4 Jul 26",
-                "712 003 608",
-                ""
-              ],
-              "row": 25
-            },
-            {
-              "cells": [
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "LogikJ",
-                "",
-                "",
-                "",
-                ""
-              ],
-              "row": 26
-            },
-            {
-              "car": {
-                "make": "Toyota",
-                "model": "4Runner TRD Pro",
-                "text": "2025 Toyota 4Runner TRD Pro",
-                "year": 2025
-              },
-              "cells": [
-                "Trailblazer - Nachi Falls\nReward: Wheelspin",
-                "Japan - B Class - 38 seconds",
-                "2025",
-                "Toyota",
-                "4Runner TRD Pro (2025)",
-                "Pickups & 4x4's",
-                "B",
-                "AWD",
-                "4.8L V10",
-                "Stock Look + Rear Rim Profile",
-                "Offroad",
-                "Offroad",
-                "Online, Seasonal, Rivals - Offmeta place on some cc tracks, strong",
-                "LogikJ",
-                "Dirt/CC Strong",
-                "17 Dec 26",
-                "350 753 156",
-                ""
-              ],
-              "row": 28
-            },
-            {
-              "cells": [
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "LogikJ",
-                "",
-                "",
-                "260 728 282",
-                ""
-              ],
-              "row": 29
-            },
-            {
-              "cells": [
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "LogikJ",
-                "",
-                "",
-                "",
-                ""
-              ],
-              "row": 30
-            },
-            {
-              "car": {
-                "make": "Toyota",
-                "model": "4Runner TRD Pro",
-                "text": "2025 Toyota 4Runner TRD Pro",
-                "year": 2025
-              },
-              "cells": [
-                "Danger Sign - Alpine Heights\nReward: Wheelspin",
-                "Japan - B Class\n\n656.2ft",
-                "2025",
-                "Toyota",
-                "4Runner TRD Pro (2025)",
-                "Pickups & 4x4's",
-                "B",
-                "AWD",
-                "4.8L V10",
-                "Stock Look + Rear Rim Profile",
-                "Offroad",
-                "Offroad",
-                "Online, Seasonal, Rivals - Offmeta place on some cc tracks, strong",
-                "LogikJ",
-                "Dirt/CC Strong",
-                "17 Dec 26",
-                "350 753 156",
-                ""
-              ],
-              "row": 32
-            },
-            {
-              "cells": [
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "LogikJ",
-                "",
-                "",
-                "260 728 282",
-                ""
-              ],
-              "row": 33
-            },
-            {
-              "cells": [
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "LogikJ",
-                "",
-                "",
-                "",
-                ""
-              ],
-              "row": 34
-            },
-            {
-              "cells": [
-                "Drift Zone (Road) - Nukabira Turn\nReward: Wheelspin",
-                "Japan - B Class\n\n55,000 points",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "OxGRIDRUNR",
-                "",
-                "",
-                "",
-                ""
-              ],
-              "row": 36
-            },
-            {
-              "cells": [
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "OxGRIDRUNR",
-                "",
-                "",
-                "",
-                ""
-              ],
-              "row": 37
-            },
-            {
-              "cells": [
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "OxGRIDRUNR",
-                "",
-                "",
-                "",
-                ""
-              ],
-              "row": 38
-            },
-            {
-              "cells": [
-                "Horizon Life - Drift Attack - Yukimi\nReward: Wheelspin",
-                "Mazda - S1 Class\n\n140,000 pts",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "OxGRIDRUNR",
-                "",
-                "",
-                "",
-                ""
-              ],
-              "row": 40
-            },
-            {
-              "cells": [
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "OxGRIDRUNR",
-                "",
-                "",
-                "",
-                ""
-              ],
-              "row": 41
             }
           ],
           "tunerColumns": [
@@ -21003,7 +21198,7 @@
       "tab \"Series 3 Summer\": other layout, skipped"
     ]
   },
-  "records": 1177,
+  "records": 1183,
   "schemaVersion": 1,
   "sourceId": "logikj-playlist"
 }

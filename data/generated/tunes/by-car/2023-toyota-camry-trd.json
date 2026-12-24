@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T19:00:15.648Z",
+  "generatedAt": "2026-12-24T11:30:27.256Z",
   "items": [
     {
       "buildTags": [],
@@ -33,6 +33,48 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "x-r-a-p-7-u-r-3-x"
+    },
+    {
+      "buildTags": [],
+      "carId": "2023-toyota-camry-trd",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-4427c4fe9e",
+      "lapRefs": [
+        {
+          "time": "1:06.5",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:06.5",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 159,
+      "name": "B road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 324,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.545,
+      "surface": "road",
+      "tier": "t2",
+      "tierSource": "meta-table",
+      "tires": "street",
+      "tunerId": "msr-hokaze"
     },
     {
       "buildTags": [
@@ -109,11 +151,14 @@
     {
       "buildTags": [],
       "carId": "2023-toyota-camry-trd",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "B",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "FWD",
       "id": "nc-cc7d3cbf7f",
+      "metaRank": 159,
       "name": "B Road",
       "observations": [
         {
@@ -133,10 +178,10 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.511,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t2",
+      "tierSource": "meta-table",
       "tunerId": "k1z-bard"
     },
     {

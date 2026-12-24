@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T22:59:22.256Z",
+  "generatedAt": "2026-12-24T11:30:27.256Z",
   "items": [
     {
       "at": "2026-12-01T02:10:30.458Z",
@@ -9418,6 +9418,72 @@
       "class": "S1",
       "entity": {
         "id": "nc-1d63889290",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "t1.5",
+      "at": "2026-12-24T11:30:27.256Z",
+      "carId": "2003-porsche-carrera-gt",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|2003-porsche-carrera-gt|A|road",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "t0.5",
+      "at": "2026-12-24T11:30:27.256Z",
+      "before": "meta",
+      "carId": "2022-ford-f-150-lightning",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|2022-ford-f-150-lightning|B|cross-country",
+        "type": "meta-ranking"
+      },
+      "kind": "tier-down",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country"
+    },
+    {
+      "after": "t2",
+      "at": "2026-12-24T11:30:27.256Z",
+      "carId": "2023-toyota-camry-trd",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|2023-toyota-camry-trd|B|road",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2026-12-24T11:30:27.256Z",
+      "carId": "2023-toyota-camry-trd",
+      "class": "B",
+      "entity": {
+        "id": "nc-4427c4fe9e",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "A road AWD",
+      "at": "2026-12-24T11:30:27.256Z",
+      "carId": "2003-porsche-carrera-gt",
+      "class": "A",
+      "entity": {
+        "id": "nc-9d283d42d1",
         "type": "tune"
       },
       "kind": "added",

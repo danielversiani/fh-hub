@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T19:00:15.648Z",
+  "generatedAt": "2026-12-24T11:30:27.256Z",
   "items": [
     {
       "buildTags": [],
@@ -216,11 +216,14 @@
     {
       "buildTags": [],
       "carId": "2003-porsche-carrera-gt",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-8a4e9b7ddd",
+      "metaRank": 153,
       "name": "A Road | AWD No Aero | Centri F6",
       "observations": [
         {
@@ -240,11 +243,53 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.541,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "drx-q3"
+    },
+    {
+      "buildTags": [],
+      "carId": "2003-porsche-carrera-gt",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-9d283d42d1",
+      "lapRefs": [
+        {
+          "time": "1:01.0",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:01.0",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 153,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 311,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.582,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "msr-hokaze"
     }
   ],
   "schemaVersion": 1
