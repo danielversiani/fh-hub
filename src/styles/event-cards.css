@@ -72,6 +72,8 @@
 
 /* Lime ring with a black line inside, as the game marks the chosen card. */
 details.ev-card:hover,
+a.ev-card:hover,
+a.ev-card:focus-visible,
 details.ev-card[open],
 .ev-card:has(> summary:focus-visible) {
   border-color: #0b0d0e;
@@ -470,5 +472,33 @@ details.ev-card:not([open]) > summary {
   /* The Trial is the tall card, two rows high, as in the game. */
   .ev-group[data-kind='trial']:not(:has(details[open])) {
     grid-row: span 2;
+  }
+}
+
+/* Home page: the week's races in one grid, each card a link to its event in the playlist. */
+.ev-home {
+  display: grid;
+  gap: 0.9rem;
+}
+@media (min-width: 40rem) {
+  .ev-home {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ev-home-tall > [data-kind='trial'] {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+}
+@media (min-width: 64rem) {
+  .ev-home {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .ev-home-tall {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ev-home-tall > [data-kind='trial'] {
+    grid-row: 1 / span 2;
+    grid-column: 3;
+    order: 0;
   }
 }
