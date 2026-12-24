@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T15:29:18.514Z",
+  "generatedAt": "2026-12-24T18:46:20.386Z",
   "items": [
     {
       "carId": "2024-nissan-z-nismo",
@@ -303,6 +303,26 @@
       "score": 0.571,
       "seasonId": "s08-autumn",
       "tuneId": "nc-a8d7812370"
+    },
+    {
+      "carId": "1989-porsche-65-rothsport-racing-911-desert-flyer",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s08-autumn--championship--monster-mash",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t0.5"
+          }
+        }
+      ],
+      "score": 0.61,
+      "seasonId": "s08-autumn",
+      "tuneId": "nc-ec70938393"
     },
     {
       "carId": "2018-porsche-cayenne-turbo",
