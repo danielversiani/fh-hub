@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T17:44:55.377Z",
+  "generatedAt": "2026-12-24T01:33:38.741Z",
   "items": [
     {
       "carId": "2019-porsche-911-carrera-s",
@@ -149,70 +149,6 @@
       "tuneId": "nc-20d2c5a42a"
     },
     {
-      "carId": "1991-mazda-55-mazda-787b",
-      "category": "meta",
-      "confidence": 0.85,
-      "eventId": "s08-spring--horizon-life-drift-attack--yukimi-drift-attack",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "meta-plus"
-          }
-        },
-        {
-          "key": "reason.sources",
-          "params": {
-            "count": 3
-          }
-        }
-      ],
-      "score": 0.894,
-      "seasonId": "s08-spring",
-      "tuneId": "sc-106443648"
-    },
-    {
-      "carId": "1993-mazda-trmnl-racing-rx-7",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s08-spring--horizon-life-drift-attack--yukimi-drift-attack",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t2"
-          }
-        }
-      ],
-      "score": 0.545,
-      "seasonId": "s08-spring",
-      "tuneId": "nc-05747f9b63"
-    },
-    {
-      "carId": "1962-peel-p50",
-      "category": "meta",
-      "confidence": 0.8,
-      "eventId": "s08-spring--pr-stunt-danger-sign--alpine-heights",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "meta-plus"
-          }
-        }
-      ],
-      "score": 0.62,
-      "seasonId": "s08-spring",
-      "tuneId": "sc-153762630"
-    },
-    {
       "carId": "1989-nissan-silvia-ks",
       "category": "meta",
       "confidence": 0.8,
@@ -257,10 +193,11 @@
       "tuneId": "sc-726769731"
     },
     {
-      "carId": "2023-acura-integra-a-spec",
+      "carId": "1984-honda-city-e-ii",
       "category": "meta",
       "confidence": 0.8,
       "eventId": "s08-spring--pr-stunt-danger-sign--alpine-heights",
+      "needsGamertagSearch": true,
       "origin": "rules",
       "reasons": [
         {
@@ -271,13 +208,13 @@
           }
         }
       ],
-      "score": 0.701,
+      "score": 0.713,
       "seasonId": "s08-spring",
-      "tuneId": "sc-101219833"
+      "tuneId": "nc-421be5743c"
     },
     {
-      "carId": "1968-abarth-595-esseesse",
-      "category": "off-meta",
+      "carId": "1990-mitsubishi-269-attacking-the-clock-racing-minicab-time-attack",
+      "category": "meta",
       "confidence": 0.8,
       "eventId": "s08-spring--pr-stunt-danger-sign--alpine-heights",
       "needsGamertagSearch": true,
@@ -287,36 +224,16 @@
           "key": "reason.tierCredited",
           "params": {
             "source": "noa-miyako",
-            "tier": "t1"
+            "tier": "meta"
           }
         }
       ],
-      "score": 0.526,
+      "score": 0.713,
       "seasonId": "s08-spring",
-      "tuneId": "nc-48ad93b4ee"
+      "tuneId": "nc-cf506335bf"
     },
     {
-      "carId": "2001-acura-integra-type-r",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s08-spring--pr-stunt-danger-sign--alpine-heights",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.62,
-      "seasonId": "s08-spring",
-      "tuneId": "nc-1b22e7039b"
-    },
-    {
-      "carId": "2020-audi-rs-3-sedan",
+      "carId": "1997-honda-civic-type-r",
       "category": "off-meta",
       "confidence": 0.8,
       "eventId": "s08-spring--pr-stunt-danger-sign--alpine-heights",
@@ -333,7 +250,47 @@
       ],
       "score": 0.62,
       "seasonId": "s08-spring",
-      "tuneId": "nc-42d425dc11"
+      "tuneId": "nc-8377a2de1a"
+    },
+    {
+      "carId": "1986-honda-civic-si",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s08-spring--pr-stunt-danger-sign--alpine-heights",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.62,
+      "seasonId": "s08-spring",
+      "tuneId": "nc-eebbaceb60"
+    },
+    {
+      "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s08-spring--pr-stunt-danger-sign--alpine-heights",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.62,
+      "seasonId": "s08-spring",
+      "tuneId": "nc-57d0f499d3"
     },
     {
       "carId": "1989-nissan-silvia-ks",
@@ -381,73 +338,10 @@
       "tuneId": "nc-8bea20580c"
     },
     {
-      "carId": "1962-peel-p50",
+      "carId": "2019-toyota-tacoma-trd-pro",
       "category": "meta",
-      "confidence": 0.8,
-      "eventId": "s08-spring--pr-stunt-drift-zone--nukabira-turn",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "meta-plus"
-          }
-        }
-      ],
-      "score": 0.62,
-      "seasonId": "s08-spring",
-      "tuneId": "sc-153762630"
-    },
-    {
-      "carId": "1989-nissan-silvia-ks",
-      "category": "meta",
-      "confidence": 0.8,
-      "eventId": "s08-spring--pr-stunt-drift-zone--nukabira-turn",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "meta-plus"
-          }
-        }
-      ],
-      "score": 0.62,
-      "seasonId": "s08-spring",
-      "tuneId": "sc-113670138"
-    },
-    {
-      "carId": "1991-honda-beat",
-      "category": "meta",
-      "confidence": 0.8,
-      "eventId": "s08-spring--pr-stunt-drift-zone--nukabira-turn",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "meta"
-          }
-        },
-        {
-          "key": "reason.sources",
-          "params": {
-            "count": 2
-          }
-        }
-      ],
-      "score": 0.801,
-      "seasonId": "s08-spring",
-      "tuneId": "sc-726769731"
-    },
-    {
-      "carId": "2023-acura-integra-a-spec",
-      "category": "meta",
-      "confidence": 0.8,
-      "eventId": "s08-spring--pr-stunt-drift-zone--nukabira-turn",
+      "confidence": 0.85,
+      "eventId": "s08-spring--pr-stunt-trailblazer--nachi-falls",
       "origin": "rules",
       "reasons": [
         {
@@ -458,117 +352,31 @@
           }
         }
       ],
-      "score": 0.701,
+      "score": 0.709,
       "seasonId": "s08-spring",
-      "tuneId": "sc-101219833"
+      "tuneId": "sc-183274898"
     },
     {
-      "carId": "1968-abarth-595-esseesse",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s08-spring--pr-stunt-drift-zone--nukabira-turn",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.526,
-      "seasonId": "s08-spring",
-      "tuneId": "nc-48ad93b4ee"
-    },
-    {
-      "carId": "2001-acura-integra-type-r",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s08-spring--pr-stunt-drift-zone--nukabira-turn",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.62,
-      "seasonId": "s08-spring",
-      "tuneId": "nc-1b22e7039b"
-    },
-    {
-      "carId": "2020-audi-rs-3-sedan",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s08-spring--pr-stunt-drift-zone--nukabira-turn",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.62,
-      "seasonId": "s08-spring",
-      "tuneId": "nc-42d425dc11"
-    },
-    {
-      "carId": "1989-nissan-silvia-ks",
-      "category": "purist",
+      "carId": "2025-toyota-land-cruiser",
+      "category": "meta",
       "confidence": 0.85,
-      "eventId": "s08-spring--pr-stunt-drift-zone--nukabira-turn",
+      "eventId": "s08-spring--pr-stunt-trailblazer--nachi-falls",
       "origin": "rules",
       "reasons": [
         {
-          "key": "reason.tier",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "meta-plus"
-          }
-        },
-        {
-          "key": "reason.purist"
-        }
-      ],
-      "score": 0.56,
-      "seasonId": "s08-spring",
-      "tuneId": "sc-175563878"
-    },
-    {
-      "carId": "1991-honda-beat",
-      "category": "purist",
-      "confidence": 0.8,
-      "eventId": "s08-spring--pr-stunt-drift-zone--nukabira-turn",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tier",
+          "key": "reason.tierCredited",
           "params": {
             "source": "noa-miyako",
             "tier": "meta"
           }
-        },
-        {
-          "key": "reason.purist"
         }
       ],
-      "score": 0.646,
+      "score": 0.654,
       "seasonId": "s08-spring",
-      "tuneId": "nc-8bea20580c"
+      "tuneId": "sc-105434953"
     },
     {
-      "carId": "2018-mercedes-benz-x-class",
+      "carId": "1995-mitsubishi-montero-exceed-2800-td",
       "category": "meta",
       "confidence": 0.85,
       "eventId": "s08-spring--pr-stunt-trailblazer--nachi-falls",
@@ -578,173 +386,96 @@
           "key": "reason.tierCredited",
           "params": {
             "source": "noa-miyako",
-            "tier": "meta-plus"
+            "tier": "t0.5"
           }
         }
       ],
-      "score": 0.656,
+      "score": 0.619,
       "seasonId": "s08-spring",
-      "tuneId": "sc-127627239"
+      "tuneId": "sc-182235511"
     },
     {
-      "carId": "2020-chevrolet-silverado-lt-trail-boss",
+      "carId": "2025-toyota-4runner-trd-pro",
       "category": "meta",
-      "confidence": 0.85,
-      "eventId": "s08-spring--pr-stunt-trailblazer--nachi-falls",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "meta-plus"
-          }
-        }
-      ],
-      "score": 0.681,
-      "seasonId": "s08-spring",
-      "tuneId": "sc-103890037"
-    },
-    {
-      "carId": "1972-chevrolet-k-10-custom",
-      "category": "meta",
-      "confidence": 0.85,
-      "eventId": "s08-spring--pr-stunt-trailblazer--nachi-falls",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "meta-plus"
-          }
-        }
-      ],
-      "score": 0.751,
-      "seasonId": "s08-spring",
-      "tuneId": "sc-624854335"
-    },
-    {
-      "carId": "2020-ford-super-duty-f-450-drw-platinum",
-      "category": "meta",
-      "confidence": 0.85,
-      "eventId": "s08-spring--pr-stunt-trailblazer--nachi-falls",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "meta-plus"
-          }
-        }
-      ],
-      "score": 0.743,
-      "seasonId": "s08-spring",
-      "tuneId": "sc-276166440"
-    },
-    {
-      "carId": "2013-mercedes-benz-g-65-amg",
-      "category": "off-meta",
-      "confidence": 0.85,
-      "eventId": "s08-spring--pr-stunt-trailblazer--nachi-falls",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.567,
-      "seasonId": "s08-spring",
-      "tuneId": "sc-734360857"
-    },
-    {
-      "carId": "2024-ram-1500-trx",
-      "category": "off-meta",
-      "confidence": 0.85,
-      "eventId": "s08-spring--pr-stunt-trailblazer--nachi-falls",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.566,
-      "seasonId": "s08-spring",
-      "tuneId": "sc-556655877"
-    },
-    {
-      "carId": "2015-land-rover-range-rover-sport-svr",
-      "category": "off-meta",
-      "confidence": 0.85,
-      "eventId": "s08-spring--pr-stunt-trailblazer--nachi-falls",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.629,
-      "seasonId": "s08-spring",
-      "tuneId": "sc-661741399"
-    },
-    {
-      "carId": "2020-chevrolet-silverado-lt-trail-boss",
-      "category": "purist",
       "confidence": 0.8,
       "eventId": "s08-spring--pr-stunt-trailblazer--nachi-falls",
       "needsGamertagSearch": true,
       "origin": "rules",
       "reasons": [
         {
-          "key": "reason.tier",
+          "key": "reason.tierCredited",
           "params": {
             "source": "noa-miyako",
-            "tier": "meta-plus"
+            "tier": "t0.5"
           }
-        },
-        {
-          "key": "reason.purist"
-        }
-      ],
-      "score": 0.61,
-      "seasonId": "s08-spring",
-      "tuneId": "nc-308a93988f"
-    },
-    {
-      "carId": "1972-chevrolet-k-10-custom",
-      "category": "purist",
-      "confidence": 0.8,
-      "eventId": "s08-spring--pr-stunt-trailblazer--nachi-falls",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tier",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "meta-plus"
-          }
-        },
-        {
-          "key": "reason.purist"
         }
       ],
       "score": 0.676,
       "seasonId": "s08-spring",
-      "tuneId": "nc-6b5df3cd0d"
+      "tuneId": "nc-a4060d9ecf"
+    },
+    {
+      "carId": "2019-toyota-4runner-trd-pro",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s08-spring--pr-stunt-trailblazer--nachi-falls",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.526,
+      "seasonId": "s08-spring",
+      "tuneId": "nc-58e95942cf"
+    },
+    {
+      "carId": "2016-toyota-land-cruiser-arctic-trucks-at37",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s08-spring--pr-stunt-trailblazer--nachi-falls",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.554,
+      "seasonId": "s08-spring",
+      "tuneId": "nc-6dd99cc0c7"
+    },
+    {
+      "carId": "2025-toyota-land-cruiser",
+      "category": "purist",
+      "confidence": 0.8,
+      "eventId": "s08-spring--pr-stunt-trailblazer--nachi-falls",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tier",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "meta"
+          }
+        },
+        {
+          "key": "reason.purist"
+        }
+      ],
+      "score": 0.58,
+      "seasonId": "s08-spring",
+      "tuneId": "nc-b723bb7b87"
     },
     {
       "carId": "1965-toyota-sports-800",
