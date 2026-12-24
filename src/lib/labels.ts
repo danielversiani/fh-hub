@@ -1,5 +1,5 @@
 import { t, tGroup, type Locale, type MessageKey } from '../i18n';
-import type { CarCardLabels } from '../islands/CarCard';
+import type { CarCardLabels, TierNoteLabels } from '../islands/CarCard';
 import type { TuneBrowserLabels } from '../islands/TuneBrowser';
 
 const TIRES = [
@@ -33,9 +33,30 @@ const OBTAIN = [
 const keyed = (locale: Locale, prefix: string, values: readonly string[]) =>
   Object.fromEntries(values.map((v) => [v, t(locale, `${prefix}.${v}` as MessageKey)]));
 
+/** Texts of the tags beside a car's tier and of what each source calls it. */
+export function tierNoteLabels(locale: Locale): TierNoteLabels {
+  return {
+    inTables: t(locale, 'card.inTables'),
+    rivalsTop10: t(locale, 'alt.rivals', { n: '{n}' }),
+    tags: {
+      featured: t(locale, 'alt.tag.featured'),
+      recent: t(locale, 'alt.tag.recent'),
+      sleeper: t(locale, 'alt.tag.sleeper'),
+      rivals: t(locale, 'alt.tag.rivals'),
+    },
+    tagHelp: {
+      featured: '',
+      recent: t(locale, 'alt.tagHelp.recent'),
+      sleeper: t(locale, 'alt.tagHelp.sleeper'),
+      rivals: t(locale, 'alt.tagHelp.rivals'),
+    },
+  };
+}
+
 /** Texts for the Preact cards (islands receive plain strings, not the i18n helper). */
 export function carCardLabels(locale: Locale): CarCardLabels {
   return {
+    ...tierNoteLabels(locale),
     shareCode: t(locale, 'card.shareCode'),
     copy: t(locale, 'common.copy'),
     copied: t(locale, 'common.copied'),
@@ -128,18 +149,6 @@ export function tuneBrowserLabels(locale: Locale): TuneBrowserLabels {
       showAll: t(locale, 'alt.showAll', { n: '{n}' }),
       showLess: t(locale, 'alt.showLess'),
       none: t(locale, 'alt.none'),
-      tags: {
-        featured: t(locale, 'alt.tag.featured'),
-        recent: t(locale, 'alt.tag.recent'),
-        sleeper: t(locale, 'alt.tag.sleeper'),
-        rivals: t(locale, 'alt.tag.rivals'),
-      },
-      tagHelp: {
-        featured: '',
-        recent: t(locale, 'alt.tagHelp.recent'),
-        sleeper: t(locale, 'alt.tagHelp.sleeper'),
-        rivals: t(locale, 'alt.tagHelp.rivals'),
-      },
     },
     loading: t(locale, 'tunes.loading'),
     empty: t(locale, 'tunes.empty'),

@@ -8,7 +8,7 @@ import type {
   Surface,
   Tier,
 } from '../../pipeline/schema/enums';
-import type { LapRef, Localized } from '../../pipeline/schema/entities';
+import type { CarRole, LapRef, Localized } from '../../pipeline/schema/entities';
 import { loadCars, loadLapTimes, loadRoles, loadSourceStatus, loadTuneIndex, maps } from './data';
 import { formatLapTime } from './ui';
 
@@ -82,6 +82,10 @@ export interface BrowseMeta {
   rank: number;
   /** "Noa Miyako: T0.5", "fhstats: Meta"… */
   evidence: string[];
+  /** Times the car reached a Rivals top 10 here. */
+  rivalsTop10?: number;
+  /** Tags on top of the tier, e.g. Meta + "Rivais". */
+  tags?: BrowseRole['tags'];
 }
 
 /** A lap time from a time sheet (e.g. LetzeLU's Shirakawa list), shown on the car's builds. */
@@ -121,6 +125,13 @@ const SOURCE_SHORT: Readonly<Record<string, string>> = {
   'attax-johnson': 'Attax Johnson',
   kleis: 'kleis',
 };
+
+/**
+ * What each source calls the car, in the source's own words ("Noa Miyako: Meta+"). The site's tier
+ * is its own (ADR-0017); a source's wording appears only in its table and in these notes.
+ */
+export const evidenceText = (role: Pick<CarRole, 'evidence'>): string[] =>
+  role.evidence.map((e) => `${SOURCE_SHORT[e.sourceId] ?? e.sourceId}: ${e.label}`);
 
 export interface BrowseData {
   cars: BrowseCar[];
@@ -211,7 +222,7 @@ export function buildBrowseData(): BrowseData {
     tier: r.tier,
     rank: r.rank,
     sources: r.sources,
-    evidence: r.evidence.map((e) => `${SOURCE_SHORT[e.sourceId] ?? e.sourceId}: ${e.label}`),
+    evidence: evidenceText(r),
     rivalsTop10: r.rivalsTop10,
     updated: r.updated,
     wellKnown: r.wellKnown,
@@ -226,6 +237,8 @@ export function buildBrowseData(): BrowseData {
     tier: r.tier,
     rank: r.rank,
     evidence: r.evidence,
+    rivalsTop10: r.rivalsTop10,
+    tags: r.tags,
   }));
   cached = { cars, tunes, meta, laps, roles, sources };
   return cached;

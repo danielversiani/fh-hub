@@ -6,15 +6,15 @@
 
 ## Regras do dono (2026-11-09) — ranking do Forza Paddock
 
-O ranking principal do site é o **tier do Forza Paddock** (Meta+, Meta, Off-meta, Nicho, Outros), calculado a partir de todas as fontes ([ADR-0017](adr/0017-ranking-proprio-e-alternativas.md), [§10](#10-ranking-do-forza-paddock-e-alternativas)). As regras 1, 2 e 6 abaixo ficam **substituídas** nesse ponto: a tabela de Noa Miyako continua como fonte e como referência creditada, mas não é mais o ranking do site. Falta um passo: as categorias Meta / Off-meta das sugestões da playlist (regra 2) ainda vêm do tier de Noa Miyako, e devem passar para o tier do Forza Paddock num PR próprio.
+O ranking principal do site é o **tier do Forza Paddock** (Meta+, Meta, Off-meta, Nicho, Outros), calculado a partir de todas as fontes ([ADR-0017](adr/0017-ranking-proprio-e-alternativas.md), [§10](#10-ranking-do-forza-paddock-e-alternativas)). As regras 1, 2 e 6 abaixo ficam **substituídas** nesse ponto: a tabela de Noa Miyako continua como fonte e como referência creditada, mas não é mais o ranking do site. Desde 2026-12-23, as categorias Meta / Off-meta das sugestões da playlist e do filtro de tunes também vêm dele (antes, um carro podia aparecer no grupo Meta com a etiqueta Off-meta).
 
 ## Regras do dono (2026-11-08) — prevalecem sobre o resto deste documento, exceto onde a seção acima as substitui
 
 1. **A tabela de meta de Noa Miyako é a referência.** O tier de um carro numa classe × piso vem dela. Carro que a tabela não lista recebe **T3** (`defaultTier`) até ser avaliado.
-2. **Meta / Off-meta vêm só desse tier**: Meta = Meta+, Meta, T0.5; Off-meta = T1, T1.5, T2.
+2. **Meta / Off-meta vêm só desse tier** (substituída: Meta = Meta+ e Meta do Forza Paddock; Off-meta = Off-meta do Forza Paddock; Nicho e Outros não entram em nenhuma das duas).
 3. **Meme é uma lista de carros**: carros que ninguém associa a corrida, mas que funcionam porque o jogo é arcade (Peel P50, Cadillac XTS Limousine, vans da Ford e da Wuling, Unimog, táxis japoneses…). A lista fica em `data/curation/config.yaml` (`memeCars`). **Meme só existe nas sugestões de campeonatos da playlist**, e só quando algum carro da lista é elegível. Não é filtro da lista de tunes.
 4. **Só sugerir quando a elegibilidade é conhecida.** A raridade e a tração de fábrica vêm da Forza Wiki: só carros com o dado conhecido entram.
-5. **A nota numérica não aparece no site.** Ela só desempata tunes do mesmo tier. Ordem usada em listas e sugestões: tier → tunador indicado por Noa Miyako → tem share code → posição na tabela → nota.
+5. **A nota numérica não aparece no site.** Ela só desempata tunes do mesmo tier. Nas sugestões, os carros seguem o tier e a posição no ranking do Forza Paddock; entre tunes do mesmo carro, a ordem é: tier → tunador indicado por Noa Miyako → tem share code → posição na tabela → nota.
 6. **Ordem da lista de tunes**: alfabética sem filtro de classe; com classe, na ordem do meta (melhor tier primeiro, depois a posição na tabela), e os carros fora da tabela (T3) por último.
 7. **Várias sugestões por categoria** (2026-11-08): cada evento mostra até 4 carros Meta, 3 Off-meta, 2 Purista e 2 Meme (`suggestionsPerCategory`). Um carro aparece uma vez só entre Meta, Off-meta e Meme, com a sua melhor tune. Purista pode repetir um carro, desde que com outra tune.
 8. **Toda indicação da tabela vira tune.** Quando Noa Miyako indica um tunador para um carro ("busque MSR Mian no jogo") e nenhuma planilha tem uma tune desse tunador para aquele carro, a indicação vira uma tune sem código (`fromMeta`). Assim um carro nunca aparece como "sem tune" ao lado de um tunador recomendado.
@@ -70,8 +70,8 @@ confiança = Σ peso_i (presentes) / Σ peso_i (todos)
 
 | Categoria | Regra (proposta) |
 |---|---|
-| **Meta** | Pelo menos um **sinal forte**: tier ≥ `t0.5`, top 3 de Rivals na classe × piso, ou rótulo "Meta" no Letz. Palavras como "Meta" no nome do tune dão bônus, mas **sozinhas não bastam** |
-| **Off-meta** | Competitivo sem ser meta: tier entre `t1` e `t2`, rótulo "Offmeta" no Letz, "offmeta"/"off-meta" no nome, **ou** nota ≥ 0,6 sem sinal de meta |
+| **Meta** | O carro é Meta+ ou Meta no ranking do Forza Paddock, na classe × piso da tune (§10) |
+| **Off-meta** | O carro é Off-meta no mesmo ranking. Carros de Nicho e Outros ficam fora das duas categorias |
 | **Purista** | Tag `purist`: coluna Build/Comment = Purist, ou "purist" no nome do tune. Ordenado por nota entre os puristas |
 | **Meme** | **Exige julgamento.** Candidatos por regra: tipo de carro improvável para o evento (microcarro, van, pickup em corrida de asfalto S1+), carro de classe de fábrica muito baixa levado a S2/R, ou palavras no nome ("meme", "fun", "troll", "joke"). A escolha final é feita pela IA ([ADR-0008](adr/0008-curadoria-regras-e-ia.md)) ou pelo dono. Sem IA, a vaga mostra o melhor candidato por regra ou fica vazia |
 
@@ -120,8 +120,6 @@ thresholds:
   offMetaMinScore: 0.60
   fuzzyCarMatch: 0.92
 categories:
-  metaTiers: [meta-plus, meta, t0.5]
-  offMetaTiers: [t1, t1.5, t2]
   memeKeywords: [meme, fun, troll, joke, potato]
   memeCarTypes: [Microcar, Vans & Utility, Pickups & 4x4's]   # em eventos de asfalto S1+
 tuners:             # reputação, definida pelo dono (0–1); ausente = 0.5

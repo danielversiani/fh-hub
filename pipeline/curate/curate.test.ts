@@ -44,6 +44,17 @@ const ranking = (carId: string, tier: MetaRanking['tier'], tunerIds: string[]): 
   tunerIds,
 });
 
+/** A second list that also calls the car meta: the platform's tier needs two votes (ADR-0017). */
+const listed = (carId: string): Dataset['lists'][number] => ({
+  sourceId: 'list',
+  tunerIds: [],
+  carId,
+  class: 'S1',
+  surface: 'road',
+  level: 'meta',
+  label: 'Meta',
+});
+
 const event: PlaylistEvent = {
   id: 's07-summer--championship--test',
   seasonId: 's07-summer',
@@ -78,7 +89,7 @@ const dataset: Dataset = {
   customEvents: [],
   meta: [ranking('fast', 'meta-plus', ['alice']), ranking('ok', 't1', [])],
   rivals: [],
-  lists: [],
+  lists: [listed('fast')],
   rivalsStats: [],
   highlights: [],
   featured: [],
@@ -120,6 +131,27 @@ describe('curate', () => {
   it('tags purist builds and the meme car list', () => {
     expect(byId.get('sc-100000003')!.categories).toContain('purist');
     expect(byId.get('sc-100000004')!.categories).toContain('meme');
+  });
+
+  it('puts a tune in the group its car has in the site, not in one table', () => {
+    // Noa Miyako's T0.5 alone: the platform calls the car Off-meta, so the group must too.
+    const r = curate(
+      {
+        ...dataset,
+        cars: [...dataset.cars, car('alone')],
+        tunes: [...dataset.tunes, tune('sc-100000009', 'alone', 'ivy')],
+        meta: [...dataset.meta, ranking('alone', 't0.5', ['ivy'])],
+      },
+      config,
+      sources,
+    );
+    const tierOf = new Map(r.roles.map((x) => [x.carId, x.tier]));
+    expect(tierOf.get('alone')).toBe('off-meta');
+    expect(r.tunes.find((t) => t.carId === 'alone')!.categories).toEqual(['off-meta']);
+    for (const s of r.suggestions) {
+      if (s.category === 'meta') expect(['meta-plus', 'meta']).toContain(tierOf.get(s.carId));
+      if (s.category === 'off-meta') expect(tierOf.get(s.carId)).toBe('off-meta');
+    }
   });
 
   it('uses the meta table tier, and T3 for cars the table does not list', () => {
@@ -168,6 +200,7 @@ describe('curate', () => {
         tune('sc-100000007', 'fast3', 'gina'),
         tune('sc-100000008', 'fast', 'hank'),
       ],
+      lists: [listed('fast'), listed('fast2'), listed('fast3')],
       meta: [...dataset.meta, ranking('fast2', 'meta', ['frank']), ranking('fast3', 't0.5', [])],
     };
     const picks = curate(more, config, sources).suggestions.filter(

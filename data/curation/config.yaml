@@ -31,9 +31,7 @@ thresholds:
   unlistedTunerTierFactor: 0.8
 
 categories:
-  # Tiers of the meta table (Noa Miyako) that count as Meta / Off-meta.
-  metaTiers: [meta-plus, meta, t0.5]
-  offMetaTiers: [t1, t1.5, t2]
+  # Meta / Off-meta follow the platform's own tier (pipeline/curate/roles.ts, ADR-0017).
   # Cars that are not in the meta table get this tier until the table lists them (owner's rule).
   defaultTier: t3
   # "Meme" cars (owner's definition): cars nobody associates with competitive racing, but that

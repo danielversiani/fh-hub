@@ -5,12 +5,20 @@ import type {
   PlaylistSeason,
   Suggestion,
 } from '../../pipeline/schema/entities';
-import type { Tier } from '../../pipeline/schema/enums';
 import { htmlLang, localePath, t, type Locale, type MessageKey } from '../i18n';
-import { BrainAfkChip, DifficultyText, PlatformChip, RarityChip } from '../islands/CarCard';
+import {
+  BrainAfkChip,
+  DifficultyText,
+  PlatformChip,
+  RarityChip,
+  RoleTags,
+  TierNotes,
+} from '../islands/CarCard';
 import Base from '../layouts/Base.astro';
 import { currentSeason, loadEvents, loadRoles, loadSeasons, maps } from '../lib/data';
+import { evidenceText } from '../lib/browse';
 import { eventCars } from '../lib/event-cars';
+import { tierNoteLabels } from '../lib/labels';
 import {
   challengeText,
   eventName,
@@ -22,7 +30,7 @@ import {
   SHEET_AUTHORS,
 } from '../lib/playlist';
 import { thumbUrl } from '../lib/thumb';
-import { formatShareCode, TIER_LABELS } from '../lib/ui';
+import { formatShareCode } from '../lib/ui';
 import EventFace from './EventFace.astro';
 import '../styles/event-cards.css';
 
@@ -41,8 +49,9 @@ const season = Astro.props.season && {
 };
 const seasons = loadSeasons().map((s) => (liveId ? { ...s, current: s.id === liveId } : s));
 const { cars, tuners, tuneIndex, sources } = maps();
-// The platform's own tier of each car per class × surface (ADR-0017).
-const tierOf = new Map(loadRoles().map((r) => [`${r.carId}|${r.class}|${r.surface}`, r.tier]));
+// The platform's own ranking of each car per class × surface (ADR-0017).
+const roleOf = new Map(loadRoles().map((r) => [`${r.carId}|${r.class}|${r.surface}`, r]));
+const noteLabels = tierNoteLabels(locale);
 
 const CAR_CATEGORIES = [
   'championship',
@@ -107,16 +116,14 @@ const backupLinks = [
 const backupWho = backup?.events ? (SHEET_AUTHORS[backup.events] ?? backup.events) : '';
 
 const reasonText = (pick: Suggestion) => {
-  const reason = pick.reasons[0];
+  // What the tables call the car goes in its own line (TierNotes); here, only who picked the tune.
+  if (tuneIndex.get(pick.tuneId)?.credited) return t(locale, 'card.recommendedWhy');
+  const reason = pick.reasons.find((r) => r.key !== 'reason.tier');
   if (!reason) return '';
   const params = Object.fromEntries(
     Object.entries(reason.params ?? {}).map(([k, v]) => [
       k,
-      k === 'source'
-        ? (sources.get(String(v))?.name ?? v)
-        : k === 'tier'
-          ? (TIER_LABELS[v as Tier] ?? v)
-          : v,
+      k === 'source' ? (sources.get(String(v))?.name ?? v) : v,
     ]),
   );
   return t(locale, reason.key as MessageKey, params);
@@ -422,8 +429,8 @@ const reasonText = (pick: Suggestion) => {
                                 {list.map((pick) => {
                                   const tune = tuneIndex.get(pick.tuneId);
                                   const car = cars.get(pick.carId);
-                                  const platformTier = tune
-                                    ? tierOf.get(`${pick.carId}|${tune.class}|${tune.surface}`)
+                                  const role = tune
+                                    ? roleOf.get(`${pick.carId}|${tune.class}|${tune.surface}`)
                                     : undefined;
                                   const tunerName = tune
                                     ? (tuners.get(tune.tunerId)?.displayName ?? tune.tunerId)
@@ -435,13 +442,14 @@ const reasonText = (pick: Suggestion) => {
                                   ].filter(Boolean);
                                   return (
                                     <div class="build-card flex flex-col gap-2">
-                                      <div class="flex items-center gap-2">
-                                        {platformTier && (
+                                      <div class="flex flex-wrap items-center gap-2">
+                                        {role && (
                                           <PlatformChip
-                                            tier={platformTier}
-                                            label={t(locale, `tier.${platformTier}` as MessageKey)}
+                                            tier={role.tier}
+                                            label={t(locale, `tier.${role.tier}`)}
                                           />
                                         )}
+                                        <RoleTags tags={role?.tags} labels={noteLabels} />
                                         {car?.rarity && (
                                           <RarityChip
                                             rarity={car.rarity}
@@ -507,10 +515,23 @@ const reasonText = (pick: Suggestion) => {
                                           )}
                                         </p>
                                       )}
+                                      {role && (
+                                        <TierNotes
+                                          evidence={evidenceText(role)}
+                                          rivalsTop10={role.rivalsTop10}
+                                          labels={noteLabels}
+                                        />
+                                      )}
                                       <p class="text-xs text-muted">
-                                        {reasonText(pick)}
-                                        {tune?.createdAt &&
-                                          ` · ${t(locale, 'card.tuneDate', { date: fmt(tune.createdAt) })}`}
+                                        {[
+                                          reasonText(pick),
+                                          tune?.createdAt &&
+                                            t(locale, 'card.tuneDate', {
+                                              date: fmt(tune.createdAt),
+                                            }),
+                                        ]
+                                          .filter(Boolean)
+                                          .join(' · ')}
                                       </p>
                                     </div>
                                   );
