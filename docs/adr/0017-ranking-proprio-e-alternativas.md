@@ -46,4 +46,8 @@ O foco do site mudou: ajudar o jogador a sair do meta online, encontrando carros
 
 - **Positivas:** o ranking é automático, explicável ("Como funciona" no site e evidências em cada carro) e melhora sozinho quando as fontes mudam. O dono intervém só onde a fórmula não alcança (Nicho, escolhas da plataforma).
 - **Negativas:** classes com poucas fontes ficam com ranking mais pobre. O desempate do Meta+ depende dos dados de Rivais.
-- **Pendente:** as categorias Meta / Off-meta das sugestões da playlist e do filtro "Categoria" ainda vêm do tier de Noa Miyako (`pipeline/curate/index.ts`). Elas devem passar a usar o tier do Forza Paddock num PR próprio.
+- **Pendência resolvida (2026-12-23):** as categorias Meta / Off-meta das sugestões da playlist e do filtro "Categoria" vêm do tier do Forza Paddock (`pipeline/curate/index.ts`). O dono pediu a correção depois de um carro aparecer no grupo "Meta" com a etiqueta "Off-meta".
+- **Palavras de cada um (decisão do dono, 2026-12-24):** *"No nosso site vamos sustentar nosso próprio ranking, mas podemos usar as mesmas terminologias."*
+  - Na página da tabela de um autor, os termos dele aparecem como ele escreveu, e só nesses lugares ([ADR-0037](0037-espelho-das-tabelas-das-fontes.md)).
+  - No resto do site, o tier é o do Forza Paddock. As etiquetas entram junto: **Meta + Rivais** quer dizer que o carro provavelmente rende mais em Rivais do que online.
+  - O que cada tabela diz do carro vira observação no card dele ("Nas tabelas: Noa Miyako: Meta+ · fhstats: Strong"), na lista de tunes, na página do carro e nas sugestões da playlist.

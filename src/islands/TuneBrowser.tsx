@@ -54,8 +54,6 @@ export interface TuneBrowserLabels extends CarCardLabels {
     showAll: string;
     showLess: string;
     none: string;
-    tags: Record<AltTag, string>;
-    tagHelp: Record<AltTag, string>;
   };
 }
 
@@ -555,8 +553,8 @@ function AltTags({ tags, labels }: { tags?: AltTag[]; labels: TuneBrowserLabels 
   return (
     <span class="inline-flex flex-wrap gap-1 align-middle">
       {tags.map((tag) => (
-        <span class={`alt-tag alt-tag-${tag}`} title={labels.alt.tagHelp[tag] || undefined}>
-          {labels.alt.tags[tag]}
+        <span class={`alt-tag alt-tag-${tag}`} title={labels.tagHelp[tag] || undefined}>
+          {labels.tags[tag]}
         </span>
       ))}
     </span>

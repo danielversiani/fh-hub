@@ -26,8 +26,6 @@ export const CurationConfig = z.object({
     unlistedTunerTierFactor: z.number().min(0).max(1),
   }),
   categories: z.object({
-    metaTiers: z.array(Tier),
-    offMetaTiers: z.array(Tier),
     defaultTier: Tier,
     memeCars: z.array(z.string()),
   }),

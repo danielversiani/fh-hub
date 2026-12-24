@@ -1,4 +1,4 @@
-import type { BrowseCar, BrowseLap, BrowseMeta, BrowseTune } from '../lib/browse';
+import type { BrowseCar, BrowseLap, BrowseMeta, BrowseRole, BrowseTune } from '../lib/browse';
 import {
   CLASS_COLORS,
   CLASS_ORDER,
@@ -20,7 +20,19 @@ import type {
   Tier,
 } from '../../pipeline/schema/enums';
 
-export interface CarCardLabels {
+type RoleTag = NonNullable<BrowseRole['tags']>[number];
+
+/** Texts of the notes under a car's tier. */
+export interface TierNoteLabels {
+  /** "Nas tabelas": introduces what each source calls the car. */
+  inTables: string;
+  /** "{n}× no top 10 de Rivais" */
+  rivalsTop10: string;
+  tags: Record<RoleTag, string>;
+  tagHelp: Record<RoleTag, string>;
+}
+
+export interface CarCardLabels extends TierNoteLabels {
   shareCode: string;
   copy: string;
   copied: string;
@@ -70,6 +82,8 @@ export interface Build {
   rank?: number;
   /** Why: "Noa Miyako: T0.5 · fhstats: Meta". */
   evidence: string[];
+  rivalsTop10?: number;
+  tags?: BrowseRole['tags'];
   tunes: BrowseTune[];
   /** Lap times from time sheets for this car in this class (road only). */
   laps: BrowseLap[];
@@ -117,6 +131,8 @@ export function buildsFor(
       tier: m?.tier,
       rank: m?.rank,
       evidence: m?.evidence ?? [],
+      rivalsTop10: m?.rivalsTop10,
+      tags: m?.tags,
       tunes: [],
       laps: laps.filter((l) => t.surface === 'road' && l.cls === t.cls),
     };
@@ -209,6 +225,50 @@ export function PlatformChip({ tier, label }: { tier: PlatformTier; label: strin
     <span class="chip text-white" style={{ background: PLATFORM_TIER_COLORS[tier] }}>
       {label}
     </span>
+  );
+}
+
+/**
+ * Tags beside the tier: "Meta" + "Rivais" says the car is probably stronger in Rivals than online
+ * (owner, 2026-12-24). The platform's own pick has a chip of its own on the tune. Each one opens
+ * its explanation by tap, click or keyboard, like the chip below.
+ */
+export function RoleTags({ tags, labels }: { tags?: BrowseRole['tags']; labels: TierNoteLabels }) {
+  const shown = (tags ?? []).filter((tag) => tag !== 'featured');
+  return (
+    <>
+      {shown.map((tag) => (
+        <details class="open:w-full">
+          <summary class={`alt-tag alt-tag-${tag}`} title={labels.tagHelp[tag]}>
+            {labels.tags[tag]}
+          </summary>
+          <span class="mt-1 block max-w-prose text-xs text-muted">{labels.tagHelp[tag]}</span>
+        </details>
+      ))}
+    </>
+  );
+}
+
+/** What each source calls the car, in its own words: "Nas tabelas Noa Miyako: Meta+ · …". */
+export function TierNotes({
+  evidence,
+  rivalsTop10,
+  labels,
+}: {
+  evidence: readonly string[];
+  rivalsTop10?: number | undefined;
+  labels: TierNoteLabels;
+}) {
+  const facts = [
+    ...evidence,
+    ...(rivalsTop10 ? [labels.rivalsTop10.replace('{n}', String(rivalsTop10))] : []),
+  ];
+  if (facts.length === 0) return null;
+  return (
+    <p class="text-xs text-muted">
+      {evidence.length > 0 && <span class="label mr-1.5">{labels.inTables}</span>}
+      {facts.join(' · ')}
+    </p>
   );
 }
 
@@ -494,9 +554,10 @@ function BuildCard({ build, labels, base }: { build: Build; labels: CarCardLabel
       <div class="flex flex-wrap items-center gap-2">
         {build.tier && <PlatformChip tier={build.tier} label={labels.tiers[build.tier]} />}
         <ClassChip cls={build.cls} />
+        <RoleTags tags={build.tags} labels={labels} />
       </div>
-      {build.evidence.length > 0 ? (
-        <p class="text-xs text-muted">{build.evidence.join(' · ')}</p>
+      {build.evidence.length > 0 || build.rivalsTop10 ? (
+        <TierNotes evidence={build.evidence} rivalsTop10={build.rivalsTop10} labels={labels} />
       ) : (
         <p class="text-xs text-muted">{labels.defaultTier}</p>
       )}

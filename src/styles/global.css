@@ -692,8 +692,8 @@ details > summary::-webkit-details-marker {
    (`block`, `flex`, `py-*`…) keep winning, as in the rest of the site. */
 @layer components {
   /* Summaries: at least 2rem tall, text centred. Guide summaries stay blocks (see .guide-body);
-     the "brain off" chip (.brain-afk, a summary since 2026-12-18) keeps its own inline size. */
-  details > summary:not(.brain-afk) {
+     the "brain off" chip and the tags beside a tier keep their own inline size. */
+  details > summary:not(.brain-afk, .alt-tag) {
     display: flex;
     align-items: center;
     min-height: 2rem;
@@ -1012,6 +1012,24 @@ a[target='_blank']:not(.no-ext, :has(img, svg, video, picture))::after {
 .alt-tag-rivals {
   border: 1px solid #1f6fd6;
   color: #6ea8ff;
+}
+/* Beside a tier the tag opens its explanation: as tall as the chips around it, with a tap area of
+   28 px. */
+summary.alt-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.25rem;
+  cursor: pointer;
+  list-style: none;
+}
+summary.alt-tag::-webkit-details-marker {
+  display: none;
+}
+summary.alt-tag::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
 }
 
 /* Home hero: the site's mini manifesto (owner's text). */

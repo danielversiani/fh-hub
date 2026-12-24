@@ -16,10 +16,11 @@ import { markBrainAfk } from './brain-afk';
 
 /**
  * Curation (docs/CURATION.md, ADR-0008), following the owner's rules:
- * - The meta table (Noa Miyako) is THE reference. A car's tier in a class × surface comes from
- *   it; cars it does not list get `defaultTier` (T3) until it does.
- * - Meta / Off-meta come only from that tier. Purist from the build. Meme from an explicit list of
- *   cars (config `memeCars`).
+ * - Meta / Off-meta come from the platform's own tier (roles.ts, ADR-0017), the one shown on the
+ *   car everywhere in the site, so a car is never "Meta" in one place and "Off-meta" in another.
+ *   Purist comes from the build. Meme from an explicit list of cars (config `memeCars`).
+ * - A tune also carries the meta table's tier (Noa Miyako), as credited evidence and to break
+ *   ties; cars it does not list get `defaultTier` (T3) until it does.
  * - Playlist suggestions are made only when the site KNOWS the car is eligible.
  * The numeric score is internal: it only breaks ties between tunes of the same tier.
  */
@@ -45,6 +46,20 @@ const EASE_VALUE: Readonly<Record<Difficulty, number>> = {
   hard: 0.4,
   death: 0.2,
 };
+
+/** The platform tiers that make a category; Niche and Other cars are in neither. */
+const CATEGORY_OF_TIER: Partial<Record<CarRole['tier'], Category>> = {
+  'meta-plus': 'meta',
+  meta: 'meta',
+  'off-meta': 'off-meta',
+};
+const PLATFORM_ORDER: readonly CarRole['tier'][] = [
+  'meta-plus',
+  'meta',
+  'off-meta',
+  'niche',
+  'other',
+];
 
 const CATEGORY_ORDER: readonly Category[] = ['meta', 'off-meta', 'purist', 'meme'];
 /**
@@ -196,6 +211,9 @@ export function curate(
     };
   };
 
+  const roles = computeRoles(dataset);
+  const roleOf = new Map(roles.map((r) => [`${r.carId}|${r.class}|${r.surface}`, r]));
+
   const evidenceById = new Map<string, Evidence>();
   const tunes: Tune[] = dataset.tunes.map((tune) => {
     const ev = evidence(tune);
@@ -203,8 +221,9 @@ export function curate(
     const tier = ev.ranking?.tier ?? config.categories.defaultTier;
     const listed = Boolean(ev.ranking);
     const categories: Category[] = [];
-    if (listed && config.categories.metaTiers.includes(tier)) categories.push('meta');
-    else if (listed && config.categories.offMetaTiers.includes(tier)) categories.push('off-meta');
+    const platformTier = roleOf.get(`${tune.carId}|${tune.class}|${tune.surface}`)?.tier;
+    const ofTier = platformTier && CATEGORY_OF_TIER[platformTier];
+    if (ofTier) categories.push(ofTier);
     if (tune.buildTags.includes('purist')) categories.push('purist');
     if (memeCars.has(tune.carId)) categories.push('meme');
     const { score, confidence } = weighted(ev.signals, config.weights);
@@ -229,11 +248,10 @@ export function curate(
     };
   });
 
-  const roles = computeRoles({ ...dataset, tunes });
   const marked = markBrainAfk(tunes, roles, dataset);
   return {
     tunes: marked,
-    suggestions: suggest(dataset, config, marked, evidenceById, cars),
+    suggestions: suggest(dataset, config, marked, evidenceById, cars, roleOf),
     roles,
   };
 }
@@ -247,7 +265,13 @@ function suggest(
   tunes: Tune[],
   evidence: Map<string, Evidence>,
   cars: Map<string, Car>,
+  roleOf: ReadonlyMap<string, CarRole>,
 ): Suggestion[] {
+  /** The car's place in the platform's ranking: its tier, then its position in it. */
+  const place = (t: Tune): [tier: number, rank: number] => {
+    const role = roleOf.get(`${t.carId}|${t.class}|${t.surface}`);
+    return role ? [PLATFORM_ORDER.indexOf(role.tier), role.rank] : [PLATFORM_ORDER.length, 0];
+  };
   const current = dataset.seasons.find((s) => s.current);
   const seasonOrder = new Map(dataset.seasons.map((s) => [s.id, s.order]));
   const minOrder = current ? current.order - config.pastSeasonsWithSuggestions : -Infinity;
@@ -275,11 +299,12 @@ function suggest(
       )
       .sort(
         (a, b) =>
-          tierIndex(a.tier) - tierIndex(b.tier) ||
+          place(a)[0] - place(b)[0] ||
           // Same tier: prefer cars players can still get (Autoshow / Wheelspin).
           (config.preferObtainable
             ? Number(isObtainable(cars.get(b.carId))) - Number(isObtainable(cars.get(a.carId)))
             : 0) ||
+          place(a)[1] - place(b)[1] ||
           compareTunes(a, b),
       );
 
