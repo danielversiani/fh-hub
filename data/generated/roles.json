@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T11:30:27.256Z",
+  "generatedAt": "2026-12-24T15:29:18.514Z",
   "items": [
     {
       "carId": "1965-shelby-cobra-daytona-coupe",
@@ -548,7 +548,7 @@
       "firstSeen": "2026-05-19",
       "rank": 1,
       "rivalsPicks": 28,
-      "rivalsTop10": 65,
+      "rivalsTop10": 64,
       "rivalsWins": 3,
       "role": "meta",
       "since": "2026-06-18",
@@ -573,7 +573,7 @@
       ],
       "firstSeen": "2026-05-19",
       "rank": 2,
-      "rivalsTop10": 56,
+      "rivalsTop10": 57,
       "rivalsWins": 10,
       "role": "meta",
       "since": "2026-10-23",
@@ -4305,24 +4305,6 @@
       "tier": "off-meta"
     },
     {
-      "carId": "1990-mercedes-benz-190-e-2-5-16-evolution-ii",
-      "class": "B",
-      "evidence": [
-        {
-          "label": "T0.5",
-          "sourceId": "noa-miyako"
-        }
-      ],
-      "firstSeen": "2026-12-14",
-      "rank": 22,
-      "role": "alternative",
-      "since": "2026-12-09",
-      "sources": 1,
-      "surface": "dirt",
-      "tier": "off-meta",
-      "updated": "2026-12-09"
-    },
-    {
       "carId": "1993-nissan-240sx",
       "class": "B",
       "evidence": [
@@ -4332,7 +4314,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 23,
+      "rank": 22,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -4348,13 +4330,29 @@
         }
       ],
       "firstSeen": "2026-12-06",
-      "rank": 24,
+      "rank": 23,
       "role": "alternative",
       "since": "2026-12-06",
       "sources": 1,
       "surface": "dirt",
       "tier": "off-meta",
       "updated": "2026-12-06"
+    },
+    {
+      "carId": "1996-toyota-starlet-glanza-v",
+      "class": "B",
+      "evidence": [
+        {
+          "label": "T0.5",
+          "sourceId": "noa-miyako"
+        }
+      ],
+      "firstSeen": "2026-11-10",
+      "rank": 24,
+      "role": "alternative",
+      "sources": 1,
+      "surface": "dirt",
+      "tier": "off-meta"
     },
     {
       "carId": "2000-honda-prelude-type-sh",
@@ -4870,7 +4868,7 @@
       "firstSeen": "2026-05-19",
       "rank": 2,
       "rivalsPicks": 21,
-      "rivalsTop10": 47,
+      "rivalsTop10": 48,
       "rivalsWins": 3,
       "role": "meta",
       "since": "2026-10-11",
@@ -5030,39 +5028,6 @@
       "wellKnown": true
     },
     {
-      "carId": "2020-ford-super-duty-f-450-drw-platinum",
-      "class": "B",
-      "evidence": [
-        {
-          "label": "Meta",
-          "sourceId": "noa-miyako"
-        },
-        {
-          "label": "Dirt Handling-Allround Dirt Allround",
-          "sourceId": "attax-johnson"
-        },
-        {
-          "label": "Offmeta",
-          "sourceId": "fhstats"
-        },
-        {
-          "label": "Meta",
-          "sourceId": "logikj"
-        }
-      ],
-      "firstSeen": "2026-05-19",
-      "rank": 9,
-      "rivalsPicks": 1,
-      "rivalsTop10": 4,
-      "role": "meta",
-      "since": "2026-08-23",
-      "sources": 6,
-      "surface": "dirt",
-      "tier": "meta",
-      "updated": "2026-08-23",
-      "wellKnown": true
-    },
-    {
       "carId": "1974-honda-civic-rs",
       "class": "B",
       "evidence": [
@@ -5076,7 +5041,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 10,
+      "rank": 9,
       "rivalsTop10": 2,
       "role": "meta",
       "since": "2026-07-25",
@@ -5100,12 +5065,45 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 11,
+      "rank": 10,
       "rivalsPicks": 2,
       "rivalsTop10": 2,
       "role": "meta",
       "since": "2026-05-23",
       "sources": 4,
+      "surface": "dirt",
+      "tier": "meta",
+      "updated": "2026-08-23",
+      "wellKnown": true
+    },
+    {
+      "carId": "2020-ford-super-duty-f-450-drw-platinum",
+      "class": "B",
+      "evidence": [
+        {
+          "label": "Meta",
+          "sourceId": "noa-miyako"
+        },
+        {
+          "label": "Dirt Handling-Allround Dirt Allround",
+          "sourceId": "attax-johnson"
+        },
+        {
+          "label": "Offmeta",
+          "sourceId": "fhstats"
+        },
+        {
+          "label": "Meta",
+          "sourceId": "logikj"
+        }
+      ],
+      "firstSeen": "2026-05-19",
+      "rank": 11,
+      "rivalsPicks": 1,
+      "rivalsTop10": 3,
+      "role": "meta",
+      "since": "2026-08-23",
+      "sources": 6,
       "surface": "dirt",
       "tier": "meta",
       "updated": "2026-08-23",
@@ -5129,7 +5127,7 @@
       "tier": "other"
     },
     {
-      "carId": "1996-toyota-starlet-glanza-v",
+      "carId": "1990-mercedes-benz-190-e-2-5-16-evolution-ii",
       "class": "B",
       "evidence": [
         {
@@ -5137,13 +5135,15 @@
           "sourceId": "noa-miyako"
         }
       ],
-      "firstSeen": "2026-11-10",
+      "firstSeen": "2026-12-14",
       "rank": 2,
       "rivalsTop10": 1,
       "role": "other",
+      "since": "2026-12-09",
       "sources": 2,
       "surface": "dirt",
-      "tier": "other"
+      "tier": "other",
+      "updated": "2026-12-09"
     },
     {
       "carId": "1965-mini-cooper-s",
@@ -5945,7 +5945,7 @@
       ],
       "firstSeen": "2026-05-19",
       "rank": 1,
-      "rivalsTop10": 81,
+      "rivalsTop10": 80,
       "rivalsWins": 6,
       "role": "meta",
       "since": "2026-10-04",
@@ -5965,7 +5965,7 @@
       ],
       "firstSeen": "2026-05-19",
       "rank": 2,
-      "rivalsTop10": 108,
+      "rivalsTop10": 109,
       "rivalsWins": 15,
       "role": "meta",
       "since": "2026-09-12",
@@ -6057,6 +6057,25 @@
       "updated": "2026-10-04"
     },
     {
+      "carId": "2016-ford-mustang-shelby-gt350r",
+      "class": "S1",
+      "evidence": [
+        {
+          "label": "T0.5",
+          "sourceId": "noa-miyako"
+        }
+      ],
+      "firstSeen": "2026-05-19",
+      "rank": 1,
+      "rivalsPicks": 2,
+      "rivalsTop10": 3,
+      "rivalsWins": 1,
+      "role": "alternative",
+      "sources": 3,
+      "surface": "dirt",
+      "tier": "off-meta"
+    },
+    {
       "carId": "1965-alfa-romeo-giulia-tz2",
       "class": "S1",
       "evidence": [
@@ -6070,7 +6089,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 1,
+      "rank": 2,
       "role": "alternative",
       "since": "2026-07-22",
       "sources": 2,
@@ -6092,7 +6111,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 2,
+      "rank": 3,
       "role": "alternative",
       "since": "2026-05-09",
       "sources": 2,
@@ -6114,7 +6133,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 3,
+      "rank": 4,
       "role": "alternative",
       "since": "2026-11-18",
       "sources": 2,
@@ -6132,7 +6151,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 4,
+      "rank": 5,
       "rivalsTop10": 2,
       "role": "alternative",
       "sources": 2,
@@ -6149,7 +6168,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 5,
+      "rank": 6,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -6165,7 +6184,7 @@
         }
       ],
       "firstSeen": "2026-12-14",
-      "rank": 6,
+      "rank": 7,
       "role": "alternative",
       "since": "2026-12-24",
       "sources": 1,
@@ -6183,7 +6202,7 @@
         }
       ],
       "firstSeen": "2026-12-14",
-      "rank": 7,
+      "rank": 8,
       "role": "alternative",
       "since": "2026-12-07",
       "sources": 1,
@@ -6201,7 +6220,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 8,
+      "rank": 9,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -6217,7 +6236,7 @@
         }
       ],
       "firstSeen": "2026-11-22",
-      "rank": 9,
+      "rank": 10,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -6233,7 +6252,7 @@
         }
       ],
       "firstSeen": "2026-11-10",
-      "rank": 10,
+      "rank": 11,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -6249,7 +6268,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 11,
+      "rank": 12,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -6265,7 +6284,7 @@
         }
       ],
       "firstSeen": "2026-12-19",
-      "rank": 12,
+      "rank": 13,
       "role": "alternative",
       "since": "2026-12-19",
       "sources": 1,
@@ -6283,7 +6302,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 13,
+      "rank": 14,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -6299,7 +6318,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 14,
+      "rank": 15,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -6315,7 +6334,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 15,
+      "rank": 16,
       "role": "alternative",
       "since": "2026-06-15",
       "sources": 1,
@@ -6333,7 +6352,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 16,
+      "rank": 17,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -6480,7 +6499,7 @@
       ],
       "firstSeen": "2026-05-19",
       "rank": 6,
-      "rivalsTop10": 9,
+      "rivalsTop10": 8,
       "role": "meta",
       "since": "2026-08-24",
       "sources": 3,
@@ -6648,25 +6667,6 @@
       "wellKnown": true
     },
     {
-      "carId": "2016-ford-mustang-shelby-gt350r",
-      "class": "S1",
-      "evidence": [
-        {
-          "label": "T0.5",
-          "sourceId": "noa-miyako"
-        }
-      ],
-      "firstSeen": "2026-05-19",
-      "rank": 1,
-      "rivalsPicks": 2,
-      "rivalsTop10": 2,
-      "rivalsWins": 1,
-      "role": "other",
-      "sources": 3,
-      "surface": "dirt",
-      "tier": "other"
-    },
-    {
       "carId": "1984-de-tomaso-pantera-gt5",
       "class": "S1",
       "evidence": [
@@ -6680,7 +6680,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 2,
+      "rank": 1,
       "rivalsTop10": 1,
       "role": "other",
       "since": "2026-07-16",
@@ -6700,7 +6700,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 3,
+      "rank": 2,
       "rivalsTop10": 1,
       "role": "other",
       "sources": 2,
@@ -6721,7 +6721,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 4,
+      "rank": 3,
       "rivalsTop10": 1,
       "role": "other",
       "since": "2026-08-11",
@@ -6745,7 +6745,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 5,
+      "rank": 4,
       "role": "other",
       "since": "2026-05-29",
       "sources": 2,
@@ -6767,7 +6767,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 6,
+      "rank": 5,
       "role": "other",
       "since": "2026-05-10",
       "sources": 2,
@@ -6789,7 +6789,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 7,
+      "rank": 6,
       "role": "other",
       "since": "2026-06-14",
       "sources": 2,
@@ -6811,7 +6811,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 8,
+      "rank": 7,
       "role": "other",
       "since": "2026-06-10",
       "sources": 2,
@@ -6833,7 +6833,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 9,
+      "rank": 8,
       "role": "other",
       "since": "2026-06-15",
       "sources": 2,
@@ -6855,7 +6855,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 10,
+      "rank": 9,
       "role": "other",
       "since": "2026-06-14",
       "sources": 2,
@@ -6877,7 +6877,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 11,
+      "rank": 10,
       "role": "other",
       "since": "2026-06-15",
       "sources": 2,
@@ -6899,7 +6899,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 12,
+      "rank": 11,
       "rivalsTop10": 1,
       "role": "other",
       "since": "2026-06-08",
@@ -6927,7 +6927,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 13,
+      "rank": 12,
       "role": "other",
       "since": "2026-05-16",
       "sources": 3,
@@ -6946,7 +6946,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 14,
+      "rank": 13,
       "role": "other",
       "sources": 1,
       "surface": "dirt",
@@ -6962,7 +6962,7 @@
         }
       ],
       "firstSeen": "2026-11-22",
-      "rank": 15,
+      "rank": 14,
       "role": "other",
       "sources": 1,
       "surface": "dirt",
@@ -6982,7 +6982,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 16,
+      "rank": 15,
       "role": "other",
       "since": "2026-05-18",
       "sources": 2,
@@ -7004,7 +7004,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 17,
+      "rank": 16,
       "role": "other",
       "since": "2026-07-30",
       "sources": 2,
@@ -7026,7 +7026,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 18,
+      "rank": 17,
       "role": "other",
       "since": "2026-08-23",
       "sources": 2,
@@ -7044,7 +7044,7 @@
         }
       ],
       "firstSeen": "2026-11-10",
-      "rank": 19,
+      "rank": 18,
       "rivalsTop10": 1,
       "role": "other",
       "sources": 2,
@@ -7163,7 +7163,7 @@
       "firstSeen": "2026-05-19",
       "rank": 1,
       "rivalsPicks": 8,
-      "rivalsTop10": 34,
+      "rivalsTop10": 33,
       "rivalsWins": 4,
       "role": "alternative",
       "sources": 5,
@@ -7377,7 +7377,7 @@
       ],
       "firstSeen": "2026-05-19",
       "rank": 9,
-      "rivalsTop10": 3,
+      "rivalsTop10": 4,
       "role": "alternative",
       "since": "2026-12-01",
       "sources": 3,
@@ -8024,7 +8024,7 @@
       ],
       "firstSeen": "2026-12-01",
       "rank": 40,
-      "rivalsTop10": 11,
+      "rivalsTop10": 12,
       "role": "alternative",
       "since": "2026-10-25",
       "sources": 2,
@@ -10079,7 +10079,7 @@
       "firstSeen": "2026-05-19",
       "rank": 1,
       "rivalsPicks": 8,
-      "rivalsTop10": 124,
+      "rivalsTop10": 125,
       "rivalsWins": 19,
       "role": "meta",
       "since": "2026-08-19",
@@ -10135,7 +10135,7 @@
       "firstSeen": "2026-05-19",
       "rank": 3,
       "rivalsPicks": 16,
-      "rivalsTop10": 42,
+      "rivalsTop10": 41,
       "rivalsWins": 5,
       "role": "meta",
       "since": "2026-08-19",
@@ -10164,7 +10164,7 @@
       ],
       "firstSeen": "2026-05-19",
       "rank": 4,
-      "rivalsTop10": 59,
+      "rivalsTop10": 58,
       "rivalsWins": 3,
       "role": "meta",
       "since": "2026-11-06",
@@ -10218,7 +10218,7 @@
       ],
       "firstSeen": "2026-05-19",
       "rank": 6,
-      "rivalsTop10": 43,
+      "rivalsTop10": 44,
       "rivalsWins": 1,
       "role": "meta",
       "since": "2026-08-24",
@@ -10317,7 +10317,7 @@
       ],
       "firstSeen": "2026-05-19",
       "rank": 2,
-      "rivalsTop10": 3,
+      "rivalsTop10": 2,
       "role": "other",
       "sources": 2,
       "surface": "road",
@@ -11775,24 +11775,6 @@
       "updated": "2026-12-05"
     },
     {
-      "carId": "1993-porsche-968-turbo-s",
-      "class": "B",
-      "evidence": [
-        {
-          "label": "T1",
-          "sourceId": "noa-miyako"
-        }
-      ],
-      "firstSeen": "2026-12-05",
-      "rank": 51,
-      "role": "alternative",
-      "since": "2026-12-05",
-      "sources": 1,
-      "surface": "road",
-      "tier": "off-meta",
-      "updated": "2026-12-05"
-    },
-    {
       "carId": "1995-toyota-mr2-gt",
       "class": "B",
       "evidence": [
@@ -11802,7 +11784,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 52,
+      "rank": 51,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11818,11 +11800,29 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 53,
+      "rank": 52,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
       "tier": "off-meta"
+    },
+    {
+      "carId": "1997-bmw-m3",
+      "class": "B",
+      "evidence": [
+        {
+          "label": "T1",
+          "sourceId": "noa-miyako"
+        }
+      ],
+      "firstSeen": "2026-12-24",
+      "rank": 53,
+      "role": "alternative",
+      "since": "2026-12-24",
+      "sources": 1,
+      "surface": "road",
+      "tier": "off-meta",
+      "updated": "2026-12-24"
     },
     {
       "carId": "1998-nissan-silvia-ks-aero",
@@ -12746,7 +12746,7 @@
       "firstSeen": "2026-05-19",
       "rank": 3,
       "rivalsPicks": 31,
-      "rivalsTop10": 38,
+      "rivalsTop10": 37,
       "rivalsWins": 3,
       "role": "meta",
       "since": "2026-08-19",
@@ -13373,6 +13373,25 @@
       "updated": "2026-12-06"
     },
     {
+      "carId": "1993-porsche-968-turbo-s",
+      "class": "B",
+      "evidence": [
+        {
+          "label": "T1",
+          "sourceId": "noa-miyako"
+        }
+      ],
+      "firstSeen": "2026-12-05",
+      "rank": 32,
+      "rivalsTop10": 1,
+      "role": "other",
+      "since": "2026-12-05",
+      "sources": 2,
+      "surface": "road",
+      "tier": "other",
+      "updated": "2026-12-05"
+    },
+    {
       "carId": "2002-acura-rsx-type-s",
       "class": "B",
       "evidence": [
@@ -13386,7 +13405,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 32,
+      "rank": 33,
       "rivalsTop10": 1,
       "role": "other",
       "sources": 3,
@@ -13403,7 +13422,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 33,
+      "rank": 34,
       "role": "other",
       "sources": 1,
       "surface": "road",
@@ -13442,8 +13461,8 @@
       "firstSeen": "2026-05-19",
       "rank": 2,
       "rivalsPicks": 2,
-      "rivalsTop10": 18,
-      "rivalsWins": 2,
+      "rivalsTop10": 19,
+      "rivalsWins": 3,
       "role": "alternative",
       "sources": 3,
       "surface": "road",
@@ -13827,7 +13846,7 @@
       "firstSeen": "2026-05-19",
       "rank": 1,
       "rivalsPicks": 1,
-      "rivalsTop10": 192,
+      "rivalsTop10": 191,
       "rivalsWins": 20,
       "role": "meta",
       "since": "2026-08-19",
@@ -13885,7 +13904,7 @@
       ],
       "firstSeen": "2026-05-19",
       "rank": 3,
-      "rivalsTop10": 33,
+      "rivalsTop10": 34,
       "rivalsWins": 2,
       "role": "meta",
       "since": "2026-11-03",
@@ -14053,8 +14072,7 @@
       "firstSeen": "2026-05-19",
       "rank": 1,
       "rivalsPicks": 2,
-      "rivalsTop10": 8,
-      "rivalsWins": 1,
+      "rivalsTop10": 7,
       "role": "other",
       "since": "2026-08-19",
       "sources": 4,
@@ -14234,8 +14252,8 @@
       "firstSeen": "2026-05-19",
       "rank": 1,
       "rivalsPicks": 5,
-      "rivalsTop10": 33,
-      "rivalsWins": 3,
+      "rivalsTop10": 32,
+      "rivalsWins": 2,
       "role": "other",
       "sources": 3,
       "surface": "road",
@@ -14527,7 +14545,7 @@
       "firstSeen": "2026-05-19",
       "rank": 1,
       "rivalsPicks": 13,
-      "rivalsTop10": 126,
+      "rivalsTop10": 129,
       "rivalsWins": 13,
       "role": "meta",
       "since": "2026-10-04",
@@ -14558,7 +14576,7 @@
       ],
       "firstSeen": "2026-05-19",
       "rank": 2,
-      "rivalsTop10": 102,
+      "rivalsTop10": 103,
       "rivalsWins": 14,
       "role": "meta",
       "since": "2026-07-05",
@@ -14591,7 +14609,7 @@
       "firstSeen": "2026-05-19",
       "rank": 3,
       "rivalsPicks": 21,
-      "rivalsTop10": 70,
+      "rivalsTop10": 68,
       "rivalsWins": 4,
       "role": "meta",
       "since": "2026-10-04",
@@ -14620,7 +14638,7 @@
       "firstSeen": "2026-05-19",
       "rank": 4,
       "rivalsPicks": 8,
-      "rivalsTop10": 39,
+      "rivalsTop10": 37,
       "rivalsWins": 3,
       "role": "meta",
       "since": "2026-10-04",
@@ -14917,7 +14935,7 @@
       ],
       "firstSeen": "2026-05-19",
       "rank": 5,
-      "rivalsTop10": 11,
+      "rivalsTop10": 12,
       "rivalsWins": 1,
       "role": "alternative",
       "since": "2026-12-07",
@@ -16542,34 +16560,6 @@
       "tier": "other"
     },
     {
-      "carId": "2014-mclaren-650s-spider",
-      "class": "S1",
-      "evidence": [
-        {
-          "label": "T1",
-          "sourceId": "noa-miyako"
-        },
-        {
-          "label": "Allround",
-          "sourceId": "attax-johnson"
-        },
-        {
-          "label": "Meta",
-          "sourceId": "fhstats"
-        }
-      ],
-      "firstSeen": "2026-05-19",
-      "rank": 5,
-      "rivalsTop10": 2,
-      "role": "other",
-      "since": "2026-08-19",
-      "sources": 4,
-      "surface": "road",
-      "tier": "other",
-      "updated": "2026-08-19",
-      "wellKnown": true
-    },
-    {
       "carId": "2019-chevrolet-corvette-zr1",
       "class": "S1",
       "evidence": [
@@ -16587,7 +16577,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 6,
+      "rank": 5,
       "rivalsTop10": 2,
       "role": "other",
       "since": "2026-08-12",
@@ -16611,7 +16601,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 7,
+      "rank": 6,
       "rivalsPicks": 4,
       "rivalsTop10": 1,
       "role": "other",
@@ -16621,6 +16611,34 @@
         "rivals"
       ],
       "tier": "other"
+    },
+    {
+      "carId": "2014-mclaren-650s-spider",
+      "class": "S1",
+      "evidence": [
+        {
+          "label": "T1",
+          "sourceId": "noa-miyako"
+        },
+        {
+          "label": "Allround",
+          "sourceId": "attax-johnson"
+        },
+        {
+          "label": "Meta",
+          "sourceId": "fhstats"
+        }
+      ],
+      "firstSeen": "2026-05-19",
+      "rank": 7,
+      "rivalsTop10": 1,
+      "role": "other",
+      "since": "2026-08-19",
+      "sources": 4,
+      "surface": "road",
+      "tier": "other",
+      "updated": "2026-08-19",
+      "wellKnown": true
     },
     {
       "carId": "1984-honda-city-e-ii",
@@ -17669,7 +17687,7 @@
       "firstSeen": "2026-05-19",
       "rank": 1,
       "rivalsPicks": 18,
-      "rivalsTop10": 89,
+      "rivalsTop10": 91,
       "rivalsWins": 12,
       "role": "meta",
       "since": "2026-08-19",
@@ -17729,7 +17747,7 @@
       "firstSeen": "2026-05-19",
       "rank": 3,
       "rivalsPicks": 9,
-      "rivalsTop10": 69,
+      "rivalsTop10": 68,
       "rivalsWins": 3,
       "role": "meta",
       "since": "2026-08-19",
@@ -17945,7 +17963,7 @@
       "firstSeen": "2026-05-19",
       "rank": 3,
       "rivalsPicks": 1,
-      "rivalsTop10": 2,
+      "rivalsTop10": 1,
       "role": "other",
       "since": "2026-08-19",
       "sources": 5,

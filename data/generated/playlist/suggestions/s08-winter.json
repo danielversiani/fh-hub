@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T13:22:13.681Z",
+  "generatedAt": "2026-12-24T15:29:18.514Z",
   "items": [
     {
       "carId": "2011-subaru-wrx-sti",
@@ -20,25 +20,6 @@
       "score": 0.62,
       "seasonId": "s08-winter",
       "tuneId": "nc-a00660082d"
-    },
-    {
-      "carId": "2018-mercedes-benz-x-class",
-      "category": "meta",
-      "confidence": 0.85,
-      "eventId": "s08-winter--championship--up-to-snow-good",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "meta-plus"
-          }
-        }
-      ],
-      "score": 0.656,
-      "seasonId": "s08-winter",
-      "tuneId": "sc-127627239"
     },
     {
       "carId": "2020-chevrolet-silverado-lt-trail-boss",
@@ -98,6 +79,25 @@
       "tuneId": "sc-276166440"
     },
     {
+      "carId": "2018-mercedes-benz-x-class",
+      "category": "meta",
+      "confidence": 0.85,
+      "eventId": "s08-winter--championship--up-to-snow-good",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "meta-plus"
+          }
+        }
+      ],
+      "score": 0.656,
+      "seasonId": "s08-winter",
+      "tuneId": "sc-127627239"
+    },
+    {
       "carId": "2013-mercedes-benz-g-65-amg",
       "category": "off-meta",
       "confidence": 0.85,
@@ -117,25 +117,6 @@
       "tuneId": "sc-734360857"
     },
     {
-      "carId": "2024-ram-1500-trx",
-      "category": "off-meta",
-      "confidence": 0.85,
-      "eventId": "s08-winter--championship--up-to-snow-good",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.566,
-      "seasonId": "s08-winter",
-      "tuneId": "sc-556655877"
-    },
-    {
       "carId": "2015-land-rover-range-rover-sport-svr",
       "category": "off-meta",
       "confidence": 0.85,
@@ -153,6 +134,25 @@
       "score": 0.629,
       "seasonId": "s08-winter",
       "tuneId": "sc-661741399"
+    },
+    {
+      "carId": "2022-rivian-r1t",
+      "category": "off-meta",
+      "confidence": 0.85,
+      "eventId": "s08-winter--championship--up-to-snow-good",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.556,
+      "seasonId": "s08-winter",
+      "tuneId": "sc-456336816"
     },
     {
       "carId": "2020-chevrolet-silverado-lt-trail-boss",
@@ -237,6 +237,26 @@
       "tuneId": "nc-cd70198e64"
     },
     {
+      "carId": "1997-bmw-m3",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s08-winter--championship--not-so-silent-nights",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.62,
+      "seasonId": "s08-winter",
+      "tuneId": "nc-9ef9069897"
+    },
+    {
       "carId": "2005-bmw-m3",
       "category": "off-meta",
       "confidence": 0.8,
@@ -255,26 +275,6 @@
       "score": 0.582,
       "seasonId": "s08-winter",
       "tuneId": "nc-93443d700e"
-    },
-    {
-      "carId": "2001-audi-rs-4-avant",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s08-winter--championship--not-so-silent-nights",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t2"
-          }
-        }
-      ],
-      "score": 0.545,
-      "seasonId": "s08-winter",
-      "tuneId": "nc-1dd0baca10"
     },
     {
       "carId": "1990-mercedes-benz-190-e-2-5-16-evolution-ii",
@@ -323,6 +323,26 @@
       "tuneId": "nc-b413762746"
     },
     {
+      "carId": "2014-volkswagen-golf-r",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s08-winter--horizon-life-time-attack--yukimi-time-attack",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.62,
+      "seasonId": "s08-winter",
+      "tuneId": "nc-4e78e2d670"
+    },
+    {
       "carId": "2017-ford-focus-rs",
       "category": "off-meta",
       "confidence": 0.8,
@@ -363,26 +383,6 @@
       "tuneId": "nc-4f30099897"
     },
     {
-      "carId": "2014-volkswagen-golf-r",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s08-winter--horizon-life-time-attack--yukimi-time-attack",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.62,
-      "seasonId": "s08-winter",
-      "tuneId": "nc-4e78e2d670"
-    },
-    {
       "carId": "2021-volkswagen-golf-r",
       "category": "purist",
       "confidence": 0.35,
@@ -397,6 +397,26 @@
       "score": 0.474,
       "seasonId": "s08-winter",
       "tuneId": "nc-5479462396"
+    },
+    {
+      "carId": "2014-volkswagen-golf-r",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s08-winter--horizon-life-time-attack--soni-time-attack",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.62,
+      "seasonId": "s08-winter",
+      "tuneId": "nc-4e78e2d670"
     },
     {
       "carId": "2017-ford-focus-rs",
@@ -439,26 +459,6 @@
       "tuneId": "nc-4f30099897"
     },
     {
-      "carId": "2014-volkswagen-golf-r",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s08-winter--horizon-life-time-attack--soni-time-attack",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.62,
-      "seasonId": "s08-winter",
-      "tuneId": "nc-4e78e2d670"
-    },
-    {
       "carId": "2021-volkswagen-golf-r",
       "category": "purist",
       "confidence": 0.35,
@@ -473,26 +473,6 @@
       "score": 0.474,
       "seasonId": "s08-winter",
       "tuneId": "nc-5479462396"
-    },
-    {
-      "carId": "1970-chevrolet-chevelle-super-sport-454",
-      "category": "meta",
-      "confidence": 0.8,
-      "eventId": "s08-winter--pr-stunt-danger-sign--seaside-heights",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "meta"
-          }
-        }
-      ],
-      "score": 0.648,
-      "seasonId": "s08-winter",
-      "tuneId": "nc-2f3f1b171c"
     },
     {
       "carId": "1968-ford-mustang-gt-2-2-fastback",
@@ -515,8 +495,48 @@
       "tuneId": "nc-55905c7ff4"
     },
     {
+      "carId": "1965-ford-mustang-gt-coupe",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s08-winter--pr-stunt-danger-sign--seaside-heights",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t0.5"
+          }
+        }
+      ],
+      "score": 0.545,
+      "seasonId": "s08-winter",
+      "tuneId": "nc-d8daee557d"
+    },
+    {
+      "carId": "1970-chevrolet-chevelle-super-sport-454",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s08-winter--pr-stunt-danger-sign--seaside-heights",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "meta"
+          }
+        }
+      ],
+      "score": 0.648,
+      "seasonId": "s08-winter",
+      "tuneId": "nc-2f3f1b171c"
+    },
+    {
       "carId": "1977-holden-torana-a9x",
-      "category": "meta",
+      "category": "off-meta",
       "confidence": 0.8,
       "eventId": "s08-winter--pr-stunt-danger-sign--seaside-heights",
       "needsGamertagSearch": true,
@@ -533,46 +553,6 @@
       "score": 0.582,
       "seasonId": "s08-winter",
       "tuneId": "nc-9bbd603480"
-    },
-    {
-      "carId": "1969-chevrolet-nova-super-sport-396",
-      "category": "meta",
-      "confidence": 0.8,
-      "eventId": "s08-winter--pr-stunt-danger-sign--seaside-heights",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t0.5"
-          }
-        }
-      ],
-      "score": 0.545,
-      "seasonId": "s08-winter",
-      "tuneId": "nc-ca17754e41"
-    },
-    {
-      "carId": "1973-ford-xb-falcon-gt",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s08-winter--pr-stunt-danger-sign--seaside-heights",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.488,
-      "seasonId": "s08-winter",
-      "tuneId": "nc-9f56fcf1a4"
     },
     {
       "carId": "1968-holden-monaro-gts-327",
@@ -614,26 +594,6 @@
       "tuneId": "nc-b29709225a"
     },
     {
-      "carId": "1970-chevrolet-chevelle-super-sport-454",
-      "category": "meta",
-      "confidence": 0.8,
-      "eventId": "s08-winter--pr-stunt-speed-trap--main-street",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "meta"
-          }
-        }
-      ],
-      "score": 0.648,
-      "seasonId": "s08-winter",
-      "tuneId": "nc-2f3f1b171c"
-    },
-    {
       "carId": "1968-ford-mustang-gt-2-2-fastback",
       "category": "meta",
       "confidence": 0.8,
@@ -654,8 +614,48 @@
       "tuneId": "nc-55905c7ff4"
     },
     {
+      "carId": "1965-ford-mustang-gt-coupe",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s08-winter--pr-stunt-speed-trap--main-street",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t0.5"
+          }
+        }
+      ],
+      "score": 0.545,
+      "seasonId": "s08-winter",
+      "tuneId": "nc-d8daee557d"
+    },
+    {
+      "carId": "1970-chevrolet-chevelle-super-sport-454",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s08-winter--pr-stunt-speed-trap--main-street",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "meta"
+          }
+        }
+      ],
+      "score": 0.648,
+      "seasonId": "s08-winter",
+      "tuneId": "nc-2f3f1b171c"
+    },
+    {
       "carId": "1977-holden-torana-a9x",
-      "category": "meta",
+      "category": "off-meta",
       "confidence": 0.8,
       "eventId": "s08-winter--pr-stunt-speed-trap--main-street",
       "needsGamertagSearch": true,
@@ -672,46 +672,6 @@
       "score": 0.582,
       "seasonId": "s08-winter",
       "tuneId": "nc-9bbd603480"
-    },
-    {
-      "carId": "1969-chevrolet-nova-super-sport-396",
-      "category": "meta",
-      "confidence": 0.8,
-      "eventId": "s08-winter--pr-stunt-speed-trap--main-street",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t0.5"
-          }
-        }
-      ],
-      "score": 0.545,
-      "seasonId": "s08-winter",
-      "tuneId": "nc-ca17754e41"
-    },
-    {
-      "carId": "1973-ford-xb-falcon-gt",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s08-winter--pr-stunt-speed-trap--main-street",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.488,
-      "seasonId": "s08-winter",
-      "tuneId": "nc-9f56fcf1a4"
     },
     {
       "carId": "1968-holden-monaro-gts-327",
@@ -753,26 +713,6 @@
       "tuneId": "nc-b29709225a"
     },
     {
-      "carId": "1970-chevrolet-chevelle-super-sport-454",
-      "category": "meta",
-      "confidence": 0.8,
-      "eventId": "s08-winter--pr-stunt-speed-zone--matsumi-curve",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "meta"
-          }
-        }
-      ],
-      "score": 0.648,
-      "seasonId": "s08-winter",
-      "tuneId": "nc-2f3f1b171c"
-    },
-    {
       "carId": "1968-ford-mustang-gt-2-2-fastback",
       "category": "meta",
       "confidence": 0.8,
@@ -793,8 +733,48 @@
       "tuneId": "nc-55905c7ff4"
     },
     {
+      "carId": "1965-ford-mustang-gt-coupe",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s08-winter--pr-stunt-speed-zone--matsumi-curve",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t0.5"
+          }
+        }
+      ],
+      "score": 0.545,
+      "seasonId": "s08-winter",
+      "tuneId": "nc-d8daee557d"
+    },
+    {
+      "carId": "1970-chevrolet-chevelle-super-sport-454",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s08-winter--pr-stunt-speed-zone--matsumi-curve",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "meta"
+          }
+        }
+      ],
+      "score": 0.648,
+      "seasonId": "s08-winter",
+      "tuneId": "nc-2f3f1b171c"
+    },
+    {
       "carId": "1977-holden-torana-a9x",
-      "category": "meta",
+      "category": "off-meta",
       "confidence": 0.8,
       "eventId": "s08-winter--pr-stunt-speed-zone--matsumi-curve",
       "needsGamertagSearch": true,
@@ -811,46 +791,6 @@
       "score": 0.582,
       "seasonId": "s08-winter",
       "tuneId": "nc-9bbd603480"
-    },
-    {
-      "carId": "1969-chevrolet-nova-super-sport-396",
-      "category": "meta",
-      "confidence": 0.8,
-      "eventId": "s08-winter--pr-stunt-speed-zone--matsumi-curve",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t0.5"
-          }
-        }
-      ],
-      "score": 0.545,
-      "seasonId": "s08-winter",
-      "tuneId": "nc-ca17754e41"
-    },
-    {
-      "carId": "1973-ford-xb-falcon-gt",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s08-winter--pr-stunt-speed-zone--matsumi-curve",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.488,
-      "seasonId": "s08-winter",
-      "tuneId": "nc-9f56fcf1a4"
     },
     {
       "carId": "1968-holden-monaro-gts-327",

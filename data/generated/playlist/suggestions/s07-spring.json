@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T23:56:17.323Z",
+  "generatedAt": "2026-12-24T15:29:18.514Z",
   "items": [
     {
       "carId": "2021-bmw-m4-competition-coupe",
@@ -21,27 +21,18 @@
       "tuneId": "sc-156476112"
     },
     {
-      "carId": "2020-bmw-m8-competition-coupe",
+      "carId": "1957-bmw-isetta-300-export",
       "category": "off-meta",
-      "confidence": 0.8,
+      "confidence": 0.35,
       "eventId": "s07-spring--championship--beam-me-up",
-      "needsGamertagSearch": true,
       "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.62,
+      "reasons": [],
+      "score": 0.446,
       "seasonId": "s07-spring",
-      "tuneId": "nc-5ca3276dae"
+      "tuneId": "sc-184121498"
     },
     {
-      "carId": "2014-bmw-m4-coupe",
+      "carId": "1997-bmw-m3",
       "category": "off-meta",
       "confidence": 0.8,
       "eventId": "s07-spring--championship--beam-me-up",
@@ -58,7 +49,7 @@
       ],
       "score": 0.62,
       "seasonId": "s07-spring",
-      "tuneId": "nc-072692b424"
+      "tuneId": "nc-f0eaa04685"
     },
     {
       "carId": "1997-bmw-m3",
@@ -84,7 +75,7 @@
       "tuneId": "nc-1f34af9749"
     },
     {
-      "carId": "2020-bmw-m2-competition-coupe",
+      "carId": "1995-bmw-850csi",
       "category": "purist",
       "confidence": 0.8,
       "eventId": "s07-spring--championship--beam-me-up",
@@ -104,7 +95,7 @@
       ],
       "score": 0.541,
       "seasonId": "s07-spring",
-      "tuneId": "nc-20d2c5a42a"
+      "tuneId": "nc-34b2d1480d"
     },
     {
       "carId": "2009-audi-r8-lms",
@@ -159,34 +150,6 @@
       "score": 0.602,
       "seasonId": "s07-spring",
       "tuneId": "sc-583841781"
-    },
-    {
-      "carId": "2020-audi-r8-v10-performance",
-      "category": "off-meta",
-      "confidence": 0.95,
-      "eventId": "s07-spring--championship--youre-doing-g-r8",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t2"
-          }
-        },
-        {
-          "key": "reason.laptime",
-          "params": {
-            "class": "S1",
-            "rank": 33,
-            "track": "Shirakawa"
-          }
-        }
-      ],
-      "score": 0.467,
-      "seasonId": "s07-spring",
-      "tuneId": "nc-3b13c60bde"
     },
     {
       "carId": "2023-audi-r8-coupe-v10-gt-rwd",
@@ -254,6 +217,26 @@
       "tuneId": "nc-cea618d0f9"
     },
     {
+      "carId": "1984-honda-city-e-ii",
+      "category": "meta",
+      "confidence": 0.8,
+      "eventId": "s07-spring--championship--streets-ahead",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "meta"
+          }
+        }
+      ],
+      "score": 0.713,
+      "seasonId": "s07-spring",
+      "tuneId": "nc-421be5743c"
+    },
+    {
       "carId": "1991-honda-beat",
       "category": "meta",
       "confidence": 0.8,
@@ -279,25 +262,6 @@
       "tuneId": "sc-726769731"
     },
     {
-      "carId": "2023-acura-integra-a-spec",
-      "category": "meta",
-      "confidence": 0.8,
-      "eventId": "s07-spring--championship--streets-ahead",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "meta"
-          }
-        }
-      ],
-      "score": 0.701,
-      "seasonId": "s07-spring",
-      "tuneId": "sc-101219833"
-    },
-    {
       "carId": "2001-acura-integra-type-r",
       "category": "meta",
       "confidence": 0.8,
@@ -316,26 +280,6 @@
       "score": 0.713,
       "seasonId": "s07-spring",
       "tuneId": "nc-6ede4a7e4a"
-    },
-    {
-      "carId": "1984-honda-city-e-ii",
-      "category": "meta",
-      "confidence": 0.8,
-      "eventId": "s07-spring--championship--streets-ahead",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "meta"
-          }
-        }
-      ],
-      "score": 0.713,
-      "seasonId": "s07-spring",
-      "tuneId": "nc-421be5743c"
     },
     {
       "carId": "1997-honda-civic-type-r",
@@ -358,27 +302,26 @@
       "tuneId": "nc-8377a2de1a"
     },
     {
-      "carId": "1986-honda-civic-si",
+      "carId": "2023-acura-integra-a-spec",
       "category": "off-meta",
       "confidence": 0.8,
       "eventId": "s07-spring--championship--streets-ahead",
-      "needsGamertagSearch": true,
       "origin": "rules",
       "reasons": [
         {
           "key": "reason.tierCredited",
           "params": {
             "source": "noa-miyako",
-            "tier": "t1"
+            "tier": "meta"
           }
         }
       ],
-      "score": 0.62,
+      "score": 0.701,
       "seasonId": "s07-spring",
-      "tuneId": "nc-eebbaceb60"
+      "tuneId": "sc-101219833"
     },
     {
-      "carId": "2000-honda-prelude-type-sh",
+      "carId": "1970-honda-s800",
       "category": "off-meta",
       "confidence": 0.8,
       "eventId": "s07-spring--championship--streets-ahead",
@@ -389,13 +332,36 @@
           "key": "reason.tierCredited",
           "params": {
             "source": "noa-miyako",
-            "tier": "t1"
+            "tier": "t0.5"
           }
         }
       ],
-      "score": 0.62,
+      "score": 0.545,
       "seasonId": "s07-spring",
-      "tuneId": "nc-7bf68859ae"
+      "tuneId": "nc-4bc0e0a501"
+    },
+    {
+      "carId": "1984-honda-city-e-ii",
+      "category": "purist",
+      "confidence": 0.8,
+      "eventId": "s07-spring--championship--streets-ahead",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tier",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "meta"
+          }
+        },
+        {
+          "key": "reason.purist"
+        }
+      ],
+      "score": 0.646,
+      "seasonId": "s07-spring",
+      "tuneId": "nc-22e4516c95"
     },
     {
       "carId": "1991-honda-beat",
@@ -421,29 +387,6 @@
       "tuneId": "nc-8bea20580c"
     },
     {
-      "carId": "2001-acura-integra-type-r",
-      "category": "purist",
-      "confidence": 0.8,
-      "eventId": "s07-spring--championship--streets-ahead",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tier",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "meta"
-          }
-        },
-        {
-          "key": "reason.purist"
-        }
-      ],
-      "score": 0.646,
-      "seasonId": "s07-spring",
-      "tuneId": "nc-206243a7c9"
-    },
-    {
       "carId": "1994-honda-acty",
       "category": "meme",
       "confidence": 0.35,
@@ -458,66 +401,6 @@
       "score": 0.474,
       "seasonId": "s07-spring",
       "tuneId": "nc-d8d4fd3221"
-    },
-    {
-      "carId": "1994-subaru-vivio-rx-r",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s07-spring--horizon-life-time-attack--soni-time-attack",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t2"
-          }
-        }
-      ],
-      "score": 0.545,
-      "seasonId": "s07-spring",
-      "tuneId": "nc-5ab4890eaf"
-    },
-    {
-      "carId": "1994-subaru-vivio-rx-r",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s07-spring--pr-stunt-speed-trap--shibuya-crossing",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t2"
-          }
-        }
-      ],
-      "score": 0.545,
-      "seasonId": "s07-spring",
-      "tuneId": "nc-5ab4890eaf"
-    },
-    {
-      "carId": "1994-subaru-vivio-rx-r",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s07-spring--pr-stunt-speed-zone--ocean-highway",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t2"
-          }
-        }
-      ],
-      "score": 0.545,
-      "seasonId": "s07-spring",
-      "tuneId": "nc-5ab4890eaf"
     },
     {
       "carId": "2024-chevrolet-camaro-zl1",
@@ -547,44 +430,6 @@
       "tuneId": "sc-171034876"
     },
     {
-      "carId": "2017-chevrolet-camaro-zl1",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s07-spring--horizon-life-the-trial--torque-of-the-town",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.607,
-      "seasonId": "s07-spring",
-      "tuneId": "sc-631757165"
-    },
-    {
-      "carId": "1970-dodge-coronet-super-bee",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s07-spring--horizon-life-the-trial--torque-of-the-town",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.607,
-      "seasonId": "s07-spring",
-      "tuneId": "sc-912549667"
-    },
-    {
       "carId": "2014-hsv-gen-f-gts",
       "category": "off-meta",
       "confidence": 0.85,
@@ -610,6 +455,68 @@
       "tuneId": "sc-638567489"
     },
     {
+      "carId": "1970-dodge-coronet-super-bee",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s07-spring--horizon-life-the-trial--torque-of-the-town",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.607,
+      "seasonId": "s07-spring",
+      "tuneId": "sc-912549667"
+    },
+    {
+      "carId": "2016-cadillac-ats-v",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s07-spring--horizon-life-the-trial--torque-of-the-town",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.554,
+      "seasonId": "s07-spring",
+      "tuneId": "nc-1c1a3a66e8"
+    },
+    {
+      "carId": "1970-dodge-coronet-super-bee",
+      "category": "purist",
+      "confidence": 0.8,
+      "eventId": "s07-spring--horizon-life-the-trial--torque-of-the-town",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tier",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        },
+        {
+          "key": "reason.purist"
+        }
+      ],
+      "score": 0.44,
+      "seasonId": "s07-spring",
+      "tuneId": "nc-580cc9f4cc"
+    },
+    {
       "carId": "2016-cadillac-ats-v",
       "category": "purist",
       "confidence": 0.8,
@@ -631,37 +538,6 @@
       "score": 0.505,
       "seasonId": "s07-spring",
       "tuneId": "nc-360f810ab2"
-    },
-    {
-      "carId": "2022-cadillac-ct4-v-blackwing",
-      "category": "purist",
-      "confidence": 0.95,
-      "eventId": "s07-spring--horizon-life-the-trial--torque-of-the-town",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tier",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        },
-        {
-          "key": "reason.laptime",
-          "params": {
-            "class": "A",
-            "rank": 9,
-            "track": "Shirakawa"
-          }
-        },
-        {
-          "key": "reason.purist"
-        }
-      ],
-      "score": 0.572,
-      "seasonId": "s07-spring",
-      "tuneId": "nc-902899600e"
     }
   ],
   "schemaVersion": 1

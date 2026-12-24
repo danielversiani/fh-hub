@@ -34,7 +34,7 @@
         "kind": "championship",
         "name": "Make it Rein",
         "requirement": "BMW - A Class",
-        "row": 22,
+        "row": 21,
         "season": "spring",
         "series": 8,
         "surfaceText": "Street",
@@ -44,7 +44,7 @@
         "kind": "trailblazer",
         "name": "Nachi Falls",
         "requirement": "Japan - B Class - 38 seconds",
-        "row": 28,
+        "row": 27,
         "season": "spring",
         "series": 8,
         "tab": "Series 8 Spring"
@@ -53,7 +53,7 @@
         "kind": "danger-sign",
         "name": "Alpine Heights",
         "requirement": "Japan - B Class - 656.2ft",
-        "row": 32,
+        "row": 31,
         "season": "spring",
         "series": 8,
         "tab": "Series 8 Spring"
@@ -62,86 +62,11 @@
         "kind": "drift-zone",
         "name": "Nukabira Turn",
         "requirement": "Japan - B Class - 55,000 points",
-        "row": 36,
+        "row": 35,
         "season": "spring",
         "series": 8,
         "surfaceText": "Dirt",
         "tab": "Series 8 Spring"
-      },
-      {
-        "kind": "weekly-challenge",
-        "name": "Rallying Challenge",
-        "requirement": "2011 Subaru WRX STI; Wreckage Skills; Dirt Racing; Danger Signs",
-        "row": 2,
-        "season": "winter",
-        "series": 8,
-        "tab": "Series 8 Winter"
-      },
-      {
-        "kind": "trial",
-        "name": "Mistle-toe to toe Racing",
-        "requirement": "Mitsubishi - B Class",
-        "row": 6,
-        "season": "winter",
-        "series": 8,
-        "surfaceText": "Road",
-        "tab": "Series 8 Winter"
-      },
-      {
-        "kind": "championship",
-        "name": "Up to Snow Good",
-        "requirement": "Total AWD - B Class",
-        "row": 14,
-        "season": "winter",
-        "series": 8,
-        "surfaceText": "CC",
-        "tab": "Series 8 Winter"
-      },
-      {
-        "kind": "championship",
-        "name": "Not So Silent Nights",
-        "requirement": "Retro Super Saloons - B Class",
-        "row": 20,
-        "season": "winter",
-        "series": 8,
-        "surfaceText": "Street",
-        "tab": "Series 8 Winter"
-      },
-      {
-        "kind": "time-attack",
-        "name": "Soni",
-        "requirement": "Super Hot Hatch - B Class - 01:05.000",
-        "row": 25,
-        "season": "winter",
-        "series": 8,
-        "tab": "Series 8 Winter"
-      },
-      {
-        "kind": "speed-trap",
-        "name": "Main Street",
-        "requirement": "Classic Muscle - C Class - 105.0 mph",
-        "row": 31,
-        "season": "winter",
-        "series": 8,
-        "tab": "Series 8 Winter"
-      },
-      {
-        "kind": "speed-zone",
-        "name": "Matsumi Curve",
-        "requirement": "Classic Muscle - C Class - 75.0 mph",
-        "row": 33,
-        "season": "winter",
-        "series": 8,
-        "tab": "Series 8 Winter"
-      },
-      {
-        "kind": "danger-sign",
-        "name": "Seaside Heights",
-        "requirement": "Classic Muscle - C Class - 394 ft",
-        "row": 35,
-        "season": "winter",
-        "series": 8,
-        "tab": "Series 8 Winter"
       },
       {
         "kind": "weekly-challenge",
@@ -855,6 +780,81 @@
         "season": "autumn",
         "series": 4,
         "tab": "Series 4 AutumnFall"
+      },
+      {
+        "kind": "weekly-challenge",
+        "name": "Rallying Challenge",
+        "requirement": "2011 Subaru WRX STI; Wreckage Skills; Dirt Racing; Danger Signs",
+        "row": 2,
+        "season": "winter",
+        "series": 8,
+        "tab": "Series 8 Winter"
+      },
+      {
+        "kind": "trial",
+        "name": "Mistle-toe to toe Racing",
+        "requirement": "Mitsubishi - B Class",
+        "row": 6,
+        "season": "winter",
+        "series": 8,
+        "surfaceText": "Road",
+        "tab": "Series 8 Winter"
+      },
+      {
+        "kind": "championship",
+        "name": "Up to Snow Good",
+        "requirement": "Total AWD - B Class",
+        "row": 14,
+        "season": "winter",
+        "series": 8,
+        "surfaceText": "CC",
+        "tab": "Series 8 Winter"
+      },
+      {
+        "kind": "championship",
+        "name": "Not So Silent Nights",
+        "requirement": "Retro Super Saloons - B Class",
+        "row": 20,
+        "season": "winter",
+        "series": 8,
+        "surfaceText": "Street",
+        "tab": "Series 8 Winter"
+      },
+      {
+        "kind": "time-attack",
+        "name": "Soni",
+        "requirement": "Super Hot Hatch - B Class - 01:05.000",
+        "row": 25,
+        "season": "winter",
+        "series": 8,
+        "tab": "Series 8 Winter"
+      },
+      {
+        "kind": "speed-trap",
+        "name": "Main Street",
+        "requirement": "Classic Muscle - C Class - 105.0 mph",
+        "row": 31,
+        "season": "winter",
+        "series": 8,
+        "tab": "Series 8 Winter"
+      },
+      {
+        "kind": "speed-zone",
+        "name": "Matsumi Curve",
+        "requirement": "Classic Muscle - C Class - 75.0 mph",
+        "row": 33,
+        "season": "winter",
+        "series": 8,
+        "tab": "Series 8 Winter"
+      },
+      {
+        "kind": "danger-sign",
+        "name": "Seaside Heights",
+        "requirement": "Classic Muscle - C Class - 394 ft",
+        "row": 35,
+        "season": "winter",
+        "series": 8,
+        "tab": "Series 8 Winter"
       },
       {
         "kind": "weekly-challenge",
@@ -2315,7 +2315,8 @@
         "car": {
           "make": "Toyota",
           "model": "Chaser 2.5 Tourer V",
-          "text": "Toyota Chaser 2.5 Tourer V"
+          "text": "1997 Toyota Chaser 2.5 Tourer V",
+          "year": 1997
         },
         "eventName": "Toying Around",
         "kind": "trial",
@@ -2466,30 +2467,13 @@
       {
         "car": {
           "make": "Toyota",
-          "model": "Land Cruiser",
-          "text": "2025 Toyota Land Cruiser",
-          "year": 2025
-        },
-        "eventName": "Yule Ready for This!",
-        "kind": "championship",
-        "row": 17,
-        "season": "spring",
-        "series": 8,
-        "shareCode": "761625671",
-        "tab": "Series 8 Spring",
-        "tuneName": "Dirt/CC Updated Strong",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Toyota",
           "model": "Tacoma TRD Pro",
           "text": "2019 Toyota Tacoma TRD Pro",
           "year": 2019
         },
         "eventName": "Yule Ready for This!",
         "kind": "championship",
-        "row": 18,
+        "row": 17,
         "season": "spring",
         "series": 8,
         "shareCode": "152108944",
@@ -2506,7 +2490,7 @@
         },
         "eventName": "Yule Ready for This!",
         "kind": "championship",
-        "row": 19,
+        "row": 18,
         "season": "spring",
         "series": 8,
         "shareCode": "878807582",
@@ -2523,7 +2507,7 @@
         },
         "eventName": "Yule Ready for This!",
         "kind": "championship",
-        "row": 20,
+        "row": 19,
         "season": "spring",
         "series": 8,
         "shareCode": "211206738",
@@ -2540,7 +2524,7 @@
         },
         "eventName": "Make it Rein",
         "kind": "championship",
-        "row": 22,
+        "row": 21,
         "season": "spring",
         "series": 8,
         "shareCode": "169577189",
@@ -2557,7 +2541,7 @@
         },
         "eventName": "Make it Rein",
         "kind": "championship",
-        "row": 23,
+        "row": 22,
         "season": "spring",
         "series": 8,
         "shareCode": "145349420",
@@ -2574,7 +2558,7 @@
         },
         "eventName": "Make it Rein",
         "kind": "championship",
-        "row": 24,
+        "row": 23,
         "season": "spring",
         "series": 8,
         "shareCode": "190574593",
@@ -2591,7 +2575,7 @@
         },
         "eventName": "Make it Rein",
         "kind": "championship",
-        "row": 25,
+        "row": 24,
         "season": "spring",
         "series": 8,
         "shareCode": "614514261",
@@ -2608,7 +2592,7 @@
         },
         "eventName": "Make it Rein",
         "kind": "championship",
-        "row": 26,
+        "row": 25,
         "season": "spring",
         "series": 8,
         "shareCode": "712003608",
@@ -2625,7 +2609,7 @@
         },
         "eventName": "Nachi Falls",
         "kind": "trailblazer",
-        "row": 28,
+        "row": 27,
         "season": "spring",
         "series": 8,
         "shareCode": "350753156",
@@ -2642,7 +2626,7 @@
         },
         "eventName": "Nachi Falls",
         "kind": "trailblazer",
-        "row": 29,
+        "row": 28,
         "season": "spring",
         "series": 8,
         "shareCode": "761625671",
@@ -2659,7 +2643,7 @@
         },
         "eventName": "Nachi Falls",
         "kind": "trailblazer",
-        "row": 30,
+        "row": 29,
         "season": "spring",
         "series": 8,
         "shareCode": "152108944",
@@ -2676,7 +2660,7 @@
         },
         "eventName": "Alpine Heights",
         "kind": "danger-sign",
-        "row": 32,
+        "row": 31,
         "season": "spring",
         "series": 8,
         "shareCode": "350753156",
@@ -2693,7 +2677,7 @@
         },
         "eventName": "Alpine Heights",
         "kind": "danger-sign",
-        "row": 33,
+        "row": 32,
         "season": "spring",
         "series": 8,
         "shareCode": "761625671",
@@ -2710,7 +2694,7 @@
         },
         "eventName": "Alpine Heights",
         "kind": "danger-sign",
-        "row": 34,
+        "row": 33,
         "season": "spring",
         "series": 8,
         "shareCode": "152108944",
@@ -2727,7 +2711,7 @@
         },
         "eventName": "Nukabira Turn",
         "kind": "drift-zone",
-        "row": 36,
+        "row": 35,
         "season": "spring",
         "series": 8,
         "shareCode": "110969579",
@@ -2744,455 +2728,13 @@
         },
         "eventName": "Nukabira Turn",
         "kind": "drift-zone",
-        "row": 37,
+        "row": 36,
         "season": "spring",
         "series": 8,
         "shareCode": "131499883",
         "tab": "Series 8 Spring",
         "tuneName": "AWD Dirt Drift",
         "tuner": "OxGRIDRUNR"
-      },
-      {
-        "car": {
-          "make": "Subaru",
-          "model": "WRX STI",
-          "text": "2011 Subaru WRX STI",
-          "year": 2011
-        },
-        "eventName": "Rallying Challenge",
-        "kind": "weekly-challenge",
-        "row": 2,
-        "season": "winter",
-        "series": 8,
-        "shareCode": "233865609",
-        "tab": "Series 8 Winter",
-        "tuneName": "A Dirt Rally Strong",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Subaru",
-          "model": "WRX STI",
-          "text": "2011 Subaru WRX STI",
-          "year": 2011
-        },
-        "eventName": "Rallying Challenge",
-        "kind": "weekly-challenge",
-        "row": 3,
-        "season": "winter",
-        "series": 8,
-        "shareCode": "707257392",
-        "tab": "Series 8 Winter",
-        "tuneName": "B Dirt Rally Power",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Subaru",
-          "model": "WRX STI",
-          "text": "2011 Subaru WRX STI",
-          "year": 2011
-        },
-        "eventName": "Rallying Challenge",
-        "kind": "weekly-challenge",
-        "row": 4,
-        "season": "winter",
-        "series": 8,
-        "shareCode": "173104792",
-        "tab": "Series 8 Winter",
-        "tuneName": "B Dirt Rally Grip",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Mitsubishi",
-          "model": "Eclipse GSX",
-          "text": "1995 Mitsubishi Eclipse GSX",
-          "year": 1995
-        },
-        "eventName": "Mistle-toe to toe Racing",
-        "kind": "trial",
-        "row": 6,
-        "season": "winter",
-        "series": 8,
-        "shareCode": "281732657",
-        "tab": "Series 8 Winter",
-        "tuneName": "Road Grip Full Aero",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Mitsubishi",
-          "model": "Lancer Evolution X GSR",
-          "text": "2008 Mitsubishi Lancer Evolution X GSR",
-          "year": 2008
-        },
-        "eventName": "Mistle-toe to toe Racing",
-        "kind": "trial",
-        "row": 7,
-        "season": "winter",
-        "series": 8,
-        "shareCode": "125863257",
-        "tab": "Series 8 Winter",
-        "tuneName": "Road Allround V8 Aero",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Mitsubishi",
-          "model": "GTO",
-          "text": "1997 Mitsubishi GTO",
-          "year": 1997
-        },
-        "eventName": "Mistle-toe to toe Racing",
-        "kind": "trial",
-        "row": 8,
-        "season": "winter",
-        "series": 8,
-        "shareCode": "113507310",
-        "tab": "Series 8 Winter",
-        "tuneName": "Road Stock Look",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Mitsubishi",
-          "model": "Eclipse GSX",
-          "text": "1995 Mitsubishi Eclipse GSX",
-          "year": 1995
-        },
-        "eventName": "Mistle-toe to toe Racing",
-        "kind": "trial",
-        "row": 9,
-        "season": "winter",
-        "series": 8,
-        "shareCode": "179375322",
-        "tab": "Series 8 Winter",
-        "tuneName": "Road Stock Look",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Mitsubishi",
-          "model": "Lancer Evolution III GSR",
-          "text": "1995 Mitsubishi Lancer Evolution III GSR",
-          "year": 1995
-        },
-        "eventName": "Mistle-toe to toe Racing",
-        "kind": "trial",
-        "row": 10,
-        "season": "winter",
-        "series": 8,
-        "shareCode": "987992504",
-        "tab": "Series 8 Winter",
-        "tuneName": "Road Purist",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Mitsubishi",
-          "model": "Lancer Evolution VI GSR TM Edition",
-          "text": "2001 Mitsubishi Lancer Evolution VI GSR TM Edition",
-          "year": 2001
-        },
-        "eventName": "Mistle-toe to toe Racing",
-        "kind": "trial",
-        "row": 11,
-        "season": "winter",
-        "series": 8,
-        "shareCode": "133240659",
-        "tab": "Series 8 Winter",
-        "tuneName": "Road Purist Easy",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Mitsubishi",
-          "model": "Starion ESI-R",
-          "text": "1988 Mitsubishi Starion ESI-R",
-          "year": 1988
-        },
-        "eventName": "Mistle-toe to toe Racing",
-        "kind": "trial",
-        "row": 12,
-        "season": "winter",
-        "series": 8,
-        "shareCode": "780047018",
-        "tab": "Series 8 Winter",
-        "tuneName": "Road/Street Purist",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Toyota",
-          "model": "4Runner TRD Pro",
-          "text": "2025 Toyota 4Runner TRD Pro",
-          "year": 2025
-        },
-        "eventName": "Up to Snow Good",
-        "kind": "championship",
-        "row": 14,
-        "season": "winter",
-        "series": 8,
-        "shareCode": "350753156",
-        "tab": "Series 8 Winter",
-        "tuneName": "Dirt/CC Strong",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Chevrolet",
-          "model": "K-10 Custom",
-          "text": "1972 Chevrolet K-10 Custom",
-          "year": 1972
-        },
-        "eventName": "Up to Snow Good",
-        "kind": "championship",
-        "row": 15,
-        "season": "winter",
-        "series": 8,
-        "shareCode": "118026798",
-        "tab": "Series 8 Winter",
-        "tuneName": "Dirt/CC Offmeta Strong",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Ford",
-          "model": "Super Duty F-450 DRW PLATINUM",
-          "text": "2020 Ford Super Duty F-450 DRW PLATINUM",
-          "year": 2020
-        },
-        "eventName": "Up to Snow Good",
-        "kind": "championship",
-        "row": 16,
-        "season": "winter",
-        "series": 8,
-        "shareCode": "260362006",
-        "tab": "Series 8 Winter",
-        "tuneName": "B Dirt/CC Meta Stock Look",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Land Rover",
-          "model": "Range Rover Sport SVR",
-          "text": "2015 Land Rover Range Rover Sport SVR",
-          "year": 2015
-        },
-        "eventName": "Up to Snow Good",
-        "kind": "championship",
-        "row": 17,
-        "season": "winter",
-        "series": 8,
-        "shareCode": "108179073",
-        "tab": "Series 8 Winter",
-        "tuneName": "B Dirt/CC Stock Look",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Nissan",
-          "model": "Stagea RS Four V",
-          "text": "1997 Nissan Stagea RS Four V",
-          "year": 1997
-        },
-        "eventName": "Not So Silent Nights",
-        "kind": "championship",
-        "row": 20,
-        "season": "winter",
-        "series": 8,
-        "shareCode": "291181672",
-        "tab": "Series 8 Winter",
-        "tuneName": "Road/Street Strong Widebody",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Audi",
-          "model": "RS 6",
-          "text": "2003 Audi RS 6",
-          "year": 2003
-        },
-        "eventName": "Not So Silent Nights",
-        "kind": "championship",
-        "row": 21,
-        "season": "winter",
-        "series": 8,
-        "shareCode": "844014269",
-        "tab": "Series 8 Winter",
-        "tuneName": "Road/Street Easy",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Mercedes-Benz",
-          "model": "190 E 2.5-16 Evolution II",
-          "text": "1990 Mercedes-Benz 190 E 2.5-16 Evolution II",
-          "year": 1990
-        },
-        "eventName": "Not So Silent Nights",
-        "kind": "championship",
-        "row": 22,
-        "season": "winter",
-        "series": 8,
-        "shareCode": "110088003",
-        "tab": "Series 8 Winter",
-        "tuneName": "Road AWD Strong",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "BMW",
-          "model": "M3",
-          "text": "2005 BMW M3",
-          "year": 2005
-        },
-        "eventName": "Not So Silent Nights",
-        "kind": "championship",
-        "row": 23,
-        "season": "winter",
-        "series": 8,
-        "shareCode": "140637520",
-        "tab": "Series 8 Winter",
-        "tuneName": "Road Purist",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Volkswagen",
-          "model": "Golf R",
-          "text": "2021 Volkswagen Golf R",
-          "year": 2021
-        },
-        "eventName": "Soni",
-        "kind": "time-attack",
-        "row": 25,
-        "season": "winter",
-        "series": 8,
-        "shareCode": "142473194",
-        "tab": "Series 8 Winter",
-        "tuneName": "Road Grip Varis Kit",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Ford",
-          "model": "Focus RS",
-          "text": "2009 Ford Focus RS",
-          "year": 2009
-        },
-        "eventName": "Soni",
-        "kind": "time-attack",
-        "row": 26,
-        "season": "winter",
-        "series": 8,
-        "shareCode": "192987031",
-        "tab": "Series 8 Winter",
-        "tuneName": "Road/Street AWD Stock Look",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Mercedes-Benz",
-          "model": "A 45 AMG",
-          "text": "2013 Mercedes-Benz A 45 AMG",
-          "year": 2013
-        },
-        "eventName": "Soni",
-        "kind": "time-attack",
-        "row": 27,
-        "season": "winter",
-        "series": 8,
-        "shareCode": "753144711",
-        "tab": "Series 8 Winter",
-        "tuneName": "Road Stock Look Strong",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "MINI",
-          "model": "John Cooper Works GP",
-          "text": "2021 MINI John Cooper Works GP",
-          "year": 2021
-        },
-        "eventName": "Soni",
-        "kind": "time-attack",
-        "row": 28,
-        "season": "winter",
-        "series": 8,
-        "shareCode": "125577773",
-        "tab": "Series 8 Winter",
-        "tuneName": "Road AWD Easy",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Renault",
-          "model": "Megane RS 250",
-          "text": "2010 Renault Megane RS 250",
-          "year": 2010
-        },
-        "eventName": "Soni",
-        "kind": "time-attack",
-        "row": 29,
-        "season": "winter",
-        "series": 8,
-        "shareCode": "513299854",
-        "tab": "Series 8 Winter",
-        "tuneName": "Road Grip Strong",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Dodge",
-          "model": "Coronet Super Bee",
-          "text": "1970 Dodge Coronet Super Bee",
-          "year": 1970
-        },
-        "eventName": "Main Street",
-        "kind": "speed-trap",
-        "row": 31,
-        "season": "winter",
-        "series": 8,
-        "shareCode": "194600604",
-        "tab": "Series 8 Winter",
-        "tuneName": "Road/Street Strong",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Dodge",
-          "model": "Coronet Super Bee",
-          "text": "1970 Dodge Coronet Super Bee",
-          "year": 1970
-        },
-        "eventName": "Matsumi Curve",
-        "kind": "speed-zone",
-        "row": 33,
-        "season": "winter",
-        "series": 8,
-        "shareCode": "194600604",
-        "tab": "Series 8 Winter",
-        "tuneName": "Road/Street Strong",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Dodge",
-          "model": "Coronet Super Bee",
-          "text": "1970 Dodge Coronet Super Bee",
-          "year": 1970
-        },
-        "eventName": "Seaside Heights",
-        "kind": "danger-sign",
-        "row": 35,
-        "season": "winter",
-        "series": 8,
-        "shareCode": "194600604",
-        "tab": "Series 8 Winter",
-        "tuneName": "Road/Street Strong",
-        "tuner": "LogikJ"
       },
       {
         "car": {
@@ -8784,6 +8326,448 @@
         "shareCode": "589364723",
         "tab": "Series 4 AutumnFall",
         "tuneName": "C Rivals/Stunts Grip",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Subaru",
+          "model": "WRX STI",
+          "text": "2011 Subaru WRX STI",
+          "year": 2011
+        },
+        "eventName": "Rallying Challenge",
+        "kind": "weekly-challenge",
+        "row": 2,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "233865609",
+        "tab": "Series 8 Winter",
+        "tuneName": "A Dirt Rally Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Subaru",
+          "model": "WRX STI",
+          "text": "2011 Subaru WRX STI",
+          "year": 2011
+        },
+        "eventName": "Rallying Challenge",
+        "kind": "weekly-challenge",
+        "row": 3,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "707257392",
+        "tab": "Series 8 Winter",
+        "tuneName": "B Dirt Rally Power",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Subaru",
+          "model": "WRX STI",
+          "text": "2011 Subaru WRX STI",
+          "year": 2011
+        },
+        "eventName": "Rallying Challenge",
+        "kind": "weekly-challenge",
+        "row": 4,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "173104792",
+        "tab": "Series 8 Winter",
+        "tuneName": "B Dirt Rally Grip",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Mitsubishi",
+          "model": "Eclipse GSX",
+          "text": "1995 Mitsubishi Eclipse GSX",
+          "year": 1995
+        },
+        "eventName": "Mistle-toe to toe Racing",
+        "kind": "trial",
+        "row": 6,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "281732657",
+        "tab": "Series 8 Winter",
+        "tuneName": "Road Grip Full Aero",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Mitsubishi",
+          "model": "Lancer Evolution X GSR",
+          "text": "2008 Mitsubishi Lancer Evolution X GSR",
+          "year": 2008
+        },
+        "eventName": "Mistle-toe to toe Racing",
+        "kind": "trial",
+        "row": 7,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "125863257",
+        "tab": "Series 8 Winter",
+        "tuneName": "Road Allround V8 Aero",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Mitsubishi",
+          "model": "GTO",
+          "text": "1997 Mitsubishi GTO",
+          "year": 1997
+        },
+        "eventName": "Mistle-toe to toe Racing",
+        "kind": "trial",
+        "row": 8,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "113507310",
+        "tab": "Series 8 Winter",
+        "tuneName": "Road Stock Look",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Mitsubishi",
+          "model": "Eclipse GSX",
+          "text": "1995 Mitsubishi Eclipse GSX",
+          "year": 1995
+        },
+        "eventName": "Mistle-toe to toe Racing",
+        "kind": "trial",
+        "row": 9,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "179375322",
+        "tab": "Series 8 Winter",
+        "tuneName": "Road Stock Look",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Mitsubishi",
+          "model": "Lancer Evolution III GSR",
+          "text": "1995 Mitsubishi Lancer Evolution III GSR",
+          "year": 1995
+        },
+        "eventName": "Mistle-toe to toe Racing",
+        "kind": "trial",
+        "row": 10,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "987992504",
+        "tab": "Series 8 Winter",
+        "tuneName": "Road Purist",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Mitsubishi",
+          "model": "Lancer Evolution VI GSR TM Edition",
+          "text": "2001 Mitsubishi Lancer Evolution VI GSR TM Edition",
+          "year": 2001
+        },
+        "eventName": "Mistle-toe to toe Racing",
+        "kind": "trial",
+        "row": 11,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "133240659",
+        "tab": "Series 8 Winter",
+        "tuneName": "Road Purist Easy",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Mitsubishi",
+          "model": "Starion ESI-R",
+          "text": "1988 Mitsubishi Starion ESI-R",
+          "year": 1988
+        },
+        "eventName": "Mistle-toe to toe Racing",
+        "kind": "trial",
+        "row": 12,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "780047018",
+        "tab": "Series 8 Winter",
+        "tuneName": "Road/Street Purist",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Toyota",
+          "model": "4Runner TRD Pro",
+          "text": "2025 Toyota 4Runner TRD Pro",
+          "year": 2025
+        },
+        "eventName": "Up to Snow Good",
+        "kind": "championship",
+        "row": 14,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "350753156",
+        "tab": "Series 8 Winter",
+        "tuneName": "Dirt/CC Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Chevrolet",
+          "model": "K-10 Custom",
+          "text": "1972 Chevrolet K-10 Custom",
+          "year": 1972
+        },
+        "eventName": "Up to Snow Good",
+        "kind": "championship",
+        "row": 15,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "118026798",
+        "tab": "Series 8 Winter",
+        "tuneName": "Dirt/CC Offmeta Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Ford",
+          "model": "Super Duty F-450 DRW PLATINUM",
+          "text": "2020 Ford Super Duty F-450 DRW PLATINUM",
+          "year": 2020
+        },
+        "eventName": "Up to Snow Good",
+        "kind": "championship",
+        "row": 16,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "260362006",
+        "tab": "Series 8 Winter",
+        "tuneName": "B Dirt/CC Meta Stock Look",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Land Rover",
+          "model": "Range Rover Sport SVR",
+          "text": "2015 Land Rover Range Rover Sport SVR",
+          "year": 2015
+        },
+        "eventName": "Up to Snow Good",
+        "kind": "championship",
+        "row": 17,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "108179073",
+        "tab": "Series 8 Winter",
+        "tuneName": "B Dirt/CC Stock Look",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Nissan",
+          "model": "Stagea RS Four V",
+          "text": "1997 Nissan Stagea RS Four V",
+          "year": 1997
+        },
+        "eventName": "Not So Silent Nights",
+        "kind": "championship",
+        "row": 20,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "291181672",
+        "tab": "Series 8 Winter",
+        "tuneName": "Road/Street Strong Widebody",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Audi",
+          "model": "RS 6",
+          "text": "2003 Audi RS 6",
+          "year": 2003
+        },
+        "eventName": "Not So Silent Nights",
+        "kind": "championship",
+        "row": 21,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "844014269",
+        "tab": "Series 8 Winter",
+        "tuneName": "Road/Street Easy",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Mercedes-Benz",
+          "model": "190 E 2.5-16 Evolution II",
+          "text": "1990 Mercedes-Benz 190 E 2.5-16 Evolution II",
+          "year": 1990
+        },
+        "eventName": "Not So Silent Nights",
+        "kind": "championship",
+        "row": 22,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "110088003",
+        "tab": "Series 8 Winter",
+        "tuneName": "Road AWD Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "BMW",
+          "model": "M3",
+          "text": "2005 BMW M3",
+          "year": 2005
+        },
+        "eventName": "Not So Silent Nights",
+        "kind": "championship",
+        "row": 23,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "140637520",
+        "tab": "Series 8 Winter",
+        "tuneName": "Road Purist",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Volkswagen",
+          "model": "Golf R",
+          "text": "2021 Volkswagen Golf R",
+          "year": 2021
+        },
+        "eventName": "Soni",
+        "kind": "time-attack",
+        "row": 25,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "142473194",
+        "tab": "Series 8 Winter",
+        "tuneName": "Road Grip Varis Kit",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Ford",
+          "model": "Focus RS",
+          "text": "2009 Ford Focus RS",
+          "year": 2009
+        },
+        "eventName": "Soni",
+        "kind": "time-attack",
+        "row": 26,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "192987031",
+        "tab": "Series 8 Winter",
+        "tuneName": "Road/Street AWD Stock Look",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Mercedes-Benz",
+          "model": "A 45 AMG",
+          "text": "2013 Mercedes-Benz A 45 AMG",
+          "year": 2013
+        },
+        "eventName": "Soni",
+        "kind": "time-attack",
+        "row": 27,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "753144711",
+        "tab": "Series 8 Winter",
+        "tuneName": "Road Stock Look Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "MINI",
+          "model": "John Cooper Works GP",
+          "text": "2021 MINI John Cooper Works GP",
+          "year": 2021
+        },
+        "eventName": "Soni",
+        "kind": "time-attack",
+        "row": 28,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "125577773",
+        "tab": "Series 8 Winter",
+        "tuneName": "Road AWD Easy",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Renault",
+          "model": "Megane RS 250",
+          "text": "2010 Renault Megane RS 250",
+          "year": 2010
+        },
+        "eventName": "Soni",
+        "kind": "time-attack",
+        "row": 29,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "513299854",
+        "tab": "Series 8 Winter",
+        "tuneName": "Road Grip Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Dodge",
+          "model": "Coronet Super Bee",
+          "text": "1970 Dodge Coronet Super Bee",
+          "year": 1970
+        },
+        "eventName": "Main Street",
+        "kind": "speed-trap",
+        "row": 31,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "194600604",
+        "tab": "Series 8 Winter",
+        "tuneName": "Road/Street Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Dodge",
+          "model": "Coronet Super Bee",
+          "text": "1970 Dodge Coronet Super Bee",
+          "year": 1970
+        },
+        "eventName": "Matsumi Curve",
+        "kind": "speed-zone",
+        "row": 33,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "194600604",
+        "tab": "Series 8 Winter",
+        "tuneName": "Road/Street Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Dodge",
+          "model": "Coronet Super Bee",
+          "text": "1970 Dodge Coronet Super Bee",
+          "year": 1970
+        },
+        "eventName": "Seaside Heights",
+        "kind": "danger-sign",
+        "row": 35,
+        "season": "winter",
+        "series": 8,
+        "shareCode": "194600604",
+        "tab": "Series 8 Winter",
+        "tuneName": "Road/Street Strong",
         "tuner": "LogikJ"
       },
       {
@@ -18497,15 +18481,16 @@
               "car": {
                 "make": "Toyota",
                 "model": "Chaser 2.5 Tourer V",
-                "text": "Toyota Chaser 2.5 Tourer V"
+                "text": "1997 Toyota Chaser 2.5 Tourer V",
+                "year": 1997
               },
               "cells": [
                 "",
                 "",
-                "",
+                "1997",
                 "Toyota",
                 "Chaser 2.5 Tourer V",
-                "",
+                "Retro Super Saloons",
                 "B",
                 "AWD",
                 "4.8L V10",
@@ -18756,35 +18741,6 @@
             {
               "car": {
                 "make": "Toyota",
-                "model": "Land Cruiser",
-                "text": "2025 Toyota Land Cruiser",
-                "year": 2025
-              },
-              "cells": [
-                "",
-                "",
-                "2025",
-                "Toyota",
-                "Land Cruiser",
-                "Sports Utility Heroes",
-                "B",
-                "AWD",
-                "4.8L V10",
-                "Stock Rims + Rear Rim Profile + Bigger Rims",
-                "Offroad",
-                "Offroad",
-                "Online, Seasonal SUVS - Strong overall, almost offmeta pace. Lots of accel",
-                "LogikJ",
-                "Dirt/CC Updated Strong",
-                "24 Dec 26",
-                "761 625 671",
-                ""
-              ],
-              "row": 17
-            },
-            {
-              "car": {
-                "make": "Toyota",
                 "model": "Tacoma TRD Pro",
                 "text": "2019 Toyota Tacoma TRD Pro",
                 "year": 2019
@@ -18809,7 +18765,7 @@
                 "152 108 944",
                 ""
               ],
-              "row": 18
+              "row": 17
             },
             {
               "car": {
@@ -18838,7 +18794,7 @@
                 "878 807 582",
                 ""
               ],
-              "row": 19
+              "row": 18
             },
             {
               "car": {
@@ -18867,7 +18823,7 @@
                 "211 206 738",
                 ""
               ],
-              "row": 20
+              "row": 19
             },
             {
               "car": {
@@ -18878,7 +18834,7 @@
               },
               "cells": [
                 "Seasonal Championship (Street) - Make it Rein\nReward: 2019 Porsche 911 Carrera S",
-                "BMW - A Class",
+                "BMW - A Class\n\nNorikura Descent\nHokubu Ascent\nOkishinaimura Run",
                 "2015",
                 "BMW",
                 "i8",
@@ -18896,7 +18852,7 @@
                 "169 577 189",
                 ""
               ],
-              "row": 22
+              "row": 21
             },
             {
               "car": {
@@ -18925,7 +18881,7 @@
                 "145 349 420",
                 ""
               ],
-              "row": 23
+              "row": 22
             },
             {
               "car": {
@@ -18954,7 +18910,7 @@
                 "190 574 593",
                 ""
               ],
-              "row": 24
+              "row": 23
             },
             {
               "car": {
@@ -18983,7 +18939,7 @@
                 "614 514 261",
                 ""
               ],
-              "row": 25
+              "row": 24
             },
             {
               "car": {
@@ -19012,7 +18968,7 @@
                 "712 003 608",
                 ""
               ],
-              "row": 26
+              "row": 25
             },
             {
               "car": {
@@ -19041,7 +18997,7 @@
                 "350 753 156",
                 ""
               ],
-              "row": 28
+              "row": 27
             },
             {
               "car": {
@@ -19070,7 +19026,7 @@
                 "761 625 671",
                 ""
               ],
-              "row": 29
+              "row": 28
             },
             {
               "car": {
@@ -19099,7 +19055,7 @@
                 "152 108 944",
                 ""
               ],
-              "row": 30
+              "row": 29
             },
             {
               "car": {
@@ -19128,7 +19084,7 @@
                 "350 753 156",
                 ""
               ],
-              "row": 32
+              "row": 31
             },
             {
               "car": {
@@ -19157,7 +19113,7 @@
                 "761 625 671",
                 ""
               ],
-              "row": 33
+              "row": 32
             },
             {
               "car": {
@@ -19186,7 +19142,7 @@
                 "152 108 944",
                 ""
               ],
-              "row": 34
+              "row": 33
             },
             {
               "car": {
@@ -19215,7 +19171,7 @@
                 "110 969 579",
                 ""
               ],
-              "row": 36
+              "row": 35
             },
             {
               "car": {
@@ -19244,30 +19200,7 @@
                 "131 499 883",
                 ""
               ],
-              "row": 37
-            },
-            {
-              "cells": [
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "OxGRIDRUNR",
-                "",
-                "",
-                "",
-                ""
-              ],
-              "row": 38
+              "row": 36
             },
             {
               "car": {
@@ -19296,7 +19229,7 @@
                 "120 399 519",
                 ""
               ],
-              "row": 40
+              "row": 38
             },
             {
               "car": {
@@ -19325,819 +19258,7 @@
                 "538 188 915",
                 ""
               ],
-              "row": 41
-            }
-          ],
-          "tunerColumns": [
-            13
-          ]
-        },
-        {
-          "blockColumns": [
-            0,
-            1
-          ],
-          "carColumn": 4,
-          "columns": [
-            "Event",
-            "Restrictions / Car Type",
-            "Year",
-            "Make",
-            "Model",
-            "Car Type",
-            "Class",
-            "Drivetrain",
-            "Engine",
-            "Build",
-            "Tires",
-            "Road Surface",
-            "Notes",
-            "Tuner",
-            "Tune Name",
-            "Tune Date",
-            "Share Code",
-            "Result"
-          ],
-          "id": "series-8-winter",
-          "name": "Series 8 Winter",
-          "rowPerTune": true,
-          "rows": [
-            {
-              "car": {
-                "make": "Subaru",
-                "model": "WRX STI",
-                "text": "2011 Subaru WRX STI",
-                "year": 2011
-              },
-              "cells": [
-                "Weekly Challenge: Rallying Challenge\nReward: 25k credits",
-                "2011 Subaru WRX STI\n\nWreckage Skills\nDirt Racing\nDanger Signs",
-                "2011",
-                "Subaru",
-                "WRX STI (GJ)",
-                "Modern Rally, High Performance Dailies",
-                "A",
-                "AWD",
-                "4.0L F6",
-                "Stock Look",
-                "Offroad",
-                "Offroad",
-                "Online, Seasonal Weekly - Strong allround, lots of accel and top end",
-                "LogikJ",
-                "A Dirt Rally Strong",
-                "15 Dec 26",
-                "233 865 609",
-                ""
-              ],
-              "row": 2
-            },
-            {
-              "car": {
-                "make": "Subaru",
-                "model": "WRX STI",
-                "text": "2011 Subaru WRX STI",
-                "year": 2011
-              },
-              "cells": [
-                "",
-                "",
-                "2011",
-                "Subaru",
-                "WRX STI (GJ)",
-                "Modern Rally, High Performance Dailies",
-                "B",
-                "AWD",
-                "2.4L F4",
-                "Stock Look",
-                "Offroad",
-                "Offroad",
-                "Online, Seasonal - Strong allround, 10speed gearbox",
-                "LogikJ",
-                "B Dirt Rally Power",
-                "",
-                "707 257 392",
-                ""
-              ],
-              "row": 3
-            },
-            {
-              "car": {
-                "make": "Subaru",
-                "model": "WRX STI",
-                "text": "2011 Subaru WRX STI",
-                "year": 2011
-              },
-              "cells": [
-                "",
-                "",
-                "2011",
-                "Subaru",
-                "WRX STI (GJ)",
-                "Modern Rally, High Performance Dailies",
-                "B",
-                "AWD",
-                "2.4L F4",
-                "Stock Look",
-                "Offroad",
-                "Offroad",
-                "Online, Seasonal - Slower than power version on most stuff but nicer to drive",
-                "LogikJ",
-                "B Dirt Rally Grip",
-                "7 Oct 26",
-                "173 104 792",
-                ""
-              ],
-              "row": 4
-            },
-            {
-              "car": {
-                "make": "Mitsubishi",
-                "model": "Eclipse GSX",
-                "text": "1995 Mitsubishi Eclipse GSX",
-                "year": 1995
-              },
-              "cells": [
-                "The Trial (Road) - Mistle-toe to toe Racing\nReward: 2019 Zenvo TSR-S",
-                "Mitsubishi - B Class\n\nShirakawa Circuit\nShimanoyama Circuit\nNarai-Juku Circuit",
-                "1995",
-                "Mitsubishi",
-                "Eclipse GSX",
-                "Retro Sports Cars",
-                "B",
-                "AWD",
-                "2.0L I4 T",
-                "Full Aero Momo Rims",
-                "Street",
-                "Road",
-                "Online, Seasonal Trial - Decent on circuits, easy to use",
-                "LogikJ",
-                "Road Grip Full Aero",
-                "Dec 17 2026",
-                "281 732 657",
-                ""
-              ],
-              "row": 6
-            },
-            {
-              "car": {
-                "make": "Mitsubishi",
-                "model": "Lancer Evolution X GSR",
-                "text": "2008 Mitsubishi Lancer Evolution X GSR",
-                "year": 2008
-              },
-              "cells": [
-                "",
-                "",
-                "2008",
-                "Mitsubishi",
-                "Lancer Evolution X GSR",
-                "Modern Rally",
-                "B",
-                "AWD",
-                "6.2L V8",
-                "Full Aero Stock Rims",
-                "Stock",
-                "Road",
-                "Online, Seasonal Trial/Japan - Faster now with centri upgrade, usable",
-                "LogikJ",
-                "Road Allround V8 Aero",
-                "3 Dec 26",
-                "125 863 257",
-                ""
-              ],
-              "row": 7
-            },
-            {
-              "car": {
-                "make": "Mitsubishi",
-                "model": "GTO",
-                "text": "1997 Mitsubishi GTO",
-                "year": 1997
-              },
-              "cells": [
-                "",
-                "",
-                "1997",
-                "Mitsubishi",
-                "GTO",
-                "Retro Sports Cars",
-                "B",
-                "AWD",
-                "2.0L I4 T",
-                "Stock Look",
-                "Stock",
-                "Road",
-                "Online, Seasoonal Trial - Decent allround, about same pace as Eclipse",
-                "LogikJ",
-                "Road Stock Look",
-                "Dec 17 2026",
-                "113 507 310",
-                ""
-              ],
-              "row": 8
-            },
-            {
-              "car": {
-                "make": "Mitsubishi",
-                "model": "Eclipse GSX",
-                "text": "1995 Mitsubishi Eclipse GSX",
-                "year": 1995
-              },
-              "cells": [
-                "",
-                "",
-                "1995",
-                "Mitsubishi",
-                "Eclipse GSX",
-                "Retro Sports Cars",
-                "B",
-                "AWD",
-                "2.0L I4 T",
-                "Stock Look",
-                "Street",
-                "Road",
-                "Online, Seasonal Trial - Quite strong, crazy top end has no drag",
-                "LogikJ",
-                "Road Stock Look",
-                "2 Jun 26",
-                "179 375 322",
-                ""
-              ],
-              "row": 9
-            },
-            {
-              "car": {
-                "make": "Mitsubishi",
-                "model": "Lancer Evolution III GSR",
-                "text": "1995 Mitsubishi Lancer Evolution III GSR",
-                "year": 1995
-              },
-              "cells": [
-                "",
-                "",
-                "1995",
-                "Mitsubishi",
-                "Lancer Evolution III GSR",
-                "Retro Rally",
-                "B",
-                "AWD",
-                "Stock",
-                "Purist",
-                "Stock",
-                "Road",
-                "Online, Seasonal Trial/Japan - Fairly strong allround purist, strongest evo in B class (M/C)",
-                "LogikJ",
-                "Road Purist",
-                "Nov 11 2026",
-                "987 992 504",
-                ""
-              ],
-              "row": 10
-            },
-            {
-              "car": {
-                "make": "Mitsubishi",
-                "model": "Lancer Evolution VI GSR TM Edition",
-                "text": "2001 Mitsubishi Lancer Evolution VI GSR TM Edition",
-                "year": 2001
-              },
-              "cells": [
-                "",
-                "",
-                "2001",
-                "Mitsubishi",
-                "Lancer Evolution VI GSR TM Edition",
-                "Retro Rally",
-                "B",
-                "AWD",
-                "Stock",
-                "Purist",
-                "Stock",
-                "Road",
-                "Online, Seasonal Trial/Japan - Average pace, nice to drive and easy. (M/C)",
-                "LogikJ",
-                "Road Purist Easy",
-                "Nov 11 2026",
-                "133 240 659",
-                ""
-              ],
-              "row": 11
-            },
-            {
-              "car": {
-                "make": "Mitsubishi",
-                "model": "Starion ESI-R",
-                "text": "1988 Mitsubishi Starion ESI-R",
-                "year": 1988
-              },
-              "cells": [
-                "",
-                "",
-                "1988",
-                "Mitsubishi",
-                "Starion ESI-R",
-                "Retro Sports Cars",
-                "B",
-                "RWD",
-                "Stock",
-                "Purist",
-                "Stock",
-                "Road",
-                "Online, Seasonal Retro Sports - Easy to drive purist, not that fast overall",
-                "LogikJ",
-                "Road/Street Purist",
-                "6 Sep 26",
-                "780 047 018",
-                ""
-              ],
-              "row": 12
-            },
-            {
-              "car": {
-                "make": "Toyota",
-                "model": "4Runner TRD Pro",
-                "text": "2025 Toyota 4Runner TRD Pro",
-                "year": 2025
-              },
-              "cells": [
-                "Seasonal Championship (CC) - Up to Snow Good\nReward: 2017 Ford GT",
-                "Total AWD - B Class",
-                "2025",
-                "Toyota",
-                "4Runner TRD Pro (2025)",
-                "Pickups & 4x4's",
-                "B",
-                "AWD",
-                "4.8L V10",
-                "Stock Look + Rear Rim Profile",
-                "Offroad",
-                "Offroad",
-                "Online, Seasonal, Rivals - Offmeta place on some cc tracks, strong",
-                "LogikJ",
-                "Dirt/CC Strong",
-                "17 Dec 26",
-                "350 753 156",
-                ""
-              ],
-              "row": 14
-            },
-            {
-              "car": {
-                "make": "Chevrolet",
-                "model": "K-10 Custom",
-                "text": "1972 Chevrolet K-10 Custom",
-                "year": 1972
-              },
-              "cells": [
-                "",
-                "",
-                "1972",
-                "Chevrolet",
-                "K-10 Custom",
-                "Pickups & 4x4's",
-                "B",
-                "AWD",
-                "8.4L V10",
-                "Biggest Rims + Rear Rim Profile",
-                "Offroad",
-                "Offroad",
-                "Online, Rivals, Seasonal - Very strong offmeta for CC rivals",
-                "LogikJ",
-                "Dirt/CC Offmeta Strong",
-                "6 Aug 26",
-                "118 026 798",
-                ""
-              ],
-              "row": 15
-            },
-            {
-              "car": {
-                "make": "Ford",
-                "model": "Super Duty F-450 DRW PLATINUM",
-                "text": "2020 Ford Super Duty F-450 DRW PLATINUM",
-                "year": 2020
-              },
-              "cells": [
-                "",
-                "",
-                "2020",
-                "Ford",
-                "Super Duty F-450 DRW PLATINUM",
-                "Pickups & 4x4's, Heavy Hitter",
-                "B",
-                "AWD",
-                "8.4L V10",
-                "Stock Look",
-                "Offroad",
-                "Offroad",
-                "Online, Rivals Meta - Very strong on circuits, has Oka CC wr currently",
-                "LogikJ",
-                "B Dirt/CC Meta Stock Look",
-                "29 Jun 26",
-                "260 362 006",
-                ""
-              ],
-              "row": 16
-            },
-            {
-              "car": {
-                "make": "Land Rover",
-                "model": "Range Rover Sport SVR",
-                "text": "2015 Land Rover Range Rover Sport SVR",
-                "year": 2015
-              },
-              "cells": [
-                "",
-                "",
-                "2015",
-                "Land Rover",
-                "Range Rover Sport SVR",
-                "Sports Utility Heroes, Heavy Hitter, High Performance Dailies",
-                "B",
-                "AWD",
-                "5.2L V10",
-                "Stock Look + Rear Rim Profile",
-                "Offroad",
-                "Offroad",
-                "Online, Seasonal - Decently Strong with V10 swap",
-                "LogikJ",
-                "B Dirt/CC Stock Look",
-                "2 Jul 26",
-                "108 179 073",
-                ""
-              ],
-              "row": 17
-            },
-            {
-              "cells": [
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "LogikJ",
-                "",
-                "",
-                "260 728 282",
-                ""
-              ],
-              "row": 18
-            },
-            {
-              "car": {
-                "make": "Nissan",
-                "model": "Stagea RS Four V",
-                "text": "1997 Nissan Stagea RS Four V",
-                "year": 1997
-              },
-              "cells": [
-                "Seasonal Championship (Street) - Not So Silent Nights\nReward: 1968 Alfa Romeo 33 Stradale",
-                "Retro Super Saloons - B Class",
-                "1997",
-                "Nissan",
-                "Stagea RS Four V",
-                "Retro Super Saloons",
-                "B",
-                "AWD",
-                "4.0L V8",
-                "AWD Full Aero Widebody Momo Rims",
-                "Stock",
-                "Road",
-                "Online, Seasonal Retro Super Saloons - Strong awd pace, lots of accel",
-                "LogikJ",
-                "Road/Street Strong Widebody",
-                "16 Dec 26",
-                "291 181 672",
-                ""
-              ],
-              "row": 20
-            },
-            {
-              "car": {
-                "make": "Audi",
-                "model": "RS 6",
-                "text": "2003 Audi RS 6",
-                "year": 2003
-              },
-              "cells": [
-                "",
-                "",
-                "2003",
-                "Audi",
-                "RS 6 (Typ 4B)",
-                "Retro Super Saloons, High Performance Dailies",
-                "B",
-                "AWD",
-                "4.2L V8",
-                "Stock Look",
-                "Stock",
-                "Road",
-                "Online, Seasonal Retro Super Saloons - Decent allround, strong top end. Easy to use",
-                "LogikJ",
-                "Road/Street Easy",
-                "15 Dec 26",
-                "844 014 269",
-                ""
-              ],
-              "row": 21
-            },
-            {
-              "car": {
-                "make": "Mercedes-Benz",
-                "model": "190 E 2.5-16 Evolution II",
-                "text": "1990 Mercedes-Benz 190 E 2.5-16 Evolution II",
-                "year": 1990
-              },
-              "cells": [
-                "",
-                "",
-                "1990",
-                "Mercedes-Benz",
-                "190 E 2.5-16 Evolution II",
-                "Retro Super Saloons",
-                "B",
-                "AWD",
-                "3.2L I6",
-                "AWD Stock Look",
-                "Street",
-                "Road",
-                "Online, Seasonal Retro Super Saloons - Strong allaround AWD, easy to use",
-                "LogikJ",
-                "Road AWD Strong",
-                "16 Dec 26",
-                "110 088 003",
-                ""
-              ],
-              "row": 22
-            },
-            {
-              "car": {
-                "make": "BMW",
-                "model": "M3",
-                "text": "2005 BMW M3",
-                "year": 2005
-              },
-              "cells": [
-                "",
-                "",
-                "2005",
-                "BMW",
-                "M3 (E46)",
-                "Retro Super Saloons, High Performance Dailies",
-                "B",
-                "RWD",
-                "Stock",
-                "Purist",
-                "Stock",
-                "Road",
-                "Online, Seasonal Retro Super Saloon - Easy to use purist, good top end",
-                "LogikJ",
-                "Road Purist",
-                "16 Dec 26",
-                "140 637 520",
-                ""
-              ],
-              "row": 23
-            },
-            {
-              "car": {
-                "make": "Volkswagen",
-                "model": "Golf R",
-                "text": "2021 Volkswagen Golf R",
-                "year": 2021
-              },
-              "cells": [
-                "Time Attack - Soni\nReward: Wheelspin\n\nTime Attack - Yukimi\nReward: Wheelspin",
-                "Super Hot Hatch - B Class\n\n01:05.000\n\n01:10.000",
-                "2021",
-                "Volkswagen",
-                "Golf R (Mk 8)",
-                "Super Hot Hatch, High Performance Dailies",
-                "B",
-                "AWD",
-                "1.8L I4 DSC",
-                "Full Aero (Varis Kit)",
-                "Rally",
-                "Road",
-                "Online, Seasonal Time Attack",
-                "LogikJ",
-                "Road Grip Varis Kit",
-                "17 Dec 26",
-                "142 473 194",
-                "49.5 Soni 51.5 Yuki"
-              ],
-              "row": 25
-            },
-            {
-              "car": {
-                "make": "Ford",
-                "model": "Focus RS",
-                "text": "2009 Ford Focus RS",
-                "year": 2009
-              },
-              "cells": [
-                "",
-                "",
-                "2009",
-                "Ford",
-                "Focus RS (Mk 2.5)",
-                "Super Hot Hatch, High Performance Dailies",
-                "B",
-                "AWD",
-                "1.8L I4 DSC",
-                "AWD Stock Look",
-                "Rally",
-                "Road",
-                "Online, Seasonal Super Hot Hatch - Very easy and nice to drive AWD, new engine swap makes it usable",
-                "LogikJ",
-                "Road/Street AWD Stock Look",
-                "",
-                "192 987 031",
-                ""
-              ],
-              "row": 26
-            },
-            {
-              "car": {
-                "make": "Mercedes-Benz",
-                "model": "A 45 AMG",
-                "text": "2013 Mercedes-Benz A 45 AMG",
-                "year": 2013
-              },
-              "cells": [
-                "",
-                "",
-                "2013",
-                "Mercedes-Benz",
-                "A 45 AMG",
-                "Super Hot Hatch, High Performance Dailies",
-                "B",
-                "AWD",
-                "2.0L I4 VVT",
-                "Stock Look",
-                "Stock",
-                "Road",
-                "Online, Seasonal Super Hot Hatch - Strong AWD car, VTEC!",
-                "LogikJ",
-                "Road Stock Look Strong",
-                "2 Sep 26",
-                "753 144 711",
-                ""
-              ],
-              "row": 27
-            },
-            {
-              "car": {
-                "make": "MINI",
-                "model": "John Cooper Works GP",
-                "text": "2021 MINI John Cooper Works GP",
-                "year": 2021
-              },
-              "cells": [
-                "",
-                "",
-                "2021",
-                "MINI",
-                "John Cooper Works GP (F56)",
-                "Super Hot Hatch, High Performance Dailies",
-                "B",
-                "AWD",
-                "Stock",
-                "AWD + Rear Aero + American Racing VF309 Rims",
-                "Rally",
-                "Road",
-                "Online, Seasonal UK - Very easy to use AWD grip car, faster than purist",
-                "LogikJ",
-                "Road AWD Easy",
-                "20 Sep 26",
-                "125 577 773",
-                ""
-              ],
-              "row": 28
-            },
-            {
-              "car": {
-                "make": "Renault",
-                "model": "Megane RS 250",
-                "text": "2010 Renault Megane RS 250",
-                "year": 2010
-              },
-              "cells": [
-                "",
-                "",
-                "2010",
-                "Renault",
-                "Megane RS 250",
-                "Super Hot Hatch, High Performance Dailies",
-                "B",
-                "FWD",
-                "2.0L I4 VVT",
-                "Stock Look",
-                "Rally",
-                "Road",
-                "Online, Seasonal Super Hot Hatch - Strong FWD grip car, VTEC",
-                "LogikJ",
-                "Road Grip Strong",
-                "3 Sep 26",
-                "513 299 854",
-                ""
-              ],
-              "row": 29
-            },
-            {
-              "car": {
-                "make": "Dodge",
-                "model": "Coronet Super Bee",
-                "text": "1970 Dodge Coronet Super Bee",
-                "year": 1970
-              },
-              "cells": [
-                "Speed Trap - Main Street\nNotes: not hard, but approach from the east\nReward: Wheelspin",
-                "Classic Muscle - C Class\n\n105.0 mph",
-                "1970",
-                "Dodge",
-                "Coronet Super Bee",
-                "Classic Muscle",
-                "C",
-                "AWD",
-                "6.2L V8",
-                "AWD Stock Look",
-                "Stock",
-                "Road",
-                "Online, Seasonal PR Stunts - Strong AWD car in C",
-                "LogikJ",
-                "Road/Street Strong",
-                "16 Dec 26",
-                "194 600 604",
-                "135 mph"
-              ],
-              "row": 31
-            },
-            {
-              "car": {
-                "make": "Dodge",
-                "model": "Coronet Super Bee",
-                "text": "1970 Dodge Coronet Super Bee",
-                "year": 1970
-              },
-              "cells": [
-                "Speed Zone - Matsumi Curve\nNotes: not challenging, either direction works, but from southeast slightly easier (make gravity work for you!)\nReward: Wheelspin",
-                "Classic Muscle - C Class\n\n75.0 mph",
-                "1970",
-                "Dodge",
-                "Coronet Super Bee",
-                "Classic Muscle",
-                "C",
-                "AWD",
-                "6.2L V8",
-                "AWD Stock Look",
-                "Stock",
-                "Road",
-                "Online, Seasonal PR Stunts - Strong AWD car in C",
-                "LogikJ",
-                "Road/Street Strong",
-                "16 Dec 26",
-                "194 600 604",
-                "91 mph"
-              ],
-              "row": 33
-            },
-            {
-              "car": {
-                "make": "Dodge",
-                "model": "Coronet Super Bee",
-                "text": "1970 Dodge Coronet Super Bee",
-                "year": 1970
-              },
-              "cells": [
-                "Danger Sign - Seaside Heights\nReward: Wheelspin",
-                "Classic Muscle - C Class\n\n394 ft",
-                "1970",
-                "Dodge",
-                "Coronet Super Bee",
-                "Classic Muscle",
-                "C",
-                "AWD",
-                "6.2L V8",
-                "AWD Stock Look",
-                "Stock",
-                "Road",
-                "Online, Seasonal PR Stunts - Strong AWD car in C",
-                "LogikJ",
-                "Road/Street Strong",
-                "16 Dec 26",
-                "194 600 604",
-                "722 ft"
-              ],
-              "row": 35
+              "row": 39
             }
           ],
           "tunerColumns": [
@@ -21198,7 +20319,7 @@
       "tab \"Series 3 Summer\": other layout, skipped"
     ]
   },
-  "records": 1183,
+  "records": 1182,
   "schemaVersion": 1,
   "sourceId": "logikj-playlist"
 }

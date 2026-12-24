@@ -1,25 +1,6 @@
 {
-  "generatedAt": "2026-12-22T23:25:48.967Z",
+  "generatedAt": "2026-12-24T15:29:18.514Z",
   "items": [
-    {
-      "carId": "2012-nissan-gt-r-black-edition-r35",
-      "category": "meta",
-      "confidence": 0.8,
-      "eventId": "s09-summer--horizon-life-the-trial--modern-sights",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "meta"
-          }
-        }
-      ],
-      "score": 0.701,
-      "seasonId": "s09-summer",
-      "tuneId": "sc-170879220"
-    },
     {
       "carId": "2020-chevrolet-corvette-stingray-coupe",
       "category": "meta",
@@ -41,27 +22,7 @@
       "tuneId": "nc-cf7278ead3"
     },
     {
-      "carId": "2017-nissan-gt-r-r35",
-      "category": "meta",
-      "confidence": 0.8,
-      "eventId": "s09-summer--horizon-life-the-trial--modern-sights",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t0.5"
-          }
-        }
-      ],
-      "score": 0.676,
-      "seasonId": "s09-summer",
-      "tuneId": "nc-1a4e25c657"
-    },
-    {
-      "carId": "2015-mclaren-570s-coupe",
+      "carId": "2012-nissan-gt-r-black-edition-r35",
       "category": "off-meta",
       "confidence": 0.8,
       "eventId": "s09-summer--horizon-life-the-trial--modern-sights",
@@ -71,33 +32,13 @@
           "key": "reason.tierCredited",
           "params": {
             "source": "noa-miyako",
-            "tier": "t1"
+            "tier": "meta"
           }
         }
       ],
-      "score": 0.607,
+      "score": 0.701,
       "seasonId": "s09-summer",
-      "tuneId": "sc-145720314"
-    },
-    {
-      "carId": "2010-lexus-lfa",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s09-summer--horizon-life-the-trial--modern-sights",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.62,
-      "seasonId": "s09-summer",
-      "tuneId": "nc-7e480abca9"
+      "tuneId": "sc-170879220"
     },
     {
       "carId": "2010-lamborghini-murcielago-lp-670-4-sv",
@@ -118,6 +59,25 @@
       "score": 0.62,
       "seasonId": "s09-summer",
       "tuneId": "nc-adbbe43b43"
+    },
+    {
+      "carId": "2015-mclaren-570s-coupe",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s09-summer--horizon-life-the-trial--modern-sights",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.607,
+      "seasonId": "s09-summer",
+      "tuneId": "sc-145720314"
     },
     {
       "carId": "2012-nissan-gt-r-black-edition-r35",
@@ -186,7 +146,7 @@
     },
     {
       "carId": "1973-bmw-2002-turbo",
-      "category": "meta",
+      "category": "off-meta",
       "confidence": 0.8,
       "eventId": "s09-summer--championship--70s-cruising",
       "needsGamertagSearch": true,
@@ -206,7 +166,7 @@
     },
     {
       "carId": "1970-chevrolet-chevelle-super-sport-454",
-      "category": "meta",
+      "category": "off-meta",
       "confidence": 0.8,
       "eventId": "s09-summer--championship--70s-cruising",
       "needsGamertagSearch": true,
@@ -226,7 +186,7 @@
     },
     {
       "carId": "1977-holden-torana-a9x",
-      "category": "meta",
+      "category": "off-meta",
       "confidence": 0.8,
       "eventId": "s09-summer--championship--70s-cruising",
       "needsGamertagSearch": true,
@@ -243,65 +203,6 @@
       "score": 0.582,
       "seasonId": "s09-summer",
       "tuneId": "nc-9bbd603480"
-    },
-    {
-      "carId": "1973-ford-xb-falcon-gt",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s09-summer--championship--70s-cruising",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.488,
-      "seasonId": "s09-summer",
-      "tuneId": "nc-9f56fcf1a4"
-    },
-    {
-      "carId": "1974-honda-civic-rs",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s09-summer--championship--70s-cruising",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.476,
-      "seasonId": "s09-summer",
-      "tuneId": "sc-734611884"
-    },
-    {
-      "carId": "1970-honda-s800",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s09-summer--championship--70s-cruising",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t2"
-          }
-        }
-      ],
-      "score": 0.413,
-      "seasonId": "s09-summer",
-      "tuneId": "nc-17dc453e88"
     },
     {
       "carId": "1973-bmw-2002-turbo",
@@ -343,25 +244,6 @@
       "tuneId": "nc-b29709225a"
     },
     {
-      "carId": "2023-acura-integra-a-spec",
-      "category": "meta",
-      "confidence": 0.8,
-      "eventId": "s09-summer--championship--hitting-the-streets",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "meta"
-          }
-        }
-      ],
-      "score": 0.701,
-      "seasonId": "s09-summer",
-      "tuneId": "sc-101219833"
-    },
-    {
       "carId": "2001-acura-integra-type-r",
       "category": "meta",
       "confidence": 0.8,
@@ -382,8 +264,27 @@
       "tuneId": "nc-6ede4a7e4a"
     },
     {
+      "carId": "2023-acura-integra-a-spec",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s09-summer--championship--hitting-the-streets",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "meta"
+          }
+        }
+      ],
+      "score": 0.701,
+      "seasonId": "s09-summer",
+      "tuneId": "sc-101219833"
+    },
+    {
       "carId": "1932-ford-de-luxe-five-window-coupe",
-      "category": "meta",
+      "category": "off-meta",
       "confidence": 0.8,
       "eventId": "s09-summer--championship--hitting-the-streets",
       "needsGamertagSearch": true,
@@ -402,8 +303,8 @@
       "tuneId": "nc-8a7b0cd3e1"
     },
     {
-      "carId": "1964-chevrolet-impala-super-sport-409",
-      "category": "meta",
+      "carId": "1968-dodge-dart-hemi-super-stock",
+      "category": "off-meta",
       "confidence": 0.8,
       "eventId": "s09-summer--championship--hitting-the-streets",
       "needsGamertagSearch": true,
@@ -419,67 +320,7 @@
       ],
       "score": 0.582,
       "seasonId": "s09-summer",
-      "tuneId": "nc-80f97ea58e"
-    },
-    {
-      "carId": "1969-chevrolet-nova-super-sport-396",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s09-summer--championship--hitting-the-streets",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.526,
-      "seasonId": "s09-summer",
-      "tuneId": "nc-aeab90bfb6"
-    },
-    {
-      "carId": "1970-chevrolet-corvette-zr-1",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s09-summer--championship--hitting-the-streets",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.554,
-      "seasonId": "s09-summer",
-      "tuneId": "nc-85804dcd92"
-    },
-    {
-      "carId": "1969-chevrolet-camaro-super-sport-coupe",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s09-summer--championship--hitting-the-streets",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.526,
-      "seasonId": "s09-summer",
-      "tuneId": "nc-7b90c3ce08"
+      "tuneId": "nc-d0cb96cf80"
     },
     {
       "carId": "2001-acura-integra-type-r",
@@ -626,7 +467,7 @@
       "tuneId": "sc-912549667"
     },
     {
-      "carId": "1969-dodge-charger-daytona-hemi",
+      "carId": "1968-dodge-dart-hemi-super-stock",
       "category": "off-meta",
       "confidence": 0.8,
       "eventId": "s09-summer--pr-stunt-speed-zone--hirosaki-tangle",
@@ -641,12 +482,12 @@
           }
         }
       ],
-      "score": 0.62,
+      "score": 0.526,
       "seasonId": "s09-summer",
-      "tuneId": "nc-18c8193f4d"
+      "tuneId": "nc-3615d334b7"
     },
     {
-      "carId": "2018-dodge-challenger-srt-demon",
+      "carId": "2015-dodge-charger-srt-hellcat",
       "category": "off-meta",
       "confidence": 0.8,
       "eventId": "s09-summer--pr-stunt-speed-zone--hirosaki-tangle",
@@ -663,7 +504,7 @@
       ],
       "score": 0.62,
       "seasonId": "s09-summer",
-      "tuneId": "nc-08ea790b1c"
+      "tuneId": "nc-bc1b9932a3"
     },
     {
       "carId": "1970-dodge-coronet-super-bee",
@@ -689,7 +530,7 @@
       "tuneId": "nc-580cc9f4cc"
     },
     {
-      "carId": "1969-dodge-charger-daytona-hemi",
+      "carId": "1968-dodge-dart-hemi-super-stock",
       "category": "purist",
       "confidence": 0.8,
       "eventId": "s09-summer--pr-stunt-speed-zone--hirosaki-tangle",
@@ -707,9 +548,9 @@
           "key": "reason.purist"
         }
       ],
-      "score": 0.571,
+      "score": 0.477,
       "seasonId": "s09-summer",
-      "tuneId": "nc-35210cfa17"
+      "tuneId": "nc-3014d796a2"
     },
     {
       "carId": "2008-dodge-viper-srt-10-acr",
@@ -764,7 +605,7 @@
       "tuneId": "sc-912549667"
     },
     {
-      "carId": "1969-dodge-charger-daytona-hemi",
+      "carId": "1968-dodge-dart-hemi-super-stock",
       "category": "off-meta",
       "confidence": 0.8,
       "eventId": "s09-summer--pr-stunt-danger-sign--farmland-falls",
@@ -779,12 +620,12 @@
           }
         }
       ],
-      "score": 0.62,
+      "score": 0.526,
       "seasonId": "s09-summer",
-      "tuneId": "nc-18c8193f4d"
+      "tuneId": "nc-3615d334b7"
     },
     {
-      "carId": "2018-dodge-challenger-srt-demon",
+      "carId": "2015-dodge-charger-srt-hellcat",
       "category": "off-meta",
       "confidence": 0.8,
       "eventId": "s09-summer--pr-stunt-danger-sign--farmland-falls",
@@ -801,7 +642,7 @@
       ],
       "score": 0.62,
       "seasonId": "s09-summer",
-      "tuneId": "nc-08ea790b1c"
+      "tuneId": "nc-bc1b9932a3"
     },
     {
       "carId": "1970-dodge-coronet-super-bee",
@@ -827,7 +668,7 @@
       "tuneId": "nc-580cc9f4cc"
     },
     {
-      "carId": "1969-dodge-charger-daytona-hemi",
+      "carId": "1968-dodge-dart-hemi-super-stock",
       "category": "purist",
       "confidence": 0.8,
       "eventId": "s09-summer--pr-stunt-danger-sign--farmland-falls",
@@ -845,9 +686,9 @@
           "key": "reason.purist"
         }
       ],
-      "score": 0.571,
+      "score": 0.477,
       "seasonId": "s09-summer",
-      "tuneId": "nc-35210cfa17"
+      "tuneId": "nc-3014d796a2"
     }
   ],
   "schemaVersion": 1

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T01:33:38.741Z",
+  "generatedAt": "2026-12-24T15:29:18.514Z",
   "items": [
     {
       "carId": "1995-volkswagen-corrado-vr6",
@@ -16,6 +16,26 @@
       "score": 0.474,
       "seasonId": "s08-summer",
       "tuneId": "nc-df22741ace"
+    },
+    {
+      "carId": "2014-volkswagen-golf-r",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s08-summer--championship--its-super-hatchy",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.62,
+      "seasonId": "s08-summer",
+      "tuneId": "nc-4e78e2d670"
     },
     {
       "carId": "2017-ford-focus-rs",
@@ -58,26 +78,6 @@
       "tuneId": "nc-4f30099897"
     },
     {
-      "carId": "2014-volkswagen-golf-r",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s08-summer--championship--its-super-hatchy",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.62,
-      "seasonId": "s08-summer",
-      "tuneId": "nc-4e78e2d670"
-    },
-    {
       "carId": "2021-volkswagen-golf-r",
       "category": "purist",
       "confidence": 0.35,
@@ -94,69 +94,32 @@
       "tuneId": "nc-5479462396"
     },
     {
-      "carId": "1985-toyota-sprinter-trueno-gt-apex-forza-edition",
-      "category": "meta",
-      "confidence": 0.8,
-      "eventId": "s08-summer--championship--playing-fir-real",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "meta-plus"
-          }
-        }
-      ],
-      "score": 0.62,
-      "seasonId": "s08-summer",
-      "tuneId": "sc-929950902"
-    },
-    {
-      "carId": "2008-dodge-viper-srt-10-acr",
+      "carId": "2020-lamborghini-huracan-sto",
       "category": "meta",
       "confidence": 0.95,
       "eventId": "s08-summer--championship--playing-fir-real",
+      "needsGamertagSearch": true,
       "origin": "rules",
       "reasons": [
         {
           "key": "reason.tierCredited",
           "params": {
             "source": "noa-miyako",
-            "tier": "meta"
+            "tier": "t0.5"
           }
         },
         {
           "key": "reason.laptime",
           "params": {
             "class": "S1",
-            "rank": 9,
+            "rank": 8,
             "track": "Shirakawa"
           }
         }
       ],
-      "score": 0.703,
+      "score": 0.675,
       "seasonId": "s08-summer",
-      "tuneId": "sc-978997490"
-    },
-    {
-      "carId": "1989-nissan-s-cargo-forza-edition",
-      "category": "meta",
-      "confidence": 0.8,
-      "eventId": "s08-summer--championship--playing-fir-real",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "meta"
-          }
-        }
-      ],
-      "score": 0.582,
-      "seasonId": "s08-summer",
-      "tuneId": "sc-820851007"
+      "tuneId": "nc-9098659bb3"
     },
     {
       "carId": "2021-mclaren-620r",
@@ -187,8 +150,8 @@
       "tuneId": "nc-0805b8c5ca"
     },
     {
-      "carId": "2018-chevrolet-camaro-zl1-1le",
-      "category": "off-meta",
+      "carId": "2008-dodge-viper-srt-10-acr",
+      "category": "meta",
       "confidence": 0.95,
       "eventId": "s08-summer--championship--playing-fir-real",
       "origin": "rules",
@@ -197,26 +160,26 @@
           "key": "reason.tierCredited",
           "params": {
             "source": "noa-miyako",
-            "tier": "t1"
+            "tier": "meta"
           }
         },
         {
           "key": "reason.laptime",
           "params": {
             "class": "S1",
-            "rank": 21,
+            "rank": 9,
             "track": "Shirakawa"
           }
         }
       ],
-      "score": 0.594,
+      "score": 0.703,
       "seasonId": "s08-summer",
-      "tuneId": "sc-107710092"
+      "tuneId": "sc-978997490"
     },
     {
-      "carId": "2019-chevrolet-corvette-zr1",
-      "category": "off-meta",
-      "confidence": 0.85,
+      "carId": "2018-exomotive-exocet-sport-v8-xp-5",
+      "category": "meta",
+      "confidence": 0.8,
       "eventId": "s08-summer--championship--playing-fir-real",
       "origin": "rules",
       "reasons": [
@@ -224,13 +187,38 @@
           "key": "reason.tierCredited",
           "params": {
             "source": "noa-miyako",
-            "tier": "t1"
+            "tier": "meta"
+          }
+        },
+        {
+          "key": "reason.sources",
+          "params": {
+            "count": 2
           }
         }
       ],
-      "score": 0.64,
+      "score": 0.727,
       "seasonId": "s08-summer",
-      "tuneId": "sc-491677501"
+      "tuneId": "sc-170594234"
+    },
+    {
+      "carId": "1989-nissan-s-cargo-forza-edition",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s08-summer--championship--playing-fir-real",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "meta"
+          }
+        }
+      ],
+      "score": 0.582,
+      "seasonId": "s08-summer",
+      "tuneId": "sc-820851007"
     },
     {
       "carId": "2016-dodge-viper-acr",
@@ -258,6 +246,25 @@
       "score": 0.611,
       "seasonId": "s08-summer",
       "tuneId": "sc-110174128"
+    },
+    {
+      "carId": "2016-ford-mustang-shelby-gt350r",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s08-summer--championship--playing-fir-real",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.607,
+      "seasonId": "s08-summer",
+      "tuneId": "sc-514294320"
     },
     {
       "carId": "2008-dodge-viper-srt-10-acr",
@@ -360,6 +367,50 @@
       "tuneId": "nc-a3d02f5b33"
     },
     {
+      "carId": "2011-lamborghini-sesto-elemento",
+      "category": "meta",
+      "confidence": 0.8,
+      "eventId": "s08-summer--horizon-life-time-attack--yukimi-time-attack",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t0.5"
+          }
+        },
+        {
+          "key": "reason.sources",
+          "params": {
+            "count": 2
+          }
+        }
+      ],
+      "score": 0.747,
+      "seasonId": "s08-summer",
+      "tuneId": "sc-972419705"
+    },
+    {
+      "carId": "2020-lamborghini-essenza-scv12",
+      "category": "meta",
+      "confidence": 0.8,
+      "eventId": "s08-summer--horizon-life-time-attack--yukimi-time-attack",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t0.5"
+          }
+        }
+      ],
+      "score": 0.676,
+      "seasonId": "s08-summer",
+      "tuneId": "sc-586453142"
+    },
+    {
       "carId": "2008-mazda-furai",
       "category": "meta",
       "confidence": 0.95,
@@ -408,27 +459,8 @@
       "tuneId": "nc-7cafbe44b1"
     },
     {
-      "carId": "2020-lamborghini-essenza-scv12",
-      "category": "meta",
-      "confidence": 0.8,
-      "eventId": "s08-summer--horizon-life-time-attack--yukimi-time-attack",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t0.5"
-          }
-        }
-      ],
-      "score": 0.676,
-      "seasonId": "s08-summer",
-      "tuneId": "sc-586453142"
-    },
-    {
-      "carId": "2009-pagani-zonda-r",
-      "category": "meta",
+      "carId": "2018-ferrari-fxx-k-evo",
+      "category": "off-meta",
       "confidence": 0.85,
       "eventId": "s08-summer--horizon-life-time-attack--yukimi-time-attack",
       "origin": "rules",
@@ -443,79 +475,58 @@
         {
           "key": "reason.sources",
           "params": {
-            "count": 3
+            "count": 2
           }
         }
       ],
-      "score": 0.684,
+      "score": 0.77,
       "seasonId": "s08-summer",
-      "tuneId": "sc-131940042"
+      "tuneId": "sc-522233852"
     },
     {
-      "carId": "2015-ultima-evolution-coupe-1020",
+      "carId": "1999-lamborghini-diablo-gtr",
       "category": "off-meta",
-      "confidence": 0.8,
+      "confidence": 0.35,
+      "eventId": "s08-summer--horizon-life-time-attack--yukimi-time-attack",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.sources",
+          "params": {
+            "count": 2
+          }
+        }
+      ],
+      "score": 0.635,
+      "seasonId": "s08-summer",
+      "tuneId": "sc-136491433"
+    },
+    {
+      "carId": "2005-ferrari-fxx",
+      "category": "off-meta",
+      "confidence": 0.35,
+      "eventId": "s08-summer--horizon-life-time-attack--yukimi-time-attack",
+      "origin": "rules",
+      "reasons": [],
+      "score": 0.446,
+      "seasonId": "s08-summer",
+      "tuneId": "sc-147950971"
+    },
+    {
+      "carId": "2021-pagani-huayra-r",
+      "category": "purist",
+      "confidence": 0.35,
       "eventId": "s08-summer--horizon-life-time-attack--yukimi-time-attack",
       "needsGamertagSearch": true,
       "origin": "rules",
       "reasons": [
         {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
+          "key": "reason.purist"
         }
       ],
-      "score": 0.526,
+      "score": 0.474,
       "seasonId": "s08-summer",
-      "tuneId": "nc-da0d31ad24"
-    },
-    {
-      "carId": "2004-honda-52-evasive-motorsports-s2000-wtac",
-      "category": "off-meta",
-      "confidence": 0.95,
-      "eventId": "s08-summer--horizon-life-time-attack--yukimi-time-attack",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        },
-        {
-          "key": "reason.laptime",
-          "params": {
-            "class": "S2",
-            "rank": 3,
-            "track": "Shirakawa"
-          }
-        }
-      ],
-      "score": 0.492,
-      "seasonId": "s08-summer",
-      "tuneId": "sc-144642139"
-    },
-    {
-      "carId": "2019-apollo-intensa-emozione",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s08-summer--horizon-life-time-attack--yukimi-time-attack",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t2"
-          }
-        }
-      ],
-      "score": 0.533,
-      "seasonId": "s08-summer",
-      "tuneId": "sc-115986848"
+      "tuneId": "nc-d727583ec1"
     },
     {
       "carId": "2022-aston-martin-valkyrie-amr-pro",
@@ -534,20 +545,23 @@
       "tuneId": "nc-501a5f5484"
     },
     {
-      "carId": "2017-aston-martin-vulcan-amr-pro",
-      "category": "purist",
-      "confidence": 0.35,
-      "eventId": "s08-summer--horizon-life-time-attack--yukimi-time-attack",
-      "needsGamertagSearch": true,
+      "carId": "2005-subaru-impreza-wrx-sti",
+      "category": "off-meta",
+      "confidence": 0.85,
+      "eventId": "s08-summer--horizon-life-the-trial--sleighing-it",
       "origin": "rules",
       "reasons": [
         {
-          "key": "reason.purist"
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1.5"
+          }
         }
       ],
-      "score": 0.474,
+      "score": 0.589,
       "seasonId": "s08-summer",
-      "tuneId": "nc-ecda3b4b98"
+      "tuneId": "sc-397447672"
     },
     {
       "carId": "2008-mitsubishi-lancer-evolution-x-gsr",
@@ -568,25 +582,6 @@
       "score": 0.62,
       "seasonId": "s08-summer",
       "tuneId": "nc-fc733a0e2f"
-    },
-    {
-      "carId": "2005-subaru-impreza-wrx-sti",
-      "category": "off-meta",
-      "confidence": 0.85,
-      "eventId": "s08-summer--horizon-life-the-trial--sleighing-it",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1.5"
-          }
-        }
-      ],
-      "score": 0.589,
-      "seasonId": "s08-summer",
-      "tuneId": "sc-397447672"
     }
   ],
   "schemaVersion": 1

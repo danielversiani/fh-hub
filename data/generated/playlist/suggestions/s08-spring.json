@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T01:33:38.741Z",
+  "generatedAt": "2026-12-24T15:29:18.514Z",
   "items": [
     {
       "carId": "2019-porsche-911-carrera-s",
@@ -63,27 +63,18 @@
       "tuneId": "sc-156476112"
     },
     {
-      "carId": "2020-bmw-m8-competition-coupe",
+      "carId": "1957-bmw-isetta-300-export",
       "category": "off-meta",
-      "confidence": 0.8,
+      "confidence": 0.35,
       "eventId": "s08-spring--championship--make-it-rein",
-      "needsGamertagSearch": true,
       "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.62,
+      "reasons": [],
+      "score": 0.446,
       "seasonId": "s08-spring",
-      "tuneId": "nc-5ca3276dae"
+      "tuneId": "sc-184121498"
     },
     {
-      "carId": "2014-bmw-m4-coupe",
+      "carId": "1997-bmw-m3",
       "category": "off-meta",
       "confidence": 0.8,
       "eventId": "s08-spring--championship--make-it-rein",
@@ -100,7 +91,7 @@
       ],
       "score": 0.62,
       "seasonId": "s08-spring",
-      "tuneId": "nc-072692b424"
+      "tuneId": "nc-f0eaa04685"
     },
     {
       "carId": "1997-bmw-m3",
@@ -126,7 +117,7 @@
       "tuneId": "nc-1f34af9749"
     },
     {
-      "carId": "2020-bmw-m2-competition-coupe",
+      "carId": "1995-bmw-850csi",
       "category": "purist",
       "confidence": 0.8,
       "eventId": "s08-spring--championship--make-it-rein",
@@ -146,26 +137,27 @@
       ],
       "score": 0.541,
       "seasonId": "s08-spring",
-      "tuneId": "nc-20d2c5a42a"
+      "tuneId": "nc-34b2d1480d"
     },
     {
-      "carId": "1989-nissan-silvia-ks",
+      "carId": "1984-honda-city-e-ii",
       "category": "meta",
       "confidence": 0.8,
       "eventId": "s08-spring--pr-stunt-danger-sign--alpine-heights",
+      "needsGamertagSearch": true,
       "origin": "rules",
       "reasons": [
         {
           "key": "reason.tierCredited",
           "params": {
             "source": "noa-miyako",
-            "tier": "meta-plus"
+            "tier": "meta"
           }
         }
       ],
-      "score": 0.62,
+      "score": 0.713,
       "seasonId": "s08-spring",
-      "tuneId": "sc-113670138"
+      "tuneId": "nc-421be5743c"
     },
     {
       "carId": "1991-honda-beat",
@@ -191,26 +183,6 @@
       "score": 0.801,
       "seasonId": "s08-spring",
       "tuneId": "sc-726769731"
-    },
-    {
-      "carId": "1984-honda-city-e-ii",
-      "category": "meta",
-      "confidence": 0.8,
-      "eventId": "s08-spring--pr-stunt-danger-sign--alpine-heights",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "meta"
-          }
-        }
-      ],
-      "score": 0.713,
-      "seasonId": "s08-spring",
-      "tuneId": "nc-421be5743c"
     },
     {
       "carId": "1990-mitsubishi-269-attacking-the-clock-racing-minicab-time-attack",
@@ -253,66 +225,66 @@
       "tuneId": "nc-8377a2de1a"
     },
     {
-      "carId": "1986-honda-civic-si",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s08-spring--pr-stunt-danger-sign--alpine-heights",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.62,
-      "seasonId": "s08-spring",
-      "tuneId": "nc-eebbaceb60"
-    },
-    {
-      "carId": "2004-mitsubishi-lancer-evolution-viii-mr",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s08-spring--pr-stunt-danger-sign--alpine-heights",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.62,
-      "seasonId": "s08-spring",
-      "tuneId": "nc-57d0f499d3"
-    },
-    {
       "carId": "1989-nissan-silvia-ks",
-      "category": "purist",
-      "confidence": 0.85,
+      "category": "off-meta",
+      "confidence": 0.8,
       "eventId": "s08-spring--pr-stunt-danger-sign--alpine-heights",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "meta-plus"
+          }
+        }
+      ],
+      "score": 0.62,
+      "seasonId": "s08-spring",
+      "tuneId": "sc-113670138"
+    },
+    {
+      "carId": "2013-subaru-brz",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s08-spring--pr-stunt-danger-sign--alpine-heights",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.62,
+      "seasonId": "s08-spring",
+      "tuneId": "nc-3720cffcb8"
+    },
+    {
+      "carId": "1984-honda-city-e-ii",
+      "category": "purist",
+      "confidence": 0.8,
+      "eventId": "s08-spring--pr-stunt-danger-sign--alpine-heights",
+      "needsGamertagSearch": true,
       "origin": "rules",
       "reasons": [
         {
           "key": "reason.tier",
           "params": {
             "source": "noa-miyako",
-            "tier": "meta-plus"
+            "tier": "meta"
           }
         },
         {
           "key": "reason.purist"
         }
       ],
-      "score": 0.56,
+      "score": 0.646,
       "seasonId": "s08-spring",
-      "tuneId": "sc-175563878"
+      "tuneId": "nc-22e4516c95"
     },
     {
       "carId": "1991-honda-beat",
@@ -336,25 +308,6 @@
       "score": 0.646,
       "seasonId": "s08-spring",
       "tuneId": "nc-8bea20580c"
-    },
-    {
-      "carId": "2019-toyota-tacoma-trd-pro",
-      "category": "meta",
-      "confidence": 0.85,
-      "eventId": "s08-spring--pr-stunt-trailblazer--nachi-falls",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "meta"
-          }
-        }
-      ],
-      "score": 0.709,
-      "seasonId": "s08-spring",
-      "tuneId": "sc-183274898"
     },
     {
       "carId": "2025-toyota-land-cruiser",
@@ -393,26 +346,6 @@
       "score": 0.619,
       "seasonId": "s08-spring",
       "tuneId": "sc-182235511"
-    },
-    {
-      "carId": "2025-toyota-4runner-trd-pro",
-      "category": "meta",
-      "confidence": 0.8,
-      "eventId": "s08-spring--pr-stunt-trailblazer--nachi-falls",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t0.5"
-          }
-        }
-      ],
-      "score": 0.676,
-      "seasonId": "s08-spring",
-      "tuneId": "nc-a4060d9ecf"
     },
     {
       "carId": "2019-toyota-4runner-trd-pro",
@@ -478,8 +411,33 @@
       "tuneId": "nc-b723bb7b87"
     },
     {
+      "carId": "2003-toyota-celica-sport-specialty-ii",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s08-spring--horizon-life-the-trial--toying-around",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tier",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        },
+        {
+          "key": "reason.sources",
+          "params": {
+            "count": 2
+          }
+        }
+      ],
+      "score": 0.65,
+      "seasonId": "s08-spring",
+      "tuneId": "sc-182893646"
+    },
+    {
       "carId": "1965-toyota-sports-800",
-      "category": "meta",
+      "category": "off-meta",
       "confidence": 0.8,
       "eventId": "s08-spring--horizon-life-the-trial--toying-around",
       "needsGamertagSearch": true,
@@ -516,51 +474,6 @@
       "score": 0.62,
       "seasonId": "s08-spring",
       "tuneId": "nc-11fb84073e"
-    },
-    {
-      "carId": "2013-toyota-86",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s08-spring--horizon-life-the-trial--toying-around",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.62,
-      "seasonId": "s08-spring",
-      "tuneId": "nc-a2c6d3aa26"
-    },
-    {
-      "carId": "2003-toyota-celica-sport-specialty-ii",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s08-spring--horizon-life-the-trial--toying-around",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tier",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        },
-        {
-          "key": "reason.sources",
-          "params": {
-            "count": 2
-          }
-        }
-      ],
-      "score": 0.65,
-      "seasonId": "s08-spring",
-      "tuneId": "sc-182893646"
     },
     {
       "carId": "2003-toyota-celica-sport-specialty-ii",
