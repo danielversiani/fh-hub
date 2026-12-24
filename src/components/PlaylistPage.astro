@@ -9,21 +9,12 @@ import type { Tier } from '../../pipeline/schema/enums';
 import { htmlLang, localePath, t, type Locale, type MessageKey } from '../i18n';
 import { BrainAfkChip, DifficultyText, PlatformChip, RarityChip } from '../islands/CarCard';
 import Base from '../layouts/Base.astro';
-import {
-  currentSeason,
-  loadEventPicks,
-  loadEvents,
-  loadRoles,
-  loadSeasons,
-  loadSuggestions,
-  maps,
-} from '../lib/data';
+import { currentSeason, loadEvents, loadRoles, loadSeasons, maps } from '../lib/data';
+import { eventCars } from '../lib/event-cars';
 import {
   challengeText,
   eventName,
-  driftPicksFromOtherWeeks,
   eventTypeLabel,
-  pictureCar,
   quarterGroups,
   rewardCarName,
   rewardParts,
@@ -32,7 +23,6 @@ import {
 } from '../lib/playlist';
 import { thumbUrl } from '../lib/thumb';
 import { formatShareCode, TIER_LABELS } from '../lib/ui';
-import { slugify } from '../../pipeline/lib/text';
 import EventFace from './EventFace.astro';
 import '../styles/event-cards.css';
 
@@ -67,31 +57,10 @@ const SLOT_ORDER = ['meta', 'off-meta', 'purist', 'meme'];
 const events: PlaylistEvent[] = season
   ? [...loadEvents(season.id), ...(season.current ? loadEvents(season.seriesId) : [])]
   : [];
-// Community picks per event, grouped by who recommends them (ADR-0020).
-const sheetPicks = new Map<string, Map<string, EventPick[]>>();
-for (const p of season
-  ? [...loadEventPicks(season.id), ...(season.current ? loadEventPicks(season.seriesId) : [])]
-  : []) {
-  const bySource = sheetPicks.get(p.eventId) ?? new Map<string, EventPick[]>();
-  bySource.set(p.sourceId, [...(bySource.get(p.sourceId) ?? []), p]);
-  sheetPicks.set(p.eventId, bySource);
-}
-// Drift events nobody has filled in yet: drift tunes recommended in other weeks that fit.
-const everyWeek = [...new Set(seasons.flatMap((s) => [s.id, s.seriesId]))];
-const allEvents = everyWeek.flatMap(loadEvents);
-const allPicks = everyWeek.flatMap(loadEventPicks);
-const otherWeeks = new Map(
-  events
-    .filter((e) => !sheetPicks.has(e.id))
-    .map((e) => [e.id, driftPicksFromOtherWeeks(e, allEvents, allPicks)] as const)
-    .filter(([, list]) => list.length > 0),
+const { sheetPicks, otherWeeks, picks, photoOf, rewardCar } = eventCars(
+  events,
+  season ? [season.id, ...(season.current ? [season.seriesId] : [])] : [],
 );
-const picks = new Map<string, Suggestion[]>();
-for (const s of season
-  ? [...loadSuggestions(season.id), ...(season.current ? loadSuggestions(season.seriesId) : [])]
-  : []) {
-  picks.set(s.eventId, [...(picks.get(s.eventId) ?? []), s]);
-}
 // One section per kind of event, with a rule between them (owner's request): races first, then
 // The Trial, challenges, rivals, stunts…
 const byKind = CAR_CATEGORIES.map((category) => ({
@@ -111,23 +80,6 @@ const otherEvents = events.filter((e) => !CAR_CATEGORIES.includes(e.category));
 const pointRewards = otherEvents.filter((e) => e.points !== undefined && rewardCarName(e.reward));
 const dailies = otherEvents.filter((e) => e.category === 'daily-challenge');
 const extras = otherEvents.filter((e) => !pointRewards.includes(e) && !dailies.includes(e));
-
-const carByName = new Map([...cars.values()].map((c) => [slugify(c.displayName), c]));
-const rewardCar = (event: PlaylistEvent) => {
-  const name = rewardCarName(event.reward);
-  return name ? carByName.get(slugify(name)) : undefined;
-};
-/** The car in an event's picture (see pictureCar in lib/playlist). */
-const photoOf = (event: PlaylistEvent) =>
-  pictureCar(
-    event,
-    [
-      ...[...(sheetPicks.get(event.id)?.values() ?? [])].flat(),
-      ...(otherWeeks.get(event.id) ?? []),
-      ...(picks.get(event.id) ?? []),
-    ].map((p) => p.carId),
-    cars,
-  );
 
 const dateFmt = new Intl.DateTimeFormat(htmlLang(locale), {
   day: 'numeric',
@@ -653,6 +605,15 @@ const reasonText = (pick: Suggestion) => {
 </Base>
 
 <script>
+  // A link to one event (the cards of the home page) arrives with its card already open.
+  const openLinked = () => {
+    const card = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (card instanceof HTMLDetailsElement && card.matches('.ev-card')) card.open = true;
+  };
+  // The router swaps pages without a reload, so this runs on every arrival, not only the first.
+  document.addEventListener('astro:page-load', openLinked);
+  window.addEventListener('hashchange', openLinked);
+
   // Opening a card gives it the whole row, which can move it: keep it in view.
   document.addEventListener(
     'toggle',
