@@ -18,7 +18,7 @@
 3. **Direitos:** usamos apenas **fatos** (nome do evento, tipo, restrição, rota, recompensa, pontos, datas), apresentados em **diagramação própria**, com o crédito "Fonte dos eventos: forza.net" e link. Não usamos imagens, artes, logos ou textos descritivos oficiais.
 4. **Interpretação da restrição** (`Car / Requirement`), por padrões reconhecidos:
    - `<Tipo de carro> - <Classe> Class` → ex.: `Retro Hot Hatch - C Class`
-   - `Japan - <Classe> Class - <meta>` → PR Stunts e Time Attack (velocidade, distância, tempo)
+   - `Japan - <Classe> Class - <meta>` → PR Stunts e Time Attack (velocidade, distância, tempo); "Japan" é o país do carro (ver Atualizações)
    - `<Carro específico>; <atividades>` → Weekly Challenge com carro definido
    - Texto livre de desafio diário → sem sugestão de tune
 
@@ -50,3 +50,5 @@
   - Raridade (`Rarity: Legendary`) e tração de fábrica (`Total FWD`) ficam **parciais**: o roster não traz esses dados, então a sugestão vem com "confira no jogo se o carro é elegível".
   - Cobertura: 597 de 604 linhas. As restantes vão para `data/review/unparsed-requirements.json`.
   - Só a temporada ao vivo tem data oficial; as demais são derivadas e marcadas `datesDerived`.
+- **2026-12-23, cards no formato do jogo** (pedido do dono): os eventos aparecem em cards que lembram os do Festival Playlist, para serem reconhecidos na hora. O item 3 continua valendo: o desenho é nosso (CSS e ícones próprios), sem imagens de evento, logos, ícones ou fontes do jogo; a foto é a do carro, que o site já mostra ([ADR-0013](0013-miniaturas-dos-carros.md)).
+- **2026-12-23, "Japan" é carro japonês** (correção do item 4): o site lia como "qualquer carro". Nas planilhas, os 77 carros indicados para os 19 eventos "Japan" são todos japoneses, então a restrição passou a ser o país do carro.

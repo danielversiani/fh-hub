@@ -19,6 +19,7 @@ O ranking principal do site é o **tier do Forza Paddock** (Meta+, Meta, Off-met
 7. **Várias sugestões por categoria** (2026-11-08): cada evento mostra até 4 carros Meta, 3 Off-meta, 2 Purista e 2 Meme (`suggestionsPerCategory`). Um carro aparece uma vez só entre Meta, Off-meta e Meme, com a sua melhor tune. Purista pode repetir um carro, desde que com outra tune.
 8. **Toda indicação da tabela vira tune.** Quando Noa Miyako indica um tunador para um carro ("busque MSR Mian no jogo") e nenhuma planilha tem uma tune desse tunador para aquele carro, a indicação vira uma tune sem código (`fromMeta`). Assim um carro nunca aparece como "sem tune" ao lado de um tunador recomendado.
 9. **As colunas da tabela acompanham a tune do tunador indicado:** tração, pneu, estilo (completo, potência, controle), dificuldade, observações e tempos citados nas observações ("白川1:04.3" vira "1:04.3 · Shirakawa", pela lista `data/manual/track-aliases.yaml`). Tunes de outros tunadores para o mesmo carro não herdam essas colunas.
+10. **Drift e arrancada não recebem sugestão das listas de tunes** (correção do dono, 2026-12-23: um Mazda 787B, *"péssima escolha pra drift"*, aparecia num Drift Attack). As tunes das listas são de corrida. Nesses eventos valem só as indicações das planilhas para o próprio evento ou, no drift, as que elas fizeram para eventos de drift de outras semanas, com a mesma classe e carro aceito (`driftPicksFromOtherWeeks`, sugestão do agente). Sem nenhuma, o evento fica sem sugestão.
 
 ## 0. Estado da implementação (2026-11-08)
 

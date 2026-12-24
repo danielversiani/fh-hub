@@ -7,13 +7,7 @@ import type {
 } from '../../pipeline/schema/entities';
 import type { Tier } from '../../pipeline/schema/enums';
 import { htmlLang, localePath, t, type Locale, type MessageKey } from '../i18n';
-import {
-  BrainAfkChip,
-  ClassChip,
-  DifficultyText,
-  PlatformChip,
-  RarityChip,
-} from '../islands/CarCard';
+import { BrainAfkChip, DifficultyText, PlatformChip, RarityChip } from '../islands/CarCard';
 import Base from '../layouts/Base.astro';
 import {
   currentSeason,
@@ -27,15 +21,20 @@ import {
 import {
   challengeText,
   eventName,
+  driftPicksFromOtherWeeks,
   eventTypeLabel,
-  formatReward,
-  formatTarget,
-  requirementText,
+  pictureCar,
+  quarterGroups,
+  rewardCarName,
+  rewardParts,
   seasonEndsAt,
   SHEET_AUTHORS,
 } from '../lib/playlist';
+import { thumbUrl } from '../lib/thumb';
 import { formatShareCode, TIER_LABELS } from '../lib/ui';
-import EventIcon from './EventIcon.astro';
+import { slugify } from '../../pipeline/lib/text';
+import EventFace from './EventFace.astro';
+import '../styles/event-cards.css';
 
 interface Props {
   locale: Locale;
@@ -60,8 +59,8 @@ const CAR_CATEGORIES = [
   'trial',
   'weekly-challenge',
   'rivals',
-  'pr-stunt',
   'horizon-life',
+  'pr-stunt',
 ];
 const SLOT_ORDER = ['meta', 'off-meta', 'purist', 'meme'];
 
@@ -77,6 +76,16 @@ for (const p of season
   bySource.set(p.sourceId, [...(bySource.get(p.sourceId) ?? []), p]);
   sheetPicks.set(p.eventId, bySource);
 }
+// Drift events nobody has filled in yet: drift tunes recommended in other weeks that fit.
+const everyWeek = [...new Set(seasons.flatMap((s) => [s.id, s.seriesId]))];
+const allEvents = everyWeek.flatMap(loadEvents);
+const allPicks = everyWeek.flatMap(loadEventPicks);
+const otherWeeks = new Map(
+  events
+    .filter((e) => !sheetPicks.has(e.id))
+    .map((e) => [e.id, driftPicksFromOtherWeeks(e, allEvents, allPicks)] as const)
+    .filter(([, list]) => list.length > 0),
+);
 const picks = new Map<string, Suggestion[]>();
 for (const s of season
   ? [...loadSuggestions(season.id), ...(season.current ? loadSuggestions(season.seriesId) : [])]
@@ -85,11 +94,40 @@ for (const s of season
 }
 // One section per kind of event, with a rule between them (owner's request): races first, then
 // The Trial, challenges, rivals, stunts…
-const groups = CAR_CATEGORIES.map((category) => ({
+const byKind = CAR_CATEGORIES.map((category) => ({
   category,
   events: events.filter((e) => e.category === category),
 })).filter((g) => g.events.length > 0);
+// After The Trial (two rows high), kinds with a single event come first: they fill its side.
+const beside = (g: { category: string; events: unknown[] }) =>
+  ['championship', 'trial'].includes(g.category) ? 0 : g.events.length === 1 ? 1 : 2;
+const groups = byKind.sort((a, b) => beside(a) - beside(b));
+const quarters = quarterGroups(
+  groups.map((g) => ({ category: g.category, count: g.events.length })),
+);
 const otherEvents = events.filter((e) => !CAR_CATEGORIES.includes(e.category));
+// The cars that points unlock get their own panel on top, like the game's season page; the daily
+// challenges share one card, also like there.
+const pointRewards = otherEvents.filter((e) => e.points !== undefined && rewardCarName(e.reward));
+const dailies = otherEvents.filter((e) => e.category === 'daily-challenge');
+const extras = otherEvents.filter((e) => !pointRewards.includes(e) && !dailies.includes(e));
+
+const carByName = new Map([...cars.values()].map((c) => [slugify(c.displayName), c]));
+const rewardCar = (event: PlaylistEvent) => {
+  const name = rewardCarName(event.reward);
+  return name ? carByName.get(slugify(name)) : undefined;
+};
+/** The car in an event's picture (see pictureCar in lib/playlist). */
+const photoOf = (event: PlaylistEvent) =>
+  pictureCar(
+    event,
+    [
+      ...[...(sheetPicks.get(event.id)?.values() ?? [])].flat(),
+      ...(otherWeeks.get(event.id) ?? []),
+      ...(picks.get(event.id) ?? []),
+    ].map((p) => p.carId),
+    cars,
+  );
 
 const dateFmt = new Intl.DateTimeFormat(htmlLang(locale), {
   day: 'numeric',
@@ -233,310 +271,372 @@ const reasonText = (pick: Suggestion) => {
         </details>
       </nav>
 
-      {groups.map((g) => (
-        <section>
-          <h2 class="group-title">
-            <span class="display text-2xl">
-              {t(locale, `eventCategory.${g.category}` as MessageKey)}
-            </span>
-            <span class="label">{g.events.length}</span>
-          </h2>
-          <div class="tile-grid mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {g.events.map((event) => {
-              const req = event.requirement;
-              const byCategory = SLOT_ORDER.map((category) => ({
-                category,
-                picks: (picks.get(event.id) ?? []).filter((p) => p.category === category),
-              })).filter((s) => s.picks.length > 0);
-              const reward = formatReward(locale, event.reward);
-              const community = [...(sheetPicks.get(event.id) ?? new Map<string, EventPick[]>())];
+      {pointRewards.length > 0 && (
+        <section class="ev-rewards mt-6">
+          <h2 class="display text-2xl sm:text-3xl">{t(locale, 'playlist.rewardsTitle')}</h2>
+          <ul class="mt-3 grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
+            {pointRewards.map((event) => {
+              const car = rewardCar(event);
               return (
-                <details id={event.id} class="card group relative overflow-hidden">
-                  <summary class="relative block min-h-44 p-5">
-                    <span
-                      class="display pointer-events-none absolute -bottom-3 right-1 select-none text-[6rem] text-season opacity-[0.07]"
-                      aria-hidden="true"
-                    >
-                      {req.class ?? '★'}
-                    </span>
-                    <span class="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-season/15 text-season">
-                      <EventIcon category={event.category} />
-                    </span>
-                    <p class="eyebrow pr-12 text-season">{eventTypeLabel(locale, event.type)}</p>
-                    <h3 class="display mt-1 pr-10 text-2xl">{event.name}</h3>
-                    <p class="mt-3 flex flex-wrap items-center gap-2">
-                      <ClassChip cls={req.class} />
-                      <span class="font-semibold">{requirementText(locale, event)}</span>
-                    </p>
-                    {req.target && (
-                      <p class="mt-1 text-sm text-muted">
-                        {t(locale, 'playlist.target')}: {formatTarget(locale, req.target)}
-                      </p>
-                    )}
-                    {event.routes.length > 0 && (
-                      <p class="mt-1 text-xs text-muted">
-                        {event.surface && `${t(locale, `surface.${event.surface}`)} · `}
-                        {event.routes.map((r) => r.name).join(', ')}
-                      </p>
-                    )}
-                    <div class="mt-4 flex items-center gap-2 border-t border-border pt-3 text-xs">
-                      {reward && (
-                        <>
-                          <span class="label text-season">{t(locale, 'playlist.reward')}</span>
-                          <span class="truncate">{reward}</span>
-                        </>
-                      )}
-                      <span class="label ml-auto whitespace-nowrap group-open:text-accent">
-                        {t(locale, 'playlist.seeSuggestions')} ▾
-                      </span>
-                    </div>
-                    {community.length > 0 && (
-                      <p class="mt-2 text-xs text-muted">
-                        {t(locale, 'playlist.recommendedBy', {
-                          who: [
-                            ...community.map(([id]) => SHEET_AUTHORS[id] ?? id),
-                            ...(byCategory.length > 0 ? ['Forza Paddock'] : []),
-                          ].join(' · '),
-                        })}
-                      </p>
-                    )}
-                  </summary>
-                  <div class="flex flex-col gap-5 border-t border-border p-5">
-                    {community.map(([sourceId, list]) => (
-                      <section>
-                        <h4 class="surface-divider">
+                <li>
+                  <p class="ev-bar">
+                    <span>{eventTypeLabel(locale, event.type)}</span>
+                    <span>{t(locale, 'playlist.rewardAt', { n: event.points! })}</span>
+                  </p>
+                  <div class="ev-prize">
+                    <div>
+                      {car ? (
+                        <a href={localePath(locale, `/cars/${car.id}/`)} class="hover:text-accent">
+                          {car.model}
                           <span>
-                            {t(locale, 'playlist.recommendedBy', {
-                              who: SHEET_AUTHORS[sourceId] ?? sourceId,
-                            })}
+                            {car.year} {car.make}
                           </span>
-                        </h4>
-                        <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                          {list.map((p) => {
-                            const car = cars.get(p.carId);
-                            const tune = p.tuneId ? tuneIndex.get(p.tuneId) : undefined;
-                            const tunerName = p.tunerId
-                              ? (tuners.get(p.tunerId)?.displayName ?? p.tunerId)
-                              : '';
-                            return (
-                              <div class="build-card flex flex-col gap-2">
-                                <div>
-                                  {/* py + negative my: ≥ 24 px hit areas without moving the lines (S3). */}
-                                  <a
-                                    href={localePath(locale, `/cars/${p.carId}/`)}
-                                    class="-my-0.5 inline-block py-0.5 text-lg font-semibold leading-tight hover:text-accent"
-                                  >
-                                    {car?.model ?? p.carId}
-                                  </a>
-                                  <p class="text-xs text-muted">
-                                    {car?.make} · {car?.year}
-                                  </p>
-                                </div>
-                                {p.shareCode ? (
-                                  <button
-                                    type="button"
-                                    data-copy={p.shareCode}
-                                    data-copied-label={t(locale, 'common.copied')}
-                                    title={t(locale, 'common.copy')}
-                                    class="code-box code-digits w-full text-left text-lg hover:border-accent"
-                                  >
-                                    {formatShareCode(p.shareCode)}
-                                  </button>
-                                ) : (
-                                  tunerName && (
-                                    <p class="code-box text-xs text-muted">
-                                      {t(locale, 'common.noCode', { tuner: tunerName })}
-                                    </p>
-                                  )
-                                )}
-                                {tunerName && (
-                                  <p>
-                                    <span class="label mr-1.5">{t(locale, 'card.tuneBy')}</span>
-                                    <a
-                                      href={localePath(locale, `/tuners/${p.tunerId}/`)}
-                                      class="-my-1 inline-block py-1 font-semibold hover:text-accent"
-                                    >
-                                      {tunerName}
-                                    </a>
-                                  </p>
-                                )}
-                                {(p.tuneName || tune?.difficulty) && (
-                                  <p class="text-xs text-muted">
-                                    {p.tuneName}
-                                    {tune?.difficulty && (
-                                      <>
-                                        {p.tuneName && ' · '}
-                                        <DifficultyText
-                                          difficulty={tune.difficulty}
-                                          label={t(locale, `difficulty.${tune.difficulty}`)}
-                                        />
-                                      </>
-                                    )}
-                                  </p>
-                                )}
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </section>
-                    ))}
-                    {community.length > 0 && byCategory.length > 0 && (
-                      <div>
-                        <h4 class="display text-lg text-accent">
-                          {t(locale, 'playlist.autoTitle')}
-                        </h4>
-                        <p class="text-xs text-muted">{t(locale, 'playlist.autoLead')}</p>
-                      </div>
+                        </a>
+                      ) : (
+                        rewardCarName(event.reward)
+                      )}
+                      {car?.rarity && (
+                        <span class={`ev-tag ev-tag-${car.rarity}`}>
+                          {t(locale, `rarity.${car.rarity}`)}
+                        </span>
+                      )}
+                    </div>
+                    {car?.image && (
+                      <img src={thumbUrl(car.image, 320)} alt="" loading="lazy" decoding="async" />
                     )}
-                    {byCategory.length > 0
-                      ? byCategory.map(({ category, picks: list }) => (
-                          <section>
-                            <h4 class="surface-divider">
-                              <span>{t(locale, `category.${category}` as MessageKey)}</span>
-                            </h4>
-                            <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                              {list.map((pick) => {
-                                const tune = tuneIndex.get(pick.tuneId);
-                                const car = cars.get(pick.carId);
-                                const platformTier = tune
-                                  ? tierOf.get(`${pick.carId}|${tune.class}|${tune.surface}`)
-                                  : undefined;
-                                const tunerName = tune
-                                  ? (tuners.get(tune.tunerId)?.displayName ?? tune.tunerId)
-                                  : '';
-                                const specs = [
-                                  tune?.drivetrain,
-                                  tune?.tires && t(locale, `tires.${tune.tires}` as MessageKey),
-                                  tune?.role && t(locale, `role.${tune.role}` as MessageKey),
-                                ].filter(Boolean);
-                                return (
-                                  <div class="build-card flex flex-col gap-2">
-                                    <div class="flex items-center gap-2">
-                                      {platformTier && (
-                                        <PlatformChip
-                                          tier={platformTier}
-                                          label={t(locale, `tier.${platformTier}` as MessageKey)}
-                                        />
-                                      )}
-                                      {car?.rarity && (
-                                        <RarityChip
-                                          rarity={car.rarity}
-                                          label={t(locale, `rarity.${car.rarity}`)}
-                                        />
-                                      )}
-                                    </div>
-                                    <div>
-                                      <a
-                                        href={localePath(locale, `/cars/${pick.carId}/`)}
-                                        class="-my-0.5 inline-block py-0.5 text-lg font-semibold leading-tight hover:text-accent"
-                                      >
-                                        {car?.model ?? pick.carId}
-                                      </a>
-                                      <p class="text-xs text-muted">
-                                        {car?.make} · {car?.year}
-                                      </p>
-                                    </div>
-                                    {tune?.shareCode ? (
-                                      <button
-                                        type="button"
-                                        data-copy={tune.shareCode}
-                                        data-copied-label={t(locale, 'common.copied')}
-                                        title={t(locale, 'common.copy')}
-                                        class="code-box code-digits w-full text-left text-lg hover:border-accent"
-                                      >
-                                        {formatShareCode(tune.shareCode)}
-                                      </button>
-                                    ) : (
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
+      <div class="ev-board">
+        {groups.map((g) => (
+          <section
+            class:list={[
+              'ev-group',
+              `ev-group-${Math.min(g.events.length, 4)}`,
+              quarters.has(g.category) && 'ev-quarter',
+            ]}
+            data-kind={g.category}
+          >
+            <h2 class="group-title">
+              <span class="display text-2xl">
+                {t(locale, `eventCategory.${g.category}` as MessageKey)}
+              </span>
+              <span class="label">{g.events.length}</span>
+            </h2>
+            <div class="tile-grid mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {g.events.map((event) => {
+                const req = event.requirement;
+                const byCategory = SLOT_ORDER.map((category) => ({
+                  category,
+                  picks: (picks.get(event.id) ?? []).filter((p) => p.category === category),
+                })).filter((s) => s.picks.length > 0);
+                // [who recommends it, their picks, whether they come from other weeks].
+                const other = otherWeeks.get(event.id);
+                const community: [string, EventPick[], boolean][] = other
+                  ? [...Map.groupBy(other, (p) => p.sourceId)].map(([id, list]) => [id, list, true])
+                  : [...(sheetPicks.get(event.id) ?? [])].map(([id, list]) => [id, list, false]);
+                return (
+                  <details id={event.id} class="ev-card" data-kind={event.category}>
+                    <summary>
+                      <EventFace
+                        locale={locale}
+                        event={event}
+                        car={photoOf(event)}
+                        rewardRarity={rewardCar(event)?.rarity}
+                      />
+                      <p class="ev-more">
+                        <span>
+                          {t(
+                            locale,
+                            community.length + byCategory.length > 0
+                              ? 'playlist.seeSuggestions'
+                              : 'playlist.noneYet',
+                          )}{' '}
+                          ▾
+                        </span>
+                        {community.length > 0 && (
+                          <small>
+                            {[
+                              ...community.map(([id]) => SHEET_AUTHORS[id] ?? id),
+                              ...(byCategory.length > 0 ? ['Forza Paddock'] : []),
+                            ].join(' · ')}
+                          </small>
+                        )}
+                      </p>
+                    </summary>
+                    <div class="ev-body">
+                      {community.map(([sourceId, list, fromOtherWeeks]) => (
+                        <section>
+                          <h4 class="surface-divider">
+                            <span>
+                              {t(
+                                locale,
+                                fromOtherWeeks
+                                  ? 'playlist.driftFromOtherWeeks'
+                                  : 'playlist.recommendedBy',
+                                { who: SHEET_AUTHORS[sourceId] ?? sourceId },
+                              )}
+                            </span>
+                          </h4>
+                          <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                            {list.map((p) => {
+                              const car = cars.get(p.carId);
+                              const tune = p.tuneId ? tuneIndex.get(p.tuneId) : undefined;
+                              const tunerName = p.tunerId
+                                ? (tuners.get(p.tunerId)?.displayName ?? p.tunerId)
+                                : '';
+                              return (
+                                <div class="build-card flex flex-col gap-2">
+                                  <div>
+                                    {/* py + negative my: ≥ 24 px hit areas without moving the lines (S3). */}
+                                    <a
+                                      href={localePath(locale, `/cars/${p.carId}/`)}
+                                      class="-my-0.5 inline-block py-0.5 text-lg font-semibold leading-tight hover:text-accent"
+                                    >
+                                      {car?.model ?? p.carId}
+                                    </a>
+                                    <p class="text-xs text-muted">
+                                      {car?.make} · {car?.year}
+                                    </p>
+                                  </div>
+                                  {p.shareCode ? (
+                                    <button
+                                      type="button"
+                                      data-copy={p.shareCode}
+                                      data-copied-label={t(locale, 'common.copied')}
+                                      title={t(locale, 'common.copy')}
+                                      class="code-box code-digits w-full text-left text-lg hover:border-accent"
+                                    >
+                                      {formatShareCode(p.shareCode)}
+                                    </button>
+                                  ) : (
+                                    tunerName && (
                                       <p class="code-box text-xs text-muted">
                                         {t(locale, 'common.noCode', { tuner: tunerName })}
                                       </p>
-                                    )}
+                                    )
+                                  )}
+                                  {tunerName && (
                                     <p>
                                       <span class="label mr-1.5">{t(locale, 'card.tuneBy')}</span>
                                       <a
-                                        href={localePath(locale, `/tuners/${tune?.tunerId}/`)}
+                                        href={localePath(locale, `/tuners/${p.tunerId}/`)}
                                         class="-my-1 inline-block py-1 font-semibold hover:text-accent"
                                       >
                                         {tunerName}
                                       </a>
                                     </p>
-                                    {/* A div, not a p: the chip is a <details> (not phrasing content). */}
-                                    {tune?.brainAfk && (
-                                      <div>
-                                        <BrainAfkChip
-                                          label={t(locale, 'card.brainAfk')}
-                                          help={t(locale, 'card.brainAfkHelp')}
-                                        />
-                                      </div>
-                                    )}
-                                    {(specs.length > 0 || tune?.difficulty) && (
-                                      <p class="text-sm">
-                                        {specs.join(' · ')}
-                                        {tune?.difficulty && (
-                                          <>
-                                            {specs.length > 0 && ' · '}
-                                            <DifficultyText
-                                              difficulty={tune.difficulty}
-                                              label={t(locale, `difficulty.${tune.difficulty}`)}
-                                            />
-                                          </>
-                                        )}
-                                      </p>
-                                    )}
+                                  )}
+                                  {(p.tuneName || tune?.difficulty) && (
                                     <p class="text-xs text-muted">
-                                      {reasonText(pick)}
-                                      {tune?.createdAt &&
-                                        ` · ${t(locale, 'card.tuneDate', { date: fmt(tune.createdAt) })}`}
+                                      {p.tuneName}
+                                      {tune?.difficulty && (
+                                        <>
+                                          {p.tuneName && ' · '}
+                                          <DifficultyText
+                                            difficulty={tune.difficulty}
+                                            label={t(locale, `difficulty.${tune.difficulty}`)}
+                                          />
+                                        </>
+                                      )}
                                     </p>
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          </section>
-                        ))
-                      : community.length === 0 && (
-                          <p class="text-sm text-muted">
-                            {req.status === 'partial'
-                              ? t(locale, 'playlist.partialNote', {
-                                  what: t(
-                                    locale,
-                                    req.scope === 'drivetrain'
-                                      ? 'playlist.partial.drivetrain'
-                                      : 'playlist.partial.rarity',
-                                  ),
-                                })
-                              : req.status === 'unparsed'
-                                ? t(locale, 'playlist.unknownNote')
-                                : t(locale, 'playlist.noSuggestions')}
-                          </p>
-                        )}
-                  </div>
-                </details>
-              );
-            })}
-          </div>
-        </section>
-      ))}
+                                  )}
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </section>
+                      ))}
+                      {community.length > 0 && byCategory.length > 0 && (
+                        <div>
+                          <h4 class="display text-lg text-accent">
+                            {t(locale, 'playlist.autoTitle')}
+                          </h4>
+                          <p class="text-xs text-muted">{t(locale, 'playlist.autoLead')}</p>
+                        </div>
+                      )}
+                      {byCategory.length > 0
+                        ? byCategory.map(({ category, picks: list }) => (
+                            <section>
+                              <h4 class="surface-divider">
+                                <span>{t(locale, `category.${category}` as MessageKey)}</span>
+                              </h4>
+                              <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                                {list.map((pick) => {
+                                  const tune = tuneIndex.get(pick.tuneId);
+                                  const car = cars.get(pick.carId);
+                                  const platformTier = tune
+                                    ? tierOf.get(`${pick.carId}|${tune.class}|${tune.surface}`)
+                                    : undefined;
+                                  const tunerName = tune
+                                    ? (tuners.get(tune.tunerId)?.displayName ?? tune.tunerId)
+                                    : '';
+                                  const specs = [
+                                    tune?.drivetrain,
+                                    tune?.tires && t(locale, `tires.${tune.tires}` as MessageKey),
+                                    tune?.role && t(locale, `role.${tune.role}` as MessageKey),
+                                  ].filter(Boolean);
+                                  return (
+                                    <div class="build-card flex flex-col gap-2">
+                                      <div class="flex items-center gap-2">
+                                        {platformTier && (
+                                          <PlatformChip
+                                            tier={platformTier}
+                                            label={t(locale, `tier.${platformTier}` as MessageKey)}
+                                          />
+                                        )}
+                                        {car?.rarity && (
+                                          <RarityChip
+                                            rarity={car.rarity}
+                                            label={t(locale, `rarity.${car.rarity}`)}
+                                          />
+                                        )}
+                                      </div>
+                                      <div>
+                                        <a
+                                          href={localePath(locale, `/cars/${pick.carId}/`)}
+                                          class="-my-0.5 inline-block py-0.5 text-lg font-semibold leading-tight hover:text-accent"
+                                        >
+                                          {car?.model ?? pick.carId}
+                                        </a>
+                                        <p class="text-xs text-muted">
+                                          {car?.make} · {car?.year}
+                                        </p>
+                                      </div>
+                                      {tune?.shareCode ? (
+                                        <button
+                                          type="button"
+                                          data-copy={tune.shareCode}
+                                          data-copied-label={t(locale, 'common.copied')}
+                                          title={t(locale, 'common.copy')}
+                                          class="code-box code-digits w-full text-left text-lg hover:border-accent"
+                                        >
+                                          {formatShareCode(tune.shareCode)}
+                                        </button>
+                                      ) : (
+                                        <p class="code-box text-xs text-muted">
+                                          {t(locale, 'common.noCode', { tuner: tunerName })}
+                                        </p>
+                                      )}
+                                      <p>
+                                        <span class="label mr-1.5">{t(locale, 'card.tuneBy')}</span>
+                                        <a
+                                          href={localePath(locale, `/tuners/${tune?.tunerId}/`)}
+                                          class="-my-1 inline-block py-1 font-semibold hover:text-accent"
+                                        >
+                                          {tunerName}
+                                        </a>
+                                      </p>
+                                      {/* A div, not a p: the chip is a <details> (not phrasing content). */}
+                                      {tune?.brainAfk && (
+                                        <div>
+                                          <BrainAfkChip
+                                            label={t(locale, 'card.brainAfk')}
+                                            help={t(locale, 'card.brainAfkHelp')}
+                                          />
+                                        </div>
+                                      )}
+                                      {(specs.length > 0 || tune?.difficulty) && (
+                                        <p class="text-sm">
+                                          {specs.join(' · ')}
+                                          {tune?.difficulty && (
+                                            <>
+                                              {specs.length > 0 && ' · '}
+                                              <DifficultyText
+                                                difficulty={tune.difficulty}
+                                                label={t(locale, `difficulty.${tune.difficulty}`)}
+                                              />
+                                            </>
+                                          )}
+                                        </p>
+                                      )}
+                                      <p class="text-xs text-muted">
+                                        {reasonText(pick)}
+                                        {tune?.createdAt &&
+                                          ` · ${t(locale, 'card.tuneDate', { date: fmt(tune.createdAt) })}`}
+                                      </p>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            </section>
+                          ))
+                        : community.length === 0 && (
+                            <p class="text-sm text-muted">
+                              {req.status === 'partial'
+                                ? t(locale, 'playlist.partialNote', {
+                                    what: t(
+                                      locale,
+                                      req.scope === 'drivetrain'
+                                        ? 'playlist.partial.drivetrain'
+                                        : 'playlist.partial.rarity',
+                                    ),
+                                  })
+                                : req.status === 'unparsed'
+                                  ? t(locale, 'playlist.unknownNote')
+                                  : t(
+                                      locale,
+                                      event.discipline === 'drift' || event.discipline === 'drag'
+                                        ? 'playlist.noEventPicks'
+                                        : 'playlist.noSuggestions',
+                                    )}
+                            </p>
+                          )}
+                    </div>
+                  </details>
+                );
+              })}
+            </div>
+          </section>
+        ))}
 
-      {otherEvents.length > 0 && (
-        <section>
-          <h2 class="group-title">
-            <span class="display text-2xl">{t(locale, 'playlist.otherEvents')}</span>
-          </h2>
-          <ul class="mt-4 grid gap-2 sm:grid-cols-2">
-            {otherEvents.map((event) => (
-              <li class="card flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 text-sm">
-                <span class="eyebrow text-season">{eventTypeLabel(locale, event.type)}</span>
-                <span class="font-semibold">{eventName(locale, event)}</span>
-                <span class="w-full text-muted">{challengeText(locale, event)}</span>
-                {event.reward && (
-                  <span class="text-xs text-muted">{formatReward(locale, event.reward)}</span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+        {(dailies.length > 0 || extras.length > 0) && (
+          <section class="ev-group ev-group-3">
+            <h2 class="group-title">
+              <span class="display text-2xl">{t(locale, 'playlist.otherEvents')}</span>
+              <span class="label">{dailies.length + extras.length}</span>
+            </h2>
+            <div class="tile-grid mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {dailies.length > 0 && (
+                <article class="ev-card ev-dailies" data-kind="daily-challenge">
+                  <h3 class="ev-type">{t(locale, 'eventCategory.daily-challenge')}</h3>
+                  <ul>
+                    {dailies.map((event) => {
+                      const reward = rewardParts(locale, event.reward);
+                      return (
+                        <li>
+                          <strong>{eventName(locale, event)}</strong>
+                          <span>{challengeText(locale, event)}</span>
+                          {reward && (
+                            <b>
+                              {reward.credits && <span class="ev-cr">CR</span>}
+                              {reward.text}
+                            </b>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </article>
+              )}
+              {extras.map((event) => (
+                <article id={event.id} class="ev-card ev-small" data-kind={event.category}>
+                  <EventFace
+                    locale={locale}
+                    event={event}
+                    rewardRarity={rewardCar(event)?.rarity}
+                  />
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
 
       <p class="mt-10 text-xs text-muted">
         <a
@@ -551,3 +651,19 @@ const reasonText = (pick: Suggestion) => {
     </>
   )}
 </Base>
+
+<script>
+  // Opening a card gives it the whole row, which can move it: keep it in view.
+  document.addEventListener(
+    'toggle',
+    (e) => {
+      const card = e.target as HTMLElement;
+      if (!(card instanceof HTMLDetailsElement) || !card.open || !card.matches('.ev-card')) return;
+      const { top } = card.getBoundingClientRect();
+      if (top >= 80 && top <= window.innerHeight * 0.5) return;
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      card.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
+    },
+    true,
+  );
+</script>

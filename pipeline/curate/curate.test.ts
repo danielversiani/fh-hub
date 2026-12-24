@@ -142,6 +142,13 @@ describe('curate', () => {
     expect(r.suggestions).toHaveLength(0);
   });
 
+  it('does not offer racing tunes for drift and drag events', () => {
+    for (const discipline of ['drift', 'drag'] as const) {
+      const other = { ...event, id: discipline, discipline };
+      expect(curate({ ...dataset, events: [other] }, config, sources).suggestions).toHaveLength(0);
+    }
+  });
+
   it('fills the four slots in order without repeating a tune and respecting the surface', () => {
     const picks = result.suggestions.filter((s) => s.eventId === event.id);
     expect(picks.map((p) => p.category)).toEqual(['meta', 'off-meta', 'purist', 'meme']);

@@ -58,7 +58,7 @@ export function parseTarget(text: string): EventTarget | undefined {
   if (m) return { kind: 'speed', value: num(m[1]!), unit: 'mph', raw };
   m = /^([\d,.]+)\s*(feet|ft)$/i.exec(raw);
   if (m) return { kind: 'distance', value: num(m[1]!), unit: 'ft', raw };
-  m = /^([\d,]+)\s*points$/i.exec(raw);
+  m = /^([\d,]+)\s*(?:points|pts)$/i.exec(raw);
   if (m) return { kind: 'score', value: num(m[1]!), unit: 'pts', raw };
   m = /^(?:(\d+):)?(\d{1,2}(?:\.\d+)?)(?:\s*seconds)?$/i.exec(raw);
   if (m) return { kind: 'time', value: Number(m[1] ?? 0) * 60 + Number(m[2]), unit: 's', raw };
@@ -85,7 +85,7 @@ const COUNTRY_ALIASES: Readonly<Record<string, string>> = {
  *   "1980s Retro Super Saloons - C Class"  decade (+ car type) + class
  *   "2010s S2 Class - 205.0 mph"           decade + class + target (no dash before the class)
  *   "1991 Toyota Sera - B Class - 19.000 seconds"   specific car + class + target
- *   "Japan - A Class - 1:06.000"           whole map + class + target
+ *   "Japan - A Class - 1:06.000"           country + class + target (Japanese cars, not the map)
  *   "Rarity: Legendary - S2 Class"         rarity (not in the roster → partial)
  *   "2000s Total FWD - B Class"            stock drivetrain (not in the roster → partial)
  *   "1980s Total Rally - B Class"          every car type containing "Rally"
@@ -156,7 +156,7 @@ export class RequirementParser {
 
   private parseSubject(subject: string): Omit<Requirement, 'class' | 'target'> {
     const label = subject.trim();
-    if (!label || /^(japan|anything goes)$/i.test(label)) {
+    if (!label || /^anything goes$/i.test(label)) {
       return { status: 'parsed', scope: 'any', scopeLabel: label || undefined };
     }
 

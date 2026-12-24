@@ -7,6 +7,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 ## [Não lançado]
 
 ### Adicionado
+- 2026-12-23: **Playlist: eventos em cards no formato do jogo** (o dono: *"Eu queria usar o formato igual do jogo, com o mesmo "card" de evento, pra ficar fácil de reconhecer"*): tipo em verde, nome, carro no meio e faixa branca com classe e prêmio; The Trial alto, com as pistas; desafios diários num card só; recompensas da temporada no alto da página. Desenho próprio, sem arte do jogo. Também passam a aparecer as metas em "pts" (zona de drift, Drift Attack), a partir da próxima sincronização, e os tempos saem em português.
+- 2026-12-23: **Playlist: o carro do card serve para o evento** (o dono viu um Mazda 787B num evento de drift): drift e arrancada não recebem mais tunes de corrida; eventos "Japan" pedem carro japonês, antes lidos como "qualquer carro"; e a foto só mostra carro que o evento aceita, senão aparece o símbolo do evento.
 - 2026-12-23: **Página do app: a vibração vale para DualSense e Xbox** (o dono: *"Pode atualizar. Eu já testei com o controle do Xbox"*): o texto de "Sinta o limite" e a pergunta sobre o controle, em português e inglês, com as ligações que funcionam no Xbox.
 - 2026-12-23: **App 0.1.1-beta.7** (o dono: *"Atualiza a versão do site com essa daí que tem o controle mais bonito"*): o visual novo, a página de vibração e a condição da pista, tudo descrito nos itens abaixo. O prazo dos betas não muda (45 dias a partir da montagem), e a beta 6 continua valendo até o fim do dela. As três imagens da janela na página do app mostram a versão nova.
 - 2026-12-23: **App: uma página só para a vibração** ([ADR-0043](docs/adr/0043-uma-pagina-de-vibracao.md); desenho aprovado pelo dono; não sentida no jogo):

@@ -118,9 +118,11 @@ describe('RequirementParser', () => {
       activities: ['Speed Zones', 'Touge'],
     }));
 
-  it('whole map and "Anything Goes"', () => {
+  it('"Japan" asks for Japanese cars; "Anything Goes" takes any', () => {
     expect(parser.parse('PR Stunt - Danger Sign', 'Japan - A Class - 698.8 feet')).toMatchObject({
-      scope: 'any',
+      scope: 'country',
+      scopeLabel: 'Japan',
+      carIds: CARS.filter((c) => c.country === 'Japan').map((c) => c.id),
       class: 'A',
       target: { kind: 'distance', value: 698.8 },
     });
@@ -142,6 +144,7 @@ describe('RequirementParser', () => {
 describe('parseTarget / parseRoute', () => {
   it('targets', () => {
     expect(parseTarget('1:17.000')).toMatchObject({ kind: 'time', value: 77 });
+    expect(parseTarget('55,000 pts')).toMatchObject({ kind: 'score', value: 55000, unit: 'pts' });
     expect(parseTarget('1,312.3 ft')).toMatchObject({ kind: 'distance', value: 1312.3 });
   });
   it('routes', () => {
