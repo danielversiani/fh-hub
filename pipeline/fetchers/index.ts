@@ -4,7 +4,7 @@ import { unflatten } from 'devalue';
 import type { TabPayload } from '../adapters/types';
 import { fetchBytes, HttpError } from '../lib/http';
 import { parseCsv } from '../lib/table';
-import type { SourceDef, SourceTab } from '../schema/source';
+import { privateDocEnv, type SourceDef, type SourceTab } from '../schema/source';
 import { downloadFhstatsOnline, downloadFhstatsRivals } from './fhstats';
 import { downloadCategory, downloadPageImages } from './mediawiki';
 import { downloadQqDoc } from './qq-docs';
@@ -47,6 +47,18 @@ async function downloadGoogleCsv(source: SourceDef, tab: SourceTab): Promise<Buf
     throw new Error(`[${source.id}/${tab.id}] sheet is not publicly readable (got HTML)`);
   }
   return bytes;
+}
+
+/** The source with its document address: a private one keeps it in the environment (ADR-0044). */
+export const withAddress = (source: SourceDef): SourceDef =>
+  source.private
+    ? { ...source, docId: process.env[privateDocEnv(source.id)]?.trim() || undefined }
+    : source;
+
+/** A message safe for logs and data files: without the address of a private source. */
+export function withoutAddress(source: SourceDef, message: string): string {
+  const docId = source.private && withAddress(source).docId;
+  return docId ? message.replaceAll(docId, '<private>') : message;
 }
 
 export const xlsxExportUrl = (docId: string): string =>
@@ -134,9 +146,12 @@ async function downloadTab(
 
 /** Downloads every tab of a source. Workbook-based sources are downloaded once. */
 export async function downloadSource(
-  source: SourceDef,
+  definition: SourceDef,
   hints: DownloadHints = {},
 ): Promise<RawTab[]> {
+  const source = withAddress(definition);
+  if (source.private && !source.docId)
+    throw new Error(`[${source.id}] no address in the environment`);
   const ext = extFor(source);
   const result: RawTab[] = [];
   let workbook: Buffer | undefined;

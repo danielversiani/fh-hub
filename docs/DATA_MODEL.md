@@ -258,14 +258,28 @@ PlaylistEvent {
 
 ### CustomEvent (comunidade)
 ```ts
-{ id: string; sourceId: string; organizer: string; name: string;
+{ id: string; kind?: "tracks" /* lista de pistas, não um campeonato */;
+  sourceId: string; organizer: string; name: string;
   groups: { name: string /* ex.: "Tier 1 car pack (NFS Legends)" */; entries: {
     row: number; kind: "car" | "route"; label: string; carText: string; carId: string | null;
     tuneCode?: string /* tune (car) ou evento (route) */; liveryCode?: string; liveryNote?: string;
     pi?: number; adjustableAero?: boolean; drivetrain?: Drivetrain; tunedBy?: string /* tunador ou criador da rota */
+    role?: "cop" /* carro da polícia */; tires?: TireCompound;
+    times?: { track: string; timeMs: number }[] /* medidos pelo organizador */;
+    laps?: number; km?: number /* rotas */
   }[] }[] }
 ```
-⏳ Descrição traduzida (`description: { "pt-BR", en }`) entra com o módulo M13.
+
+### Championship (data/manual/championships.yaml)
+Os textos escritos à mão da página de um campeonato ([ADR-0044](adr/0044-campeonatos-da-comunidade.md)), ligados ao `CustomEvent` de mesmo `id`:
+```ts
+{ organizers: { name: string; alsoKnownAs: string[] /* outros nomes nas planilhas */; about: Localized; links: { label: string; url: string }[] }[];
+  championships: { id: string; name: string; tagline: Localized; summary: Localized; rules: Localized[];
+    fromSheet: boolean /* false: só regras, sem carros na planilha */; coverCarId?: string; surface?: Surface;
+    routes: Record<codigoDoEvento, { difficulty?: "easy"|"medium"|"hard"; minutes?: number }>;
+    tuners: Record<codigoDaTune, string> /* autor, quando a planilha da copa não diz */ }[];
+  groups: Record<string /* título na planilha */, Localized> }
+```
 
 ### ChangeLogEntry
 ```ts
@@ -291,7 +305,7 @@ O mesmo conjunto de arquivos existe em dois lugares: `data/generated/` (público
 | `tunes/index.json` | Versão enxuta de todos os tunes (id, carro, tunador, classe, piso, tags, código, fontes) | Busca global | ✅ |
 | `tunes/by-car/<carId>.json` | Tunes completos de um carro, com observações | Página de carro | ✅ |
 | `laptimes.json` | Tempos de volta | Curadoria, páginas de carro | ✅ |
-| `custom-events.json` | Eventos da comunidade | Módulo M13 | ✅ |
+| `custom-events.json` | Campeonatos da comunidade e listas de pistas | Páginas de campeonatos (M13) | ✅ |
 | `highlights.json` | Novidades do início: tunes atualizadas, carros novos e mudanças de tier, com `magnitude` (quanto maior o salto, maior o destaque) | Página inicial | ✅ |
 | `sources-status.json` | Saúde de cada fonte, com `unhealthySince` (desde quando está com problema) | Página `/status`, alertas de fonte (issues, [ARCHITECTURE §6](ARCHITECTURE.md#6-observabilidade)) | ✅ |
 | `meta/<source-id>.json` | Rankings de meta por fonte | Tabela de meta, curadoria | ✅ |

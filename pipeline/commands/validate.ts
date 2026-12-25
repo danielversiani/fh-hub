@@ -3,7 +3,7 @@ import path from 'node:path';
 import { parseDocument } from 'yaml';
 import type { z } from 'zod';
 import { ADAPTERS } from '../adapters';
-import { loadManual, loadSources, MANUAL_ALIAS_FILES } from '../config';
+import { loadChampionships, loadManual, loadSources, MANUAL_ALIAS_FILES } from '../config';
 import { generatedDir, paths, reviewDir } from '../paths';
 import {
   Car,
@@ -108,6 +108,10 @@ export function validate(): string[] {
       );
       for (const [name, id] of Object.entries(manual.carAliases)) {
         if (!ids.has(id)) errors.push(`car-aliases.yaml: "${name}" points to unknown car id ${id}`);
+      }
+      for (const c of loadChampionships().championships) {
+        if (c.coverCarId && !ids.has(c.coverCarId))
+          errors.push(`championships.yaml: ${c.id}: unknown car id ${c.coverCarId}`);
       }
       for (const id of Object.keys(manual.carRarity)) {
         if (!ids.has(id)) errors.push(`car-rarity.yaml: unknown car id ${id}`);

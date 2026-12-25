@@ -293,3 +293,24 @@ sources:
     permission: granted
     active: true
     weight: 0.6
+
+  - id: whd-cups
+    name: Championships by Wrong Hand Drive
+    kind: google-sheet
+    # His private sheet, shared with this project only: its address never goes into the repository
+    # (ADR-0044). It is read from the environment variable SHEET_WHD_CUPS; without it, the last good
+    # snapshot stays. The credit link goes to his channel.
+    private: true
+    url: https://www.twitch.tv/wrong_hand_drive
+    ownerTuner: Wrong Hand Drive
+    fetcher: google-csv
+    adapter: whd-cups
+    # Only these two tabs are read.
+    tabs:
+      - { id: cups, role: custom-event, gid: '1563766712' }
+      - { id: custom-tracks, role: custom-event, gid: '1388438860' }
+    # Wrong Hand Drive allowed the use of his events expressly, for a section of the site
+    # (per the owner, 2026-12-14), and sent this sheet himself for it (2026-12-25).
+    permission: granted
+    active: true
+    weight: 0.6

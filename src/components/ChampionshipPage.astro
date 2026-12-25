@@ -1,0 +1,188 @@
+---
+import { htmlLang, localePath, t, type Locale } from '../i18n';
+import Base from '../layouts/Base.astro';
+import {
+  championships,
+  groupName,
+  helpers,
+  lapGaps,
+  piRange,
+  shared,
+  type ChampionshipView,
+} from '../lib/championships';
+import { loadMirrors, maps } from '../lib/data';
+import { CHAMPIONSHIPS_PATH } from '../lib/site';
+import ChampionshipCar from './ChampionshipCar.astro';
+import ChampionshipCredits from './ChampionshipCredits.astro';
+import CodeButton from './CodeButton.astro';
+import '../styles/championships.css';
+
+/** One championship: what it is, its rules, every car with its codes, the police and the tracks. */
+interface Props {
+  locale: Locale;
+  championship: ChampionshipView;
+}
+
+const { locale, championship: c } = Astro.props;
+const { file } = championships();
+const { cars } = maps();
+const cover = cars.get(c.text?.coverCarId ?? c.cars.find((e) => e.carId)?.carId ?? '')?.image;
+const mirrored = loadMirrors().some((m) => m.sourceId === c.sourceId);
+const range = piRange(c.cars);
+const drivetrain = shared(c.cars, 'drivetrain');
+const tires = shared(c.cars, 'tires');
+const gaps = lapGaps(c.cars);
+const seconds = new Intl.NumberFormat(htmlLang(locale), {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+const facts = [
+  c.cars.length ? t(locale, 'champ.cars', { n: c.cars.length }) : t(locale, 'champ.anyCar'),
+  c.routes.length && t(locale, 'champ.routes', { n: c.routes.length }),
+  range && t(locale, 'champ.pi', { min: range[0], max: range[1] }),
+  drivetrain,
+  tires && t(locale, 'champ.tires', { name: t(locale, `tires.${tires}`) }),
+].filter(Boolean);
+---
+
+<Base
+  locale={locale}
+  path={`${CHAMPIONSHIPS_PATH}${c.id}/`}
+  title={c.name}
+  description={c.text?.summary[locale] ?? t(locale, 'champ.seo')}
+  noindex
+>
+  <p>
+    <a href={localePath(locale, CHAMPIONSHIPS_PATH)} class="text-sm text-muted hover:text-text">
+      ← {t(locale, 'champ.back')}
+    </a>
+  </p>
+  <header class="cs-hero card">
+    <div>
+      <p class="eyebrow text-season">{t(locale, 'champ.organizedBy', { name: c.organizer })}</p>
+      <h1 class="display mt-2 text-4xl sm:text-6xl">{c.name}</h1>
+      {c.text && <p class="mt-4 max-w-2xl">{c.text.summary[locale]}</p>}
+      <p class="cs-facts mt-4">
+        {facts.map((f) => (
+          <span>{f}</span>
+        ))}
+      </p>
+    </div>
+    {cover && <img src={cover} alt="" decoding="async" />}
+  </header>
+
+  {gaps.length > 0 && (
+    <section class="mt-8">
+      <h2 class="font-semibold">{t(locale, 'champ.gap')}</h2>
+      <ul class="cs-gaps">
+        {gaps.map((g) => (
+          <li class="card">
+            <strong>{t(locale, 'champ.seconds', { n: seconds.format(g.gapMs / 1000) })}</strong>
+            <span>{t(locale, 'champ.gapIn', { track: g.track })}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {c.text && c.text.rules.length > 0 && (
+    <section class="mt-10">
+      <h2 class="display text-3xl">{t(locale, 'champ.rules')}</h2>
+      <ol class="cs-rules">
+        {c.text.rules.map((r) => (
+          <li class="card">{r[locale]}</li>
+        ))}
+      </ol>
+    </section>
+  )}
+
+  {c.cars.length > 0 && (
+    <section class="mt-12">
+      <h2 class="display text-3xl">{t(locale, 'champ.chooseCar')}</h2>
+      {c.packs.length > 1 && (
+        <nav
+          class="choices mt-2 flex flex-wrap gap-2 text-sm"
+          aria-label={t(locale, 'champ.chooseCar')}
+        >
+          {c.packs.map((p) => (
+            <a href={`#${p.id}`}>{groupName(file, locale, p.name)}</a>
+          ))}
+          {c.cops.length > 0 && <a href="#cops">{t(locale, 'champ.cops')}</a>}
+          {c.routes.length > 0 && <a href="#tracks">{t(locale, 'champ.tracks')}</a>}
+        </nav>
+      )}
+      {c.packs.map((p) => (
+        <div id={p.id || undefined} class="cs-pack">
+          {c.packs.length > 1 && (
+            <h3 class="text-xl font-semibold">{groupName(file, locale, p.name)}</h3>
+          )}
+          <ul class="cs-cars">
+            {p.cars.map((e) => (
+              <ChampionshipCar
+                locale={locale}
+                entry={e}
+                hide={{ drivetrain: !!drivetrain, tires: !!tires }}
+              />
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  )}
+
+  {c.cops.length > 0 && (
+    <section id="cops" class="cs-pack cs-police">
+      <h2 class="display text-3xl">{t(locale, 'champ.cops')}</h2>
+      <p class="mt-1 text-muted">{t(locale, 'champ.copsLead')}</p>
+      <ul class="cs-cars">
+        {c.cops.map((e) => (
+          <ChampionshipCar locale={locale} entry={e} />
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {c.routes.length > 0 && (
+    <section id="tracks" class="cs-pack">
+      <h2 class="display text-3xl">{t(locale, 'champ.tracks')}</h2>
+      <p class="mt-1 text-muted">{t(locale, 'champ.tracksLead')}</p>
+      <ul class="cs-tracks cs-tracks-two card mt-4 p-4">
+        {c.routes.map((e) => {
+          const more = c.text?.routes[e.tuneCode ?? ''];
+          return (
+            <li>
+              <span>
+                <span class="font-medium">{e.carText}</span>
+                <span class="cs-track-meta">
+                  {more?.difficulty && (
+                    <span class="cs-level" data-level={more.difficulty}>
+                      {t(locale, `champ.level.${more.difficulty}`)}
+                    </span>
+                  )}
+                  {more?.minutes && <span>{t(locale, 'champ.minutes', { n: more.minutes })}</span>}
+                  {e.tunedBy && <span>{t(locale, 'champ.trackBy', { name: e.tunedBy })}</span>}
+                </span>
+              </span>
+              {e.tuneCode && <CodeButton locale={locale} code={e.tuneCode} what={e.carText} />}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  )}
+
+  <div class="mt-12">
+    <ChampionshipCredits locale={locale} names={helpers(file, [c])} />
+  </div>
+
+  <p class="mt-6 text-sm text-muted">
+    {c.sourceId
+      ? t(locale, 'champ.shared', { name: c.organizer })
+      : t(locale, 'champ.rulesSource', { name: c.organizer })}{' '}
+    {mirrored && (
+      <a href={localePath(locale, `/meta/${c.sourceId}/`)} class="text-accent hover:underline">
+        {t(locale, 'mirror.title', { name: c.name })}
+      </a>
+    )}
+  </p>
+</Base>

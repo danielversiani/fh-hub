@@ -1,0 +1,134 @@
+# Community championships (ADR-0044): the site's own words about each one. Cars, tune and livery
+# codes, tracks and lap times come from the organizer's sheets (data/sources.yaml) and join by id
+# with data/generated/custom-events.json. A championship the sheet has and this file does not
+# still shows, with its name only.
+organizers:
+  - name: Wrong Hand Drive
+    alsoKnownAs: [WHD]
+    about:
+      pt-br: Criador de conteúdo de Forza. Ele imagina os campeonatos, acerta os carros para andarem no mesmo ritmo e corre com a comunidade, ao vivo, aos sábados.
+      en: Forza content creator. He dreams up the championships, tunes the cars to run at the same pace and races them live with the community on Saturdays.
+    links:
+      - { label: Twitch, url: 'https://www.twitch.tv/wrong_hand_drive' }
+      - { label: YouTube, url: 'https://www.youtube.com/@Wrong.HandDrive' }
+      - { label: Discord, url: 'https://discord.gg/WHD' }
+
+championships:
+  - id: underground-racing-league
+    name: Underground Racing League
+    tagline:
+      pt-br: Carros de jogos e filmes, ruas do Japão e polícia atrás
+      en: Cars from games and movies, streets of Japan and cops on your tail
+    summary:
+      pt-br: Cada piloto escolhe um carro famoso de Need for Speed, Velozes e Furiosos, Carros ou Tokyo Xtreme Racer, com a pintura dele e uma tune feita para andar no ritmo dos outros. A liga nasceu no Forza Horizon 5 e continua no 6.
+      en: Each driver picks a famous car from Need for Speed, Fast and Furious, Cars or Tokyo Xtreme Racer, with its livery and a tune made to keep pace with the others. The league was born in Forza Horizon 5 and lives on in 6.
+    coverCarId: 2005-bmw-m3
+    surface: road
+    rules:
+      - pt-br: Até 10 pilotos por corrida.
+        en: Up to 10 racers per race.
+      - pt-br: Com 6 pilotos ou mais, entram 2 policiais.
+        en: With 6 racers or more, 2 cops join in.
+      - pt-br: Os policiais esperam 15 segundos depois da largada.
+        en: Cops wait 15 seconds after the start.
+      - pt-br: A polícia só pode bater em quem está em primeiro.
+        en: Cops may only ram whoever is in first place.
+      - pt-br: Se um piloto bater em um policial, o policial pode revidar em qualquer posição.
+        en: If a racer rams a cop, that cop may ram back whatever the racer's position.
+      - pt-br: Trabalhar em grupo e dar toques leves faz parte do jogo.
+        en: Working together and light, friendly bumps are part of the fun.
+    routes:
+      '799669583': { difficulty: easy, minutes: 12 }
+      '100814368': { difficulty: easy, minutes: 19 }
+      '103672581': { difficulty: medium }
+      '140363651': { difficulty: hard }
+      '845132015': { difficulty: hard }
+      '184784657': { difficulty: medium }
+      '108652079': { difficulty: medium }
+      '945234811': { difficulty: easy }
+      '206887649': { difficulty: easy, minutes: 22 }
+      '129247068': { difficulty: easy, minutes: 16 }
+      '699764885': { difficulty: easy, minutes: 21 }
+
+  - id: whd-90s-gt1
+    name: 90's GT1
+    tagline:
+      pt-br: Cinco lendas da GT1 no mesmo ritmo
+      en: Five GT1 legends at the same pace
+    summary:
+      pt-br: Os carros da categoria GT1 do fim dos anos 90, ajustados para fazer quase o mesmo tempo de volta. Quem decide a corrida é o piloto.
+      en: The GT1 cars of the late 90s, tuned to lap in almost the same time. The driver decides the race.
+    coverCarId: 1998-mercedes-benz-amg-clk-gtr
+    surface: road
+
+  - id: whd-jdm-classics-series
+    name: JDM Classics
+    tagline:
+      pt-br: Clássicos japoneses de 1969 a 1974
+      en: Japanese classics from 1969 to 1974
+    summary:
+      pt-br: Esportivos japoneses da virada dos anos 70, com pouca potência, pouca aderência e tempos de volta quase iguais.
+      en: Japanese sports cars from the turn of the 70s, with little power, little grip and almost identical lap times.
+    coverCarId: 1971-nissan-skyline-2000gt-r
+    surface: road
+
+  - id: sti-vs-evo
+    name: STI vs Evo
+    tagline:
+      pt-br: A rivalidade dos anos 2000, um contra o outro
+      en: The rivalry of the 2000s, head to head
+    summary:
+      pt-br: Só dois carros, o Subaru e o Mitsubishi. Divida o grupo em dois times e descubra quem leva.
+      en: Only two cars, the Subaru and the Mitsubishi. Split the group into two teams and settle it.
+    coverCarId: 2004-subaru-impreza-wrx-sti
+    tuners:
+      '744179473': Frenky
+      '150357086': WHD
+    rules:
+      - pt-br: Os dois carros usam tração integral, pneus de rali e nenhum aerofólio ajustável.
+        en: Both cars run all-wheel drive, rally tires and no adjustable aero.
+
+  - id: hot-potato
+    name: Hot Potato
+    fromSheet: false
+    tagline:
+      pt-br: Cada piloto escolhe uma corrida e o carro de todos
+      en: Each driver picks one race and everyone's car
+    summary:
+      pt-br: Não tem lista de carros. Na sua vez, você escolhe a pista e o carro que todo mundo vai usar, e depois passa a batata quente.
+      en: There is no car list. On your turn you pick the track and the car everyone will drive, then pass the hot potato on.
+    coverCarId: 1965-mini-cooper-s
+    rules:
+      - pt-br: Uma corrida e um carro por pessoa.
+        en: One race and one car per person.
+      - pt-br: Nada de classe D nem X. A S2 vale, sem preparações com potência absurda.
+        en: No D or X class. S2 is fine, without ridiculous power builds.
+      - pt-br: Só eventos originais do Horizon. As pistas de EventLab na ilha ficam de fora.
+        en: Stock Horizon events only. EventLab island tracks are out.
+      - pt-br: De 3 a 5 voltas no máximo, ou uma corrida de ponto a ponto. A Goliath não vale.
+        en: 3 to 5 laps at most, or a sprint. No Goliath.
+      - pt-br: Tunes de brincadeira valem, com bom senso.
+        en: Meme tunes are allowed, within reason.
+      - pt-br: Avise todo mundo antes de abrir a corrida.
+        en: Tell everyone before you launch the race.
+
+# Group titles in the sheets (for a car pack, the part between brackets) → name on the site.
+groups:
+  '2F2F': { pt-br: '+ Velozes + Furiosos', en: 2 Fast 2 Furious }
+  Cars The Movie: { pt-br: 'Carros, o filme', en: 'Cars, the movie' }
+  Fast and Furious: { pt-br: Velozes e Furiosos, en: The Fast and the Furious }
+  'NFS: MW Pack 1': { pt-br: 'Need for Speed: Most Wanted', en: 'Need for Speed: Most Wanted' }
+  'NFS: MW Part 2':
+    { pt-br: 'Need for Speed: Most Wanted, parte 2', en: 'Need for Speed: Most Wanted, part 2' }
+  'NFS: PS': { pt-br: 'Need for Speed: ProStreet', en: 'Need for Speed: ProStreet' }
+  NFS Carbon: { pt-br: 'Need for Speed: Carbon', en: 'Need for Speed: Carbon' }
+  NFS Legends: { pt-br: Lendas de Need for Speed, en: Need for Speed legends }
+  Tokyo Xtreme Racer Series: { pt-br: Tokyo Xtreme Racer, en: Tokyo Xtreme Racer }
+  Road Tracks - under 15min region:
+    { pt-br: 'Asfalto, até 15 minutos', en: 'Road, under 15 minutes' }
+  Road Tracks - Over 15min region:
+    { pt-br: 'Asfalto, mais de 15 minutos', en: 'Road, over 15 minutes' }
+  Offroad Tracks - under 15min region:
+    { pt-br: 'Fora do asfalto, até 15 minutos', en: 'Off-road, under 15 minutes' }
+  Offroad Tracks - over 15+min region:
+    { pt-br: 'Fora do asfalto, mais de 15 minutos', en: 'Off-road, over 15 minutes' }

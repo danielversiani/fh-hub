@@ -7,6 +7,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 ## [Não lançado]
 
 ### Adicionado
+- 2026-12-25: **Campeonatos, em avaliação** ([ADR-0044](docs/adr/0044-campeonatos-da-comunidade.md); o dono: *"Vamos começar a montar a sessão de campeonatos personalizados baseados nas corridas do wrong hand drive"*): Underground Racing League, 90's GT1, JDM Classics, STI vs Evo e Hot Potato, com regras, carros com foto, códigos para copiar, pistas e o crédito de quem fez. Ainda em endereço não listado, fora do menu e dos buscadores.
+- 2026-12-25: **Fontes privadas** (`private: true`): a sincronização lê uma planilha cujo endereço fica só numa variável de ambiente, fora do repositório, dos avisos e do site.
 - 2026-12-23: **Playlist: eventos em cards no formato do jogo** (o dono: *"Eu queria usar o formato igual do jogo, com o mesmo "card" de evento, pra ficar fácil de reconhecer"*): tipo em verde, nome, carro no meio e faixa branca com classe e prêmio; The Trial alto, com as pistas; desafios diários num card só; recompensas da temporada no alto da página. Desenho próprio, sem arte do jogo. Também passam a aparecer as metas em "pts" (zona de drift, Drift Attack), a partir da próxima sincronização, e os tempos saem em português.
 - 2026-12-24: **Etiqueta "Rivais" ao lado do Meta e o que cada tabela diz do carro**: o card do carro e as sugestões da playlist mostram as etiquetas do ranking do Forza Paddock (tocar explica cada uma) e, embaixo, como cada tabela chama aquele carro.
 - 2026-12-23: **"Meta" e "Off-meta" sem contradição**: os grupos das sugestões da playlist e o filtro de tunes seguem o ranking do Forza Paddock, o mesmo da etiqueta de cada carro. Antes seguiam a tabela de um só autor, e um carro podia aparecer nos dois.

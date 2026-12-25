@@ -44,6 +44,8 @@ jobs:
         env:
           SOURCES: ${{ inputs.sources }}
           GH_TOKEN: ${{ github.token }}
+          # Address of a private source (ADR-0044); without it, its last good snapshot stays.
+          SHEET_WHD_CUPS: ${{ secrets.SHEET_WHD_CUPS }}
         # Runs a copy: the script moves the checkout to the newest commit before each pass.
         run: |
           cp .github/scripts/sync.sh "$RUNNER_TEMP/sync.sh"

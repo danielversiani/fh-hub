@@ -57,6 +57,11 @@ export const SourceDef = z
     url: z.url(),
     /** Google document id (the long id in the spreadsheet URL). */
     docId: z.string().optional(),
+    /**
+     * A document its owner shared with this project only (ADR-0044): no `docId` here, it comes from
+     * the environment (privateDocEnv). The source is not listed on the site or in the statuses.
+     */
+    private: z.boolean().default(false),
     ownerTuner: z.string().optional(),
     fetcher: Fetcher,
     adapter: z.string().min(1),
@@ -72,9 +77,10 @@ export const SourceDef = z
   .superRefine((s, ctx) => {
     const fail = (message: string) =>
       ctx.addIssue({ code: 'custom', message: `[${s.id}] ${message}` });
-    if ((s.fetcher.startsWith('google-') || s.fetcher === 'qq-docs') && !s.docId) {
+    if ((s.fetcher.startsWith('google-') || s.fetcher === 'qq-docs') && !s.docId && !s.private) {
       fail(`${s.fetcher} needs \`docId\``);
     }
+    if (s.private && s.docId) fail('a private source must not have its `docId` in this file');
     for (const tab of s.tabs) {
       if (s.fetcher === 'google-csv' && !tab.gid) fail(`tab ${tab.id} needs \`gid\``);
       if (s.fetcher === 'google-xlsx' && !tab.sheet) fail(`tab ${tab.id} needs \`sheet\``);
@@ -89,6 +95,9 @@ export const SourceDef = z
     }
   });
 export type SourceDef = z.infer<typeof SourceDef>;
+
+/** Environment variable with the address of a private source: whd-cups → SHEET_WHD_CUPS. */
+export const privateDocEnv = (id: string): string => `SHEET_${id.toUpperCase().replace(/-/g, '_')}`;
 
 export const SourcesFile = z
   .object({ version: z.literal(1), sources: z.array(SourceDef) })

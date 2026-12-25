@@ -3,7 +3,13 @@ import path from 'node:path';
 import { parse as parseYaml } from 'yaml';
 import { z } from 'zod';
 import { paths } from './paths';
-import { BrainAfkRule, FeaturedPick, Localized, TierOverride } from './schema/entities';
+import {
+  BrainAfkRule,
+  ChampionshipsFile,
+  FeaturedPick,
+  Localized,
+  TierOverride,
+} from './schema/entities';
 import { SourcesFile } from './schema/source';
 
 const AliasFile = z
@@ -101,6 +107,11 @@ export function loadManual(dir = paths.manual): ManualData {
       ? TranslationFile.parse(readYaml(path.join(dir, 'mirror-labels.yaml')))
       : {},
   };
+}
+
+/** The hand-written texts of the championship pages (ADR-0044); only the site reads them. */
+export function loadChampionships(dir = paths.manual): ChampionshipsFile {
+  return ChampionshipsFile.parse(readYaml(path.join(dir, 'championships.yaml')));
 }
 
 export const MANUAL_ALIAS_FILES = [

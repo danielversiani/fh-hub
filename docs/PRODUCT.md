@@ -60,7 +60,7 @@ e os guias que o próprio jogo não oferece.
 | M10 | Guias e tutoriais | Progressão (wristbands, Legend Island), celeiros, tesouros, como obter carros da história | Editorial, com fontes citadas | Manual |
 | M11 | Eventos-base | Catálogo das corridas fixas do mapa com restrição e combos sugeridos | Levantamento próprio, validado no jogo | Dados manuais + sugestões automáticas |
 | M12 | Acessórios | SimHub, RaceElement, overlays de controle para OBS, com guias passo a passo | Editorial (testado em máquina real) | Manual |
-| M13 | Eventos da comunidade | Séries como a Underground Racing League (Wrong Hand Drive): regras, carros, códigos de tune e pintura | Planilhas dos organizadores + curadoria | Semiautomática |
+| M13 | Campeonatos da comunidade | Seção Campeonatos ([ADR-0044](adr/0044-campeonatos-da-comunidade.md)): as séries do Wrong Hand Drive (Underground Racing League, 90's GT1, JDM Classics, STI vs Evo, Hot Potato), com regras, carros, códigos de tune e pintura e pistas | Planilhas dos organizadores + curadoria | Semiautomática |
 | M14 | Team Wars | Combos populares de pista + carro + tune | **A definir** ([§10](#10-questões-em-aberto)) | A definir |
 | M15 | Comunidade | Contas, votos, favoritos, envio de tunes, bot de Discord | Usuários | Exige banco de dados |
 | M16 | **App para Windows** | Caixas sobre a tela do jogo: telemetria (delta da volta, pedais e volante, pneus, escorregamento) e, depois, tunes e dicas conforme a tela do jogo ([§5.7](#57-app-forza-paddock-para-windows-2026-11-26)) | Data Out, tela e save do jogo no PC do jogador + dados do site | Total |

@@ -77,8 +77,9 @@ async function sample(source: SourceDef, tab: RawTab): Promise<RawTab> {
 
 export async function updateFixtures(sourceIds?: string[]): Promise<void> {
   const { sources } = loadSources();
+  // A private source's samples are trimmed by hand (docs/DATA_SOURCES.md): never overwritten here.
   for (const source of sources.filter(
-    (s) => s.active && (!sourceIds || sourceIds.includes(s.id)),
+    (s) => s.active && !s.private && (!sourceIds || sourceIds.includes(s.id)),
   )) {
     const tabs = await downloadSource(source);
     const sampled = await Promise.all(tabs.map((t) => sample(source, t)));

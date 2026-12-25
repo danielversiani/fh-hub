@@ -1,0 +1,30 @@
+---
+import { t, type Locale } from '../i18n';
+import { formatShareCode } from '../lib/ui';
+
+/** A share code that copies itself when pressed (the listener lives in Base.astro). */
+interface Props {
+  locale: Locale;
+  code: string;
+  /** What the code is: "Tune", "Livery", the name of a track. */
+  what: string;
+  /** Shows `what` before the digits. */
+  labelled?: boolean;
+}
+
+const { locale, code, what, labelled = false } = Astro.props;
+const digits = formatShareCode(code);
+---
+
+<span class="cs-code">
+  {labelled && <span class="label">{what}</span>}
+  <button
+    type="button"
+    data-copy={code}
+    data-copied-label={t(locale, 'common.copied')}
+    aria-label={t(locale, 'champ.copy', { code: digits, what })}
+    title={t(locale, 'common.copy')}
+  >
+    {digits}
+  </button>
+</span>

@@ -1,0 +1,31 @@
+---
+import { htmlLang, t, type Locale } from '../i18n';
+import type { helpers } from '../lib/championships';
+
+/** Who else made the tunes and the tracks. */
+interface Props {
+  locale: Locale;
+  names: ReturnType<typeof helpers>;
+}
+
+const { locale, names } = Astro.props;
+const list = new Intl.ListFormat(htmlLang(locale), { type: 'conjunction' });
+const rows = [
+  { label: t(locale, 'champ.thanksTunes'), names: names.tunes },
+  { label: t(locale, 'champ.thanksTracks'), names: names.tracks },
+].filter((r) => r.names.length > 0);
+---
+
+{rows.length > 0 && (
+  <div class="cs-thanks">
+    <p class="label">{t(locale, 'champ.thanks')}</p>
+    <dl>
+      {rows.map((r) => (
+        <div>
+          <dt>{r.label}</dt>
+          <dd>{list.format(r.names)}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+)}

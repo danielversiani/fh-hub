@@ -1,0 +1,69 @@
+---
+import type { CustomEventEntry } from '../../pipeline/schema/entities';
+import { localePath, t, type Locale } from '../i18n';
+import { classOfPi } from '../lib/championships';
+import { maps } from '../lib/data';
+import { thumbUrl } from '../lib/thumb';
+import { formatLapTime } from '../lib/ui';
+import ClassBadge from './ClassBadge.astro';
+import CodeButton from './CodeButton.astro';
+
+/** One car of a championship: who drove it, its photo, its codes and how it is built. */
+interface Props {
+  locale: Locale;
+  entry: CustomEventEntry;
+  /** Specs every car shares are said once, at the top of the page. */
+  hide?: { drivetrain?: boolean; tires?: boolean };
+}
+
+const { locale, entry, hide = {} } = Astro.props;
+const car = entry.carId ? maps().cars.get(entry.carId) : undefined;
+const name = car?.displayName ?? entry.carText;
+const specs = [
+  !hide.drivetrain && entry.drivetrain,
+  !hide.tires && entry.tires && t(locale, `tires.${entry.tires}`),
+  entry.adjustableAero && t(locale, 'champ.aero'),
+].filter(Boolean);
+---
+
+<li class="cs-car card">
+  <div class="cs-photo">
+    {car?.image && <img src={thumbUrl(car.image, 320)} alt="" loading="lazy" decoding="async" />}
+    {entry.pi !== undefined && (
+      <span class="cs-pi">
+        <ClassBadge value={classOfPi(entry.pi)} pi={entry.pi} />
+      </span>
+    )}
+  </div>
+  <div class="cs-body">
+    {entry.label && <p class="cs-role">{entry.label}</p>}
+    <h3 class="cs-name">
+      {car ? <a href={localePath(locale, `/cars/${car.id}/`)}>{name}</a> : name}
+    </h3>
+    {specs.length > 0 && <p class="cs-specs">{specs.join(' · ')}</p>}
+    {entry.times && (
+      <dl class="cs-times">
+        {entry.times.map((time) => (
+          <div>
+            <dt>{time.track}</dt>
+            <dd>{formatLapTime(time.timeMs)}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+    <div class="cs-codes">
+      {entry.tuneCode && (
+        <CodeButton locale={locale} code={entry.tuneCode} what={t(locale, 'champ.tune')} labelled />
+      )}
+      {entry.liveryCode && (
+        <CodeButton
+          locale={locale}
+          code={entry.liveryCode}
+          what={t(locale, 'champ.livery')}
+          labelled
+        />
+      )}
+    </div>
+    {entry.tunedBy && <p class="cs-by">{t(locale, 'champ.tunedBy', { name: entry.tunedBy })}</p>}
+  </div>
+</li>

@@ -13,6 +13,7 @@ import type {
   Car,
   CarRole,
   ChangeLogEntry,
+  CustomEvent,
   ListEntry,
   Highlight,
   LapTime,
@@ -75,6 +76,9 @@ export const loadMeta = (): MetaRanking[] =>
 /** Each source's tables as the original shows them, translated (ADR-0037). */
 export const loadMirrors = (): Mirror[] =>
   listDir('mirrors').flatMap((f) => readItems<Mirror>(`mirrors/${f}`));
+
+/** Community championships and custom tracks, from the organizers' sheets (ADR-0044). */
+export const loadCustomEvents = () => readItems<CustomEvent>('custom-events.json');
 
 /** One community list (fhstats, LogikJ, Attax Johnson…) as used by the ranking. */
 export const loadList = (sourceId: string) => readItems<ListEntry>(`lists/${sourceId}.json`);

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T19:00:15.648Z",
+  "generatedAt": "2026-12-25T20:06:03.825Z",
   "items": [
     {
       "buildTags": [],
@@ -700,7 +700,7 @@
       "carId": "1992-mazda-rx-7-type-r",
       "categories": [],
       "class": "S1",
-      "confidence": 0.35,
+      "confidence": 0.65,
       "drivetrain": "RWD",
       "id": "nc-8ad8a60165",
       "name": "silhouette powerbuild",
@@ -722,7 +722,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.489,
       "surface": "road",
       "tier": "t3",
       "tierSource": "default",
@@ -733,7 +733,7 @@
       "carId": "1992-mazda-rx-7-type-r",
       "categories": [],
       "class": "S1",
-      "confidence": 0.35,
+      "confidence": 0.65,
       "drivetrain": "AWD",
       "id": "nc-91e33b09e9",
       "name": "S1 Grip + touge",
@@ -755,7 +755,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.461,
       "surface": "road",
       "tier": "t3",
       "tierSource": "default",
@@ -766,7 +766,7 @@
       "carId": "1992-mazda-rx-7-type-r",
       "categories": [],
       "class": "S1",
-      "confidence": 0.35,
+      "confidence": 0.65,
       "drivetrain": "AWD",
       "id": "nc-9dc9b7c474",
       "name": "S1 Road EZ Grip | 16.9 Legend Island Circuit",
@@ -788,7 +788,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.461,
       "surface": "road",
       "tier": "t3",
       "tierSource": "default",
@@ -799,7 +799,7 @@
       "carId": "1992-mazda-rx-7-type-r",
       "categories": [],
       "class": "S1",
-      "confidence": 0.35,
+      "confidence": 0.65,
       "drivetrain": "RWD",
       "id": "nc-a180244aee",
       "name": "Long BodyKit Road",
@@ -821,7 +821,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.461,
       "surface": "road",
       "tier": "t3",
       "tierSource": "default",
@@ -869,7 +869,7 @@
       "carId": "1992-mazda-rx-7-type-r",
       "categories": [],
       "class": "S1",
-      "confidence": 0.35,
+      "confidence": 0.65,
       "drivetrain": "RWD",
       "id": "nc-a9b828cb55",
       "name": "Road Handling",
@@ -891,7 +891,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.489,
       "surface": "road",
       "tier": "t3",
       "tierSource": "default",
@@ -1046,7 +1046,7 @@
       "carId": "1992-mazda-rx-7-type-r",
       "categories": [],
       "class": "S1",
-      "confidence": 0.35,
+      "confidence": 0.65,
       "drivetrain": "RWD",
       "id": "nc-cb7d6490ed",
       "name": "RWD",
@@ -1068,7 +1068,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.461,
       "surface": "road",
       "tier": "t3",
       "tierSource": "default",
@@ -1172,6 +1172,47 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "aeroplane7616"
+    },
+    {
+      "buildTags": [
+        "powerbuild"
+      ],
+      "carId": "1992-mazda-rx-7-type-r",
+      "categories": [],
+      "class": "S1",
+      "confidence": 0.65,
+      "drivetrain": "RWD",
+      "engine": "1JZ",
+      "id": "nc-edc50ddc6f",
+      "name": "(WIP, not uploaded yet)",
+      "observations": [
+        {
+          "raw": {
+            "Aero": "FA",
+            "Build": "Powerbuild",
+            "Car": "Mazda RX7 92",
+            "Difficulty": "Hard",
+            "Driver": "LetzeLU",
+            "Drivetrain": "RWD",
+            "Engine": "1JZ",
+            "Laptime": "0:54.496",
+            "Notes": "",
+            "Tier": "Meta < 54.500",
+            "Tires": "Drift",
+            "Tune": "LetzeLU",
+            "Tune Name": "(WIP, not uploaded yet)"
+          },
+          "row": 14,
+          "sourceId": "letzelu-shirakawa",
+          "tab": "s1-800"
+        }
+      ],
+      "score": 0.474,
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tires": "drift",
+      "tunerId": "letzelu"
     },
     {
       "buildTags": [

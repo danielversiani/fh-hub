@@ -396,33 +396,50 @@ export function buildDataset(
   // --- custom events -----------------------------------------------------------------------
   const toCustomEvent = (sourceId: string, e: RawCustomEvent): CustomEvent => ({
     id: e.id,
+    kind: e.kind,
     sourceId,
     organizer: e.organizer,
     name: e.name,
     groups: e.groups.map((g) => ({
       name: g.name,
-      entries: g.entries.map((entry) => {
-        const liveryCode = parseShareCode(entry.livery);
-        const aero = (entry.adjustableAero ?? '').toLowerCase();
-        return {
-          row: entry.row,
-          kind: entry.kind,
-          label: cleanText(entry.label),
-          carText: cleanText(entry.car.text),
-          carId: entry.kind === 'car' ? (resolveCar(sourceId, entry.car) ?? null) : null,
-          tuneCode: parseShareCode(entry.tuneCode),
-          liveryCode,
-          liveryNote: liveryCode ? undefined : cleanText(entry.livery) || undefined,
-          pi: parseInteger(entry.pi),
-          adjustableAero: aero === 'yes' ? true : aero === 'no' ? false : undefined,
-          drivetrain: parseDrivetrain(entry.drivetrain),
-          tunedBy: cleanText(entry.tunedBy) || undefined,
-        };
-      }),
+      // A tuner or route creator who opted out takes the row along (ADR-0016).
+      entries: g.entries
+        .filter((entry) => !isOptedOut(entry.tunedBy))
+        .map((entry) => {
+          const liveryCode = parseShareCode(entry.livery);
+          const aero = (entry.adjustableAero ?? '').toLowerCase();
+          const times = entry.times?.flatMap(({ track, time }) => {
+            const timeMs = parseLapTime(time);
+            return timeMs === undefined ? [] : [{ track, timeMs }];
+          });
+          return {
+            row: entry.row,
+            kind: entry.kind,
+            label: cleanText(entry.label),
+            carText: cleanText(entry.car.text),
+            carId: entry.kind === 'car' ? (resolveCar(sourceId, entry.car) ?? null) : null,
+            tuneCode: parseShareCode(entry.tuneCode),
+            liveryCode,
+            liveryNote: liveryCode ? undefined : cleanText(entry.livery) || undefined,
+            pi: parseInteger(entry.pi),
+            adjustableAero: aero === 'yes' ? true : aero === 'no' ? false : undefined,
+            drivetrain: parseDrivetrain(entry.drivetrain),
+            tunedBy: cleanText(entry.tunedBy) || undefined,
+            role: entry.role,
+            tires: parseTires(entry.tires),
+            times: times?.length ? times : undefined,
+            laps: parseInteger(entry.laps),
+            km: parseInteger(entry.km),
+          };
+        }),
     })),
   });
   const customEvents = ordered
-    .flatMap(({ source, output }) => output.customEvents.map((e) => toCustomEvent(source.id, e)))
+    .flatMap(({ source, output }) =>
+      output.customEvents
+        .filter((e) => !isOptedOut(e.organizer))
+        .map((e) => toCustomEvent(source.id, e)),
+    )
     .sort((a, b) => a.id.localeCompare(b.id));
 
   // --- meta rankings -----------------------------------------------------------------------

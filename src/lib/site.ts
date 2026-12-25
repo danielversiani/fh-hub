@@ -43,3 +43,9 @@ export const POLYFORM_NC_URL = 'https://polyformproject.org/licenses/noncommerci
  */
 export const COLLAB_DOWNLOAD_URL = `${APP_REPO_URL}/releases/latest/download/ForzaPaddockColaborador.exe`;
 export const COLLAB_PAGE_PATH = '/app/colaborar-8q3z/';
+/**
+ * Community championships (ADR-0044), at an unlisted address while the organizer reviews them:
+ * only these pages show their tab in the menu; they are left out of the sitemap, llms.txt and
+ * search results. The folders under src/pages/ carry the same name.
+ */
+export const CHAMPIONSHIPS_PATH = '/championships-6w2k/';

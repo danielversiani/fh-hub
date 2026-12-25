@@ -12,7 +12,7 @@ O dono pediu (2026-12-14), primeiro para a lista de Noa Miyako, uma página que 
 **Autorizações** (informadas pelo dono em 2026-12-14, sem data exata):
 - Noa Miyako autorizou o uso da tabela, com a condição de citar a fonte: `noa-miyako` passa de `public` a `granted`;
 - K1Z Gray autorizou antes, pelo Discord, num chat aberto do servidor da Wrong Hand Drive, junto com os outros tunadores que autorizaram (dono: *"N important tanto a data exata"*): `k1z-gray` passa de `public` a `granted`;
-- a Wrong Hand Drive autorizou expressamente, por mensagem: `whd-url` passa de `public` a `granted`;
+- o Wrong Hand Drive autorizou expressamente, por mensagem: `whd-url` passa de `public` a `granted`;
 - aTTaX Johnson e LetzeLU não autorizaram expressamente; o dono entende que eles não se importam. As duas fontes continuam `public` ([ADR-0016](0016-fontes-publicas-com-opcao-de-saida.md)).
 
 **O que as regras aceitas dizem:**
@@ -67,3 +67,7 @@ O dono pediu (2026-12-14), primeiro para a lista de Noa Miyako, uma página que 
   - cada texto novo em chinês espera a rodada de tradução. A Temporada pesa mais: cerca de 880 linhas e 1.300 textos diferentes hoje, e uma semana nova a cada quinta-feira;
   - a exceção ao ADR-0010, item 5, é um precedente; ela vale só para estes espelhos e para fontes que continuam publicáveis;
   - um autor ou tunador da equipe pode não gostar de ver a tabela inteira aqui. Crédito, link para o original e para cada aba, nenhum download e saída rápida reduzem esse risco.
+
+## Atualizações
+
+- **2026-12-25:** o [ADR-0044](0044-campeonatos-da-comunidade.md) (Proposta) abre uma exceção ao item 1: uma fonte privada (`private: true`) não ganha espelho.
