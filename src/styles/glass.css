@@ -228,6 +228,48 @@ body > div:is(.ground, .plate) {
     margin: 0 14px;
   }
 }
+@media (max-width: 1239px) {
+  .tabs:has(> .tab:nth-child(7)) .tab:not([aria-current='page']) span {
+    display: none;
+  }
+  .tabs:has(> .tab:nth-child(7)) .tab:not([aria-current='page']) {
+    padding: 0;
+  }
+}
+/* Tablets held upright: closer icons keep the menu on one line. */
+@media (min-width: 768px) and (max-width: 899px) {
+  .tabs:has(> .tab:nth-child(7)) {
+    gap: 2px;
+  }
+  .tabs:has(> .tab:nth-child(7)) .tab:not([aria-current='page']) {
+    min-width: 38px;
+    width: 38px;
+  }
+  .tabs:has(> .tab:nth-child(7)) .tab[aria-current='page'] {
+    margin: 0 14px;
+    font-size: 1.05rem;
+  }
+}
+/* Seven sections do not fit a phone next to a long name ("Campeonatos"): the open one shows its icon,
+   lit, and the page's own title says the rest. */
+@media (max-width: 519px) {
+  .tabs:has(> .tab:nth-child(7)) .tab {
+    min-width: 28px;
+  }
+  .tabs:has(> .tab:nth-child(7)) .tab[aria-current='page'] {
+    flex: none;
+    padding: 0;
+    color: var(--color-accent);
+  }
+  .tabs:has(> .tab:nth-child(7)) .tab[aria-current='page'] svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+  }
+  .tabs:has(> .tab:nth-child(7)) .tab[aria-current='page'] span {
+    display: none;
+  }
+}
 
 /* ---- page ---- */
 .site-main,

@@ -8,7 +8,15 @@ import { readRoles, readSnapshot, readStatuses, writeDataset, writeSnapshot } fr
 import { loadManual, loadSources } from '../config';
 import { loadCurationConfig } from '../curate/config';
 import { curate } from '../curate';
-import { downloadSource, readSavedSource, saveSource, toPayload, type RawTab } from '../fetchers';
+import {
+  downloadSource,
+  readSavedSource,
+  saveSource,
+  toPayload,
+  withAddress,
+  withoutAddress,
+  type RawTab,
+} from '../fetchers';
 import { unhealthySince } from '../health/source-alerts';
 import { HeaderMismatchError } from '../lib/table';
 import { paths, VISIBILITIES, type Visibility } from '../paths';
@@ -121,10 +129,18 @@ export async function sync(options: SyncOptions): Promise<{ ok: boolean }> {
     };
     const isCatalog = source.tabs.some((t) => t.role === 'catalog');
 
-    if (!selected.has(source.id)) {
+    // A private source is not listed anywhere, the statuses included (ADR-0044).
+    const report = (status: SourceStatus) => {
+      if (!source.private) statuses.push(status);
+    };
+    // Only the owner and the scheduled sync know its address: anyone else keeps the snapshot.
+    const unreachable = options.mode === 'live' && source.private && !withAddress(source).docId;
+    if (unreachable) log(`- ${source.id}: private source, address not set; keeping its last data`);
+
+    if (!selected.has(source.id) || unreachable) {
       if (previous) {
         results.push({ source, output: withDefaults(previous.output) });
-        statuses.push(
+        report(
           previousStatus ?? {
             ...base,
             status: 'healthy',
@@ -162,7 +178,7 @@ export async function sync(options: SyncOptions): Promise<{ ok: boolean }> {
         writeSnapshot(visibility, { schemaVersion: 1, sourceId: source.id, records, output });
       if (changed && previous) updatedSources.add(source.id);
       results.push({ source, output });
-      statuses.push({
+      report({
         ...base,
         status: 'healthy',
         records,
@@ -178,7 +194,10 @@ export async function sync(options: SyncOptions): Promise<{ ok: boolean }> {
       log(`✓ ${source.id}: ${records} records`);
       for (const w of output.warnings) warn(source.id, w);
     } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
+      const message = withoutAddress(
+        source,
+        error instanceof Error ? error.message : String(error),
+      );
       const degraded = error instanceof HeaderMismatchError || error instanceof RowDropError;
       log(
         `✗ ${source.id}: ${degraded ? 'degraded' : 'failing'}${previous ? ' (using last good data)' : ''}`,
@@ -186,7 +205,7 @@ export async function sync(options: SyncOptions): Promise<{ ok: boolean }> {
       warn(source.id, message);
       if (previous) results.push({ source, output: withDefaults(previous.output) });
       else if (isCatalog) catalogMissing = true;
-      statuses.push({
+      report({
         ...base,
         status: degraded ? 'degraded' : 'failing',
         records: previous?.records ?? 0,

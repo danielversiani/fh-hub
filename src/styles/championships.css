@@ -1,0 +1,366 @@
+/* Community championships (ADR-0044), in the glass look of glass.css. */
+.cs-host {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+  padding: 1.75rem 1.5rem;
+  background:
+    radial-gradient(60% 120% at 0% 100%, rgb(var(--lit) / 0.2), transparent 70%),
+    rgb(22 27 32 / 0.92);
+}
+@media (min-width: 900px) {
+  .cs-host {
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem);
+    align-items: center;
+    padding: 2.25rem;
+  }
+  .cs-host .cs-links {
+    grid-column: 1 / -1;
+  }
+}
+.cs-thanks dl {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+.cs-thanks dt {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+.cs-thanks dd {
+  margin: 0;
+  font-weight: 600;
+}
+.cs-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.cs-links .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+/* ---- cards of the list ---- */
+.cs-grid {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 1.5rem;
+}
+.cs-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+.cs-card:hover,
+.cs-card:focus-visible {
+  outline: 2px solid var(--color-accent);
+}
+.cs-lineup {
+  position: relative;
+  display: block;
+  height: 11.5rem;
+  background: radial-gradient(70% 60% at 50% 78%, rgb(255 255 255 / 0.16), transparent 75%);
+}
+/* The photos are cut-outs: the cover car in front, two rivals a step behind. */
+.cs-lineup img {
+  position: absolute;
+  bottom: 0.2rem;
+  left: 50%;
+  z-index: 2;
+  width: min(17rem, 74%);
+  transform: translateX(-50%);
+  filter: drop-shadow(0 10px 9px rgb(0 0 0 / 0.5));
+}
+.cs-lineup img:nth-child(2),
+.cs-lineup img:nth-child(3) {
+  z-index: 1;
+  bottom: 3.1rem;
+  width: min(12rem, 52%);
+  filter: brightness(0.6) drop-shadow(0 8px 8px rgb(0 0 0 / 0.5));
+}
+.cs-lineup img:nth-child(2) {
+  left: 25%;
+}
+.cs-lineup img:nth-child(3) {
+  left: 75%;
+}
+.cs-card-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.6rem 1.25rem 1.25rem;
+}
+.cs-tagline {
+  color: #cfd7d6;
+}
+.cs-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+}
+.cs-card .cs-facts {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+.cs-facts > span {
+  border-radius: 999px;
+  padding: 0.2rem 0.75rem;
+  background: rgb(255 255 255 / 0.1);
+}
+@media (width >= 48rem) {
+  .cs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cs-wide {
+    grid-column: 1 / -1;
+  }
+  .cs-wide .cs-card {
+    flex-direction: row-reverse;
+    align-items: stretch;
+  }
+  .cs-wide .cs-lineup {
+    flex: 1.3;
+    height: 17rem;
+  }
+  .cs-wide .cs-lineup img:first-child {
+    width: 23rem;
+  }
+  .cs-wide .cs-lineup img:nth-child(n + 2) {
+    bottom: 6.4rem;
+    width: 16rem;
+  }
+  .cs-wide .cs-card-text {
+    flex: 1;
+    justify-content: center;
+    padding: 1.75rem;
+  }
+  .cs-wide .cs-card .cs-facts {
+    margin-top: 0;
+  }
+}
+
+/* ---- one championship ---- */
+.cs-hero {
+  display: grid;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding: 1.5rem;
+}
+.cs-hero img {
+  width: 100%;
+  max-width: 26rem;
+  margin-inline: auto;
+  filter: drop-shadow(0 14px 12px rgb(0 0 0 / 0.45));
+}
+@media (width >= 56rem) {
+  .cs-hero {
+    grid-template-columns: 1.5fr 1fr;
+    padding: 2rem 2.25rem;
+  }
+}
+.cs-gaps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+.cs-gaps li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.7rem 1.1rem;
+}
+.cs-gaps strong {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--color-accent);
+}
+.cs-rules {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  counter-reset: rule;
+}
+.cs-rules li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 1.1rem;
+}
+.cs-rules li::before {
+  counter-increment: rule;
+  content: counter(rule);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+@media (width >= 48rem) {
+  .cs-rules {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.cs-pack {
+  margin-top: 2.25rem;
+  scroll-margin-top: 6rem;
+}
+.cs-cars {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.cs-car {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.cs-photo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 8.5rem;
+  padding: 0.5rem 1rem 0;
+  background: radial-gradient(65% 55% at 50% 70%, rgb(255 255 255 / 0.13), transparent 75%);
+}
+.cs-photo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.cs-pi {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+}
+.cs-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.5rem 1rem 1rem;
+}
+.cs-role {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-accent);
+}
+.cs-name {
+  font-weight: 600;
+  line-height: 1.25;
+}
+.cs-name a:hover {
+  color: var(--color-accent);
+}
+.cs-specs,
+.cs-by,
+.cs-track-meta {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+.cs-times {
+  display: grid;
+  gap: 0.1rem;
+  font-size: 0.875rem;
+}
+.cs-times div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.cs-times dt {
+  color: var(--color-muted);
+}
+.cs-times dd {
+  font-variant-numeric: tabular-nums;
+}
+.cs-codes {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+.cs-codes .cs-code {
+  justify-content: space-between;
+}
+.cs-code {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.75rem;
+}
+.cs-code button {
+  min-width: 8.75rem;
+  min-height: 2.75rem;
+  border-radius: 12px;
+  padding: 0 0.8rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--color-accent);
+  background: #0a0d0f;
+}
+.cs-code button:hover {
+  background: #000;
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+.cs-police .cs-photo {
+  background:
+    radial-gradient(45% 70% at 12% 60%, rgb(226 59 59 / 0.35), transparent 75%),
+    radial-gradient(45% 70% at 88% 60%, rgb(47 129 247 / 0.4), transparent 75%);
+}
+
+/* ---- tracks ---- */
+.cs-track-groups {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+@media (width >= 56rem) {
+  .cs-track-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .cs-tracks-two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.5rem;
+  }
+}
+.cs-tracks li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.07);
+}
+.cs-track-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.7rem;
+}
+.cs-level {
+  font-weight: 600;
+}
+.cs-level[data-level='easy'] {
+  color: var(--color-ok);
+}
+.cs-level[data-level='medium'] {
+  color: var(--color-warn);
+}
+.cs-level[data-level='hard'] {
+  color: var(--color-bad);
+}

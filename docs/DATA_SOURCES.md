@@ -40,6 +40,7 @@ O que cada espelho mostra (além das regras gerais):
 | `k1z-gray` | My Fh6 Tunes (K1Z Gray) | Google Sheets | 78 tunes S2/S1 com código | ✅ exportação CSV | granted | ✅ Fase 0 |
 | `letzelu-shirakawa` | Letz' Shirakawa Tune & Hotlap Sheet | Google Sheets | Tempos de volta A/S1/S2 com tier | ✅ exportação CSV | public | ✅ Fase 0 |
 | `whd-url` | Underground Racing League (Wrong Hand Drive) | Google Sheets | Série da comunidade: ~60 carros com tune e pintura, mais rotas de evento | ✅ exportação CSV | granted | ✅ Fase 0 |
+| `whd-cups` | Campeonatos do Wrong Hand Drive | Planilha privada | Copas prontas, com carros, códigos e tempos, e pistas personalizadas | ✅ com o endereço no ambiente | granted | ✅ Fase 1 |
 | `noa-miyako` | Noa Miyako, "地平线6线上车辆调校推荐" | QQ Docs | Tiers de meta por classe × piso (~800 carros) | ⚠️ API interna (protobuf) | granted (com a condição de citar a fonte) | ✅ Fase 1 |
 | `forza-playlist` | forza.net/fh6playlists | JSON oficial | Festival Playlist completa (604 linhas) | ✅ `_payload.json` | not-required | ✅ Fase 1 |
 | `forza-series` | forza.net/news, artigo da série mais nova | JSON oficial | Nome da série e datas de cada estação, reserva enquanto a tabela da playlist atrasa ([ADR-0027](adr/0027-reservas-da-playlist.md)) | ✅ `_payload.json` | not-required | ✅ Playlist (reserva) |
@@ -243,11 +244,20 @@ fhstats não é planilha: a amostra guarda os dados já extraídos da página (`
 - **Valor:** dado objetivo de desempenho (tempo de volta em Shirakawa) para a nota.
 
 ### `whd-url`: Underground Racing League Released Cars
-- **Autorização:** a Wrong Hand Drive autorizou expressamente o uso da planilha, por mensagem, antes de 2026-12-14, segundo o dono (sem data exata). Por isso a fonte é `granted` (antes, `public`). Há planos de colaboração (uma seção do site com os eventos personalizados da WHD), ainda não começados.
+- **Autorização:** o Wrong Hand Drive autorizou expressamente o uso da planilha, por mensagem, antes de 2026-12-14, segundo o dono (sem data exata). Por isso a fonte é `granted` (antes, `public`). Há planos de colaboração (uma seção do site com os eventos personalizados do WHD): a seção Campeonatos, [ADR-0044](adr/0044-campeonatos-da-comunidade.md).
 - **URL:** https://docs.google.com/spreadsheets/d/1J3rtv_BkLO8WDJqT0S6wJtXwmJANLuOTH1qpqn0MWJI. Abas `Cars/Tracks` (0) e `Introduction` (898987653).
 - **Colunas:** personagem (ex.: `Rachel`, `Eddie`), carro (informal: `BMW M3 '08`), código de tune, código de pintura (às vezes texto, como `Paint Black`), PI, Adj. Aero, tração, tunado por. Usado no módulo M13 (eventos da comunidade).
 - Os carros vêm em "packs". Cada pack começa numa linha com o título do pack e os rótulos *Adj. Aero / Drivetrain / Tuned By*.
 - No último pack, as linhas **sem personagem** e com um **nome (não número) na coluna de PI** são **rotas de evento**: nome da rota, código do evento e criador. Elas viram entradas `kind: route`.
+- Ao lado das rotas, o bloco *Cop Car/Tune Codes* traz os **carros da polícia** (nome e código): entradas `kind: car` com `role: cop`.
+- A **dificuldade** das rotas é só a cor da célula, que o CSV não traz: fica em `data/manual/championships.yaml`, com a duração. As regras vêm da aba `Introduction` (uma imagem), reescritas nesse mesmo arquivo.
+
+### `whd-cups`: campeonatos do Wrong Hand Drive (fonte privada)
+- **Autorização:** o WHD mandou esta planilha ao dono para o projeto (dono, 2026-12-25). Ela é **pessoal dele e não pode ficar pública**: não escreva o endereço em nenhum arquivo, commit, PR ou log. A mesma autorização do `whd-url` vale para os eventos dele.
+- **Endereço:** variável de ambiente `SHEET_WHD_CUPS` (o id do documento); no GitHub, o segredo de mesmo nome. Sem ela, a sincronização mantém a última leitura. A fonte não aparece no site nem em `sources-status.json` ([ADR-0044](adr/0044-campeonatos-da-comunidade.md)).
+- **O que é lido:** duas abas. Copas, uma embaixo da outra: nome, linha de títulos (`Car/Tune Code`, `PI`, `Tires`, tempos por pista) e um carro por linha; só entra a copa com pelo menos dois carros e **todos** com código. Pistas: blocos lado a lado (`Track | Share Code | Location`); `(5lp)` vira voltas e `(64km)`, distância. Nada mais da planilha é lido.
+- **Tempos:** cada coluna com um tempo de volta vale como pista. `LIC` é lida como Legend Island (interpretação nossa, a confirmar com o WHD).
+- **Amostra de teste:** `pipeline/__fixtures__/whd-cups/` tem só copas prontas, aparadas à mão. O `pnpm fixtures:update` pula fontes privadas.
 
 ### `forza-playlist`: Festival Playlist oficial
 - **URL:** https://forza.net/fh6playlists · dados em `https://forza.net/fh6playlists/_payload.json` (Nuxt/devalue, ~120 KB).

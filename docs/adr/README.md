@@ -50,6 +50,7 @@ Eles explicam o *porquê* do projeto ser como é. Ver [ADR-0001](0001-registrar-
 | [0041](0041-vidro-e-luz-por-baixo.md) | Identidade "vidro e luz por baixo", sem o mundo animado | Aceita |
 | [0042](0042-condicao-da-pista-e-tunagem-em-cada-volta.md) | Condição da pista e tunagem em cada volta | Aceita |
 | [0043](0043-uma-pagina-de-vibracao.md) | Uma página só para a vibração dos controles | Aceita |
+| [0044](0044-campeonatos-da-comunidade.md) | Campeonatos da comunidade: a seção, o que o site lê da planilha do WHD e quando uma copa aparece | Proposta (aguarda o dono) |
 
 ## Como escrever um novo ADR
 

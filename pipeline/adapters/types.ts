@@ -80,10 +80,20 @@ export interface RawCustomEventEntry {
   adjustableAero?: string;
   drivetrain?: string;
   tunedBy?: string;
+  /** A police car of the event (Underground Racing League), not one of the racers'. */
+  role?: 'cop';
+  tires?: string;
+  /** Lap times the organizer measured with this tune, by track. */
+  times?: { track: string; time: string }[];
+  /** Routes: laps, or length in km, when the name says it. */
+  laps?: string;
+  km?: string;
 }
 
 export interface RawCustomEvent {
   id: string;
+  /** `tracks`: a list of custom tracks, not a championship. */
+  kind?: 'tracks';
   organizer: string;
   name: string;
   groups: { name: string; entries: RawCustomEventEntry[] }[];

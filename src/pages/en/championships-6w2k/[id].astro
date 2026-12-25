@@ -1,0 +1,15 @@
+---
+import ChampionshipPage from '../../../components/ChampionshipPage.astro';
+import { championships } from '../../../lib/championships';
+
+export function getStaticPaths() {
+  return championships().list.map((championship) => ({
+    params: { id: championship.id },
+    props: { championship },
+  }));
+}
+
+const { championship } = Astro.props;
+---
+
+<ChampionshipPage locale="en" championship={championship} />

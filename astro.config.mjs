@@ -44,8 +44,10 @@ function trackShots() {
 const SITE = 'https://forzapaddock.racing';
 /** Pages left out of the sitemap: operations, not-found, and the old car list (a redirect). */
 // Guide drafts (/guides/draft/…) are for the owner's review only (ADR-0024); the collaborators'
-// page (/app/colaborar-…/) only for invited people (src/lib/site.ts).
-const NOT_IN_SITEMAP = /^(en\/)?((status|404|cars)\/?$|guides\/draft\/|app\/colaborar-)/;
+// page (/app/colaborar-…/) only for invited people, and the championships (/championships-…/)
+// only for their organizer's review (src/lib/site.ts).
+const NOT_IN_SITEMAP =
+  /^(en\/)?((status|404|cars)\/?$|guides\/draft\/|app\/colaborar-|championships-)/;
 
 /**
  * Date (YYYY-MM-DD) a page's content last changed, read from the data it is built from; null when

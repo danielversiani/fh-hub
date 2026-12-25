@@ -13,7 +13,7 @@ import {
 } from '../i18n';
 import { currentSeason, loadStats } from '../lib/data';
 import { loadGuides } from '../lib/guides';
-import { MICROSOFT_NOTICE, MICROSOFT_RULES_URL } from '../lib/site';
+import { MICROSOFT_NOTICE, MICROSOFT_RULES_URL, CHAMPIONSHIPS_PATH } from '../lib/site';
 
 interface Props {
   locale: Locale;
@@ -60,6 +60,10 @@ const nav: [MessageKey, string, string[]?][] = [
   ...(loadGuides(locale).length ? [['nav.guides', '/guides/'] as [MessageKey, string]] : []),
   ['nav.app', '/app/'],
   ['nav.lab', '/lab/', ['/tracks/']],
+  // Unlisted for now: its tab, the last one, shows only on its own pages (src/lib/site.ts).
+  ...(path.startsWith(CHAMPIONSHIPS_PATH)
+    ? [['nav.championships', CHAMPIONSHIPS_PATH] as [MessageKey, string]]
+    : []),
 ];
 const current = Astro.url.pathname;
 // The live Festival Playlist season tints the whole site (see styles/global.css).
@@ -93,6 +97,7 @@ const TRACK = [
 const ICONS: Record<string, string> = {
   'nav.playlist':
     '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+  'nav.championships': '<path d="M5 21V4M5 4h14v10H5M12 4v10M5 9h14"/>',
   'nav.tunes': '<path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.500-5.500a4 4 0 0 0 5-5L15 12l-3-3z"/>',
   'nav.meta':
     '<path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 3 1.500 5 4 5M16 6h4c0 3-1.500 5-4 5M12 14v5M8 20h8"/>',

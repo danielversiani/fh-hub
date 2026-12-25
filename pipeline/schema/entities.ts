@@ -207,15 +207,77 @@ export const CustomEventEntry = z.object({
   drivetrain: Drivetrain.optional(),
   /** Tuner of the car, or creator of the route. */
   tunedBy: z.string().optional(),
+  /** A police car of the event, not one of the racers'. */
+  role: z.literal('cop').optional(),
+  tires: TireCompound.optional(),
+  /** Lap times the organizer measured with this tune. */
+  times: z.array(z.object({ track: z.string(), timeMs: z.number().int().positive() })).optional(),
+  /** Routes: laps, or length in km, when the organizer says it. */
+  laps: z.number().int().positive().optional(),
+  km: z.number().int().positive().optional(),
 });
+export type CustomEventEntry = z.infer<typeof CustomEventEntry>;
 export const CustomEvent = z.object({
   id: Slug,
+  /** `tracks`: a list of custom tracks, not a championship. */
+  kind: z.literal('tracks').optional(),
   sourceId: Slug,
   organizer: z.string(),
   name: z.string(),
   groups: z.array(z.object({ name: z.string(), entries: z.array(CustomEventEntry) })),
 });
 export type CustomEvent = z.infer<typeof CustomEvent>;
+
+/**
+ * What a championship page says in the site's own words (ADR-0044), written by hand in
+ * data/manual/championships.yaml. Cars, codes and times come from the organizer's sheet
+ * (CustomEvent, same id); a championship without cars of its own has only the rules.
+ */
+export const Championship = z.object({
+  id: Slug,
+  name: z.string().min(1),
+  /** One line under the name, on the card. */
+  tagline: Localized,
+  summary: Localized,
+  rules: z.array(Localized).default([]),
+  /** Its cars live in a sheet: without them there, it leaves the site. */
+  fromSheet: z.boolean().default(true),
+  /** The car whose photo opens the card and the page. */
+  coverCarId: Slug.optional(),
+  surface: Surface.optional(),
+  /** Event code → what the sheet only shows by colour, or what the organizer says elsewhere. */
+  routes: z
+    .record(
+      ShareCode,
+      z.object({
+        difficulty: z.enum(['easy', 'medium', 'hard']).optional(),
+        minutes: z.number().int().positive().optional(),
+      }),
+    )
+    .default({}),
+  /** Tune code → who made it, when the sheet's cup does not say. */
+  tuners: z.record(ShareCode, z.string().min(1)).default({}),
+});
+export type Championship = z.infer<typeof Championship>;
+
+/** data/manual/championships.yaml. */
+export const ChampionshipsFile = z.object({
+  organizers: z.array(
+    z.object({
+      /** As written in the sources (`ownerTuner`). */
+      name: z.string().min(1),
+      about: Localized,
+      /** Other names the sheets use for the organizer ("WHD"). */
+      alsoKnownAs: z.array(z.string().min(1)).default([]),
+      links: z.array(z.object({ label: z.string().min(1), url: z.url() })),
+    }),
+  ),
+  /** In the order the page shows them. */
+  championships: z.array(Championship),
+  /** Title of a group in a sheet → its name on the site. */
+  groups: z.record(z.string(), Localized).default({}),
+});
+export type ChampionshipsFile = z.infer<typeof ChampionshipsFile>;
 
 /**
  * A car at the top of a Rivals leaderboard (community "Rivals Meta" sheet): for a track and a

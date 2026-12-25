@@ -7,6 +7,7 @@ import {
   type Adapter,
   type CarRef,
   type RawCustomEvent,
+  type RawCustomEventEntry,
   type RawMirrorTab,
 } from './types';
 
@@ -80,12 +81,35 @@ function mirrorPacks(
   };
 }
 
+/** The police cars, in a small block of their own beside the event routes: name and tune code. */
+export function copCars(rows: Table): RawCustomEventEntry[] {
+  const head = rows.findIndex((row) => row.some((_, c) => /^cop car/i.test(cell(row, c))));
+  if (head < 0) return [];
+  const col = rows[head]!.findIndex((text) => /^\s*cop car/i.test(text));
+  return rows.slice(head + 1).flatMap((row, i) => {
+    const text = cell(row, col);
+    const tuneCode = row.slice(col + 1).find((c) => parseShareCode(c));
+    if (!text || !tuneCode) return [];
+    return [
+      {
+        row: head + i + 2,
+        kind: 'car' as const,
+        role: 'cop' as const,
+        label: '',
+        car: { text },
+        tuneCode,
+      },
+    ];
+  });
+}
+
 /**
  * Underground Racing League by Wrong Hand Drive. The sheet is split into "car packs": each pack
  * starts with a row holding its title plus the labels "Adj. Aero | Drivetrain | Tuned By".
  * Data columns sit at fixed offsets to the left of "Adj. Aero":
  * label (-5), car (-4), tune code (-3), livery code (-2), PI (-1).
- * The last pack also lists event routes (name + event share code + creator in the PI column).
+ * The last pack also lists event routes (name + event share code + creator in the PI column) and,
+ * beside them, the police cars.
  */
 export const whdUrl: Adapter = {
   id: 'whd-url',
@@ -136,6 +160,8 @@ export const whdUrl: Adapter = {
           tunedBy: (isRoute ? pi : cell(row, col['Tuned By'])) || undefined,
         });
       });
+
+      event.groups.at(-1)?.entries.push(...copCars(rows));
 
       try {
         mirror.push(

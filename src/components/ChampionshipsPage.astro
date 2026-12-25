@@ -1,0 +1,127 @@
+---
+import { localePath, t, type Locale } from '../i18n';
+import Base from '../layouts/Base.astro';
+import { championships, groupName, helpers, trackLists } from '../lib/championships';
+import { maps } from '../lib/data';
+import { thumbUrl } from '../lib/thumb';
+import { CHAMPIONSHIPS_PATH } from '../lib/site';
+import ChampionshipCredits from './ChampionshipCredits.astro';
+import CodeButton from './CodeButton.astro';
+import '../styles/championships.css';
+
+/** Community championships (ADR-0044): one card each, then the custom tracks of the organizer. */
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { file, list } = championships();
+const tracks = trackLists();
+const { cars } = maps();
+/** Up to three photos: the cover car in front, two rivals behind it. */
+const lineUp = (c: (typeof list)[number]) => {
+  const ids = [c.text?.coverCarId, ...c.cars.map((e) => e.carId ?? undefined)];
+  return [...new Set(ids)].flatMap((id) => cars.get(id ?? '')?.image ?? []).slice(0, 3);
+};
+---
+
+<Base
+  locale={locale}
+  path={CHAMPIONSHIPS_PATH}
+  title={t(locale, 'champ.title')}
+  description={t(locale, 'champ.seo')}
+  noindex
+>
+  <p class="eyebrow text-season">{t(locale, 'champ.kicker')}</p>
+  <h1 class="display mt-2 text-4xl sm:text-5xl">{t(locale, 'champ.title')}</h1>
+  <p class="mt-4 max-w-3xl text-lg font-medium">{t(locale, 'champ.lead')}</p>
+  <p class="mt-2 max-w-3xl text-muted">{t(locale, 'champ.intro')}</p>
+
+  {file.organizers.map((o) => {
+    const mine = list.filter((c) => c.organizer === o.name);
+    return (
+      mine.length > 0 && (
+        <section class="mt-10">
+          <div class="cs-host card">
+            <div>
+              <p class="eyebrow text-season">{t(locale, 'champ.by')}</p>
+              <h2 class="display mt-1 text-4xl text-accent sm:text-6xl">{o.name}</h2>
+              <p class="mt-3 max-w-2xl">{o.about[locale]}</p>
+            </div>
+            <ChampionshipCredits locale={locale} names={helpers(file, mine)} />
+            <p class="cs-links">
+              {o.links.map((l) => (
+                <a href={l.url} target="_blank" rel="noopener" class="pill">
+                  {l.label}
+                </a>
+              ))}
+            </p>
+          </div>
+          <ul class="cs-grid">
+            {mine.map((c, i) => (
+              <li class:list={[i === 0 && 'cs-wide']}>
+                <a href={localePath(locale, `${CHAMPIONSHIPS_PATH}${c.id}/`)} class="cs-card card">
+                  <span class="cs-lineup" aria-hidden="true">
+                    {lineUp(c).map((src, n) => (
+                      <img
+                        src={thumbUrl(src, i === 0 && n === 0 ? 480 : 320)}
+                        alt=""
+                        loading={i === 0 ? 'eager' : 'lazy'}
+                        decoding="async"
+                      />
+                    ))}
+                  </span>
+                  <span class="cs-card-text">
+                    <span class="display text-2xl sm:text-3xl">{c.name}</span>
+                    {c.text && <span class="cs-tagline">{c.text.tagline[locale]}</span>}
+                    <span class="cs-facts">
+                      <span>
+                        {c.cars.length
+                          ? t(locale, 'champ.cars', { n: c.cars.length })
+                          : t(locale, 'champ.anyCar')}
+                      </span>
+                      {c.routes.length > 0 && (
+                        <span>{t(locale, 'champ.routes', { n: c.routes.length })}</span>
+                      )}
+                      {!c.cars.length && <span>{t(locale, 'champ.rulesOnly')}</span>}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    );
+  })}
+
+  {tracks.map((list) => (
+    <section class="mt-14" id="tracks">
+      <h2 class="display text-3xl">{t(locale, 'champ.customTracks')}</h2>
+      <p class="mt-2 max-w-3xl text-muted">
+        {t(locale, 'champ.customTracksLead')} {t(locale, 'champ.tracksLead')}
+      </p>
+      <div class="cs-track-groups">
+        {list.groups.map((g) => (
+          <div class="card p-4">
+            <h3 class="font-semibold">{groupName(file, locale, g.name)}</h3>
+            <ul class="cs-tracks mt-2">
+              {g.entries.map((e) => (
+                <li>
+                  <span>
+                    <span class="font-medium">{e.carText}</span>
+                    <span class="cs-track-meta">
+                      {e.laps && t(locale, 'champ.laps', { n: e.laps })}
+                      {e.km && `${e.km} km`}
+                    </span>
+                  </span>
+                  {e.tuneCode && <CodeButton locale={locale} code={e.tuneCode} what={e.carText} />}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+</Base>

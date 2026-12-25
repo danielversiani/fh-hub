@@ -14,6 +14,7 @@ import { logikjPlaylist } from './logikj-playlist';
 import { noaMiyako } from './noa-miyako';
 import { rivalsSheet } from './rivals-sheet';
 import type { Adapter } from './types';
+import { whdCups } from './whd-cups';
 import { whdUrl } from './whd-url';
 
 /** One adapter per source (ADR-0005). The key is the `adapter` field in data/sources.yaml. */
@@ -36,6 +37,7 @@ export const ADAPTERS: Readonly<Record<string, Adapter>> = Object.fromEntries(
     logikjPlaylist,
     noaMiyako,
     rivalsSheet,
+    whdCups,
     whdUrl,
   ].map((a) => [a.id, a]),
 );
