@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T18:46:20.386Z",
+  "generatedAt": "2026-12-25T06:04:40.432Z",
   "items": [
     {
       "buildTags": [
@@ -316,6 +316,7 @@
       "tunerId": "jsr-chronic-k1z-bard"
     },
     {
+      "brainAfk": "auto",
       "buildTags": [],
       "carId": "1991-honda-beat",
       "categories": [
@@ -328,31 +329,20 @@
       "drivetrain": "AWD",
       "fromMeta": true,
       "id": "nc-6757ef09fa",
-      "lapRefs": [
-        {
-          "time": "1:04.9",
-          "track": "Ine"
-        }
-      ],
-      "metaNotes": "伊根 1:04.9 加还行，拐不错",
-      "metaNotesI18n": {
-        "en": "Decent acceleration, good in corners.",
-        "pt-br": "Aceleração razoável, bom nas curvas."
-      },
-      "metaRank": 9,
+      "metaRank": 1,
       "name": "A dirt AWD",
       "observations": [
         {
           "raw": {},
-          "row": 20,
+          "row": 3,
           "sourceId": "noa-miyako",
           "tab": "a-dirt"
         }
       ],
       "role": "allround",
-      "score": 0.713,
+      "score": 0.751,
       "surface": "dirt",
-      "tier": "meta",
+      "tier": "meta-plus",
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "msr-mian"
@@ -403,7 +393,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-7ec8ab32d8",
-      "metaRank": 20,
+      "metaRank": 19,
       "name": "Fast and Funny S1 Dirt",
       "observations": [
         {
@@ -477,7 +467,7 @@
       "class": "A",
       "confidence": 0.8,
       "id": "nc-abf19f12d7",
-      "metaRank": 9,
+      "metaRank": 1,
       "name": "A Dirt-Allround Handling-Allround Speed",
       "observations": [
         {
@@ -487,9 +477,9 @@
           "tab": "horizon-6"
         }
       ],
-      "score": 0.634,
+      "score": 0.664,
       "surface": "dirt",
-      "tier": "meta",
+      "tier": "meta-plus",
       "tierSource": "meta-table",
       "tunerId": "kapienpl-esv-mars-zombiejesus52"
     },
@@ -517,12 +507,12 @@
         "en": "Strong low and mid-range acceleration, fast in corners, plenty of mechanical grip.",
         "pt-br": "Acelera muito em baixa e média, rápido nas curvas, bastante aderência mecânica."
       },
-      "metaRank": 20,
+      "metaRank": 19,
       "name": "S1 dirt AWD",
       "observations": [
         {
           "raw": {},
-          "row": 43,
+          "row": 41,
           "sourceId": "noa-miyako",
           "tab": "s1-dirt"
         }
@@ -677,7 +667,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-e5b78635d4",
-      "metaRank": 9,
+      "metaRank": 1,
       "name": "A Dirt Well-Balanced",
       "observations": [
         {
@@ -697,9 +687,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.646,
+      "score": 0.676,
       "surface": "dirt",
-      "tier": "meta",
+      "tier": "meta-plus",
       "tierSource": "meta-table",
       "tunerId": "rocklxd"
     },
@@ -1045,7 +1035,7 @@
       "class": "S1",
       "confidence": 0.8,
       "id": "sc-869854729",
-      "metaRank": 20,
+      "metaRank": 19,
       "name": "S1 Dirt Handling-Allround",
       "observations": [
         {

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T23:28:37.866Z",
+  "generatedAt": "2026-12-25T06:04:40.432Z",
   "items": [
     {
       "carId": "1986-honda-civic-si",
@@ -7033,9 +7033,7 @@
       "tab": "b-road",
       "tier": "t1",
       "tires": "street",
-      "tunerIds": [
-        "msr-ane3tr"
-      ]
+      "tunerIds": []
     },
     {
       "carId": "1996-toyota-starlet-glanza-v",
@@ -10862,6 +10860,23 @@
       ]
     },
     {
+      "carId": "1991-honda-beat",
+      "class": "A",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "rank": 1,
+      "role": "allround",
+      "row": 3,
+      "sourceId": "noa-miyako",
+      "surface": "dirt",
+      "tab": "a-dirt",
+      "tier": "meta-plus",
+      "tires": "offroad",
+      "tunerIds": [
+        "msr-mian"
+      ]
+    },
+    {
       "carId": "1965-shelby-cobra-daytona-coupe",
       "class": "A",
       "difficulty": "medium",
@@ -10877,9 +10892,9 @@
         "en": "Strong acceleration and decent handling. Zookiiwi's tune leans power; Mian and Boonhead's leans handling and balance.",
         "pt-br": "Acelera muito e é razoável nas curvas. A tune de Zookiiwi puxa para potência; a de Mian e Boonhead, para curvas e equilíbrio."
       },
-      "rank": 1,
+      "rank": 2,
       "role": "allround",
-      "row": 3,
+      "row": 5,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "a-dirt",
@@ -10907,9 +10922,9 @@
         "en": "Decent handling and very strong acceleration; boat-like overall.",
         "pt-br": "Dirigibilidade razoável e aceleração muito forte; no geral, pesado como um barco."
       },
-      "rank": 2,
+      "rank": 3,
       "role": "allround",
-      "row": 6,
+      "row": 8,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "a-dirt",
@@ -10935,9 +10950,9 @@
         "en": "Lots of mechanical grip and power; understeers in slow tarmac corners and brakes poorly.",
         "pt-br": "Muita aderência mecânica e muita potência; sai de frente nas curvas lentas de asfalto e freia mal."
       },
-      "rank": 3,
+      "rank": 4,
       "role": "power",
-      "row": 8,
+      "row": 10,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "a-dirt",
@@ -10963,9 +10978,9 @@
         "en": "Lots of mechanical grip, good handling and very versatile: a less powerful Nova, easier to pick up.",
         "pt-br": "Muita aderência mecânica, boas curvas e muito versátil: um Nova com menos potência, mais fácil de pegar a mão."
       },
-      "rank": 4,
+      "rank": 5,
       "role": "allround",
-      "row": 10,
+      "row": 12,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "a-dirt",
@@ -10991,9 +11006,9 @@
         "en": "Lots of mechanical grip and well-rounded; easier than the Nova, just a bit slower on straights.",
         "pt-br": "Muita aderência mecânica e bem completo; mais fácil que o Nova, só um pouco mais lento na reta."
       },
-      "rank": 5,
+      "rank": 6,
       "role": "allround",
-      "row": 12,
+      "row": 14,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "a-dirt",
@@ -11013,9 +11028,9 @@
         "en": "Understeers a lot under heavy braking and has a learning curve; lots of grip and very strong acceleration, second only to the Nova.",
         "pt-br": "Sai muito de frente nas freadas fortes e tem curva de aprendizado; muita aderência e aceleração muito forte, só atrás do Nova."
       },
-      "rank": 6,
+      "rank": 7,
       "role": "power",
-      "row": 14,
+      "row": 16,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "a-dirt",
@@ -11041,9 +11056,9 @@
         "en": "Comfortable in corners, strong acceleration and good on tarmac. Very easy to drive.",
         "pt-br": "Confortável nas curvas, acelera muito e vai bem no asfalto. Muito fácil de pilotar."
       },
-      "rank": 7,
+      "rank": 8,
       "role": "allround",
-      "row": 16,
+      "row": 18,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "a-dirt",
@@ -11069,34 +11084,6 @@
         "en": "Very fast in corners and accelerates well. Slightly slow steering and unbalanced aero (understeers in fast corners, but keeps its speed). Easy overall.",
         "pt-br": "Muito rápido nas curvas e acelera bem. Direção um pouco lenta e aerodinâmica desequilibrada (sai de frente nas curvas de alta, mas sem perder velocidade). Fácil no geral."
       },
-      "rank": 8,
-      "role": "allround",
-      "row": 18,
-      "sourceId": "noa-miyako",
-      "surface": "dirt",
-      "tab": "a-dirt",
-      "tier": "meta",
-      "tires": "offroad",
-      "tunerIds": [
-        "caigou-yyy"
-      ]
-    },
-    {
-      "carId": "1991-honda-beat",
-      "class": "A",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "1:04.9",
-          "track": "Ine"
-        }
-      ],
-      "notes": "伊根 1:04.9 加还行，拐不错",
-      "notesI18n": {
-        "en": "Decent acceleration, good in corners.",
-        "pt-br": "Aceleração razoável, bom nas curvas."
-      },
       "rank": 9,
       "role": "allround",
       "row": 20,
@@ -11106,7 +11093,7 @@
       "tier": "meta",
       "tires": "offroad",
       "tunerIds": [
-        "msr-mian"
+        "caigou-yyy"
       ]
     },
     {
@@ -16339,6 +16326,30 @@
       ]
     },
     {
+      "carId": "2011-subaru-wrx-sti",
+      "class": "A",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "1:00.4",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川 1:00.4 加速很快",
+      "rank": 116,
+      "role": "allround",
+      "row": 236,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "a-road",
+      "tier": "t1",
+      "tires": "rally",
+      "tunerIds": [
+        "msr-hokaze"
+      ]
+    },
+    {
       "carId": "2020-toyota-gr-supra",
       "class": "A",
       "difficulty": "very-easy",
@@ -16354,9 +16365,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 116,
+      "rank": 117,
       "role": "allround",
-      "row": 236,
+      "row": 238,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -16383,9 +16394,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 117,
+      "rank": 118,
       "role": "allround",
-      "row": 238,
+      "row": 240,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -16411,9 +16422,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 118,
+      "rank": 119,
       "role": "allround",
-      "row": 240,
+      "row": 242,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -16439,9 +16450,9 @@
         "en": "A sprint car: barely turns, but has very strong mid-range acceleration.",
         "pt-br": "Carro de sprint: quase não faz curva, mas acelera fortíssimo na faixa média."
       },
-      "rank": 119,
+      "rank": 120,
       "role": "power",
-      "row": 242,
+      "row": 244,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -16467,9 +16478,9 @@
         "en": "Low drag, strong top end and high cornering speed.",
         "pt-br": "Pouco arrasto, bom fôlego no fim e curvas rápidas."
       },
-      "rank": 120,
+      "rank": 121,
       "role": "power",
-      "row": 244,
+      "row": 246,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -16495,9 +16506,9 @@
         "en": "The best high-power FWD on rally tires; can fight for the win. Easier throttle control than on drift tires, but a little slower in corners.",
         "pt-br": "O melhor tração dianteira potente com pneus de rali; dá para brigar. Mais fácil de controlar no acelerador que com pneus de drift, mas um pouco mais lento nas curvas."
       },
-      "rank": 121,
+      "rank": 122,
       "role": "power",
-      "row": 246,
+      "row": 248,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -16523,9 +16534,9 @@
         "en": "Understeers a little.",
         "pt-br": "Sai um pouco de frente."
       },
-      "rank": 122,
+      "rank": 123,
       "role": "allround",
-      "row": 249,
+      "row": 251,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -16551,9 +16562,9 @@
         "en": "Slow launch, but good in corners and on straights.",
         "pt-br": "Largada lenta, mas vai bem em curvas e retas."
       },
-      "rank": 123,
+      "rank": 124,
       "role": "power",
-      "row": 251,
+      "row": 253,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -16579,9 +16590,9 @@
         "en": "Decent low and mid-range acceleration, average top end; decent in slow corners and good in fast ones. Suits balanced tracks.",
         "pt-br": "Aceleração razoável em baixa e média, mediana em alta; curvas razoáveis nas lentas e boas nas rápidas. Bom para pistas equilibradas."
       },
-      "rank": 124,
+      "rank": 125,
       "role": "allround",
-      "row": 253,
+      "row": 255,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -16607,9 +16618,9 @@
         "en": "Surprisingly better than the 155 Q4: fast in corners, slight understeer.",
         "pt-br": "Surpreendentemente melhor que o 155 Q4: rápido nas curvas, sai um pouco de frente."
       },
-      "rank": 125,
+      "rank": 126,
       "role": "allround",
-      "row": 255,
+      "row": 257,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -16635,9 +16646,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 126,
+      "rank": 127,
       "role": "allround",
-      "row": 257,
+      "row": 259,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -16663,9 +16674,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 127,
+      "rank": 128,
       "role": "allround",
-      "row": 259,
+      "row": 261,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -16691,9 +16702,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 128,
+      "rank": 129,
       "role": "allround",
-      "row": 261,
+      "row": 263,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -16708,9 +16719,9 @@
       "class": "A",
       "difficulty": "medium",
       "drivetrain": "AWD",
-      "rank": 129,
+      "rank": 130,
       "role": "allround",
-      "row": 263,
+      "row": 265,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -16736,9 +16747,9 @@
         "en": "Average cornering and acceleration, a slightly heavy feel.",
         "pt-br": "Curvas e aceleração medianas, sensação um pouco pesada."
       },
-      "rank": 130,
+      "rank": 131,
       "role": "allround",
-      "row": 265,
+      "row": 267,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -16764,9 +16775,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 131,
+      "rank": 132,
       "role": "allround",
-      "row": 267,
+      "row": 269,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -16793,9 +16804,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 132,
+      "rank": 133,
       "role": "allround",
-      "row": 269,
+      "row": 271,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -16822,9 +16833,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 133,
+      "rank": 134,
       "role": "allround",
-      "row": 271,
+      "row": 273,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -16851,9 +16862,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 134,
+      "rank": 135,
       "role": "allround",
-      "row": 273,
+      "row": 275,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -16875,9 +16886,9 @@
         }
       ],
       "notes": "白川1:01.0 全段操控一般但是加速快",
-      "rank": 135,
+      "rank": 136,
       "role": "allround",
-      "row": 275,
+      "row": 277,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -16903,9 +16914,9 @@
         "en": "Steering is a bit stiff.",
         "pt-br": "Direção um pouco dura."
       },
-      "rank": 136,
+      "rank": 137,
       "role": "allround",
-      "row": 277,
+      "row": 279,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -16925,9 +16936,9 @@
         "en": "Very, very easy throttle control; one of the best high-power RWD cars for beginners.",
         "pt-br": "Acelerador muito, muito fácil de controlar; um dos melhores carros de tração traseira potentes para iniciantes."
       },
-      "rank": 137,
+      "rank": 138,
       "role": "power",
-      "row": 279,
+      "row": 281,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -16953,9 +16964,9 @@
         "en": "Good low-end acceleration, decent mid-range and average top end; average cornering throughout.",
         "pt-br": "Aceleração boa em baixa, razoável na média e mediana em alta; curvas medianas em toda a faixa."
       },
-      "rank": 138,
+      "rank": 139,
       "role": "allround",
-      "row": 281,
+      "row": 283,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -16981,9 +16992,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 139,
+      "rank": 140,
       "role": "allround",
-      "row": 283,
+      "row": 285,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17010,9 +17021,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 140,
+      "rank": 141,
       "role": "allround",
-      "row": 285,
+      "row": 287,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17038,9 +17049,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 141,
+      "rank": 142,
       "role": "allround",
-      "row": 287,
+      "row": 289,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17067,9 +17078,9 @@
         "en": "Very loose and hard to drive; the brakes are unstable too.",
         "pt-br": "Muito solto e difícil de pilotar; o freio também é instável."
       },
-      "rank": 142,
+      "rank": 143,
       "role": "power",
-      "row": 289,
+      "row": 291,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17084,9 +17095,9 @@
       "class": "A",
       "difficulty": "hard",
       "drivetrain": "RWD",
-      "rank": 143,
+      "rank": 144,
       "role": "power",
-      "row": 291,
+      "row": 293,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17112,9 +17123,9 @@
         "en": "Good handling.",
         "pt-br": "Bom nas curvas."
       },
-      "rank": 144,
+      "rank": 145,
       "role": "allround",
-      "row": 293,
+      "row": 295,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17140,9 +17151,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 145,
+      "rank": 146,
       "role": "allround",
-      "row": 295,
+      "row": 297,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17168,9 +17179,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 146,
+      "rank": 147,
       "role": "allround",
-      "row": 297,
+      "row": 299,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17196,9 +17207,9 @@
         "en": "Decent acceleration, average cornering; with a 265 rear tire the rear slides quite a bit.",
         "pt-br": "Aceleração razoável, curvas medianas; com pneu traseiro de 265 a traseira escapa bastante."
       },
-      "rank": 147,
+      "rank": 148,
       "role": "allround",
-      "row": 299,
+      "row": 301,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17225,9 +17236,9 @@
         "en": "Decent mid-range acceleration; the brakes lock easily.",
         "pt-br": "Aceleração razoável em média; os freios travam com facilidade."
       },
-      "rank": 148,
+      "rank": 149,
       "role": "allround",
-      "row": 301,
+      "row": 303,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17253,9 +17264,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 149,
+      "rank": 150,
       "role": "allround",
-      "row": 303,
+      "row": 305,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17281,9 +17292,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 150,
+      "rank": 151,
       "role": "allround",
-      "row": 305,
+      "row": 307,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17309,9 +17320,9 @@
         "en": "Beats the GT-R after the fourth balance change.",
         "pt-br": "Supera o GT-R depois do quarto ajuste de equilíbrio."
       },
-      "rank": 151,
+      "rank": 152,
       "role": "power",
-      "row": 307,
+      "row": 309,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17337,9 +17348,9 @@
         "en": "Make good use of trail braking.",
         "pt-br": "Use bem o trail braking."
       },
-      "rank": 152,
+      "rank": 153,
       "role": "allround",
-      "row": 309,
+      "row": 311,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17352,34 +17363,6 @@
     },
     {
       "carId": "2003-porsche-carrera-gt",
-      "class": "A",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "1:01.0",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川1:01.0",
-      "notesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "rank": 153,
-      "role": "allround",
-      "row": 311,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "a-road",
-      "tier": "t1.5",
-      "tires": "offroad",
-      "tunerIds": [
-        "msr-hokaze"
-      ]
-    },
-    {
-      "carId": "2014-porsche-918-spyder",
       "class": "A",
       "difficulty": "very-easy",
       "drivetrain": "AWD",
@@ -17407,6 +17390,34 @@
       ]
     },
     {
+      "carId": "2014-porsche-918-spyder",
+      "class": "A",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "1:01.0",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川1:01.0",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 155,
+      "role": "allround",
+      "row": 315,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "a-road",
+      "tier": "t1.5",
+      "tires": "offroad",
+      "tunerIds": [
+        "msr-hokaze"
+      ]
+    },
+    {
       "carId": "2018-porsche-718-cayman-gts",
       "class": "A",
       "difficulty": "medium",
@@ -17422,9 +17433,9 @@
         "en": "The rear swings out a lot: do not steer with much brake on.",
         "pt-br": "A traseira escapa muito: não esterce com muito freio."
       },
-      "rank": 155,
+      "rank": 156,
       "role": "allround",
-      "row": 315,
+      "row": 317,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17451,9 +17462,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 156,
+      "rank": 157,
       "role": "allround",
-      "row": 317,
+      "row": 319,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17479,9 +17490,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 157,
+      "rank": 158,
       "role": "allround",
-      "row": 319,
+      "row": 321,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17496,9 +17507,9 @@
       "class": "A",
       "difficulty": "hard",
       "drivetrain": "RWD",
-      "rank": 158,
+      "rank": 159,
       "role": "power",
-      "row": 321,
+      "row": 323,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17513,9 +17524,9 @@
       "class": "A",
       "difficulty": "hard",
       "drivetrain": "RWD",
-      "rank": 159,
+      "rank": 160,
       "role": "power",
-      "row": 323,
+      "row": 325,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17541,9 +17552,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 160,
+      "rank": 161,
       "role": "power",
-      "row": 325,
+      "row": 327,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17573,9 +17584,9 @@
         "en": "Clean lap. Good mid-range acceleration and strong in fast corners; takes some skill.",
         "pt-br": "Volta limpa. Boa aceleração média e ótimo em curvas rápidas; exige alguma habilidade."
       },
-      "rank": 161,
+      "rank": 162,
       "role": "power",
-      "row": 327,
+      "row": 329,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17602,9 +17613,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 162,
+      "rank": 163,
       "role": "allround",
-      "row": 329,
+      "row": 331,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17630,9 +17641,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 163,
+      "rank": 164,
       "role": "allround",
-      "row": 331,
+      "row": 333,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17659,9 +17670,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 164,
+      "rank": 165,
       "role": "allround",
-      "row": 333,
+      "row": 335,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17687,9 +17698,9 @@
         "en": "Slow off the line, but strong on sprints.",
         "pt-br": "Largada lenta, mas forte nos sprints."
       },
-      "rank": 165,
+      "rank": 166,
       "role": "power",
-      "row": 336,
+      "row": 338,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17715,9 +17726,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 166,
+      "rank": 167,
       "role": "allround",
-      "row": 338,
+      "row": 340,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17743,9 +17754,9 @@
         "en": "Average acceleration and handling, easy to control. MSR Mian's tune is a little looser, with a higher ceiling.",
         "pt-br": "Aceleração e curvas medianas, fácil de controlar. A tune de MSR Mian é um pouco mais solta, com teto mais alto."
       },
-      "rank": 167,
+      "rank": 168,
       "role": "allround",
-      "row": 340,
+      "row": 342,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17772,34 +17783,6 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 168,
-      "role": "allround",
-      "row": 342,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "a-road",
-      "tier": "t2",
-      "tires": "rally",
-      "tunerIds": [
-        "msr-sola"
-      ]
-    },
-    {
-      "carId": "2015-audi-s1",
-      "class": "A",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "1:02.0",
-          "track": "Shirakawa"
-        }
-      ],
-      "notes": "白川1:02.0",
-      "notesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
       "rank": 169,
       "role": "allround",
       "row": 344,
@@ -17813,7 +17796,7 @@
       ]
     },
     {
-      "carId": "2018-audi-rs-4-avant",
+      "carId": "2015-audi-s1",
       "class": "A",
       "difficulty": "very-easy",
       "drivetrain": "AWD",
@@ -17841,6 +17824,34 @@
       ]
     },
     {
+      "carId": "2018-audi-rs-4-avant",
+      "class": "A",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "1:02.0",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川1:02.0",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 171,
+      "role": "allround",
+      "row": 348,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "a-road",
+      "tier": "t2",
+      "tires": "rally",
+      "tunerIds": [
+        "msr-sola"
+      ]
+    },
+    {
       "carId": "2022-bmw-m5-cs",
       "class": "A",
       "difficulty": "very-easy",
@@ -17856,9 +17867,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 171,
+      "rank": 172,
       "role": "allround",
-      "row": 348,
+      "row": 350,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17885,9 +17896,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 172,
+      "rank": 173,
       "role": "allround",
-      "row": 350,
+      "row": 352,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17913,9 +17924,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 173,
+      "rank": 174,
       "role": "allround",
-      "row": 352,
+      "row": 354,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17941,9 +17952,9 @@
         "en": "Clean lap.",
         "pt-br": "Volta limpa."
       },
-      "rank": 174,
+      "rank": 175,
       "role": "allround",
-      "row": 354,
+      "row": 356,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17958,9 +17969,9 @@
       "class": "A",
       "difficulty": "very-easy",
       "drivetrain": "AWD",
-      "rank": 175,
+      "rank": 176,
       "role": "handling",
-      "row": 356,
+      "row": 358,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -17988,9 +17999,9 @@
         "en": "Needs throttle control; mid-power FWD; slow launch.",
         "pt-br": "Exige controle do acelerador; tração dianteira de potência média; largada lenta."
       },
-      "rank": 176,
+      "rank": 177,
       "role": "power",
-      "row": 358,
+      "row": 360,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -18016,9 +18027,9 @@
         "en": "Weak low and mid-range acceleration, average top end; poor handling. Playable, but just for fun.",
         "pt-br": "Aceleração fraca em baixa e média, mediana em alta; curvas fracas. Dá para brincar, mas é só para se divertir."
       },
-      "rank": 177,
+      "rank": 178,
       "role": "power",
-      "row": 360,
+      "row": 362,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -18044,9 +18055,9 @@
         "en": "A huge brick: accelerates well, but will not turn.",
         "pt-br": "Um tijolão: acelera bem, mas não faz curva."
       },
-      "rank": 178,
+      "rank": 179,
       "role": "allround",
-      "row": 362,
+      "row": 364,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -18072,9 +18083,9 @@
         "en": "Beats the GT-R after the fourth balance change.",
         "pt-br": "Supera o GT-R depois do quarto ajuste de equilíbrio."
       },
-      "rank": 179,
+      "rank": 180,
       "role": "power",
-      "row": 364,
+      "row": 366,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -18100,9 +18111,9 @@
         "en": "Purist tune.",
         "pt-br": "Tune purista."
       },
-      "rank": 180,
+      "rank": 181,
       "role": "allround",
-      "row": 366,
+      "row": 368,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -18128,9 +18139,9 @@
         "en": "A really good-looking car.",
         "pt-br": "Carro muito bonito."
       },
-      "rank": 181,
+      "rank": 182,
       "role": "allround",
-      "row": 368,
+      "row": 370,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -18156,9 +18167,9 @@
         "en": "Make good use of trail braking.",
         "pt-br": "Use bem o trail braking."
       },
-      "rank": 182,
+      "rank": 183,
       "role": "allround",
-      "row": 370,
+      "row": 372,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -18185,9 +18196,9 @@
         "en": "Balanced and easy to drive, slightly weak acceleration.",
         "pt-br": "Equilibrado e fácil de pilotar, aceleração um pouco fraca."
       },
-      "rank": 183,
+      "rank": 184,
       "role": "allround",
-      "row": 372,
+      "row": 374,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -18213,9 +18224,9 @@
         "en": "Usable, but far behind the Glanza.",
         "pt-br": "Dá para usar, mas fica bem atrás do Glanza."
       },
-      "rank": 184,
+      "rank": 185,
       "role": "power",
-      "row": 374,
+      "row": 376,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -18241,9 +18252,9 @@
         "en": "Takes technique: the rear is twitchy. The stock gearbox is a touch faster, but launch in second gear.",
         "pt-br": "Exige técnica: a traseira é arisca. O câmbio original é um pouquinho mais rápido, mas é melhor largar em segunda."
       },
-      "rank": 185,
+      "rank": 186,
       "role": "allround",
-      "row": 376,
+      "row": 378,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -18269,9 +18280,9 @@
         "en": "Weak low-end acceleration, average mid-range and good top end (411 top speed); average handling. An out-of-this-world CVT: 400 km/h in 1st gear!",
         "pt-br": "Aceleração fraca em baixa, mediana na média e boa em alta (máxima de 411); dirigibilidade mediana. Um câmbio CVT de outro planeta: 400 km/h em 1ª marcha!"
       },
-      "rank": 186,
+      "rank": 187,
       "role": "power",
-      "row": 378,
+      "row": 380,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -18298,9 +18309,9 @@
         "en": "Weak acceleration, average cornering.",
         "pt-br": "Aceleração fraca, curvas medianas."
       },
-      "rank": 187,
+      "rank": 188,
       "role": "allround",
-      "row": 381,
+      "row": 383,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -18327,9 +18338,9 @@
         "en": "A bit under-powered with weak acceleration, but at least it turns. And it has a light bar!",
         "pt-br": "Força um pouco abaixo e aceleração fraca, mas pelo menos faz curva. E tem sirene!"
       },
-      "rank": 188,
+      "rank": 189,
       "role": "allround",
-      "row": 383,
+      "row": 385,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -18355,9 +18366,9 @@
         "en": "Accelerates like a tortoise, cornering just about acceptable and understeers a little on exit.",
         "pt-br": "Acelera como tartaruga, curvas apenas aceitáveis e sai um pouco de frente na saída."
       },
-      "rank": 189,
+      "rank": 190,
       "role": "allround",
-      "row": 385,
+      "row": 387,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -18372,9 +18383,9 @@
       "class": "A",
       "difficulty": "very-easy",
       "drivetrain": "AWD",
-      "rank": 190,
+      "rank": 191,
       "role": "allround",
-      "row": 387,
+      "row": 389,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -18400,9 +18411,9 @@
         "en": "A restless rear, a little hard to control.",
         "pt-br": "Traseira inquieta, um pouco difícil de controlar."
       },
-      "rank": 191,
+      "rank": 192,
       "role": "allround",
-      "row": 389,
+      "row": 391,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -18422,9 +18433,9 @@
         "en": "Two versions, V8 DSC and 77 V12; both are very easy to control.",
         "pt-br": "Tem duas versões, V8 DSC e 77 V12; as duas são muito fáceis de controlar."
       },
-      "rank": 192,
+      "rank": 193,
       "role": "power",
-      "row": 391,
+      "row": 393,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -18450,9 +18461,9 @@
         "en": "Good feel; a toy car.",
         "pt-br": "Boa sensação; um carro de brinquedo."
       },
-      "rank": 193,
+      "rank": 194,
       "role": "allround",
-      "row": 393,
+      "row": 395,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -18478,9 +18489,9 @@
         "en": "Very easy to drive; good for beginners to practise RWD.",
         "pt-br": "Muito fácil de pilotar; bom para iniciantes treinarem tração traseira."
       },
-      "rank": 194,
+      "rank": 195,
       "role": "allround",
-      "row": 395,
+      "row": 397,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -18506,9 +18517,9 @@
         "en": "Good in corners, slightly weak acceleration.",
         "pt-br": "Bom nas curvas, acelera um pouco mal."
       },
-      "rank": 195,
+      "rank": 196,
       "role": "allround",
-      "row": 397,
+      "row": 399,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -18534,9 +18545,9 @@
         "en": "Purist tune.",
         "pt-br": "Tune purista."
       },
-      "rank": 196,
+      "rank": 197,
       "role": "allround",
-      "row": 399,
+      "row": 401,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -18562,9 +18573,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 197,
+      "rank": 198,
       "role": "allround",
-      "row": 401,
+      "row": 403,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -18590,9 +18601,9 @@
         "en": "Purist tune.",
         "pt-br": "Tune purista."
       },
-      "rank": 198,
+      "rank": 199,
       "role": "allround",
-      "row": 403,
+      "row": 405,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -18607,9 +18618,9 @@
       "class": "A",
       "difficulty": "death",
       "drivetrain": "RWD",
-      "rank": 199,
+      "rank": 200,
       "role": "power",
-      "row": 405,
+      "row": 407,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -18635,9 +18646,9 @@
         "en": "Good feel.",
         "pt-br": "Boa sensação."
       },
-      "rank": 200,
+      "rank": 201,
       "role": "allround",
-      "row": 407,
+      "row": 409,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -18663,9 +18674,9 @@
         "en": "On stock suspension, mind the weight transfer; good feel.",
         "pt-br": "Com a suspensão de fábrica, cuidado com a transferência de peso; boa sensação."
       },
-      "rank": 202,
+      "rank": 203,
       "role": "allround",
-      "row": 411,
+      "row": 413,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "a-road",
@@ -19043,20 +19054,14 @@
       ]
     },
     {
-      "carId": "1968-alfa-romeo-autodelta-tipo-33-2-daytona",
+      "carId": "1999-dodge-viper-gts-acr-forza-edition",
       "class": "S1",
-      "difficulty": "medium",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "1:00.5",
-          "track": "Ine"
-        }
-      ],
-      "notes": "“请使用标题含Dirt/CC的调校” 伊根00.5 南岸世界纪录 更多的power 操作上限会更高 越野拉力通用调校",
+      "difficulty": "death",
+      "drivetrain": "RWD",
+      "notes": "仅限动力图使用",
       "notesI18n": {
-        "en": "Use the tune with \"Dirt/CC\" in the title. World record at Nangan. More power and a higher ceiling; an all-purpose off-road and rally tune.",
-        "pt-br": "Use a tune com \"Dirt/CC\" no título. Recorde mundial em Nangan. Mais potência e teto mais alto; tune versátil para off-road e rally."
+        "en": "Power tracks only.",
+        "pt-br": "Só para pistas de potência."
       },
       "rank": 2,
       "role": "power",
@@ -19067,21 +19072,17 @@
       "tier": "meta-plus",
       "tires": "offroad",
       "tunerIds": [
-        "lphanhan"
+        "zookiiwi"
       ]
     },
     {
-      "carId": "1999-dodge-viper-gts-acr-forza-edition",
+      "carId": "1998-mercedes-benz-amg-clk-gtr",
       "class": "S1",
-      "difficulty": "death",
-      "drivetrain": "RWD",
-      "notes": "仅限动力图使用",
-      "notesI18n": {
-        "en": "Power tracks only.",
-        "pt-br": "Só para pistas de potência."
-      },
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "notes": "操控图世界纪录车 线上综合实力较差",
       "rank": 3,
-      "role": "power",
+      "role": "handling",
       "row": 7,
       "sourceId": "noa-miyako",
       "surface": "dirt",
@@ -19089,7 +19090,42 @@
       "tier": "meta-plus",
       "tires": "offroad",
       "tunerIds": [
-        "zookiiwi"
+        "lphanhan",
+        "thedannny",
+        "fuzzytexas81292"
+      ]
+    },
+    {
+      "carId": "1994-mazda-mx-5-miata-forza-edition",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "55.1",
+          "track": "Sunflower"
+        },
+        {
+          "time": "51.590",
+          "track": "Hokubu"
+        }
+      ],
+      "notes": "向日葵55.1 北部51.590干净圈 比CLK更均衡",
+      "notesI18n": {
+        "en": "More balanced than the CLK.",
+        "pt-br": "Mais equilibrado que o CLK."
+      },
+      "rank": 4,
+      "role": "handling",
+      "row": 9,
+      "sourceId": "noa-miyako",
+      "surface": "dirt",
+      "tab": "s1-dirt",
+      "tier": "meta-plus",
+      "tires": "offroad",
+      "tunerIds": [
+        "lphanhan",
+        "sr1-rain"
       ]
     },
     {
@@ -19108,9 +19144,9 @@
         "en": "Strong acceleration and good handling, but understeers a little. Very strong online.",
         "pt-br": "Acelera muito e é bom nas curvas, mas sai um pouco de frente. Muito forte no online."
       },
-      "rank": 4,
+      "rank": 5,
       "role": "allround",
-      "row": 9,
+      "row": 11,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -19118,29 +19154,6 @@
       "tires": "offroad",
       "tunerIds": [
         "lphanhan"
-      ]
-    },
-    {
-      "carId": "1998-mercedes-benz-amg-clk-gtr",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "notes": "操控图世界纪录车 线上综合实力较差 FuzzyTexas81292——使用标题为Hokobu Trail的",
-      "notesI18n": {
-        "en": "World-record car on handling tracks, but weak online overall. From FuzzyTexas81292: use the tune titled \"Hokobu Trail\".",
-        "pt-br": "Recordista nas pistas de curvas, mas fraco no online em geral. De FuzzyTexas81292: use a tune com \"Hokobu Trail\" no título."
-      },
-      "rank": 5,
-      "role": "handling",
-      "row": 12,
-      "sourceId": "noa-miyako",
-      "surface": "dirt",
-      "tab": "s1-dirt",
-      "tier": "meta",
-      "tires": "offroad",
-      "tunerIds": [
-        "lphanhan",
-        "fuzzytexas81292"
       ]
     },
     {
@@ -19177,39 +19190,6 @@
       ]
     },
     {
-      "carId": "1994-mazda-mx-5-miata-forza-edition",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "55.1",
-          "track": "Sunflower"
-        },
-        {
-          "time": "51.590",
-          "track": "Hokubu"
-        }
-      ],
-      "notes": "向日葵55.1 北部51.590干净圈 比CLK更均衡",
-      "notesI18n": {
-        "en": "More balanced than the CLK.",
-        "pt-br": "Mais equilibrado que o CLK."
-      },
-      "rank": 7,
-      "role": "handling",
-      "row": 16,
-      "sourceId": "noa-miyako",
-      "surface": "dirt",
-      "tab": "s1-dirt",
-      "tier": "meta",
-      "tires": "offroad",
-      "tunerIds": [
-        "lphanhan",
-        "fuzzytexas81292"
-      ]
-    },
-    {
       "carId": "1998-tvr-cerbera-speed-12",
       "class": "S1",
       "difficulty": "very-easy",
@@ -19229,9 +19209,9 @@
         "en": "Strong acceleration and mechanical grip, but understeers at speed.",
         "pt-br": "Acelera muito e tem aderência mecânica, mas sai de frente em alta."
       },
-      "rank": 8,
+      "rank": 7,
       "role": "allround",
-      "row": 18,
+      "row": 16,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -19257,9 +19237,9 @@
         "en": "Blazing acceleration throughout and fast in corners; the nose is a bit nervous, so keep it in check.",
         "pt-br": "Aceleração rapidíssima em toda a faixa e rápido nas curvas; a frente é um pouco arisca, mantenha o carro na mão."
       },
-      "rank": 9,
+      "rank": 8,
       "role": "allround",
-      "row": 20,
+      "row": 18,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -19285,9 +19265,9 @@
         "en": "Strong low and mid-range acceleration and good grip. The only proper rally car in the meta.",
         "pt-br": "Acelera forte em baixa e média e tem boa aderência. O único carro de rally de verdade no meta."
       },
-      "rank": 10,
+      "rank": 9,
       "role": "allround",
-      "row": 22,
+      "row": 20,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -19322,9 +19302,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 11,
+      "rank": 10,
       "role": "allround",
-      "row": 25,
+      "row": 23,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -19350,16 +19330,17 @@
         "en": "Good low and mid-range acceleration and decent handling, but the rear engine feels odd: takes getting used to.",
         "pt-br": "Boa aceleração em baixa e média e curvas razoáveis, mas o motor traseiro dá uma sensação estranha: precisa se acostumar."
       },
-      "rank": 13,
+      "rank": 12,
       "role": "handling",
-      "row": 29,
+      "row": 27,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
       "tier": "t0.5",
       "tires": "offroad",
       "tunerIds": [
-        "lphanhan"
+        "lphanhan",
+        "shaggyscroll660"
       ]
     },
     {
@@ -19382,9 +19363,9 @@
         "en": "Accelerates well, lots of grip on rough surfaces and very planted on tarmac; feels like a reborn Lola T70.",
         "pt-br": "Acelera bem, muita aderência em piso ruim e muito firme no asfalto; lembra uma reencarnação do Lola T70."
       },
-      "rank": 14,
+      "rank": 13,
       "role": "power",
-      "row": 31,
+      "row": 29,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -19410,9 +19391,9 @@
         "en": "Slight understeer on corner exit.",
         "pt-br": "Sai um pouco de frente na saída das curvas."
       },
-      "rank": 15,
+      "rank": 14,
       "role": "handling",
-      "row": 33,
+      "row": 31,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -19438,16 +19419,17 @@
         "en": "Strong low-end acceleration, average after that; fast in corners and good in slow ones. Odd feel: keep the rear from spinning. A bit tricky.",
         "pt-br": "Acelera forte em baixa, normal depois; rápido nas curvas e bom nas lentas. Sensação estranha: controle o patinar da traseira. Um pouco difícil."
       },
-      "rank": 16,
+      "rank": 15,
       "role": "allround",
-      "row": 35,
+      "row": 33,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
       "tier": "t0.5",
       "tires": "offroad",
       "tunerIds": [
-        "caigou-yyy"
+        "caigou-yyy",
+        "shaggyscroll660"
       ]
     },
     {
@@ -19460,16 +19442,17 @@
         "en": "World record at Sotoyama; pure grunt.",
         "pt-br": "Recorde mundial no Sotoyama; pura força."
       },
-      "rank": 17,
+      "rank": 16,
       "role": "power",
-      "row": 37,
+      "row": 35,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
       "tier": "t0.5",
       "tires": "offroad",
       "tunerIds": [
-        "lphanhan"
+        "lphanhan",
+        "shaggyscroll660"
       ]
     },
     {
@@ -19484,9 +19467,9 @@
         }
       ],
       "notes": "伊根 1:01.5 2倍泥地下压力倍率 泥地弯速快 和A级一样的操控配置 公路略慢 加速迅猛 泥地可以把公路段的劣势补回来 后置引擎过弯容易甩 难度较高",
-      "rank": 19,
+      "rank": 18,
       "role": "power",
-      "row": 41,
+      "row": 39,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -19512,9 +19495,9 @@
         "en": "Strong low and mid-range acceleration, fast in corners, plenty of mechanical grip.",
         "pt-br": "Acelera muito em baixa e média, rápido nas curvas, bastante aderência mecânica."
       },
-      "rank": 20,
+      "rank": 19,
       "role": "allround",
-      "row": 43,
+      "row": 41,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -19544,9 +19527,9 @@
         "en": "Very fast in corners with a great feel, and holds its own in acceleration.",
         "pt-br": "Muito rápido nas curvas, com ótima sensação, e não perde na aceleração."
       },
-      "rank": 21,
+      "rank": 20,
       "role": "allround",
-      "row": 45,
+      "row": 43,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -19573,9 +19556,9 @@
         "en": "Good power, poor grip on rough surfaces; hard to get the hang of.",
         "pt-br": "Boa potência, pouca aderência em piso ruim; difícil de pegar a mão."
       },
-      "rank": 22,
+      "rank": 21,
       "role": "allround",
-      "row": 47,
+      "row": 45,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -19601,9 +19584,9 @@
         "en": "Very quick acceleration throughout and fairly fast in corners; the high centre of gravity sometimes makes it behave oddly.",
         "pt-br": "Acelera muito em toda a faixa e é bem rápido nas curvas; o centro de gravidade alto às vezes deixa o comportamento estranho."
       },
-      "rank": 23,
+      "rank": 22,
       "role": "allround",
-      "row": 49,
+      "row": 47,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -19629,9 +19612,9 @@
         "en": "Excellent acceleration and cornering. On dirt the odd behaviour from rear-wheel steering fades, so it is a little easier to control.",
         "pt-br": "Ótimo em aceleração e nas curvas. Na terra, o comportamento estranho do esterço traseiro diminui, e o carro fica um pouco mais fácil de controlar."
       },
-      "rank": 24,
+      "rank": 23,
       "role": "allround",
-      "row": 51,
+      "row": 49,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -19665,9 +19648,9 @@
         "en": "Very strong acceleration throughout and reasonable cornering. Unstable suspension: modulate the throttle in corners. Somewhat tricky.",
         "pt-br": "Aceleração fortíssima em toda a faixa e curvas razoáveis. Suspensão instável: dose o acelerador nas curvas. Um pouco difícil."
       },
-      "rank": 25,
+      "rank": 24,
       "role": "power",
-      "row": 53,
+      "row": 51,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -19699,9 +19682,9 @@
         "en": "Brutal acceleration and great grip on rough surfaces.",
         "pt-br": "Aceleração brutal e muita aderência em piso ruim."
       },
-      "rank": 26,
+      "rank": 25,
       "role": "power",
-      "row": 56,
+      "row": 54,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -19731,9 +19714,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 27,
+      "rank": 26,
       "role": "handling",
-      "row": 58,
+      "row": 56,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -19760,9 +19743,9 @@
         "en": "Strong on sprint tracks; very fast low and mid-range acceleration.",
         "pt-br": "Forte em provas de sprint; aceleração muito rápida em baixa e média."
       },
-      "rank": 28,
+      "rank": 27,
       "role": "allround",
-      "row": 60,
+      "row": 58,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -19790,9 +19773,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 29,
+      "rank": 28,
       "role": "allround",
-      "row": 62,
+      "row": 60,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -19818,9 +19801,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 30,
+      "rank": 29,
       "role": "allround",
-      "row": 64,
+      "row": 62,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -19846,9 +19829,9 @@
         "en": "Strong low-end acceleration, weak top end; good low-end torque. Many gears, but no need to downshift often. Very fast in corners with a good feel.",
         "pt-br": "Acelera forte em baixa, fraco em alta; bom torque em baixa. Muitas marchas, mas sem precisar reduzir toda hora. Muito rápido nas curvas e boa sensação."
       },
-      "rank": 31,
+      "rank": 30,
       "role": "handling",
-      "row": 66,
+      "row": 64,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -19870,9 +19853,9 @@
         }
       ],
       "notes": "伊根 1:01.7 加速和弯速都还可以 但是等级跨度大导致刚性不够用 动态较为诡异 有一定难度",
-      "rank": 32,
+      "rank": 31,
       "role": "allround",
-      "row": 68,
+      "row": 66,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -19898,9 +19881,9 @@
         "en": "Stable with race suspension, nimble with rally suspension.",
         "pt-br": "Estável com suspensão de corrida, ágil com suspensão de rali."
       },
-      "rank": 33,
+      "rank": 32,
       "role": "allround",
-      "row": 70,
+      "row": 68,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -19927,9 +19910,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 34,
+      "rank": 33,
       "role": "allround",
-      "row": 72,
+      "row": 70,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -19955,9 +19938,9 @@
         "en": "Slow acceleration, decent cornering. Does everything, excels at nothing.",
         "pt-br": "Acelera devagar, curvas razoáveis. Faz de tudo, mas não se destaca em nada."
       },
-      "rank": 35,
+      "rank": 34,
       "role": "allround",
-      "row": 75,
+      "row": 73,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -19983,9 +19966,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 36,
+      "rank": 35,
       "role": "allround",
-      "row": 77,
+      "row": 75,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -20000,9 +19983,9 @@
       "class": "S1",
       "difficulty": "very-easy",
       "drivetrain": "AWD",
-      "rank": 37,
+      "rank": 36,
       "role": "allround",
-      "row": 80,
+      "row": 78,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -20022,9 +20005,9 @@
         "en": "Great suspension and a grip advantage on pure dirt.",
         "pt-br": "Ótima suspensão e vantagem de aderência na terra pura."
       },
-      "rank": 38,
+      "rank": 37,
       "role": "allround",
-      "row": 82,
+      "row": 80,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -20054,9 +20037,9 @@
         "en": "Brutal acceleration; good for online.",
         "pt-br": "Aceleração brutal; bom para online."
       },
-      "rank": 39,
+      "rank": 38,
       "role": "allround",
-      "row": 84,
+      "row": 82,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -20086,9 +20069,9 @@
         "en": "Clean lap at Sunflower. Use race suspension; quick in a straight line; good for online.",
         "pt-br": "Volta limpa no Sunflower. Use a suspensão de corrida; acelera rápido nas retas; bom para online."
       },
-      "rank": 40,
+      "rank": 39,
       "role": "allround",
-      "row": 86,
+      "row": 84,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -20103,9 +20086,9 @@
       "class": "S1",
       "difficulty": "very-easy",
       "drivetrain": "AWD",
-      "rank": 41,
+      "rank": 40,
       "role": "allround",
-      "row": 88,
+      "row": 86,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -20131,9 +20114,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 42,
+      "rank": 41,
       "role": "allround",
-      "row": 90,
+      "row": 88,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -20159,9 +20142,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 43,
+      "rank": 42,
       "role": "allround",
-      "row": 92,
+      "row": 90,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -20187,9 +20170,9 @@
         "en": "Steering feels a bit heavy.",
         "pt-br": "Direção um pouco pesada."
       },
-      "rank": 44,
+      "rank": 43,
       "role": "allround",
-      "row": 94,
+      "row": 92,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -20215,9 +20198,9 @@
         "en": "",
         "pt-br": ""
       },
-      "rank": 45,
+      "rank": 44,
       "role": "handling",
-      "row": 96,
+      "row": 94,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -20232,9 +20215,9 @@
       "class": "S1",
       "difficulty": "medium",
       "drivetrain": "AWD",
-      "rank": 46,
+      "rank": 45,
       "role": "allround",
-      "row": 99,
+      "row": 97,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -20249,9 +20232,9 @@
       "class": "S1",
       "difficulty": "medium",
       "drivetrain": "AWD",
-      "rank": 47,
+      "rank": 46,
       "role": "allround",
-      "row": 101,
+      "row": 99,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -20277,9 +20260,9 @@
         "en": "Feels the same as in FH5; a little down on power.",
         "pt-br": "A sensação é igual à do FH5; um pouco mais fraco de potência."
       },
-      "rank": 48,
+      "rank": 47,
       "role": "handling",
-      "row": 103,
+      "row": 101,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",
@@ -20294,9 +20277,9 @@
       "class": "S1",
       "difficulty": "very-easy",
       "drivetrain": "AWD",
-      "rank": 49,
+      "rank": 48,
       "role": "handling",
-      "row": 105,
+      "row": 103,
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tab": "s1-dirt",

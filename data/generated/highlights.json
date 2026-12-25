@@ -1,6 +1,45 @@
 {
-  "generatedAt": "2026-12-24T23:28:37.866Z",
+  "generatedAt": "2026-12-25T06:04:40.432Z",
   "items": [
+    {
+      "carId": "1991-honda-beat",
+      "class": "A",
+      "date": "2026-12-25",
+      "id": "changelog--noa-miyako|1991-honda-beat|A|dirt--2026-12-25T06:04:40.432Z",
+      "kind": "tier-up",
+      "magnitude": 10,
+      "previousTier": "meta",
+      "sourceId": "noa-miyako",
+      "surface": "dirt",
+      "tier": "meta-plus",
+      "tunerIds": []
+    },
+    {
+      "carId": "1994-mazda-mx-5-miata-forza-edition",
+      "class": "S1",
+      "date": "2026-12-25",
+      "id": "changelog--noa-miyako|1994-mazda-mx-5-miata-forza-edition|S1|dirt--2026-12-25T06:04:40.432Z",
+      "kind": "tier-up",
+      "magnitude": 10,
+      "previousTier": "meta",
+      "sourceId": "noa-miyako",
+      "surface": "dirt",
+      "tier": "meta-plus",
+      "tunerIds": []
+    },
+    {
+      "carId": "1998-mercedes-benz-amg-clk-gtr",
+      "class": "S1",
+      "date": "2026-12-25",
+      "id": "changelog--noa-miyako|1998-mercedes-benz-amg-clk-gtr|S1|dirt--2026-12-25T06:04:40.432Z",
+      "kind": "tier-up",
+      "magnitude": 10,
+      "previousTier": "meta",
+      "sourceId": "noa-miyako",
+      "surface": "dirt",
+      "tier": "meta-plus",
+      "tunerIds": []
+    },
     {
       "carId": "2011-ford-f-150-svt-raptor",
       "class": "B",
@@ -159,6 +198,18 @@
       ]
     },
     {
+      "carId": "2011-subaru-wrx-sti",
+      "class": "A",
+      "date": "2026-12-25",
+      "id": "changelog--noa-miyako|2011-subaru-wrx-sti|A|road--2026-12-25T06:04:40.432Z",
+      "kind": "new-entry",
+      "magnitude": 4,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "t1",
+      "tunerIds": []
+    },
+    {
       "carId": "1986-mazda-trmnl-racing-rx-7",
       "class": "A",
       "date": "2026-12-25",
@@ -170,6 +221,20 @@
       "tier": "t1.5",
       "tunerIds": [
         "k1z-bard"
+      ]
+    },
+    {
+      "carId": "2011-subaru-wrx-sti",
+      "class": "A",
+      "date": "2026-12-25",
+      "id": "noa-miyako--updates--3",
+      "kind": "tune-update",
+      "magnitude": 4,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "t1",
+      "tunerIds": [
+        "msr-hokaze"
       ]
     },
     {
@@ -1484,72 +1549,6 @@
       "surface": "road",
       "tier": "t2",
       "tunerIds": []
-    },
-    {
-      "carId": "2011-ford-transit-supersportvan",
-      "class": "B",
-      "date": "2026-12-14",
-      "id": "changelog--noa-miyako|2011-ford-transit-supersportvan|B|road--2026-12-14T23:56:17.323Z",
-      "kind": "new-entry",
-      "magnitude": 2,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t2",
-      "tunerIds": []
-    },
-    {
-      "carId": "2022-bmw-m5-cs",
-      "class": "A",
-      "date": "2026-12-14",
-      "id": "changelog--noa-miyako|2022-bmw-m5-cs|A|road--2026-12-14T23:56:17.323Z",
-      "kind": "new-entry",
-      "magnitude": 2,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t2",
-      "tunerIds": []
-    },
-    {
-      "carId": "2022-bmw-m5-cs",
-      "class": "A",
-      "date": "2026-12-14",
-      "id": "noa-miyako--updates--55",
-      "kind": "tune-update",
-      "magnitude": 2,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t2",
-      "tunerIds": [
-        "k1z-bard",
-        "msr-hokaze"
-      ]
-    },
-    {
-      "carId": "2021-porsche-911-gt3",
-      "class": "S1",
-      "date": "2026-12-14",
-      "id": "changelog--noa-miyako|2021-porsche-911-gt3|S1|road--2026-12-14T23:56:17.323Z",
-      "kind": "new-entry",
-      "magnitude": 1,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t3",
-      "tunerIds": []
-    },
-    {
-      "carId": "2020-bmw-m8-competition-coupe",
-      "class": "A",
-      "date": "2026-12-13",
-      "id": "noa-miyako--updates--71",
-      "kind": "tune-update",
-      "magnitude": 4,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t1",
-      "tunerIds": [
-        "msr-hokaze",
-        "k1z-bard"
-      ]
     }
   ],
   "schemaVersion": 1

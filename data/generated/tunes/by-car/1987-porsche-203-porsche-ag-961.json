@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T17:44:55.377Z",
+  "generatedAt": "2026-12-25T06:04:40.432Z",
   "items": [
     {
       "buildTags": [],
@@ -130,7 +130,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-a0666dcb01",
-      "metaRank": 13,
+      "metaRank": 12,
       "name": "S1 Dirt (Good All-Around)",
       "observations": [
         {
@@ -155,6 +155,48 @@
       "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "sr1-rain"
+    },
+    {
+      "buildTags": [],
+      "carId": "1987-porsche-203-porsche-ag-961",
+      "categories": [
+        "meta"
+      ],
+      "class": "S1",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-a65aa11c52",
+      "lapRefs": [
+        {
+          "time": "1:01.3",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根01.3/01.5干净 前中段加速不错 操控可以 但引擎在后面手感较怪 需要适应",
+      "metaNotesI18n": {
+        "en": "Good low and mid-range acceleration and decent handling, but the rear engine feels odd: takes getting used to.",
+        "pt-br": "Boa aceleração em baixa e média e curvas razoáveis, mas o motor traseiro dá uma sensação estranha: precisa se acostumar."
+      },
+      "metaRank": 12,
+      "name": "S1 dirt AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 27,
+          "sourceId": "noa-miyako",
+          "tab": "s1-dirt"
+        }
+      ],
+      "role": "handling",
+      "score": 0.61,
+      "surface": "dirt",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "shaggyscroll660"
     },
     {
       "buildTags": [],
@@ -274,7 +316,7 @@
         "en": "Good low and mid-range acceleration and decent handling, but the rear engine feels odd: takes getting used to.",
         "pt-br": "Boa aceleração em baixa e média e curvas razoáveis, mas o motor traseiro dá uma sensação estranha: precisa se acostumar."
       },
-      "metaRank": 13,
+      "metaRank": 12,
       "name": "Ine 01.5Clean/01.3 Dirt Meta",
       "observations": [
         {

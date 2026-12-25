@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T23:28:37.866Z",
+  "generatedAt": "2026-12-25T06:04:40.432Z",
   "items": [
     {
       "buildTags": [
@@ -156,6 +156,36 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "slowbakedpanda"
+    },
+    {
+      "buildTags": [],
+      "carId": "2016-ford-mustang-shelby-gt350r",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "S1",
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-0055d2e114",
+      "metaNotes": "外山世界纪录 纯劲大",
+      "metaNotesI18n": {
+        "en": "World record at Sotoyama; pure grunt.",
+        "pt-br": "Recorde mundial no Sotoyama; pura força."
+      },
+      "metaRank": 16,
+      "name": "S1 dirt AWD",
+      "role": "power",
+      "score": 0.61,
+      "sourceIds": [
+        "noa-miyako"
+      ],
+      "surface": "dirt",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "shaggyscroll660"
     },
     {
       "buildTags": [],
@@ -490,7 +520,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-010ff581f0",
-      "metaRank": 157,
+      "metaRank": 158,
       "name": "Purist",
       "score": 0.541,
       "sourceIds": [
@@ -850,7 +880,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-01ee07ffe2",
-      "metaRank": 8,
+      "metaRank": 7,
       "name": "S1 Dirt",
       "score": 0.646,
       "sourceIds": [
@@ -1054,7 +1084,7 @@
       "class": "A",
       "drivetrain": "FWD",
       "id": "nc-02809e53ee",
-      "metaRank": 166,
+      "metaRank": 167,
       "name": "FWD Powerbuild",
       "score": 0.511,
       "sourceIds": [
@@ -1097,7 +1127,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-02afdc934e",
-      "metaRank": 4,
+      "metaRank": 5,
       "name": "S1 Dirt",
       "score": 0.676,
       "sourceIds": [
@@ -1431,46 +1461,6 @@
     },
     {
       "buildTags": [],
-      "carId": "1994-mazda-mx-5-miata-forza-edition",
-      "categories": [
-        "meta"
-      ],
-      "class": "S1",
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-0373f96f27",
-      "lapRefs": [
-        {
-          "time": "55.1",
-          "track": "Sunflower"
-        },
-        {
-          "time": "51.590",
-          "track": "Hokubu"
-        }
-      ],
-      "metaNotes": "向日葵55.1 北部51.590干净圈 比CLK更均衡",
-      "metaNotesI18n": {
-        "en": "More balanced than the CLK.",
-        "pt-br": "Mais equilibrado que o CLK."
-      },
-      "metaRank": 7,
-      "name": "S1 dirt AWD",
-      "role": "handling",
-      "score": 0.713,
-      "sourceIds": [
-        "noa-miyako"
-      ],
-      "surface": "dirt",
-      "tier": "meta",
-      "tierSource": "meta-table",
-      "tires": "offroad",
-      "tunerId": "fuzzytexas81292"
-    },
-    {
-      "buildTags": [],
       "carId": "1986-lancia-delta-s4",
       "categories": [],
       "class": "S1",
@@ -1741,7 +1731,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-0462244b4a",
-      "metaRank": 124,
+      "metaRank": 125,
       "name": "Purist + Stage 1 Diffuser | 47.7 Narai",
       "score": 0.475,
       "sourceIds": [
@@ -1837,7 +1827,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-04809bf6d2",
-      "metaRank": 189,
+      "metaRank": 190,
       "name": "purist",
       "score": 0.466,
       "sourceIds": [
@@ -1855,7 +1845,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-0493969c95",
-      "metaRank": 198,
+      "metaRank": 199,
       "name": "grip",
       "score": 0.466,
       "sourceIds": [
@@ -2612,7 +2602,7 @@
         "en": "Strong acceleration and decent handling. Zookiiwi's tune leans power; Mian and Boonhead's leans handling and balance.",
         "pt-br": "Acelera muito e é razoável nas curvas. A tune de Zookiiwi puxa para potência; a de Mian e Boonhead, para curvas e equilíbrio."
       },
-      "metaRank": 1,
+      "metaRank": 2,
       "name": "A dirt AWD",
       "role": "allround",
       "score": 0.685,
@@ -2664,7 +2654,7 @@
         "en": "On stock suspension, mind the weight transfer; good feel.",
         "pt-br": "Com a suspensão de fábrica, cuidado com a transferência de peso; boa sensação."
       },
-      "metaRank": 202,
+      "metaRank": 203,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.488,
@@ -3335,7 +3325,7 @@
         "en": "Takes technique: the rear is twitchy. The stock gearbox is a touch faster, but launch in second gear.",
         "pt-br": "Exige técnica: a traseira é arisca. O câmbio original é um pouquinho mais rápido, mas é melhor largar em segunda."
       },
-      "metaRank": 185,
+      "metaRank": 186,
       "name": "A road RWD",
       "role": "allround",
       "score": 0.479,
@@ -3402,7 +3392,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-090dbaaadc",
-      "metaRank": 198,
+      "metaRank": 199,
       "name": "Road Purist",
       "score": 0.466,
       "sourceIds": [
@@ -3422,14 +3412,14 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-093612e074",
-      "metaRank": 5,
+      "metaRank": 3,
       "name": "S1 Dirt Handling 10SPD Update",
-      "score": 0.646,
+      "score": 0.676,
       "sourceIds": [
         "kleis"
       ],
       "surface": "dirt",
-      "tier": "meta",
+      "tier": "meta-plus",
       "tierSource": "meta-table",
       "tunerId": "kapienpl"
     },
@@ -3589,7 +3579,7 @@
       "drivetrain": "AWD",
       "fromMeta": true,
       "id": "nc-09872ee286",
-      "metaRank": 37,
+      "metaRank": 36,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.545,
@@ -3647,7 +3637,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-099742a986",
-      "metaRank": 3,
+      "metaRank": 4,
       "name": "Decent Rally V1",
       "score": 0.58,
       "sourceIds": [
@@ -3738,7 +3728,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-0a5175fb90",
-      "metaRank": 11,
+      "metaRank": 10,
       "name": "Expert S1 Dirt",
       "score": 0.55,
       "sourceIds": [
@@ -3832,7 +3822,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 116,
+      "metaRank": 117,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.62,
@@ -4118,7 +4108,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 131,
+      "metaRank": 132,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -4509,14 +4499,14 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-0bf6be7b74",
-      "metaRank": 7,
+      "metaRank": 4,
       "name": "S1 Dirt Meta",
-      "score": 0.646,
+      "score": 0.676,
       "sourceIds": [
         "kleis"
       ],
       "surface": "dirt",
-      "tier": "meta",
+      "tier": "meta-plus",
       "tierSource": "meta-table",
       "tunerId": "kapienpl"
     },
@@ -4629,7 +4619,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-0c70e704fb",
-      "metaRank": 200,
+      "metaRank": 201,
       "name": "Purist, got centri since update",
       "score": 0.466,
       "sourceIds": [
@@ -4758,7 +4748,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-0d0a347093",
-      "metaRank": 11,
+      "metaRank": 10,
       "name": "S1 Dirt Grip Meta V1.1",
       "score": 0.55,
       "sourceIds": [
@@ -4801,7 +4791,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-0d16cae8cb",
-      "metaRank": 117,
+      "metaRank": 118,
       "name": "Strong A Road Balance",
       "score": 0.571,
       "sourceIds": [
@@ -5098,7 +5088,7 @@
         }
       ],
       "metaNotes": "白川1:01.0 全段操控一般但是加速快",
-      "metaRank": 135,
+      "metaRank": 136,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -5242,7 +5232,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-0e777c8c51",
-      "metaRank": 47,
+      "metaRank": 46,
       "name": "S1 Dirt",
       "score": 0.4,
       "sourceIds": [
@@ -5262,7 +5252,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-0e8bf94320",
-      "metaRank": 3,
+      "metaRank": 4,
       "name": "Strong A Dirt",
       "score": 0.58,
       "sourceIds": [
@@ -5479,7 +5469,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-0f3319fb71",
-      "metaRank": 46,
+      "metaRank": 45,
       "name": "S1 Dirt ugly aero",
       "score": 0.4,
       "sourceIds": [
@@ -5535,7 +5525,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-0f6cc8c929",
-      "metaRank": 189,
+      "metaRank": 190,
       "name": "A Allround",
       "score": 0.466,
       "sourceIds": [
@@ -5652,7 +5642,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-1048829a70",
-      "metaRank": 125,
+      "metaRank": 126,
       "name": "Rapid (Narai 46.422)",
       "score": 0.541,
       "sourceIds": [
@@ -5782,7 +5772,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-107192e489",
-      "metaRank": 118,
+      "metaRank": 119,
       "name": "Poop",
       "score": 0.571,
       "sourceIds": [
@@ -6485,7 +6475,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-11f78101b3",
-      "metaRank": 168,
+      "metaRank": 169,
       "name": "1:02.475 Shirakawa Purist + Stock Rims",
       "score": 0.511,
       "sourceIds": [
@@ -6503,21 +6493,17 @@
         "off-meta"
       ],
       "class": "B",
-      "credited": true,
-      "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "nc-11fb84073e",
       "metaRank": 88,
       "name": "The top dog in Causeway Bay",
-      "role": "allround",
-      "score": 0.62,
+      "score": 0.571,
       "sourceIds": [
         "kleis"
       ],
       "surface": "road",
       "tier": "t1",
       "tierSource": "meta-table",
-      "tires": "street",
       "tunerId": "msr-ane3tr"
     },
     {
@@ -6623,7 +6609,7 @@
         "en": "Blazing acceleration throughout and fast in corners; the nose is a bit nervous, so keep it in check.",
         "pt-br": "Aceleração rapidíssima em toda a faixa e rápido nas curvas; a frente é um pouco arisca, mantenha o carro na mão."
       },
-      "metaRank": 9,
+      "metaRank": 8,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.713,
@@ -6778,7 +6764,7 @@
       "class": "A",
       "drivetrain": "FWD",
       "id": "nc-128c4c600f",
-      "metaRank": 184,
+      "metaRank": 185,
       "name": "Purist",
       "score": 0.417,
       "sourceIds": [
@@ -6884,7 +6870,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 141,
+      "metaRank": 142,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -6948,7 +6934,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 134,
+      "metaRank": 135,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -7129,7 +7115,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-13aff7659d",
-      "metaRank": 1,
+      "metaRank": 2,
       "name": "Strong A Class Dirt Rally Susp",
       "score": 0.61,
       "sourceIds": [
@@ -7420,7 +7406,7 @@
         "en": "Strong acceleration and decent handling. Zookiiwi's tune leans power; Mian and Boonhead's leans handling and balance.",
         "pt-br": "Acelera muito e é razoável nas curvas. A tune de Zookiiwi puxa para potência; a de Mian e Boonhead, para curvas e equilíbrio."
       },
-      "metaRank": 1,
+      "metaRank": 2,
       "name": "A dirt AWD",
       "role": "allround",
       "score": 0.685,
@@ -7703,7 +7689,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 168,
+      "metaRank": 169,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.545,
@@ -7774,7 +7760,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-155c22f35a",
-      "metaRank": 180,
+      "metaRank": 181,
       "name": "Nismo kit easier",
       "score": 0.511,
       "sourceIds": [
@@ -7878,7 +7864,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 150,
+      "metaRank": 151,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -7926,23 +7912,29 @@
       "tunerId": "noa-miyako"
     },
     {
+      "brainAfk": "auto",
       "buildTags": [],
       "carId": "1998-mercedes-benz-amg-clk-gtr",
       "categories": [
         "meta"
       ],
       "class": "S1",
+      "credited": true,
+      "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "nc-15d6019cf2",
-      "metaRank": 5,
+      "metaNotes": "操控图世界纪录车 线上综合实力较差",
+      "metaRank": 3,
       "name": "S1 Dirt Handling Meta",
-      "score": 0.646,
+      "role": "handling",
+      "score": 0.751,
       "sourceIds": [
         "kleis"
       ],
       "surface": "dirt",
-      "tier": "meta",
+      "tier": "meta-plus",
       "tierSource": "meta-table",
+      "tires": "offroad",
       "tunerId": "thedannny"
     },
     {
@@ -8428,7 +8420,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-1720b7b515",
-      "metaRank": 9,
+      "metaRank": 8,
       "name": "Good S1 Dirt",
       "score": 0.646,
       "sourceIds": [
@@ -8789,6 +8781,38 @@
     },
     {
       "buildTags": [],
+      "carId": "2011-subaru-wrx-sti",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-188b13c00d",
+      "lapRefs": [
+        {
+          "time": "1:00.4",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 1:00.4 加速很快",
+      "metaRank": 116,
+      "name": "A road AWD",
+      "role": "allround",
+      "score": 0.62,
+      "sourceIds": [
+        "noa-miyako"
+      ],
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-hokaze"
+    },
+    {
+      "buildTags": [],
       "carId": "1987-nissan-be-1",
       "categories": [],
       "class": "B",
@@ -9024,7 +9048,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-19056bb87b",
-      "metaRank": 28,
+      "metaRank": 27,
       "name": "S1 Dirt",
       "score": 0.505,
       "sourceIds": [
@@ -9170,7 +9194,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-19ac212d16",
-      "metaRank": 146,
+      "metaRank": 147,
       "name": "vehicular device",
       "score": 0.541,
       "sourceIds": [
@@ -9224,7 +9248,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 149,
+      "metaRank": 150,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -9344,7 +9368,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-1a5076a9e4",
-      "metaRank": 22,
+      "metaRank": 21,
       "name": "S1 Dirt",
       "score": 0.55,
       "sourceIds": [
@@ -9533,7 +9557,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-1ab358e0d1",
-      "metaRank": 126,
+      "metaRank": 127,
       "name": "AWD A Class Road",
       "score": 0.541,
       "sourceIds": [
@@ -9717,7 +9741,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-1b1bd400e6",
-      "metaRank": 189,
+      "metaRank": 190,
       "name": "A Road Purist",
       "score": 0.466,
       "sourceIds": [
@@ -9772,7 +9796,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-1b300bf2eb",
-      "metaRank": 117,
+      "metaRank": 118,
       "name": "a road strong",
       "score": 0.571,
       "sourceIds": [
@@ -10170,7 +10194,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-1c286f155c",
-      "metaRank": 189,
+      "metaRank": 190,
       "name": "Persian Person Car",
       "score": 0.466,
       "sourceIds": [
@@ -10467,7 +10491,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-1d0d3e4029",
-      "metaRank": 197,
+      "metaRank": 198,
       "name": "A Road | 5.2 V10/Stock Look",
       "score": 0.466,
       "sourceIds": [
@@ -10826,7 +10850,7 @@
         "en": "World record at Sotoyama; pure grunt.",
         "pt-br": "Recorde mundial no Sotoyama; pura força."
       },
-      "metaRank": 17,
+      "metaRank": 16,
       "name": "S1 dirt AWD",
       "role": "power",
       "score": 0.61,
@@ -10886,7 +10910,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-1e10064f65",
-      "metaRank": 136,
+      "metaRank": 137,
       "name": "A700 Purist 47.5 Narai Juku Circuit",
       "score": 0.541,
       "sourceIds": [
@@ -10979,7 +11003,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-1e63ec5cc3",
-      "metaRank": 124,
+      "metaRank": 125,
       "name": "road allround",
       "score": 0.475,
       "sourceIds": [
@@ -11203,7 +11227,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-1f15c9a551",
-      "metaRank": 138,
+      "metaRank": 139,
       "name": "Purist Street / Sprints on OffRoad Tires 1.7G",
       "score": 0.541,
       "sourceIds": [
@@ -11311,7 +11335,7 @@
         "en": "Steering is a bit stiff.",
         "pt-br": "Direção um pouco dura."
       },
-      "metaRank": 136,
+      "metaRank": 137,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -11853,7 +11877,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-20d2c5a42a",
-      "metaRank": 132,
+      "metaRank": 133,
       "name": "rwd purist",
       "score": 0.541,
       "sourceIds": [
@@ -11989,7 +12013,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-215ed6ccf8",
-      "metaRank": 128,
+      "metaRank": 129,
       "name": "A Road",
       "score": 0.541,
       "sourceIds": [
@@ -12212,7 +12236,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 126,
+      "metaRank": 127,
       "name": "A Road Strong V1.1",
       "role": "allround",
       "score": 0.582,
@@ -12414,7 +12438,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-225f8b42a7",
-      "metaRank": 167,
+      "metaRank": 168,
       "name": "Strong A Class Road",
       "score": 0.511,
       "sourceIds": [
@@ -13159,7 +13183,7 @@
         "en": "Very quick acceleration throughout and fairly fast in corners; the high centre of gravity sometimes makes it behave oddly.",
         "pt-br": "Acelera muito em toda a faixa e é bem rápido nas curvas; o centro de gravidade alto às vezes deixa o comportamento estranho."
       },
-      "metaRank": 23,
+      "metaRank": 22,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.676,
@@ -13257,7 +13281,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-24d840d331",
-      "metaRank": 22,
+      "metaRank": 21,
       "name": "S1 Dirt",
       "score": 0.55,
       "sourceIds": [
@@ -13497,7 +13521,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 169,
+      "metaRank": 170,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.545,
@@ -13613,7 +13637,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-25d9bd642c",
-      "metaRank": 24,
+      "metaRank": 23,
       "name": "S1 Dirt LFA WB",
       "score": 0.616,
       "sourceIds": [
@@ -13631,7 +13655,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-25fa9e458e",
-      "metaRank": 47,
+      "metaRank": 46,
       "name": "S1 Dirt",
       "score": 0.4,
       "sourceIds": [
@@ -13740,7 +13764,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 36,
+      "metaRank": 35,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.582,
@@ -13823,7 +13847,7 @@
       "drivetrain": "RWD",
       "fromMeta": true,
       "id": "nc-26814f4b08",
-      "metaRank": 199,
+      "metaRank": 200,
       "name": "A road RWD",
       "role": "power",
       "score": 0.357,
@@ -13863,7 +13887,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-269e2344e9",
-      "metaRank": 127,
+      "metaRank": 128,
       "name": "A Road",
       "score": 0.541,
       "sourceIds": [
@@ -13955,7 +13979,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-270294a01b",
-      "metaRank": 168,
+      "metaRank": 169,
       "name": "A Road",
       "score": 0.511,
       "sourceIds": [
@@ -14031,7 +14055,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-274eeeeab8",
-      "metaRank": 118,
+      "metaRank": 119,
       "name": "A Road",
       "score": 0.571,
       "sourceIds": [
@@ -14077,7 +14101,7 @@
       "class": "A",
       "drivetrain": "FWD",
       "id": "nc-277cd452d4",
-      "metaRank": 122,
+      "metaRank": 123,
       "name": "A Road | 1:01.8 Shira | Purist",
       "score": 0.541,
       "sourceIds": [
@@ -14210,7 +14234,7 @@
       "class": "A",
       "drivetrain": "FWD",
       "id": "nc-27caf7be10",
-      "metaRank": 165,
+      "metaRank": 166,
       "name": "Purist Road M/C",
       "score": 0.417,
       "sourceIds": [
@@ -14287,7 +14311,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-2809765ec3",
-      "metaRank": 133,
+      "metaRank": 134,
       "name": "AWD Road AC Schnitzer 5.0L-V10 | ~1:01.x Shirakawa",
       "score": 0.541,
       "sourceIds": [
@@ -14447,7 +14471,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-28420ecff6",
-      "metaRank": 139,
+      "metaRank": 140,
       "name": "Italian Chud",
       "score": 0.541,
       "sourceIds": [
@@ -14614,7 +14638,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-28a9440246",
-      "metaRank": 181,
+      "metaRank": 182,
       "name": "Ramming Meta",
       "score": 0.511,
       "sourceIds": [
@@ -14729,7 +14753,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-28fcdc76b2",
-      "metaRank": 198,
+      "metaRank": 199,
       "name": "Purist A Road",
       "score": 0.466,
       "sourceIds": [
@@ -14795,7 +14819,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-29082b9be4",
-      "metaRank": 136,
+      "metaRank": 137,
       "name": "A Road Allround Beasty",
       "score": 0.541,
       "sourceIds": [
@@ -15105,7 +15129,7 @@
       "class": "A",
       "drivetrain": "FWD",
       "id": "nc-2a39032b5e",
-      "metaRank": 176,
+      "metaRank": 177,
       "name": "1.8G Allround V3",
       "score": 0.417,
       "sourceIds": [
@@ -15382,7 +15406,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 146,
+      "metaRank": 147,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -16104,7 +16128,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-2cf52cb449",
-      "metaRank": 189,
+      "metaRank": 190,
       "name": "A Road Purist",
       "score": 0.466,
       "sourceIds": [
@@ -16230,7 +16254,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 145,
+      "metaRank": 146,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -16271,7 +16295,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-2d71b7bb0a",
-      "metaRank": 163,
+      "metaRank": 164,
       "name": "A road",
       "score": 0.541,
       "sourceIds": [
@@ -17348,7 +17372,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-2fc50c4dec",
-      "metaRank": 142,
+      "metaRank": 143,
       "name": "A road | Purist no rc",
       "score": 0.475,
       "sourceIds": [
@@ -17522,7 +17546,7 @@
       "class": "A",
       "drivetrain": "FWD",
       "id": "nc-30035415af",
-      "metaRank": 186,
+      "metaRank": 187,
       "name": "cvt gaming",
       "score": 0.417,
       "sourceIds": [
@@ -17697,7 +17721,7 @@
       ],
       "class": "A",
       "id": "nc-3094e1a43c",
-      "metaRank": 136,
+      "metaRank": 137,
       "name": "A Allround",
       "score": 0.529,
       "sourceIds": [
@@ -18440,7 +18464,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-32caef9096",
-      "metaRank": 1,
+      "metaRank": 2,
       "name": "Overpowered Dirt Racing",
       "score": 0.61,
       "sourceIds": [
@@ -18474,7 +18498,7 @@
         "en": "The best high-power FWD on rally tires; can fight for the win. Easier throttle control than on drift tires, but a little slower in corners.",
         "pt-br": "O melhor tração dianteira potente com pneus de rali; dá para brigar. Mais fácil de controlar no acelerador que com pneus de drift, mas um pouco mais lento nas curvas."
       },
-      "metaRank": 121,
+      "metaRank": 122,
       "name": "A road FWD",
       "role": "power",
       "score": 0.526,
@@ -18669,7 +18693,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-335bc76a0f",
-      "metaRank": 198,
+      "metaRank": 199,
       "name": "Purist Road",
       "score": 0.466,
       "sourceIds": [
@@ -18762,7 +18786,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 117,
+      "metaRank": 118,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.62,
@@ -19188,7 +19212,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-34b2d1480d",
-      "metaRank": 135,
+      "metaRank": 136,
       "name": "Purist A800 Road Circuit 3 Roll Cage BMW Bodyparts Restomod",
       "score": 0.541,
       "sourceIds": [
@@ -19648,7 +19672,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 197,
+      "metaRank": 198,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.488,
@@ -19994,7 +20018,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-368ec52564",
-      "metaRank": 198,
+      "metaRank": 199,
       "name": "Purist",
       "score": 0.466,
       "sourceIds": [
@@ -20067,7 +20091,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-36af5340f7",
-      "metaRank": 116,
+      "metaRank": 117,
       "name": "V6 Widebody Circuits | 01.1 Shirakawa",
       "score": 0.571,
       "sourceIds": [
@@ -20247,7 +20271,7 @@
         "en": "Clean lap. Good mid-range acceleration and strong in fast corners; takes some skill.",
         "pt-br": "Volta limpa. Boa aceleração média e ótimo em curvas rápidas; exige alguma habilidade."
       },
-      "metaRank": 161,
+      "metaRank": 162,
       "name": "A road RWD",
       "role": "power",
       "score": 0.488,
@@ -20363,7 +20387,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-372f5b2ea0",
-      "metaRank": 200,
+      "metaRank": 201,
       "name": "WB Road Dry T2 Shirakawa01.1",
       "score": 0.466,
       "sourceIds": [
@@ -20466,7 +20490,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-3763db928b",
-      "metaRank": 137,
+      "metaRank": 138,
       "name": "Purist",
       "score": 0.447,
       "sourceIds": [
@@ -20631,7 +20655,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-37e54a7dff",
-      "metaRank": 163,
+      "metaRank": 164,
       "name": "A Class - Road Racing",
       "score": 0.541,
       "sourceIds": [
@@ -20780,7 +20804,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-38503bbdce",
-      "metaRank": 8,
+      "metaRank": 7,
       "name": "S1 Dirt",
       "score": 0.646,
       "sourceIds": [
@@ -21392,7 +21416,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-3a11e0f58a",
-      "metaRank": 126,
+      "metaRank": 127,
       "name": "Purist",
       "score": 0.541,
       "sourceIds": [
@@ -21427,7 +21451,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-3a25e5ffc0",
-      "metaRank": 180,
+      "metaRank": 181,
       "name": "Nismo kit",
       "score": 0.511,
       "sourceIds": [
@@ -21547,7 +21571,7 @@
       "class": "A",
       "drivetrain": "FWD",
       "id": "nc-3a94ffcfd4",
-      "metaRank": 122,
+      "metaRank": 123,
       "name": "A Road | Purist Slicks",
       "score": 0.541,
       "sourceIds": [
@@ -21825,7 +21849,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-3b26400b27",
-      "metaRank": 136,
+      "metaRank": 137,
       "name": "Why is it working?",
       "score": 0.541,
       "sourceIds": [
@@ -21972,7 +21996,7 @@
         "en": "A bit under-powered with weak acceleration, but at least it turns. And it has a light bar!",
         "pt-br": "Força um pouco abaixo e aceleração fraca, mas pelo menos faz curva. E tem sirene!"
       },
-      "metaRank": 188,
+      "metaRank": 189,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.488,
@@ -22013,7 +22037,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-3b8335f951",
-      "metaRank": 168,
+      "metaRank": 169,
       "name": "Road Purist NA",
       "score": 0.511,
       "sourceIds": [
@@ -22390,7 +22414,7 @@
       "drivetrain": "RWD",
       "fromMeta": true,
       "id": "nc-3caaf90aed",
-      "metaRank": 143,
+      "metaRank": 144,
       "name": "A road RWD",
       "role": "power",
       "score": 0.488,
@@ -22527,7 +22551,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-3d3b9feeb2",
-      "metaRank": 116,
+      "metaRank": 117,
       "name": "AWD Road | No Aero + Stock Motor",
       "score": 0.571,
       "sourceIds": [
@@ -22546,7 +22570,7 @@
       ],
       "class": "S1",
       "id": "nc-3d4742f172",
-      "metaRank": 21,
+      "metaRank": 20,
       "name": "S1 Dirt Allround Road Allround",
       "score": 0.604,
       "sourceIds": [
@@ -22772,7 +22796,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-3dc72f4b7a",
-      "metaRank": 134,
+      "metaRank": 135,
       "name": "A Road AWD",
       "score": 0.541,
       "sourceIds": [
@@ -23071,7 +23095,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-3e6f5e0f5d",
-      "metaRank": 124,
+      "metaRank": 125,
       "name": "A Road Meta",
       "score": 0.475,
       "sourceIds": [
@@ -23482,7 +23506,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-3fa0d88356",
-      "metaRank": 189,
+      "metaRank": 190,
       "name": "Great Road Purist",
       "score": 0.466,
       "sourceIds": [
@@ -23773,7 +23797,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-40892256a1",
-      "metaRank": 142,
+      "metaRank": 143,
       "name": "Purist",
       "score": 0.475,
       "sourceIds": [
@@ -24108,7 +24132,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-417fb3bbfd",
-      "metaRank": 189,
+      "metaRank": 190,
       "name": "雨 神 副 驾 口 主 播",
       "nameI18n": {
         "en": "Rain (雨神), the streamer, riding shotgun",
@@ -24499,7 +24523,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-427d340e87",
-      "metaRank": 28,
+      "metaRank": 27,
       "name": "S1 Dirt",
       "score": 0.505,
       "sourceIds": [
@@ -24758,7 +24782,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-435f5ab368",
-      "metaRank": 172,
+      "metaRank": 173,
       "name": "1:01.709 Shirakawa | ABT Sportsline Kit RS5 Coupe Engine",
       "score": 0.511,
       "sourceIds": [
@@ -25099,7 +25123,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-449e288a6c",
-      "metaRank": 4,
+      "metaRank": 5,
       "name": "S1 Dirt Handling",
       "score": 0.676,
       "sourceIds": [
@@ -25153,7 +25177,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-44b9f3b2aa",
-      "metaRank": 1,
+      "metaRank": 2,
       "name": "A Dirt (Sekibe WR)",
       "score": 0.61,
       "sourceIds": [
@@ -25188,7 +25212,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-450bd14b6d",
-      "metaRank": 8,
+      "metaRank": 9,
       "name": "A dirt revival",
       "score": 0.646,
       "sourceIds": [
@@ -25263,7 +25287,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-4576831785",
-      "metaRank": 132,
+      "metaRank": 133,
       "name": "playlist sazonal",
       "score": 0.541,
       "sourceIds": [
@@ -25325,7 +25349,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-45c40c9b7d",
-      "metaRank": 8,
+      "metaRank": 7,
       "name": "S1 Dirt Meta (Rally Sus + Full Aero)",
       "score": 0.646,
       "sourceIds": [
@@ -25501,7 +25525,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-4610310db7",
-      "metaRank": 6,
+      "metaRank": 7,
       "name": "Dirt Powerbuild V2",
       "score": 0.58,
       "sourceIds": [
@@ -25871,7 +25895,7 @@
         "en": "Slow launch, but good in corners and on straights.",
         "pt-br": "Largada lenta, mas vai bem em curvas e retas."
       },
-      "metaRank": 123,
+      "metaRank": 124,
       "name": "A road FWD",
       "role": "power",
       "score": 0.488,
@@ -26009,7 +26033,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 27,
+      "metaRank": 26,
       "name": "S1 dirt AWD",
       "role": "handling",
       "score": 0.62,
@@ -26084,7 +26108,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-4847ea6c3c",
-      "metaRank": 10,
+      "metaRank": 9,
       "name": "S1 Class Dirt",
       "score": 0.58,
       "sourceIds": [
@@ -26180,7 +26204,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-4874bfdc84",
-      "metaRank": 118,
+      "metaRank": 119,
       "name": "POWERBUILD",
       "score": 0.571,
       "sourceIds": [
@@ -26697,7 +26721,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-49fd43c529",
-      "metaRank": 135,
+      "metaRank": 136,
       "name": "A - Road ( Stock brakes )",
       "score": 0.541,
       "sourceIds": [
@@ -26783,7 +26807,7 @@
         }
       ],
       "metaNotes": "伊根 1:01.7 加速和弯速都还可以 但是等级跨度大导致刚性不够用 动态较为诡异 有一定难度",
-      "metaRank": 32,
+      "metaRank": 31,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.554,
@@ -26947,7 +26971,7 @@
         "en": "Weak low-end acceleration, average mid-range and good top end (411 top speed); average handling. An out-of-this-world CVT: 400 km/h in 1st gear!",
         "pt-br": "Aceleração fraca em baixa, mediana na média e boa em alta (máxima de 411); dirigibilidade mediana. Um câmbio CVT de outro planeta: 400 km/h em 1ª marcha!"
       },
-      "metaRank": 186,
+      "metaRank": 187,
       "name": "*Shira 01.2/Still Forza logic CVT",
       "role": "power",
       "score": 0.451,
@@ -26984,7 +27008,7 @@
         "en": "Strong low-end acceleration, weak top end; good low-end torque. Many gears, but no need to downshift often. Very fast in corners with a good feel.",
         "pt-br": "Acelera forte em baixa, fraco em alta; bom torque em baixa. Muitas marchas, mas sem precisar reduzir toda hora. Muito rápido nas curvas e boa sensação."
       },
-      "metaRank": 31,
+      "metaRank": 30,
       "name": "S1 dirt AWD",
       "role": "handling",
       "score": 0.62,
@@ -27129,7 +27153,7 @@
         "en": "Clean lap.",
         "pt-br": "Volta limpa."
       },
-      "metaRank": 174,
+      "metaRank": 175,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.545,
@@ -27170,7 +27194,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-4b2fe33ebe",
-      "metaRank": 9,
+      "metaRank": 8,
       "name": "S1 Dirt / Stock Look",
       "score": 0.646,
       "sourceIds": [
@@ -27221,7 +27245,7 @@
         "en": "Strong low-end acceleration, average after that; fast in corners and good in slow ones. Odd feel: keep the rear from spinning. A bit tricky.",
         "pt-br": "Acelera forte em baixa, normal depois; rápido nas curvas e bom nas lentas. Sensação estranha: controle o patinar da traseira. Um pouco difícil."
       },
-      "metaRank": 16,
+      "metaRank": 15,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.61,
@@ -27263,7 +27287,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-4b400decec",
-      "metaRank": 139,
+      "metaRank": 140,
       "name": "HV10 Road Allround T2 Shirakawa 00.9 A/M",
       "score": 0.541,
       "sourceIds": [
@@ -27371,7 +27395,7 @@
         "en": "Balanced and easy to drive, slightly weak acceleration.",
         "pt-br": "Equilibrado e fácil de pilotar, aceleração um pouco fraca."
       },
-      "metaRank": 183,
+      "metaRank": 184,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.545,
@@ -27667,7 +27691,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-4c59dc8ebd",
-      "metaRank": 46,
+      "metaRank": 45,
       "name": "S1 Dirt",
       "score": 0.4,
       "sourceIds": [
@@ -27847,7 +27871,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 34,
+      "metaRank": 33,
       "name": "S1 Dirt LFA-powered",
       "role": "allround",
       "score": 0.62,
@@ -27946,7 +27970,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 164,
+      "metaRank": 165,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -28049,7 +28073,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-4d5faed7b1",
-      "metaRank": 149,
+      "metaRank": 150,
       "name": "A Road Grip (Stock Rims)",
       "score": 0.541,
       "sourceIds": [
@@ -28287,7 +28311,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-4e27903eb0",
-      "metaRank": 178,
+      "metaRank": 179,
       "name": "LV10 Road Sprint T2 Shirakawa 00.9 A/M",
       "score": 0.445,
       "sourceIds": [
@@ -28554,7 +28578,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-4e9e19d209",
-      "metaRank": 169,
+      "metaRank": 170,
       "name": "2022 SUMMER ANTHEM Audi S1 FT. Promethiium | Video by snosaes",
       "score": 0.511,
       "sourceIds": [
@@ -28880,7 +28904,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 126,
+      "metaRank": 127,
       "name": "A Road Strong - Lip Wing",
       "role": "allround",
       "score": 0.582,
@@ -29385,7 +29409,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-50e7633c8b",
-      "metaRank": 138,
+      "metaRank": 139,
       "name": "CC Tires AWD (bleh)",
       "score": 0.541,
       "sourceIds": [
@@ -29571,7 +29595,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-51274e849d",
-      "metaRank": 118,
+      "metaRank": 119,
       "name": "Buff 2JZ :(",
       "score": 0.571,
       "sourceIds": [
@@ -29704,7 +29728,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-51a182fca7",
-      "metaRank": 126,
+      "metaRank": 127,
       "name": "A Class Beasty Low 1:01s @Shirakawa",
       "score": 0.541,
       "sourceIds": [
@@ -30064,7 +30088,7 @@
         "en": "Good in corners, slightly weak acceleration.",
         "pt-br": "Bom nas curvas, acelera um pouco mal."
       },
-      "metaRank": 195,
+      "metaRank": 196,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.488,
@@ -30140,7 +30164,7 @@
         "en": "Very fast in corners and accelerates well. Slightly slow steering and unbalanced aero (understeers in fast corners, but keeps its speed). Easy overall.",
         "pt-br": "Muito rápido nas curvas e acelera bem. Direção um pouco lenta e aerodinâmica desequilibrada (sai de frente nas curvas de alta, mas sem perder velocidade). Fácil no geral."
       },
-      "metaRank": 8,
+      "metaRank": 9,
       "name": "A dirt AWD",
       "role": "allround",
       "score": 0.713,
@@ -30299,7 +30323,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-5332eba0a1",
-      "metaRank": 198,
+      "metaRank": 199,
       "name": "No Aero AWD Semi-Purist V2",
       "score": 0.466,
       "sourceIds": [
@@ -30338,7 +30362,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-5355f53232",
-      "metaRank": 167,
+      "metaRank": 168,
       "name": "Imagine a purist but it's AWD",
       "score": 0.511,
       "sourceIds": [
@@ -30372,7 +30396,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 154,
+      "metaRank": 155,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -30447,7 +30471,7 @@
         "en": "Strong on sprint tracks; very fast low and mid-range acceleration.",
         "pt-br": "Forte em provas de sprint; aceleração muito rápida em baixa e média."
       },
-      "metaRank": 28,
+      "metaRank": 27,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.554,
@@ -30578,7 +30602,7 @@
         "en": "Make good use of trail braking.",
         "pt-br": "Use bem o trail braking."
       },
-      "metaRank": 152,
+      "metaRank": 153,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -31264,20 +31288,16 @@
       "drivetrain": "AWD",
       "fromMeta": true,
       "id": "nc-56bd43faf0",
-      "metaNotes": "操控图世界纪录车 线上综合实力较差 FuzzyTexas81292——使用标题为Hokobu Trail的",
-      "metaNotesI18n": {
-        "en": "World-record car on handling tracks, but weak online overall. From FuzzyTexas81292: use the tune titled \"Hokobu Trail\".",
-        "pt-br": "Recordista nas pistas de curvas, mas fraco no online em geral. De FuzzyTexas81292: use a tune com \"Hokobu Trail\" no título."
-      },
-      "metaRank": 5,
+      "metaNotes": "操控图世界纪录车 线上综合实力较差",
+      "metaRank": 3,
       "name": "S1 dirt AWD",
       "role": "handling",
-      "score": 0.713,
+      "score": 0.751,
       "sourceIds": [
         "noa-miyako"
       ],
       "surface": "dirt",
-      "tier": "meta",
+      "tier": "meta-plus",
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "fuzzytexas81292"
@@ -31739,7 +31759,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 132,
+      "metaRank": 133,
       "name": "A Road",
       "role": "allround",
       "score": 0.582,
@@ -31907,7 +31927,7 @@
         "en": "Stable with race suspension, nimble with rally suspension.",
         "pt-br": "Estável com suspensão de corrida, ágil com suspensão de rali."
       },
-      "metaRank": 33,
+      "metaRank": 32,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.62,
@@ -32031,7 +32051,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-58d786e6d5",
-      "metaRank": 132,
+      "metaRank": 133,
       "name": "Purist A",
       "score": 0.541,
       "sourceIds": [
@@ -32130,7 +32150,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-5901c37de1",
-      "metaRank": 118,
+      "metaRank": 119,
       "name": "Is that a Supra?",
       "score": 0.571,
       "sourceIds": [
@@ -32240,7 +32260,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-591b6e733a",
-      "metaRank": 126,
+      "metaRank": 127,
       "name": "A - Power & Grip",
       "score": 0.541,
       "sourceIds": [
@@ -32351,7 +32371,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-596e66c368",
-      "metaRank": 195,
+      "metaRank": 196,
       "name": "1.8G Touge&Street V2",
       "score": 0.466,
       "sourceIds": [
@@ -32587,7 +32607,7 @@
       "class": "A",
       "drivetrain": "FWD",
       "id": "nc-5a3208a7eb",
-      "metaRank": 176,
+      "metaRank": 177,
       "name": "RR",
       "score": 0.417,
       "sourceIds": [
@@ -32885,7 +32905,7 @@
         "en": "Very easy to drive; good for beginners to practise RWD.",
         "pt-br": "Muito fácil de pilotar; bom para iniciantes treinarem tração traseira."
       },
-      "metaRank": 194,
+      "metaRank": 195,
       "name": "A road RWD",
       "role": "allround",
       "score": 0.537,
@@ -33447,7 +33467,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-5cb3cecbf2",
-      "metaRank": 198,
+      "metaRank": 199,
       "name": "No Aero Purist V1",
       "score": 0.466,
       "sourceIds": [
@@ -33530,7 +33550,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-5cfeaf404d",
-      "metaRank": 118,
+      "metaRank": 119,
       "name": "WB Power",
       "score": 0.571,
       "sourceIds": [
@@ -33770,7 +33790,7 @@
         "en": "Make good use of trail braking.",
         "pt-br": "Use bem o trail braking."
       },
-      "metaRank": 182,
+      "metaRank": 183,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.545,
@@ -33960,7 +33980,7 @@
         "en": "Very fast in corners with a great feel, and holds its own in acceleration.",
         "pt-br": "Muito rápido nas curvas, com ótima sensação, e não perde na aceleração."
       },
-      "metaRank": 21,
+      "metaRank": 20,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.676,
@@ -34049,7 +34069,7 @@
         "en": "Beats the GT-R after the fourth balance change.",
         "pt-br": "Supera o GT-R depois do quarto ajuste de equilíbrio."
       },
-      "metaRank": 151,
+      "metaRank": 152,
       "name": "A road RWD",
       "role": "power",
       "score": 0.488,
@@ -34130,7 +34150,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-5ef725f9d1",
-      "metaRank": 130,
+      "metaRank": 131,
       "name": "Road Purist Strong",
       "score": 0.475,
       "sourceIds": [
@@ -34255,7 +34275,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-5f1e6fcc14",
-      "metaRank": 47,
+      "metaRank": 46,
       "name": "Dirt",
       "score": 0.4,
       "sourceIds": [
@@ -34333,7 +34353,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-5f62967451",
-      "metaRank": 198,
+      "metaRank": 199,
       "name": "A Road AWD Stock Look",
       "score": 0.466,
       "sourceIds": [
@@ -34489,7 +34509,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-5fd495a6ef",
-      "metaRank": 134,
+      "metaRank": 135,
       "name": "418d M Sport w/ M Performance & Technology Package",
       "score": 0.541,
       "sourceIds": [
@@ -34580,7 +34600,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-601454be4c",
-      "metaRank": 116,
+      "metaRank": 117,
       "name": "Purist",
       "score": 0.571,
       "sourceIds": [
@@ -34664,7 +34684,7 @@
         "en": "Very, very easy throttle control; one of the best high-power RWD cars for beginners.",
         "pt-br": "Acelerador muito, muito fácil de controlar; um dos melhores carros de tração traseira potentes para iniciantes."
       },
-      "metaRank": 137,
+      "metaRank": 138,
       "name": "A road RWD",
       "role": "power",
       "score": 0.488,
@@ -34978,7 +34998,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-61e56b951c",
-      "metaRank": 116,
+      "metaRank": 117,
       "name": "▯",
       "score": 0.571,
       "sourceIds": [
@@ -35083,7 +35103,7 @@
         "en": "Good handling.",
         "pt-br": "Bom nas curvas."
       },
-      "metaRank": 144,
+      "metaRank": 145,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -35137,7 +35157,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-62d2a27ee0",
-      "metaRank": 8,
+      "metaRank": 9,
       "name": "A Dirt Grip AWD No Aero",
       "score": 0.646,
       "sourceIds": [
@@ -35223,7 +35243,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-631e580921",
-      "metaRank": 132,
+      "metaRank": 133,
       "name": "Road Purist Slow n Easy",
       "score": 0.541,
       "sourceIds": [
@@ -35291,7 +35311,7 @@
         "en": "Usable, but far behind the Glanza.",
         "pt-br": "Dá para usar, mas fica bem atrás do Glanza."
       },
-      "metaRank": 184,
+      "metaRank": 185,
       "name": "A road FWD",
       "role": "power",
       "score": 0.451,
@@ -35316,7 +35336,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-633ccdeecd",
-      "metaRank": 136,
+      "metaRank": 137,
       "name": "purist",
       "score": 0.541,
       "sourceIds": [
@@ -35375,7 +35395,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 163,
+      "metaRank": 164,
       "name": "Purist",
       "role": "allround",
       "score": 0.582,
@@ -35803,7 +35823,7 @@
         "en": "Lots of mechanical grip, good handling and very versatile: a less powerful Nova, easier to pick up.",
         "pt-br": "Muita aderência mecânica, boas curvas e muito versátil: um Nova com menos potência, mais fácil de pegar a mão."
       },
-      "metaRank": 4,
+      "metaRank": 5,
       "name": "A dirt AWD",
       "role": "allround",
       "score": 0.713,
@@ -36137,7 +36157,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-65eb8ede88",
-      "metaRank": 2,
+      "metaRank": 3,
       "name": "Meta A Dirt Rally Susp",
       "score": 0.646,
       "sourceIds": [
@@ -36765,6 +36785,7 @@
       "tunerId": "k1z-bard"
     },
     {
+      "brainAfk": "auto",
       "buildTags": [],
       "carId": "1991-honda-beat",
       "categories": [
@@ -36776,26 +36797,15 @@
       "drivetrain": "AWD",
       "fromMeta": true,
       "id": "nc-6757ef09fa",
-      "lapRefs": [
-        {
-          "time": "1:04.9",
-          "track": "Ine"
-        }
-      ],
-      "metaNotes": "伊根 1:04.9 加还行，拐不错",
-      "metaNotesI18n": {
-        "en": "Decent acceleration, good in corners.",
-        "pt-br": "Aceleração razoável, bom nas curvas."
-      },
-      "metaRank": 9,
+      "metaRank": 1,
       "name": "A dirt AWD",
       "role": "allround",
-      "score": 0.713,
+      "score": 0.751,
       "sourceIds": [
         "noa-miyako"
       ],
       "surface": "dirt",
-      "tier": "meta",
+      "tier": "meta-plus",
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "msr-mian"
@@ -36923,7 +36933,7 @@
         "en": "A really good-looking car.",
         "pt-br": "Carro muito bonito."
       },
-      "metaRank": 181,
+      "metaRank": 182,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.545,
@@ -37325,7 +37335,7 @@
         "en": "Slow off the line, but strong on sprints.",
         "pt-br": "Largada lenta, mas forte nos sprints."
       },
-      "metaRank": 165,
+      "metaRank": 166,
       "name": "A road FWD",
       "role": "power",
       "score": 0.451,
@@ -37505,7 +37515,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-68a1477f39",
-      "metaRank": 202,
+      "metaRank": 203,
       "name": "Purist Traffic Car",
       "score": 0.466,
       "sourceIds": [
@@ -37632,7 +37642,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-6913c6eec9",
-      "metaRank": 180,
+      "metaRank": 181,
       "name": "purist",
       "score": 0.511,
       "sourceIds": [
@@ -37650,7 +37660,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-691458c953",
-      "metaRank": 189,
+      "metaRank": 190,
       "name": "Street Races",
       "score": 0.466,
       "sourceIds": [
@@ -37821,7 +37831,7 @@
       "class": "A",
       "drivetrain": "FWD",
       "id": "nc-69721da4ee",
-      "metaRank": 176,
+      "metaRank": 177,
       "name": "A Road - Mugen Kit",
       "score": 0.417,
       "sourceIds": [
@@ -38036,7 +38046,7 @@
         "en": "Needs throttle control; mid-power FWD; slow launch.",
         "pt-br": "Exige controle do acelerador; tração dianteira de potência média; largada lenta."
       },
-      "metaRank": 176,
+      "metaRank": 177,
       "name": "A road FWD",
       "role": "power",
       "score": 0.451,
@@ -38168,7 +38178,7 @@
         "en": "Make good use of trail braking.",
         "pt-br": "Use bem o trail braking."
       },
-      "metaRank": 182,
+      "metaRank": 183,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.545,
@@ -38230,7 +38240,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-6a9159b392",
-      "metaRank": 144,
+      "metaRank": 145,
       "name": "Purist (ish)",
       "score": 0.541,
       "sourceIds": [
@@ -38775,7 +38785,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-6bdc4f57b1",
-      "metaRank": 3,
+      "metaRank": 4,
       "name": "Dirt Vette Motor",
       "score": 0.58,
       "sourceIds": [
@@ -40311,7 +40321,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-6ff27f0251",
-      "metaRank": 198,
+      "metaRank": 199,
       "name": "momo purism",
       "score": 0.466,
       "sourceIds": [
@@ -40444,7 +40454,7 @@
       "class": "A",
       "drivetrain": "FWD",
       "id": "nc-708c49528e",
-      "metaRank": 166,
+      "metaRank": 167,
       "name": "A Road - Stock Look Rocket",
       "score": 0.511,
       "sourceIds": [
@@ -40663,7 +40673,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-717a138718",
-      "metaRank": 134,
+      "metaRank": 135,
       "name": "Road Allround 4.0 V8 Centri Stock Look",
       "score": 0.541,
       "sourceIds": [
@@ -40727,7 +40737,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-718ce3b9f3",
-      "metaRank": 118,
+      "metaRank": 119,
       "name": "For Hard Meta-LFA-Abuse | 1.00.0 Shira (can 59 sure), widebody",
       "score": 0.571,
       "sourceIds": [
@@ -41174,7 +41184,7 @@
         "en": "Understeers a little.",
         "pt-br": "Sai um pouco de frente."
       },
-      "metaRank": 122,
+      "metaRank": 123,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -41280,7 +41290,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 11,
+      "metaRank": 10,
       "name": "Dirt Sprint Meta Ine 01.4 Clean",
       "role": "allround",
       "score": 0.61,
@@ -41445,7 +41455,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-737242d913",
-      "metaRank": 17,
+      "metaRank": 16,
       "name": "S1 Dirt V2 (Sotoyama WR)",
       "score": 0.55,
       "sourceIds": [
@@ -41586,7 +41596,7 @@
       "class": "A",
       "drivetrain": "FWD",
       "id": "nc-73e17fdb66",
-      "metaRank": 176,
+      "metaRank": 177,
       "name": "Stock Look A Road",
       "score": 0.417,
       "sourceIds": [
@@ -41882,7 +41892,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 127,
+      "metaRank": 128,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -41925,7 +41935,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-74b05cd3f2",
-      "metaRank": 202,
+      "metaRank": 203,
       "name": "Purist",
       "score": 0.466,
       "sourceIds": [
@@ -41978,7 +41988,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-74e893e78f",
-      "metaRank": 40,
+      "metaRank": 39,
       "name": "Dirt Allround META Sunflower 55.0 A/M V2.2",
       "score": 0.511,
       "sourceIds": [
@@ -42258,7 +42268,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-75817ef57b",
-      "metaRank": 128,
+      "metaRank": 129,
       "name": "47.7 Narai / Stock Lok",
       "score": 0.541,
       "sourceIds": [
@@ -42926,7 +42936,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-777050a1a8",
-      "metaRank": 118,
+      "metaRank": 119,
       "name": "a purist top secret 0-300 kit",
       "score": 0.571,
       "sourceIds": [
@@ -43269,7 +43279,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-789d676f1e",
-      "metaRank": 116,
+      "metaRank": 117,
       "name": "Road Purist + Toyota Wing",
       "score": 0.571,
       "sourceIds": [
@@ -43289,7 +43299,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-789eeacd3f",
-      "metaRank": 135,
+      "metaRank": 136,
       "name": "Motorboat 1.0",
       "score": 0.541,
       "sourceIds": [
@@ -43801,7 +43811,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 173,
+      "metaRank": 174,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.479,
@@ -43825,7 +43835,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-7aa6224727",
-      "metaRank": 178,
+      "metaRank": 179,
       "name": "Purist street",
       "score": 0.445,
       "sourceIds": [
@@ -43991,7 +44001,7 @@
       "drivetrain": "AWD",
       "fromMeta": true,
       "id": "nc-7b8effd20d",
-      "metaRank": 190,
+      "metaRank": 191,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.488,
@@ -44238,7 +44248,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 170,
+      "metaRank": 171,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.545,
@@ -44260,7 +44270,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-7c4025b234",
-      "metaRank": 149,
+      "metaRank": 150,
       "name": "A Road Grip (Shift @7000RPM)",
       "score": 0.541,
       "sourceIds": [
@@ -44316,7 +44326,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-7c6cd34df1",
-      "metaRank": 189,
+      "metaRank": 190,
       "name": "Purist TSW",
       "score": 0.466,
       "sourceIds": [
@@ -44702,7 +44712,7 @@
         "en": "Power tracks only.",
         "pt-br": "Só para pistas de potência."
       },
-      "metaRank": 3,
+      "metaRank": 2,
       "name": "S1 dirt RWD",
       "role": "power",
       "score": 0.62,
@@ -44913,7 +44923,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 171,
+      "metaRank": 172,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.545,
@@ -45232,7 +45242,7 @@
         "en": "Lots of mechanical grip and well-rounded; easier than the Nova, just a bit slower on straights.",
         "pt-br": "Muita aderência mecânica e bem completo; mais fácil que o Nova, só um pouco mais lento na reta."
       },
-      "metaRank": 5,
+      "metaRank": 6,
       "name": "A dirt AWD",
       "role": "allround",
       "score": 0.713,
@@ -45335,7 +45345,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-7e96ff482e",
-      "metaRank": 37,
+      "metaRank": 36,
       "name": "S1 Dirt",
       "score": 0.511,
       "sourceIds": [
@@ -45429,7 +45439,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-7ec8ab32d8",
-      "metaRank": 20,
+      "metaRank": 19,
       "name": "Fast and Funny S1 Dirt",
       "score": 0.616,
       "sourceIds": [
@@ -45506,7 +45516,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-7f50f2a9da",
-      "metaRank": 136,
+      "metaRank": 137,
       "name": "Strong A Road Balanced",
       "score": 0.541,
       "sourceIds": [
@@ -45673,7 +45683,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-7fafcf1561",
-      "metaRank": 1,
+      "metaRank": 2,
       "name": "A class Dirt V1.1",
       "score": 0.61,
       "sourceIds": [
@@ -45707,7 +45717,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 116,
+      "metaRank": 117,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.62,
@@ -46014,7 +46024,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-8085df5a05",
-      "metaRank": 189,
+      "metaRank": 190,
       "name": "Purist",
       "score": 0.466,
       "sourceIds": [
@@ -46163,7 +46173,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-80e61dff78",
-      "metaRank": 2,
+      "metaRank": 3,
       "name": "A Dirt Meta",
       "score": 0.646,
       "sourceIds": [
@@ -46222,7 +46232,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-8105d8a13a",
-      "metaRank": 138,
+      "metaRank": 139,
       "name": "Pope's Purist Viper",
       "score": 0.541,
       "sourceIds": [
@@ -46414,7 +46424,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-821cab9075",
-      "metaRank": 4,
+      "metaRank": 5,
       "name": "Off-Meta A Dirt",
       "score": 0.646,
       "sourceIds": [
@@ -46555,7 +46565,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-8278a8f896",
-      "metaRank": 11,
+      "metaRank": 10,
       "name": "S1 Dirt Meta",
       "score": 0.55,
       "sourceIds": [
@@ -46729,7 +46739,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-82bc6ec1f6",
-      "metaRank": 144,
+      "metaRank": 145,
       "name": "A road purist",
       "score": 0.541,
       "sourceIds": [
@@ -47438,7 +47448,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-8498e71472",
-      "metaRank": 4,
+      "metaRank": 5,
       "name": "A class Dirt",
       "score": 0.646,
       "sourceIds": [
@@ -47560,7 +47570,7 @@
         "en": "Decent acceleration, average cornering; with a 265 rear tire the rear slides quite a bit.",
         "pt-br": "Aceleração razoável, curvas medianas; com pneu traseiro de 265 a traseira escapa bastante."
       },
-      "metaRank": 147,
+      "metaRank": 148,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.517,
@@ -47936,7 +47946,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-8687e4a053",
-      "metaRank": 130,
+      "metaRank": 131,
       "name": "A Class Road",
       "score": 0.475,
       "sourceIds": [
@@ -47968,7 +47978,7 @@
         "en": "Slow acceleration, decent cornering. Does everything, excels at nothing.",
         "pt-br": "Acelera devagar, curvas razoáveis. Faz de tudo, mas não se destaca em nada."
       },
-      "metaRank": 35,
+      "metaRank": 34,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.517,
@@ -48093,7 +48103,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-86f8868cd9",
-      "metaRank": 197,
+      "metaRank": 198,
       "name": "A - Road ( Circuit )",
       "score": 0.466,
       "sourceIds": [
@@ -48111,7 +48121,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-8700878fed",
-      "metaRank": 172,
+      "metaRank": 173,
       "name": "A road",
       "score": 0.511,
       "sourceIds": [
@@ -48304,7 +48314,7 @@
       "class": "A",
       "drivetrain": "FWD",
       "id": "nc-8768c38eaf",
-      "metaRank": 176,
+      "metaRank": 177,
       "name": "purist",
       "score": 0.417,
       "sourceIds": [
@@ -48998,7 +49008,7 @@
         "en": "Weak acceleration, average cornering.",
         "pt-br": "Aceleração fraca, curvas medianas."
       },
-      "metaRank": 187,
+      "metaRank": 188,
       "name": "A road RWD",
       "role": "allround",
       "score": 0.423,
@@ -49269,7 +49279,7 @@
       ],
       "class": "A",
       "id": "nc-89c521dcef",
-      "metaRank": 152,
+      "metaRank": 153,
       "name": "A Handling-Allround",
       "score": 0.529,
       "sourceIds": [
@@ -49515,7 +49525,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-8a4e7bfb94",
-      "metaRank": 23,
+      "metaRank": 22,
       "name": "S1 Dirt",
       "score": 0.616,
       "sourceIds": [
@@ -49535,7 +49545,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-8a4e9b7ddd",
-      "metaRank": 153,
+      "metaRank": 154,
       "name": "A Road | AWD No Aero | Centri F6",
       "score": 0.541,
       "sourceIds": [
@@ -49775,7 +49785,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-8ad73b3bdf",
-      "metaRank": 142,
+      "metaRank": 143,
       "name": "Purist",
       "score": 0.475,
       "sourceIds": [
@@ -50067,7 +50077,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 30,
+      "metaRank": 29,
       "name": "S1 Dirt",
       "role": "allround",
       "score": 0.62,
@@ -50166,7 +50176,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-8bc00611c3",
-      "metaRank": 163,
+      "metaRank": 164,
       "name": "bomboclat purist",
       "score": 0.541,
       "sourceIds": [
@@ -50208,7 +50218,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-8bd1a834b7",
-      "metaRank": 200,
+      "metaRank": 201,
       "name": "1:02.224 Shirakawa | Lightweight Purist (Sport Cams)",
       "score": 0.466,
       "sourceIds": [
@@ -50656,6 +50666,42 @@
     },
     {
       "buildTags": [],
+      "carId": "2025-ford-mustang-gtd",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "S1",
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-8d36a1d347",
+      "lapRefs": [
+        {
+          "time": "1:01.4",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:01.4 前段加速快 中后段一般 弯速很快 低速操控不错 手感有点诡异 需抑制后轮打滑 有一点难度",
+      "metaNotesI18n": {
+        "en": "Strong low-end acceleration, average after that; fast in corners and good in slow ones. Odd feel: keep the rear from spinning. A bit tricky.",
+        "pt-br": "Acelera forte em baixa, normal depois; rápido nas curvas e bom nas lentas. Sensação estranha: controle o patinar da traseira. Um pouco difícil."
+      },
+      "metaRank": 15,
+      "name": "S1 dirt AWD",
+      "role": "allround",
+      "score": 0.61,
+      "sourceIds": [
+        "noa-miyako"
+      ],
+      "surface": "dirt",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "shaggyscroll660"
+    },
+    {
+      "buildTags": [],
       "carId": "2020-chevrolet-corvette-stingray-coupe",
       "categories": [],
       "class": "S1",
@@ -50774,7 +50820,7 @@
       "class": "A",
       "drivetrain": "FWD",
       "id": "nc-8d853f894a",
-      "metaRank": 165,
+      "metaRank": 166,
       "name": "stock look",
       "score": 0.417,
       "sourceIds": [
@@ -50796,7 +50842,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-8d90d4f026",
-      "metaRank": 196,
+      "metaRank": 197,
       "name": "Purist Road",
       "score": 0.466,
       "sourceIds": [
@@ -50819,7 +50865,7 @@
       "drivetrain": "RWD",
       "fromMeta": true,
       "id": "nc-8d932f1475",
-      "metaRank": 159,
+      "metaRank": 160,
       "name": "A road RWD",
       "role": "power",
       "score": 0.488,
@@ -50906,7 +50952,7 @@
         "en": "Good feel; a toy car.",
         "pt-br": "Boa sensação; um carro de brinquedo."
       },
-      "metaRank": 193,
+      "metaRank": 194,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.488,
@@ -50928,7 +50974,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-8e101fc814",
-      "metaRank": 163,
+      "metaRank": 164,
       "name": "A Class Road",
       "score": 0.541,
       "sourceIds": [
@@ -50965,7 +51011,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-8e1bedbc9c",
-      "metaRank": 147,
+      "metaRank": 148,
       "name": "a road (lfa engine)",
       "score": 0.475,
       "sourceIds": [
@@ -51090,7 +51136,7 @@
       "class": "A",
       "drivetrain": "FWD",
       "id": "nc-8e62f6c2bd",
-      "metaRank": 165,
+      "metaRank": 166,
       "name": "Widebody Road Allround",
       "score": 0.417,
       "sourceIds": [
@@ -51562,7 +51608,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-8fc8c97e8a",
-      "metaRank": 118,
+      "metaRank": 119,
       "name": "Purist (Shift 6800RPM)",
       "score": 0.571,
       "sourceIds": [
@@ -51669,7 +51715,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 171,
+      "metaRank": 172,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.545,
@@ -51895,7 +51941,7 @@
         "en": "Surprisingly better than the 155 Q4: fast in corners, slight understeer.",
         "pt-br": "Surpreendentemente melhor que o 155 Q4: rápido nas curvas, sai um pouco de frente."
       },
-      "metaRank": 125,
+      "metaRank": 126,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -52360,7 +52406,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-92368f31e4",
-      "metaRank": 47,
+      "metaRank": 46,
       "name": "Best Rally Monster For Dirt",
       "score": 0.4,
       "sourceIds": [
@@ -52646,7 +52692,7 @@
         "en": "Very strong acceleration throughout and reasonable cornering. Unstable suspension: modulate the throttle in corners. Somewhat tricky.",
         "pt-br": "Aceleração fortíssima em toda a faixa e curvas razoáveis. Suspensão instável: dose o acelerador nas curvas. Um pouco difícil."
       },
-      "metaRank": 25,
+      "metaRank": 24,
       "name": "S1 dirt AWD",
       "role": "power",
       "score": 0.61,
@@ -52668,7 +52714,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-92f901c779",
-      "metaRank": 129,
+      "metaRank": 130,
       "name": "Road AWD Strong Accel",
       "score": 0.475,
       "sourceIds": [
@@ -52789,7 +52835,7 @@
         "en": "Accelerates well, lots of grip on rough surfaces and very planted on tarmac; feels like a reborn Lola T70.",
         "pt-br": "Acelera bem, muita aderência em piso ruim e muito firme no asfalto; lembra uma reencarnação do Lola T70."
       },
-      "metaRank": 14,
+      "metaRank": 13,
       "name": "S1 dirt AWD",
       "role": "power",
       "score": 0.61,
@@ -52894,7 +52940,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-935cd8e4c3",
-      "metaRank": 198,
+      "metaRank": 199,
       "name": "Purist",
       "score": 0.466,
       "sourceIds": [
@@ -52914,7 +52960,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-93633e2604",
-      "metaRank": 1,
+      "metaRank": 2,
       "name": "A Dirt Meta (Rally Sus)",
       "score": 0.61,
       "sourceIds": [
@@ -53470,7 +53516,7 @@
       "class": "A",
       "drivetrain": "FWD",
       "id": "nc-94df589ef0",
-      "metaRank": 186,
+      "metaRank": 187,
       "name": "A Road Powerbuild (Race Trans!)",
       "score": 0.417,
       "sourceIds": [
@@ -53619,7 +53665,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 160,
+      "metaRank": 161,
       "name": "A Road RWD Powerbuild",
       "role": "power",
       "score": 0.451,
@@ -53759,7 +53805,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-95c3e9f56c",
-      "metaRank": 138,
+      "metaRank": 139,
       "name": "Rally Tires AWD",
       "score": 0.541,
       "sourceIds": [
@@ -53911,7 +53957,7 @@
       "class": "A",
       "drivetrain": "FWD",
       "id": "nc-9638bd0861",
-      "metaRank": 122,
+      "metaRank": 123,
       "name": "Road FWD Power",
       "score": 0.541,
       "sourceIds": [
@@ -53929,7 +53975,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-9648a3fe1b",
-      "metaRank": 28,
+      "metaRank": 27,
       "name": "S1 Dirt",
       "score": 0.505,
       "sourceIds": [
@@ -53983,7 +54029,7 @@
         "en": "Average cornering and acceleration, a slightly heavy feel.",
         "pt-br": "Curvas e aceleração medianas, sensação um pouco pesada."
       },
-      "metaRank": 130,
+      "metaRank": 131,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.517,
@@ -54352,7 +54398,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-9722ddb523",
-      "metaRank": 126,
+      "metaRank": 127,
       "name": "buh",
       "score": 0.541,
       "sourceIds": [
@@ -54520,7 +54566,7 @@
       "drivetrain": "AWD",
       "fromMeta": true,
       "id": "nc-97870f6465",
-      "metaRank": 175,
+      "metaRank": 176,
       "name": "A road AWD",
       "role": "handling",
       "score": 0.545,
@@ -54582,14 +54628,14 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-97901c8050",
-      "metaRank": 7,
+      "metaRank": 4,
       "name": "S1 Dirt",
-      "score": 0.646,
+      "score": 0.676,
       "sourceIds": [
         "kleis"
       ],
       "surface": "dirt",
-      "tier": "meta",
+      "tier": "meta-plus",
       "tierSource": "meta-table",
       "tunerId": "kcnaxii"
     },
@@ -54816,7 +54862,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-9828bb91da",
-      "metaRank": 124,
+      "metaRank": 125,
       "name": "Purist Road",
       "score": 0.475,
       "sourceIds": [
@@ -54929,7 +54975,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-9886ee32ef",
-      "metaRank": 10,
+      "metaRank": 9,
       "name": "S1 Dirt Strong",
       "score": 0.58,
       "sourceIds": [
@@ -55008,7 +55054,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-98ea990368",
-      "metaRank": 39,
+      "metaRank": 38,
       "name": "2.0G Grip Dirt Sprint V5",
       "score": 0.417,
       "sourceIds": [
@@ -55262,7 +55308,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 133,
+      "metaRank": 134,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -55449,7 +55495,7 @@
       "class": "A",
       "drivetrain": "FWD",
       "id": "nc-9a827a33bf",
-      "metaRank": 176,
+      "metaRank": 177,
       "name": "Road Handling (Turbolag)",
       "score": 0.417,
       "sourceIds": [
@@ -55556,7 +55602,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-9aacb563b1",
-      "metaRank": 182,
+      "metaRank": 183,
       "name": "lore accurate johnny silverhand",
       "score": 0.511,
       "sourceIds": [
@@ -56112,7 +56158,7 @@
         "en": "Strong on sprint tracks; very fast low and mid-range acceleration.",
         "pt-br": "Forte em provas de sprint; aceleração muito rápida em baixa e média."
       },
-      "metaRank": 28,
+      "metaRank": 27,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.554,
@@ -56302,7 +56348,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 139,
+      "metaRank": 140,
       "name": "A Road - Stock Look",
       "role": "allround",
       "score": 0.582,
@@ -56415,7 +56461,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 153,
+      "metaRank": 154,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -56570,7 +56616,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-9d6b1c3c8c",
-      "metaRank": 8,
+      "metaRank": 7,
       "name": "S1 Dirt Well-Balanced",
       "score": 0.646,
       "sourceIds": [
@@ -57473,7 +57519,7 @@
         "en": "A huge brick: accelerates well, but will not turn.",
         "pt-br": "Um tijolão: acelera bem, mas não faz curva."
       },
-      "metaRank": 178,
+      "metaRank": 179,
       "name": "A Road BIG BRICK",
       "role": "allround",
       "score": 0.479,
@@ -57641,7 +57687,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-a0666dcb01",
-      "metaRank": 13,
+      "metaRank": 12,
       "name": "S1 Dirt (Good All-Around)",
       "score": 0.55,
       "sourceIds": [
@@ -58232,7 +58278,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 157,
+      "metaRank": 158,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -58269,7 +58315,7 @@
         "en": "Strong acceleration and good handling, but understeers a little. Very strong online.",
         "pt-br": "Acelera muito e é bom nas curvas, mas sai um pouco de frente. Muito forte no online."
       },
-      "metaRank": 4,
+      "metaRank": 5,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.751,
@@ -58289,7 +58335,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-a1ca23307c",
-      "metaRank": 189,
+      "metaRank": 190,
       "name": "A grip",
       "score": 0.466,
       "sourceIds": [
@@ -58464,7 +58510,7 @@
       "class": "A",
       "drivetrain": "FWD",
       "id": "nc-a28e6e0e14",
-      "metaRank": 122,
+      "metaRank": 123,
       "name": "Purist",
       "score": 0.541,
       "sourceIds": [
@@ -58565,7 +58611,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-a2def8fd00",
-      "metaRank": 144,
+      "metaRank": 145,
       "name": "A class - Road racing",
       "score": 0.541,
       "sourceIds": [
@@ -58771,7 +58817,7 @@
       "difficulty": "medium",
       "drivetrain": "AWD",
       "id": "nc-a3be82d134",
-      "metaRank": 129,
+      "metaRank": 130,
       "name": "A Road - Strong Allround",
       "role": "allround",
       "score": 0.517,
@@ -59031,7 +59077,7 @@
         "en": "Average acceleration and handling, easy to control. MSR Mian's tune is a little looser, with a higher ceiling.",
         "pt-br": "Aceleração e curvas medianas, fácil de controlar. A tune de MSR Mian é um pouco mais solta, com teto mais alto."
       },
-      "metaRank": 167,
+      "metaRank": 168,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.545,
@@ -59691,7 +59737,7 @@
       "drivetrain": "RWD",
       "fromMeta": true,
       "id": "nc-a5e0ba6b80",
-      "metaRank": 158,
+      "metaRank": 159,
       "name": "A road RWD",
       "role": "power",
       "score": 0.488,
@@ -59860,6 +59906,42 @@
     },
     {
       "buildTags": [],
+      "carId": "1987-porsche-203-porsche-ag-961",
+      "categories": [
+        "meta"
+      ],
+      "class": "S1",
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-a65aa11c52",
+      "lapRefs": [
+        {
+          "time": "1:01.3",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根01.3/01.5干净 前中段加速不错 操控可以 但引擎在后面手感较怪 需要适应",
+      "metaNotesI18n": {
+        "en": "Good low and mid-range acceleration and decent handling, but the rear engine feels odd: takes getting used to.",
+        "pt-br": "Boa aceleração em baixa e média e curvas razoáveis, mas o motor traseiro dá uma sensação estranha: precisa se acostumar."
+      },
+      "metaRank": 12,
+      "name": "S1 dirt AWD",
+      "role": "handling",
+      "score": 0.61,
+      "sourceIds": [
+        "noa-miyako"
+      ],
+      "surface": "dirt",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "shaggyscroll660"
+    },
+    {
+      "buildTags": [],
       "carId": "1991-gmc-syclone",
       "categories": [
         "off-meta"
@@ -60012,7 +60094,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 140,
+      "metaRank": 141,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -61011,7 +61093,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-aab6090099",
-      "metaRank": 132,
+      "metaRank": 133,
       "name": "A class road car",
       "score": 0.541,
       "sourceIds": [
@@ -61125,7 +61207,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 128,
+      "metaRank": 129,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -61178,7 +61260,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 163,
+      "metaRank": 164,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -61201,7 +61283,7 @@
       "drivetrain": "AWD",
       "fromMeta": true,
       "id": "nc-ab22fb464b",
-      "metaRank": 47,
+      "metaRank": 46,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.423,
@@ -61529,14 +61611,14 @@
       ],
       "class": "A",
       "id": "nc-abf19f12d7",
-      "metaRank": 9,
+      "metaRank": 1,
       "name": "A Dirt-Allround Handling-Allround Speed",
-      "score": 0.634,
+      "score": 0.664,
       "sourceIds": [
         "attax-johnson"
       ],
       "surface": "dirt",
-      "tier": "meta",
+      "tier": "meta-plus",
       "tierSource": "meta-table",
       "tunerId": "kapienpl-esv-mars-zombiejesus52"
     },
@@ -61617,7 +61699,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 132,
+      "metaRank": 133,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -61654,7 +61736,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-ac51ee574d",
-      "metaRank": 42,
+      "metaRank": 41,
       "name": "S1 Dirt Jessie",
       "score": 0.511,
       "sourceIds": [
@@ -61696,7 +61778,7 @@
       ],
       "class": "A",
       "id": "nc-ac7f162280",
-      "metaRank": 7,
+      "metaRank": 8,
       "name": "A Dirt-Allround",
       "score": 0.634,
       "sourceIds": [
@@ -61735,7 +61817,7 @@
       "class": "A",
       "drivetrain": "FWD",
       "id": "nc-ac9a67b3f5",
-      "metaRank": 176,
+      "metaRank": 177,
       "name": "Widebody Drifts",
       "score": 0.417,
       "sourceIds": [
@@ -61949,7 +62031,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-ad2a622f93",
-      "metaRank": 122,
+      "metaRank": 123,
       "name": "sprint wingless awd 1",
       "score": 0.541,
       "sourceIds": [
@@ -62116,7 +62198,7 @@
       "class": "A",
       "drivetrain": "FWD",
       "id": "nc-ad5d3d841b",
-      "metaRank": 165,
+      "metaRank": 166,
       "name": "When You Put Your Base Model In Sport Mode",
       "score": 0.417,
       "sourceIds": [
@@ -62354,7 +62436,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-adf8893578",
-      "metaRank": 26,
+      "metaRank": 25,
       "name": "Top Tier S1 Dirt",
       "score": 0.477,
       "sourceIds": [
@@ -62611,7 +62693,7 @@
         "en": "Make good use of trail braking.",
         "pt-br": "Use bem o trail braking."
       },
-      "metaRank": 152,
+      "metaRank": 153,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -62844,7 +62926,7 @@
       "class": "A",
       "drivetrain": "FWD",
       "id": "nc-af0a0ce242",
-      "metaRank": 176,
+      "metaRank": 177,
       "name": "320 1.8G Sprint V2",
       "score": 0.417,
       "sourceIds": [
@@ -62937,7 +63019,7 @@
         "en": "Purist tune.",
         "pt-br": "Tune purista."
       },
-      "metaRank": 198,
+      "metaRank": 199,
       "name": "A Road Purist",
       "role": "allround",
       "score": 0.488,
@@ -63053,7 +63135,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-af448ea7ad",
-      "metaRank": 152,
+      "metaRank": 153,
       "name": "Purist Road",
       "score": 0.541,
       "sourceIds": [
@@ -63206,7 +63288,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-afb54f3be8",
-      "metaRank": 189,
+      "metaRank": 190,
       "name": "Purist",
       "score": 0.466,
       "sourceIds": [
@@ -64154,7 +64236,7 @@
         "en": "A sprint car: barely turns, but has very strong mid-range acceleration.",
         "pt-br": "Carro de sprint: quase não faz curva, mas acelera fortíssimo na faixa média."
       },
-      "metaRank": 119,
+      "metaRank": 120,
       "name": "A road AWD",
       "role": "power",
       "score": 0.554,
@@ -64179,7 +64261,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-b2058cb5da",
-      "metaRank": 138,
+      "metaRank": 139,
       "name": "Purist",
       "score": 0.541,
       "sourceIds": [
@@ -64211,7 +64293,7 @@
         "en": "Very loose and hard to drive; the brakes are unstable too.",
         "pt-br": "Muito solto e difícil de pilotar; o freio também é instável."
       },
-      "metaRank": 142,
+      "metaRank": 143,
       "name": "A road AWD",
       "role": "power",
       "score": 0.517,
@@ -64793,7 +64875,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-b33bf08267",
-      "metaRank": 168,
+      "metaRank": 169,
       "name": "purist rc",
       "score": 0.511,
       "sourceIds": [
@@ -64955,23 +65037,43 @@
       "tunerId": "razkinzmango"
     },
     {
+      "brainAfk": "auto",
       "buildTags": [],
       "carId": "1994-mazda-mx-5-miata-forza-edition",
       "categories": [
         "meta"
       ],
       "class": "S1",
+      "credited": true,
+      "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "nc-b3f3076adb",
-      "metaRank": 7,
+      "lapRefs": [
+        {
+          "time": "55.1",
+          "track": "Sunflower"
+        },
+        {
+          "time": "51.590",
+          "track": "Hokubu"
+        }
+      ],
+      "metaNotes": "向日葵55.1 北部51.590干净圈 比CLK更均衡",
+      "metaNotesI18n": {
+        "en": "More balanced than the CLK.",
+        "pt-br": "Mais equilibrado que o CLK."
+      },
+      "metaRank": 4,
       "name": "S1 Dirt Meta+++ | 更新版 ：超級無敵頂尖梯隊",
-      "score": 0.646,
+      "role": "handling",
+      "score": 0.751,
       "sourceIds": [
         "kleis"
       ],
       "surface": "dirt",
-      "tier": "meta",
+      "tier": "meta-plus",
       "tierSource": "meta-table",
+      "tires": "offroad",
       "tunerId": "sr1-rain"
     },
     {
@@ -65644,7 +65746,7 @@
         "en": "Strong low and mid-range acceleration and good grip. The only proper rally car in the meta.",
         "pt-br": "Acelera forte em baixa e média e tem boa aderência. O único carro de rally de verdade no meta."
       },
-      "metaRank": 10,
+      "metaRank": 9,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.648,
@@ -65985,7 +66087,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-b63306d322",
-      "metaRank": 149,
+      "metaRank": 150,
       "name": "1:00.999 Shirakawa | 3.7L V6",
       "score": 0.541,
       "sourceIds": [
@@ -66201,7 +66303,7 @@
       "class": "A",
       "drivetrain": "FWD",
       "id": "nc-b6aba5269a",
-      "metaRank": 165,
+      "metaRank": 166,
       "name": "OEM i4 \"Purist\" (23 Civic)",
       "score": 0.417,
       "sourceIds": [
@@ -66285,7 +66387,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-b7112807e0",
-      "metaRank": 189,
+      "metaRank": 190,
       "name": "purist assist larp",
       "score": 0.466,
       "sourceIds": [
@@ -66578,7 +66680,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-b813746f34",
-      "metaRank": 200,
+      "metaRank": 201,
       "name": "W Centri Purist | 01 .6 Shirakawa",
       "score": 0.466,
       "sourceIds": [
@@ -66848,7 +66950,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-b927ef117a",
-      "metaRank": 4,
+      "metaRank": 5,
       "name": "S1 Dirt (Updated)",
       "score": 0.676,
       "sourceIds": [
@@ -66929,7 +67031,7 @@
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "nc-b985a276e4",
-      "metaRank": 175,
+      "metaRank": 176,
       "name": "A Road 2.2G Narai-Juku WR",
       "role": "handling",
       "score": 0.545,
@@ -67316,7 +67418,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-ba2daa49c4",
-      "metaRank": 126,
+      "metaRank": 127,
       "name": "Purist > Full aero boat",
       "score": 0.541,
       "sourceIds": [
@@ -67375,7 +67477,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-ba5aa50efe",
-      "metaRank": 155,
+      "metaRank": 156,
       "name": "A road",
       "score": 0.475,
       "sourceIds": [
@@ -67716,7 +67818,7 @@
         "en": "The rear swings out a lot: do not steer with much brake on.",
         "pt-br": "A traseira escapa muito: não esterce com muito freio."
       },
-      "metaRank": 155,
+      "metaRank": 156,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.517,
@@ -67800,7 +67902,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-bb201e6f4e",
-      "metaRank": 136,
+      "metaRank": 137,
       "name": "Purist",
       "score": 0.541,
       "sourceIds": [
@@ -67876,7 +67978,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-bb56544c2f",
-      "metaRank": 195,
+      "metaRank": 196,
       "name": "A - Road ( Chonk / Unit )",
       "score": 0.466,
       "sourceIds": [
@@ -67896,7 +67998,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-bb9437c593",
-      "metaRank": 126,
+      "metaRank": 127,
       "name": "A Road AWD V8",
       "score": 0.541,
       "sourceIds": [
@@ -67951,7 +68053,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-bbb0eef684",
-      "metaRank": 124,
+      "metaRank": 125,
       "name": "No Aero V8 Road",
       "score": 0.475,
       "sourceIds": [
@@ -67991,7 +68093,7 @@
       "class": "A",
       "drivetrain": "FWD",
       "id": "nc-bbd70a92ab",
-      "metaRank": 122,
+      "metaRank": 123,
       "name": "Purist - rallies",
       "score": 0.541,
       "sourceIds": [
@@ -68322,7 +68424,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-bca39d684d",
-      "metaRank": 118,
+      "metaRank": 119,
       "name": "A Class Road Car",
       "score": 0.571,
       "sourceIds": [
@@ -68416,7 +68518,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 139,
+      "metaRank": 140,
       "name": "baelina 1:01.0 Shirakawa",
       "role": "allround",
       "score": 0.582,
@@ -68509,7 +68611,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 172,
+      "metaRank": 173,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.545,
@@ -68701,7 +68803,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-bd9d7a0deb",
-      "metaRank": 133,
+      "metaRank": 134,
       "name": "A Allround Beast",
       "score": 0.541,
       "sourceIds": [
@@ -68933,7 +69035,7 @@
         "en": "Strong low and mid-range acceleration, fast in corners, plenty of mechanical grip.",
         "pt-br": "Acelera muito em baixa e média, rápido nas curvas, bastante aderência mecânica."
       },
-      "metaRank": 20,
+      "metaRank": 19,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.676,
@@ -69215,7 +69317,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-beb07afbed",
-      "metaRank": 134,
+      "metaRank": 135,
       "name": "A Road - Strong Allround",
       "score": 0.541,
       "sourceIds": [
@@ -69378,7 +69480,7 @@
         "en": "Understeers a lot under heavy braking and has a learning curve; lots of grip and very strong acceleration, second only to the Nova.",
         "pt-br": "Sai muito de frente nas freadas fortes e tem curva de aprendizado; muita aderência e aceleração muito forte, só atrás do Nova."
       },
-      "metaRank": 6,
+      "metaRank": 7,
       "name": "A dirt AWD",
       "role": "power",
       "score": 0.648,
@@ -69834,7 +69936,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-c0b22e7af3",
-      "metaRank": 202,
+      "metaRank": 203,
       "name": "Purist",
       "score": 0.466,
       "sourceIds": [
@@ -69858,7 +69960,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-c0c0c847d2",
-      "metaRank": 130,
+      "metaRank": 131,
       "name": "A Class Road Purist Stock Look",
       "score": 0.475,
       "sourceIds": [
@@ -69931,7 +70033,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-c0d6deb260",
-      "metaRank": 125,
+      "metaRank": 126,
       "name": "Motorboat 1.0",
       "score": 0.541,
       "sourceIds": [
@@ -70126,7 +70228,7 @@
         "en": "Weak low and mid-range acceleration, average top end; poor handling. Playable, but just for fun.",
         "pt-br": "Aceleração fraca em baixa e média, mediana em alta; curvas fracas. Dá para brincar, mas é só para se divertir."
       },
-      "metaRank": 177,
+      "metaRank": 178,
       "name": "A road RWD",
       "role": "power",
       "score": 0.479,
@@ -70475,7 +70577,7 @@
         "en": "Beats the GT-R after the fourth balance change.",
         "pt-br": "Supera o GT-R depois do quarto ajuste de equilíbrio."
       },
-      "metaRank": 179,
+      "metaRank": 180,
       "name": "A road RWD",
       "role": "power",
       "score": 0.451,
@@ -70672,7 +70774,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 29,
+      "metaRank": 28,
       "name": "S1 Dirt (50.8 Sekibe)",
       "role": "allround",
       "score": 0.62,
@@ -70694,7 +70796,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-c2b4927f31",
-      "metaRank": 126,
+      "metaRank": 127,
       "name": "Road Allround T1.5 Shirakawa 01.2 A/M",
       "score": 0.541,
       "sourceIds": [
@@ -70714,7 +70816,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-c2bbd14c07",
-      "metaRank": 139,
+      "metaRank": 140,
       "name": "A - Road ( All-Round )",
       "score": 0.541,
       "sourceIds": [
@@ -70766,7 +70868,7 @@
         "en": "Strong acceleration and decent handling. Zookiiwi's tune leans power; Mian and Boonhead's leans handling and balance.",
         "pt-br": "Acelera muito e é razoável nas curvas. A tune de Zookiiwi puxa para potência; a de Mian e Boonhead, para curvas e equilíbrio."
       },
-      "metaRank": 1,
+      "metaRank": 2,
       "name": "A DIRT V3",
       "role": "allround",
       "score": 0.685,
@@ -70859,7 +70961,7 @@
         "en": "Good low-end acceleration, decent mid-range and average top end; average cornering throughout.",
         "pt-br": "Aceleração boa em baixa, razoável na média e mediana em alta; curvas medianas em toda a faixa."
       },
-      "metaRank": 138,
+      "metaRank": 139,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -70976,7 +71078,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 27,
+      "metaRank": 26,
       "name": "S1 dirt AWD",
       "role": "handling",
       "score": 0.62,
@@ -71021,7 +71123,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-c36ed72a73",
-      "metaRank": 1,
+      "metaRank": 2,
       "name": "Strong A Class Dirt",
       "score": 0.61,
       "sourceIds": [
@@ -71133,7 +71235,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-c39d79432a",
-      "metaRank": 196,
+      "metaRank": 197,
       "name": "A Road",
       "score": 0.466,
       "sourceIds": [
@@ -71359,7 +71461,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-c42d38b9ab",
-      "metaRank": 1,
+      "metaRank": 2,
       "name": "A Dirt Meta",
       "score": 0.61,
       "sourceIds": [
@@ -71961,7 +72063,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-c6040a08f1",
-      "metaRank": 132,
+      "metaRank": 133,
       "name": "awd race",
       "score": 0.541,
       "sourceIds": [
@@ -72253,7 +72355,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-c702929ef4",
-      "metaRank": 3,
+      "metaRank": 4,
       "name": "Dirt Allround META Sunflower 58.6 A/M V1.1",
       "score": 0.58,
       "sourceIds": [
@@ -72353,7 +72455,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-c74a439010",
-      "metaRank": 2,
+      "metaRank": 3,
       "name": "A Dirt META v1.3 NEW E36 Centri (58.3 Sunflower)",
       "score": 0.646,
       "sourceIds": [
@@ -72371,7 +72473,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-c7641025fa",
-      "metaRank": 39,
+      "metaRank": 38,
       "name": "S1 Dirt",
       "score": 0.417,
       "sourceIds": [
@@ -72472,7 +72574,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-c7f00ac4fc",
-      "metaRank": 6,
+      "metaRank": 7,
       "name": "Dirt Allround Meta",
       "score": 0.58,
       "sourceIds": [
@@ -72979,7 +73081,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-c8d8055318",
-      "metaRank": 11,
+      "metaRank": 10,
       "name": "S1 Dirt Meta 3rd game in a row",
       "score": 0.55,
       "sourceIds": [
@@ -72999,7 +73101,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-c8e3793d80",
-      "metaRank": 126,
+      "metaRank": 127,
       "name": "1.7G Allround V1",
       "score": 0.541,
       "sourceIds": [
@@ -73159,7 +73261,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 166,
+      "metaRank": 167,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.545,
@@ -73655,7 +73757,7 @@
         "en": "Purist tune.",
         "pt-br": "Tune purista."
       },
-      "metaRank": 180,
+      "metaRank": 181,
       "name": "A road RWD",
       "role": "allround",
       "score": 0.545,
@@ -74257,7 +74359,7 @@
       "class": "A",
       "drivetrain": "FWD",
       "id": "nc-cc00886c2f",
-      "metaRank": 165,
+      "metaRank": 166,
       "name": "Road Teggy Civic-swapped",
       "score": 0.417,
       "sourceIds": [
@@ -74598,7 +74700,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-ccce467308",
-      "metaRank": 27,
+      "metaRank": 26,
       "name": "S1 Dirt",
       "score": 0.571,
       "sourceIds": [
@@ -74616,7 +74718,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-ccdaf27436",
-      "metaRank": 40,
+      "metaRank": 39,
       "name": "V1",
       "score": 0.511,
       "sourceIds": [
@@ -75027,7 +75129,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-cde701da66",
-      "metaRank": 136,
+      "metaRank": 137,
       "name": "Purist allround",
       "score": 0.541,
       "sourceIds": [
@@ -75140,7 +75242,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-ce4dfa9183",
-      "metaRank": 132,
+      "metaRank": 133,
       "name": "A Sprint",
       "score": 0.541,
       "sourceIds": [
@@ -75190,7 +75292,7 @@
         "en": "Weak low-end acceleration, average mid-range and good top end (411 top speed); average handling. An out-of-this-world CVT: 400 km/h in 1st gear!",
         "pt-br": "Aceleração fraca em baixa, mediana na média e boa em alta (máxima de 411); dirigibilidade mediana. Um câmbio CVT de outro planeta: 400 km/h em 1ª marcha!"
       },
-      "metaRank": 186,
+      "metaRank": 187,
       "name": "A Road (Actually VERY Good Powerbuild)",
       "role": "power",
       "score": 0.451,
@@ -75669,7 +75771,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-d03e463d3e",
-      "metaRank": 172,
+      "metaRank": 173,
       "name": "stock look rs5 engine",
       "score": 0.511,
       "sourceIds": [
@@ -76385,7 +76487,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-d1e1ddf3c3",
-      "metaRank": 178,
+      "metaRank": 179,
       "name": "Road Allround 1:00.8 Shira Clean",
       "score": 0.445,
       "sourceIds": [
@@ -76428,7 +76530,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-d1fe279dc6",
-      "metaRank": 124,
+      "metaRank": 125,
       "name": "A Road Beast",
       "score": 0.475,
       "sourceIds": [
@@ -76505,7 +76607,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-d26eada218",
-      "metaRank": 3,
+      "metaRank": 4,
       "name": "Strong A Dirt",
       "score": 0.58,
       "sourceIds": [
@@ -76527,7 +76629,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-d2789f96fe",
-      "metaRank": 134,
+      "metaRank": 135,
       "name": "A Road - Strong Stock Look",
       "score": 0.541,
       "sourceIds": [
@@ -76592,7 +76694,7 @@
         "en": "Great suspension and a grip advantage on pure dirt.",
         "pt-br": "Ótima suspensão e vantagem de aderência na terra pura."
       },
-      "metaRank": 38,
+      "metaRank": 37,
       "name": "S1 Dirt Grip Meta",
       "role": "allround",
       "score": 0.545,
@@ -76891,7 +76993,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-d42385494c",
-      "metaRank": 200,
+      "metaRank": 201,
       "name": "A road",
       "score": 0.466,
       "sourceIds": [
@@ -76911,7 +77013,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-d42b09113e",
-      "metaRank": 124,
+      "metaRank": 125,
       "name": "266 2.0G Road V2",
       "score": 0.475,
       "sourceIds": [
@@ -77338,14 +77440,14 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-d5b74fe7f3",
-      "metaRank": 5,
+      "metaRank": 3,
       "name": "S1 Dirt Handling Meta",
-      "score": 0.646,
+      "score": 0.676,
       "sourceIds": [
         "kleis"
       ],
       "surface": "dirt",
-      "tier": "meta",
+      "tier": "meta-plus",
       "tierSource": "meta-table",
       "tunerId": "rocklxd"
     },
@@ -77390,7 +77492,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-d5ca94e3e0",
-      "metaRank": 164,
+      "metaRank": 165,
       "name": "A road",
       "score": 0.541,
       "sourceIds": [
@@ -77922,7 +78024,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-d70deda3af",
-      "metaRank": 196,
+      "metaRank": 197,
       "name": "Strong Purist",
       "score": 0.466,
       "sourceIds": [
@@ -78048,7 +78150,7 @@
         "en": "Decent mid-range acceleration; the brakes lock easily.",
         "pt-br": "Aceleração razoável em média; os freios travam com facilidade."
       },
-      "metaRank": 148,
+      "metaRank": 149,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -78242,7 +78344,7 @@
         "en": "Weak acceleration, average cornering.",
         "pt-br": "Aceleração fraca, curvas medianas."
       },
-      "metaRank": 187,
+      "metaRank": 188,
       "name": "A road RWD",
       "role": "allround",
       "score": 0.423,
@@ -78300,7 +78402,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-d7fcab2f1d",
-      "metaRank": 152,
+      "metaRank": 153,
       "name": "A road smooth",
       "score": 0.541,
       "sourceIds": [
@@ -78407,7 +78509,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 141,
+      "metaRank": 142,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -79216,7 +79318,7 @@
         "en": "A restless rear, a little hard to control.",
         "pt-br": "Traseira inquieta, um pouco difícil de controlar."
       },
-      "metaRank": 191,
+      "metaRank": 192,
       "name": "A road RWD",
       "role": "allround",
       "score": 0.423,
@@ -79238,7 +79340,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-d9f5dbeefb",
-      "metaRank": 182,
+      "metaRank": 183,
       "name": "Stock Look Road | 01.9 Shirakawa",
       "score": 0.511,
       "sourceIds": [
@@ -79319,7 +79421,7 @@
       ],
       "class": "A",
       "id": "nc-da2eff797b",
-      "metaRank": 117,
+      "metaRank": 118,
       "name": "A Allround",
       "score": 0.559,
       "sourceIds": [
@@ -79421,7 +79523,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-daa4de5f29",
-      "metaRank": 132,
+      "metaRank": 133,
       "name": "Purist road",
       "score": 0.541,
       "sourceIds": [
@@ -79672,7 +79774,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 162,
+      "metaRank": 163,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -80300,7 +80402,7 @@
         "en": "Excellent acceleration and cornering. On dirt the odd behaviour from rear-wheel steering fades, so it is a little easier to control.",
         "pt-br": "Ótimo em aceleração e nas curvas. Na terra, o comportamento estranho do esterço traseiro diminui, e o carro fica um pouco mais fácil de controlar."
       },
-      "metaRank": 24,
+      "metaRank": 23,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.676,
@@ -80494,7 +80596,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-de7c8d342b",
-      "metaRank": 8,
+      "metaRank": 9,
       "name": "A Dirt v1.1 All-Around 58.6 Sunflower",
       "score": 0.646,
       "sourceIds": [
@@ -80603,7 +80705,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-deab639819",
-      "metaRank": 141,
+      "metaRank": 142,
       "name": "A Road WB w/Sport Trans",
       "score": 0.541,
       "sourceIds": [
@@ -80797,7 +80899,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-df7b2114ab",
-      "metaRank": 134,
+      "metaRank": 135,
       "name": "Road Allround T2 Shirakawa 01.3 A/M",
       "score": 0.541,
       "sourceIds": [
@@ -80862,7 +80964,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-df95912e98",
-      "metaRank": 138,
+      "metaRank": 139,
       "name": "1:02.161 Shirakawa | Stock Wheels Purist",
       "score": 0.541,
       "sourceIds": [
@@ -80928,7 +81030,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-df9eb7941d",
-      "metaRank": 177,
+      "metaRank": 178,
       "name": "Grocery Getter",
       "score": 0.445,
       "sourceIds": [
@@ -81117,7 +81219,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 133,
+      "metaRank": 134,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -81190,7 +81292,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-e06c2714ad",
-      "metaRank": 27,
+      "metaRank": 26,
       "name": "S1 Dirt Updated",
       "score": 0.571,
       "sourceIds": [
@@ -81226,7 +81328,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-e0aa6498b7",
-      "metaRank": 47,
+      "metaRank": 46,
       "name": "S1 dirt nice car",
       "score": 0.4,
       "sourceIds": [
@@ -81249,7 +81351,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-e0b6063588",
-      "metaRank": 148,
+      "metaRank": 149,
       "name": "Purist No Kit",
       "score": 0.541,
       "sourceIds": [
@@ -81422,7 +81524,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-e15e046f85",
-      "metaRank": 159,
+      "metaRank": 160,
       "name": "Purist",
       "score": 0.447,
       "sourceIds": [
@@ -81766,7 +81868,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-e2bc432356",
-      "metaRank": 195,
+      "metaRank": 196,
       "name": "A Road | 5.2 V10/Stock Look",
       "score": 0.466,
       "sourceIds": [
@@ -82113,7 +82215,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-e3ece4aeef",
-      "metaRank": 6,
+      "metaRank": 7,
       "name": "A dirt",
       "score": 0.58,
       "sourceIds": [
@@ -82185,7 +82287,7 @@
         "en": "Clean lap. Good mid-range acceleration and strong in fast corners; takes some skill.",
         "pt-br": "Volta limpa. Boa aceleração média e ótimo em curvas rápidas; exige alguma habilidade."
       },
-      "metaRank": 161,
+      "metaRank": 162,
       "name": "A road RWD",
       "role": "power",
       "score": 0.488,
@@ -82303,7 +82405,7 @@
         "en": "Very strong acceleration throughout and reasonable cornering. Unstable suspension: modulate the throttle in corners. Somewhat tricky.",
         "pt-br": "Aceleração fortíssima em toda a faixa e curvas razoáveis. Suspensão instável: dose o acelerador nas curvas. Um pouco difícil."
       },
-      "metaRank": 25,
+      "metaRank": 24,
       "name": "S1 Dirt All-Around (55.6 Sunflower)",
       "role": "power",
       "score": 0.61,
@@ -82339,7 +82441,7 @@
         "en": "Decent low and mid-range acceleration, average top end; decent in slow corners and good in fast ones. Suits balanced tracks.",
         "pt-br": "Aceleração razoável em baixa e média, mediana em alta; curvas razoáveis nas lentas e boas nas rápidas. Bom para pistas equilibradas."
       },
-      "metaRank": 124,
+      "metaRank": 125,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.517,
@@ -82565,7 +82667,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-e54fc86a2b",
-      "metaRank": 140,
+      "metaRank": 141,
       "name": "A road",
       "score": 0.541,
       "sourceIds": [
@@ -82639,7 +82741,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-e5a795d98a",
-      "metaRank": 196,
+      "metaRank": 197,
       "name": "Purist Road | 26.7 Legend Island",
       "score": 0.466,
       "sourceIds": [
@@ -82679,14 +82781,14 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-e5b78635d4",
-      "metaRank": 9,
+      "metaRank": 1,
       "name": "A Dirt Well-Balanced",
-      "score": 0.646,
+      "score": 0.676,
       "sourceIds": [
         "kleis"
       ],
       "surface": "dirt",
-      "tier": "meta",
+      "tier": "meta-plus",
       "tierSource": "meta-table",
       "tunerId": "rocklxd"
     },
@@ -82830,7 +82932,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-e61b50b7a9",
-      "metaRank": 118,
+      "metaRank": 119,
       "name": "Road Racing/ Streets",
       "score": 0.571,
       "sourceIds": [
@@ -82850,14 +82952,14 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-e620954043",
-      "metaRank": 5,
+      "metaRank": 3,
       "name": "Meta+ Sprint?",
-      "score": 0.646,
+      "score": 0.676,
       "sourceIds": [
         "kleis"
       ],
       "surface": "dirt",
-      "tier": "meta",
+      "tier": "meta-plus",
       "tierSource": "meta-table",
       "tunerId": "sr1-rain"
     },
@@ -83119,7 +83221,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-e70aecb084",
-      "metaRank": 127,
+      "metaRank": 128,
       "name": "A road BigBoi",
       "score": 0.541,
       "sourceIds": [
@@ -83311,7 +83413,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-e7af3d9261",
-      "metaRank": 157,
+      "metaRank": 158,
       "name": "Strong A Road B-Accel",
       "score": 0.541,
       "sourceIds": [
@@ -83567,7 +83669,7 @@
         "en": "Decent acceleration, average cornering; with a 265 rear tire the rear slides quite a bit.",
         "pt-br": "Aceleração razoável, curvas medianas; com pneu traseiro de 265 a traseira escapa bastante."
       },
-      "metaRank": 147,
+      "metaRank": 148,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.517,
@@ -84266,7 +84368,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-e9cbb720d0",
-      "metaRank": 189,
+      "metaRank": 190,
       "name": "Purist",
       "score": 0.466,
       "sourceIds": [
@@ -84306,7 +84408,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-e9fea05fa2",
-      "metaRank": 132,
+      "metaRank": 133,
       "name": "A road v8",
       "score": 0.541,
       "sourceIds": [
@@ -84514,7 +84616,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-ea9c4d359f",
-      "metaRank": 190,
+      "metaRank": 191,
       "name": "A road",
       "score": 0.466,
       "sourceIds": [
@@ -84623,7 +84725,7 @@
         "en": "Lots of mechanical grip and power; understeers in slow tarmac corners and brakes poorly.",
         "pt-br": "Muita aderência mecânica e muita potência; sai de frente nas curvas lentas de asfalto e freia mal."
       },
-      "metaRank": 3,
+      "metaRank": 4,
       "name": "A dirt AWD",
       "role": "power",
       "score": 0.648,
@@ -84708,7 +84810,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-eae4ea507d",
-      "metaRank": 22,
+      "metaRank": 21,
       "name": "S1 Dirt",
       "score": 0.55,
       "sourceIds": [
@@ -85298,7 +85400,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-ec4ee6abf3",
-      "metaRank": 134,
+      "metaRank": 135,
       "name": "stock look maxxing",
       "score": 0.541,
       "sourceIds": [
@@ -85328,7 +85430,7 @@
         }
       ],
       "metaNotes": "伊根 1:01.5 2倍泥地下压力倍率 泥地弯速快 和A级一样的操控配置 公路略慢 加速迅猛 泥地可以把公路段的劣势补回来 后置引擎过弯容易甩 难度较高",
-      "metaRank": 19,
+      "metaRank": 18,
       "name": "S1 dirt AWD",
       "role": "power",
       "score": 0.61,
@@ -85384,7 +85486,7 @@
         "en": "Comfortable in corners, strong acceleration and good on tarmac. Very easy to drive.",
         "pt-br": "Confortável nas curvas, acelera muito e vai bem no asfalto. Muito fácil de pilotar."
       },
-      "metaRank": 7,
+      "metaRank": 8,
       "name": "A dirt AWD",
       "role": "allround",
       "score": 0.713,
@@ -85537,7 +85639,7 @@
         "en": "Purist tune.",
         "pt-br": "Tune purista."
       },
-      "metaRank": 196,
+      "metaRank": 197,
       "name": "A road RWD",
       "role": "allround",
       "score": 0.488,
@@ -85721,7 +85823,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-ed8b392ffd",
-      "metaRank": 6,
+      "metaRank": 7,
       "name": "John Wick meets Nic Cages in Rally (V1.2)",
       "score": 0.58,
       "sourceIds": [
@@ -85974,7 +86076,7 @@
         "en": "Accelerates like a tortoise, cornering just about acceptable and understeers a little on exit.",
         "pt-br": "Acelera como tartaruga, curvas apenas aceitáveis e sai um pouco de frente na saída."
       },
-      "metaRank": 189,
+      "metaRank": 190,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.488,
@@ -86008,7 +86110,7 @@
         "en": "Average acceleration and handling, easy to control. MSR Mian's tune is a little looser, with a higher ceiling.",
         "pt-br": "Aceleração e curvas medianas, fácil de controlar. A tune de MSR Mian é um pouco mais solta, com teto mais alto."
       },
-      "metaRank": 167,
+      "metaRank": 168,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.545,
@@ -86473,7 +86575,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-ef28cc399b",
-      "metaRank": 21,
+      "metaRank": 20,
       "name": "S1 Dirt Machinery",
       "score": 0.616,
       "sourceIds": [
@@ -86501,7 +86603,7 @@
         "en": "Two versions, V8 DSC and 77 V12; both are very easy to control.",
         "pt-br": "Tem duas versões, V8 DSC e 77 V12; as duas são muito fáceis de controlar."
       },
-      "metaRank": 192,
+      "metaRank": 193,
       "name": "A road RWD",
       "role": "power",
       "score": 0.395,
@@ -86563,7 +86665,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-ef7a0b1948",
-      "metaRank": 8,
+      "metaRank": 7,
       "name": "Dirt META Sunflower 55.1",
       "score": 0.646,
       "sourceIds": [
@@ -86886,7 +86988,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-f08a04ebee",
-      "metaRank": 132,
+      "metaRank": 133,
       "name": "A Road AWD No Aero",
       "score": 0.541,
       "sourceIds": [
@@ -87014,7 +87116,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 156,
+      "metaRank": 157,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -87146,7 +87248,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-f128cc696d",
-      "metaRank": 149,
+      "metaRank": 150,
       "name": "Strong A Road | <1:00.8 Shirakawa",
       "score": 0.541,
       "sourceIds": [
@@ -87178,7 +87280,7 @@
         "en": "Good feel.",
         "pt-br": "Boa sensação."
       },
-      "metaRank": 200,
+      "metaRank": 201,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.488,
@@ -87240,7 +87342,7 @@
         "en": "Very strong acceleration throughout and reasonable cornering. Unstable suspension: modulate the throttle in corners. Somewhat tricky.",
         "pt-br": "Aceleração fortíssima em toda a faixa e curvas razoáveis. Suspensão instável: dose o acelerador nas curvas. Um pouco difícil."
       },
-      "metaRank": 25,
+      "metaRank": 24,
       "name": "S1 dirt AWD",
       "role": "power",
       "score": 0.61,
@@ -87275,7 +87377,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 139,
+      "metaRank": 140,
       "name": "A Road - Strong Allround (Grip)",
       "role": "allround",
       "score": 0.582,
@@ -88248,7 +88350,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-f40c6840ee",
-      "metaRank": 132,
+      "metaRank": 133,
       "name": "A Road Purist",
       "score": 0.541,
       "sourceIds": [
@@ -88773,7 +88875,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-f5c789522f",
-      "metaRank": 118,
+      "metaRank": 119,
       "name": "Yes officer, it's stock ( Purist Powerbuild )",
       "score": 0.571,
       "sourceIds": [
@@ -89090,7 +89192,7 @@
       "class": "A",
       "drivetrain": "FWD",
       "id": "nc-f6b2b63050",
-      "metaRank": 176,
+      "metaRank": 177,
       "name": "Purist | Ings kit",
       "score": 0.417,
       "sourceIds": [
@@ -89330,7 +89432,7 @@
       "class": "A",
       "drivetrain": "FWD",
       "id": "nc-f724d4e1bb",
-      "metaRank": 122,
+      "metaRank": 123,
       "name": "Road Racing - High Speed",
       "score": 0.541,
       "sourceIds": [
@@ -89756,7 +89858,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-f837c027f3",
-      "metaRank": 171,
+      "metaRank": 172,
       "name": "A Allround Beast",
       "score": 0.511,
       "sourceIds": [
@@ -90173,7 +90275,7 @@
         "en": "Strong low and mid-range acceleration and good grip. The only proper rally car in the meta.",
         "pt-br": "Acelera forte em baixa e média e tem boa aderência. O único carro de rally de verdade no meta."
       },
-      "metaRank": 10,
+      "metaRank": 9,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.648,
@@ -90472,7 +90574,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-fae5797f40",
-      "metaRank": 135,
+      "metaRank": 136,
       "name": "Kit stock engine",
       "score": 0.541,
       "sourceIds": [
@@ -90723,7 +90825,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 131,
+      "metaRank": 132,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.582,
@@ -90745,7 +90847,7 @@
       "class": "A",
       "drivetrain": "RWD",
       "id": "nc-fba5c006aa",
-      "metaRank": 154,
+      "metaRank": 155,
       "name": "Was nicht passt wird passend gemacht",
       "score": 0.541,
       "sourceIds": [
@@ -90833,7 +90935,7 @@
         "en": "Low drag, strong top end and high cornering speed.",
         "pt-br": "Pouco arrasto, bom fôlego no fim e curvas rápidas."
       },
-      "metaRank": 120,
+      "metaRank": 121,
       "name": "A road FWD",
       "role": "power",
       "score": 0.488,
@@ -91015,7 +91117,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-fcd393744f",
-      "metaRank": 200,
+      "metaRank": 201,
       "name": "A road w/forza aero",
       "score": 0.466,
       "sourceIds": [
@@ -91138,7 +91240,7 @@
         "en": "The rear swings out a lot: do not steer with much brake on.",
         "pt-br": "A traseira escapa muito: não esterce com muito freio."
       },
-      "metaRank": 155,
+      "metaRank": 156,
       "name": "A road AWD",
       "role": "allround",
       "score": 0.517,
@@ -91720,7 +91822,7 @@
       ],
       "class": "A",
       "id": "nc-ff07f89fab",
-      "metaRank": 144,
+      "metaRank": 145,
       "name": "A Allround",
       "score": 0.529,
       "sourceIds": [
@@ -91921,7 +92023,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-ffceb227bd",
-      "metaRank": 139,
+      "metaRank": 140,
       "name": "A Class Road demon...",
       "score": 0.541,
       "sourceIds": [
@@ -92307,7 +92409,7 @@
       "class": "S1",
       "createdAt": "2026-08-01",
       "id": "sc-103938667",
-      "metaRank": 3,
+      "metaRank": 2,
       "name": "S1 Dirt Meta v1.1 w/ Gear Boost",
       "score": 0.557,
       "shareCode": "103938667",
@@ -92385,7 +92487,7 @@
       ],
       "class": "A",
       "id": "sc-105069888",
-      "metaRank": 1,
+      "metaRank": 2,
       "name": "A Dirt Allround",
       "score": 0.598,
       "shareCode": "105069888",
@@ -93243,7 +93345,7 @@
       ],
       "class": "S1",
       "id": "sc-113356460",
-      "metaRank": 4,
+      "metaRank": 5,
       "name": "S1 dirt",
       "score": 0.676,
       "shareCode": "113356460",
@@ -93524,7 +93626,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 43,
+      "metaRank": 42,
       "name": "头顶戴帽子",
       "nameI18n": {
         "en": "Hat on the head",
@@ -93575,7 +93677,7 @@
       ],
       "class": "A",
       "id": "sc-115797236",
-      "metaRank": 173,
+      "metaRank": 174,
       "name": "A Allround",
       "score": 0.433,
       "shareCode": "115797236",
@@ -93643,7 +93745,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 126,
+      "metaRank": 127,
       "name": "A Allround",
       "role": "allround",
       "score": 0.57,
@@ -93720,7 +93822,7 @@
         "en": "Slight understeer on corner exit.",
         "pt-br": "Sai um pouco de frente na saída das curvas."
       },
-      "metaRank": 15,
+      "metaRank": 14,
       "name": "RV12 Dirt Full Aero Grip V1.4",
       "role": "handling",
       "score": 0.676,
@@ -93782,7 +93884,7 @@
       "class": "S1",
       "createdAt": "2026-06-05",
       "id": "sc-117749041",
-      "metaRank": 9,
+      "metaRank": 8,
       "name": "4.0 Dirt Full Aero Grip V1.2",
       "score": 0.646,
       "shareCode": "117749041",
@@ -93855,7 +93957,7 @@
         "en": "Brutal acceleration; good for online.",
         "pt-br": "Aceleração brutal; bom para online."
       },
-      "metaRank": 39,
+      "metaRank": 38,
       "name": "Dirt T0.5 v2.1",
       "role": "allround",
       "score": 0.463,
@@ -93960,7 +94062,7 @@
       ],
       "class": "A",
       "id": "sc-118238176",
-      "metaRank": 140,
+      "metaRank": 141,
       "name": "A Allround",
       "score": 0.529,
       "shareCode": "118238176",
@@ -94204,7 +94306,7 @@
       ],
       "class": "S1",
       "id": "sc-123200713",
-      "metaRank": 11,
+      "metaRank": 10,
       "name": "S1 Dirt Allround",
       "score": 0.538,
       "shareCode": "123200713",
@@ -94489,7 +94591,7 @@
       ],
       "class": "A",
       "id": "sc-127473360",
-      "metaRank": 127,
+      "metaRank": 128,
       "name": "A Allround",
       "score": 0.529,
       "shareCode": "127473360",
@@ -94645,15 +94747,15 @@
       ],
       "class": "S1",
       "id": "sc-128928248",
-      "metaRank": 7,
+      "metaRank": 4,
       "name": "S1 Dirt Allround",
-      "score": 0.634,
+      "score": 0.664,
       "shareCode": "128928248",
       "sourceIds": [
         "attax-johnson"
       ],
       "surface": "dirt",
-      "tier": "meta",
+      "tier": "meta-plus",
       "tierSource": "meta-table",
       "tunerId": "rocklxd"
     },
@@ -95769,7 +95871,7 @@
       "class": "A",
       "createdAt": "2026-12-08",
       "id": "sc-142644913",
-      "metaRank": 155,
+      "metaRank": 156,
       "name": "Road Allround Strong GT3",
       "score": 0.495,
       "shareCode": "142644913",
@@ -95993,7 +96095,7 @@
       "createdAt": "2026-06-06",
       "drivetrain": "AWD",
       "id": "sc-144254269",
-      "metaRank": 9,
+      "metaRank": 8,
       "name": "S1 Dirt AWD Strong",
       "score": 0.72,
       "shareCode": "144254269",
@@ -96015,7 +96117,7 @@
       "difficulty": "medium",
       "drivetrain": "AWD",
       "id": "sc-144545650",
-      "metaRank": 142,
+      "metaRank": 143,
       "name": "Ramming Meta",
       "recommended": true,
       "score": 0.575,
@@ -96233,26 +96335,23 @@
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "sc-148349802",
-      "metaNotes": "操控图世界纪录车 线上综合实力较差 FuzzyTexas81292——使用标题为Hokobu Trail的",
-      "metaNotesI18n": {
-        "en": "World-record car on handling tracks, but weak online overall. From FuzzyTexas81292: use the tune titled \"Hokobu Trail\".",
-        "pt-br": "Recordista nas pistas de curvas, mas fraco no online em geral. De FuzzyTexas81292: use a tune com \"Hokobu Trail\" no título."
-      },
-      "metaRank": 5,
+      "metaNotes": "操控图世界纪录车 线上综合实力较差",
+      "metaRank": 3,
       "name": "Dirt Meta 1.2",
       "role": "handling",
-      "score": 0.708,
+      "score": 0.743,
       "shareCode": "148349802",
       "sourceIds": [
         "fhstats"
       ],
       "surface": "dirt",
-      "tier": "meta",
+      "tier": "meta-plus",
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "lphanhan"
     },
     {
+      "brainAfk": "auto",
       "buildTags": [],
       "carId": "1994-mazda-mx-5-miata-forza-edition",
       "categories": [
@@ -96279,17 +96378,17 @@
         "en": "More balanced than the CLK.",
         "pt-br": "Mais equilibrado que o CLK."
       },
-      "metaRank": 7,
+      "metaRank": 4,
       "name": "Dirt Grip Meta 1.3",
       "role": "handling",
-      "score": 0.791,
+      "score": 0.826,
       "shareCode": "148537263",
       "sourceIds": [
         "fhstats",
         "kleis"
       ],
       "surface": "dirt",
-      "tier": "meta",
+      "tier": "meta-plus",
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "lphanhan"
@@ -96467,7 +96566,7 @@
       "class": "A",
       "createdAt": "2026-05-25",
       "id": "sc-149719472",
-      "metaRank": 7,
+      "metaRank": 8,
       "name": "8.4 Dirt Full Aero Meta+ V1.1",
       "score": 0.645,
       "shareCode": "149719472",
@@ -96622,7 +96721,7 @@
       "categories": [],
       "class": "A",
       "id": "sc-152731940",
-      "metaRank": 196,
+      "metaRank": 197,
       "name": "A Allround",
       "score": 0.454,
       "shareCode": "152731940",
@@ -96797,7 +96896,7 @@
       ],
       "class": "A",
       "id": "sc-153782900",
-      "metaRank": 125,
+      "metaRank": 126,
       "name": "A Allround",
       "score": 0.529,
       "shareCode": "153782900",
@@ -96892,7 +96991,7 @@
       ],
       "class": "A",
       "id": "sc-154660384",
-      "metaRank": 124,
+      "metaRank": 125,
       "name": "A Allround",
       "score": 0.463,
       "shareCode": "154660384",
@@ -96927,7 +97026,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 118,
+      "metaRank": 119,
       "name": "A Road Strong Allround V1.1 Shirakawa 0:59.8",
       "role": "allround",
       "score": 0.635,
@@ -97313,7 +97412,7 @@
         "en": "Good low and mid-range acceleration and decent handling, but the rear engine feels odd: takes getting used to.",
         "pt-br": "Boa aceleração em baixa e média e curvas razoáveis, mas o motor traseiro dá uma sensação estranha: precisa se acostumar."
       },
-      "metaRank": 13,
+      "metaRank": 12,
       "name": "Ine 01.5Clean/01.3 Dirt Meta",
       "role": "handling",
       "score": 0.62,
@@ -97550,7 +97649,7 @@
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "sc-162328536",
-      "metaRank": 49,
+      "metaRank": 48,
       "name": "Rally T1",
       "role": "handling",
       "score": 0.57,
@@ -97967,7 +98066,7 @@
         "en": "Brutal acceleration and great grip on rough surfaces.",
         "pt-br": "Aceleração brutal e muita aderência em piso ruim."
       },
-      "metaRank": 26,
+      "metaRank": 25,
       "name": "Dirt Sprint Meta Ine 01.8Clean/Sekibe 50.2Clean",
       "role": "power",
       "score": 0.538,
@@ -97989,7 +98088,7 @@
       ],
       "class": "A",
       "id": "sc-166710331",
-      "metaRank": 3,
+      "metaRank": 4,
       "name": "A Dirt Allround",
       "score": 0.568,
       "shareCode": "166710331",
@@ -98247,7 +98346,7 @@
       ],
       "class": "A",
       "id": "sc-169391841",
-      "metaRank": 118,
+      "metaRank": 119,
       "name": "A Allround",
       "score": 0.559,
       "shareCode": "169391841",
@@ -98677,7 +98776,7 @@
         "en": "Weak low-end acceleration, average mid-range and good top end (411 top speed); average handling. An out-of-this-world CVT: 400 km/h in 1st gear!",
         "pt-br": "Aceleração fraca em baixa, mediana na média e boa em alta (máxima de 411); dirigibilidade mediana. Um câmbio CVT de outro planeta: 400 km/h em 1ª marcha!"
       },
-      "metaRank": 186,
+      "metaRank": 187,
       "name": "A Speed",
       "role": "power",
       "score": 0.439,
@@ -98735,7 +98834,7 @@
         "en": "Decent handling and very strong acceleration; boat-like overall.",
         "pt-br": "Dirigibilidade razoável e aceleração muito forte; no geral, pesado como um barco."
       },
-      "metaRank": 2,
+      "metaRank": 3,
       "name": "A Dirt V1",
       "newerVersion": {
         "date": "2026-12-01",
@@ -98815,7 +98914,7 @@
       ],
       "class": "A",
       "id": "sc-174356769",
-      "metaRank": 141,
+      "metaRank": 142,
       "name": "A Allround",
       "score": 0.529,
       "shareCode": "174356769",
@@ -99088,7 +99187,7 @@
         "en": "Steering feels a bit heavy.",
         "pt-br": "Direção um pouco pesada."
       },
-      "metaRank": 44,
+      "metaRank": 43,
       "name": "RV8 Dirt Stock Look V1.1",
       "role": "allround",
       "score": 0.49,
@@ -99288,7 +99387,7 @@
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "sc-178646643",
-      "metaRank": 175,
+      "metaRank": 176,
       "name": "A Road 2.2G V1.1",
       "role": "handling",
       "score": 0.545,
@@ -99308,7 +99407,7 @@
       "categories": [],
       "class": "A",
       "id": "sc-178900628",
-      "metaRank": 198,
+      "metaRank": 199,
       "name": "A Allround",
       "score": 0.454,
       "shareCode": "178900628",
@@ -99689,7 +99788,7 @@
         "en": "Stable with race suspension, nimble with rally suspension.",
         "pt-br": "Estável com suspensão de corrida, ágil com suspensão de rali."
       },
-      "metaRank": 33,
+      "metaRank": 32,
       "name": "S1 Dirt Grip",
       "role": "allround",
       "score": 0.618,
@@ -100101,7 +100200,7 @@
       "class": "S1",
       "createdAt": "2026-05-25",
       "id": "sc-225991300",
-      "metaRank": 11,
+      "metaRank": 10,
       "name": "S1 Dirt Meta",
       "score": 0.555,
       "shareCode": "225991300",
@@ -100277,7 +100376,7 @@
         "en": "Very fast in corners with a great feel, and holds its own in acceleration.",
         "pt-br": "Muito rápido nas curvas, com ótima sensação, e não perde na aceleração."
       },
-      "metaRank": 21,
+      "metaRank": 20,
       "name": "EZ Dirt Allround META",
       "role": "allround",
       "score": 0.674,
@@ -100652,7 +100751,7 @@
         "en": "Good power, poor grip on rough surfaces; hard to get the hang of.",
         "pt-br": "Boa potência, pouca aderência em piso ruim; difícil de pegar a mão."
       },
-      "metaRank": 22,
+      "metaRank": 21,
       "name": "Ine 1:01.9 Dirt Meta 1.0 (CLK Mini)",
       "role": "allround",
       "score": 0.696,
@@ -100690,7 +100789,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 45,
+      "metaRank": 44,
       "name": "Dirt Stock Look Grip V1.2",
       "role": "handling",
       "score": 0.552,
@@ -100774,7 +100873,7 @@
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "sc-304401652",
-      "metaRank": 41,
+      "metaRank": 40,
       "name": "S1 Dirt Grip",
       "role": "allround",
       "score": 0.548,
@@ -101213,7 +101312,7 @@
         "en": "Strong on sprint tracks; very fast low and mid-range acceleration.",
         "pt-br": "Forte em provas de sprint; aceleração muito rápida em baixa e média."
       },
-      "metaRank": 28,
+      "metaRank": 27,
       "name": "S1 Dirt Grip",
       "role": "allround",
       "score": 0.646,
@@ -102722,7 +102821,7 @@
         "en": "Strong acceleration and mechanical grip, but understeers at speed.",
         "pt-br": "Acelera muito e tem aderência mecânica, mas sai de frente em alta."
       },
-      "metaRank": 8,
+      "metaRank": 7,
       "name": "Ine 01.1 Clean Still strong (Meta 1.0)",
       "role": "allround",
       "score": 0.794,
@@ -102797,7 +102896,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 42,
+      "metaRank": 41,
       "name": "5.0 Dirt Stock Look Grip V1.2",
       "role": "allround",
       "score": 0.552,
@@ -103865,7 +103964,7 @@
       "class": "A",
       "createdAt": "2026-06-08",
       "id": "sc-624947009",
-      "metaRank": 6,
+      "metaRank": 7,
       "name": "A Dirt 1.1 7 Gears",
       "score": 0.584,
       "shareCode": "624947009",
@@ -104315,7 +104414,7 @@
       "categories": [],
       "class": "A",
       "id": "sc-662644414",
-      "metaRank": 195,
+      "metaRank": 196,
       "name": "A Handling-Allround",
       "score": 0.454,
       "shareCode": "662644414",
@@ -104653,7 +104752,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 163,
+      "metaRank": 164,
       "name": "A Allround",
       "role": "allround",
       "score": 0.57,
@@ -104876,7 +104975,7 @@
       "categories": [],
       "class": "A",
       "id": "sc-724309698",
-      "metaRank": 200,
+      "metaRank": 201,
       "name": "A Allround",
       "score": 0.454,
       "shareCode": "724309698",
@@ -104896,7 +104995,7 @@
       ],
       "class": "A",
       "id": "sc-724579666",
-      "metaRank": 181,
+      "metaRank": 182,
       "name": "A road",
       "score": 0.511,
       "shareCode": "724579666",
@@ -105362,7 +105461,7 @@
         "en": "Feels the same as in FH5; a little down on power.",
         "pt-br": "A sensação é igual à do FH5; um pouco mais fraco de potência."
       },
-      "metaRank": 48,
+      "metaRank": 47,
       "name": "maybe t1+?",
       "role": "handling",
       "score": 0.434,
@@ -105749,7 +105848,7 @@
       "class": "A",
       "createdAt": "2026-05-26",
       "id": "sc-802663552",
-      "metaRank": 5,
+      "metaRank": 6,
       "name": "8.4 Dirt Full Aero Power Meta+ V1.1",
       "score": 0.645,
       "shareCode": "802663552",
@@ -105791,7 +105890,7 @@
       "difficulty": "medium",
       "drivetrain": "AWD",
       "id": "sc-804317851",
-      "metaRank": 46,
+      "metaRank": 45,
       "name": "S1 Dirt General",
       "role": "allround",
       "score": 0.524,
@@ -105900,7 +105999,7 @@
       "class": "S1",
       "createdAt": "2026-06-08",
       "id": "sc-807427629",
-      "metaRank": 10,
+      "metaRank": 9,
       "name": "S1 Dirt 1.1 Sunflower",
       "score": 0.584,
       "shareCode": "807427629",
@@ -106396,7 +106495,7 @@
       "class": "S1",
       "createdAt": "2026-08-11",
       "id": "sc-841979896",
-      "metaRank": 27,
+      "metaRank": 26,
       "name": "Dirt Allround META Sunflower 55.3 A/M",
       "score": 0.583,
       "shareCode": "841979896",
@@ -106643,7 +106742,7 @@
       ],
       "class": "S1",
       "id": "sc-869854729",
-      "metaRank": 20,
+      "metaRank": 19,
       "name": "S1 Dirt Handling-Allround",
       "score": 0.604,
       "shareCode": "869854729",
@@ -106866,7 +106965,7 @@
         "en": "Clean lap at Sunflower. Use race suspension; quick in a straight line; good for online.",
         "pt-br": "Volta limpa no Sunflower. Use a suspensão de corrida; acelera rápido nas retas; bom para online."
       },
-      "metaRank": 40,
+      "metaRank": 39,
       "name": "S1 Dirt 2.0",
       "role": "allround",
       "score": 0.55,
@@ -107863,7 +107962,7 @@
       "class": "A",
       "createdAt": "2026-05-10",
       "id": "sc-977810904",
-      "metaRank": 8,
+      "metaRank": 9,
       "name": "A Dirt Grip",
       "score": 0.643,
       "shareCode": "977810904",
@@ -108068,7 +108167,7 @@
       ],
       "class": "A",
       "id": "sc-993666147",
-      "metaRank": 6,
+      "metaRank": 7,
       "name": "A Dirt Allround",
       "score": 0.568,
       "shareCode": "993666147",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T15:29:18.514Z",
+  "generatedAt": "2026-12-25T06:04:40.432Z",
   "items": [
     {
       "buildTags": [],
@@ -45,55 +45,9 @@
       ],
       "class": "S1",
       "confidence": 0.8,
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-0373f96f27",
-      "lapRefs": [
-        {
-          "time": "55.1",
-          "track": "Sunflower"
-        },
-        {
-          "time": "51.590",
-          "track": "Hokubu"
-        }
-      ],
-      "metaNotes": "向日葵55.1 北部51.590干净圈 比CLK更均衡",
-      "metaNotesI18n": {
-        "en": "More balanced than the CLK.",
-        "pt-br": "Mais equilibrado que o CLK."
-      },
-      "metaRank": 7,
-      "name": "S1 dirt AWD",
-      "observations": [
-        {
-          "raw": {},
-          "row": 16,
-          "sourceId": "noa-miyako",
-          "tab": "s1-dirt"
-        }
-      ],
-      "role": "handling",
-      "score": 0.713,
-      "surface": "dirt",
-      "tier": "meta",
-      "tierSource": "meta-table",
-      "tires": "offroad",
-      "tunerId": "fuzzytexas81292"
-    },
-    {
-      "buildTags": [],
-      "carId": "1994-mazda-mx-5-miata-forza-edition",
-      "categories": [
-        "meta"
-      ],
-      "class": "S1",
-      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-0bf6be7b74",
-      "metaRank": 7,
+      "metaRank": 4,
       "name": "S1 Dirt Meta",
       "observations": [
         {
@@ -113,9 +67,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.646,
+      "score": 0.676,
       "surface": "dirt",
-      "tier": "meta",
+      "tier": "meta-plus",
       "tierSource": "meta-table",
       "tunerId": "kapienpl"
     },
@@ -579,7 +533,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-97901c8050",
-      "metaRank": 7,
+      "metaRank": 4,
       "name": "S1 Dirt",
       "observations": [
         {
@@ -599,9 +553,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.646,
+      "score": 0.676,
       "surface": "dirt",
-      "tier": "meta",
+      "tier": "meta-plus",
       "tierSource": "meta-table",
       "tunerId": "kcnaxii"
     },
@@ -651,6 +605,7 @@
       "tunerId": "k1z-gray"
     },
     {
+      "brainAfk": "auto",
       "buildTags": [],
       "carId": "1994-mazda-mx-5-miata-forza-edition",
       "categories": [
@@ -658,9 +613,26 @@
       ],
       "class": "S1",
       "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "nc-b3f3076adb",
-      "metaRank": 7,
+      "lapRefs": [
+        {
+          "time": "55.1",
+          "track": "Sunflower"
+        },
+        {
+          "time": "51.590",
+          "track": "Hokubu"
+        }
+      ],
+      "metaNotes": "向日葵55.1 北部51.590干净圈 比CLK更均衡",
+      "metaNotesI18n": {
+        "en": "More balanced than the CLK.",
+        "pt-br": "Mais equilibrado que o CLK."
+      },
+      "metaRank": 4,
       "name": "S1 Dirt Meta+++ | 更新版 ：超級無敵頂尖梯隊",
       "observations": [
         {
@@ -680,10 +652,12 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.646,
+      "role": "handling",
+      "score": 0.751,
       "surface": "dirt",
-      "tier": "meta",
+      "tier": "meta-plus",
       "tierSource": "meta-table",
+      "tires": "offroad",
       "tunerId": "sr1-rain"
     },
     {
@@ -1019,7 +993,7 @@
       "class": "S1",
       "confidence": 0.8,
       "id": "sc-128928248",
-      "metaRank": 7,
+      "metaRank": 4,
       "name": "S1 Dirt Allround",
       "observations": [
         {
@@ -1029,10 +1003,10 @@
           "tab": "horizon-6"
         }
       ],
-      "score": 0.634,
+      "score": 0.664,
       "shareCode": "128928248",
       "surface": "dirt",
-      "tier": "meta",
+      "tier": "meta-plus",
       "tierSource": "meta-table",
       "tunerId": "rocklxd"
     },
@@ -1091,6 +1065,7 @@
       "tunerId": "letzelu"
     },
     {
+      "brainAfk": "auto",
       "buildTags": [],
       "carId": "1994-mazda-mx-5-miata-forza-edition",
       "categories": [
@@ -1118,7 +1093,7 @@
         "en": "More balanced than the CLK.",
         "pt-br": "Mais equilibrado que o CLK."
       },
-      "metaRank": 7,
+      "metaRank": 4,
       "name": "Dirt Grip Meta 1.3",
       "observations": [
         {
@@ -1145,10 +1120,10 @@
         }
       ],
       "role": "handling",
-      "score": 0.791,
+      "score": 0.826,
       "shareCode": "148537263",
       "surface": "dirt",
-      "tier": "meta",
+      "tier": "meta-plus",
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "lphanhan"
