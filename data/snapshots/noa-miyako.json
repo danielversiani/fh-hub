@@ -12537,6 +12537,37 @@
       },
       {
         "car": {
+          "make": "Porsche",
+          "text": "1989 Porsche #65 Rothsport Racing 911 'Desert Flyer'"
+        },
+        "carClass": "S1",
+        "difficulty": "中等",
+        "drivetrain": "AWD",
+        "notes": "直线比ViperFE还快 过水注意控车 悬挂略不稳定 注意前轮转向角",
+        "rank": 4,
+        "raw": {
+          "制造商": "Porsche 保时捷",
+          "备注": "直线比ViperFE还快 过水注意控车 悬挂略不稳定 注意前轮转向角",
+          "定位": "全能",
+          "竞争力": "T0.5",
+          "调校师": "Noa Seako",
+          "车辆型号": "1989 Porsche #65 Rothsport Racing 911 'Desert Flyer'",
+          "轮胎": "越野胎",
+          "难度": "中等",
+          "驱动": "AWD"
+        },
+        "role": "全能",
+        "row": 11,
+        "surface": "cross-country",
+        "tab": "s1-cross-country",
+        "tier": "T0.5",
+        "tires": "越野胎",
+        "tuners": [
+          "Noa Seako"
+        ]
+      },
+      {
+        "car": {
           "make": "Ford",
           "text": "2017 #25 'Brocky' Ultra4 Bronco RTR"
         },
@@ -12544,7 +12575,7 @@
         "difficulty": "简单",
         "drivetrain": "AWD",
         "notes": "敏感肌 落地都挺稳的",
-        "rank": 4,
+        "rank": 5,
         "raw": {
           "制造商": "Ford 福特",
           "备注": "敏感肌 落地都挺稳的",
@@ -12557,7 +12588,7 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 11,
+        "row": 13,
         "surface": "cross-country",
         "tab": "s1-cross-country",
         "tier": "T0.5",
@@ -12575,12 +12606,12 @@
         "difficulty": "困难",
         "drivetrain": "AWD",
         "notes": "超级冲冲火箭车 抓地力很强 悬挂有点颠",
-        "rank": 5,
+        "rank": 6,
         "raw": {
           "制造商": "Dodge 道奇",
           "备注": "超级冲冲火箭车 抓地力很强 悬挂有点颠",
           "定位": "动力",
-          "竞争力": "T1",
+          "竞争力": "T0.5",
           "调校师": "lphanhan",
           "车辆型号": "1968 Dodge Dart HEMI Super Stock",
           "轮胎": "越野胎",
@@ -12588,10 +12619,10 @@
           "驱动": "AWD"
         },
         "role": "动力",
-        "row": 14,
+        "row": 15,
         "surface": "cross-country",
         "tab": "s1-cross-country",
-        "tier": "T1",
+        "tier": "T0.5",
         "tires": "越野胎",
         "tuners": [
           "lphanhan"
@@ -12606,7 +12637,7 @@
         "difficulty": "中等",
         "drivetrain": "AWD",
         "notes": "前中段加速很强 注意控油",
-        "rank": 6,
+        "rank": 7,
         "raw": {
           "制造商": "Jeep 吉普",
           "备注": "前中段加速很强 注意控油",
@@ -12619,7 +12650,7 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 16,
+        "row": 18,
         "surface": "cross-country",
         "tab": "s1-cross-country",
         "tier": "T1",
@@ -12637,7 +12668,7 @@
         "carClass": "S1",
         "difficulty": "简单",
         "drivetrain": "AWD",
-        "rank": 7,
+        "rank": 8,
         "raw": {
           "制造商": "Ford 福特",
           "备注": "",
@@ -12650,7 +12681,7 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 18,
+        "row": 20,
         "surface": "cross-country",
         "tab": "s1-cross-country",
         "tier": "T1",
@@ -12667,7 +12698,7 @@
         "carClass": "S1",
         "difficulty": "简单",
         "drivetrain": "AWD",
-        "rank": 8,
+        "rank": 9,
         "raw": {
           "制造商": "Subaru 斯巴鲁",
           "备注": "",
@@ -12680,7 +12711,7 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 20,
+        "row": 22,
         "surface": "cross-country",
         "tab": "s1-cross-country",
         "tier": "T1",
@@ -12698,7 +12729,7 @@
         "difficulty": "稍微困难",
         "drivetrain": "AWD",
         "notes": "过水稍差一些 加速、烂路抓地力viper之下第一车",
-        "rank": 9,
+        "rank": 10,
         "raw": {
           "制造商": "Alfa Romeo 阿尔法罗密欧",
           "备注": "过水稍差一些 加速、烂路抓地力viper之下第一车",
@@ -12711,7 +12742,7 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 22,
+        "row": 24,
         "surface": "cross-country",
         "tab": "s1-cross-country",
         "tier": "T1",
@@ -12729,7 +12760,7 @@
         "difficulty": "困难",
         "drivetrain": "AWD",
         "notes": "比33S加速更快 但抓地力稍差 过水依然很差",
-        "rank": 10,
+        "rank": 11,
         "raw": {
           "制造商": "Alfa Romeo 阿尔法罗密欧",
           "备注": "比33S加速更快 但抓地力稍差 过水依然很差",
@@ -12742,7 +12773,7 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 24,
+        "row": 26,
         "surface": "cross-country",
         "tab": "s1-cross-country",
         "tier": "T1",
@@ -12760,7 +12791,7 @@
         "difficulty": "中等",
         "drivetrain": "AWD",
         "notes": "伊豆2:08.0",
-        "rank": 11,
+        "rank": 12,
         "raw": {
           "制造商": "Dodge 道奇",
           "备注": "伊豆2:08.0",
@@ -12773,7 +12804,7 @@
           "驱动": "AWD"
         },
         "role": "动力",
-        "row": 27,
+        "row": 29,
         "surface": "cross-country",
         "tab": "s1-cross-country",
         "tier": "T2",
@@ -12790,7 +12821,7 @@
         "carClass": "S1",
         "difficulty": "中等",
         "drivetrain": "AWD",
-        "rank": 12,
+        "rank": 13,
         "raw": {
           "制造商": "Ford 福特",
           "备注": "",
@@ -12803,7 +12834,7 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 29,
+        "row": 31,
         "surface": "cross-country",
         "tab": "s1-cross-country",
         "tier": "T2",
@@ -12821,7 +12852,7 @@
         "difficulty": "简单",
         "drivetrain": "AWD",
         "notes": "前段极快 弯速快 线上操控图稳一点还是能打赢别的车的",
-        "rank": 13,
+        "rank": 14,
         "raw": {
           "制造商": "Volkswagen 大众",
           "备注": "前段极快 弯速快 线上操控图稳一点还是能打赢别的车的",
@@ -12834,7 +12865,7 @@
           "驱动": "AWD"
         },
         "role": "操控",
-        "row": 32,
+        "row": 34,
         "surface": "cross-country",
         "tab": "s1-cross-country",
         "tier": "T3",
@@ -12852,7 +12883,7 @@
         "difficulty": "中等",
         "drivetrain": "AWD",
         "notes": "纯玩具车 没什么强度",
-        "rank": 14,
+        "rank": 15,
         "raw": {
           "制造商": "Ford 福特",
           "备注": "纯玩具车 没什么强度",
@@ -12865,7 +12896,7 @@
           "驱动": "AWD"
         },
         "role": "动力",
-        "row": 34,
+        "row": 36,
         "surface": "cross-country",
         "tab": "s1-cross-country",
         "tier": "T3",
@@ -12882,7 +12913,7 @@
         "carClass": "S1",
         "difficulty": "稍微困难",
         "drivetrain": "AWD",
-        "rank": 15,
+        "rank": 16,
         "raw": {
           "制造商": "Mitsubishi 三菱",
           "备注": "",
@@ -12890,36 +12921,6 @@
           "竞争力": "T3",
           "调校师": "Noa Miyako",
           "车辆型号": "1988 Mitsubishi Starion ESI-R",
-          "轮胎": "越野胎",
-          "难度": "稍微困难",
-          "驱动": "AWD"
-        },
-        "role": "动力",
-        "row": 36,
-        "surface": "cross-country",
-        "tab": "s1-cross-country",
-        "tier": "T3",
-        "tires": "越野胎",
-        "tuners": [
-          "Noa Miyako"
-        ]
-      },
-      {
-        "car": {
-          "make": "Dodge",
-          "text": "2023 Dodge Challenger SRT Demon 170"
-        },
-        "carClass": "S1",
-        "difficulty": "稍微困难",
-        "drivetrain": "AWD",
-        "rank": 16,
-        "raw": {
-          "制造商": "Dodge 道奇",
-          "备注": "",
-          "定位": "动力",
-          "竞争力": "T3",
-          "调校师": "Noa Miyako",
-          "车辆型号": "2023 Dodge Challenger SRT Demon 170",
           "轮胎": "越野胎",
           "难度": "稍微困难",
           "驱动": "AWD"
@@ -12936,26 +12937,33 @@
       },
       {
         "car": {
-          "text": ""
+          "make": "Dodge",
+          "text": "2023 Dodge Challenger SRT Demon 170"
         },
         "carClass": "S1",
+        "difficulty": "稍微困难",
+        "drivetrain": "AWD",
         "rank": 17,
         "raw": {
-          "制造商": "",
+          "制造商": "Dodge 道奇",
           "备注": "",
-          "定位": "",
-          "竞争力": "未知",
-          "调校师": "",
-          "车辆型号": "",
-          "轮胎": "",
-          "难度": "",
-          "驱动": ""
+          "定位": "动力",
+          "竞争力": "T3",
+          "调校师": "Noa Miyako",
+          "车辆型号": "2023 Dodge Challenger SRT Demon 170",
+          "轮胎": "越野胎",
+          "难度": "稍微困难",
+          "驱动": "AWD"
         },
-        "row": 41,
+        "role": "动力",
+        "row": 40,
         "surface": "cross-country",
         "tab": "s1-cross-country",
-        "tier": "未知",
-        "tuners": []
+        "tier": "T3",
+        "tires": "越野胎",
+        "tuners": [
+          "Noa Miyako"
+        ]
       },
       {
         "car": {
@@ -13021,6 +13029,29 @@
           "驱动": ""
         },
         "row": 47,
+        "surface": "cross-country",
+        "tab": "s1-cross-country",
+        "tier": "未知",
+        "tuners": []
+      },
+      {
+        "car": {
+          "text": ""
+        },
+        "carClass": "S1",
+        "rank": 21,
+        "raw": {
+          "制造商": "",
+          "备注": "",
+          "定位": "",
+          "竞争力": "未知",
+          "调校师": "",
+          "车辆型号": "",
+          "轮胎": "",
+          "难度": "",
+          "驱动": ""
+        },
+        "row": 49,
         "surface": "cross-country",
         "tab": "s1-cross-country",
         "tier": "未知",
@@ -35253,17 +35284,17 @@
     "metaUpdates": [
       {
         "car": {
-          "make": "Renault",
-          "text": "1968 Renault 4L Export"
+          "make": "Porsche",
+          "text": "1989 Porsche #65 Rothsport Racing 911 'Desert Flyer'"
         },
-        "carClass": "B",
+        "carClass": "S1",
         "kind": "new-car",
         "row": 3,
-        "surface": "road",
+        "surface": "cross-country",
         "tab": "new-cars",
-        "tier": "T2",
+        "tier": "T0.5",
         "tuners": [
-          "Noa Miyako"
+          "Noa Seako"
         ]
       },
       {
@@ -35298,17 +35329,17 @@
       },
       {
         "car": {
-          "make": "Toyota",
-          "text": "2025 Toyota 4Runner TRD Pro"
+          "make": "Renault",
+          "text": "1968 Renault 4L Export"
         },
         "carClass": "B",
         "kind": "new-car",
         "row": 9,
-        "surface": "cross-country",
+        "surface": "road",
         "tab": "new-cars",
-        "tier": "T0.5",
+        "tier": "T2",
         "tuners": [
-          "CaiGou YYY"
+          "Noa Miyako"
         ]
       },
       {
@@ -35331,9 +35362,24 @@
           "make": "Toyota",
           "text": "2025 Toyota 4Runner TRD Pro"
         },
-        "carClass": "A",
+        "carClass": "B",
         "kind": "new-car",
         "row": 13,
+        "surface": "cross-country",
+        "tab": "new-cars",
+        "tier": "T0.5",
+        "tuners": [
+          "CaiGou YYY"
+        ]
+      },
+      {
+        "car": {
+          "make": "Toyota",
+          "text": "2025 Toyota 4Runner TRD Pro"
+        },
+        "carClass": "A",
+        "kind": "new-car",
+        "row": 15,
         "surface": "cross-country",
         "tab": "new-cars",
         "tier": "T1",
@@ -35348,7 +35394,7 @@
         },
         "carClass": "B",
         "kind": "new-car",
-        "row": 15,
+        "row": 17,
         "surface": "road",
         "tab": "new-cars",
         "tier": "T2",
@@ -35363,7 +35409,7 @@
         },
         "carClass": "C",
         "kind": "new-car",
-        "row": 17,
+        "row": 19,
         "surface": "road",
         "tab": "new-cars",
         "tier": "T2",
@@ -35378,7 +35424,7 @@
         },
         "carClass": "S1",
         "kind": "new-car",
-        "row": 19,
+        "row": 21,
         "surface": "road",
         "tab": "new-cars",
         "tier": "T1",
@@ -35393,7 +35439,7 @@
         },
         "carClass": "S1",
         "kind": "new-car",
-        "row": 21,
+        "row": 23,
         "surface": "dirt",
         "tab": "new-cars",
         "tier": "T0.5",
@@ -35408,7 +35454,7 @@
         },
         "carClass": "A",
         "kind": "new-car",
-        "row": 23,
+        "row": 25,
         "surface": "dirt",
         "tab": "new-cars",
         "tier": "T1",
@@ -35423,7 +35469,7 @@
         },
         "carClass": "A",
         "kind": "new-car",
-        "row": 25,
+        "row": 27,
         "surface": "road",
         "tab": "new-cars",
         "tier": "T1",
@@ -35440,7 +35486,7 @@
         },
         "carClass": "S1",
         "kind": "new-car",
-        "row": 27,
+        "row": 29,
         "surface": "road",
         "tab": "new-cars",
         "tier": "T2",
@@ -35456,7 +35502,7 @@
         },
         "carClass": "B",
         "kind": "new-car",
-        "row": 29,
+        "row": 31,
         "surface": "dirt",
         "tab": "new-cars",
         "tier": "T1",
@@ -35471,25 +35517,10 @@
         },
         "carClass": "A",
         "kind": "new-car",
-        "row": 31,
+        "row": 33,
         "surface": "dirt",
         "tab": "new-cars",
         "tier": "T0.5",
-        "tuners": [
-          "CaiGou YYY"
-        ]
-      },
-      {
-        "car": {
-          "make": "Ford",
-          "text": "2011 Ford F-150 SVT Raptor"
-        },
-        "carClass": "B",
-        "kind": "new-car",
-        "row": 33,
-        "surface": "cross-country",
-        "tab": "new-cars",
-        "tier": "Meta",
         "tuners": [
           "CaiGou YYY"
         ]
@@ -35519,6 +35550,21 @@
         "row": 37,
         "surface": "cross-country",
         "tab": "new-cars",
+        "tier": "Meta",
+        "tuners": [
+          "CaiGou YYY"
+        ]
+      },
+      {
+        "car": {
+          "make": "Ford",
+          "text": "2011 Ford F-150 SVT Raptor"
+        },
+        "carClass": "B",
+        "kind": "new-car",
+        "row": 39,
+        "surface": "cross-country",
+        "tab": "new-cars",
         "tier": "Meta+",
         "tuners": [
           "CaiGou YYY",
@@ -35532,7 +35578,7 @@
         },
         "carClass": "A",
         "kind": "new-car",
-        "row": 39,
+        "row": 41,
         "surface": "road",
         "tab": "new-cars",
         "tier": "T1.5",
@@ -35547,7 +35593,7 @@
         },
         "carClass": "S2",
         "kind": "new-car",
-        "row": 41,
+        "row": 43,
         "surface": "road",
         "tab": "new-cars",
         "tier": "Meta+",
@@ -35562,7 +35608,7 @@
         },
         "carClass": "S1",
         "kind": "new-car",
-        "row": 43,
+        "row": 45,
         "surface": "road",
         "tab": "new-cars",
         "tier": "Meta",
@@ -35577,7 +35623,7 @@
         },
         "carClass": "S1",
         "kind": "new-car",
-        "row": 45,
+        "row": 47,
         "surface": "dirt",
         "tab": "new-cars",
         "tier": "T0.5",
@@ -50560,23 +50606,23 @@
             },
             {
               "car": {
-                "make": "Renault",
-                "text": "1968 Renault 4L Export"
+                "make": "Porsche",
+                "text": "1989 Porsche #65 Rothsport Racing 911 'Desert Flyer'"
               },
               "cells": [
-                "Renault",
-                "1968 Renault 4L Export",
-                "B 600",
-                "公路街头",
-                "T2",
-                "FWD",
-                "非常困难",
-                "拉力胎",
-                "动力",
-                "Noa Miyako",
+                "Porsche",
+                "1989 Porsche #65 Rothsport Racing 911 'Desert Flyer'",
+                "S1 800",
+                "越野",
+                "T0.5",
+                "AWD",
+                "中等",
+                "越野胎",
+                "全能",
+                "Noa Seako",
                 "",
-                "白川1:06.4",
-                "季节赛历史/ 1600分奖励"
+                "直线比ViperFE还快 过水注意控车 悬挂略不稳定",
+                "季节赛奖励"
               ],
               "row": 3
             },
@@ -50626,6 +50672,28 @@
             },
             {
               "car": {
+                "make": "Renault",
+                "text": "1968 Renault 4L Export"
+              },
+              "cells": [
+                "Renault",
+                "1968 Renault 4L Export",
+                "B 600",
+                "公路街头",
+                "T2",
+                "FWD",
+                "非常困难",
+                "拉力胎",
+                "动力",
+                "Noa Miyako",
+                "",
+                "白川1:06.4",
+                "季节赛历史/ 1600分奖励"
+              ],
+              "row": 9
+            },
+            {
+              "car": {
                 "make": "Toyota",
                 "text": "2025 Toyota 4Runner TRD Pro"
               },
@@ -50644,7 +50712,7 @@
                 "高城 2:37.0 瑠璃光寺 2:05.5 标题为Grip的调校 加速一般 弯速极快 后段不错悬挂常态稳定 陷地情况基本没有 非常好开的越野胎版本 过弯快 后段也不落下风 同时稳定性不错",
                 "季节赛奖励"
               ],
-              "row": 9
+              "row": 11
             },
             {
               "car": {
@@ -50666,7 +50734,7 @@
                 "高城 2:36.7 瑠璃光寺 2:06.3 加速一般 弯速不错 后段不错 悬挂常态稳定 但是大飞坡落地可能陷地 牺牲了一定推重比减少轮毂尺寸 这使其陷地概率大大减少 整体比较好控",
                 "季节赛奖励"
               ],
-              "row": 11
+              "row": 13
             },
             {
               "car": {
@@ -50688,7 +50756,7 @@
                 "高城 2:27.0 瑠璃光寺 2:00.0 加速还行 弯速非常快 悬挂常态稳定 但是大飞坡落地可能陷地 牺牲了一定推重比减少轮毂尺寸 这使其陷地概率大大减少 整体比较好控",
                 "季节赛奖励"
               ],
-              "row": 13
+              "row": 15
             },
             {
               "car": {
@@ -50710,7 +50778,7 @@
                 "白川1:07.0",
                 "季节赛奖励"
               ],
-              "row": 15
+              "row": 17
             },
             {
               "car": {
@@ -50732,7 +50800,7 @@
                 "均衡好开",
                 "季节赛奖励"
               ],
-              "row": 17
+              "row": 19
             },
             {
               "car": {
@@ -50754,7 +50822,7 @@
                 "白川54.8 加速非常快 弯速还行 后轮转向导致车辆动态奇怪 刹车容易后轮锁死 有一定难度",
                 "通行证奖励"
               ],
-              "row": 19
+              "row": 21
             },
             {
               "car": {
@@ -50776,7 +50844,7 @@
                 "伊根 1:01.3 加速和弯速都很优秀 泥地上淡化了后轮转向带来的动态问题 控车难度会更简单一点",
                 "通行证奖励"
               ],
-              "row": 21
+              "row": 23
             },
             {
               "car": {
@@ -50798,7 +50866,7 @@
                 "伊根 1:05.7 全段加速比较一般 弯速很快",
                 "通行证奖励"
               ],
-              "row": 23
+              "row": 25
             },
             {
               "car": {
@@ -50819,46 +50887,6 @@
                 "MSR Sola",
                 "白川59.9 加速一般 操控还行 后轮转向手感需要适应",
                 "通行证奖励"
-              ],
-              "row": 25
-            },
-            {
-              "cells": [
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "LetzeLU",
-                "",
-                "",
-                ""
-              ],
-              "row": 26
-            },
-            {
-              "car": {
-                "make": "Mazda",
-                "text": "1993 Mazda TRMNL Racing RX-7"
-              },
-              "cells": [
-                "Mazda",
-                "1993 Mazda TRMNL Racing RX-7",
-                "S1 800",
-                "公路街头",
-                "T2",
-                "AWD",
-                "简单",
-                "拉力胎",
-                "全能",
-                "K1Z Bard",
-                "",
-                "",
-                "季节赛奖励"
               ],
               "row": 27
             },
@@ -50882,6 +50910,46 @@
             },
             {
               "car": {
+                "make": "Mazda",
+                "text": "1993 Mazda TRMNL Racing RX-7"
+              },
+              "cells": [
+                "Mazda",
+                "1993 Mazda TRMNL Racing RX-7",
+                "S1 800",
+                "公路街头",
+                "T2",
+                "AWD",
+                "简单",
+                "拉力胎",
+                "全能",
+                "K1Z Bard",
+                "",
+                "",
+                "季节赛奖励"
+              ],
+              "row": 29
+            },
+            {
+              "cells": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "LetzeLU",
+                "",
+                "",
+                ""
+              ],
+              "row": 30
+            },
+            {
+              "car": {
                 "make": "Ford",
                 "text": "2011 Ford F-150 SVT Raptor"
               },
@@ -50900,7 +50968,7 @@
                 "伊根 1:10.8 加速比较一般 泥地弯速极快 抓地非常好 公路段较差 在泥地多的拉力图会有极强的表现",
                 "季节赛奖励"
               ],
-              "row": 29
+              "row": 31
             },
             {
               "car": {
@@ -50922,7 +50990,7 @@
                 "伊根 1:05.0 前中段加速极快 没有后段 泥地弯速极快且刹车效率高 公路段偏船",
                 "季节赛奖励"
               ],
-              "row": 31
+              "row": 33
             },
             {
               "car": {
@@ -50944,7 +51012,7 @@
                 "高城 2:36.0 瑠璃光寺 2:05.3 标题为General 的版本 原厂胎机抓非常不错 弯速快 同时加速后段也不落下风 减重原厂胎版本 更加均衡好开一点",
                 "季节赛奖励"
               ],
-              "row": 33
+              "row": 35
             },
             {
               "car": {
@@ -50966,7 +51034,7 @@
                 "高城 2:36.4 瑠璃光寺 2:05.5 越野胎版本 机抓非常不错 弯速快 同时加速后段也还可以但是自重较大 低速弯反应比较迟钝 即便如此低速弯速表现仍然非常强大",
                 "季节赛奖励"
               ],
-              "row": 35
+              "row": 37
             },
             {
               "car": {
@@ -50988,7 +51056,7 @@
                 "高城 2:34.8 瑠璃光寺 2:05.2 原厂胎机抓非常不错 弯速快 同时加速后段也不落下风 但是自重较大 低速弯反应比较迟钝 整体很好开的原厂胎",
                 "季节赛奖励"
               ],
-              "row": 37
+              "row": 39
             },
             {
               "cells": [
@@ -51006,7 +51074,7 @@
                 "",
                 ""
               ],
-              "row": 38
+              "row": 40
             },
             {
               "car": {
@@ -51028,7 +51096,7 @@
                 "白川1:00.7",
                 "通行证奖励"
               ],
-              "row": 39
+              "row": 41
             },
             {
               "car": {
@@ -51050,7 +51118,7 @@
                 "白川46.4 白川世界纪录",
                 "季节赛奖励"
               ],
-              "row": 41
+              "row": 43
             },
             {
               "car": {
@@ -51072,7 +51140,7 @@
                 "白川 53.4",
                 "季节赛奖励"
               ],
-              "row": 43
+              "row": 45
             },
             {
               "car": {
@@ -51094,7 +51162,7 @@
                 "伊根 1:01.4 前段加速快 弯速极快 没后段 手感比较非常规 上手有一点难度 非常适合在小圈图拿出来整活 同时具有一定竞争力",
                 "季节赛奖励"
               ],
-              "row": 45
+              "row": 47
             }
           ],
           "tunerColumns": [
@@ -51149,7 +51217,7 @@
                 "全能",
                 "MSR Hokaze",
                 "",
-                "调校更新 白川 1:00.4 加速很快",
+                "S8赛季加强 白川 1:00.4 加速很快",
                 "车展",
                 "26.12.25"
               ],
@@ -62713,6 +62781,26 @@
             },
             {
               "car": {
+                "make": "Porsche",
+                "text": "1989 Porsche #65 Rothsport Racing 911 'Desert Flyer'"
+              },
+              "cells": [
+                "T0.5",
+                "Porsche",
+                "1989 Porsche #65 Rothsport Racing 911 'Desert Flyer'",
+                "AWD",
+                "中等",
+                "越野胎",
+                "全能",
+                "Noa Seako",
+                "",
+                "直线比ViperFE还快 过水注意控车 悬挂略不稳定 注意前轮转向角",
+                "季节赛奖励"
+              ],
+              "row": 11
+            },
+            {
+              "car": {
                 "make": "Ford",
                 "text": "2017 #25 'Brocky' Ultra4 Bronco RTR"
               },
@@ -62729,7 +62817,7 @@
                 "敏感肌 落地都挺稳的",
                 "车展"
               ],
-              "row": 11
+              "row": 13
             },
             {
               "car": {
@@ -62737,7 +62825,7 @@
                 "text": "1968 Dodge Dart HEMI Super Stock"
               },
               "cells": [
-                "T1",
+                "T0.5",
                 "Dodge",
                 "1968 Dodge Dart HEMI Super Stock",
                 "AWD",
@@ -62749,7 +62837,7 @@
                 "超级冲冲火箭车 抓地力很强 悬挂有点颠",
                 "抽奖"
               ],
-              "row": 14
+              "row": 15
             },
             {
               "car": {
@@ -62769,7 +62857,7 @@
                 "前中段加速很强 注意控油",
                 "车展"
               ],
-              "row": 16
+              "row": 18
             },
             {
               "cells": [
@@ -62785,7 +62873,7 @@
                 "",
                 ""
               ],
-              "row": 17
+              "row": 19
             },
             {
               "car": {
@@ -62805,7 +62893,7 @@
                 "",
                 "抽奖"
               ],
-              "row": 18
+              "row": 20
             },
             {
               "car": {
@@ -62825,7 +62913,7 @@
                 "",
                 "改装车辆"
               ],
-              "row": 20
+              "row": 22
             },
             {
               "car": {
@@ -62845,7 +62933,7 @@
                 "过水稍差一些 加速、烂路抓地力viper之下第一车",
                 "车展"
               ],
-              "row": 22
+              "row": 24
             },
             {
               "car": {
@@ -62865,7 +62953,7 @@
                 "比33S加速更快 但抓地力稍差 过水依然很差",
                 ""
               ],
-              "row": 24
+              "row": 26
             },
             {
               "car": {
@@ -62885,7 +62973,7 @@
                 "伊豆2:08.0",
                 "车展"
               ],
-              "row": 27
+              "row": 29
             },
             {
               "car": {
@@ -62905,7 +62993,7 @@
                 "",
                 "季节赛奖励"
               ],
-              "row": 29
+              "row": 31
             },
             {
               "car": {
@@ -62925,7 +63013,7 @@
                 "前段极快 弯速快 线上操控图稳一点还是能打赢别的车的",
                 "通行证奖励"
               ],
-              "row": 32
+              "row": 34
             },
             {
               "car": {
@@ -62945,7 +63033,7 @@
                 "纯玩具车 没什么强度",
                 "欢迎车包"
               ],
-              "row": 34
+              "row": 36
             },
             {
               "car": {
@@ -62965,7 +63053,7 @@
                 "",
                 "季节赛奖励"
               ],
-              "row": 36
+              "row": 38
             },
             {
               "car": {
@@ -62985,23 +63073,7 @@
                 "",
                 "通行证奖励"
               ],
-              "row": 38
-            },
-            {
-              "cells": [
-                "未知",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                ""
-              ],
-              "row": 41
+              "row": 40
             },
             {
               "cells": [
@@ -63050,6 +63122,22 @@
                 ""
               ],
               "row": 47
+            },
+            {
+              "cells": [
+                "未知",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "row": 49
             }
           ],
           "tunerColumns": [
@@ -79689,7 +79777,7 @@
       "42 cars marked 未知 (not rated yet)"
     ]
   },
-  "records": 1508,
+  "records": 1510,
   "schemaVersion": 1,
   "sourceId": "noa-miyako"
 }
