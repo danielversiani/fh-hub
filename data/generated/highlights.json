@@ -1,6 +1,45 @@
 {
-  "generatedAt": "2026-12-25T06:04:40.432Z",
+  "generatedAt": "2026-12-25T13:51:35.078Z",
   "items": [
+    {
+      "carId": "2005-ford-gt",
+      "class": "A",
+      "date": "2026-12-25",
+      "id": "changelog--noa-miyako|2005-ford-gt|A|cross-country--2026-12-25T13:51:35.078Z",
+      "kind": "tier-down",
+      "magnitude": 13,
+      "previousTier": "meta-plus",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country",
+      "tier": "t0.5",
+      "tunerIds": []
+    },
+    {
+      "carId": "1968-dodge-dart-hemi-super-stock",
+      "class": "S1",
+      "date": "2026-12-25",
+      "id": "changelog--noa-miyako|1968-dodge-dart-hemi-super-stock|S1|cross-country--2026-12-25T13:51:35.078Z",
+      "kind": "tier-down",
+      "magnitude": 12,
+      "previousTier": "meta",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country",
+      "tier": "t1",
+      "tunerIds": []
+    },
+    {
+      "carId": "1968-alfa-romeo-autodelta-tipo-33-2-daytona",
+      "class": "S1",
+      "date": "2026-12-25",
+      "id": "changelog--noa-miyako|1968-alfa-romeo-autodelta-tipo-33-2-daytona|S1|cross-country--2026-12-25T13:51:35.078Z",
+      "kind": "tier-down",
+      "magnitude": 10,
+      "previousTier": "meta-plus",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country",
+      "tier": "meta",
+      "tunerIds": []
+    },
     {
       "carId": "1991-honda-beat",
       "class": "A",
@@ -38,6 +77,32 @@
       "sourceId": "noa-miyako",
       "surface": "dirt",
       "tier": "meta-plus",
+      "tunerIds": []
+    },
+    {
+      "carId": "2017-ford-25-brocky-ultra4-bronco-rtr",
+      "class": "S1",
+      "date": "2026-12-25",
+      "id": "changelog--noa-miyako|2017-ford-25-brocky-ultra4-bronco-rtr|S1|cross-country--2026-12-25T13:51:35.078Z",
+      "kind": "tier-up",
+      "magnitude": 8,
+      "previousTier": "t1",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country",
+      "tier": "t0.5",
+      "tunerIds": []
+    },
+    {
+      "carId": "2025-porsche-macan-gts",
+      "class": "S1",
+      "date": "2026-12-25",
+      "id": "changelog--noa-miyako|2025-porsche-macan-gts|S1|cross-country--2026-12-25T13:51:35.078Z",
+      "kind": "tier-up",
+      "magnitude": 8,
+      "previousTier": "t1",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country",
+      "tier": "t0.5",
       "tunerIds": []
     },
     {
@@ -279,6 +344,32 @@
         "k1z-bard",
         "letzelu"
       ]
+    },
+    {
+      "carId": "1968-renault-4l-export",
+      "class": "B",
+      "date": "2026-12-25",
+      "id": "noa-miyako--new-cars--3",
+      "kind": "new-car",
+      "magnitude": 3,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "t2",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
+      "carId": "1968-renault-4l-export",
+      "class": "B",
+      "date": "2026-12-25",
+      "id": "changelog--noa-miyako|1968-renault-4l-export|B|road--2026-12-25T13:51:35.078Z",
+      "kind": "new-entry",
+      "magnitude": 2,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "t2",
+      "tunerIds": []
     },
     {
       "carId": "2022-ford-f-150-lightning",
@@ -1462,92 +1553,6 @@
       "sourceId": "noa-miyako",
       "surface": "road",
       "tier": "t1.5",
-      "tunerIds": []
-    },
-    {
-      "carId": "2020-bmw-m2-competition-coupe",
-      "class": "A",
-      "date": "2026-12-14",
-      "id": "changelog--noa-miyako|2020-bmw-m2-competition-coupe|A|road--2026-12-14T23:56:17.323Z",
-      "kind": "new-entry",
-      "magnitude": 3,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t1.5",
-      "tunerIds": []
-    },
-    {
-      "carId": "2021-mclaren-sabre",
-      "class": "A",
-      "date": "2026-12-14",
-      "id": "changelog--noa-miyako|2021-mclaren-sabre|A|road--2026-12-14T23:56:17.323Z",
-      "kind": "new-entry",
-      "magnitude": 3,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t1.5",
-      "tunerIds": []
-    },
-    {
-      "carId": "2022-ford-focus-st",
-      "class": "B",
-      "date": "2026-12-14",
-      "id": "changelog--noa-miyako|2022-ford-focus-st|B|dirt--2026-12-14T23:56:17.323Z",
-      "kind": "new-entry",
-      "magnitude": 3,
-      "sourceId": "noa-miyako",
-      "surface": "dirt",
-      "tier": "t1.5",
-      "tunerIds": []
-    },
-    {
-      "carId": "2023-toyota-gr-corolla",
-      "class": "B",
-      "date": "2026-12-14",
-      "id": "changelog--noa-miyako|2023-toyota-gr-corolla|B|dirt--2026-12-14T23:56:17.323Z",
-      "kind": "new-entry",
-      "magnitude": 3,
-      "sourceId": "noa-miyako",
-      "surface": "dirt",
-      "tier": "t1.5",
-      "tunerIds": []
-    },
-    {
-      "carId": "2021-mclaren-sabre",
-      "class": "A",
-      "date": "2026-12-14",
-      "id": "noa-miyako--updates--59",
-      "kind": "tune-update",
-      "magnitude": 3,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t1.5",
-      "tunerIds": [
-        "msr-hokaze"
-      ]
-    },
-    {
-      "carId": "1993-mazda-trmnl-racing-rx-7",
-      "class": "S1",
-      "date": "2026-12-14",
-      "id": "changelog--noa-miyako|1993-mazda-trmnl-racing-rx-7|S1|road--2026-12-14T23:56:17.323Z",
-      "kind": "new-entry",
-      "magnitude": 2,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t2",
-      "tunerIds": []
-    },
-    {
-      "carId": "1995-bmw-m5",
-      "class": "B",
-      "date": "2026-12-14",
-      "id": "changelog--noa-miyako|1995-bmw-m5|B|road--2026-12-14T23:56:17.323Z",
-      "kind": "new-entry",
-      "magnitude": 2,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t2",
       "tunerIds": []
     }
   ],

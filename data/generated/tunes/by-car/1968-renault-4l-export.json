@@ -1,0 +1,46 @@
+{
+  "generatedAt": "2026-12-25T13:51:35.078Z",
+  "items": [
+    {
+      "buildTags": [],
+      "carId": "1968-renault-4l-export",
+      "categories": [],
+      "class": "B",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "death",
+      "drivetrain": "FWD",
+      "fromMeta": true,
+      "id": "nc-77e8ca8fa8",
+      "lapRefs": [
+        {
+          "time": "1:06.4",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:06.4",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 157,
+      "name": "B road FWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 320,
+          "sourceId": "noa-miyako",
+          "tab": "b-road"
+        }
+      ],
+      "role": "power",
+      "score": 0.413,
+      "surface": "road",
+      "tier": "t2",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "noa-miyako"
+    }
+  ],
+  "schemaVersion": 1
+}

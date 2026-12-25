@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T06:04:40.432Z",
+  "generatedAt": "2026-12-25T13:51:35.078Z",
   "items": [
     {
       "carId": "1986-honda-civic-si",
@@ -1548,11 +1548,7 @@
           "track": "Rurikoji"
         }
       ],
-      "notes": "高城 2:34.8 瑠璃光寺 2:05.2 原厂胎机抓非常不错 弯速快 同时加速后段也不落下风 但是自重较大 低速弯反应比较迟钝 整体很均衡好开的原厂胎",
-      "notesI18n": {
-        "en": "On stock tires: very good mechanical grip, fast in corners and no slouch at the top end either. But it is heavy and a bit slow to respond in slow corners. Overall, a very balanced and easy stock-tire tune.",
-        "pt-br": "Com pneus de fábrica: aderência mecânica muito boa, rápido nas curvas e sem ficar atrás em alta. Mas é pesado e meio lento de reação nas curvas lentas. No geral, uma tune de pneus de fábrica muito equilibrada e fácil de pilotar."
-      },
+      "notes": "高城 2:34.8 瑠璃光寺 2:05.2(世界纪录) 原厂胎机抓非常不错 弯速快 同时加速后段也不落下风 但是自重较大 低速弯反应比较迟钝 整体很均衡好开的原厂胎",
       "rank": 4,
       "role": "power",
       "row": 9,
@@ -8853,6 +8849,34 @@
       ]
     },
     {
+      "carId": "1968-renault-4l-export",
+      "class": "B",
+      "difficulty": "death",
+      "drivetrain": "FWD",
+      "lapRefs": [
+        {
+          "time": "1:06.4",
+          "track": "Shirakawa"
+        }
+      ],
+      "notes": "白川1:06.4",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 157,
+      "role": "power",
+      "row": 320,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "b-road",
+      "tier": "t2",
+      "tires": "rally",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
       "carId": "2010-renault-megane-rs-250",
       "class": "B",
       "difficulty": "very-easy",
@@ -9191,28 +9215,6 @@
       ]
     },
     {
-      "carId": "2005-ford-gt",
-      "class": "A",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "notes": "江户川 码头 体育场世界纪录 跳台少的圈图都是这辆车快",
-      "notesI18n": {
-        "en": "World record at Edogawa, the docks and the stadium: the fastest on circuits with few jumps.",
-        "pt-br": "Recorde mundial em Edogawa, nas docas e no estádio: é o mais rápido nos circuitos com poucos saltos."
-      },
-      "rank": 2,
-      "role": "handling",
-      "row": 5,
-      "sourceId": "noa-miyako",
-      "surface": "cross-country",
-      "tab": "a-cross-country",
-      "tier": "meta-plus",
-      "tires": "offroad",
-      "tunerIds": [
-        "zookiiwi"
-      ]
-    },
-    {
       "carId": "2020-ford-super-duty-f-450-drw-platinum-forza-edition",
       "class": "A",
       "difficulty": "very-easy",
@@ -9232,9 +9234,9 @@
         "en": "World record at Legend Island, Okajo and Naruo. Frighteningly fast in corners, strong acceleration and some top end; but the suspension sometimes takes off for no reason, and online, scraping a wall slows it down. Drive carefully; on some circuits it posts unmatched lap times.",
         "pt-br": "Recorde mundial em Legend Island, Okajo e Naruo. Assustadoramente rápido nas curvas, acelera muito e tem algum fôlego em alta; mas a suspensão às vezes decola do nada, e no online raspar na parede faz perder velocidade. Pilote com cuidado; em alguns circuitos tem tempos isolados."
       },
-      "rank": 3,
+      "rank": 2,
       "role": "handling",
-      "row": 7,
+      "row": 5,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -9254,9 +9256,9 @@
         "en": "World record at Daibutsu-ji and Nangan. Extreme acceleration and pure handling; the weak point is a suspension that scrapes the floor. Away from water and big jumps, it is off-road at its best.",
         "pt-br": "Recorde mundial em Daibutsu-ji e em Nangan. Aceleração extrema e dirigibilidade pura; o ponto fraco é a suspensão que raspa o assoalho. Sem água e sem saltos grandes, é off-road no máximo."
       },
-      "rank": 4,
+      "rank": 3,
       "role": "power",
-      "row": 9,
+      "row": 7,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -9287,9 +9289,9 @@
         "en": "Takashiro time with a capped top speed. Brutal low and mid-range acceleration and fast in corners, with a slightly loose rear. Dominant on balanced tracks and beginner-friendly.",
         "pt-br": "Tempo de Takashiro com a velocidade máxima limitada. Aceleração brutal em baixa e média e rápido nas curvas, com a traseira levemente solta. Absoluto nas pistas equilibradas e bom para iniciantes."
       },
-      "rank": 5,
+      "rank": 4,
       "role": "allround",
-      "row": 12,
+      "row": 10,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -9320,9 +9322,9 @@
         "en": "Rurikoji time on the new route. Good suspension, good acceleration and a great feel; it can set the world record at Rurikoji. Always use the latest version.",
         "pt-br": "Tempo de Rurikoji na rota nova. Boa suspensão, boa aceleração e ótima sensação ao volante; dá para bater o recorde mundial em Rurikoji. Use sempre a versão mais recente."
       },
-      "rank": 6,
+      "rank": 5,
       "role": "power",
-      "row": 14,
+      "row": 12,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -9349,9 +9351,9 @@
         "en": "Very stable, but on big jumps it will probably bog down. A beginner's introduction to off-road.",
         "pt-br": "Muito estável, mas em saltos grandes provavelmente atola. Carro de iniciação ao off-road para iniciantes."
       },
-      "rank": 7,
+      "rank": 6,
       "role": "allround",
-      "row": 16,
+      "row": 14,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -9382,9 +9384,9 @@
         "en": "The suspension occasionally acts up on rough terrain. Excellent in fast corners and in acceleration throughout; the rear is a bit loose.",
         "pt-br": "A suspensão às vezes dá chilique em terreno acidentado. Excelente nas curvas de alta e na aceleração em toda a faixa; traseira um pouco solta."
       },
-      "rank": 8,
+      "rank": 7,
       "role": "allround",
-      "row": 18,
+      "row": 16,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -9415,9 +9417,9 @@
         }
       ],
       "notes": "高城 2:23.1 瑠璃光寺 2:00.3 南岸56.3 加速很快 弯道手感很好 悬挂在肌肉车中属于顶尖水平 底盘高过水减速较少 305后胎车尾微滑限制圈速",
-      "rank": 9,
+      "rank": 8,
       "role": "allround",
-      "row": 20,
+      "row": 18,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -9444,9 +9446,9 @@
         "en": "Very good acceleration. Heavy nose and a suspension that acts up now and then: even a puddle can pull the steering off line.",
         "pt-br": "Aceleração muito boa. Frente pesada e suspensão que dá chilique de vez em quando: até uma poça tira a direção do lugar."
       },
-      "rank": 10,
+      "rank": 9,
       "role": "allround",
-      "row": 23,
+      "row": 21,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -9476,9 +9478,9 @@
         "en": "Average low and mid-range acceleration, good top end and very fast in corners, with a slightly loose rear. Like a more stable muscle car and surprisingly strong; it is graceful even off-road. Suits top-speed tracks.",
         "pt-br": "Aceleração mediana em baixa e média, boa em alta e muito rápido nas curvas, com traseira levemente solta. Parece um muscle car mais estável e é surpreendentemente forte; até no off-road anda bonito. Bom para pistas de velocidade final."
       },
-      "rank": 11,
+      "rank": 10,
       "role": "allround",
-      "row": 25,
+      "row": 23,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -9513,9 +9515,9 @@
         "en": "Very strong acceleration and quick at the top end; fast in slow corners, average in fast ones. A little boat-like overall; the 315 rear tire limits it.",
         "pt-br": "Acelera fortíssimo e é rápido em alta; rápido nas curvas lentas e mediano nas rápidas. No geral um pouco pesado; o pneu traseiro de 315 limita o desempenho."
       },
-      "rank": 12,
+      "rank": 11,
       "role": "allround",
-      "row": 27,
+      "row": 25,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -9546,9 +9548,9 @@
         "en": "Very strong acceleration throughout, somewhat average cornering; 175 front tire: may understeer in grip corners, a little handbrake helps. Like every muscle car, it cannot cross water and lands badly off jumps.",
         "pt-br": "Aceleração fortíssima em toda a faixa, curvas um pouco medianas; pneu dianteiro de 175: pode sair de frente nas curvas de aderência, ajuda um pouco de freio de mão. Como todo muscle car, não atravessa água e cai mal dos saltos."
       },
-      "rank": 13,
+      "rank": 12,
       "role": "power",
-      "row": 29,
+      "row": 27,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -9568,9 +9570,9 @@
         "en": "World record on the route in front of the Great Buddha temple.",
         "pt-br": "Recorde mundial na prova em frente ao templo do Grande Buda."
       },
-      "rank": 14,
+      "rank": 13,
       "role": "power",
-      "row": 31,
+      "row": 29,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -9596,9 +9598,9 @@
         "en": "Lots of rear-axle grip and good stability, but weak power: a muscle car without much personality.",
         "pt-br": "Eixo traseiro com muita aderência e boa estabilidade, mas pouca potência: um muscle car sem personalidade marcante."
       },
-      "rank": 15,
+      "rank": 14,
       "role": "allround",
-      "row": 33,
+      "row": 31,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -9624,9 +9626,9 @@
         "en": "Decent suspension, no hidden flaws; weak in fast corners. You can always trust the Dart's thunderous power.",
         "pt-br": "Suspensão razoável, sem defeitos escondidos; fraco nas curvas de alta. Sempre dá para confiar na potência do Dart."
       },
-      "rank": 16,
+      "rank": 15,
       "role": "power",
-      "row": 35,
+      "row": 33,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -9652,9 +9654,9 @@
         "en": "Below-average suspension: on big jumps the bumper can flip the car up. The handling feel is good.",
         "pt-br": "Suspensão abaixo da média: em saltos grandes o para-choque pode levantar o carro. A sensação de pilotagem é boa."
       },
-      "rank": 17,
+      "rank": 16,
       "role": "power",
-      "row": 37,
+      "row": 35,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -9680,9 +9682,9 @@
         "en": "Lots of grip and very strong low and mid-range acceleration, but little front grip: understeers in places.",
         "pt-br": "Muita aderência e aceleração fortíssima em baixa e média, mas pouca aderência na frente: sai de frente em alguns pontos."
       },
-      "rank": 18,
+      "rank": 17,
       "role": "allround",
-      "row": 39,
+      "row": 37,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -9712,9 +9714,9 @@
         "en": "The 180 mm front tire sometimes understeers; hard overall. A pure sprint car, slow in corners, with a moody suspension that sometimes kicks the rear and crashes it: careful on landings.",
         "pt-br": "Pneu dianteiro de 180 mm às vezes sai de frente; difícil no geral. Carro de sprint puro, curvas lentas, suspensão de humor variável que às vezes joga a traseira e faz o carro cair: cuidado nas aterrissagens."
       },
-      "rank": 19,
+      "rank": 18,
       "role": "power",
-      "row": 41,
+      "row": 39,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -9722,6 +9724,24 @@
       "tires": "offroad",
       "tunerIds": [
         "caigou-yyy"
+      ]
+    },
+    {
+      "carId": "2005-ford-gt",
+      "class": "A",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "notes": "跳台少的圈图这辆车比较快",
+      "rank": 19,
+      "role": "handling",
+      "row": 41,
+      "sourceId": "noa-miyako",
+      "surface": "cross-country",
+      "tab": "a-cross-country",
+      "tier": "t0.5",
+      "tires": "offroad",
+      "tunerIds": [
+        "zookiiwi"
       ]
     },
     {
@@ -18729,29 +18749,7 @@
       },
       "rank": 2,
       "role": "power",
-      "row": 5,
-      "sourceId": "noa-miyako",
-      "surface": "cross-country",
-      "tab": "s1-cross-country",
-      "tier": "meta-plus",
-      "tires": "offroad",
-      "tunerIds": [
-        "lphanhan"
-      ]
-    },
-    {
-      "carId": "1968-dodge-dart-hemi-super-stock",
-      "class": "S1",
-      "difficulty": "hard",
-      "drivetrain": "AWD",
-      "notes": "超级冲冲火箭车 抓地力很强 悬挂有点颠",
-      "notesI18n": {
-        "en": "A little rocket with lots of grip; suspension is a bit bouncy.",
-        "pt-br": "Um foguetinho com muita aderência; suspensão um pouco saltitante."
-      },
-      "rank": 3,
-      "role": "power",
-      "row": 8,
+      "row": 6,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "s1-cross-country",
@@ -18759,46 +18757,6 @@
       "tires": "offroad",
       "tunerIds": [
         "lphanhan"
-      ]
-    },
-    {
-      "carId": "2016-jeep-trailcat",
-      "class": "S1",
-      "difficulty": "medium",
-      "drivetrain": "AWD",
-      "notes": "前中段加速很强 注意控油",
-      "notesI18n": {
-        "en": "Strong low and mid-range acceleration; watch the throttle.",
-        "pt-br": "Aceleração forte em baixa e média; cuidado com o acelerador."
-      },
-      "rank": 4,
-      "role": "allround",
-      "row": 11,
-      "sourceId": "noa-miyako",
-      "surface": "cross-country",
-      "tab": "s1-cross-country",
-      "tier": "t1",
-      "tires": "offroad",
-      "tunerIds": [
-        "noa-miyako",
-        "lphanhan"
-      ]
-    },
-    {
-      "carId": "2020-ford-super-duty-f-450-drw-platinum-forza-edition",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "rank": 5,
-      "role": "allround",
-      "row": 13,
-      "sourceId": "noa-miyako",
-      "surface": "cross-country",
-      "tab": "s1-cross-country",
-      "tier": "t1",
-      "tires": "offroad",
-      "tunerIds": [
-        "noa-miyako"
       ]
     },
     {
@@ -18817,13 +18775,13 @@
         "en": "Very fast low down and, as if by magic, crosses water without losing speed.",
         "pt-br": "Muito rápido em baixa e, como mágica, atravessa água sem perder velocidade."
       },
-      "rank": 6,
+      "rank": 3,
       "role": "allround",
-      "row": 15,
+      "row": 9,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "s1-cross-country",
-      "tier": "t1",
+      "tier": "t0.5",
       "tires": "offroad",
       "tunerIds": [
         "noa-seako"
@@ -18835,16 +18793,78 @@
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "notes": "敏感肌 落地都挺稳的",
-      "rank": 7,
+      "rank": 4,
       "role": "allround",
-      "row": 17,
+      "row": 11,
+      "sourceId": "noa-miyako",
+      "surface": "cross-country",
+      "tab": "s1-cross-country",
+      "tier": "t0.5",
+      "tires": "offroad",
+      "tunerIds": [
+        "noa-seako"
+      ]
+    },
+    {
+      "carId": "1968-dodge-dart-hemi-super-stock",
+      "class": "S1",
+      "difficulty": "hard",
+      "drivetrain": "AWD",
+      "notes": "超级冲冲火箭车 抓地力很强 悬挂有点颠",
+      "notesI18n": {
+        "en": "A little rocket with lots of grip; suspension is a bit bouncy.",
+        "pt-br": "Um foguetinho com muita aderência; suspensão um pouco saltitante."
+      },
+      "rank": 5,
+      "role": "power",
+      "row": 14,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "s1-cross-country",
       "tier": "t1",
       "tires": "offroad",
       "tunerIds": [
-        "noa-seako"
+        "lphanhan"
+      ]
+    },
+    {
+      "carId": "2016-jeep-trailcat",
+      "class": "S1",
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "notes": "前中段加速很强 注意控油",
+      "notesI18n": {
+        "en": "Strong low and mid-range acceleration; watch the throttle.",
+        "pt-br": "Aceleração forte em baixa e média; cuidado com o acelerador."
+      },
+      "rank": 6,
+      "role": "allround",
+      "row": 16,
+      "sourceId": "noa-miyako",
+      "surface": "cross-country",
+      "tab": "s1-cross-country",
+      "tier": "t1",
+      "tires": "offroad",
+      "tunerIds": [
+        "noa-miyako",
+        "lphanhan"
+      ]
+    },
+    {
+      "carId": "2020-ford-super-duty-f-450-drw-platinum-forza-edition",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "rank": 7,
+      "role": "allround",
+      "row": 18,
+      "sourceId": "noa-miyako",
+      "surface": "cross-country",
+      "tab": "s1-cross-country",
+      "tier": "t1",
+      "tires": "offroad",
+      "tunerIds": [
+        "noa-miyako"
       ]
     },
     {
@@ -18854,7 +18874,7 @@
       "drivetrain": "AWD",
       "rank": 8,
       "role": "allround",
-      "row": 19,
+      "row": 20,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "s1-cross-country",
@@ -18876,7 +18896,7 @@
       },
       "rank": 9,
       "role": "allround",
-      "row": 21,
+      "row": 22,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "s1-cross-country",
@@ -18898,7 +18918,7 @@
       },
       "rank": 10,
       "role": "allround",
-      "row": 23,
+      "row": 24,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "s1-cross-country",
@@ -18926,7 +18946,7 @@
       },
       "rank": 11,
       "role": "power",
-      "row": 26,
+      "row": 27,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "s1-cross-country",
@@ -18943,7 +18963,7 @@
       "drivetrain": "AWD",
       "rank": 12,
       "role": "allround",
-      "row": 28,
+      "row": 29,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "s1-cross-country",
@@ -18965,7 +18985,7 @@
       },
       "rank": 13,
       "role": "handling",
-      "row": 31,
+      "row": 32,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "s1-cross-country",
@@ -18987,7 +19007,7 @@
       },
       "rank": 14,
       "role": "power",
-      "row": 33,
+      "row": 34,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "s1-cross-country",
@@ -19004,7 +19024,7 @@
       "drivetrain": "AWD",
       "rank": 15,
       "role": "power",
-      "row": 35,
+      "row": 36,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "s1-cross-country",
@@ -19021,7 +19041,7 @@
       "drivetrain": "AWD",
       "rank": 16,
       "role": "power",
-      "row": 37,
+      "row": 38,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "s1-cross-country",

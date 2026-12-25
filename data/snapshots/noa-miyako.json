@@ -12487,7 +12487,7 @@
           "制造商": "Alfa Romeo 阿尔法罗密欧",
           "备注": "“请使用标题含Dirt/CC的调校” 伊根00.5 南岸世界纪录 更多的power 操作上限会更高 越野拉力通用调校",
           "定位": "动力",
-          "竞争力": "Meta+",
+          "竞争力": "Meta",
           "调校师": "lphanhan",
           "车辆型号": "1968 Alfa Romeo AutodeltaTipo 33/2 Daytona",
           "轮胎": "越野胎",
@@ -12495,13 +12495,75 @@
           "驱动": "AWD"
         },
         "role": "动力",
-        "row": 5,
+        "row": 6,
         "surface": "cross-country",
         "tab": "s1-cross-country",
-        "tier": "Meta+",
+        "tier": "Meta",
         "tires": "越野胎",
         "tuners": [
           "lphanhan"
+        ]
+      },
+      {
+        "car": {
+          "make": "Porsche",
+          "text": "2025 Porsche Macan GTS"
+        },
+        "carClass": "S1",
+        "difficulty": "简单",
+        "drivetrain": "AWD",
+        "notes": "南岸53.8 前段很快，魔法过水不减速",
+        "rank": 3,
+        "raw": {
+          "制造商": "Porsche 保时捷",
+          "备注": "南岸53.8 前段很快，魔法过水不减速",
+          "定位": "全能",
+          "竞争力": "T0.5",
+          "调校师": "Noa Seako",
+          "车辆型号": "2025 Porsche Macan GTS",
+          "轮胎": "越野胎",
+          "难度": "简单",
+          "驱动": "AWD"
+        },
+        "role": "全能",
+        "row": 9,
+        "surface": "cross-country",
+        "tab": "s1-cross-country",
+        "tier": "T0.5",
+        "tires": "越野胎",
+        "tuners": [
+          "Noa Seako"
+        ]
+      },
+      {
+        "car": {
+          "make": "Ford",
+          "text": "2017 #25 'Brocky' Ultra4 Bronco RTR"
+        },
+        "carClass": "S1",
+        "difficulty": "简单",
+        "drivetrain": "AWD",
+        "notes": "敏感肌 落地都挺稳的",
+        "rank": 4,
+        "raw": {
+          "制造商": "Ford 福特",
+          "备注": "敏感肌 落地都挺稳的",
+          "定位": "全能",
+          "竞争力": "T0.5",
+          "调校师": "Noa Seako",
+          "车辆型号": "2017 #25 'Brocky' Ultra4 Bronco RTR",
+          "轮胎": "越野胎",
+          "难度": "简单",
+          "驱动": "AWD"
+        },
+        "role": "全能",
+        "row": 11,
+        "surface": "cross-country",
+        "tab": "s1-cross-country",
+        "tier": "T0.5",
+        "tires": "越野胎",
+        "tuners": [
+          "Noa Seako"
         ]
       },
       {
@@ -12513,12 +12575,12 @@
         "difficulty": "困难",
         "drivetrain": "AWD",
         "notes": "超级冲冲火箭车 抓地力很强 悬挂有点颠",
-        "rank": 3,
+        "rank": 5,
         "raw": {
           "制造商": "Dodge 道奇",
           "备注": "超级冲冲火箭车 抓地力很强 悬挂有点颠",
           "定位": "动力",
-          "竞争力": "Meta",
+          "竞争力": "T1",
           "调校师": "lphanhan",
           "车辆型号": "1968 Dodge Dart HEMI Super Stock",
           "轮胎": "越野胎",
@@ -12526,10 +12588,10 @@
           "驱动": "AWD"
         },
         "role": "动力",
-        "row": 8,
+        "row": 14,
         "surface": "cross-country",
         "tab": "s1-cross-country",
-        "tier": "Meta",
+        "tier": "T1",
         "tires": "越野胎",
         "tuners": [
           "lphanhan"
@@ -12544,7 +12606,7 @@
         "difficulty": "中等",
         "drivetrain": "AWD",
         "notes": "前中段加速很强 注意控油",
-        "rank": 4,
+        "rank": 6,
         "raw": {
           "制造商": "Jeep 吉普",
           "备注": "前中段加速很强 注意控油",
@@ -12557,7 +12619,7 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 11,
+        "row": 16,
         "surface": "cross-country",
         "tab": "s1-cross-country",
         "tier": "T1",
@@ -12575,7 +12637,7 @@
         "carClass": "S1",
         "difficulty": "简单",
         "drivetrain": "AWD",
-        "rank": 5,
+        "rank": 7,
         "raw": {
           "制造商": "Ford 福特",
           "备注": "",
@@ -12588,75 +12650,13 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 13,
+        "row": 18,
         "surface": "cross-country",
         "tab": "s1-cross-country",
         "tier": "T1",
         "tires": "越野胎",
         "tuners": [
           "Noa Miyako"
-        ]
-      },
-      {
-        "car": {
-          "make": "Porsche",
-          "text": "2025 Porsche Macan GTS"
-        },
-        "carClass": "S1",
-        "difficulty": "简单",
-        "drivetrain": "AWD",
-        "notes": "南岸53.8 前段很快，魔法过水不减速",
-        "rank": 6,
-        "raw": {
-          "制造商": "Porsche 保时捷",
-          "备注": "南岸53.8 前段很快，魔法过水不减速",
-          "定位": "全能",
-          "竞争力": "T1",
-          "调校师": "Noa Seako",
-          "车辆型号": "2025 Porsche Macan GTS",
-          "轮胎": "越野胎",
-          "难度": "简单",
-          "驱动": "AWD"
-        },
-        "role": "全能",
-        "row": 15,
-        "surface": "cross-country",
-        "tab": "s1-cross-country",
-        "tier": "T1",
-        "tires": "越野胎",
-        "tuners": [
-          "Noa Seako"
-        ]
-      },
-      {
-        "car": {
-          "make": "Ford",
-          "text": "2017 #25 'Brocky' Ultra4 Bronco RTR"
-        },
-        "carClass": "S1",
-        "difficulty": "简单",
-        "drivetrain": "AWD",
-        "notes": "敏感肌 落地都挺稳的",
-        "rank": 7,
-        "raw": {
-          "制造商": "Ford 福特",
-          "备注": "敏感肌 落地都挺稳的",
-          "定位": "全能",
-          "竞争力": "T1",
-          "调校师": "Noa Seako",
-          "车辆型号": "2017 #25 'Brocky' Ultra4 Bronco RTR",
-          "轮胎": "越野胎",
-          "难度": "简单",
-          "驱动": "AWD"
-        },
-        "role": "全能",
-        "row": 17,
-        "surface": "cross-country",
-        "tab": "s1-cross-country",
-        "tier": "T1",
-        "tires": "越野胎",
-        "tuners": [
-          "Noa Seako"
         ]
       },
       {
@@ -12680,7 +12680,7 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 19,
+        "row": 20,
         "surface": "cross-country",
         "tab": "s1-cross-country",
         "tier": "T1",
@@ -12711,7 +12711,7 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 21,
+        "row": 22,
         "surface": "cross-country",
         "tab": "s1-cross-country",
         "tier": "T1",
@@ -12742,7 +12742,7 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 23,
+        "row": 24,
         "surface": "cross-country",
         "tab": "s1-cross-country",
         "tier": "T1",
@@ -12773,7 +12773,7 @@
           "驱动": "AWD"
         },
         "role": "动力",
-        "row": 26,
+        "row": 27,
         "surface": "cross-country",
         "tab": "s1-cross-country",
         "tier": "T2",
@@ -12803,7 +12803,7 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 28,
+        "row": 29,
         "surface": "cross-country",
         "tab": "s1-cross-country",
         "tier": "T2",
@@ -12834,7 +12834,7 @@
           "驱动": "AWD"
         },
         "role": "操控",
-        "row": 31,
+        "row": 32,
         "surface": "cross-country",
         "tab": "s1-cross-country",
         "tier": "T3",
@@ -12865,7 +12865,7 @@
           "驱动": "AWD"
         },
         "role": "动力",
-        "row": 33,
+        "row": 34,
         "surface": "cross-country",
         "tab": "s1-cross-country",
         "tier": "T3",
@@ -12895,7 +12895,7 @@
           "驱动": "AWD"
         },
         "role": "动力",
-        "row": 35,
+        "row": 36,
         "surface": "cross-country",
         "tab": "s1-cross-country",
         "tier": "T3",
@@ -12925,7 +12925,7 @@
           "驱动": "AWD"
         },
         "role": "动力",
-        "row": 37,
+        "row": 38,
         "surface": "cross-country",
         "tab": "s1-cross-country",
         "tier": "T3",
@@ -12951,7 +12951,7 @@
           "难度": "",
           "驱动": ""
         },
-        "row": 40,
+        "row": 41,
         "surface": "cross-country",
         "tab": "s1-cross-country",
         "tier": "未知",
@@ -12974,7 +12974,7 @@
           "难度": "",
           "驱动": ""
         },
-        "row": 42,
+        "row": 43,
         "surface": "cross-country",
         "tab": "s1-cross-country",
         "tier": "未知",
@@ -12997,7 +12997,7 @@
           "难度": "",
           "驱动": ""
         },
-        "row": 44,
+        "row": 45,
         "surface": "cross-country",
         "tab": "s1-cross-country",
         "tier": "未知",
@@ -13020,7 +13020,7 @@
           "难度": "",
           "驱动": ""
         },
-        "row": 46,
+        "row": 47,
         "surface": "cross-country",
         "tab": "s1-cross-country",
         "tier": "未知",
@@ -22314,44 +22314,13 @@
       {
         "car": {
           "make": "Ford",
-          "text": "2005 Ford GT"
-        },
-        "carClass": "A",
-        "difficulty": "简单",
-        "drivetrain": "AWD",
-        "notes": "江户川 码头 体育场世界纪录 跳台少的圈图都是这辆车快",
-        "rank": 2,
-        "raw": {
-          "制造商": "Ford 福特",
-          "备注": "江户川 码头 体育场世界纪录 跳台少的圈图都是这辆车快",
-          "定位": "操控",
-          "竞争力": "Meta+",
-          "调校师": "Zookiiwi",
-          "车辆型号": "2005 Ford GT",
-          "轮胎": "越野胎",
-          "难度": "简单",
-          "驱动": "AWD"
-        },
-        "role": "操控",
-        "row": 5,
-        "surface": "cross-country",
-        "tab": "a-cross-country",
-        "tier": "Meta+",
-        "tires": "越野胎",
-        "tuners": [
-          "Zookiiwi"
-        ]
-      },
-      {
-        "car": {
-          "make": "Ford",
           "text": "2020 Ford Super Duty F-450 DRW PLATINUM Forza Edition"
         },
         "carClass": "A",
         "difficulty": "简单",
         "drivetrain": "AWD",
         "notes": "高城 2:24.3 瑠璃光寺 1:58.3 传奇岛 冈城 鸣尾世界纪录 弯速非常恐怖 同时加速快 也有一定后段 但是悬挂会莫名其妙起飞 线上蹭墙容易被减速 小心驾驶 在部分圈图有断档圈速",
-        "rank": 3,
+        "rank": 2,
         "raw": {
           "制造商": "Ford 福特",
           "备注": "高城 2:24.3 瑠璃光寺 1:58.3 传奇岛 冈城 鸣尾世界纪录 弯速非常恐怖 同时加速快 也有一定后段 但是悬挂会莫名其妙起飞 线上蹭墙容易被减速 小心驾驶 在部分圈图有断档圈速",
@@ -22364,7 +22333,7 @@
           "驱动": "AWD"
         },
         "role": "操控",
-        "row": 7,
+        "row": 5,
         "surface": "cross-country",
         "tab": "a-cross-country",
         "tier": "Meta+",
@@ -22382,7 +22351,7 @@
         "difficulty": "中等",
         "drivetrain": "AWD",
         "notes": "大佛寺 南岸世界纪录 极致的加速配合纯粹的操控 硬实力过强的优点被卡底盘的悬挂平衡了(? 只要没有过水和大跳坡即可享受极致的越野",
-        "rank": 4,
+        "rank": 3,
         "raw": {
           "制造商": "Shelby 谢尔比",
           "备注": "大佛寺 南岸世界纪录 极致的加速配合纯粹的操控 硬实力过强的优点被卡底盘的悬挂平衡了(? 只要没有过水和大跳坡即可享受极致的越野",
@@ -22395,7 +22364,7 @@
           "驱动": "AWD"
         },
         "role": "动力",
-        "row": 9,
+        "row": 7,
         "surface": "cross-country",
         "tab": "a-cross-country",
         "tier": "Meta+",
@@ -22414,7 +22383,7 @@
         "difficulty": "非常简单",
         "drivetrain": "AWD",
         "notes": "瑠璃光寺1:59.5 高城 2:24.9(锁极速) 前中段加速猛 弯速快 车尾微滑 均衡图绝对强者 新手友好",
-        "rank": 5,
+        "rank": 4,
         "raw": {
           "制造商": "RIVIAN 里维安",
           "备注": "瑠璃光寺1:59.5 高城 2:24.9(锁极速) 前中段加速猛 弯速快 车尾微滑 均衡图绝对强者 新手友好",
@@ -22427,7 +22396,7 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 12,
+        "row": 10,
         "surface": "cross-country",
         "tab": "a-cross-country",
         "tier": "Meta",
@@ -22446,7 +22415,7 @@
         "difficulty": "中等",
         "drivetrain": "AWD",
         "notes": "瑠璃光寺 1:58.6(新路线) 高城 2:23.1 悬挂不错 加速不错 手感很好 琉璃光寺可做到世界纪录 请一律选用最新版本",
-        "rank": 6,
+        "rank": 5,
         "raw": {
           "制造商": "Toyota 丰田",
           "备注": "瑠璃光寺 1:58.6(新路线) 高城 2:23.1 悬挂不错 加速不错 手感很好 琉璃光寺可做到世界纪录 请一律选用最新版本",
@@ -22459,7 +22428,7 @@
           "驱动": "AWD"
         },
         "role": "动力",
-        "row": 14,
+        "row": 12,
         "surface": "cross-country",
         "tab": "a-cross-country",
         "tier": "Meta",
@@ -22478,7 +22447,7 @@
         "difficulty": "简单",
         "drivetrain": "AWD",
         "notes": "南岸57.2 稳定性很好 大跳坡大概率会陷地 新手手离越野启蒙车",
-        "rank": 7,
+        "rank": 6,
         "raw": {
           "制造商": "Chevrolet 雪佛兰",
           "备注": "南岸57.2 稳定性很好 大跳坡大概率会陷地 新手手离越野启蒙车",
@@ -22491,7 +22460,7 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 16,
+        "row": 14,
         "surface": "cross-country",
         "tab": "a-cross-country",
         "tier": "Meta",
@@ -22510,7 +22479,7 @@
         "difficulty": "简单",
         "drivetrain": "AWD",
         "notes": "瑠璃光寺 1:59.4 南岸 56.1 悬挂偶尔在地形复杂的地方犯病 高速弯和全段加速都很优秀，车尾偏滑",
-        "rank": 8,
+        "rank": 7,
         "raw": {
           "制造商": "Dodge 道奇",
           "备注": "瑠璃光寺 1:59.4 南岸 56.1 悬挂偶尔在地形复杂的地方犯病 高速弯和全段加速都很优秀，车尾偏滑",
@@ -22523,7 +22492,7 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 18,
+        "row": 16,
         "surface": "cross-country",
         "tab": "a-cross-country",
         "tier": "Meta",
@@ -22542,7 +22511,7 @@
         "difficulty": "简单",
         "drivetrain": "AWD",
         "notes": "高城 2:23.1 瑠璃光寺 2:00.3 南岸56.3 加速很快 弯道手感很好 悬挂在肌肉车中属于顶尖水平 底盘高过水减速较少 305后胎车尾微滑限制圈速",
-        "rank": 9,
+        "rank": 8,
         "raw": {
           "制造商": "Holden 霍顿",
           "备注": "高城 2:23.1 瑠璃光寺 2:00.3 南岸56.3 加速很快 弯道手感很好 悬挂在肌肉车中属于顶尖水平 底盘高过水减速较少 305后胎车尾微滑限制圈速",
@@ -22555,7 +22524,7 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 20,
+        "row": 18,
         "surface": "cross-country",
         "tab": "a-cross-country",
         "tier": "Meta",
@@ -22574,7 +22543,7 @@
         "difficulty": "简单",
         "drivetrain": "AWD",
         "notes": "南岸56.3 加速很不错，车头偏重悬挂时不时犯病 水坑都能把方向拉歪",
-        "rank": 10,
+        "rank": 9,
         "raw": {
           "制造商": "Alfa Romeo 阿尔法·罗密欧",
           "备注": "南岸56.3 加速很不错，车头偏重悬挂时不时犯病 水坑都能把方向拉歪",
@@ -22587,7 +22556,7 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 23,
+        "row": 21,
         "surface": "cross-country",
         "tab": "a-cross-country",
         "tier": "T0.5",
@@ -22605,7 +22574,7 @@
         "difficulty": "简单",
         "drivetrain": "AWD",
         "notes": "高城 2:23.5 瑠璃光寺 2:00.1 前中段加速一般 后段不错 弯速很快 车尾微滑 像是更稳定的肌肉车 强度意外的还不错 越野也可以优雅 适合后段图",
-        "rank": 11,
+        "rank": 10,
         "raw": {
           "制造商": "Bentley 宾利",
           "备注": "高城 2:23.5 瑠璃光寺 2:00.1 前中段加速一般 后段不错 弯速很快 车尾微滑 像是更稳定的肌肉车 强度意外的还不错 越野也可以优雅 适合后段图",
@@ -22618,7 +22587,7 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 25,
+        "row": 23,
         "surface": "cross-country",
         "tab": "a-cross-country",
         "tier": "T0.5",
@@ -22637,7 +22606,7 @@
         "difficulty": "简单",
         "drivetrain": "AWD",
         "notes": "高城 2:23.2 瑠璃光寺 2:00.2 南岸57.1 加速非常快 后段快 低速弯快高速一般 整体偏船 315后胎限制强度",
-        "rank": 12,
+        "rank": 11,
         "raw": {
           "制造商": "Chevrolet 雪佛兰",
           "备注": "高城 2:23.2 瑠璃光寺 2:00.2 南岸57.1 加速非常快 后段快 低速弯快高速一般 整体偏船 315后胎限制强度",
@@ -22650,7 +22619,7 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 27,
+        "row": 25,
         "surface": "cross-country",
         "tab": "a-cross-country",
         "tier": "T0.5",
@@ -22669,7 +22638,7 @@
         "difficulty": "中等",
         "drivetrain": "AWD",
         "notes": "高城 2:22.8 瑠璃光寺 2:01.2 全段加速非常快 弯速相对一般 175前胎 抓地过弯时可能会推 需要一点手刹辅助 依旧肌肉车不能过水落地容易坠机",
-        "rank": 13,
+        "rank": 12,
         "raw": {
           "制造商": "Chevrolet 雪佛兰",
           "备注": "高城 2:22.8 瑠璃光寺 2:01.2 全段加速非常快 弯速相对一般 175前胎 抓地过弯时可能会推 需要一点手刹辅助 依旧肌肉车不能过水落地容易坠机",
@@ -22682,7 +22651,7 @@
           "驱动": "AWD"
         },
         "role": "动力",
-        "row": 29,
+        "row": 27,
         "surface": "cross-country",
         "tab": "a-cross-country",
         "tier": "T0.5",
@@ -22700,7 +22669,7 @@
         "difficulty": "简单",
         "drivetrain": "AWD",
         "notes": "大佛寺前世界纪录",
-        "rank": 14,
+        "rank": 13,
         "raw": {
           "制造商": "Chevrolet 雪佛兰",
           "备注": "大佛寺前世界纪录",
@@ -22713,7 +22682,7 @@
           "驱动": "AWD"
         },
         "role": "动力",
-        "row": 31,
+        "row": 29,
         "surface": "cross-country",
         "tab": "a-cross-country",
         "tier": "T0.5",
@@ -22731,7 +22700,7 @@
         "difficulty": "简单",
         "drivetrain": "AWD",
         "notes": "南岸56.6 后轴非常抓地 稳定性不错 动力偏弱 没有鲜明个性的肌肉车",
-        "rank": 15,
+        "rank": 14,
         "raw": {
           "制造商": "Chevrolet 雪佛兰",
           "备注": "南岸56.6 后轴非常抓地 稳定性不错 动力偏弱 没有鲜明个性的肌肉车",
@@ -22744,7 +22713,7 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 33,
+        "row": 31,
         "surface": "cross-country",
         "tab": "a-cross-country",
         "tier": "T0.5",
@@ -22762,7 +22731,7 @@
         "difficulty": "中等",
         "drivetrain": "AWD",
         "notes": "南岸56.7 悬挂还行 没有暗病 高速弯操控较弱 永远可以相信Dart叔叔的雷霆动力",
-        "rank": 16,
+        "rank": 15,
         "raw": {
           "制造商": "Dodge 道奇",
           "备注": "南岸56.7 悬挂还行 没有暗病 高速弯操控较弱 永远可以相信Dart叔叔的雷霆动力",
@@ -22775,7 +22744,7 @@
           "驱动": "AWD"
         },
         "role": "动力",
-        "row": 35,
+        "row": 33,
         "surface": "cross-country",
         "tab": "a-cross-country",
         "tier": "T0.5",
@@ -22793,7 +22762,7 @@
         "difficulty": "简单",
         "drivetrain": "AWD",
         "notes": "南岸56.6 悬挂中等偏下，大跳坡保险杠容易把车掀起来 操控手感还不错",
-        "rank": 17,
+        "rank": 16,
         "raw": {
           "制造商": "Dodge 道奇",
           "备注": "南岸56.6 悬挂中等偏下，大跳坡保险杠容易把车掀起来 操控手感还不错",
@@ -22806,7 +22775,7 @@
           "驱动": "AWD"
         },
         "role": "动力",
-        "row": 37,
+        "row": 35,
         "surface": "cross-country",
         "tab": "a-cross-country",
         "tier": "T0.5",
@@ -22824,7 +22793,7 @@
         "difficulty": "简单",
         "drivetrain": "AWD",
         "notes": "传奇岛32.1干净 抓地力很强 前中段加速非常快 但前轮抓地力较弱 有些地方偏推",
-        "rank": 18,
+        "rank": 17,
         "raw": {
           "制造商": "Dodge 道奇",
           "备注": "传奇岛32.1干净 抓地力很强 前中段加速非常快 但前轮抓地力较弱 有些地方偏推",
@@ -22837,7 +22806,7 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 39,
+        "row": 37,
         "surface": "cross-country",
         "tab": "a-cross-country",
         "tier": "T0.5",
@@ -22855,7 +22824,7 @@
         "difficulty": "稍微困难",
         "drivetrain": "AWD",
         "notes": "高城 2:23.8 瑠璃光寺 2:00.7 180MM的前胎有时候会推头 整体难度高 纯冲刺车 弯速较慢 依旧心情悬挂 有时容易弹车尾坠机 落地需谨慎",
-        "rank": 19,
+        "rank": 18,
         "raw": {
           "制造商": "Ford 福特",
           "备注": "高城 2:23.8 瑠璃光寺 2:00.7 180MM的前胎有时候会推头 整体难度高 纯冲刺车 弯速较慢 依旧心情悬挂 有时容易弹车尾坠机 落地需谨慎",
@@ -22868,13 +22837,44 @@
           "驱动": "AWD"
         },
         "role": "动力",
-        "row": 41,
+        "row": 39,
         "surface": "cross-country",
         "tab": "a-cross-country",
         "tier": "T0.5",
         "tires": "越野胎",
         "tuners": [
           "CaiGou YYY"
+        ]
+      },
+      {
+        "car": {
+          "make": "Ford",
+          "text": "2005 Ford GT"
+        },
+        "carClass": "A",
+        "difficulty": "简单",
+        "drivetrain": "AWD",
+        "notes": "跳台少的圈图这辆车比较快",
+        "rank": 19,
+        "raw": {
+          "制造商": "Ford 福特",
+          "备注": "跳台少的圈图这辆车比较快",
+          "定位": "操控",
+          "竞争力": "T0.5",
+          "调校师": "Zookiiwi",
+          "车辆型号": "2005 Ford GT",
+          "轮胎": "越野胎",
+          "难度": "简单",
+          "驱动": "AWD"
+        },
+        "role": "操控",
+        "row": 41,
+        "surface": "cross-country",
+        "tab": "a-cross-country",
+        "tier": "T0.5",
+        "tires": "越野胎",
+        "tuners": [
+          "Zookiiwi"
         ]
       },
       {
@@ -29004,7 +29004,7 @@
       {
         "car": {
           "make": "Renault",
-          "text": "1968 Renault 4L Mxport"
+          "text": "1968 Renault 4L Export"
         },
         "carClass": "B",
         "difficulty": "非常困难",
@@ -29017,7 +29017,7 @@
           "定位": "动力",
           "竞争力": "T2",
           "调校师": "Noa Miyako",
-          "车辆型号": "1968 Renault 4L Mxport",
+          "车辆型号": "1968 Renault 4L Export",
           "轮胎": "拉力胎",
           "难度": "非常困难",
           "驱动": "FWD"
@@ -32207,11 +32207,11 @@
         "carClass": "B",
         "difficulty": "简单",
         "drivetrain": "AWD",
-        "notes": "高城 2:34.8 瑠璃光寺 2:05.2 原厂胎机抓非常不错 弯速快 同时加速后段也不落下风 但是自重较大 低速弯反应比较迟钝 整体很均衡好开的原厂胎",
+        "notes": "高城 2:34.8 瑠璃光寺 2:05.2(世界纪录) 原厂胎机抓非常不错 弯速快 同时加速后段也不落下风 但是自重较大 低速弯反应比较迟钝 整体很均衡好开的原厂胎",
         "rank": 4,
         "raw": {
           "制造商": "Ford 福特",
-          "备注": "高城 2:34.8 瑠璃光寺 2:05.2 原厂胎机抓非常不错 弯速快 同时加速后段也不落下风 但是自重较大 低速弯反应比较迟钝 整体很均衡好开的原厂胎",
+          "备注": "高城 2:34.8 瑠璃光寺 2:05.2(世界纪录) 原厂胎机抓非常不错 弯速快 同时加速后段也不落下风 但是自重较大 低速弯反应比较迟钝 整体很均衡好开的原厂胎",
           "定位": "动力",
           "竞争力": "Meta+",
           "调校师": "CaiGou YYY",
@@ -35254,7 +35254,7 @@
       {
         "car": {
           "make": "Renault",
-          "text": "1968 Renault 4L Mxport"
+          "text": "1968 Renault 4L Export"
         },
         "carClass": "B",
         "kind": "new-car",
@@ -50561,11 +50561,11 @@
             {
               "car": {
                 "make": "Renault",
-                "text": "1968 Renault 4L Mxport"
+                "text": "1968 Renault 4L Export"
               },
               "cells": [
                 "Renault",
-                "1968 Renault 4L Mxport",
+                "1968 Renault 4L Export",
                 "B 600",
                 "公路街头",
                 "T2",
@@ -62677,7 +62677,7 @@
                 "text": "1968 Alfa Romeo AutodeltaTipo 33/2 Daytona"
               },
               "cells": [
-                "Meta+",
+                "Meta",
                 "Alfa Romeo",
                 "1968 Alfa Romeo AutodeltaTipo 33/2 Daytona",
                 "AWD",
@@ -62689,7 +62689,47 @@
                 "“请使用标题含Dirt/CC的调校” 伊根00.5 南岸世界纪录 更多的power 操作上限会更高 越野拉力通用调校",
                 "通行证奖励"
               ],
-              "row": 5
+              "row": 6
+            },
+            {
+              "car": {
+                "make": "Porsche",
+                "text": "2025 Porsche Macan GTS"
+              },
+              "cells": [
+                "T0.5",
+                "Porsche",
+                "2025 Porsche Macan GTS",
+                "AWD",
+                "简单",
+                "越野胎",
+                "全能",
+                "Noa Seako",
+                "",
+                "南岸53.8 前段很快，魔法过水不减速",
+                "通行证奖励"
+              ],
+              "row": 9
+            },
+            {
+              "car": {
+                "make": "Ford",
+                "text": "2017 #25 'Brocky' Ultra4 Bronco RTR"
+              },
+              "cells": [
+                "T0.5",
+                "Ford",
+                "2017 #25 'Brocky' Ultra4 Bronco RTR",
+                "AWD",
+                "简单",
+                "越野胎",
+                "全能",
+                "Noa Seako",
+                "",
+                "敏感肌 落地都挺稳的",
+                "车展"
+              ],
+              "row": 11
             },
             {
               "car": {
@@ -62697,7 +62737,7 @@
                 "text": "1968 Dodge Dart HEMI Super Stock"
               },
               "cells": [
-                "Meta",
+                "T1",
                 "Dodge",
                 "1968 Dodge Dart HEMI Super Stock",
                 "AWD",
@@ -62709,7 +62749,7 @@
                 "超级冲冲火箭车 抓地力很强 悬挂有点颠",
                 "抽奖"
               ],
-              "row": 8
+              "row": 14
             },
             {
               "car": {
@@ -62729,7 +62769,7 @@
                 "前中段加速很强 注意控油",
                 "车展"
               ],
-              "row": 11
+              "row": 16
             },
             {
               "cells": [
@@ -62745,7 +62785,7 @@
                 "",
                 ""
               ],
-              "row": 12
+              "row": 17
             },
             {
               "car": {
@@ -62765,47 +62805,7 @@
                 "",
                 "抽奖"
               ],
-              "row": 13
-            },
-            {
-              "car": {
-                "make": "Porsche",
-                "text": "2025 Porsche Macan GTS"
-              },
-              "cells": [
-                "T1",
-                "Porsche",
-                "2025 Porsche Macan GTS",
-                "AWD",
-                "简单",
-                "越野胎",
-                "全能",
-                "Noa Seako",
-                "",
-                "南岸53.8 前段很快，魔法过水不减速",
-                "通行证奖励"
-              ],
-              "row": 15
-            },
-            {
-              "car": {
-                "make": "Ford",
-                "text": "2017 #25 'Brocky' Ultra4 Bronco RTR"
-              },
-              "cells": [
-                "T1",
-                "Ford",
-                "2017 #25 'Brocky' Ultra4 Bronco RTR",
-                "AWD",
-                "简单",
-                "越野胎",
-                "全能",
-                "Noa Seako",
-                "",
-                "敏感肌 落地都挺稳的",
-                "车展"
-              ],
-              "row": 17
+              "row": 18
             },
             {
               "car": {
@@ -62825,7 +62825,7 @@
                 "",
                 "改装车辆"
               ],
-              "row": 19
+              "row": 20
             },
             {
               "car": {
@@ -62845,7 +62845,7 @@
                 "过水稍差一些 加速、烂路抓地力viper之下第一车",
                 "车展"
               ],
-              "row": 21
+              "row": 22
             },
             {
               "car": {
@@ -62865,7 +62865,7 @@
                 "比33S加速更快 但抓地力稍差 过水依然很差",
                 ""
               ],
-              "row": 23
+              "row": 24
             },
             {
               "car": {
@@ -62885,7 +62885,7 @@
                 "伊豆2:08.0",
                 "车展"
               ],
-              "row": 26
+              "row": 27
             },
             {
               "car": {
@@ -62905,7 +62905,7 @@
                 "",
                 "季节赛奖励"
               ],
-              "row": 28
+              "row": 29
             },
             {
               "car": {
@@ -62925,7 +62925,7 @@
                 "前段极快 弯速快 线上操控图稳一点还是能打赢别的车的",
                 "通行证奖励"
               ],
-              "row": 31
+              "row": 32
             },
             {
               "car": {
@@ -62945,7 +62945,7 @@
                 "纯玩具车 没什么强度",
                 "欢迎车包"
               ],
-              "row": 33
+              "row": 34
             },
             {
               "car": {
@@ -62965,7 +62965,7 @@
                 "",
                 "季节赛奖励"
               ],
-              "row": 35
+              "row": 36
             },
             {
               "car": {
@@ -62985,7 +62985,7 @@
                 "",
                 "通行证奖励"
               ],
-              "row": 37
+              "row": 38
             },
             {
               "cells": [
@@ -63001,7 +63001,7 @@
                 "",
                 ""
               ],
-              "row": 40
+              "row": 41
             },
             {
               "cells": [
@@ -63017,7 +63017,7 @@
                 "",
                 ""
               ],
-              "row": 42
+              "row": 43
             },
             {
               "cells": [
@@ -63033,7 +63033,7 @@
                 "",
                 ""
               ],
-              "row": 44
+              "row": 45
             },
             {
               "cells": [
@@ -63049,7 +63049,7 @@
                 "",
                 ""
               ],
-              "row": 46
+              "row": 47
             }
           ],
           "tunerColumns": [
@@ -70302,25 +70302,6 @@
             {
               "car": {
                 "make": "Ford",
-                "text": "2005 Ford GT"
-              },
-              "cells": [
-                "Meta+",
-                "Ford",
-                "2005 Ford GT",
-                "AWD",
-                "简单",
-                "越野胎",
-                "操控",
-                "Zookiiwi",
-                "江户川 码头 体育场世界纪录 跳台少的圈图都是这辆车快",
-                "秘藏座驾"
-              ],
-              "row": 5
-            },
-            {
-              "car": {
-                "make": "Ford",
                 "text": "2020 Ford Super Duty F-450 DRW PLATINUM Forza Edition"
               },
               "cells": [
@@ -70335,7 +70316,7 @@
                 "高城 2:24.3 瑠璃光寺 1:58.3 传奇岛 冈城 鸣尾世界纪录 弯速非常恐怖 同时加速快 也有一定后段 但是悬挂会莫名其妙起飞 线上蹭墙容易被减速 小心驾驶 在部分圈图有断档圈速",
                 "抽奖"
               ],
-              "row": 7
+              "row": 5
             },
             {
               "car": {
@@ -70354,7 +70335,7 @@
                 "大佛寺 南岸世界纪录 极致的加速配合纯粹的操控 硬实力过强的优点被卡底盘的悬挂平衡了(? 只要没有过水和大跳坡即可享受极致的越野",
                 "车展"
               ],
-              "row": 9
+              "row": 7
             },
             {
               "cells": [
@@ -70369,7 +70350,7 @@
                 "",
                 ""
               ],
-              "row": 10
+              "row": 8
             },
             {
               "car": {
@@ -70388,7 +70369,7 @@
                 "瑠璃光寺1:59.5 高城 2:24.9(锁极速) 前中段加速猛 弯速快 车尾微滑 均衡图绝对强者 新手友好",
                 "车展"
               ],
-              "row": 12
+              "row": 10
             },
             {
               "cells": [
@@ -70403,7 +70384,7 @@
                 "",
                 ""
               ],
-              "row": 13
+              "row": 11
             },
             {
               "car": {
@@ -70420,6 +70401,40 @@
                 "动力",
                 "Noa Seako",
                 "瑠璃光寺 1:58.6(新路线) 高城 2:23.1 悬挂不错 加速不错 手感很好 琉璃光寺可做到世界纪录 请一律选用最新版本",
+                "车展"
+              ],
+              "row": 12
+            },
+            {
+              "cells": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "lphanhan",
+                "",
+                ""
+              ],
+              "row": 13
+            },
+            {
+              "car": {
+                "make": "Chevrolet",
+                "text": "2020 Chevrolet Silverado LT Trail Boss"
+              },
+              "cells": [
+                "Meta",
+                "Chevrolet",
+                "2020 Chevrolet Silverado LT Trail Boss",
+                "AWD",
+                "简单",
+                "越野胎",
+                "全能",
+                "Noa Seako",
+                "南岸57.2 稳定性很好 大跳坡大概率会陷地 新手手离越野启蒙车",
                 "车展"
               ],
               "row": 14
@@ -70441,40 +70456,6 @@
             },
             {
               "car": {
-                "make": "Chevrolet",
-                "text": "2020 Chevrolet Silverado LT Trail Boss"
-              },
-              "cells": [
-                "Meta",
-                "Chevrolet",
-                "2020 Chevrolet Silverado LT Trail Boss",
-                "AWD",
-                "简单",
-                "越野胎",
-                "全能",
-                "Noa Seako",
-                "南岸57.2 稳定性很好 大跳坡大概率会陷地 新手手离越野启蒙车",
-                "车展"
-              ],
-              "row": 16
-            },
-            {
-              "cells": [
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "lphanhan",
-                "",
-                ""
-              ],
-              "row": 17
-            },
-            {
-              "car": {
                 "make": "Dodge",
                 "text": "1969 Dodge Charger Daytona HEMI"
               },
@@ -70490,7 +70471,7 @@
                 "瑠璃光寺 1:59.4 南岸 56.1 悬挂偶尔在地形复杂的地方犯病 高速弯和全段加速都很优秀，车尾偏滑",
                 "车展"
               ],
-              "row": 18
+              "row": 16
             },
             {
               "cells": [
@@ -70505,7 +70486,7 @@
                 "",
                 ""
               ],
-              "row": 19
+              "row": 17
             },
             {
               "car": {
@@ -70524,7 +70505,7 @@
                 "高城 2:23.1 瑠璃光寺 2:00.3 南岸56.3 加速很快 弯道手感很好 悬挂在肌肉车中属于顶尖水平 底盘高过水减速较少 305后胎车尾微滑限制圈速",
                 "季节赛奖励"
               ],
-              "row": 20
+              "row": 18
             },
             {
               "cells": [
@@ -70539,7 +70520,7 @@
                 "",
                 ""
               ],
-              "row": 21
+              "row": 19
             },
             {
               "car": {
@@ -70558,7 +70539,7 @@
                 "南岸56.3 加速很不错，车头偏重悬挂时不时犯病 水坑都能把方向拉歪",
                 "收集簿/ 地平线传奇赛/ 地平线宣传活动4500分奖励"
               ],
-              "row": 23
+              "row": 21
             },
             {
               "car": {
@@ -70577,7 +70558,7 @@
                 "高城 2:23.5 瑠璃光寺 2:00.1 前中段加速一般 后段不错 弯速很快 车尾微滑 像是更稳定的肌肉车 强度意外的还不错 越野也可以优雅 适合后段图",
                 "季节赛奖励"
               ],
-              "row": 25
+              "row": 23
             },
             {
               "cells": [
@@ -70592,7 +70573,7 @@
                 "",
                 ""
               ],
-              "row": 26
+              "row": 24
             },
             {
               "car": {
@@ -70611,7 +70592,7 @@
                 "高城 2:23.2 瑠璃光寺 2:00.2 南岸57.1 加速非常快 后段快 低速弯快高速一般 整体偏船 315后胎限制强度",
                 "车展"
               ],
-              "row": 27
+              "row": 25
             },
             {
               "cells": [
@@ -70626,7 +70607,7 @@
                 "",
                 ""
               ],
-              "row": 28
+              "row": 26
             },
             {
               "car": {
@@ -70645,7 +70626,7 @@
                 "高城 2:22.8 瑠璃光寺 2:01.2 全段加速非常快 弯速相对一般 175前胎 抓地过弯时可能会推 需要一点手刹辅助 依旧肌肉车不能过水落地容易坠机",
                 "车展"
               ],
-              "row": 29
+              "row": 27
             },
             {
               "car": {
@@ -70664,7 +70645,7 @@
                 "大佛寺前世界纪录",
                 "车展"
               ],
-              "row": 31
+              "row": 29
             },
             {
               "car": {
@@ -70683,7 +70664,7 @@
                 "南岸56.6 后轴非常抓地 稳定性不错 动力偏弱 没有鲜明个性的肌肉车",
                 "车展"
               ],
-              "row": 33
+              "row": 31
             },
             {
               "car": {
@@ -70702,7 +70683,7 @@
                 "南岸56.7 悬挂还行 没有暗病 高速弯操控较弱 永远可以相信Dart叔叔的雷霆动力",
                 "抽奖"
               ],
-              "row": 35
+              "row": 33
             },
             {
               "car": {
@@ -70721,7 +70702,7 @@
                 "南岸56.6 悬挂中等偏下，大跳坡保险杠容易把车掀起来 操控手感还不错",
                 "车展"
               ],
-              "row": 37
+              "row": 35
             },
             {
               "car": {
@@ -70740,7 +70721,7 @@
                 "传奇岛32.1干净 抓地力很强 前中段加速非常快 但前轮抓地力较弱 有些地方偏推",
                 "季节赛奖励"
               ],
-              "row": 39
+              "row": 37
             },
             {
               "car": {
@@ -70758,6 +70739,25 @@
                 "CaiGou YYY",
                 "高城 2:23.8 瑠璃光寺 2:00.7 180MM的前胎有时候会推头 整体难度高 纯冲刺车 弯速较慢 依旧心情悬挂 有时容易弹车尾坠机 落地需谨慎",
                 "车展"
+              ],
+              "row": 39
+            },
+            {
+              "car": {
+                "make": "Ford",
+                "text": "2005 Ford GT"
+              },
+              "cells": [
+                "T0.5",
+                "Ford",
+                "2005 Ford GT",
+                "AWD",
+                "简单",
+                "越野胎",
+                "操控",
+                "Zookiiwi",
+                "跳台少的圈图这辆车比较快",
+                "秘藏座驾"
               ],
               "row": 41
             },
@@ -75231,12 +75231,12 @@
             {
               "car": {
                 "make": "Renault",
-                "text": "1968 Renault 4L Mxport"
+                "text": "1968 Renault 4L Export"
               },
               "cells": [
                 "T2",
                 "Renault",
-                "1968 Renault 4L Mxport",
+                "1968 Renault 4L Export",
                 "FWD",
                 "非常困难",
                 "拉力胎",
@@ -77557,7 +77557,7 @@
                 "原厂胎",
                 "动力",
                 "CaiGou YYY",
-                "高城 2:34.8 瑠璃光寺 2:05.2 原厂胎机抓非常不错 弯速快 同时加速后段也不落下风 但是自重较大 低速弯反应比较迟钝 整体很均衡好开的原厂胎",
+                "高城 2:34.8 瑠璃光寺 2:05.2(世界纪录) 原厂胎机抓非常不错 弯速快 同时加速后段也不落下风 但是自重较大 低速弯反应比较迟钝 整体很均衡好开的原厂胎",
                 "季节赛奖励"
               ],
               "row": 9

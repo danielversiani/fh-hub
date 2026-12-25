@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T18:46:20.386Z",
+  "generatedAt": "2026-12-25T13:51:35.078Z",
   "items": [
     {
       "buildTags": [
@@ -241,7 +241,7 @@
       "buildTags": [],
       "carId": "1968-dodge-dart-hemi-super-stock",
       "categories": [
-        "meta"
+        "off-meta"
       ],
       "class": "S1",
       "confidence": 0.8,
@@ -255,20 +255,20 @@
         "en": "A little rocket with lots of grip; suspension is a bit bouncy.",
         "pt-br": "Um foguetinho com muita aderência; suspensão um pouco saltitante."
       },
-      "metaRank": 3,
+      "metaRank": 5,
       "name": "S1 cross-country AWD",
       "observations": [
         {
           "raw": {},
-          "row": 8,
+          "row": 14,
           "sourceId": "noa-miyako",
           "tab": "s1-cross-country"
         }
       ],
       "role": "power",
-      "score": 0.62,
+      "score": 0.526,
       "surface": "cross-country",
-      "tier": "meta",
+      "tier": "t1",
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "lphanhan"
@@ -360,12 +360,12 @@
         "en": "Decent suspension, no hidden flaws; weak in fast corners. You can always trust the Dart's thunderous power.",
         "pt-br": "Suspensão razoável, sem defeitos escondidos; fraco nas curvas de alta. Sempre dá para confiar na potência do Dart."
       },
-      "metaRank": 16,
+      "metaRank": 15,
       "name": "A cross-country AWD",
       "observations": [
         {
           "raw": {},
-          "row": 35,
+          "row": 33,
           "sourceId": "noa-miyako",
           "tab": "a-cross-country"
         }
@@ -424,13 +424,13 @@
       "buildTags": [],
       "carId": "1968-dodge-dart-hemi-super-stock",
       "categories": [
-        "meta"
+        "off-meta"
       ],
       "class": "S1",
       "confidence": 0.85,
       "createdAt": "2026-05-30",
       "id": "sc-752385555",
-      "metaRank": 3,
+      "metaRank": 5,
       "name": "CC META Rocket",
       "observations": [
         {
@@ -440,10 +440,10 @@
           "tab": "online"
         }
       ],
-      "score": 0.557,
+      "score": 0.486,
       "shareCode": "752385555",
       "surface": "cross-country",
-      "tier": "meta",
+      "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "zvtcjau"
     }

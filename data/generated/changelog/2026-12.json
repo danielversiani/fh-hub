@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T06:04:40.432Z",
+  "generatedAt": "2026-12-25T13:51:35.078Z",
   "items": [
     {
       "at": "2026-12-01T02:10:30.458Z",
@@ -9687,6 +9687,102 @@
       "kind": "added",
       "sourceId": "noa-miyako",
       "surface": "dirt"
+    },
+    {
+      "after": "meta",
+      "at": "2026-12-25T13:51:35.078Z",
+      "before": "meta-plus",
+      "carId": "1968-alfa-romeo-autodelta-tipo-33-2-daytona",
+      "class": "S1",
+      "entity": {
+        "id": "noa-miyako|1968-alfa-romeo-autodelta-tipo-33-2-daytona|S1|cross-country",
+        "type": "meta-ranking"
+      },
+      "kind": "tier-down",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country"
+    },
+    {
+      "after": "t1",
+      "at": "2026-12-25T13:51:35.078Z",
+      "before": "meta",
+      "carId": "1968-dodge-dart-hemi-super-stock",
+      "class": "S1",
+      "entity": {
+        "id": "noa-miyako|1968-dodge-dart-hemi-super-stock|S1|cross-country",
+        "type": "meta-ranking"
+      },
+      "kind": "tier-down",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country"
+    },
+    {
+      "after": "t2",
+      "at": "2026-12-25T13:51:35.078Z",
+      "carId": "1968-renault-4l-export",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|1968-renault-4l-export|B|road",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "t0.5",
+      "at": "2026-12-25T13:51:35.078Z",
+      "before": "meta-plus",
+      "carId": "2005-ford-gt",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|2005-ford-gt|A|cross-country",
+        "type": "meta-ranking"
+      },
+      "kind": "tier-down",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country"
+    },
+    {
+      "after": "t0.5",
+      "at": "2026-12-25T13:51:35.078Z",
+      "before": "t1",
+      "carId": "2017-ford-25-brocky-ultra4-bronco-rtr",
+      "class": "S1",
+      "entity": {
+        "id": "noa-miyako|2017-ford-25-brocky-ultra4-bronco-rtr|S1|cross-country",
+        "type": "meta-ranking"
+      },
+      "kind": "tier-up",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country"
+    },
+    {
+      "after": "t0.5",
+      "at": "2026-12-25T13:51:35.078Z",
+      "before": "t1",
+      "carId": "2025-porsche-macan-gts",
+      "class": "S1",
+      "entity": {
+        "id": "noa-miyako|2025-porsche-macan-gts|S1|cross-country",
+        "type": "meta-ranking"
+      },
+      "kind": "tier-up",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country"
+    },
+    {
+      "after": "B road FWD",
+      "at": "2026-12-25T13:51:35.078Z",
+      "carId": "1968-renault-4l-export",
+      "class": "B",
+      "entity": {
+        "id": "nc-77e8ca8fa8",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
     }
   ],
   "schemaVersion": 1
