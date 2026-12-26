@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T20:06:03.825Z",
+  "generatedAt": "2026-12-26T00:01:48.024Z",
   "items": [
     {
       "carId": "2021-bmw-m4-competition-coupe",
@@ -304,7 +304,7 @@
     {
       "carId": "2023-acura-integra-a-spec",
       "category": "off-meta",
-      "confidence": 0.8,
+      "confidence": 0.85,
       "eventId": "s07-spring--championship--streets-ahead",
       "origin": "rules",
       "reasons": [
@@ -314,9 +314,15 @@
             "source": "noa-miyako",
             "tier": "meta"
           }
+        },
+        {
+          "key": "reason.sources",
+          "params": {
+            "count": 2
+          }
         }
       ],
-      "score": 0.701,
+      "score": 0.801,
       "seasonId": "s07-spring",
       "tuneId": "sc-101219833"
     },

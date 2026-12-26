@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T06:04:40.432Z",
+  "generatedAt": "2026-12-26T00:01:48.024Z",
   "items": [
     {
       "buildTags": [],
@@ -797,9 +797,7 @@
     {
       "buildTags": [],
       "carId": "2019-ginetta-g40-junior",
-      "categories": [
-        "off-meta"
-      ],
+      "categories": [],
       "class": "B",
       "confidence": 0.8,
       "credited": true,
@@ -839,9 +837,7 @@
     {
       "buildTags": [],
       "carId": "2019-ginetta-g40-junior",
-      "categories": [
-        "off-meta"
-      ],
+      "categories": [],
       "class": "B",
       "confidence": 0.8,
       "drivetrain": "RWD",
@@ -892,7 +888,7 @@
       "observations": [
         {
           "raw": {},
-          "row": 50,
+          "row": 66,
           "sourceId": "fhstats",
           "tab": "online"
         },
@@ -929,7 +925,8 @@
         "off-meta"
       ],
       "class": "A",
-      "confidence": 0.8,
+      "confidence": 0.85,
+      "createdAt": "2026-09-18",
       "credited": true,
       "difficulty": "very-easy",
       "drivetrain": "AWD",
@@ -946,17 +943,23 @@
         "pt-br": ""
       },
       "metaRank": 71,
-      "name": "A Handling-Allround",
+      "name": "A Class Destroyer",
       "observations": [
         {
           "raw": {},
           "row": 94,
           "sourceId": "attax-johnson",
           "tab": "horizon-6"
+        },
+        {
+          "raw": {},
+          "row": 309,
+          "sourceId": "fhstats",
+          "tab": "online"
         }
       ],
       "role": "handling",
-      "score": 0.607,
+      "score": 0.707,
       "shareCode": "135913002",
       "surface": "road",
       "tier": "t1",
@@ -967,112 +970,7 @@
     {
       "buildTags": [],
       "carId": "2019-ginetta-g40-junior",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "A",
-      "confidence": 0.85,
-      "createdAt": "2026-09-11",
-      "id": "sc-161705930",
-      "metaRank": 76,
-      "name": "A Dirt Super Handling Meta",
-      "notes": "Meta+ Alternative 1 for tighter, handling-heavy A Dirt layouts.",
-      "observations": [
-        {
-          "raw": {},
-          "row": 54,
-          "sourceId": "fhstats",
-          "tab": "online"
-        }
-      ],
-      "score": 0.558,
-      "shareCode": "161705930",
-      "surface": "dirt",
-      "tier": "t1.5",
-      "tierSource": "meta-table",
-      "tunerId": "zvtcjau"
-    },
-    {
-      "buildTags": [],
-      "carId": "2019-ginetta-g40-junior",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "A",
-      "confidence": 0.8,
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "id": "sc-172077951",
-      "lapRefs": [
-        {
-          "time": "1:00.1",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川 1:00.1",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 71,
-      "name": "A Road Meta V1.1",
-      "notes": "Road circuits, some balanced sprints, and handling or balanced Street tracks.",
-      "observations": [
-        {
-          "raw": {},
-          "row": 49,
-          "sourceId": "fhstats",
-          "tab": "online"
-        }
-      ],
-      "role": "handling",
-      "score": 0.62,
-      "shareCode": "172077951",
-      "surface": "road",
-      "tier": "t1",
-      "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "k1z-bard"
-    },
-    {
-      "buildTags": [],
-      "carId": "2019-ginetta-g40-junior",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "A",
-      "confidence": 0.8,
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "id": "sc-178646643",
-      "metaRank": 176,
-      "name": "A Road 2.2G V1.1",
-      "notes": "Road circuits and handling-focused Street tracks.",
-      "observations": [
-        {
-          "raw": {},
-          "row": 47,
-          "sourceId": "fhstats",
-          "tab": "online"
-        }
-      ],
-      "role": "handling",
-      "score": 0.545,
-      "shareCode": "178646643",
-      "surface": "road",
-      "tier": "t2",
-      "tierSource": "meta-table",
-      "tires": "super-slick",
-      "tunerId": "noa-miyako"
-    },
-    {
-      "buildTags": [],
-      "carId": "2019-ginetta-g40-junior",
-      "categories": [
-        "off-meta"
-      ],
+      "categories": [],
       "class": "B",
       "confidence": 0.8,
       "id": "sc-479951949",
@@ -1082,7 +980,7 @@
       "observations": [
         {
           "raw": {},
-          "row": 46,
+          "row": 65,
           "sourceId": "fhstats",
           "tab": "online"
         }
@@ -1093,61 +991,6 @@
       "tier": "t2",
       "tierSource": "meta-table",
       "tunerId": "k1z-bard"
-    },
-    {
-      "buildTags": [],
-      "carId": "2019-ginetta-g40-junior",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "A",
-      "confidence": 0.85,
-      "createdAt": "2026-09-10",
-      "id": "sc-567021240",
-      "metaRank": 76,
-      "name": "A Dirt Well-Balanced Meta",
-      "notes": "Meta+ primary recommendation for the wider A Dirt circuit set.",
-      "observations": [
-        {
-          "raw": {},
-          "row": 52,
-          "sourceId": "fhstats",
-          "tab": "online"
-        }
-      ],
-      "score": 0.558,
-      "shareCode": "567021240",
-      "surface": "dirt",
-      "tier": "t1.5",
-      "tierSource": "meta-table",
-      "tunerId": "rocklxd"
-    },
-    {
-      "buildTags": [],
-      "carId": "2019-ginetta-g40-junior",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "A",
-      "confidence": 0.8,
-      "id": "sc-864570163",
-      "metaRank": 71,
-      "name": "Ty Sola 1.2",
-      "notes": "Balanced build for Road circuits, balanced sprints and handling or balanced Street tracks.",
-      "observations": [
-        {
-          "raw": {},
-          "row": 48,
-          "sourceId": "fhstats",
-          "tab": "online"
-        }
-      ],
-      "score": 0.571,
-      "shareCode": "864570163",
-      "surface": "road",
-      "tier": "t1",
-      "tierSource": "meta-table",
-      "tunerId": "msr-sam"
     }
   ],
   "schemaVersion": 1

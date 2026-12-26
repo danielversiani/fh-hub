@@ -1,63 +1,14 @@
 {
-  "generatedAt": "2026-12-24T15:29:18.514Z",
+  "generatedAt": "2026-12-26T00:01:48.024Z",
   "items": [
     {
       "buildTags": [
         "powerbuild"
       ],
       "carId": "1995-toyota-j-and-j-motorsport-supra-wtac",
-      "categories": [],
-      "class": "S1",
-      "confidence": 0.8,
-      "credited": true,
-      "difficulty": "death",
-      "drivetrain": "RWD",
-      "id": "nc-1f9b47f95f",
-      "lapRefs": [
-        {
-          "time": "53.8",
-          "track": "Shirakawa"
-        }
+      "categories": [
+        "meta"
       ],
-      "metaNotes": "白川 53.8",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 25,
-      "name": "Legend Island WR",
-      "observations": [
-        {
-          "raw": {
-            "Car": "1995 Toyota J&J Motorspsort Supra WTAC",
-            "Comment": "Powerbuild",
-            "Design": "MEOWSCARADA",
-            "Designer": "Saffies",
-            "Drivetrain": "RWD",
-            "Terrain": "Road",
-            "Tune": "Legend Island WR",
-            "Tuner": "LetzeLU",
-            "fill": "FF7030A0"
-          },
-          "row": 2962,
-          "sourceId": "kleis",
-          "tab": "fh6"
-        }
-      ],
-      "role": "power",
-      "score": 0.545,
-      "surface": "road",
-      "tier": "t0.5",
-      "tierSource": "meta-table",
-      "tires": "drift",
-      "tunerId": "letzelu"
-    },
-    {
-      "buildTags": [
-        "powerbuild"
-      ],
-      "carId": "1995-toyota-j-and-j-motorsport-supra-wtac",
-      "categories": [],
       "class": "S1",
       "confidence": 0.8,
       "drivetrain": "RWD",
@@ -192,7 +143,9 @@
         "powerbuild"
       ],
       "carId": "1995-toyota-j-and-j-motorsport-supra-wtac",
-      "categories": [],
+      "categories": [
+        "meta"
+      ],
       "class": "S1",
       "confidence": 0.8,
       "drivetrain": "RWD",
@@ -330,11 +283,16 @@
       "tunerId": "k1z-gray"
     },
     {
-      "buildTags": [],
+      "buildTags": [
+        "powerbuild"
+      ],
       "carId": "1995-toyota-j-and-j-motorsport-supra-wtac",
-      "categories": [],
+      "categories": [
+        "meta"
+      ],
       "class": "S1",
-      "confidence": 0.8,
+      "confidence": 0.85,
+      "createdAt": "2026-06-02",
       "credited": true,
       "difficulty": "death",
       "drivetrain": "RWD",
@@ -351,17 +309,39 @@
         "pt-br": ""
       },
       "metaRank": 25,
-      "name": "S1 Acceleration-Speed",
+      "name": "Legend Island WR",
       "observations": [
         {
           "raw": {},
           "row": 227,
           "sourceId": "attax-johnson",
           "tab": "horizon-6"
+        },
+        {
+          "raw": {},
+          "row": 288,
+          "sourceId": "fhstats",
+          "tab": "online"
+        },
+        {
+          "raw": {
+            "Car": "1995 Toyota J&J Motorspsort Supra WTAC",
+            "Comment": "Powerbuild",
+            "Design": "MEOWSCARADA",
+            "Designer": "Saffies",
+            "Drivetrain": "RWD",
+            "Terrain": "Road",
+            "Tune": "Legend Island WR",
+            "Tuner": "LetzeLU",
+            "fill": "FF7030A0"
+          },
+          "row": 2962,
+          "sourceId": "kleis",
+          "tab": "fh6"
         }
       ],
       "role": "power",
-      "score": 0.532,
+      "score": 0.686,
       "shareCode": "177250900",
       "surface": "road",
       "tier": "t0.5",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T20:06:03.825Z",
+  "generatedAt": "2026-12-26T00:01:48.024Z",
   "items": [
     {
       "buildTags": [
@@ -4125,7 +4125,7 @@
       "buildTags": [],
       "carId": "2004-maserati-mc12",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "drivetrain": "AWD",
@@ -6447,9 +6447,7 @@
     {
       "buildTags": [],
       "carId": "2005-ford-gt",
-      "categories": [
-        "off-meta"
-      ],
+      "categories": [],
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-11f5985828",
@@ -6638,41 +6636,6 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "aeroplane7616"
-    },
-    {
-      "buildTags": [],
-      "carId": "2004-maserati-mc12",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "S1",
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "id": "nc-12485debc9",
-      "lapRefs": [
-        {
-          "time": "54.1",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川 54.1 弯速非常快的同时阻力低 加速和后段也不落下风",
-      "metaNotesI18n": {
-        "en": "Very fast in corners with low drag, and holds its own in acceleration and top speed.",
-        "pt-br": "Muito rápido nas curvas e com arrasto baixo, sem perder na aceleração nem na velocidade final."
-      },
-      "metaRank": 10,
-      "name": "Road Allround 54.5 Shira Clean",
-      "role": "allround",
-      "score": 0.706,
-      "sourceIds": [
-        "letzelu-shirakawa"
-      ],
-      "surface": "road",
-      "tier": "meta",
-      "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "letzelu"
     },
     {
       "buildTags": [],
@@ -11182,7 +11145,7 @@
       "buildTags": [],
       "carId": "1992-honda-nsx-r",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "A",
       "drivetrain": "RWD",
@@ -11469,41 +11432,6 @@
       "buildTags": [
         "powerbuild"
       ],
-      "carId": "1995-toyota-j-and-j-motorsport-supra-wtac",
-      "categories": [],
-      "class": "S1",
-      "credited": true,
-      "difficulty": "death",
-      "drivetrain": "RWD",
-      "id": "nc-1f9b47f95f",
-      "lapRefs": [
-        {
-          "time": "53.8",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川 53.8",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 25,
-      "name": "Legend Island WR",
-      "role": "power",
-      "score": 0.545,
-      "sourceIds": [
-        "kleis"
-      ],
-      "surface": "road",
-      "tier": "t0.5",
-      "tierSource": "meta-table",
-      "tires": "drift",
-      "tunerId": "letzelu"
-    },
-    {
-      "buildTags": [
-        "powerbuild"
-      ],
       "carId": "1990-mazda-savanna-rx-7",
       "categories": [],
       "class": "B",
@@ -11524,7 +11452,9 @@
         "powerbuild"
       ],
       "carId": "1995-toyota-j-and-j-motorsport-supra-wtac",
-      "categories": [],
+      "categories": [
+        "meta"
+      ],
       "class": "S1",
       "drivetrain": "RWD",
       "id": "nc-1fa4f3b829",
@@ -12314,7 +12244,7 @@
       "buildTags": [],
       "carId": "2004-maserati-mc12",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "drivetrain": "AWD",
@@ -12737,7 +12667,7 @@
       "buildTags": [],
       "carId": "1992-honda-nsx-r",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "A",
       "drivetrain": "AWD",
@@ -12949,36 +12879,6 @@
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "letzelu"
-    },
-    {
-      "buildTags": [],
-      "carId": "1965-shelby-cobra-daytona-coupe",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "A",
-      "credited": true,
-      "difficulty": "medium",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-242447b7d7",
-      "metaNotes": "大佛寺 南岸世界纪录 极致的加速配合纯粹的操控 硬实力过强的优点被卡底盘的悬挂平衡了(? 只要没有过水和大跳坡即可享受极致的越野",
-      "metaNotesI18n": {
-        "en": "World record at Daibutsu-ji and Nangan. Extreme acceleration and pure handling; the weak point is a suspension that scrapes the floor. Away from water and big jumps, it is off-road at its best.",
-        "pt-br": "Recorde mundial em Daibutsu-ji e em Nangan. Aceleração extrema e dirigibilidade pura; o ponto fraco é a suspensão que raspa o assoalho. Sem água e sem saltos grandes, é off-road no máximo."
-      },
-      "metaRank": 3,
-      "name": "A cross-country AWD",
-      "role": "power",
-      "score": 0.685,
-      "sourceIds": [
-        "noa-miyako"
-      ],
-      "surface": "cross-country",
-      "tier": "meta-plus",
-      "tierSource": "meta-table",
-      "tires": "offroad",
-      "tunerId": "zookiiwi"
     },
     {
       "buildTags": [],
@@ -15421,36 +15321,6 @@
     },
     {
       "buildTags": [],
-      "carId": "2020-ford-super-duty-f-450-drw-platinum",
-      "categories": [
-        "meta"
-      ],
-      "class": "B",
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-2b0162c2fc",
-      "metaNotes": "操控版本 赛用变速箱",
-      "metaNotesI18n": {
-        "en": "Handling version, with a race gearbox.",
-        "pt-br": "Versão de curvas, com câmbio de corrida."
-      },
-      "metaRank": 6,
-      "name": "B dirt AWD",
-      "role": "allround",
-      "score": 0.713,
-      "sourceIds": [
-        "noa-miyako"
-      ],
-      "surface": "dirt",
-      "tier": "meta",
-      "tierSource": "meta-table",
-      "tires": "offroad",
-      "tunerId": "thedannny"
-    },
-    {
-      "buildTags": [],
       "carId": "1972-chevrolet-k-10-custom",
       "categories": [
         "meta"
@@ -17290,7 +17160,7 @@
       "buildTags": [],
       "carId": "2005-porsche-cayman-gt3-wtac",
       "categories": [
-        "meta"
+        "off-meta"
       ],
       "class": "S1",
       "drivetrain": "RWD",
@@ -17908,7 +17778,7 @@
       "buildTags": [],
       "carId": "1992-honda-nsx-r",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "A",
       "drivetrain": "AWD",
@@ -18081,7 +17951,7 @@
       ],
       "carId": "1992-honda-nsx-r",
       "categories": [
-        "off-meta",
+        "meta",
         "purist"
       ],
       "class": "A",
@@ -18346,41 +18216,6 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "inayamei"
-    },
-    {
-      "buildTags": [],
-      "carId": "2004-maserati-mc12",
-      "categories": [
-        "meta"
-      ],
-      "class": "A",
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "id": "nc-32223a83d6",
-      "lapRefs": [
-        {
-          "time": "59.2",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川59.2",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 6,
-      "name": "59.2 Clean (avoid curbs)",
-      "role": "allround",
-      "score": 0.78,
-      "sourceIds": [
-        "letzelu-shirakawa"
-      ],
-      "surface": "road",
-      "tier": "meta-plus",
-      "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "letzelu"
     },
     {
       "buildTags": [],
@@ -20561,7 +20396,7 @@
       "buildTags": [],
       "carId": "1992-honda-nsx-r",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "A",
       "drivetrain": "AWD",
@@ -20875,7 +20710,7 @@
       "buildTags": [],
       "carId": "2004-maserati-mc12",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "drivetrain": "AWD",
@@ -21962,7 +21797,7 @@
       "buildTags": [],
       "carId": "2004-maserati-mc12",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "drivetrain": "AWD",
@@ -24066,6 +23901,7 @@
       "tunerId": "sr1-rain"
     },
     {
+      "brainAfk": "auto",
       "buildTags": [],
       "carId": "2008-mazda-furai",
       "categories": [
@@ -24598,7 +24434,7 @@
       "buildTags": [],
       "carId": "1992-honda-nsx-r",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "A",
       "credited": true,
@@ -24955,7 +24791,7 @@
       "buildTags": [],
       "carId": "1992-honda-nsx-r",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "A",
       "credited": true,
@@ -25099,7 +24935,7 @@
       "buildTags": [],
       "carId": "1983-nissan-11-tomica-skyline-turbo-super-silhouette",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "drivetrain": "AWD",
@@ -27526,7 +27362,7 @@
       "buildTags": [],
       "carId": "1985-toyota-sprinter-trueno-gt-apex-forza-edition",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "credited": true,
@@ -28462,7 +28298,7 @@
       "buildTags": [],
       "carId": "2004-maserati-mc12",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "drivetrain": "AWD",
@@ -30510,7 +30346,7 @@
       "buildTags": [],
       "carId": "2005-honda-nsx-r-gt",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "A",
       "drivetrain": "AWD",
@@ -32908,7 +32744,7 @@
       "buildTags": [],
       "carId": "2005-honda-nsx-r-gt",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "A",
       "credited": true,
@@ -35476,7 +35312,7 @@
       "buildTags": [],
       "carId": "1992-honda-nsx-r",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "A",
       "credited": true,
@@ -35754,7 +35590,7 @@
       ],
       "carId": "1992-honda-nsx-r",
       "categories": [
-        "off-meta",
+        "meta",
         "purist"
       ],
       "class": "A",
@@ -38032,7 +37868,9 @@
         "powerbuild"
       ],
       "carId": "1971-datsun-46-v-sport-1600-wtac",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "S2",
       "drivetrain": "RWD",
       "id": "nc-6a19e324ad",
@@ -39834,7 +39672,7 @@
       "buildTags": [],
       "carId": "2005-honda-nsx-r-gt",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "A",
       "credited": true,
@@ -40610,7 +40448,7 @@
       "buildTags": [],
       "carId": "1983-nissan-11-tomica-skyline-turbo-super-silhouette",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "drivetrain": "RWD",
@@ -40807,7 +40645,7 @@
       "buildTags": [],
       "carId": "2004-maserati-mc12",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "credited": true,
@@ -41261,7 +41099,7 @@
       ],
       "carId": "2005-honda-nsx-r-gt",
       "categories": [
-        "off-meta",
+        "meta",
         "purist"
       ],
       "class": "A",
@@ -42210,7 +42048,7 @@
       "buildTags": [],
       "carId": "2004-maserati-mc12",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "credited": true,
@@ -44488,7 +44326,7 @@
       ],
       "carId": "2005-honda-nsx-r-gt",
       "categories": [
-        "off-meta",
+        "meta",
         "purist"
       ],
       "class": "A",
@@ -45432,7 +45270,7 @@
       "buildTags": [],
       "carId": "2004-maserati-mc12",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "drivetrain": "AWD",
@@ -46706,6 +46544,7 @@
       "tunerId": "lnvrtebrate"
     },
     {
+      "brainAfk": "auto",
       "buildTags": [],
       "carId": "2024-chevrolet-camaro-zl1",
       "categories": [
@@ -47767,9 +47606,7 @@
     {
       "buildTags": [],
       "carId": "2005-ford-gt",
-      "categories": [
-        "off-meta"
-      ],
+      "categories": [],
       "class": "S1",
       "credited": true,
       "difficulty": "medium",
@@ -48406,7 +48243,7 @@
       ],
       "carId": "2005-honda-nsx-r-gt",
       "categories": [
-        "off-meta",
+        "meta",
         "purist"
       ],
       "class": "A",
@@ -48545,6 +48382,7 @@
       "tunerId": "tonton6427"
     },
     {
+      "brainAfk": "auto",
       "buildTags": [],
       "carId": "2024-chevrolet-camaro-zl1",
       "categories": [
@@ -48660,7 +48498,7 @@
       ],
       "carId": "2008-dodge-viper-srt-10-acr",
       "categories": [
-        "meta"
+        "off-meta"
       ],
       "class": "A",
       "drivetrain": "RWD",
@@ -50667,7 +50505,7 @@
       "buildTags": [],
       "carId": "2004-maserati-mc12",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "drivetrain": "AWD",
@@ -53436,7 +53274,7 @@
       ],
       "carId": "1992-honda-nsx-r",
       "categories": [
-        "off-meta",
+        "meta",
         "purist"
       ],
       "class": "A",
@@ -53736,7 +53574,7 @@
       ],
       "carId": "2004-maserati-mc12",
       "categories": [
-        "off-meta",
+        "meta",
         "purist"
       ],
       "class": "S1",
@@ -54042,7 +53880,7 @@
       "buildTags": [],
       "carId": "2004-maserati-mc12",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "drivetrain": "AWD",
@@ -54465,7 +54303,7 @@
       "buildTags": [],
       "carId": "2004-maserati-mc12",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "credited": true,
@@ -54695,7 +54533,7 @@
       "buildTags": [],
       "carId": "2004-maserati-mc12",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "credited": true,
@@ -54814,7 +54652,7 @@
       "buildTags": [],
       "carId": "1983-nissan-11-tomica-skyline-turbo-super-silhouette",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "credited": true,
@@ -55559,6 +55397,7 @@
       "tunerId": "letzelu"
     },
     {
+      "brainAfk": "auto",
       "buildTags": [],
       "carId": "2004-maserati-mc12",
       "categories": [
@@ -55707,7 +55546,7 @@
       "buildTags": [],
       "carId": "2004-maserati-mc12",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "id": "nc-9ac37ed8c4",
@@ -55928,37 +55767,6 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "drx-q3"
-    },
-    {
-      "brainAfk": "auto",
-      "buildTags": [],
-      "carId": "1991-mazda-55-mazda-787b",
-      "categories": [
-        "meta"
-      ],
-      "class": "R",
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-9b4534cf13",
-      "metaNotes": "歌莉娅世界纪录",
-      "metaNotesI18n": {
-        "en": "World record at Gloria.",
-        "pt-br": "Recorde mundial em Gloria."
-      },
-      "metaRank": 3,
-      "name": "R road AWD",
-      "role": "allround",
-      "score": 0.751,
-      "sourceIds": [
-        "noa-miyako"
-      ],
-      "surface": "road",
-      "tier": "meta-plus",
-      "tierSource": "meta-table",
-      "tires": "super-slick",
-      "tunerId": "k1z-howzer"
     },
     {
       "buildTags": [
@@ -56244,7 +56052,7 @@
       "buildTags": [],
       "carId": "2004-maserati-mc12",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "drivetrain": "AWD",
@@ -61392,6 +61200,7 @@
       "tunerId": "k1z-bard"
     },
     {
+      "brainAfk": "auto",
       "buildTags": [],
       "carId": "2024-chevrolet-camaro-zl1",
       "categories": [
@@ -64195,9 +64004,7 @@
     {
       "buildTags": [],
       "carId": "2022-ford-f-150-lightning",
-      "categories": [
-        "meta"
-      ],
+      "categories": [],
       "class": "B",
       "credited": true,
       "difficulty": "medium",
@@ -64457,41 +64264,6 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "k1z-disco-doggo"
-    },
-    {
-      "buildTags": [],
-      "carId": "2008-mazda-furai",
-      "categories": [
-        "meta"
-      ],
-      "class": "S2",
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "id": "nc-b24a3bcc18",
-      "lapRefs": [
-        {
-          "time": "47.2",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川47.2 灵活四驱操控车",
-      "metaNotesI18n": {
-        "en": "Nimble AWD handling car.",
-        "pt-br": "Tração integral ágil, voltada para curvas."
-      },
-      "metaRank": 8,
-      "name": "Shirakawa V1 | New engine OP",
-      "role": "handling",
-      "score": 0.693,
-      "sourceIds": [
-        "letzelu-shirakawa"
-      ],
-      "surface": "road",
-      "tier": "meta",
-      "tierSource": "meta-table",
-      "tires": "other",
-      "tunerId": "letzelu"
     },
     {
       "buildTags": [
@@ -65211,7 +64983,7 @@
       "buildTags": [],
       "carId": "2004-maserati-mc12",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "drivetrain": "AWD",
@@ -66803,7 +66575,9 @@
         "powerbuild"
       ],
       "carId": "1995-toyota-j-and-j-motorsport-supra-wtac",
-      "categories": [],
+      "categories": [
+        "meta"
+      ],
       "class": "S1",
       "drivetrain": "RWD",
       "id": "nc-b8546c72e7",
@@ -67596,7 +67370,7 @@
       "buildTags": [],
       "carId": "2005-porsche-cayman-gt3-wtac",
       "categories": [
-        "meta"
+        "off-meta"
       ],
       "class": "S1",
       "credited": true,
@@ -67732,7 +67506,7 @@
       "buildTags": [],
       "carId": "2004-maserati-mc12",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "drivetrain": "AWD",
@@ -68386,7 +68160,7 @@
       "buildTags": [],
       "carId": "1965-shelby-cobra-daytona-coupe",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "A",
       "credited": true,
@@ -69101,6 +68875,7 @@
       "tunerId": "caigou-yyy"
     },
     {
+      "brainAfk": "auto",
       "buildTags": [],
       "carId": "2008-mazda-furai",
       "categories": [
@@ -69383,7 +69158,9 @@
     {
       "buildTags": [],
       "carId": "1971-datsun-46-v-sport-1600-wtac",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "S2",
       "id": "nc-beb87513ee",
       "name": "S2 Acceleration-Handling Full Handling",
@@ -71502,26 +71279,6 @@
     },
     {
       "buildTags": [],
-      "carId": "1965-shelby-cobra-daytona-coupe",
-      "categories": [
-        "meta"
-      ],
-      "class": "A",
-      "drivetrain": "AWD",
-      "id": "nc-c42d38b9ab",
-      "metaRank": 2,
-      "name": "A Dirt Meta",
-      "score": 0.61,
-      "sourceIds": [
-        "kleis"
-      ],
-      "surface": "dirt",
-      "tier": "meta-plus",
-      "tierSource": "meta-table",
-      "tunerId": "rocklxd"
-    },
-    {
-      "buildTags": [],
       "carId": "2016-cadillac-ats-v",
       "categories": [
         "off-meta"
@@ -73324,41 +73081,6 @@
     },
     {
       "buildTags": [],
-      "carId": "1983-nissan-11-tomica-skyline-turbo-super-silhouette",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "S1",
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "id": "nc-c99bdae604",
-      "lapRefs": [
-        {
-          "time": "54.2",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川 54.2",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 7,
-      "name": "Road Allround 54.2 Shira Clean ty Centri",
-      "role": "allround",
-      "score": 0.71,
-      "sourceIds": [
-        "kleis"
-      ],
-      "surface": "road",
-      "tier": "meta",
-      "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "letzelu"
-    },
-    {
-      "buildTags": [],
       "carId": "1966-hillman-imp",
       "categories": [],
       "class": "B",
@@ -73416,7 +73138,9 @@
     {
       "buildTags": [],
       "carId": "2004-mitsubishi-lancer-evolution-viii-mr-welcome-pack",
-      "categories": [],
+      "categories": [
+        "off-meta"
+      ],
       "class": "A",
       "credited": true,
       "difficulty": "very-easy",
@@ -74118,7 +73842,7 @@
       "buildTags": [],
       "carId": "2004-maserati-mc12",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "credited": true,
@@ -74377,26 +74101,6 @@
       "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "tonton6427"
-    },
-    {
-      "buildTags": [],
-      "carId": "1971-datsun-46-v-sport-1600-wtac",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "S1",
-      "drivetrain": "RWD",
-      "id": "nc-cbf61f0af9",
-      "name": "New Meta 53.4 Shira Clean",
-      "score": 0.598,
-      "sourceIds": [
-        "letzelu-shirakawa"
-      ],
-      "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
-      "tires": "drift",
-      "tunerId": "letzelu"
     },
     {
       "buildTags": [],
@@ -74688,6 +74392,7 @@
       "tunerId": "inayamei"
     },
     {
+      "brainAfk": "auto",
       "buildTags": [],
       "carId": "2004-maserati-mc12",
       "categories": [
@@ -75492,9 +75197,7 @@
     {
       "buildTags": [],
       "carId": "2022-ford-f-150-lightning",
-      "categories": [
-        "meta"
-      ],
+      "categories": [],
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-cf1f7f5244",
@@ -75599,9 +75302,7 @@
     {
       "buildTags": [],
       "carId": "2005-ford-gt",
-      "categories": [
-        "off-meta"
-      ],
+      "categories": [],
       "class": "S1",
       "credited": true,
       "difficulty": "medium",
@@ -77315,9 +77016,7 @@
     {
       "buildTags": [],
       "carId": "2005-ford-gt",
-      "categories": [
-        "off-meta"
-      ],
+      "categories": [],
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-d4d70ef577",
@@ -78018,7 +77717,7 @@
       ],
       "carId": "1983-nissan-11-tomica-skyline-turbo-super-silhouette",
       "categories": [
-        "off-meta",
+        "meta",
         "purist"
       ],
       "class": "S1",
@@ -78039,7 +77738,7 @@
       "buildTags": [],
       "carId": "2004-maserati-mc12",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "drivetrain": "AWD",
@@ -78876,25 +78575,6 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "zvtcjau"
-    },
-    {
-      "buildTags": [],
-      "carId": "2024-koenigsegg-gemera",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "S2",
-      "drivetrain": "RWD",
-      "id": "nc-d8b5a6cca1",
-      "name": "Queenology",
-      "score": 0.474,
-      "sourceIds": [
-        "kleis"
-      ],
-      "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
-      "tunerId": "k1z-gray"
     },
     {
       "buildTags": [],
@@ -80467,7 +80147,7 @@
       ],
       "carId": "1992-honda-nsx-r",
       "categories": [
-        "off-meta",
+        "meta",
         "purist"
       ],
       "class": "A",
@@ -81279,36 +80959,6 @@
       "tunerId": "msr-hokaze"
     },
     {
-      "buildTags": [],
-      "carId": "1990-honda-19-101-motorsport-crx-wtac",
-      "categories": [
-        "meta"
-      ],
-      "class": "S2",
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-e04de69eb9",
-      "metaNotes": "霜山世界记录 毛豆世界纪录 仅限小赛道",
-      "metaNotesI18n": {
-        "en": "World record at Shimanoyama and Edamame. Short tracks only.",
-        "pt-br": "Recorde mundial em Shimanoyama e em Edamame. Só para pistas curtas."
-      },
-      "metaRank": 7,
-      "name": "S2 road AWD",
-      "role": "handling",
-      "score": 0.713,
-      "sourceIds": [
-        "noa-miyako"
-      ],
-      "surface": "road",
-      "tier": "meta",
-      "tierSource": "meta-table",
-      "tires": "super-slick",
-      "tunerId": "by-jeeqz"
-    },
-    {
       "buildTags": [
         "purist"
       ],
@@ -81604,7 +81254,7 @@
       ],
       "carId": "2005-porsche-cayman-gt3-wtac",
       "categories": [
-        "meta",
+        "off-meta",
         "purist"
       ],
       "class": "S1",
@@ -83512,7 +83162,7 @@
       "buildTags": [],
       "carId": "2008-dodge-viper-srt-10-acr",
       "categories": [
-        "meta"
+        "off-meta"
       ],
       "class": "A",
       "drivetrain": "AWD",
@@ -84486,7 +84136,7 @@
       "buildTags": [],
       "carId": "1992-honda-nsx-r",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "A",
       "drivetrain": "AWD",
@@ -84623,6 +84273,25 @@
     },
     {
       "buildTags": [],
+      "carId": "2024-koenigsegg-gemera",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "S2",
+      "drivetrain": "AWD",
+      "id": "nc-ea7a2d0c32",
+      "name": "S2 ROAD",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "cirno1x"
+    },
+    {
+      "buildTags": [],
       "carId": "1979-toyota-fj40",
       "categories": [],
       "class": "B",
@@ -84732,7 +84401,7 @@
       "buildTags": [],
       "carId": "2004-maserati-mc12",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "drivetrain": "AWD",
@@ -84977,7 +84646,7 @@
       "buildTags": [],
       "carId": "2004-maserati-mc12",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "drivetrain": "AWD",
@@ -84992,41 +84661,6 @@
       "tier": "meta",
       "tierSource": "meta-table",
       "tunerId": "k1z-bard"
-    },
-    {
-      "buildTags": [],
-      "carId": "1968-alfa-romeo-autodelta-tipo-33-2-daytona",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "S1",
-      "credited": true,
-      "difficulty": "medium",
-      "drivetrain": "AWD",
-      "id": "nc-eb43bfb923",
-      "lapRefs": [
-        {
-          "time": "1:00.5",
-          "track": "Ine"
-        }
-      ],
-      "metaNotes": "“请使用标题含Dirt/CC的调校” 伊根00.5 南岸世界纪录 更多的power 操作上限会更高 越野拉力通用调校",
-      "metaNotesI18n": {
-        "en": "Use the tune with \"Dirt/CC\" in the title. World record at Nangan. More power and a higher ceiling; an all-purpose off-road and rally tune.",
-        "pt-br": "Use a tune com \"Dirt/CC\" no título. Recorde mundial em Nangan. Mais potência e teto mais alto; tune versátil para off-road e rally."
-      },
-      "metaRank": 2,
-      "name": "Strong Dirt/CC Allround Meta+++",
-      "role": "power",
-      "score": 0.648,
-      "sourceIds": [
-        "kleis"
-      ],
-      "surface": "cross-country",
-      "tier": "meta",
-      "tierSource": "meta-table",
-      "tires": "offroad",
-      "tunerId": "lphanhan"
     },
     {
       "buildTags": [
@@ -86051,9 +85685,7 @@
     {
       "buildTags": [],
       "carId": "2019-ginetta-g40-junior",
-      "categories": [
-        "off-meta"
-      ],
+      "categories": [],
       "class": "B",
       "credited": true,
       "difficulty": "very-easy",
@@ -87687,7 +87319,7 @@
       "buildTags": [],
       "carId": "2004-maserati-mc12",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "credited": true,
@@ -89995,7 +89627,7 @@
       "buildTags": [],
       "carId": "2008-dodge-viper-srt-10-acr",
       "categories": [
-        "meta"
+        "off-meta"
       ],
       "class": "A",
       "credited": true,
@@ -90851,9 +90483,7 @@
     {
       "buildTags": [],
       "carId": "2005-ford-gt",
-      "categories": [
-        "off-meta"
-      ],
+      "categories": [],
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-fb83d5c863",
@@ -91863,9 +91493,7 @@
     {
       "buildTags": [],
       "carId": "2019-ginetta-g40-junior",
-      "categories": [
-        "off-meta"
-      ],
+      "categories": [],
       "class": "B",
       "drivetrain": "RWD",
       "id": "nc-ff00acef0d",
@@ -92226,6 +91854,7 @@
         "off-meta"
       ],
       "class": "B",
+      "createdAt": "2026-11-03",
       "credited": true,
       "difficulty": "very-easy",
       "drivetrain": "AWD",
@@ -92242,12 +91871,13 @@
         "pt-br": ""
       },
       "metaRank": 6,
-      "name": "B Allround",
+      "name": "B Road Meta+ Allround V1.1 Shirakawa 1:04.3",
       "role": "allround",
-      "score": 0.701,
+      "score": 0.801,
       "shareCode": "101219833",
       "sourceIds": [
-        "attax-johnson"
+        "attax-johnson",
+        "fhstats"
       ],
       "surface": "road",
       "tier": "meta",
@@ -92552,13 +92182,17 @@
         "meta"
       ],
       "class": "A",
+      "createdAt": "2026-05-17",
+      "drivetrain": "AWD",
       "id": "sc-105069888",
       "metaRank": 2,
-      "name": "A Dirt Allround",
-      "score": 0.598,
+      "name": "A Dirt Meta",
+      "score": 0.746,
       "shareCode": "105069888",
       "sourceIds": [
-        "attax-johnson"
+        "attax-johnson",
+        "fhstats",
+        "kleis"
       ],
       "surface": "dirt",
       "tier": "meta-plus",
@@ -93351,7 +92985,7 @@
       "buildTags": [],
       "carId": "2005-porsche-cayman-gt3-wtac",
       "categories": [
-        "meta"
+        "off-meta"
       ],
       "class": "S1",
       "credited": true,
@@ -93638,7 +93272,7 @@
       "buildTags": [],
       "carId": "2008-dodge-viper-srt-10-acr",
       "categories": [
-        "meta"
+        "off-meta"
       ],
       "class": "A",
       "credited": true,
@@ -93714,7 +93348,7 @@
       "buildTags": [],
       "carId": "2005-porsche-cayman-gt3-wtac",
       "categories": [
-        "meta"
+        "off-meta"
       ],
       "class": "S1",
       "credited": true,
@@ -94245,7 +93879,7 @@
       "buildTags": [],
       "carId": "2005-porsche-cayman-gt3-wtac",
       "categories": [
-        "meta"
+        "off-meta"
       ],
       "class": "S1",
       "createdAt": "2026-06-30",
@@ -94467,6 +94101,32 @@
       "tunerId": "jsr-chronic"
     },
     {
+      "buildTags": [],
+      "carId": "2020-lamborghini-essenza-scv12",
+      "categories": [
+        "meta"
+      ],
+      "class": "S2",
+      "createdAt": "2026-07-19",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "id": "sc-124554111",
+      "metaRank": 10,
+      "name": "sprint gears (use LC)",
+      "role": "allround",
+      "score": 0.679,
+      "shareCode": "124554111",
+      "sourceIds": [
+        "fhstats"
+      ],
+      "surface": "road",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "slick",
+      "tunerId": "k1z-howzer"
+    },
+    {
       "buildTags": [
         "full-aero"
       ],
@@ -94575,16 +94235,18 @@
       "buildTags": [],
       "carId": "2005-honda-nsx-r-gt",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "A",
+      "createdAt": "2026-05-17",
       "id": "sc-127028619",
       "metaRank": 4,
-      "name": "A Handling-Allround",
-      "score": 0.685,
+      "name": "Handling God",
+      "score": 0.754,
       "shareCode": "127028619",
       "sourceIds": [
-        "attax-johnson"
+        "attax-johnson",
+        "fhstats"
       ],
       "surface": "road",
       "tier": "meta-plus",
@@ -94742,8 +94404,7 @@
     },
     {
       "buildTags": [
-        "full-aero",
-        "powerbuild"
+        "full-aero"
       ],
       "carId": "2024-koenigsegg-gemera",
       "categories": [
@@ -94752,11 +94413,10 @@
       "class": "S2",
       "drivetrain": "RWD",
       "id": "sc-128439824",
-      "name": "S2 road",
-      "score": 0.789,
+      "name": "Queenology",
+      "score": 0.635,
       "shareCode": "128439824",
       "sourceIds": [
-        "fhstats",
         "k1z-gray",
         "kleis"
       ],
@@ -94764,7 +94424,7 @@
       "tier": "t3",
       "tierSource": "default",
       "tires": "drift",
-      "tunerId": "cirno1x"
+      "tunerId": "k1z-gray"
     },
     {
       "buildTags": [],
@@ -94964,6 +94624,28 @@
       "tierSource": "default",
       "tires": "rally",
       "tunerId": "k1z-gray"
+    },
+    {
+      "buildTags": [],
+      "carId": "1992-honda-nsx-r",
+      "categories": [
+        "meta"
+      ],
+      "class": "A",
+      "createdAt": "2026-06-11",
+      "drivetrain": "AWD",
+      "id": "sc-131886325",
+      "metaRank": 9,
+      "name": "Road AWD Widebody Grip",
+      "score": 0.66,
+      "shareCode": "131886325",
+      "sourceIds": [
+        "fhstats"
+      ],
+      "surface": "road",
+      "tier": "meta",
+      "tierSource": "meta-table",
+      "tunerId": "logikj"
     },
     {
       "buildTags": [
@@ -95266,55 +94948,13 @@
       "tunerId": "lphanhan"
     },
     {
-      "buildTags": [
-        "powerbuild"
-      ],
-      "carId": "1994-mazda-mx-5-miata-forza-edition",
-      "categories": [
-        "meta"
-      ],
-      "class": "R",
-      "createdAt": "2026-07-05",
-      "id": "sc-134466646",
-      "metaRank": 2,
-      "name": "The Holy Grail",
-      "score": 0.554,
-      "shareCode": "134466646",
-      "sourceIds": [
-        "fhstats"
-      ],
-      "surface": "road",
-      "tier": "meta-plus",
-      "tierSource": "meta-table",
-      "tunerId": "vsm-tachyon"
-    },
-    {
-      "buildTags": [],
-      "carId": "2008-mazda-furai",
-      "categories": [
-        "meta"
-      ],
-      "class": "S2",
-      "id": "sc-135787217",
-      "metaRank": 2,
-      "name": "S2 Road Grip Meta 3.2G Furai V1.1",
-      "score": 0.652,
-      "shareCode": "135787217",
-      "sourceIds": [
-        "fhstats"
-      ],
-      "surface": "road",
-      "tier": "meta-plus",
-      "tierSource": "meta-table",
-      "tunerId": "noa-miyako"
-    },
-    {
       "buildTags": [],
       "carId": "2019-ginetta-g40-junior",
       "categories": [
         "off-meta"
       ],
       "class": "A",
+      "createdAt": "2026-09-18",
       "credited": true,
       "difficulty": "very-easy",
       "drivetrain": "AWD",
@@ -95331,12 +94971,13 @@
         "pt-br": ""
       },
       "metaRank": 71,
-      "name": "A Handling-Allround",
+      "name": "A Class Destroyer",
       "role": "handling",
-      "score": 0.607,
+      "score": 0.707,
       "shareCode": "135913002",
       "sourceIds": [
-        "attax-johnson"
+        "attax-johnson",
+        "fhstats"
       ],
       "surface": "road",
       "tier": "t1",
@@ -95670,6 +95311,37 @@
       "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "silvasuperbee"
+    },
+    {
+      "buildTags": [],
+      "carId": "2020-ford-super-duty-f-450-drw-platinum",
+      "categories": [
+        "meta"
+      ],
+      "class": "B",
+      "createdAt": "2026-06-03",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "id": "sc-140571802",
+      "metaNotes": "操控版本 赛用变速箱",
+      "metaNotesI18n": {
+        "en": "Handling version, with a race gearbox.",
+        "pt-br": "Versão de curvas, com câmbio de corrida."
+      },
+      "metaRank": 6,
+      "name": "B Dirt/CC Meta v1.1 - MORE POWER (M/C)",
+      "role": "allround",
+      "score": 0.709,
+      "shareCode": "140571802",
+      "sourceIds": [
+        "fhstats"
+      ],
+      "surface": "dirt",
+      "tier": "meta",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "thedannny"
     },
     {
       "buildTags": [],
@@ -96858,6 +96530,27 @@
     },
     {
       "buildTags": [],
+      "carId": "2023-acura-integra-a-spec",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "C",
+      "createdAt": "2026-11-07",
+      "drivetrain": "AWD",
+      "id": "sc-153376381",
+      "name": "C Dirt META+ AWD B16 (1:09.3 Sunflower)",
+      "score": 0.532,
+      "shareCode": "153376381",
+      "sourceIds": [
+        "fhstats"
+      ],
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "thedannny"
+    },
+    {
+      "buildTags": [],
       "carId": "1997-mclaren-f1-gt",
       "categories": [
         "off-meta"
@@ -97362,6 +97055,29 @@
       "tunerId": "k1z-gray"
     },
     {
+      "buildTags": [
+        "stock-look"
+      ],
+      "carId": "2020-ford-super-duty-f-450-drw-platinum",
+      "categories": [
+        "meta"
+      ],
+      "class": "C",
+      "createdAt": "2026-06-08",
+      "id": "sc-157524421",
+      "metaRank": 4,
+      "name": "C Dirt/CC Rivals Meta Stock Look",
+      "score": 0.646,
+      "shareCode": "157524421",
+      "sourceIds": [
+        "fhstats"
+      ],
+      "surface": "dirt",
+      "tier": "meta",
+      "tierSource": "meta-table",
+      "tunerId": "logikj"
+    },
+    {
       "buildTags": [],
       "carId": "2018-ktm-x-bow-gt4",
       "categories": [],
@@ -97403,10 +97119,9 @@
     {
       "buildTags": [],
       "carId": "2005-ford-gt",
-      "categories": [
-        "off-meta"
-      ],
+      "categories": [],
       "class": "S1",
+      "createdAt": "2026-05-09",
       "credited": true,
       "difficulty": "medium",
       "drivetrain": "AWD",
@@ -97423,12 +97138,13 @@
         "pt-br": "Acelera muito, aerodinâmica um pouco fraca e curvas medianas. Difícil: precisa de ângulo de deslizamento. Não serve na chuva."
       },
       "metaRank": 15,
-      "name": "S1 Allround",
+      "name": "S1 Road Acceleration",
       "role": "power",
-      "score": 0.599,
+      "score": 0.672,
       "shareCode": "157872553",
       "sourceIds": [
-        "attax-johnson"
+        "attax-johnson",
+        "fhstats"
       ],
       "surface": "road",
       "tier": "t0.5",
@@ -97667,27 +97383,6 @@
     },
     {
       "buildTags": [],
-      "carId": "2019-ginetta-g40-junior",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "A",
-      "createdAt": "2026-09-11",
-      "id": "sc-161705930",
-      "metaRank": 76,
-      "name": "A Dirt Super Handling Meta",
-      "score": 0.558,
-      "shareCode": "161705930",
-      "sourceIds": [
-        "fhstats"
-      ],
-      "surface": "dirt",
-      "tier": "t1.5",
-      "tierSource": "meta-table",
-      "tunerId": "zvtcjau"
-    },
-    {
-      "buildTags": [],
       "carId": "2020-lotus-evija-forza-edition",
       "categories": [
         "off-meta"
@@ -97826,7 +97521,7 @@
       "buildTags": [],
       "carId": "2004-maserati-mc12",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "createdAt": "2026-12-07",
@@ -98654,6 +98349,7 @@
       "tunerId": "k1z-bard"
     },
     {
+      "brainAfk": "auto",
       "buildTags": [],
       "carId": "2024-chevrolet-camaro-zl1",
       "categories": [
@@ -98741,39 +98437,41 @@
     },
     {
       "buildTags": [],
-      "carId": "2019-ginetta-g40-junior",
+      "carId": "2004-maserati-mc12",
       "categories": [
-        "off-meta"
+        "meta"
       ],
-      "class": "A",
+      "class": "S1",
+      "createdAt": "2026-11-03",
       "credited": true,
       "difficulty": "very-easy",
       "drivetrain": "AWD",
-      "id": "sc-172077951",
+      "id": "sc-172248834",
       "lapRefs": [
         {
-          "time": "1:00.1",
+          "time": "54.1",
           "track": "Shirakawa"
         }
       ],
-      "metaNotes": "白川 1:00.1",
+      "metaNotes": "白川 54.1 弯速非常快的同时阻力低 加速和后段也不落下风",
       "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
+        "en": "Very fast in corners with low drag, and holds its own in acceleration and top speed.",
+        "pt-br": "Muito rápido nas curvas e com arrasto baixo, sem perder na aceleração nem na velocidade final."
       },
-      "metaRank": 71,
-      "name": "A Road Meta V1.1",
-      "role": "handling",
-      "score": 0.62,
-      "shareCode": "172077951",
+      "metaRank": 10,
+      "name": "Road Allround 54.5 Shira Clean",
+      "role": "allround",
+      "score": 0.79,
+      "shareCode": "172248834",
       "sourceIds": [
-        "fhstats"
+        "fhstats",
+        "letzelu-shirakawa"
       ],
       "surface": "road",
-      "tier": "t1",
+      "tier": "meta",
       "tierSource": "meta-table",
       "tires": "rally",
-      "tunerId": "k1z-bard"
+      "tunerId": "letzelu"
     },
     {
       "buildTags": [],
@@ -99307,10 +99005,15 @@
       "tunerId": "logikj"
     },
     {
-      "buildTags": [],
+      "buildTags": [
+        "powerbuild"
+      ],
       "carId": "1995-toyota-j-and-j-motorsport-supra-wtac",
-      "categories": [],
+      "categories": [
+        "meta"
+      ],
       "class": "S1",
+      "createdAt": "2026-06-02",
       "credited": true,
       "difficulty": "death",
       "drivetrain": "RWD",
@@ -99327,12 +99030,14 @@
         "pt-br": ""
       },
       "metaRank": 25,
-      "name": "S1 Acceleration-Speed",
+      "name": "Legend Island WR",
       "role": "power",
-      "score": 0.532,
+      "score": 0.686,
       "shareCode": "177250900",
       "sourceIds": [
-        "attax-johnson"
+        "attax-johnson",
+        "fhstats",
+        "kleis"
       ],
       "surface": "road",
       "tier": "t0.5",
@@ -99441,31 +99146,6 @@
       "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "logikj"
-    },
-    {
-      "buildTags": [],
-      "carId": "2019-ginetta-g40-junior",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "A",
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "id": "sc-178646643",
-      "metaRank": 176,
-      "name": "A Road 2.2G V1.1",
-      "role": "handling",
-      "score": 0.545,
-      "shareCode": "178646643",
-      "sourceIds": [
-        "fhstats"
-      ],
-      "surface": "road",
-      "tier": "t2",
-      "tierSource": "meta-table",
-      "tires": "super-slick",
-      "tunerId": "noa-miyako"
     },
     {
       "buildTags": [],
@@ -99832,6 +99512,45 @@
       "tunerId": "gtz-liquid"
     },
     {
+      "brainAfk": "auto",
+      "buildTags": [],
+      "carId": "2008-mazda-furai",
+      "categories": [
+        "meta"
+      ],
+      "class": "S2",
+      "createdAt": "2026-10-05",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "id": "sc-188635084",
+      "lapRefs": [
+        {
+          "time": "47.2",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川47.2 灵活四驱操控车",
+      "metaNotesI18n": {
+        "en": "Nimble AWD handling car.",
+        "pt-br": "Tração integral ágil, voltada para curvas."
+      },
+      "metaRank": 8,
+      "name": "Shirakawa V1 | New engine OP",
+      "role": "handling",
+      "score": 0.776,
+      "shareCode": "188635084",
+      "sourceIds": [
+        "fhstats",
+        "letzelu-shirakawa"
+      ],
+      "surface": "road",
+      "tier": "meta",
+      "tierSource": "meta-table",
+      "tires": "other",
+      "tunerId": "letzelu"
+    },
+    {
       "buildTags": [],
       "carId": "1997-lotus-elise-gt1",
       "categories": [
@@ -100135,7 +99854,7 @@
       "buildTags": [],
       "carId": "2008-dodge-viper-srt-10-acr",
       "categories": [
-        "meta"
+        "off-meta"
       ],
       "class": "A",
       "id": "sc-216751991",
@@ -100235,6 +99954,29 @@
     },
     {
       "buildTags": [
+        "powerbuild"
+      ],
+      "carId": "2024-koenigsegg-gemera",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "S2",
+      "createdAt": "2026-07-02",
+      "drivetrain": "AWD",
+      "id": "sc-225475131",
+      "name": "BYD Han L '2025 601KM AWD Flagship Version with LiDAR",
+      "score": 0.501,
+      "shareCode": "225475131",
+      "sourceIds": [
+        "fhstats"
+      ],
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "cirno1x"
+    },
+    {
+      "buildTags": [
         "purist"
       ],
       "carId": "1999-toyota-altezza-rs200-z-edition",
@@ -100279,12 +100021,14 @@
       "tunerId": "fuzzytexas81292"
     },
     {
+      "brainAfk": "auto",
       "buildTags": [],
       "carId": "2004-maserati-mc12",
       "categories": [
         "meta"
       ],
       "class": "A",
+      "createdAt": "2026-11-03",
       "credited": true,
       "difficulty": "very-easy",
       "drivetrain": "AWD",
@@ -100301,12 +100045,14 @@
         "pt-br": ""
       },
       "metaRank": 6,
-      "name": "A Allround",
+      "name": "59.2 clean (avoid curbs)",
       "role": "allround",
-      "score": 0.78,
+      "score": 0.908,
       "shareCode": "226863222",
       "sourceIds": [
-        "attax-johnson"
+        "attax-johnson",
+        "fhstats",
+        "letzelu-shirakawa"
       ],
       "surface": "road",
       "tier": "meta-plus",
@@ -100717,6 +100463,37 @@
       "tunerId": "fuzzytexas81292"
     },
     {
+      "buildTags": [],
+      "carId": "1990-honda-19-101-motorsport-crx-wtac",
+      "categories": [
+        "meta"
+      ],
+      "class": "S2",
+      "createdAt": "2026-08-16",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "id": "sc-271788105",
+      "metaNotes": "霜山世界记录 毛豆世界纪录 仅限小赛道",
+      "metaNotesI18n": {
+        "en": "World record at Shimanoyama and Edamame. Short tracks only.",
+        "pt-br": "Recorde mundial em Shimanoyama e em Edamame. Só para pistas curtas."
+      },
+      "metaRank": 7,
+      "name": "Edamame Circuit Top 10 Meta",
+      "role": "handling",
+      "score": 0.717,
+      "shareCode": "271788105",
+      "sourceIds": [
+        "fhstats"
+      ],
+      "surface": "road",
+      "tier": "meta",
+      "tierSource": "meta-table",
+      "tires": "super-slick",
+      "tunerId": "by-jeeqz"
+    },
+    {
       "brainAfk": "auto",
       "buildTags": [
         "stock-look"
@@ -100928,6 +100705,38 @@
       "tier": "t2",
       "tierSource": "meta-table",
       "tunerId": "logikj"
+    },
+    {
+      "brainAfk": "auto",
+      "buildTags": [],
+      "carId": "1991-mazda-55-mazda-787b",
+      "categories": [
+        "meta"
+      ],
+      "class": "R",
+      "createdAt": "2026-10-13",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "id": "sc-303160264",
+      "metaNotes": "歌莉娅世界纪录",
+      "metaNotesI18n": {
+        "en": "World record at Gloria.",
+        "pt-br": "Recorde mundial em Gloria."
+      },
+      "metaRank": 3,
+      "name": "Venus WIP",
+      "role": "allround",
+      "score": 0.759,
+      "shareCode": "303160264",
+      "sourceIds": [
+        "fhstats"
+      ],
+      "surface": "road",
+      "tier": "meta-plus",
+      "tierSource": "meta-table",
+      "tires": "super-slick",
+      "tunerId": "k1z-howzer"
     },
     {
       "buildTags": [],
@@ -101525,6 +101334,39 @@
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "noa-miyako"
+    },
+    {
+      "buildTags": [
+        "powerbuild"
+      ],
+      "carId": "1965-shelby-cobra-daytona-coupe",
+      "categories": [
+        "meta"
+      ],
+      "class": "A",
+      "createdAt": "2026-06-26",
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "id": "sc-362733400",
+      "metaNotes": "大佛寺 南岸世界纪录 极致的加速配合纯粹的操控 硬实力过强的优点被卡底盘的悬挂平衡了(? 只要没有过水和大跳坡即可享受极致的越野",
+      "metaNotesI18n": {
+        "en": "World record at Daibutsu-ji and Nangan. Extreme acceleration and pure handling; the weak point is a suspension that scrapes the floor. Away from water and big jumps, it is off-road at its best.",
+        "pt-br": "Recorde mundial em Daibutsu-ji e em Nangan. Aceleração extrema e dirigibilidade pura; o ponto fraco é a suspensão que raspa o assoalho. Sem água e sem saltos grandes, é off-road no máximo."
+      },
+      "metaRank": 3,
+      "name": "A OFFROAD",
+      "role": "power",
+      "score": 0.685,
+      "shareCode": "362733400",
+      "sourceIds": [
+        "fhstats"
+      ],
+      "surface": "cross-country",
+      "tier": "meta-plus",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "zookiiwi"
     },
     {
       "buildTags": [],
@@ -102134,6 +101976,26 @@
     },
     {
       "buildTags": [],
+      "carId": "1971-datsun-46-v-sport-1600-wtac",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "S2",
+      "createdAt": "2026-12-08",
+      "id": "sc-428164295",
+      "name": "Shirakawa/Daikoku World Record V2",
+      "score": 0.64,
+      "shareCode": "428164295",
+      "sourceIds": [
+        "fhstats"
+      ],
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "letzelu"
+    },
+    {
+      "buildTags": [],
       "carId": "1993-nissan-32-skyline-wtac-xtreme-gtr",
       "categories": [
         "meta"
@@ -102161,6 +102023,44 @@
       "tierSource": "meta-table",
       "tires": "super-slick",
       "tunerId": "letzelu"
+    },
+    {
+      "buildTags": [],
+      "carId": "1968-alfa-romeo-autodelta-tipo-33-2-daytona",
+      "categories": [
+        "meta"
+      ],
+      "class": "S1",
+      "createdAt": "2026-11-07",
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "id": "sc-439472329",
+      "lapRefs": [
+        {
+          "time": "1:00.5",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "“请使用标题含Dirt/CC的调校” 伊根00.5 南岸世界纪录 更多的power 操作上限会更高 越野拉力通用调校",
+      "metaNotesI18n": {
+        "en": "Use the tune with \"Dirt/CC\" in the title. World record at Nangan. More power and a higher ceiling; an all-purpose off-road and rally tune.",
+        "pt-br": "Use a tune com \"Dirt/CC\" no título. Recorde mundial em Nangan. Mais potência e teto mais alto; tune versátil para off-road e rally."
+      },
+      "metaRank": 2,
+      "name": "Strong Dirt/CC Allround Meta+++",
+      "role": "power",
+      "score": 0.747,
+      "shareCode": "439472329",
+      "sourceIds": [
+        "fhstats",
+        "kleis"
+      ],
+      "surface": "cross-country",
+      "tier": "meta",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "lphanhan"
     },
     {
       "buildTags": [],
@@ -102323,6 +102223,27 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "letzelu"
+    },
+    {
+      "buildTags": [],
+      "carId": "2018-lotus-scura-motorsports-exige-wtac",
+      "categories": [
+        "meta"
+      ],
+      "class": "R",
+      "createdAt": "2026-11-02",
+      "id": "sc-451734743",
+      "metaRank": 1,
+      "name": "Narai 31.9xx possible",
+      "score": 0.567,
+      "shareCode": "451734743",
+      "sourceIds": [
+        "fhstats"
+      ],
+      "surface": "road",
+      "tier": "meta-plus",
+      "tierSource": "meta-table",
+      "tunerId": "vsm-lightning"
     },
     {
       "buildTags": [],
@@ -102664,9 +102585,7 @@
     {
       "buildTags": [],
       "carId": "2019-ginetta-g40-junior",
-      "categories": [
-        "off-meta"
-      ],
+      "categories": [],
       "class": "B",
       "id": "sc-479951949",
       "metaRank": 146,
@@ -103393,6 +103312,7 @@
         "meta"
       ],
       "class": "S2",
+      "createdAt": "2026-10-10",
       "credited": true,
       "difficulty": "very-easy",
       "drivetrain": "AWD",
@@ -103409,12 +103329,13 @@
         "pt-br": ""
       },
       "metaRank": 3,
-      "name": "S2 Allround",
+      "name": "S2 Allround Meta",
       "role": "handling",
-      "score": 0.739,
+      "score": 0.833,
       "shareCode": "555045813",
       "sourceIds": [
-        "attax-johnson"
+        "attax-johnson",
+        "fhstats"
       ],
       "surface": "road",
       "tier": "meta-plus",
@@ -103526,27 +103447,6 @@
       "tier": "t1",
       "tierSource": "meta-table",
       "tunerId": "letzelu"
-    },
-    {
-      "buildTags": [],
-      "carId": "2019-ginetta-g40-junior",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "A",
-      "createdAt": "2026-09-10",
-      "id": "sc-567021240",
-      "metaRank": 76,
-      "name": "A Dirt Well-Balanced Meta",
-      "score": 0.558,
-      "shareCode": "567021240",
-      "sourceIds": [
-        "fhstats"
-      ],
-      "surface": "dirt",
-      "tier": "t1.5",
-      "tierSource": "meta-table",
-      "tunerId": "rocklxd"
     },
     {
       "buildTags": [],
@@ -103759,31 +103659,6 @@
     },
     {
       "buildTags": [],
-      "carId": "2020-lamborghini-essenza-scv12",
-      "categories": [
-        "meta"
-      ],
-      "class": "S2",
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "id": "sc-586453142",
-      "metaRank": 10,
-      "name": "S2 Road",
-      "role": "allround",
-      "score": 0.676,
-      "shareCode": "586453142",
-      "sourceIds": [
-        "fhstats"
-      ],
-      "surface": "road",
-      "tier": "t0.5",
-      "tierSource": "meta-table",
-      "tires": "slick",
-      "tunerId": "k1z-howzer"
-    },
-    {
-      "buildTags": [],
       "carId": "1989-nissan-s-cargo-forza-edition",
       "categories": [
         "meme"
@@ -103960,6 +103835,28 @@
       "tunerId": "logikj"
     },
     {
+      "buildTags": [],
+      "carId": "1972-reliant-supervan-iii",
+      "categories": [
+        "meta",
+        "meme"
+      ],
+      "class": "C",
+      "createdAt": "2026-06-17",
+      "id": "sc-619750197",
+      "metaRank": 2,
+      "name": "dirt meta+ v1",
+      "score": 0.552,
+      "shareCode": "619750197",
+      "sourceIds": [
+        "fhstats"
+      ],
+      "surface": "dirt",
+      "tier": "meta-plus",
+      "tierSource": "meta-table",
+      "tunerId": "nackve"
+    },
+    {
       "brainAfk": "auto",
       "buildTags": [],
       "carId": "1972-chevrolet-k-10-custom",
@@ -104134,7 +104031,7 @@
       "buildTags": [],
       "carId": "1985-toyota-sprinter-trueno-gt-apex-forza-edition",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "id": "sc-633212380",
@@ -104392,6 +104289,44 @@
       "tunerId": "xdrzl"
     },
     {
+      "brainAfk": "auto",
+      "buildTags": [],
+      "carId": "1991-mazda-55-mazda-787b",
+      "categories": [
+        "meta"
+      ],
+      "class": "S2",
+      "createdAt": "2026-10-11",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "id": "sc-656859138",
+      "lapRefs": [
+        {
+          "time": "46.9",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川46.9",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 3,
+      "name": "Rallies MAX TP",
+      "role": "handling",
+      "score": 0.759,
+      "shareCode": "656859138",
+      "sourceIds": [
+        "fhstats"
+      ],
+      "surface": "road",
+      "tier": "meta-plus",
+      "tierSource": "meta-table",
+      "tires": "super-slick",
+      "tunerId": "k1z-howzer"
+    },
+    {
       "buildTags": [],
       "carId": "2025-mclaren-w1",
       "categories": [
@@ -104637,6 +104572,27 @@
     },
     {
       "buildTags": [],
+      "carId": "1991-honda-beat",
+      "categories": [
+        "meta"
+      ],
+      "class": "A",
+      "createdAt": "2026-05-21",
+      "id": "sc-674158844",
+      "metaRank": 1,
+      "name": "Off Meta Dirt Circuits + Time Attack",
+      "score": 0.672,
+      "shareCode": "674158844",
+      "sourceIds": [
+        "fhstats"
+      ],
+      "surface": "dirt",
+      "tier": "meta-plus",
+      "tierSource": "meta-table",
+      "tunerId": "logikj"
+    },
+    {
+      "buildTags": [],
       "carId": "1997-mclaren-f1-gt",
       "categories": [],
       "class": "S2",
@@ -104861,9 +104817,10 @@
       "buildTags": [],
       "carId": "1983-nissan-11-tomica-skyline-turbo-super-silhouette",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
+      "createdAt": "2026-10-06",
       "credited": true,
       "difficulty": "very-easy",
       "drivetrain": "AWD",
@@ -104880,12 +104837,14 @@
         "pt-br": ""
       },
       "metaRank": 7,
-      "name": "S1 Allround",
+      "name": "Road Allround 54.2 Shira Clean ty Centri",
       "role": "allround",
-      "score": 0.7,
+      "score": 0.834,
       "shareCode": "697292924",
       "sourceIds": [
-        "attax-johnson"
+        "attax-johnson",
+        "fhstats",
+        "kleis"
       ],
       "surface": "road",
       "tier": "meta",
@@ -104947,44 +104906,6 @@
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "caigou-yyy"
-    },
-    {
-      "brainAfk": "auto",
-      "buildTags": [],
-      "carId": "1991-mazda-55-mazda-787b",
-      "categories": [
-        "meta"
-      ],
-      "class": "S2",
-      "createdAt": "2026-10-06",
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "id": "sc-710830589",
-      "lapRefs": [
-        {
-          "time": "46.9",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川46.9",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 3,
-      "name": "Yuzo Koshiro - Still Alive",
-      "role": "handling",
-      "score": 0.758,
-      "shareCode": "710830589",
-      "sourceIds": [
-        "fhstats"
-      ],
-      "surface": "road",
-      "tier": "meta-plus",
-      "tierSource": "meta-table",
-      "tires": "super-slick",
-      "tunerId": "k1z-howzer"
     },
     {
       "buildTags": [],
@@ -105717,6 +105638,7 @@
         "meta"
       ],
       "class": "S2",
+      "createdAt": "2026-07-16",
       "credited": true,
       "difficulty": "very-easy",
       "drivetrain": "AWD",
@@ -105733,9 +105655,9 @@
         "pt-br": "Versão 3.1: slicks comuns, mais equilibrada."
       },
       "metaRank": 5,
-      "name": "S2 Road Handling 3.3G V1.2 Meta++",
+      "name": "Road Handling 3.3G V1.2 Meta++",
       "role": "allround",
-      "score": 0.713,
+      "score": 0.714,
       "shareCode": "788873337",
       "sourceIds": [
         "fhstats"
@@ -106012,6 +105934,38 @@
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "osm-cinnabar"
+    },
+    {
+      "brainAfk": "auto",
+      "buildTags": [],
+      "carId": "2008-mazda-furai",
+      "categories": [
+        "meta"
+      ],
+      "class": "S2",
+      "createdAt": "2026-10-19",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "id": "sc-806625507",
+      "metaNotes": "东京铁道世界纪录 加速非常快 弯速也不错",
+      "metaNotesI18n": {
+        "en": "World record at Tokyo Railway. Very fast acceleration and good cornering speed.",
+        "pt-br": "Recorde mundial no Tokyo Railway. Acelera muito e faz curva bem."
+      },
+      "metaRank": 2,
+      "name": "Rallies MAX TP (157 DF)",
+      "role": "allround",
+      "score": 0.724,
+      "shareCode": "806625507",
+      "sourceIds": [
+        "fhstats"
+      ],
+      "surface": "road",
+      "tier": "meta-plus",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "k1z-howzer"
     },
     {
       "buildTags": [],
@@ -106727,26 +106681,6 @@
     },
     {
       "buildTags": [],
-      "carId": "2019-ginetta-g40-junior",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "A",
-      "id": "sc-864570163",
-      "metaRank": 71,
-      "name": "Ty Sola 1.2",
-      "score": 0.571,
-      "shareCode": "864570163",
-      "sourceIds": [
-        "fhstats"
-      ],
-      "surface": "road",
-      "tier": "t1",
-      "tierSource": "meta-table",
-      "tunerId": "msr-sam"
-    },
-    {
-      "buildTags": [],
       "carId": "2008-koenigsegg-ccgt",
       "categories": [],
       "class": "S2",
@@ -107158,43 +107092,6 @@
       "tunerId": "noa-miyako"
     },
     {
-      "brainAfk": "auto",
-      "buildTags": [],
-      "carId": "1991-mazda-55-mazda-787b",
-      "categories": [
-        "meta"
-      ],
-      "class": "S2",
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "id": "sc-913111802",
-      "lapRefs": [
-        {
-          "time": "46.9",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川46.9",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 3,
-      "name": "",
-      "role": "handling",
-      "score": 0.751,
-      "shareCode": "913111802",
-      "sourceIds": [
-        "fhstats"
-      ],
-      "surface": "road",
-      "tier": "meta-plus",
-      "tierSource": "meta-table",
-      "tires": "super-slick",
-      "tunerId": "k1z-howzer"
-    },
-    {
       "buildTags": [
         "full-aero"
       ],
@@ -107345,7 +107242,7 @@
       ],
       "carId": "1985-toyota-sprinter-trueno-gt-apex-forza-edition",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "credited": true,
@@ -107491,6 +107388,29 @@
     },
     {
       "buildTags": [],
+      "carId": "1971-datsun-46-v-sport-1600-wtac",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "S1",
+      "createdAt": "2026-12-03",
+      "drivetrain": "RWD",
+      "id": "sc-943104302",
+      "name": "New Meta 53.4 Shira Clean",
+      "score": 0.73,
+      "shareCode": "943104302",
+      "sourceIds": [
+        "fhstats",
+        "letzelu-shirakawa"
+      ],
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tires": "drift",
+      "tunerId": "letzelu"
+    },
+    {
+      "buildTags": [],
       "carId": "1987-porsche-203-porsche-ag-961",
       "categories": [
         "meta"
@@ -107576,9 +107496,7 @@
     {
       "buildTags": [],
       "carId": "2022-ford-f-150-lightning",
-      "categories": [
-        "meta"
-      ],
+      "categories": [],
       "class": "B",
       "createdAt": "2026-06-10",
       "credited": true,
@@ -107631,6 +107549,29 @@
       "tierSource": "default",
       "tires": "rally",
       "tunerId": "hellfire9933"
+    },
+    {
+      "buildTags": [
+        "powerbuild"
+      ],
+      "carId": "1994-mazda-mx-5-miata-forza-edition",
+      "categories": [
+        "meta"
+      ],
+      "class": "R",
+      "createdAt": "2026-11-02",
+      "id": "sc-960541094",
+      "metaRank": 2,
+      "name": "Minami Chase",
+      "score": 0.567,
+      "shareCode": "960541094",
+      "sourceIds": [
+        "fhstats"
+      ],
+      "surface": "road",
+      "tier": "meta-plus",
+      "tierSource": "meta-table",
+      "tunerId": "vsm-lightning"
     },
     {
       "buildTags": [],
@@ -107800,7 +107741,7 @@
       "buildTags": [],
       "carId": "1992-honda-nsx-r",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "A",
       "createdAt": "2026-10-25",

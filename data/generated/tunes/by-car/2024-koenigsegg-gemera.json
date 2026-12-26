@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T15:29:18.514Z",
+  "generatedAt": "2026-12-26T00:01:48.024Z",
   "items": [
     {
       "buildTags": [],
@@ -299,9 +299,9 @@
       ],
       "class": "S2",
       "confidence": 0.35,
-      "drivetrain": "RWD",
-      "id": "nc-d8b5a6cca1",
-      "name": "Queenology",
+      "drivetrain": "AWD",
+      "id": "nc-ea7a2d0c32",
+      "name": "S2 ROAD",
       "observations": [
         {
           "raw": {
@@ -309,13 +309,13 @@
             "Comment": "",
             "Design": "",
             "Designer": "",
-            "Drivetrain": "RWD",
+            "Drivetrain": "AWD",
             "Terrain": "Road",
-            "Tune": "Queenology",
-            "Tuner": "K1Z Gray",
+            "Tune": "S2 ROAD",
+            "Tuner": "Cirno1X",
             "fill": "FF0070C0"
           },
-          "row": 3061,
+          "row": 3059,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -324,12 +324,11 @@
       "surface": "road",
       "tier": "t3",
       "tierSource": "default",
-      "tunerId": "k1z-gray"
+      "tunerId": "cirno1x"
     },
     {
       "buildTags": [
-        "full-aero",
-        "powerbuild"
+        "full-aero"
       ],
       "carId": "2024-koenigsegg-gemera",
       "categories": [
@@ -340,15 +339,8 @@
       "drivetrain": "RWD",
       "engine": "Stock",
       "id": "sc-128439824",
-      "name": "S2 road",
-      "notes": "Arpan's sheet lists a Colossus world record.",
+      "name": "Queenology",
       "observations": [
-        {
-          "raw": {},
-          "row": 271,
-          "sourceId": "fhstats",
-          "tab": "online"
-        },
         {
           "raw": {
             "Build": "Full Aero",
@@ -373,24 +365,24 @@
             "Comment": "",
             "Design": "",
             "Designer": "",
-            "Drivetrain": "AWD",
+            "Drivetrain": "RWD",
             "Terrain": "Road",
-            "Tune": "S2 ROAD",
-            "Tuner": "Cirno1X",
+            "Tune": "Queenology",
+            "Tuner": "K1Z Gray",
             "fill": "FF0070C0"
           },
-          "row": 3059,
+          "row": 3061,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.789,
+      "score": 0.635,
       "shareCode": "128439824",
       "surface": "road",
       "tier": "t3",
       "tierSource": "default",
       "tires": "drift",
-      "tunerId": "cirno1x"
+      "tunerId": "k1z-gray"
     },
     {
       "buildTags": [
@@ -407,7 +399,7 @@
       "observations": [
         {
           "raw": {},
-          "row": 14,
+          "row": 34,
           "sourceId": "fhstats",
           "tab": "online"
         }
@@ -418,6 +410,35 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "vsm-huon"
+    },
+    {
+      "buildTags": [
+        "powerbuild"
+      ],
+      "carId": "2024-koenigsegg-gemera",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "S2",
+      "confidence": 0.4,
+      "createdAt": "2026-07-02",
+      "drivetrain": "AWD",
+      "id": "sc-225475131",
+      "name": "BYD Han L '2025 601KM AWD Flagship Version with LiDAR",
+      "observations": [
+        {
+          "raw": {},
+          "row": 278,
+          "sourceId": "fhstats",
+          "tab": "online"
+        }
+      ],
+      "score": 0.501,
+      "shareCode": "225475131",
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "cirno1x"
     },
     {
       "buildTags": [],
@@ -456,7 +477,7 @@
       "observations": [
         {
           "raw": {},
-          "row": 68,
+          "row": 81,
           "sourceId": "fhstats",
           "tab": "online"
         }

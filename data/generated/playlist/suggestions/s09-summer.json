@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T15:29:18.514Z",
+  "generatedAt": "2026-12-26T00:01:48.024Z",
   "items": [
     {
       "carId": "2020-chevrolet-corvette-stingray-coupe",
@@ -266,7 +266,7 @@
     {
       "carId": "2023-acura-integra-a-spec",
       "category": "off-meta",
-      "confidence": 0.8,
+      "confidence": 0.85,
       "eventId": "s09-summer--championship--hitting-the-streets",
       "origin": "rules",
       "reasons": [
@@ -276,9 +276,15 @@
             "source": "noa-miyako",
             "tier": "meta"
           }
+        },
+        {
+          "key": "reason.sources",
+          "params": {
+            "count": 2
+          }
         }
       ],
-      "score": 0.701,
+      "score": 0.801,
       "seasonId": "s09-summer",
       "tuneId": "sc-101219833"
     },
@@ -416,7 +422,7 @@
     },
     {
       "carId": "2008-dodge-viper-srt-10-acr",
-      "category": "meta",
+      "category": "off-meta",
       "confidence": 0.95,
       "eventId": "s09-summer--pr-stunt-speed-zone--hirosaki-tangle",
       "origin": "rules",
@@ -485,26 +491,6 @@
       "score": 0.526,
       "seasonId": "s09-summer",
       "tuneId": "nc-3615d334b7"
-    },
-    {
-      "carId": "2015-dodge-charger-srt-hellcat",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s09-summer--pr-stunt-speed-zone--hirosaki-tangle",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.62,
-      "seasonId": "s09-summer",
-      "tuneId": "nc-bc1b9932a3"
     },
     {
       "carId": "1970-dodge-coronet-super-bee",
@@ -554,7 +540,7 @@
     },
     {
       "carId": "2008-dodge-viper-srt-10-acr",
-      "category": "meta",
+      "category": "off-meta",
       "confidence": 0.95,
       "eventId": "s09-summer--pr-stunt-danger-sign--farmland-falls",
       "origin": "rules",
@@ -623,26 +609,6 @@
       "score": 0.526,
       "seasonId": "s09-summer",
       "tuneId": "nc-3615d334b7"
-    },
-    {
-      "carId": "2015-dodge-charger-srt-hellcat",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s09-summer--pr-stunt-danger-sign--farmland-falls",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.62,
-      "seasonId": "s09-summer",
-      "tuneId": "nc-bc1b9932a3"
     },
     {
       "carId": "1970-dodge-coronet-super-bee",

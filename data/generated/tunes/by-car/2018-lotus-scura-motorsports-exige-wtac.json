@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T15:29:18.514Z",
+  "generatedAt": "2026-12-26T00:01:48.024Z",
   "items": [
     {
       "buildTags": [],
@@ -326,7 +326,7 @@
       "observations": [
         {
           "raw": {},
-          "row": 6,
+          "row": 27,
           "sourceId": "fhstats",
           "tab": "online"
         }
@@ -363,7 +363,7 @@
       "observations": [
         {
           "raw": {},
-          "row": 10,
+          "row": 30,
           "sourceId": "fhstats",
           "tab": "online"
         }
@@ -384,19 +384,46 @@
         "meta"
       ],
       "class": "R",
+      "confidence": 0.85,
+      "createdAt": "2026-11-02",
+      "id": "sc-451734743",
+      "metaRank": 1,
+      "name": "Narai 31.9xx possible",
+      "observations": [
+        {
+          "raw": {},
+          "row": 10,
+          "sourceId": "fhstats",
+          "tab": "online"
+        }
+      ],
+      "score": 0.567,
+      "shareCode": "451734743",
+      "surface": "road",
+      "tier": "meta-plus",
+      "tierSource": "meta-table",
+      "tunerId": "vsm-lightning"
+    },
+    {
+      "buildTags": [],
+      "carId": "2018-lotus-scura-motorsports-exige-wtac",
+      "categories": [
+        "meta"
+      ],
+      "class": "R",
       "confidence": 0.35,
       "id": "sc-690152859",
       "name": "R dirt",
       "observations": [
         {
           "raw": {},
-          "row": 26,
+          "row": 46,
           "sourceId": "fhstats",
           "tab": "online"
         },
         {
           "raw": {},
-          "row": 27,
+          "row": 47,
           "sourceId": "fhstats",
           "tab": "online"
         }

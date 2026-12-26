@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T13:51:35.078Z",
+  "generatedAt": "2026-12-26T00:01:48.024Z",
   "items": [
     {
       "buildTags": [
@@ -720,57 +720,6 @@
       "tunerId": "thedannny"
     },
     {
-      "buildTags": [],
-      "carId": "1968-alfa-romeo-autodelta-tipo-33-2-daytona",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "S1",
-      "confidence": 0.8,
-      "credited": true,
-      "difficulty": "medium",
-      "drivetrain": "AWD",
-      "id": "nc-eb43bfb923",
-      "lapRefs": [
-        {
-          "time": "1:00.5",
-          "track": "Ine"
-        }
-      ],
-      "metaNotes": "“请使用标题含Dirt/CC的调校” 伊根00.5 南岸世界纪录 更多的power 操作上限会更高 越野拉力通用调校",
-      "metaNotesI18n": {
-        "en": "Use the tune with \"Dirt/CC\" in the title. World record at Nangan. More power and a higher ceiling; an all-purpose off-road and rally tune.",
-        "pt-br": "Use a tune com \"Dirt/CC\" no título. Recorde mundial em Nangan. Mais potência e teto mais alto; tune versátil para off-road e rally."
-      },
-      "metaRank": 2,
-      "name": "Strong Dirt/CC Allround Meta+++",
-      "observations": [
-        {
-          "raw": {
-            "Car": "1968 Alfa Romeo Autodelta Tipo 33/2 Daytona",
-            "Comment": "",
-            "Design": "",
-            "Designer": "",
-            "Drivetrain": "AWD",
-            "Terrain": "Dirt/CC",
-            "Tune": "Strong Dirt/CC Allround Meta+++",
-            "Tuner": "lphanhan",
-            "fill": "FF7030A0"
-          },
-          "row": 2209,
-          "sourceId": "kleis",
-          "tab": "fh6"
-        }
-      ],
-      "role": "power",
-      "score": 0.648,
-      "surface": "cross-country",
-      "tier": "meta",
-      "tierSource": "meta-table",
-      "tires": "offroad",
-      "tunerId": "lphanhan"
-    },
-    {
       "buildTags": [
         "full-aero"
       ],
@@ -795,7 +744,7 @@
       "observations": [
         {
           "raw": {},
-          "row": 93,
+          "row": 106,
           "sourceId": "fhstats",
           "tab": "online"
         },
@@ -841,7 +790,7 @@
       "observations": [
         {
           "raw": {},
-          "row": 92,
+          "row": 105,
           "sourceId": "fhstats",
           "tab": "online"
         },
@@ -868,6 +817,65 @@
       "tier": "meta-plus",
       "tierSource": "meta-table",
       "tunerId": "rocklxd"
+    },
+    {
+      "buildTags": [],
+      "carId": "1968-alfa-romeo-autodelta-tipo-33-2-daytona",
+      "categories": [
+        "meta"
+      ],
+      "class": "S1",
+      "confidence": 0.85,
+      "createdAt": "2026-11-07",
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "id": "sc-439472329",
+      "lapRefs": [
+        {
+          "time": "1:00.5",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "“请使用标题含Dirt/CC的调校” 伊根00.5 南岸世界纪录 更多的power 操作上限会更高 越野拉力通用调校",
+      "metaNotesI18n": {
+        "en": "Use the tune with \"Dirt/CC\" in the title. World record at Nangan. More power and a higher ceiling; an all-purpose off-road and rally tune.",
+        "pt-br": "Use a tune com \"Dirt/CC\" no título. Recorde mundial em Nangan. Mais potência e teto mais alto; tune versátil para off-road e rally."
+      },
+      "metaRank": 2,
+      "name": "Strong Dirt/CC Allround Meta+++",
+      "observations": [
+        {
+          "raw": {},
+          "row": 291,
+          "sourceId": "fhstats",
+          "tab": "online"
+        },
+        {
+          "raw": {
+            "Car": "1968 Alfa Romeo Autodelta Tipo 33/2 Daytona",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "Strong Dirt/CC Allround Meta+++",
+            "Tuner": "lphanhan",
+            "fill": "FF7030A0"
+          },
+          "row": 2209,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "role": "power",
+      "score": 0.747,
+      "shareCode": "439472329",
+      "surface": "cross-country",
+      "tier": "meta",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "lphanhan"
     }
   ],
   "schemaVersion": 1

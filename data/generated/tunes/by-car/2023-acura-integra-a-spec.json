@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T06:04:40.432Z",
+  "generatedAt": "2026-12-26T00:01:48.024Z",
   "items": [
     {
       "buildTags": [
@@ -615,7 +615,8 @@
         "off-meta"
       ],
       "class": "B",
-      "confidence": 0.8,
+      "confidence": 0.85,
+      "createdAt": "2026-11-03",
       "credited": true,
       "difficulty": "very-easy",
       "drivetrain": "AWD",
@@ -632,23 +633,56 @@
         "pt-br": ""
       },
       "metaRank": 6,
-      "name": "B Allround",
+      "name": "B Road Meta+ Allround V1.1 Shirakawa 1:04.3",
       "observations": [
         {
           "raw": {},
           "row": 22,
           "sourceId": "attax-johnson",
           "tab": "horizon-6"
+        },
+        {
+          "raw": {},
+          "row": 26,
+          "sourceId": "fhstats",
+          "tab": "online"
         }
       ],
       "role": "allround",
-      "score": 0.701,
+      "score": 0.801,
       "shareCode": "101219833",
       "surface": "road",
       "tier": "meta",
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "noa-miyako"
+    },
+    {
+      "buildTags": [],
+      "carId": "2023-acura-integra-a-spec",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "C",
+      "confidence": 0.4,
+      "createdAt": "2026-11-07",
+      "drivetrain": "AWD",
+      "id": "sc-153376381",
+      "name": "C Dirt META+ AWD B16 (1:09.3 Sunflower)",
+      "observations": [
+        {
+          "raw": {},
+          "row": 293,
+          "sourceId": "fhstats",
+          "tab": "online"
+        }
+      ],
+      "score": 0.532,
+      "shareCode": "153376381",
+      "surface": "dirt",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "thedannny"
     },
     {
       "buildTags": [],
@@ -667,7 +701,7 @@
       "observations": [
         {
           "raw": {},
-          "row": 277,
+          "row": 283,
           "sourceId": "fhstats",
           "tab": "online"
         }
@@ -709,7 +743,7 @@
       "observations": [
         {
           "raw": {},
-          "row": 276,
+          "row": 282,
           "sourceId": "fhstats",
           "tab": "online"
         }

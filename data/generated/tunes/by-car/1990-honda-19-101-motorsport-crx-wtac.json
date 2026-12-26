@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T15:29:18.514Z",
+  "generatedAt": "2026-12-26T00:01:48.024Z",
   "items": [
     {
       "buildTags": [],
@@ -225,42 +225,6 @@
       ],
       "class": "S2",
       "confidence": 0.8,
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-e04de69eb9",
-      "metaNotes": "霜山世界记录 毛豆世界纪录 仅限小赛道",
-      "metaNotesI18n": {
-        "en": "World record at Shimanoyama and Edamame. Short tracks only.",
-        "pt-br": "Recorde mundial em Shimanoyama e em Edamame. Só para pistas curtas."
-      },
-      "metaRank": 7,
-      "name": "S2 road AWD",
-      "observations": [
-        {
-          "raw": {},
-          "row": 16,
-          "sourceId": "noa-miyako",
-          "tab": "s2-road"
-        }
-      ],
-      "role": "handling",
-      "score": 0.713,
-      "surface": "road",
-      "tier": "meta",
-      "tierSource": "meta-table",
-      "tires": "super-slick",
-      "tunerId": "by-jeeqz"
-    },
-    {
-      "buildTags": [],
-      "carId": "1990-honda-19-101-motorsport-crx-wtac",
-      "categories": [
-        "meta"
-      ],
-      "class": "S2",
-      "confidence": 0.8,
       "drivetrain": "FWD",
       "id": "nc-e98b3fe32d",
       "metaRank": 7,
@@ -342,6 +306,43 @@
       "categories": [
         "meta"
       ],
+      "class": "S2",
+      "confidence": 0.85,
+      "createdAt": "2026-08-16",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "id": "sc-271788105",
+      "metaNotes": "霜山世界记录 毛豆世界纪录 仅限小赛道",
+      "metaNotesI18n": {
+        "en": "World record at Shimanoyama and Edamame. Short tracks only.",
+        "pt-br": "Recorde mundial em Shimanoyama e em Edamame. Só para pistas curtas."
+      },
+      "metaRank": 7,
+      "name": "Edamame Circuit Top 10 Meta",
+      "observations": [
+        {
+          "raw": {},
+          "row": 23,
+          "sourceId": "fhstats",
+          "tab": "online"
+        }
+      ],
+      "role": "handling",
+      "score": 0.717,
+      "shareCode": "271788105",
+      "surface": "road",
+      "tier": "meta",
+      "tierSource": "meta-table",
+      "tires": "super-slick",
+      "tunerId": "by-jeeqz"
+    },
+    {
+      "buildTags": [],
+      "carId": "1990-honda-19-101-motorsport-crx-wtac",
+      "categories": [
+        "meta"
+      ],
       "class": "S1",
       "confidence": 0.8,
       "id": "sc-518782669",
@@ -351,7 +352,7 @@
       "observations": [
         {
           "raw": {},
-          "row": 291,
+          "row": 302,
           "sourceId": "fhstats",
           "tab": "online"
         }
@@ -386,7 +387,7 @@
       "observations": [
         {
           "raw": {},
-          "row": 259,
+          "row": 267,
           "sourceId": "fhstats",
           "tab": "online"
         },

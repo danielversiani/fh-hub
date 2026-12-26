@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T20:06:03.825Z",
+  "generatedAt": "2026-12-26T00:01:48.024Z",
   "items": [
     {
       "carId": "2024-nissan-z-nismo",
@@ -45,25 +45,6 @@
       "tuneId": "nc-859dc23424"
     },
     {
-      "carId": "2005-porsche-cayman-gt3-wtac",
-      "category": "meta",
-      "confidence": 0.8,
-      "eventId": "s08-autumn--championship--claus-a-scene",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t0.5"
-          }
-        }
-      ],
-      "score": 0.598,
-      "seasonId": "s08-autumn",
-      "tuneId": "sc-112457818"
-    },
-    {
       "carId": "1987-porsche-203-porsche-ag-961",
       "category": "meta",
       "confidence": 1,
@@ -95,6 +76,25 @@
       "score": 0.737,
       "seasonId": "s08-autumn",
       "tuneId": "sc-944180172"
+    },
+    {
+      "carId": "2005-porsche-cayman-gt3-wtac",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s08-autumn--championship--claus-a-scene",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t0.5"
+          }
+        }
+      ],
+      "score": 0.598,
+      "seasonId": "s08-autumn",
+      "tuneId": "sc-112457818"
     },
     {
       "carId": "2014-porsche-918-spyder",
@@ -140,18 +140,6 @@
       "score": 0.582,
       "seasonId": "s08-autumn",
       "tuneId": "nc-6daac4de65"
-    },
-    {
-      "carId": "1997-porsche-911-gt1-strassenversion",
-      "category": "off-meta",
-      "confidence": 0.35,
-      "eventId": "s08-autumn--championship--claus-a-scene",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [],
-      "score": 0.446,
-      "seasonId": "s08-autumn",
-      "tuneId": "nc-6180ec96d0"
     },
     {
       "carId": "2005-porsche-cayman-gt3-wtac",

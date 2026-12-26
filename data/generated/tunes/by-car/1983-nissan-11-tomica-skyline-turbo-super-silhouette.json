@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T06:04:40.432Z",
+  "generatedAt": "2026-12-26T00:01:48.024Z",
   "items": [
     {
       "buildTags": [],
@@ -41,7 +41,7 @@
       "buildTags": [],
       "carId": "1983-nissan-11-tomica-skyline-turbo-super-silhouette",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "confidence": 0.95,
@@ -182,7 +182,7 @@
       "buildTags": [],
       "carId": "1983-nissan-11-tomica-skyline-turbo-super-silhouette",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "confidence": 0.95,
@@ -218,7 +218,7 @@
       "buildTags": [],
       "carId": "1983-nissan-11-tomica-skyline-turbo-super-silhouette",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
       "confidence": 0.95,
@@ -350,63 +350,12 @@
       "tunerId": "atk-mang0"
     },
     {
-      "buildTags": [],
-      "carId": "1983-nissan-11-tomica-skyline-turbo-super-silhouette",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "S1",
-      "confidence": 0.95,
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "id": "nc-c99bdae604",
-      "lapRefs": [
-        {
-          "time": "54.2",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川 54.2",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 7,
-      "name": "Road Allround 54.2 Shira Clean ty Centri",
-      "observations": [
-        {
-          "raw": {
-            "Car": "1983 Nissan #11 Tomica Skyline Turbo Super Silhouette",
-            "Comment": "",
-            "Design": "",
-            "Designer": "",
-            "Drivetrain": "AWD",
-            "Terrain": "Road",
-            "Tune": "Road Allround 54.2 Shira Clean ty Centri",
-            "Tuner": "LetzeLU",
-            "fill": "FF7030A0"
-          },
-          "row": 2812,
-          "sourceId": "kleis",
-          "tab": "fh6"
-        }
-      ],
-      "role": "allround",
-      "score": 0.71,
-      "surface": "road",
-      "tier": "meta",
-      "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "letzelu"
-    },
-    {
       "buildTags": [
         "purist"
       ],
       "carId": "1983-nissan-11-tomica-skyline-turbo-super-silhouette",
       "categories": [
-        "off-meta",
+        "meta",
         "purist"
       ],
       "class": "S1",
@@ -454,7 +403,7 @@
       "observations": [
         {
           "raw": {},
-          "row": 61,
+          "row": 75,
           "sourceId": "fhstats",
           "tab": "online"
         }
@@ -535,10 +484,11 @@
       "buildTags": [],
       "carId": "1983-nissan-11-tomica-skyline-turbo-super-silhouette",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "S1",
-      "confidence": 0.95,
+      "confidence": 1,
+      "createdAt": "2026-10-06",
       "credited": true,
       "difficulty": "very-easy",
       "drivetrain": "AWD",
@@ -555,17 +505,39 @@
         "pt-br": ""
       },
       "metaRank": 7,
-      "name": "S1 Allround",
+      "name": "Road Allround 54.2 Shira Clean ty Centri",
       "observations": [
         {
           "raw": {},
           "row": 210,
           "sourceId": "attax-johnson",
           "tab": "horizon-6"
+        },
+        {
+          "raw": {},
+          "row": 24,
+          "sourceId": "fhstats",
+          "tab": "online"
+        },
+        {
+          "raw": {
+            "Car": "1983 Nissan #11 Tomica Skyline Turbo Super Silhouette",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "Road Allround 54.2 Shira Clean ty Centri",
+            "Tuner": "LetzeLU",
+            "fill": "FF7030A0"
+          },
+          "row": 2812,
+          "sourceId": "kleis",
+          "tab": "fh6"
         }
       ],
       "role": "allround",
-      "score": 0.7,
+      "score": 0.834,
       "shareCode": "697292924",
       "surface": "road",
       "tier": "meta",

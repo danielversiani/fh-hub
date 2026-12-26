@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T15:29:18.514Z",
+  "generatedAt": "2026-12-26T00:01:48.024Z",
   "items": [
     {
       "buildTags": [],
@@ -99,6 +99,7 @@
       "tunerId": "zombiejesus52"
     },
     {
+      "brainAfk": "auto",
       "buildTags": [],
       "carId": "2008-mazda-furai",
       "categories": [
@@ -144,62 +145,7 @@
       "tunerId": "k1z-howzer"
     },
     {
-      "buildTags": [],
-      "carId": "2008-mazda-furai",
-      "categories": [
-        "meta"
-      ],
-      "class": "S2",
-      "confidence": 0.95,
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "engine": "3.0L V6 + Centri",
-      "id": "nc-b24a3bcc18",
-      "lapRefs": [
-        {
-          "time": "47.2",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川47.2 灵活四驱操控车",
-      "metaNotesI18n": {
-        "en": "Nimble AWD handling car.",
-        "pt-br": "Tração integral ágil, voltada para curvas."
-      },
-      "metaRank": 8,
-      "name": "Shirakawa V1 | New engine OP",
-      "observations": [
-        {
-          "raw": {
-            "Aero": "FA",
-            "Build": "Handling",
-            "Car": "Mazda Furai",
-            "Difficulty": "BrainAFK",
-            "Driver": "LetzeLU",
-            "Drivetrain": "AWD",
-            "Engine": "3.0L V6 + Centri",
-            "Laptime": "0:47.268",
-            "Notes": "",
-            "Tier": "Meta < 48.0",
-            "Tires": "SuperSlicks",
-            "Tune": "LetzeLU",
-            "Tune Name": "Shirakawa V1 | New engine OP"
-          },
-          "row": 5,
-          "sourceId": "letzelu-shirakawa",
-          "tab": "s2-900"
-        }
-      ],
-      "role": "handling",
-      "score": 0.693,
-      "surface": "road",
-      "tier": "meta",
-      "tierSource": "meta-table",
-      "tires": "other",
-      "tunerId": "letzelu"
-    },
-    {
+      "brainAfk": "auto",
       "buildTags": [],
       "carId": "2008-mazda-furai",
       "categories": [
@@ -428,13 +374,13 @@
       "observations": [
         {
           "raw": {},
-          "row": 32,
+          "row": 51,
           "sourceId": "fhstats",
           "tab": "online"
         },
         {
           "raw": {},
-          "row": 33,
+          "row": 52,
           "sourceId": "fhstats",
           "tab": "online"
         }
@@ -445,33 +391,6 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "shaggyscroll660"
-    },
-    {
-      "buildTags": [],
-      "carId": "2008-mazda-furai",
-      "categories": [
-        "meta"
-      ],
-      "class": "S2",
-      "confidence": 0.95,
-      "id": "sc-135787217",
-      "metaRank": 2,
-      "name": "S2 Road Grip Meta 3.2G Furai V1.1",
-      "notes": "Road Circuits, sprints and Street",
-      "observations": [
-        {
-          "raw": {},
-          "row": 66,
-          "sourceId": "fhstats",
-          "tab": "online"
-        }
-      ],
-      "score": 0.652,
-      "shareCode": "135787217",
-      "surface": "road",
-      "tier": "meta-plus",
-      "tierSource": "meta-table",
-      "tunerId": "noa-miyako"
     },
     {
       "buildTags": [
@@ -503,7 +422,7 @@
       "observations": [
         {
           "raw": {},
-          "row": 18,
+          "row": 38,
           "sourceId": "fhstats",
           "tab": "online"
         }
@@ -513,6 +432,109 @@
       "shareCode": "169649413",
       "surface": "road",
       "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "k1z-howzer"
+    },
+    {
+      "brainAfk": "auto",
+      "buildTags": [],
+      "carId": "2008-mazda-furai",
+      "categories": [
+        "meta"
+      ],
+      "class": "S2",
+      "confidence": 1,
+      "createdAt": "2026-10-05",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "engine": "3.0L V6 + Centri",
+      "id": "sc-188635084",
+      "lapRefs": [
+        {
+          "time": "47.2",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川47.2 灵活四驱操控车",
+      "metaNotesI18n": {
+        "en": "Nimble AWD handling car.",
+        "pt-br": "Tração integral ágil, voltada para curvas."
+      },
+      "metaRank": 8,
+      "name": "Shirakawa V1 | New engine OP",
+      "observations": [
+        {
+          "raw": {},
+          "row": 15,
+          "sourceId": "fhstats",
+          "tab": "online"
+        },
+        {
+          "raw": {
+            "Aero": "FA",
+            "Build": "Handling",
+            "Car": "Mazda Furai",
+            "Difficulty": "BrainAFK",
+            "Driver": "LetzeLU",
+            "Drivetrain": "AWD",
+            "Engine": "3.0L V6 + Centri",
+            "Laptime": "0:47.268",
+            "Notes": "",
+            "Tier": "Meta < 48.0",
+            "Tires": "SuperSlicks",
+            "Tune": "LetzeLU",
+            "Tune Name": "Shirakawa V1 | New engine OP"
+          },
+          "row": 5,
+          "sourceId": "letzelu-shirakawa",
+          "tab": "s2-900"
+        }
+      ],
+      "role": "handling",
+      "score": 0.776,
+      "shareCode": "188635084",
+      "surface": "road",
+      "tier": "meta",
+      "tierSource": "meta-table",
+      "tires": "other",
+      "tunerId": "letzelu"
+    },
+    {
+      "brainAfk": "auto",
+      "buildTags": [],
+      "carId": "2008-mazda-furai",
+      "categories": [
+        "meta"
+      ],
+      "class": "S2",
+      "confidence": 1,
+      "createdAt": "2026-10-19",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "id": "sc-806625507",
+      "metaNotes": "东京铁道世界纪录 加速非常快 弯速也不错",
+      "metaNotesI18n": {
+        "en": "World record at Tokyo Railway. Very fast acceleration and good cornering speed.",
+        "pt-br": "Recorde mundial no Tokyo Railway. Acelera muito e faz curva bem."
+      },
+      "metaRank": 2,
+      "name": "Rallies MAX TP (157 DF)",
+      "observations": [
+        {
+          "raw": {},
+          "row": 18,
+          "sourceId": "fhstats",
+          "tab": "online"
+        }
+      ],
+      "role": "allround",
+      "score": 0.724,
+      "shareCode": "806625507",
+      "surface": "road",
+      "tier": "meta-plus",
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "k1z-howzer"

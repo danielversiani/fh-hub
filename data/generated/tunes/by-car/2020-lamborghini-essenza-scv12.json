@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T15:29:18.514Z",
+  "generatedAt": "2026-12-26T00:01:48.024Z",
   "items": [
     {
       "buildTags": [],
@@ -147,6 +147,38 @@
         "meta"
       ],
       "class": "S2",
+      "confidence": 0.85,
+      "createdAt": "2026-07-19",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "id": "sc-124554111",
+      "metaRank": 10,
+      "name": "sprint gears (use LC)",
+      "observations": [
+        {
+          "raw": {},
+          "row": 80,
+          "sourceId": "fhstats",
+          "tab": "online"
+        }
+      ],
+      "role": "allround",
+      "score": 0.679,
+      "shareCode": "124554111",
+      "surface": "road",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "slick",
+      "tunerId": "k1z-howzer"
+    },
+    {
+      "buildTags": [],
+      "carId": "2020-lamborghini-essenza-scv12",
+      "categories": [
+        "meta"
+      ],
+      "class": "S2",
       "confidence": 0.8,
       "drivetrain": "AWD",
       "engine": "Stock",
@@ -190,38 +222,6 @@
     {
       "buildTags": [],
       "carId": "2020-lamborghini-essenza-scv12",
-      "categories": [
-        "meta"
-      ],
-      "class": "S2",
-      "confidence": 0.8,
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "id": "sc-586453142",
-      "metaRank": 10,
-      "name": "S2 Road",
-      "notes": "Road Circuits, sprints and Street",
-      "observations": [
-        {
-          "raw": {},
-          "row": 67,
-          "sourceId": "fhstats",
-          "tab": "online"
-        }
-      ],
-      "role": "allround",
-      "score": 0.676,
-      "shareCode": "586453142",
-      "surface": "road",
-      "tier": "t0.5",
-      "tierSource": "meta-table",
-      "tires": "slick",
-      "tunerId": "k1z-howzer"
-    },
-    {
-      "buildTags": [],
-      "carId": "2020-lamborghini-essenza-scv12",
       "categories": [],
       "class": "R",
       "confidence": 0.8,
@@ -255,7 +255,7 @@
       "observations": [
         {
           "raw": {},
-          "row": 19,
+          "row": 39,
           "sourceId": "fhstats",
           "tab": "online"
         }

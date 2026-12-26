@@ -1,12 +1,10 @@
 {
-  "generatedAt": "2026-12-25T13:51:35.078Z",
+  "generatedAt": "2026-12-26T00:01:48.024Z",
   "items": [
     {
       "buildTags": [],
       "carId": "2005-ford-gt",
-      "categories": [
-        "off-meta"
-      ],
+      "categories": [],
       "class": "S1",
       "confidence": 0.95,
       "drivetrain": "AWD",
@@ -158,9 +156,7 @@
     {
       "buildTags": [],
       "carId": "2005-ford-gt",
-      "categories": [
-        "off-meta"
-      ],
+      "categories": [],
       "class": "S1",
       "confidence": 0.95,
       "credited": true,
@@ -343,9 +339,7 @@
     {
       "buildTags": [],
       "carId": "2005-ford-gt",
-      "categories": [
-        "off-meta"
-      ],
+      "categories": [],
       "class": "S1",
       "confidence": 0.95,
       "credited": true,
@@ -433,9 +427,7 @@
     {
       "buildTags": [],
       "carId": "2005-ford-gt",
-      "categories": [
-        "off-meta"
-      ],
+      "categories": [],
       "class": "S1",
       "confidence": 0.95,
       "drivetrain": "AWD",
@@ -629,9 +621,7 @@
     {
       "buildTags": [],
       "carId": "2005-ford-gt",
-      "categories": [
-        "off-meta"
-      ],
+      "categories": [],
       "class": "S1",
       "confidence": 0.95,
       "drivetrain": "AWD",
@@ -679,7 +669,7 @@
       "observations": [
         {
           "raw": {},
-          "row": 132,
+          "row": 142,
           "sourceId": "fhstats",
           "tab": "online"
         }
@@ -694,11 +684,10 @@
     {
       "buildTags": [],
       "carId": "2005-ford-gt",
-      "categories": [
-        "off-meta"
-      ],
+      "categories": [],
       "class": "S1",
-      "confidence": 0.95,
+      "confidence": 1,
+      "createdAt": "2026-05-09",
       "credited": true,
       "difficulty": "medium",
       "drivetrain": "AWD",
@@ -715,17 +704,23 @@
         "pt-br": "Acelera muito, aerodinâmica um pouco fraca e curvas medianas. Difícil: precisa de ângulo de deslizamento. Não serve na chuva."
       },
       "metaRank": 15,
-      "name": "S1 Allround",
+      "name": "S1 Road Acceleration",
       "observations": [
         {
           "raw": {},
           "row": 176,
           "sourceId": "attax-johnson",
           "tab": "horizon-6"
+        },
+        {
+          "raw": {},
+          "row": 290,
+          "sourceId": "fhstats",
+          "tab": "online"
         }
       ],
       "role": "power",
-      "score": 0.599,
+      "score": 0.672,
       "shareCode": "157872553",
       "surface": "road",
       "tier": "t0.5",
@@ -806,7 +801,7 @@
       "observations": [
         {
           "raw": {},
-          "row": 79,
+          "row": 92,
           "sourceId": "fhstats",
           "tab": "online"
         }

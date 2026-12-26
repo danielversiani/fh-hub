@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T13:51:35.078Z",
+  "generatedAt": "2026-12-26T00:01:48.024Z",
   "items": [
     {
       "buildTags": [
@@ -179,42 +179,6 @@
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "msr-mian"
-    },
-    {
-      "buildTags": [],
-      "carId": "1965-shelby-cobra-daytona-coupe",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "A",
-      "confidence": 0.8,
-      "credited": true,
-      "difficulty": "medium",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-242447b7d7",
-      "metaNotes": "大佛寺 南岸世界纪录 极致的加速配合纯粹的操控 硬实力过强的优点被卡底盘的悬挂平衡了(? 只要没有过水和大跳坡即可享受极致的越野",
-      "metaNotesI18n": {
-        "en": "World record at Daibutsu-ji and Nangan. Extreme acceleration and pure handling; the weak point is a suspension that scrapes the floor. Away from water and big jumps, it is off-road at its best.",
-        "pt-br": "Recorde mundial em Daibutsu-ji e em Nangan. Aceleração extrema e dirigibilidade pura; o ponto fraco é a suspensão que raspa o assoalho. Sem água e sem saltos grandes, é off-road no máximo."
-      },
-      "metaRank": 3,
-      "name": "A cross-country AWD",
-      "observations": [
-        {
-          "raw": {},
-          "row": 7,
-          "sourceId": "noa-miyako",
-          "tab": "a-cross-country"
-        }
-      ],
-      "role": "power",
-      "score": 0.685,
-      "surface": "cross-country",
-      "tier": "meta-plus",
-      "tierSource": "meta-table",
-      "tires": "offroad",
-      "tunerId": "zookiiwi"
     },
     {
       "buildTags": [],
@@ -646,7 +610,7 @@
       "buildTags": [],
       "carId": "1965-shelby-cobra-daytona-coupe",
       "categories": [
-        "off-meta"
+        "meta"
       ],
       "class": "A",
       "confidence": 0.8,
@@ -766,42 +730,6 @@
       "tunerId": "kapienpl"
     },
     {
-      "buildTags": [],
-      "carId": "1965-shelby-cobra-daytona-coupe",
-      "categories": [
-        "meta"
-      ],
-      "class": "A",
-      "confidence": 0.8,
-      "drivetrain": "AWD",
-      "id": "nc-c42d38b9ab",
-      "metaRank": 2,
-      "name": "A Dirt Meta",
-      "observations": [
-        {
-          "raw": {
-            "Car": "1965 Shelby Cobra Daytona Coupé",
-            "Comment": "",
-            "Design": "",
-            "Designer": "",
-            "Drivetrain": "AWD",
-            "Terrain": "Dirt/CC",
-            "Tune": "A Dirt Meta",
-            "Tuner": "Rocklxd",
-            "fill": "FFFF0000"
-          },
-          "row": 1998,
-          "sourceId": "kleis",
-          "tab": "fh6"
-        }
-      ],
-      "score": 0.61,
-      "surface": "dirt",
-      "tier": "meta-plus",
-      "tierSource": "meta-table",
-      "tunerId": "rocklxd"
-    },
-    {
       "buildTags": [
         "purist"
       ],
@@ -883,24 +811,87 @@
         "meta"
       ],
       "class": "A",
-      "confidence": 0.8,
+      "confidence": 0.85,
+      "createdAt": "2026-05-17",
+      "drivetrain": "AWD",
       "id": "sc-105069888",
       "metaRank": 2,
-      "name": "A Dirt Allround",
+      "name": "A Dirt Meta",
       "observations": [
         {
           "raw": {},
           "row": 140,
           "sourceId": "attax-johnson",
           "tab": "horizon-6"
+        },
+        {
+          "raw": {},
+          "row": 1,
+          "sourceId": "fhstats",
+          "tab": "online"
+        },
+        {
+          "raw": {
+            "Car": "1965 Shelby Cobra Daytona Coupé",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Dirt/CC",
+            "Tune": "A Dirt Meta",
+            "Tuner": "Rocklxd",
+            "fill": "FFFF0000"
+          },
+          "row": 1998,
+          "sourceId": "kleis",
+          "tab": "fh6"
         }
       ],
-      "score": 0.598,
+      "score": 0.746,
       "shareCode": "105069888",
       "surface": "dirt",
       "tier": "meta-plus",
       "tierSource": "meta-table",
       "tunerId": "rocklxd"
+    },
+    {
+      "buildTags": [
+        "powerbuild"
+      ],
+      "carId": "1965-shelby-cobra-daytona-coupe",
+      "categories": [
+        "meta"
+      ],
+      "class": "A",
+      "confidence": 0.85,
+      "createdAt": "2026-06-26",
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "id": "sc-362733400",
+      "metaNotes": "大佛寺 南岸世界纪录 极致的加速配合纯粹的操控 硬实力过强的优点被卡底盘的悬挂平衡了(? 只要没有过水和大跳坡即可享受极致的越野",
+      "metaNotesI18n": {
+        "en": "World record at Daibutsu-ji and Nangan. Extreme acceleration and pure handling; the weak point is a suspension that scrapes the floor. Away from water and big jumps, it is off-road at its best.",
+        "pt-br": "Recorde mundial em Daibutsu-ji e em Nangan. Aceleração extrema e dirigibilidade pura; o ponto fraco é a suspensão que raspa o assoalho. Sem água e sem saltos grandes, é off-road no máximo."
+      },
+      "metaRank": 3,
+      "name": "A OFFROAD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 292,
+          "sourceId": "fhstats",
+          "tab": "online"
+        }
+      ],
+      "role": "power",
+      "score": 0.685,
+      "shareCode": "362733400",
+      "surface": "cross-country",
+      "tier": "meta-plus",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "zookiiwi"
     }
   ],
   "schemaVersion": 1

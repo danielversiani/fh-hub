@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T15:29:18.514Z",
+  "generatedAt": "2026-12-26T00:01:48.024Z",
   "items": [
     {
       "buildTags": [],
@@ -634,43 +634,6 @@
       "tunerId": "quasarpole"
     },
     {
-      "brainAfk": "auto",
-      "buildTags": [],
-      "carId": "1991-mazda-55-mazda-787b",
-      "categories": [
-        "meta"
-      ],
-      "class": "R",
-      "confidence": 0.8,
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-9b4534cf13",
-      "metaNotes": "歌莉娅世界纪录",
-      "metaNotesI18n": {
-        "en": "World record at Gloria.",
-        "pt-br": "Recorde mundial em Gloria."
-      },
-      "metaRank": 3,
-      "name": "R road AWD",
-      "observations": [
-        {
-          "raw": {},
-          "row": 7,
-          "sourceId": "noa-miyako",
-          "tab": "r-road"
-        }
-      ],
-      "role": "allround",
-      "score": 0.751,
-      "surface": "road",
-      "tier": "meta-plus",
-      "tierSource": "meta-table",
-      "tires": "super-slick",
-      "tunerId": "k1z-howzer"
-    },
-    {
       "buildTags": [],
       "carId": "1991-mazda-55-mazda-787b",
       "categories": [
@@ -970,7 +933,7 @@
         },
         {
           "raw": {},
-          "row": 262,
+          "row": 270,
           "sourceId": "fhstats",
           "tab": "online"
         },
@@ -1080,7 +1043,7 @@
       "observations": [
         {
           "raw": {},
-          "row": 8,
+          "row": 28,
           "sourceId": "fhstats",
           "tab": "online"
         }
@@ -1099,8 +1062,47 @@
       "categories": [
         "meta"
       ],
+      "class": "R",
+      "confidence": 0.85,
+      "createdAt": "2026-10-13",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "id": "sc-303160264",
+      "metaNotes": "歌莉娅世界纪录",
+      "metaNotesI18n": {
+        "en": "World record at Gloria.",
+        "pt-br": "Recorde mundial em Gloria."
+      },
+      "metaRank": 3,
+      "name": "Venus WIP",
+      "observations": [
+        {
+          "raw": {},
+          "row": 13,
+          "sourceId": "fhstats",
+          "tab": "online"
+        }
+      ],
+      "role": "allround",
+      "score": 0.759,
+      "shareCode": "303160264",
+      "surface": "road",
+      "tier": "meta-plus",
+      "tierSource": "meta-table",
+      "tires": "super-slick",
+      "tunerId": "k1z-howzer"
+    },
+    {
+      "brainAfk": "auto",
+      "buildTags": [],
+      "carId": "1991-mazda-55-mazda-787b",
+      "categories": [
+        "meta"
+      ],
       "class": "S2",
-      "confidence": 0.8,
+      "confidence": 0.85,
+      "createdAt": "2026-10-10",
       "credited": true,
       "difficulty": "very-easy",
       "drivetrain": "AWD",
@@ -1117,17 +1119,23 @@
         "pt-br": ""
       },
       "metaRank": 3,
-      "name": "S2 Allround",
+      "name": "S2 Allround Meta",
       "observations": [
         {
           "raw": {},
           "row": 250,
           "sourceId": "attax-johnson",
           "tab": "horizon-6"
+        },
+        {
+          "raw": {},
+          "row": 17,
+          "sourceId": "fhstats",
+          "tab": "online"
         }
       ],
       "role": "handling",
-      "score": 0.739,
+      "score": 0.833,
       "shareCode": "555045813",
       "surface": "road",
       "tier": "meta-plus",
@@ -1144,11 +1152,11 @@
       ],
       "class": "S2",
       "confidence": 0.85,
-      "createdAt": "2026-10-06",
+      "createdAt": "2026-10-11",
       "credited": true,
       "difficulty": "very-easy",
       "drivetrain": "AWD",
-      "id": "sc-710830589",
+      "id": "sc-656859138",
       "lapRefs": [
         {
           "time": "46.9",
@@ -1161,63 +1169,18 @@
         "pt-br": ""
       },
       "metaRank": 3,
-      "name": "Yuzo Koshiro - Still Alive",
-      "notes": "S2 Road Meta+ tune recommended by VSM Venturi.",
+      "name": "Rallies MAX TP",
       "observations": [
         {
           "raw": {},
-          "row": 263,
+          "row": 14,
           "sourceId": "fhstats",
           "tab": "online"
         }
       ],
       "role": "handling",
-      "score": 0.758,
-      "shareCode": "710830589",
-      "surface": "road",
-      "tier": "meta-plus",
-      "tierSource": "meta-table",
-      "tires": "super-slick",
-      "tunerId": "k1z-howzer"
-    },
-    {
-      "brainAfk": "auto",
-      "buildTags": [],
-      "carId": "1991-mazda-55-mazda-787b",
-      "categories": [
-        "meta"
-      ],
-      "class": "S2",
-      "confidence": 0.8,
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "id": "sc-913111802",
-      "lapRefs": [
-        {
-          "time": "46.9",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川46.9",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 3,
-      "name": "",
-      "notes": "Road Circuits, sprints and Street",
-      "observations": [
-        {
-          "raw": {},
-          "row": 258,
-          "sourceId": "fhstats",
-          "tab": "online"
-        }
-      ],
-      "role": "handling",
-      "score": 0.751,
-      "shareCode": "913111802",
+      "score": 0.759,
+      "shareCode": "656859138",
       "surface": "road",
       "tier": "meta-plus",
       "tierSource": "meta-table",
@@ -1241,7 +1204,7 @@
       "observations": [
         {
           "raw": {},
-          "row": 17,
+          "row": 37,
           "sourceId": "fhstats",
           "tab": "online"
         }
