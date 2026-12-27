@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T08:51:55.407Z",
+  "generatedAt": "2026-12-27T16:13:46.042Z",
   "items": [
     {
       "buildTags": [
@@ -32,7 +32,7 @@
       ],
       "class": "A",
       "credited": true,
-      "difficulty": "medium",
+      "difficulty": "very-easy",
       "drivetrain": "AWD",
       "fromMeta": true,
       "id": "nc-00179f1eb1",
@@ -54,7 +54,7 @@
       "metaRank": 5,
       "name": "A cross-country AWD",
       "role": "power",
-      "score": 0.648,
+      "score": 0.713,
       "sourceIds": [
         "noa-miyako"
       ],
@@ -1335,7 +1335,7 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-0323709da3",
-      "metaRank": 2,
+      "metaRank": 1,
       "name": "A Dirt/CC Strong",
       "score": 0.676,
       "sourceIds": [
@@ -2751,14 +2751,15 @@
       "class": "A",
       "drivetrain": "AWD",
       "id": "nc-07a7258ebe",
+      "metaRank": 185,
       "name": "A road | 1:01.8 Shira | AWD 4.0L F6 CC tires",
-      "score": 0.474,
+      "score": 0.445,
       "sourceIds": [
         "kleis"
       ],
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t2",
+      "tierSource": "meta-table",
       "tunerId": "darkz704"
     },
     {
@@ -6006,6 +6007,36 @@
       "tier": "meta-plus",
       "tierSource": "meta-table",
       "tunerId": "marethu1"
+    },
+    {
+      "buildTags": [],
+      "carId": "2018-porsche-911-gt2-rs",
+      "categories": [],
+      "class": "A",
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-10efab8aa6",
+      "lapRefs": [
+        {
+          "time": "1:01.2",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 1:01.2 加速偏差，操控还行 真·原厂外观(眠眠)",
+      "metaRank": 185,
+      "name": "A road AWD",
+      "role": "allround",
+      "score": 0.479,
+      "sourceIds": [
+        "noa-miyako"
+      ],
+      "surface": "road",
+      "tier": "t2",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "msr-mian"
     },
     {
       "buildTags": [
@@ -16286,6 +16317,32 @@
     },
     {
       "buildTags": [],
+      "carId": "2008-mazda-furai",
+      "categories": [
+        "meta"
+      ],
+      "class": "R",
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-2ddceeab3c",
+      "metaNotes": "加速和弯速都不错 但是弯中刹车会飞出去 注意控车",
+      "metaRank": 16,
+      "name": "R road AWD",
+      "role": "allround",
+      "score": 0.554,
+      "sourceIds": [
+        "noa-miyako"
+      ],
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "super-slick",
+      "tunerId": "caigou-yyy"
+    },
+    {
+      "buildTags": [],
       "carId": "1991-mazda-55-mazda-787b",
       "categories": [
         "meta"
@@ -24291,12 +24348,8 @@
       "drivetrain": "AWD",
       "fromMeta": true,
       "id": "nc-422d903438",
-      "metaNotes": "无需用圈速证明强度的车 A越野断档 请一律选用最新版本 Seako有自动挡新手调校",
-      "metaNotesI18n": {
-        "en": "A car that needs no lap time to prove its strength. There is a gap in A-class cross country: always use the latest version. Seako has an automatic-gearbox tune for beginners.",
-        "pt-br": "Um carro que não precisa de tempo de volta para provar a força. Há um vazio na classe A de cross country: use sempre a versão mais recente. Seako tem uma tune com câmbio automático para iniciantes."
-      },
-      "metaRank": 1,
+      "metaNotes": "要啥有啥的皮卡 传三代的情怀meta 后悬挂有犯病的可能性",
+      "metaRank": 2,
       "name": "A cross-country AWD",
       "role": "power",
       "score": 0.685,
@@ -27223,42 +27276,6 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "f1r-patch"
-    },
-    {
-      "buildTags": [],
-      "carId": "2018-porsche-718-cayman-gts",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "A",
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-4b8f58d252",
-      "lapRefs": [
-        {
-          "time": "1:01.7",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川1:01.7 均衡好开 加速略差",
-      "metaNotesI18n": {
-        "en": "Balanced and easy to drive, slightly weak acceleration.",
-        "pt-br": "Equilibrado e fácil de pilotar, aceleração um pouco fraca."
-      },
-      "metaRank": 185,
-      "name": "A road AWD",
-      "role": "allround",
-      "score": 0.545,
-      "sourceIds": [
-        "noa-miyako"
-      ],
-      "surface": "road",
-      "tier": "t2",
-      "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "msr-sola"
     },
     {
       "buildTags": [],
@@ -52800,7 +52817,7 @@
       "drivetrain": "AWD",
       "fromMeta": true,
       "id": "nc-935a7487cb",
-      "metaRank": 18,
+      "metaRank": 19,
       "name": "R road AWD",
       "role": "power",
       "score": 0.479,
@@ -71202,7 +71219,7 @@
       "class": "R",
       "drivetrain": "AWD",
       "id": "nc-c3ccef1de8",
-      "metaRank": 16,
+      "metaRank": 17,
       "name": "3rd try",
       "score": 0.445,
       "sourceIds": [
@@ -77324,7 +77341,7 @@
       "id": "nc-d5d92896a6",
       "metaRank": 5,
       "name": "CC Allround T1 Legend 33.2 A/M V2",
-      "score": 0.58,
+      "score": 0.646,
       "sourceIds": [
         "kleis"
       ],
@@ -86461,7 +86478,7 @@
       "class": "R",
       "drivetrain": "AWD",
       "id": "nc-efe509e6cd",
-      "metaRank": 18,
+      "metaRank": 19,
       "name": "R Road v1.2",
       "score": 0.445,
       "sourceIds": [
@@ -91970,7 +91987,7 @@
         "en": "Slight understeer in fast corners.",
         "pt-br": "Sai um pouco de frente em curvas rápidas."
       },
-      "metaRank": 16,
+      "metaRank": 17,
       "name": "R road",
       "role": "power",
       "score": 0.479,
@@ -93708,7 +93725,7 @@
       "class": "A",
       "createdAt": "2026-06-07",
       "credited": true,
-      "difficulty": "medium",
+      "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "sc-118127603",
       "lapRefs": [
@@ -93733,7 +93750,7 @@
         "sourceId": "noa-miyako"
       },
       "role": "power",
-      "score": 0.648,
+      "score": 0.71,
       "shareCode": "118127603",
       "sourceIds": [
         "fhstats"
@@ -98730,12 +98747,8 @@
       "difficulty": "medium",
       "drivetrain": "AWD",
       "id": "sc-174448569",
-      "metaNotes": "无需用圈速证明强度的车 A越野断档 请一律选用最新版本 Seako有自动挡新手调校",
-      "metaNotesI18n": {
-        "en": "A car that needs no lap time to prove its strength. There is a gap in A-class cross country: always use the latest version. Seako has an automatic-gearbox tune for beginners.",
-        "pt-br": "Um carro que não precisa de tempo de volta para provar a força. Há um vazio na classe A de cross country: use sempre a versão mais recente. Seako tem uma tune com câmbio automático para iniciantes."
-      },
-      "metaRank": 1,
+      "metaNotes": "要啥有啥的皮卡 传三代的情怀meta 后悬挂有犯病的可能性",
+      "metaRank": 2,
       "name": "Sprint Meta+ 2.0 New",
       "role": "power",
       "score": 0.684,
@@ -99385,20 +99398,16 @@
       "id": "sc-182288226",
       "lapRefs": [
         {
-          "time": "2:24.3",
-          "track": "Takashiro"
-        },
-        {
           "time": "1:58.3",
           "track": "Rurikoji"
+        },
+        {
+          "time": "2:24.3",
+          "track": "Takashiro"
         }
       ],
-      "metaNotes": "高城 2:24.3 瑠璃光寺 1:58.3 传奇岛 冈城 鸣尾世界纪录 弯速非常恐怖 同时加速快 也有一定后段 但是悬挂会莫名其妙起飞 线上蹭墙容易被减速 小心驾驶 在部分圈图有断档圈速",
-      "metaNotesI18n": {
-        "en": "World record at Legend Island, Okajo and Naruo. Frighteningly fast in corners, strong acceleration and some top end; but the suspension sometimes takes off for no reason, and online, scraping a wall slows it down. Drive carefully; on some circuits it posts unmatched lap times.",
-        "pt-br": "Recorde mundial em Legend Island, Okajo e Naruo. Assustadoramente rápido nas curvas, acelera muito e tem algum fôlego em alta; mas a suspensão às vezes decola do nada, e no online raspar na parede faz perder velocidade. Pilote com cuidado; em alguns circuitos tem tempos isolados."
-      },
-      "metaRank": 2,
+      "metaNotes": "瑠璃光寺 1:58.3 高城 2:24.3 A断档神车 传奇岛 冈城 鸣尾世界纪录 弯速非常恐怖 悬挂会莫名其妙起飞 线上蹭墙容易被减速",
+      "metaRank": 1,
       "name": "Heavy Hitters",
       "role": "handling",
       "score": 0.76,
@@ -107978,7 +107987,7 @@
       ],
       "class": "R",
       "id": "sc-977189217",
-      "metaRank": 18,
+      "metaRank": 19,
       "name": "R road",
       "score": 0.524,
       "shareCode": "977189217",

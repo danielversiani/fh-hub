@@ -1,14 +1,15 @@
 {
-  "generatedAt": "2026-12-26T00:01:48.024Z",
+  "generatedAt": "2026-12-27T16:13:46.042Z",
   "items": [
     {
       "buildTags": [],
       "carId": "2018-porsche-911-gt2-rs",
       "categories": [],
       "class": "A",
-      "confidence": 0.35,
+      "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-07a7258ebe",
+      "metaRank": 185,
       "name": "A road | 1:01.8 Shira | AWD 4.0L F6 CC tires",
       "observations": [
         {
@@ -28,11 +29,47 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.474,
+      "score": 0.445,
       "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t2",
+      "tierSource": "meta-table",
       "tunerId": "darkz704"
+    },
+    {
+      "buildTags": [],
+      "carId": "2018-porsche-911-gt2-rs",
+      "categories": [],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-10efab8aa6",
+      "lapRefs": [
+        {
+          "time": "1:01.2",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 1:01.2 加速偏差，操控还行 真·原厂外观(眠眠)",
+      "metaRank": 185,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 376,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.479,
+      "surface": "road",
+      "tier": "t2",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "msr-mian"
     },
     {
       "buildTags": [],
