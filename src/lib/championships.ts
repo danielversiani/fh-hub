@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { loadChampionships } from '../../pipeline/config';
 import type {
@@ -8,9 +9,14 @@ import type {
 } from '../../pipeline/schema/entities';
 import { CLASS_MAX_PI, type CarClass } from '../../pipeline/schema/enums';
 import { slugify } from '../../pipeline/lib/text';
+import { parseLapTime } from '../../pipeline/normalize/fields';
 import type { Locale } from '../i18n';
 import { loadCustomEvents } from './data';
+import { CHAMPIONSHIPS_PATH } from './site';
 import { CLASS_ORDER } from './ui';
+
+/** A car or a track; a car can have one tune per body kit instead of a single one. */
+export type ChampionshipEntry = CustomEventEntry & { kits?: { name: string; tune: string }[] };
 
 /** A championship page: the site's own words (by hand) joined with the organizer's sheet. */
 export interface ChampionshipView {
@@ -21,8 +27,8 @@ export interface ChampionshipView {
   text?: Championship;
   /** The organizer's sheet it comes from; missing for a championship with rules only. */
   sourceId?: string;
-  packs: { id: string; name: string; cars: CustomEventEntry[] }[];
-  cars: CustomEventEntry[];
+  packs: { id: string; name: string; cars: ChampionshipEntry[] }[];
+  cars: ChampionshipEntry[];
   cops: CustomEventEntry[];
   routes: CustomEventEntry[];
 }
@@ -38,6 +44,52 @@ export function groupName(file: ChampionshipsFile, locale: Locale, title: string
 
 const isRacer = (e: CustomEventEntry) => e.kind === 'car' && e.role !== 'cop';
 
+/** The cars and tracks written by hand, as the groups of a sheet would be. */
+function handWritten(text?: Championship): { name: string; entries: ChampionshipEntry[] }[] {
+  if (!text) return [];
+  const cars = [...new Set(text.cars.map((c) => c.group))].map((name) => ({
+    name,
+    entries: text.cars.flatMap((c, i) => (c.group === name ? [carEntry(text, c, i + 1)] : [])),
+  }));
+  const tracks = text.tracks.map((r, i) => ({
+    row: i + 1,
+    kind: 'route' as const,
+    label: '',
+    carText: r.name,
+    carId: null,
+    tuneCode: r.code,
+    tunedBy: r.by,
+    laps: r.laps,
+    km: r.km,
+  }));
+  return [...cars, { name: '', entries: tracks }];
+}
+
+const carEntry = (
+  text: Championship,
+  c: Championship['cars'][number],
+  row: number,
+): ChampionshipEntry => ({
+  row,
+  kind: 'car',
+  label: '',
+  carText: c.car,
+  carId: c.car,
+  tuneCode: c.tune,
+  kits: c.kits,
+  liveryCode: c.livery,
+  tunedBy: c.by,
+  pi: c.pi,
+  drivetrain: text.drivetrain,
+  tires: c.tires ?? text.tires,
+  times:
+    c.times &&
+    Object.entries(c.times).flatMap(([track, time]) => {
+      const timeMs = parseLapTime(time);
+      return timeMs ? [{ track, timeMs }] : [];
+    }),
+});
+
 /** Hand-written championships first, in their order; then the ones only the sheets have. */
 export function joinChampionships(
   file: ChampionshipsFile,
@@ -45,7 +97,14 @@ export function joinChampionships(
 ): ChampionshipView[] {
   const cups = events.filter((e) => e.kind !== 'tracks');
   const view = (id: string, text?: Championship, event?: CustomEvent): ChampionshipView => {
-    const groups = (event?.groups ?? []).map((g) => ({
+    // What the sheet already has, by code, is not repeated.
+    const known = new Set(event?.groups.flatMap((g) => g.entries.map((e) => e.tuneCode)));
+    const extra = handWritten(text).map((g) => ({
+      ...g,
+      entries: g.entries.filter((e) => !e.tuneCode || !known.has(e.tuneCode)),
+    }));
+    const sheet = [...(event?.groups ?? []), ...extra];
+    const groups = sheet.map((g) => ({
       ...g,
       entries: g.entries.map((e) => ({
         ...e,
@@ -110,6 +169,19 @@ export function helpers(
     tracks: names(list.flatMap((c) => c.routes)),
   };
 }
+
+/**
+ * A picture of a championship's own, when there is one: the car in its livery (<car id>.webp, or
+ * <tune code>.webp for a car that comes in several) or the map of a track (<event code>.webp),
+ * under public/ in the folder of the championship.
+ */
+export function pictureOf(championshipId: string, name?: string | null): string | undefined {
+  const url = `${CHAMPIONSHIPS_PATH}${championshipId}/${name}.webp`;
+  return name && fs.existsSync(path.join(process.cwd(), 'public', url)) ? url : undefined;
+}
+
+export const photoOf = (championshipId: string, car: CustomEventEntry): string | undefined =>
+  pictureOf(championshipId, car.tuneCode) ?? pictureOf(championshipId, car.carId);
 
 /** The custom tracks the organizers share, grouped as in their sheet. */
 export const trackLists = () => loadCustomEvents().filter((e) => e.kind === 'tracks');

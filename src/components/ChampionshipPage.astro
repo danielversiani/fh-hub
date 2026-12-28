@@ -5,6 +5,8 @@ import {
   championships,
   groupName,
   helpers,
+  photoOf,
+  pictureOf,
   lapGaps,
   piRange,
   shared,
@@ -36,10 +38,15 @@ const seconds = new Intl.NumberFormat(htmlLang(locale), {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });
+const length = new Intl.NumberFormat(htmlLang(locale), { maximumFractionDigits: 1 });
+const photos = c.cars.flatMap((e) => photoOf(c.id, e) ?? []);
+const withMaps = c.routes.some((e) => pictureOf(c.id, e.tuneCode));
 const facts = [
+  c.text?.latest && t(locale, 'champ.latest'),
   c.cars.length ? t(locale, 'champ.cars', { n: c.cars.length }) : t(locale, 'champ.anyCar'),
   c.routes.length && t(locale, 'champ.routes', { n: c.routes.length }),
   range && t(locale, 'champ.pi', { min: range[0], max: range[1] }),
+  c.text?.class && t(locale, 'champ.class', { name: c.text.class }),
   drivetrain,
   tires && t(locale, 'champ.tires', { name: t(locale, `tires.${tires}`) }),
 ].filter(Boolean);
@@ -68,7 +75,15 @@ const facts = [
         ))}
       </p>
     </div>
-    {cover && <img src={cover} alt="" decoding="async" />}
+    {photos.length >= 2 ? (
+      <div class="cs-mosaic" aria-hidden="true">
+        {photos.slice(0, 4).map((src) => (
+          <img src={src} alt="" decoding="async" />
+        ))}
+      </div>
+    ) : (
+      cover && <img src={cover} alt="" decoding="async" />
+    )}
   </header>
 
   {gaps.length > 0 && (
@@ -121,6 +136,8 @@ const facts = [
               <ChampionshipCar
                 locale={locale}
                 entry={e}
+                photo={photoOf(c.id, e)}
+                note={c.text?.notes[e.carId ?? '']?.[locale]}
                 hide={{ drivetrain: !!drivetrain, tires: !!tires }}
               />
             ))}
@@ -146,11 +163,20 @@ const facts = [
     <section id="tracks" class="cs-pack">
       <h2 class="display text-3xl">{t(locale, 'champ.tracks')}</h2>
       <p class="mt-1 text-muted">{t(locale, 'champ.tracksLead')}</p>
-      <ul class="cs-tracks cs-tracks-two card mt-4 p-4">
+      <ul class:list={withMaps ? 'cs-maps' : 'cs-tracks cs-tracks-two card mt-4 p-4'}>
         {c.routes.map((e) => {
           const more = c.text?.routes[e.tuneCode ?? ''];
+          const map = pictureOf(c.id, e.tuneCode);
           return (
-            <li>
+            <li class:list={[withMaps && 'card']}>
+              {map && (
+                <img
+                  src={map}
+                  alt={t(locale, 'champ.mapAlt', { name: e.carText })}
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
               <span>
                 <span class="font-medium">{e.carText}</span>
                 <span class="cs-track-meta">
@@ -159,6 +185,8 @@ const facts = [
                       {t(locale, `champ.level.${more.difficulty}`)}
                     </span>
                   )}
+                  {e.laps && <span>{t(locale, 'champ.laps', { n: e.laps })}</span>}
+                  {e.km && <span>{`${length.format(e.km)} km`}</span>}
                   {more?.minutes && <span>{t(locale, 'champ.minutes', { n: more.minutes })}</span>}
                   {e.tunedBy && <span>{t(locale, 'champ.trackBy', { name: e.tunedBy })}</span>}
                 </span>
@@ -176,7 +204,7 @@ const facts = [
   </div>
 
   <p class="mt-6 text-sm text-muted">
-    {c.sourceId
+    {c.sourceId || c.cars.length
       ? t(locale, 'champ.shared', { name: c.organizer })
       : t(locale, 'champ.rulesSource', { name: c.organizer })}{' '}
     {mirrored && (

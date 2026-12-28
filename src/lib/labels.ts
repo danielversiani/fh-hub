@@ -25,7 +25,7 @@ const OBTAIN = [
   'wheelspin',
   'seasonal',
   'collection-journal',
-  'treasure',
+  'treasure-cars',
   'loyalty',
   'aftermarket',
 ] as const;

@@ -1,7 +1,7 @@
 ---
 import { localePath, t, type Locale } from '../i18n';
 import Base from '../layouts/Base.astro';
-import { championships, groupName, helpers, trackLists } from '../lib/championships';
+import { championships, groupName, helpers, photoOf, trackLists } from '../lib/championships';
 import { maps } from '../lib/data';
 import { thumbUrl } from '../lib/thumb';
 import { CHAMPIONSHIPS_PATH } from '../lib/site';
@@ -23,6 +23,8 @@ const lineUp = (c: (typeof list)[number]) => {
   const ids = [c.text?.coverCarId, ...c.cars.map((e) => e.carId ?? undefined)];
   return [...new Set(ids)].flatMap((id) => cars.get(id ?? '')?.image ?? []).slice(0, 3);
 };
+const photosOf = (c: (typeof list)[number]) =>
+  c.cars.flatMap((e) => photoOf(c.id, e) ?? []).slice(0, 4);
 ---
 
 <Base
@@ -59,12 +61,18 @@ const lineUp = (c: (typeof list)[number]) => {
           </div>
           <ul class="cs-grid">
             {mine.map((c, i) => (
-              <li class:list={[i === 0 && 'cs-wide']}>
+              <li class:list={[i < 2 && 'cs-wide']}>
                 <a href={localePath(locale, `${CHAMPIONSHIPS_PATH}${c.id}/`)} class="cs-card card">
-                  <span class="cs-lineup" aria-hidden="true">
-                    {lineUp(c).map((src, n) => (
+                  <span
+                    class:list={photosOf(c).length ? 'cs-mosaic' : 'cs-lineup'}
+                    aria-hidden="true"
+                  >
+                    {photosOf(c).map((src) => (
+                      <img src={src} alt="" decoding="async" />
+                    ))}
+                    {(photosOf(c).length ? [] : lineUp(c)).map((src, n) => (
                       <img
-                        src={thumbUrl(src, i === 0 && n === 0 ? 480 : 320)}
+                        src={thumbUrl(src, i < 2 && n === 0 ? 480 : 320)}
                         alt=""
                         loading={i === 0 ? 'eager' : 'lazy'}
                         decoding="async"
@@ -72,6 +80,7 @@ const lineUp = (c: (typeof list)[number]) => {
                     ))}
                   </span>
                   <span class="cs-card-text">
+                    {c.text?.latest && <span class="cs-new">{t(locale, 'champ.latest')}</span>}
                     <span class="display text-2xl sm:text-3xl">{c.name}</span>
                     {c.text && <span class="cs-tagline">{c.text.tagline[locale]}</span>}
                     <span class="cs-facts">
