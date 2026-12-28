@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T00:01:48.024Z",
+  "generatedAt": "2026-12-28T19:04:40.122Z",
   "items": [
     {
       "buildTags": [],
@@ -290,48 +290,6 @@
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "letzelu"
-    },
-    {
-      "buildTags": [],
-      "carId": "1992-honda-nsx-r",
-      "categories": [
-        "meta"
-      ],
-      "class": "A",
-      "confidence": 0.95,
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-4400d92381",
-      "lapRefs": [
-        {
-          "time": "59.3",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川59.3",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 9,
-      "name": "A road AWD",
-      "observations": [
-        {
-          "raw": {},
-          "row": 20,
-          "sourceId": "noa-miyako",
-          "tab": "a-road"
-        }
-      ],
-      "role": "allround",
-      "score": 0.717,
-      "surface": "road",
-      "tier": "meta",
-      "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "k1z-bard"
     },
     {
       "buildTags": [],
@@ -1018,7 +976,7 @@
       "observations": [
         {
           "raw": {},
-          "row": 182,
+          "row": 187,
           "sourceId": "attax-johnson",
           "tab": "horizon-6"
         }
@@ -1090,6 +1048,48 @@
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "noa-miyako"
+    },
+    {
+      "buildTags": [],
+      "carId": "1992-honda-nsx-r",
+      "categories": [
+        "meta"
+      ],
+      "class": "A",
+      "confidence": 0.95,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "id": "sc-588876916",
+      "lapRefs": [
+        {
+          "time": "59.3",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川59.3",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 9,
+      "name": "A Allround",
+      "observations": [
+        {
+          "raw": {},
+          "row": 102,
+          "sourceId": "attax-johnson",
+          "tab": "horizon-6"
+        }
+      ],
+      "role": "allround",
+      "score": 0.707,
+      "shareCode": "588876916",
+      "surface": "road",
+      "tier": "meta",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "k1z-bard"
     },
     {
       "buildTags": [],

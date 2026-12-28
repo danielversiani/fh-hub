@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T13:08:53.317Z",
+  "generatedAt": "2026-12-28T19:04:40.122Z",
   "items": [
     {
       "buildTags": [],
@@ -69,6 +69,31 @@
       "tier": "meta-plus",
       "tierSource": "meta-table",
       "tunerId": "destrukdi"
+    },
+    {
+      "buildTags": [],
+      "carId": "2005-honda-nsx-r-gt",
+      "categories": [
+        "meta"
+      ],
+      "class": "A",
+      "confidence": 0.95,
+      "id": "nc-549f089be3",
+      "metaRank": 4,
+      "name": "A Handling-Allround",
+      "observations": [
+        {
+          "raw": {},
+          "row": 104,
+          "sourceId": "attax-johnson",
+          "tab": "horizon-6"
+        }
+      ],
+      "score": 0.685,
+      "surface": "road",
+      "tier": "meta-plus",
+      "tierSource": "meta-table",
+      "tunerId": "attax-johnson-letzelu"
     },
     {
       "buildTags": [],
@@ -437,18 +462,12 @@
       "observations": [
         {
           "raw": {},
-          "row": 100,
-          "sourceId": "attax-johnson",
-          "tab": "horizon-6"
-        },
-        {
-          "raw": {},
           "row": 289,
           "sourceId": "fhstats",
           "tab": "online"
         }
       ],
-      "score": 0.754,
+      "score": 0.691,
       "shareCode": "127028619",
       "surface": "road",
       "tier": "meta-plus",
@@ -470,7 +489,7 @@
       "observations": [
         {
           "raw": {},
-          "row": 183,
+          "row": 188,
           "sourceId": "attax-johnson",
           "tab": "horizon-6"
         }

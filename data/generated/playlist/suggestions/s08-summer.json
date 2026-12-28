@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T00:01:48.024Z",
+  "generatedAt": "2026-12-28T19:04:40.122Z",
   "items": [
     {
       "carId": "1995-volkswagen-corrado-vr6",
@@ -16,26 +16,6 @@
       "score": 0.474,
       "seasonId": "s08-summer",
       "tuneId": "nc-df22741ace"
-    },
-    {
-      "carId": "2014-volkswagen-golf-r",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s08-summer--championship--its-super-hatchy",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t1"
-          }
-        }
-      ],
-      "score": 0.62,
-      "seasonId": "s08-summer",
-      "tuneId": "nc-4e78e2d670"
     },
     {
       "carId": "2017-ford-focus-rs",
@@ -56,6 +36,26 @@
       "score": 0.62,
       "seasonId": "s08-summer",
       "tuneId": "nc-cb37e26af0"
+    },
+    {
+      "carId": "2014-volkswagen-golf-r",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s08-summer--championship--its-super-hatchy",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.62,
+      "seasonId": "s08-summer",
+      "tuneId": "nc-4e78e2d670"
     },
     {
       "carId": "2020-hyundai-i30-n",

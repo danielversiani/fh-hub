@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T08:10:00.130Z",
+  "generatedAt": "2026-12-28T19:04:40.122Z",
   "items": [
     {
       "carId": "2005-ford-gt",
@@ -3573,6 +3573,10 @@
           "sourceId": "noa-miyako"
         },
         {
+          "label": "Dirt-Allround",
+          "sourceId": "attax-johnson"
+        },
+        {
           "label": "Meta",
           "sourceId": "fhstats"
         }
@@ -3582,7 +3586,7 @@
       "rivalsTop10": 5,
       "role": "meta",
       "since": "2026-06-30",
-      "sources": 3,
+      "sources": 4,
       "surface": "dirt",
       "tier": "meta",
       "updated": "2026-12-01",
@@ -4764,6 +4768,24 @@
       "updated": "2026-12-05"
     },
     {
+      "carId": "1968-renault-4l-export",
+      "class": "B",
+      "evidence": [
+        {
+          "label": "T1.5",
+          "sourceId": "noa-miyako"
+        }
+      ],
+      "firstSeen": "2026-12-28",
+      "rank": 47,
+      "role": "alternative",
+      "since": "2026-12-28",
+      "sources": 1,
+      "surface": "dirt",
+      "tier": "off-meta",
+      "updated": "2026-12-28"
+    },
+    {
       "carId": "1989-porsche-944-turbo",
       "class": "B",
       "evidence": [
@@ -4773,7 +4795,7 @@
         }
       ],
       "firstSeen": "2026-12-06",
-      "rank": 47,
+      "rank": 48,
       "role": "alternative",
       "since": "2026-12-06",
       "sources": 1,
@@ -4791,7 +4813,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 48,
+      "rank": 49,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -4807,7 +4829,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 49,
+      "rank": 50,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -4823,7 +4845,7 @@
         }
       ],
       "firstSeen": "2026-12-14",
-      "rank": 50,
+      "rank": 51,
       "role": "alternative",
       "sources": 1,
       "surface": "dirt",
@@ -4839,7 +4861,7 @@
         }
       ],
       "firstSeen": "2026-12-14",
-      "rank": 51,
+      "rank": 52,
       "role": "alternative",
       "since": "2026-12-08",
       "sources": 1,
@@ -10383,6 +10405,10 @@
           "sourceId": "noa-miyako"
         },
         {
+          "label": "Allround",
+          "sourceId": "attax-johnson"
+        },
+        {
           "label": "Meta",
           "sourceId": "fhstats"
         }
@@ -10392,7 +10418,7 @@
       "rivalsTop10": 11,
       "role": "meta",
       "since": "2026-06-11",
-      "sources": 3,
+      "sources": 4,
       "surface": "road",
       "tier": "meta",
       "updated": "2026-12-25",
@@ -11081,6 +11107,50 @@
       "tier": "off-meta"
     },
     {
+      "carId": "1993-porsche-968-turbo-s",
+      "class": "B",
+      "evidence": [
+        {
+          "label": "T1",
+          "sourceId": "noa-miyako"
+        },
+        {
+          "label": "Allround",
+          "sourceId": "attax-johnson"
+        }
+      ],
+      "firstSeen": "2026-12-05",
+      "rank": 5,
+      "role": "alternative",
+      "since": "2026-12-05",
+      "sources": 2,
+      "surface": "road",
+      "tier": "off-meta",
+      "updated": "2026-12-05"
+    },
+    {
+      "carId": "2017-ford-focus-rs",
+      "class": "B",
+      "evidence": [
+        {
+          "label": "T1",
+          "sourceId": "noa-miyako"
+        },
+        {
+          "label": "Handling-Allround",
+          "sourceId": "attax-johnson"
+        }
+      ],
+      "firstSeen": "2026-12-01",
+      "rank": 6,
+      "role": "alternative",
+      "since": "2026-12-01",
+      "sources": 2,
+      "surface": "road",
+      "tier": "off-meta",
+      "updated": "2026-12-01"
+    },
+    {
       "carId": "2000-honda-prelude-type-sh",
       "class": "B",
       "evidence": [
@@ -11094,7 +11164,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 5,
+      "rank": 7,
       "role": "alternative",
       "since": "2026-10-08",
       "sources": 2,
@@ -11112,7 +11182,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 6,
+      "rank": 8,
       "rivalsPicks": 6,
       "role": "alternative",
       "sources": 2,
@@ -11129,7 +11199,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 7,
+      "rank": 9,
       "rivalsPicks": 2,
       "role": "alternative",
       "sources": 2,
@@ -11150,7 +11220,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 8,
+      "rank": 10,
       "role": "alternative",
       "sources": 2,
       "surface": "road",
@@ -11170,7 +11240,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 9,
+      "rank": 11,
       "role": "alternative",
       "sources": 2,
       "surface": "road",
@@ -11190,7 +11260,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 10,
+      "rank": 12,
       "role": "alternative",
       "sources": 2,
       "surface": "road",
@@ -11210,7 +11280,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 11,
+      "rank": 13,
       "role": "alternative",
       "sources": 2,
       "surface": "road",
@@ -11230,7 +11300,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 12,
+      "rank": 14,
       "role": "alternative",
       "sources": 2,
       "surface": "road",
@@ -11246,7 +11316,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 13,
+      "rank": 15,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11262,7 +11332,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 14,
+      "rank": 16,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11278,7 +11348,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 15,
+      "rank": 17,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11294,7 +11364,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 16,
+      "rank": 18,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11310,7 +11380,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 17,
+      "rank": 19,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11326,7 +11396,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 18,
+      "rank": 20,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11342,7 +11412,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 19,
+      "rank": 21,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11358,7 +11428,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 20,
+      "rank": 22,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11374,7 +11444,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 21,
+      "rank": 23,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11390,7 +11460,7 @@
         }
       ],
       "firstSeen": "2026-11-10",
-      "rank": 22,
+      "rank": 24,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11406,7 +11476,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 23,
+      "rank": 25,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11422,7 +11492,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 24,
+      "rank": 26,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11438,7 +11508,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 25,
+      "rank": 27,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11454,7 +11524,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 26,
+      "rank": 28,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11470,7 +11540,7 @@
         }
       ],
       "firstSeen": "2026-12-07",
-      "rank": 27,
+      "rank": 29,
       "role": "alternative",
       "since": "2026-12-07",
       "sources": 1,
@@ -11488,7 +11558,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 28,
+      "rank": 30,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11504,7 +11574,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 29,
+      "rank": 31,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11520,7 +11590,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 30,
+      "rank": 32,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11536,7 +11606,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 31,
+      "rank": 33,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11552,7 +11622,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 32,
+      "rank": 34,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11568,7 +11638,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 33,
+      "rank": 35,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11584,7 +11654,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 34,
+      "rank": 36,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11600,7 +11670,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 35,
+      "rank": 37,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11616,7 +11686,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 36,
+      "rank": 38,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11632,7 +11702,7 @@
         }
       ],
       "firstSeen": "2026-12-06",
-      "rank": 37,
+      "rank": 39,
       "role": "alternative",
       "since": "2026-12-06",
       "sources": 1,
@@ -11650,7 +11720,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 38,
+      "rank": 40,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11666,7 +11736,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 39,
+      "rank": 41,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11682,7 +11752,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 40,
+      "rank": 42,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11698,7 +11768,7 @@
         }
       ],
       "firstSeen": "2026-12-18",
-      "rank": 41,
+      "rank": 43,
       "role": "alternative",
       "since": "2026-12-19",
       "sources": 1,
@@ -11716,7 +11786,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 42,
+      "rank": 44,
       "role": "alternative",
       "since": "2026-12-06",
       "sources": 1,
@@ -11734,7 +11804,7 @@
         }
       ],
       "firstSeen": "2026-12-04",
-      "rank": 43,
+      "rank": 45,
       "role": "alternative",
       "since": "2026-12-04",
       "sources": 1,
@@ -11752,7 +11822,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 44,
+      "rank": 46,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11768,7 +11838,7 @@
         }
       ],
       "firstSeen": "2026-11-19",
-      "rank": 45,
+      "rank": 47,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11784,7 +11854,7 @@
         }
       ],
       "firstSeen": "2026-12-03",
-      "rank": 46,
+      "rank": 48,
       "role": "alternative",
       "since": "2026-12-01",
       "sources": 1,
@@ -11802,7 +11872,7 @@
         }
       ],
       "firstSeen": "2026-12-04",
-      "rank": 47,
+      "rank": 49,
       "role": "alternative",
       "since": "2026-12-04",
       "sources": 1,
@@ -11820,25 +11890,7 @@
         }
       ],
       "firstSeen": "2026-12-05",
-      "rank": 48,
-      "role": "alternative",
-      "since": "2026-12-05",
-      "sources": 1,
-      "surface": "road",
-      "tier": "off-meta",
-      "updated": "2026-12-05"
-    },
-    {
-      "carId": "1993-porsche-968-turbo-s",
-      "class": "B",
-      "evidence": [
-        {
-          "label": "T1",
-          "sourceId": "noa-miyako"
-        }
-      ],
-      "firstSeen": "2026-12-05",
-      "rank": 49,
+      "rank": 50,
       "role": "alternative",
       "since": "2026-12-05",
       "sources": 1,
@@ -11856,7 +11908,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 50,
+      "rank": 51,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11872,7 +11924,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 51,
+      "rank": 52,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11888,7 +11940,7 @@
         }
       ],
       "firstSeen": "2026-12-24",
-      "rank": 52,
+      "rank": 53,
       "role": "alternative",
       "since": "2026-12-24",
       "sources": 1,
@@ -11906,7 +11958,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 53,
+      "rank": 54,
       "role": "alternative",
       "since": "2026-12-06",
       "sources": 1,
@@ -11924,7 +11976,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 54,
+      "rank": 55,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11940,7 +11992,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 55,
+      "rank": 56,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11956,7 +12008,7 @@
         }
       ],
       "firstSeen": "2026-12-16",
-      "rank": 56,
+      "rank": 57,
       "role": "alternative",
       "since": "2026-12-16",
       "sources": 1,
@@ -11974,7 +12026,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 57,
+      "rank": 58,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -11990,7 +12042,7 @@
         }
       ],
       "firstSeen": "2026-12-04",
-      "rank": 58,
+      "rank": 59,
       "role": "alternative",
       "since": "2026-12-04",
       "sources": 1,
@@ -12008,7 +12060,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 59,
+      "rank": 60,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -12024,7 +12076,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 60,
+      "rank": 61,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -12040,7 +12092,7 @@
         }
       ],
       "firstSeen": "2026-12-05",
-      "rank": 61,
+      "rank": 62,
       "role": "alternative",
       "since": "2026-12-05",
       "sources": 1,
@@ -12058,29 +12110,11 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 62,
+      "rank": 63,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
       "tier": "off-meta"
-    },
-    {
-      "carId": "2017-ford-focus-rs",
-      "class": "B",
-      "evidence": [
-        {
-          "label": "T1",
-          "sourceId": "noa-miyako"
-        }
-      ],
-      "firstSeen": "2026-12-01",
-      "rank": 63,
-      "role": "alternative",
-      "since": "2026-12-01",
-      "sources": 1,
-      "surface": "road",
-      "tier": "off-meta",
-      "updated": "2026-12-01"
     },
     {
       "carId": "2019-subaru-sti-s209",
@@ -15350,6 +15384,10 @@
           "sourceId": "noa-miyako"
         },
         {
+          "label": "Allround",
+          "sourceId": "attax-johnson"
+        },
+        {
           "label": "Pick",
           "sourceId": "logikj"
         }
@@ -15358,10 +15396,11 @@
       "rank": 19,
       "role": "alternative",
       "since": "2026-05-18",
-      "sources": 2,
+      "sources": 3,
       "surface": "road",
       "tier": "off-meta",
-      "updated": "2026-12-02"
+      "updated": "2026-12-02",
+      "wellKnown": true
     },
     {
       "carId": "2021-mclaren-765lt-coupe",
@@ -16447,7 +16486,7 @@
           "sourceId": "noa-miyako"
         },
         {
-          "label": "Handling-Allround",
+          "label": "Handling-Allround Handling-Allround",
           "sourceId": "attax-johnson"
         },
         {

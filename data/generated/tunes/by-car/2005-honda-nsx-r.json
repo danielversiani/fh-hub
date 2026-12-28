@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T18:46:20.386Z",
+  "generatedAt": "2026-12-28T19:04:40.122Z",
   "items": [
     {
       "buildTags": [
@@ -179,6 +179,31 @@
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "msr-hokaze"
+    },
+    {
+      "buildTags": [],
+      "carId": "2005-honda-nsx-r",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.95,
+      "id": "nc-68c21eb34e",
+      "metaRank": 24,
+      "name": "A Allround",
+      "observations": [
+        {
+          "raw": {},
+          "row": 103,
+          "sourceId": "attax-johnson",
+          "tab": "horizon-6"
+        }
+      ],
+      "score": 0.619,
+      "surface": "road",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tunerId": "letzelu-letzelu"
     },
     {
       "buildTags": [
@@ -375,48 +400,6 @@
       "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "logikj"
-    },
-    {
-      "buildTags": [],
-      "carId": "2005-honda-nsx-r",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "A",
-      "confidence": 0.95,
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "id": "sc-110890238",
-      "lapRefs": [
-        {
-          "time": "59.5",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川59.5",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 24,
-      "name": "A Allround",
-      "observations": [
-        {
-          "raw": {},
-          "row": 99,
-          "sourceId": "attax-johnson",
-          "tab": "horizon-6"
-        }
-      ],
-      "role": "allround",
-      "score": 0.697,
-      "shareCode": "110890238",
-      "surface": "road",
-      "tier": "t0.5",
-      "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "letzelu"
     },
     {
       "buildTags": [

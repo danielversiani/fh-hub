@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T00:01:48.024Z",
+  "generatedAt": "2026-12-28T19:04:40.122Z",
   "items": [
     {
       "buildTags": [],
@@ -813,7 +813,7 @@
       "observations": [
         {
           "raw": {},
-          "row": 62,
+          "row": 65,
           "sourceId": "attax-johnson",
           "tab": "horizon-6"
         }
@@ -889,6 +889,48 @@
       "categories": [
         "off-meta"
       ],
+      "class": "S1",
+      "confidence": 0.95,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "id": "sc-652657335",
+      "lapRefs": [
+        {
+          "time": "54.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 54.6",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 31,
+      "name": "S1 Allround",
+      "observations": [
+        {
+          "raw": {},
+          "row": 164,
+          "sourceId": "attax-johnson",
+          "tab": "horizon-6"
+        }
+      ],
+      "role": "allround",
+      "score": 0.603,
+      "shareCode": "652657335",
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "letzelu"
+    },
+    {
+      "buildTags": [],
+      "carId": "2021-bmw-m4-competition-coupe-welcome-pack",
+      "categories": [
+        "off-meta"
+      ],
       "class": "S2",
       "confidence": 0.35,
       "id": "sc-824973895",
@@ -896,7 +938,7 @@
       "observations": [
         {
           "raw": {},
-          "row": 235,
+          "row": 240,
           "sourceId": "attax-johnson",
           "tab": "horizon-6"
         }

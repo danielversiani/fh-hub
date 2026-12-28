@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T08:10:00.130Z",
+  "generatedAt": "2026-12-28T19:04:40.122Z",
   "items": [
     {
       "buildTags": [
@@ -2620,7 +2620,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-06ec1c5b05",
-      "metaRank": 78,
+      "metaRank": 79,
       "name": "Rear Aero Dirt(Shift@5.1K)Circuit T3+ Sunflower 05.1 M/C",
       "score": 0.466,
       "sourceIds": [
@@ -4368,7 +4368,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-0bc5095e20",
-      "metaRank": 66,
+      "metaRank": 67,
       "name": "Modern Rally Hard Meta",
       "score": 0.541,
       "sourceIds": [
@@ -5823,7 +5823,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-108c8e6a84",
-      "metaRank": 67,
+      "metaRank": 68,
       "name": "LFA's Grandpa during his RALLY prime",
       "score": 0.541,
       "sourceIds": [
@@ -7941,7 +7941,7 @@
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "nc-15d6019cf2",
-      "metaNotes": "操控图世界纪录车 线上综合实力较差",
+      "metaNotes": "操控图世界纪录车 线上综合实力差一点",
       "metaRank": 3,
       "name": "S1 Dirt Handling Meta",
       "role": "handling",
@@ -8081,7 +8081,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-16674944ca",
-      "metaRank": 75,
+      "metaRank": 76,
       "name": "Dirt Circuit T1.5 Sunflower 04.9 M/C",
       "score": 0.466,
       "sourceIds": [
@@ -14122,7 +14122,7 @@
         "en": "Extremely fast in corners but accelerates like a tortoise. Drift suspension fixes the understeer, but the response gets twitchy: needs control.",
         "pt-br": "Rapidíssimo nas curvas, mas acelera como tartaruga. A suspensão de drift resolve a saída de frente, mas a resposta fica sensível: exige controle."
       },
-      "metaRank": 76,
+      "metaRank": 77,
       "name": "B dirt AWD",
       "role": "handling",
       "score": 0.423,
@@ -20588,7 +20588,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-37c62c8c30",
-      "metaRank": 72,
+      "metaRank": 73,
       "name": "B Dirt",
       "score": 0.511,
       "sourceIds": [
@@ -21706,7 +21706,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-3aeb48e369",
-      "metaRank": 70,
+      "metaRank": 71,
       "name": "B Dirt",
       "score": 0.511,
       "sourceIds": [
@@ -24389,7 +24389,7 @@
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "nc-422d0fc61b",
-      "metaRank": 68,
+      "metaRank": 69,
       "name": "B Dirt M/C",
       "role": "allround",
       "score": 0.545,
@@ -24897,42 +24897,6 @@
       "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "vnx-ardent"
-    },
-    {
-      "buildTags": [],
-      "carId": "1992-honda-nsx-r",
-      "categories": [
-        "meta"
-      ],
-      "class": "A",
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-4400d92381",
-      "lapRefs": [
-        {
-          "time": "59.3",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川59.3",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 9,
-      "name": "A road AWD",
-      "role": "allround",
-      "score": 0.717,
-      "sourceIds": [
-        "noa-miyako"
-      ],
-      "surface": "road",
-      "tier": "meta",
-      "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "k1z-bard"
     },
     {
       "buildTags": [],
@@ -26680,6 +26644,25 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "whatuplosers917"
+    },
+    {
+      "buildTags": [],
+      "carId": "2015-mclaren-570s-coupe",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "id": "nc-49fb3f6631",
+      "metaRank": 87,
+      "name": "A Allround",
+      "score": 0.559,
+      "sourceIds": [
+        "attax-johnson"
+      ],
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tunerId": "k1z-bard-letzelu"
     },
     {
       "buildTags": [],
@@ -30626,6 +30609,25 @@
     },
     {
       "buildTags": [],
+      "carId": "2005-honda-nsx-r-gt",
+      "categories": [
+        "meta"
+      ],
+      "class": "A",
+      "id": "nc-549f089be3",
+      "metaRank": 4,
+      "name": "A Handling-Allround",
+      "score": 0.685,
+      "sourceIds": [
+        "attax-johnson"
+      ],
+      "surface": "road",
+      "tier": "meta-plus",
+      "tierSource": "meta-table",
+      "tunerId": "attax-johnson-letzelu"
+    },
+    {
+      "buildTags": [],
       "carId": "2012-nissan-gt-r-black-edition-r35",
       "categories": [
         "off-meta"
@@ -31221,7 +31223,7 @@
       "drivetrain": "AWD",
       "fromMeta": true,
       "id": "nc-56bd43faf0",
-      "metaNotes": "操控图世界纪录车 线上综合实力较差",
+      "metaNotes": "操控图世界纪录车 线上综合实力差一点",
       "metaRank": 3,
       "name": "S1 dirt AWD",
       "role": "handling",
@@ -37473,6 +37475,25 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "marwollo6801"
+    },
+    {
+      "buildTags": [],
+      "carId": "2005-honda-nsx-r",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "id": "nc-68c21eb34e",
+      "metaRank": 24,
+      "name": "A Allround",
+      "score": 0.619,
+      "sourceIds": [
+        "attax-johnson"
+      ],
+      "surface": "road",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tunerId": "letzelu-letzelu"
     },
     {
       "buildTags": [],
@@ -45361,42 +45382,6 @@
     },
     {
       "buildTags": [],
-      "carId": "1993-porsche-968-turbo-s",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "B",
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-7ec13410fb",
-      "lapRefs": [
-        {
-          "time": "1:05.1",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川1:05.1",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 83,
-      "name": "B road AWD",
-      "role": "allround",
-      "score": 0.62,
-      "sourceIds": [
-        "noa-miyako"
-      ],
-      "surface": "road",
-      "tier": "t1",
-      "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "k1z-bard"
-    },
-    {
-      "buildTags": [],
       "carId": "1991-honda-beat",
       "categories": [
         "off-meta"
@@ -45903,6 +45888,25 @@
       "tierSource": "meta-table",
       "tires": "semi-slick",
       "tunerId": "caigou-yyy"
+    },
+    {
+      "buildTags": [],
+      "carId": "2013-mclaren-p1",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "S1",
+      "id": "nc-80466cd102",
+      "metaRank": 24,
+      "name": "S1 Allround",
+      "score": 0.604,
+      "sourceIds": [
+        "attax-johnson"
+      ],
+      "surface": "road",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tunerId": "letzelu-letzelu"
     },
     {
       "buildTags": [
@@ -46418,6 +46422,42 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "ver-korben"
+    },
+    {
+      "buildTags": [],
+      "carId": "2013-mclaren-p1",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "S1",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-822ba48fac",
+      "lapRefs": [
+        {
+          "time": "54.3",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川54.3",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 24,
+      "name": "S1 road AWD",
+      "role": "allround",
+      "score": 0.676,
+      "sourceIds": [
+        "noa-miyako"
+      ],
+      "surface": "road",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "letzelu"
     },
     {
       "buildTags": [],
@@ -51424,6 +51464,25 @@
       "tunerId": "nackve"
     },
     {
+      "buildTags": [],
+      "carId": "2004-maserati-mc12",
+      "categories": [
+        "meta"
+      ],
+      "class": "S1",
+      "id": "nc-8f47066972",
+      "metaRank": 10,
+      "name": "S1 Handling-Allround Handling-Allround",
+      "score": 0.626,
+      "sourceIds": [
+        "attax-johnson"
+      ],
+      "surface": "road",
+      "tier": "meta",
+      "tierSource": "meta-table",
+      "tunerId": "letzelu-letzelu-letzelu"
+    },
+    {
       "buildTags": [
         "purist"
       ],
@@ -55617,25 +55676,6 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "letzelu"
-    },
-    {
-      "buildTags": [],
-      "carId": "2004-maserati-mc12",
-      "categories": [
-        "meta"
-      ],
-      "class": "S1",
-      "id": "nc-9ac37ed8c4",
-      "metaRank": 10,
-      "name": "S1 Handling-Allround",
-      "score": 0.626,
-      "sourceIds": [
-        "attax-johnson"
-      ],
-      "surface": "road",
-      "tier": "meta",
-      "tierSource": "meta-table",
-      "tunerId": "letzelu-letzelu"
     },
     {
       "buildTags": [],
@@ -60263,7 +60303,7 @@
         "en": "Bicycle-thin tires: the front does not hold and the car slides sideways. Limit the slip angle or the tires lose grip.",
         "pt-br": "Pneus finos como de bicicleta: a frente não segura e o carro escorrega de lado. Limite o ângulo de deslizamento, senão os pneus perdem aderência."
       },
-      "metaRank": 79,
+      "metaRank": 80,
       "name": "B dirt AWD",
       "role": "allround",
       "score": 0.423,
@@ -60349,6 +60389,38 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "falken-jp"
+    },
+    {
+      "buildTags": [],
+      "carId": "1968-renault-4l-export",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-a879bc7af4",
+      "lapRefs": [
+        {
+          "time": "1:11.1",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:11.1 前段还行 弯速还行 中后段基本上没有 刚性差手感一般 只推荐小圈图使用",
+      "metaRank": 66,
+      "name": "B dirt AWD",
+      "role": "allround",
+      "score": 0.517,
+      "sourceIds": [
+        "noa-miyako"
+      ],
+      "surface": "dirt",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
     },
     {
       "buildTags": [],
@@ -61235,7 +61307,7 @@
           "track": "Takashiro"
         }
       ],
-      "metaNotes": "瑠璃光寺 1:58.3 高城 2:24.3 A断档神车 传奇岛 冈城 鸣尾世界纪录 弯速非常恐怖 悬挂会莫名其妙起飞 线上蹭墙容易被减速",
+      "metaNotes": "瑠璃光寺 1:58.3 高城 2:24.3 A断档神车 传奇岛 冈城 鸣尾 伊豆世界纪录 弯速非常恐怖 悬挂会莫名其妙起飞 线上蹭墙容易被减速",
       "metaRank": 1,
       "name": "A cross-country AWD",
       "role": "handling",
@@ -69392,7 +69464,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-bee866158f",
-      "metaRank": 75,
+      "metaRank": 76,
       "name": "Nice B Dirt",
       "score": 0.466,
       "sourceIds": [
@@ -69499,7 +69571,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-bf4aff6bc0",
-      "metaRank": 75,
+      "metaRank": 76,
       "name": "B Dirt All-Around (M/C) - Shift @7k RPM",
       "score": 0.466,
       "sourceIds": [
@@ -72092,7 +72164,7 @@
         "en": "Extremely fast in corners but accelerates like a tortoise. Drift suspension fixes the understeer, but the response gets twitchy: needs control.",
         "pt-br": "Rapidíssimo nas curvas, mas acelera como tartaruga. A suspensão de drift resolve a saída de frente, mas a resposta fica sensível: exige controle."
       },
-      "metaRank": 76,
+      "metaRank": 77,
       "name": "B dirt AWD",
       "role": "handling",
       "score": 0.423,
@@ -84466,7 +84538,7 @@
         "en": "Decent acceleration and cornering; short wheelbase on stock suspension, a little tricky.",
         "pt-br": "Aceleração e curvas razoáveis; entre-eixos curto com suspensão de fábrica, um pouco difícil."
       },
-      "metaRank": 67,
+      "metaRank": 68,
       "name": "B dirt AWD",
       "role": "allround",
       "score": 0.582,
@@ -85333,6 +85405,42 @@
       "tierSource": "meta-table",
       "tires": "offroad",
       "tunerId": "caigou-yyy"
+    },
+    {
+      "buildTags": [],
+      "carId": "2015-mclaren-570s-coupe",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-ec9d8e4cc2",
+      "lapRefs": [
+        {
+          "time": "59.8",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川59.8",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 87,
+      "name": "A road AWD",
+      "role": "allround",
+      "score": 0.62,
+      "sourceIds": [
+        "noa-miyako"
+      ],
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "k1z-bard"
     },
     {
       "buildTags": [],
@@ -86243,7 +86351,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-eec4ba4af4",
-      "metaRank": 66,
+      "metaRank": 67,
       "name": "B Dirt - Seasonal",
       "score": 0.541,
       "sourceIds": [
@@ -89841,7 +89949,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "nc-f8d0c1cf71",
-      "metaRank": 67,
+      "metaRank": 68,
       "name": "LFA Dirt Circuit T1+ Sunflower 04.5 M/C",
       "score": 0.541,
       "sourceIds": [
@@ -91952,7 +92060,7 @@
       "class": "B",
       "createdAt": "2026-05-07",
       "id": "sc-100463734",
-      "metaRank": 67,
+      "metaRank": 68,
       "name": "B Dirt Grip",
       "score": 0.618,
       "shareCode": "100463734",
@@ -93063,42 +93171,6 @@
     },
     {
       "buildTags": [],
-      "carId": "2005-honda-nsx-r",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "A",
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "id": "sc-110890238",
-      "lapRefs": [
-        {
-          "time": "59.5",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川59.5",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 24,
-      "name": "A Allround",
-      "role": "allround",
-      "score": 0.697,
-      "shareCode": "110890238",
-      "sourceIds": [
-        "attax-johnson"
-      ],
-      "surface": "road",
-      "tier": "t0.5",
-      "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "letzelu"
-    },
-    {
-      "buildTags": [],
       "carId": "2014-ferrari-fxx-k",
       "categories": [],
       "class": "S2",
@@ -94117,7 +94189,7 @@
         "en": "Average: neither accelerates nor corners well, and understeers a lot.",
         "pt-br": "Mediano: não acelera nem faz curva bem e sai bastante de frente."
       },
-      "metaRank": 74,
+      "metaRank": 75,
       "name": "B Dirt",
       "role": "allround",
       "score": 0.501,
@@ -94397,10 +94469,9 @@
       "id": "sc-127028619",
       "metaRank": 4,
       "name": "Handling God",
-      "score": 0.754,
+      "score": 0.691,
       "shareCode": "127028619",
       "sourceIds": [
-        "attax-johnson",
         "fhstats"
       ],
       "surface": "road",
@@ -94878,7 +94949,7 @@
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "sc-132221883",
-      "metaRank": 78,
+      "metaRank": 79,
       "name": "B Dirt Grip @5.3K",
       "role": "allround",
       "score": 0.569,
@@ -95367,7 +95438,7 @@
       "class": "B",
       "drivetrain": "AWD",
       "id": "sc-138055519",
-      "metaRank": 66,
+      "metaRank": 67,
       "name": "B Dirt Rally (Updated - Race Gearbox)",
       "score": 0.62,
       "shareCode": "138055519",
@@ -96084,42 +96155,6 @@
     },
     {
       "buildTags": [],
-      "carId": "2015-mclaren-570s-coupe",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "A",
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "id": "sc-145720314",
-      "lapRefs": [
-        {
-          "time": "59.8",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川59.8",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 87,
-      "name": "A Allround",
-      "role": "allround",
-      "score": 0.607,
-      "shareCode": "145720314",
-      "sourceIds": [
-        "attax-johnson"
-      ],
-      "surface": "road",
-      "tier": "t1",
-      "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "k1z-bard"
-    },
-    {
-      "buildTags": [],
       "carId": "1993-porsche-911-turbo-s-leichtbau",
       "categories": [],
       "class": "S1",
@@ -96228,7 +96263,7 @@
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "sc-148349802",
-      "metaNotes": "操控图世界纪录车 线上综合实力较差",
+      "metaNotes": "操控图世界纪录车 线上综合实力差一点",
       "metaRank": 3,
       "name": "Dirt Meta 1.2",
       "role": "handling",
@@ -97858,7 +97893,7 @@
         "en": "Excellent aero numbers, average acceleration, very fast in corners. Extremely easy.",
         "pt-br": "Números de aerodinâmica excelentes, aceleração mediana, muito rápido nas curvas. Facílimo."
       },
-      "metaRank": 71,
+      "metaRank": 72,
       "name": "EZ B Dirt",
       "role": "handling",
       "score": 0.556,
@@ -98236,7 +98271,7 @@
         "en": "An easy little jeep; average acceleration and cornering, balanced.",
         "pt-br": "Um jipinho fácil de pilotar; aceleração e curvas medianas, equilibrado."
       },
-      "metaRank": 75,
+      "metaRank": 76,
       "name": "B Dirt Grip",
       "role": "allround",
       "score": 0.503,
@@ -99139,7 +99174,7 @@
       ],
       "class": "B",
       "id": "sc-177134214",
-      "metaRank": 68,
+      "metaRank": 69,
       "name": "B Dirt Allround",
       "score": 0.499,
       "shareCode": "177134214",
@@ -99512,7 +99547,7 @@
           "track": "Takashiro"
         }
       ],
-      "metaNotes": "瑠璃光寺 1:58.3 高城 2:24.3 A断档神车 传奇岛 冈城 鸣尾世界纪录 弯速非常恐怖 悬挂会莫名其妙起飞 线上蹭墙容易被减速",
+      "metaNotes": "瑠璃光寺 1:58.3 高城 2:24.3 A断档神车 传奇岛 冈城 鸣尾 伊豆世界纪录 弯速非常恐怖 悬挂会莫名其妙起飞 线上蹭墙容易被减速",
       "metaRank": 1,
       "name": "Heavy Hitters",
       "role": "handling",
@@ -99745,7 +99780,7 @@
         "en": "Extremely quick low and mid-range acceleration, great corner exit. FWD with wide rear tires; can understeer at times, but overall simple to drive.",
         "pt-br": "Aceleração em baixa e média extremamente rápida, sai muito bem das curvas. Tração dianteira com pneus traseiros largos; às vezes sai de frente, mas no geral é simples de pilotar."
       },
-      "metaRank": 69,
+      "metaRank": 70,
       "name": "B/Dirt/Offmeta",
       "role": "allround",
       "score": 0.549,
@@ -101121,42 +101156,6 @@
     },
     {
       "buildTags": [],
-      "carId": "2013-mclaren-p1",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "S1",
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "id": "sc-330496592",
-      "lapRefs": [
-        {
-          "time": "54.3",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川54.3",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 24,
-      "name": "S1 Allround",
-      "role": "allround",
-      "score": 0.664,
-      "shareCode": "330496592",
-      "sourceIds": [
-        "attax-johnson"
-      ],
-      "surface": "road",
-      "tier": "t0.5",
-      "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "letzelu"
-    },
-    {
-      "buildTags": [],
       "carId": "2020-chevrolet-silverado-lt-trail-boss",
       "categories": [
         "meta"
@@ -101748,7 +101747,7 @@
         "en": "Nothing special; a little easier than the Ram.",
         "pt-br": "Nada de especial; um pouco mais fácil que o Ram."
       },
-      "metaRank": 77,
+      "metaRank": 78,
       "name": "B Dirt V1.1",
       "role": "allround",
       "score": 0.498,
@@ -101858,7 +101857,7 @@
         "en": "Well balanced, a little weak at the top end; easy to pick up.",
         "pt-br": "Bem equilibrado, um pouco fraco em alta; fácil de pegar a mão."
       },
-      "metaRank": 66,
+      "metaRank": 67,
       "name": "B Dirt",
       "role": "allround",
       "score": 0.589,
@@ -103802,6 +103801,42 @@
     },
     {
       "buildTags": [],
+      "carId": "1992-honda-nsx-r",
+      "categories": [
+        "meta"
+      ],
+      "class": "A",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "id": "sc-588876916",
+      "lapRefs": [
+        {
+          "time": "59.3",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川59.3",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 9,
+      "name": "A Allround",
+      "role": "allround",
+      "score": 0.707,
+      "shareCode": "588876916",
+      "sourceIds": [
+        "attax-johnson"
+      ],
+      "surface": "road",
+      "tier": "meta",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "k1z-bard"
+    },
+    {
+      "buildTags": [],
       "carId": "1989-nissan-s-cargo-forza-edition",
       "categories": [
         "meme"
@@ -103869,7 +103904,7 @@
       ],
       "class": "B",
       "id": "sc-598425233",
-      "metaRank": 68,
+      "metaRank": 69,
       "name": "B dirt",
       "score": 0.511,
       "shareCode": "598425233",
@@ -103943,7 +103978,7 @@
         "en": "Excellent aero numbers, average acceleration, very fast in corners. Extremely easy.",
         "pt-br": "Números de aerodinâmica excelentes, aceleração mediana, muito rápido nas curvas. Facílimo."
       },
-      "metaRank": 71,
+      "metaRank": 72,
       "name": "B dirt",
       "role": "handling",
       "score": 0.545,
@@ -104092,7 +104127,7 @@
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "sc-627600958",
-      "metaRank": 73,
+      "metaRank": 74,
       "name": "B Dirt OK",
       "role": "allround",
       "score": 0.496,
@@ -104262,7 +104297,7 @@
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "sc-639964834",
-      "metaRank": 72,
+      "metaRank": 73,
       "name": "B Dirt Grip",
       "role": "allround",
       "score": 0.547,
@@ -104387,6 +104422,42 @@
       "surface": "road",
       "tier": "t3",
       "tierSource": "default",
+      "tunerId": "letzelu"
+    },
+    {
+      "buildTags": [],
+      "carId": "2021-bmw-m4-competition-coupe-welcome-pack",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "S1",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "id": "sc-652657335",
+      "lapRefs": [
+        {
+          "time": "54.6",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 54.6",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 31,
+      "name": "S1 Allround",
+      "role": "allround",
+      "score": 0.603,
+      "shareCode": "652657335",
+      "sourceIds": [
+        "attax-johnson"
+      ],
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
       "tunerId": "letzelu"
     },
     {
@@ -105215,6 +105286,26 @@
     },
     {
       "buildTags": [],
+      "carId": "2017-ford-focus-rs",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "id": "sc-728693874",
+      "metaRank": 51,
+      "name": "B Handling-Allround",
+      "score": 0.559,
+      "shareCode": "728693874",
+      "sourceIds": [
+        "attax-johnson"
+      ],
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tunerId": "letzelu"
+    },
+    {
+      "buildTags": [],
       "carId": "2015-mclaren-570s-coupe",
       "categories": [
         "off-meta"
@@ -105896,6 +105987,26 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "trviis"
+    },
+    {
+      "buildTags": [],
+      "carId": "1965-alfa-romeo-giulia-tz2",
+      "categories": [
+        "meta"
+      ],
+      "class": "A",
+      "id": "sc-792756450",
+      "metaRank": 3,
+      "name": "A Dirt-Allround",
+      "score": 0.634,
+      "shareCode": "792756450",
+      "sourceIds": [
+        "attax-johnson"
+      ],
+      "surface": "dirt",
+      "tier": "meta",
+      "tierSource": "meta-table",
+      "tunerId": "thedannny"
     },
     {
       "buildTags": [
@@ -106653,6 +106764,42 @@
     },
     {
       "buildTags": [],
+      "carId": "1993-porsche-968-turbo-s",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "id": "sc-841142950",
+      "lapRefs": [
+        {
+          "time": "1:05.1",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川1:05.1",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 83,
+      "name": "B Allround",
+      "role": "allround",
+      "score": 0.607,
+      "shareCode": "841142950",
+      "sourceIds": [
+        "attax-johnson"
+      ],
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "k1z-bard"
+    },
+    {
+      "buildTags": [],
       "carId": "2021-bmw-m4-competition-coupe-welcome-pack",
       "categories": [],
       "class": "S1",
@@ -107366,7 +107513,7 @@
         "en": "Good in corners, no top end; with a 225 rear tire, mind the throttle out of slow corners. Easy and not slow.",
         "pt-br": "Bom nas curvas, sem fôlego em alta; com pneu traseiro de 225, cuidado com o acelerador na saída das lentas. Fácil e nada lento."
       },
-      "metaRank": 70,
+      "metaRank": 71,
       "name": "B dirt",
       "role": "allround",
       "score": 0.545,

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T08:10:00.130Z",
+  "generatedAt": "2026-12-28T19:04:40.122Z",
   "items": [
     {
       "carId": "2020-chevrolet-corvette-stingray-coupe",
@@ -65,6 +65,7 @@
       "category": "off-meta",
       "confidence": 0.8,
       "eventId": "s09-summer--horizon-life-the-trial--modern-sights",
+      "needsGamertagSearch": true,
       "origin": "rules",
       "reasons": [
         {
@@ -75,9 +76,9 @@
           }
         }
       ],
-      "score": 0.607,
+      "score": 0.62,
       "seasonId": "s09-summer",
-      "tuneId": "sc-145720314"
+      "tuneId": "nc-2d45935ec6"
     },
     {
       "carId": "2012-nissan-gt-r-black-edition-r35",
@@ -264,6 +265,26 @@
       "tuneId": "nc-6ede4a7e4a"
     },
     {
+      "carId": "2017-ford-focus-rs",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s09-summer--championship--hitting-the-streets",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.62,
+      "seasonId": "s09-summer",
+      "tuneId": "nc-cb37e26af0"
+    },
+    {
       "carId": "1932-ford-de-luxe-five-window-coupe",
       "category": "off-meta",
       "confidence": 0.8,
@@ -302,26 +323,6 @@
       "score": 0.582,
       "seasonId": "s09-summer",
       "tuneId": "nc-d0cb96cf80"
-    },
-    {
-      "carId": "2020-ford-super-duty-f-450-drw-platinum",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s09-summer--championship--hitting-the-streets",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t2"
-          }
-        }
-      ],
-      "score": 0.545,
-      "seasonId": "s09-summer",
-      "tuneId": "nc-9ae89c4890"
     },
     {
       "carId": "2001-acura-integra-type-r",

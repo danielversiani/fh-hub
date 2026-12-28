@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T13:08:53.317Z",
+  "generatedAt": "2026-12-28T19:04:40.122Z",
   "items": [
     {
       "buildTags": [],
@@ -177,7 +177,7 @@
       "observations": [
         {
           "raw": {},
-          "row": 86,
+          "row": 89,
           "sourceId": "attax-johnson",
           "tab": "horizon-6"
         }
@@ -188,6 +188,32 @@
       "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "k1z-jumpy"
+    },
+    {
+      "buildTags": [],
+      "carId": "2017-ford-focus-rs",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "confidence": 0.8,
+      "id": "sc-728693874",
+      "metaRank": 51,
+      "name": "B Handling-Allround",
+      "observations": [
+        {
+          "raw": {},
+          "row": 28,
+          "sourceId": "attax-johnson",
+          "tab": "horizon-6"
+        }
+      ],
+      "score": 0.559,
+      "shareCode": "728693874",
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tunerId": "letzelu"
     }
   ],
   "schemaVersion": 1

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T13:08:53.317Z",
+  "generatedAt": "2026-12-28T19:04:40.122Z",
   "items": [
     {
       "buildTags": [],
@@ -42,6 +42,31 @@
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "noa-miyako"
+    },
+    {
+      "buildTags": [],
+      "carId": "2015-mclaren-570s-coupe",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "id": "nc-49fb3f6631",
+      "metaRank": 87,
+      "name": "A Allround",
+      "observations": [
+        {
+          "raw": {},
+          "row": 127,
+          "sourceId": "attax-johnson",
+          "tab": "horizon-6"
+        }
+      ],
+      "score": 0.559,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tunerId": "k1z-bard-letzelu"
     },
     {
       "buildTags": [],
@@ -202,6 +227,48 @@
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "fromMeta": true,
+      "id": "nc-ec9d8e4cc2",
+      "lapRefs": [
+        {
+          "time": "59.8",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川59.8",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 87,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 178,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "k1z-bard"
+    },
+    {
+      "buildTags": [],
+      "carId": "2015-mclaren-570s-coupe",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
       "id": "nc-fa43f98031",
       "lapRefs": [
         {
@@ -231,48 +298,6 @@
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "letzelu"
-    },
-    {
-      "buildTags": [],
-      "carId": "2015-mclaren-570s-coupe",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "A",
-      "confidence": 0.8,
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "id": "sc-145720314",
-      "lapRefs": [
-        {
-          "time": "59.8",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川59.8",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 87,
-      "name": "A Allround",
-      "observations": [
-        {
-          "raw": {},
-          "row": 123,
-          "sourceId": "attax-johnson",
-          "tab": "horizon-6"
-        }
-      ],
-      "role": "allround",
-      "score": 0.607,
-      "shareCode": "145720314",
-      "surface": "road",
-      "tier": "t1",
-      "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "k1z-bard"
     },
     {
       "buildTags": [
@@ -359,7 +384,7 @@
       "observations": [
         {
           "raw": {},
-          "row": 199,
+          "row": 204,
           "sourceId": "attax-johnson",
           "tab": "horizon-6"
         }

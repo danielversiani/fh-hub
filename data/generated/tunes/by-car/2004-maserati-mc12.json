@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T00:01:48.024Z",
+  "generatedAt": "2026-12-28T19:04:40.122Z",
   "items": [
     {
       "buildTags": [],
@@ -434,6 +434,31 @@
       "tunerId": "nalak28"
     },
     {
+      "buildTags": [],
+      "carId": "2004-maserati-mc12",
+      "categories": [
+        "meta"
+      ],
+      "class": "S1",
+      "confidence": 0.95,
+      "id": "nc-8f47066972",
+      "metaRank": 10,
+      "name": "S1 Handling-Allround Handling-Allround",
+      "observations": [
+        {
+          "raw": {},
+          "row": 200,
+          "sourceId": "attax-johnson",
+          "tab": "horizon-6"
+        }
+      ],
+      "score": 0.626,
+      "surface": "road",
+      "tier": "meta",
+      "tierSource": "meta-table",
+      "tunerId": "letzelu-letzelu-letzelu"
+    },
+    {
       "buildTags": [
         "purist"
       ],
@@ -652,31 +677,6 @@
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "noa-miyako"
-    },
-    {
-      "buildTags": [],
-      "carId": "2004-maserati-mc12",
-      "categories": [
-        "meta"
-      ],
-      "class": "S1",
-      "confidence": 0.95,
-      "id": "nc-9ac37ed8c4",
-      "metaRank": 10,
-      "name": "S1 Handling-Allround",
-      "observations": [
-        {
-          "raw": {},
-          "row": 195,
-          "sourceId": "attax-johnson",
-          "tab": "horizon-6"
-        }
-      ],
-      "score": 0.626,
-      "surface": "road",
-      "tier": "meta",
-      "tierSource": "meta-table",
-      "tunerId": "letzelu-letzelu"
     },
     {
       "buildTags": [],
@@ -1288,7 +1288,7 @@
       "observations": [
         {
           "raw": {},
-          "row": 115,
+          "row": 119,
           "sourceId": "attax-johnson",
           "tab": "horizon-6"
         },
@@ -1400,7 +1400,7 @@
       "observations": [
         {
           "raw": {},
-          "row": 249,
+          "row": 254,
           "sourceId": "attax-johnson",
           "tab": "horizon-6"
         }
