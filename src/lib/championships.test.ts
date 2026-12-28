@@ -6,10 +6,12 @@ import {
   type CustomEventEntry,
 } from '../../pipeline/schema/entities';
 import {
+  championships,
   classOfPi,
   helpers,
   joinChampionships,
   lapGaps,
+  logoOf,
   packTheme,
   pictureOf,
   shared,
@@ -222,6 +224,13 @@ describe('cars and tracks written by hand', () => {
       [],
     );
     expect(joined!.cars).toMatchObject(cars.map((c) => ({ carId: c.car, kits: c.kits })));
+  });
+
+  it('puts one championship apart, with the police rules away from the race rules', () => {
+    const apart = championships().list.filter((c) => c.text?.featured);
+    expect(apart.map((c) => c.id)).toEqual(['underground-racing-league']);
+    expect(apart[0]!.text!.copRules.length).toBeGreaterThan(0);
+    expect(logoOf(apart[0]!.id)).toBeDefined();
   });
 
   it('have no picture unless the file exists', () =>

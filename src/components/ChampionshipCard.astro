@@ -1,0 +1,65 @@
+---
+import { localePath, t, type Locale } from '../i18n';
+import { logoOf, photoOf, type ChampionshipView } from '../lib/championships';
+import { maps } from '../lib/data';
+import { CHAMPIONSHIPS_PATH } from '../lib/site';
+import { thumbUrl } from '../lib/thumb';
+
+/** A championship on the list: its photos, one line about it and how much it has. */
+interface Props {
+  locale: Locale;
+  championship: ChampionshipView;
+  /** Takes the whole row. */
+  wide?: boolean;
+  /** Where its cars come from; more photos come with them. */
+  themes?: string[];
+}
+
+const { locale, championship: c, wide = false, themes = [] } = Astro.props;
+const { cars } = maps();
+const logo = logoOf(c.id);
+const photos = c.cars.flatMap((e) => photoOf(c.id, e) ?? []).slice(0, themes.length ? 6 : 4);
+/** Without photos of its own: the cover car in front, two rivals behind it. */
+const lineUp = photos.length
+  ? []
+  : [...new Set([c.text?.coverCarId, ...c.cars.map((e) => e.carId ?? undefined)])]
+      .flatMap((id) => cars.get(id ?? '')?.image ?? [])
+      .slice(0, 3);
+---
+
+<li class:list={[wide && 'cs-wide']}>
+  <a href={localePath(locale, `${CHAMPIONSHIPS_PATH}${c.id}/`)} class="cs-card card">
+    <span class:list={photos.length ? 'cs-mosaic' : 'cs-lineup'} aria-hidden="true">
+      {photos.map((src) => (
+        <img src={src} alt="" decoding="async" />
+      ))}
+      {lineUp.map((src, n) => (
+        <img
+          src={thumbUrl(src, wide && n === 0 ? 480 : 320)}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      ))}
+    </span>
+    <span class="cs-card-text">
+      {c.text?.latest && <span class="cs-new">{t(locale, 'champ.latest')}</span>}
+      {logo ? (
+        <img src={logo} alt={c.name} class="cs-logo" decoding="async" />
+      ) : (
+        <span class="display text-2xl sm:text-3xl">{c.name}</span>
+      )}
+      {c.text && <span class="cs-tagline">{c.text.tagline[locale]}</span>}
+      {themes.length > 0 && <span class="cs-themes">{themes.join(' · ')}</span>}
+      <span class="cs-facts">
+        <span>
+          {c.cars.length
+            ? t(locale, 'champ.cars', { n: c.cars.length })
+            : t(locale, 'champ.anyCar')}
+        </span>
+        {c.routes.length > 0 && <span>{t(locale, 'champ.routes', { n: c.routes.length })}</span>}
+        {!c.cars.length && <span>{t(locale, 'champ.rulesOnly')}</span>}
+      </span>
+    </span>
+  </a>
+</li>

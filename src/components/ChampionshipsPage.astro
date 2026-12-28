@@ -1,10 +1,9 @@
 ---
-import { localePath, t, type Locale } from '../i18n';
+import { t, type Locale } from '../i18n';
 import Base from '../layouts/Base.astro';
-import { championships, groupName, helpers, photoOf, trackLists } from '../lib/championships';
-import { maps } from '../lib/data';
-import { thumbUrl } from '../lib/thumb';
+import { championships, groupName, helpers, trackLists } from '../lib/championships';
 import { CHAMPIONSHIPS_PATH } from '../lib/site';
+import ChampionshipCard from './ChampionshipCard.astro';
 import ChampionshipCredits from './ChampionshipCredits.astro';
 import CodeButton from './CodeButton.astro';
 import '../styles/championships.css';
@@ -17,14 +16,8 @@ interface Props {
 const { locale } = Astro.props;
 const { file, list } = championships();
 const tracks = trackLists();
-const { cars } = maps();
-/** Up to three photos: the cover car in front, two rivals behind it. */
-const lineUp = (c: (typeof list)[number]) => {
-  const ids = [c.text?.coverCarId, ...c.cars.map((e) => e.carId ?? undefined)];
-  return [...new Set(ids)].flatMap((id) => cars.get(id ?? '')?.image ?? []).slice(0, 3);
-};
-const photosOf = (c: (typeof list)[number]) =>
-  c.cars.flatMap((e) => photoOf(c.id, e) ?? []).slice(0, 4);
+/** The games and movies its cars come from, once each. */
+const themesOf = (c: (typeof list)[number]) => c.packs.map((p) => groupName(file, locale, p.name));
 ---
 
 <Base
@@ -59,45 +52,20 @@ const photosOf = (c: (typeof list)[number]) =>
               ))}
             </p>
           </div>
-          <ul class="cs-grid">
-            {mine.map((c, i) => (
-              <li class:list={[i < 2 && 'cs-wide']}>
-                <a href={localePath(locale, `${CHAMPIONSHIPS_PATH}${c.id}/`)} class="cs-card card">
-                  <span
-                    class:list={photosOf(c).length ? 'cs-mosaic' : 'cs-lineup'}
-                    aria-hidden="true"
-                  >
-                    {photosOf(c).map((src) => (
-                      <img src={src} alt="" decoding="async" />
-                    ))}
-                    {(photosOf(c).length ? [] : lineUp(c)).map((src, n) => (
-                      <img
-                        src={thumbUrl(src, i < 2 && n === 0 ? 480 : 320)}
-                        alt=""
-                        loading={i === 0 ? 'eager' : 'lazy'}
-                        decoding="async"
-                      />
-                    ))}
-                  </span>
-                  <span class="cs-card-text">
-                    {c.text?.latest && <span class="cs-new">{t(locale, 'champ.latest')}</span>}
-                    <span class="display text-2xl sm:text-3xl">{c.name}</span>
-                    {c.text && <span class="cs-tagline">{c.text.tagline[locale]}</span>}
-                    <span class="cs-facts">
-                      <span>
-                        {c.cars.length
-                          ? t(locale, 'champ.cars', { n: c.cars.length })
-                          : t(locale, 'champ.anyCar')}
-                      </span>
-                      {c.routes.length > 0 && (
-                        <span>{t(locale, 'champ.routes', { n: c.routes.length })}</span>
-                      )}
-                      {!c.cars.length && <span>{t(locale, 'champ.rulesOnly')}</span>}
-                    </span>
-                  </span>
-                </a>
-              </li>
+          {mine
+            .filter((c) => c.text?.featured)
+            .map((c) => (
+              <ul class="cs-grid cs-featured">
+                <ChampionshipCard locale={locale} championship={c} wide themes={themesOf(c)} />
+              </ul>
             ))}
+          <h2 class="display mt-14 text-3xl">{t(locale, 'champ.others')}</h2>
+          <ul class="cs-grid">
+            {mine
+              .filter((c) => !c.text?.featured)
+              .map((c, i) => (
+                <ChampionshipCard locale={locale} championship={c} wide={i === 0} />
+              ))}
           </ul>
         </section>
       )

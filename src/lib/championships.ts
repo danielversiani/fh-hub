@@ -172,7 +172,8 @@ export function helpers(
 
 /**
  * A picture of a championship's own, when there is one: the car in its livery (<car id>.webp, or
- * <tune code>.webp for a car that comes in several) or the map of a track (<event code>.webp),
+ * <tune code>.webp for a car that comes in several), the map of a track (<event code>.webp) or its
+ * logo (logo.webp),
  * under public/ in the folder of the championship.
  */
 export function pictureOf(championshipId: string, name?: string | null): string | undefined {
@@ -182,6 +183,9 @@ export function pictureOf(championshipId: string, name?: string | null): string 
 
 export const photoOf = (championshipId: string, car: CustomEventEntry): string | undefined =>
   pictureOf(championshipId, car.tuneCode) ?? pictureOf(championshipId, car.carId);
+
+/** The championship's own logo, made by the organizer (logo.webp in its folder). */
+export const logoOf = (championshipId: string) => pictureOf(championshipId, 'logo');
 
 /** The custom tracks the organizers share, grouped as in their sheet. */
 export const trackLists = () => loadCustomEvents().filter((e) => e.kind === 'tracks');
