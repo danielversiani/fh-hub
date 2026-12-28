@@ -5,7 +5,15 @@ import {
   type CustomEvent,
   type CustomEventEntry,
 } from '../../pipeline/schema/entities';
-import { classOfPi, helpers, joinChampionships, lapGaps, packTheme, shared } from './championships';
+import {
+  classOfPi,
+  helpers,
+  joinChampionships,
+  lapGaps,
+  packTheme,
+  pictureOf,
+  shared,
+} from './championships';
 
 const L = (text: string) => ({ 'pt-br': text, en: text });
 const car = (extra: Partial<CustomEventEntry> = {}): CustomEventEntry => ({
@@ -109,7 +117,136 @@ describe('championship facts', () => {
   });
 });
 
+describe('cars and tracks written by hand', () => {
+  const [cup] = joinChampionships(
+    ChampionshipsFile.parse({
+      ...file,
+      championships: [
+        {
+          id: 'cup',
+          name: 'Cup',
+          tagline: L('x'),
+          summary: L('x'),
+          drivetrain: 'AWD',
+          cars: [
+            { car: 'a-car', tune: '111222333', livery: '444555666' },
+            {
+              car: 'b-car',
+              tune: '222333444',
+              pi: 812,
+              tires: 'slick',
+              times: { Soni: '1:02.500' },
+            },
+          ],
+          tracks: [{ name: 'Loop', code: '777888999', laps: 5, km: 26.7 }],
+        },
+      ],
+    }),
+    [],
+  );
+
+  it('make a whole championship without a sheet', () => {
+    expect(cup).toMatchObject({
+      cars: [
+        { carId: 'a-car', tuneCode: '111222333', liveryCode: '444555666', drivetrain: 'AWD' },
+        { carId: 'b-car', pi: 812, tires: 'slick', times: [{ track: 'Soni', timeMs: 62_500 }] },
+      ],
+      routes: [{ carText: 'Loop', tuneCode: '777888999', laps: 5, km: 26.7 }],
+    });
+    expect(cup!.packs).toHaveLength(1);
+  });
+
+  it('are not repeated when the sheet has them too', () => {
+    const [joined] = joinChampionships(
+      ChampionshipsFile.parse({
+        ...file,
+        championships: [
+          {
+            id: 'cup',
+            name: 'Cup',
+            tagline: L('x'),
+            summary: L('x'),
+            cars: [
+              { car: 'a-car', tune: '111222333' },
+              { car: 'b-car', tune: '222333444' },
+            ],
+          },
+        ],
+      }),
+      [
+        {
+          id: 'cup',
+          sourceId: 'sheet',
+          organizer: 'WHD',
+          name: 'Cup',
+          groups: [{ name: '', entries: [car({ carId: 'a-car', tuneCode: '111222333' })] }],
+        },
+      ],
+    );
+    expect(joined!.cars.map((c) => c.carId)).toEqual(['a-car', 'b-car']);
+  });
+
+  it('come in groups, in the order written', () => {
+    const [joined] = joinChampionships(
+      ChampionshipsFile.parse({
+        ...file,
+        championships: [
+          {
+            id: 'duel',
+            name: 'Duel',
+            tagline: L('x'),
+            summary: L('x'),
+            cars: [
+              { group: 'JDM', car: 'a-car', tune: '111222333' },
+              { group: 'USDM', car: 'b-car', tune: '222333444' },
+              { group: 'JDM', car: 'c-car', tune: '333444555' },
+            ],
+          },
+        ],
+      }),
+      [],
+    );
+    expect(joined!.packs.map((p) => [p.name, p.cars.map((c) => c.carId)])).toEqual([
+      ['JDM', ['a-car', 'c-car']],
+      ['USDM', ['b-car']],
+    ]);
+  });
+
+  it('can have a tune per body kit', () => {
+    const cars = [{ car: 'a-car', kits: [{ name: 'Mugen', tune: '111222333' }] }];
+    const [joined] = joinChampionships(
+      ChampionshipsFile.parse({
+        ...file,
+        championships: [{ id: 'kits', name: 'K', tagline: L('x'), summary: L('x'), cars }],
+      }),
+      [],
+    );
+    expect(joined!.cars).toMatchObject(cars.map((c) => ({ carId: c.car, kits: c.kits })));
+  });
+
+  it('have no picture unless the file exists', () =>
+    expect(pictureOf('cup', 'a-car')).toBeUndefined());
+});
+
 describe('data/manual/championships.yaml', () => {
+  it('has a picture for every car and track of the rally championship', () => {
+    const rally = loadChampionships().championships.find((c) => c.id === 'golden-era-legacy-tour')!;
+    const names = [...rally.cars.map((c) => c.car), ...rally.tracks.map((r) => r.code)];
+    expect(names.filter((n) => !pictureOf(rally.id, n))).toEqual([]);
+  });
+
+  it('has a picture for every Classic Americana car and for most of the JGTC grid', () => {
+    const missing = (id: string) =>
+      loadChampionships()
+        .championships.find((c) => c.id === id)!
+        .cars.map((c) => c.car)
+        .filter((n) => !pictureOf(id, n));
+    expect(missing('classic-americana-series')).toEqual([]);
+    expect(missing('jdm-vs-usdm')).toEqual([]);
+    expect(missing('fwd-cup')).toEqual([]);
+    expect(missing('jgtc-gt500-super-gt')).toEqual(['1990-nissan-12-skyline-gt-r-bnr32-gr-a-jtc']);
+  });
+
   it('is valid and has no repeated id', () => {
     const ids = loadChampionships().championships.map((c) => c.id);
     expect(new Set(ids).size).toBe(ids.length);

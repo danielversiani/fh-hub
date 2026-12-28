@@ -276,7 +276,12 @@ Os textos escritos à mão da página de um campeonato ([ADR-0044](adr/0044-camp
 { organizers: { name: string; alsoKnownAs: string[] /* outros nomes nas planilhas */; about: Localized; links: { label: string; url: string }[] }[];
   championships: { id: string; name: string; tagline: Localized; summary: Localized; rules: Localized[];
     fromSheet: boolean /* false: só regras, sem carros na planilha */; coverCarId?: string; surface?: Surface;
+    notes: Record<carId, Localized> /* o ponto forte do carro, em uma linha */;
     routes: Record<codigoDoEvento, { difficulty?: "easy"|"medium"|"hard"; minutes?: number }>;
+    latest: boolean; class?: CarClass; drivetrain?: Drivetrain; tires?: TireCompound;
+    cars: { car: string; tune?: string; kits: { name: string; tune: string }[] /* uma tune por kit de carroceria */; livery?: string; by?: string; group?: string; pi?: number; tires?: TireCompound;
+      times?: Record<pista, "1:20.126"> }[] /* fora das planilhas; o que a planilha já tem, pelo código, não repete */;
+    tracks: { name: string; code: string; laps?: number; km?: number; by?: string }[];
     tuners: Record<codigoDaTune, string> /* autor, quando a planilha da copa não diz */ }[];
   groups: Record<string /* título na planilha */, Localized> }
 ```

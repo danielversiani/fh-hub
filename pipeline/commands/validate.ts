@@ -112,6 +112,10 @@ export function validate(): string[] {
       for (const c of loadChampionships().championships) {
         if (c.coverCarId && !ids.has(c.coverCarId))
           errors.push(`championships.yaml: ${c.id}: unknown car id ${c.coverCarId}`);
+        for (const id of Object.keys(c.notes))
+          if (!ids.has(id)) errors.push(`championships.yaml: ${c.id}: unknown car id ${id}`);
+        for (const { car } of c.cars)
+          if (!ids.has(car)) errors.push(`championships.yaml: ${c.id}: unknown car id ${car}`);
       }
       for (const id of Object.keys(manual.carRarity)) {
         if (!ids.has(id)) errors.push(`car-rarity.yaml: unknown car id ${id}`);

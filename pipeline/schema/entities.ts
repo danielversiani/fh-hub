@@ -214,7 +214,7 @@ export const CustomEventEntry = z.object({
   times: z.array(z.object({ track: z.string(), timeMs: z.number().int().positive() })).optional(),
   /** Routes: laps, or length in km, when the organizer says it. */
   laps: z.number().int().positive().optional(),
-  km: z.number().int().positive().optional(),
+  km: z.number().positive().optional(),
 });
 export type CustomEventEntry = z.infer<typeof CustomEventEntry>;
 export const CustomEvent = z.object({
@@ -245,6 +245,8 @@ export const Championship = z.object({
   /** The car whose photo opens the card and the page. */
   coverCarId: Slug.optional(),
   surface: Surface.optional(),
+  /** Car → what it does best, in one line. */
+  notes: z.record(Slug, Localized).default({}),
   /** Event code → what the sheet only shows by colour, or what the organizer says elsewhere. */
   routes: z
     .record(
@@ -255,6 +257,42 @@ export const Championship = z.object({
       }),
     )
     .default({}),
+  /** The newest one: first on the page, with a tag. */
+  latest: z.boolean().default(false),
+  /** What every car of `cars` shares. */
+  class: CarClass.optional(),
+  drivetrain: Drivetrain.optional(),
+  tires: TireCompound.optional(),
+  /** Cars and tracks written by hand, for what the organizer shares outside the sheets. */
+  cars: z
+    .array(
+      z.object({
+        car: Slug,
+        /** Or one tune per body kit, in `kits`. */
+        tune: ShareCode.optional(),
+        kits: z.array(z.object({ name: z.string().min(1), tune: ShareCode })).default([]),
+        livery: ShareCode.optional(),
+        by: z.string().min(1).optional(),
+        /** The side or pack it belongs to, when the championship has them. */
+        group: z.string().min(1).default(''),
+        pi: z.number().int().positive().optional(),
+        tires: TireCompound.optional(),
+        /** Track → lap time ("1:20.126"). */
+        times: z.record(z.string().min(1), z.string().regex(/^\d:[0-5]\d\.\d{3}$/)).optional(),
+      }),
+    )
+    .default([]),
+  tracks: z
+    .array(
+      z.object({
+        name: z.string().min(1),
+        code: ShareCode,
+        laps: z.number().int().positive().optional(),
+        km: z.number().positive().optional(),
+        by: z.string().min(1).optional(),
+      }),
+    )
+    .default([]),
   /** Tune code → who made it, when the sheet's cup does not say. */
   tuners: z.record(ShareCode, z.string().min(1)).default({}),
 });

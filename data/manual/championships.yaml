@@ -14,6 +14,118 @@ organizers:
       - { label: Discord, url: 'https://discord.gg/WHD' }
 
 championships:
+  # Cars, tune codes and tracks: two pictures the organizer posted (sent by the owner, 2026-12-25);
+  # the photos and maps in public/championships-6w2k/ are cut from them. Livery codes and who tuned:
+  # the organizer's own list, which has them for 10 of the 18 cars. The pictures carry no title: that
+  # they belong to this championship is our reading (those 10 cars are the ones on its list).
+  - id: golden-era-legacy-tour
+    name: Golden Era Legacy Tour
+    latest: true
+    tagline:
+      pt-br: Dezoito lendas do rali, pintadas como nos ralis de verdade
+      en: Eighteen rally legends, painted as in the real rallies
+    summary:
+      pt-br: Do Datsun 240Z de 1972 ao Escort Cosworth de 1992, os carros que fizeram a história do rali, com tunes no mesmo ritmo e seis pistas de rali para o campeonato inteiro.
+      en: From the 1972 Datsun 240Z to the 1992 Escort Cosworth, the cars that made rally history, with tunes at the same pace and six rally tracks for the whole championship.
+    coverCarId: 1980-abarth-fiat-131
+    class: A
+    drivetrain: AWD
+    tires: rally
+    cars:
+      - { car: 1980-abarth-fiat-131, tune: '142542193', livery: '146900360', by: Frenky }
+      - { car: 1984-audi-sport-quattro, tune: '194836834', livery: '127207338', by: Frenky }
+      - { car: 1972-datsun-240z-5-rallye, tune: '159546363' }
+      - { car: 1977-ford-5-escort-rs1800-mkii, tune: '441201043', livery: '247185701', by: Frenky }
+      - { car: 1992-ford-escort-rs-cosworth, tune: '176924136', livery: '611496110', by: Frenky }
+      - { car: 1974-lancia-stratos-hf-stradale, tune: '119420268' }
+      - { car: 1986-mg-metro-6r4, tune: '759404637' }
+      - { car: 1983-nissan-240rs, tune: '945317064' }
+      - { car: 1982-lancia-037-stradale, tune: '175379093' }
+      - {
+          car: 1992-lancia-delta-hf-integrale-evo,
+          tune: '218444858',
+          livery: '324215442',
+          by: Frenky,
+        }
+      - { car: 1984-opel-manta-400, tune: '237012713', livery: '121223480', by: Frenky }
+      - { car: 1984-peugeot-205-turbo-16, tune: '118379688', livery: '984360423', by: Frenky }
+      - { car: 1980-renault-5-turbo, tune: '120666987', livery: '931605379', by: Frenky }
+      - { car: 1989-volkswagen-rallye-golf, tune: '905874198' }
+      - { car: 1992-mitsubishi-galant-vr-4, tune: '180283334' }
+      - {
+          car: 1992-toyota-celica-gt-four-rc-st185,
+          tune: '102804894',
+          livery: '241704066',
+          by: Frenky,
+        }
+      - { car: 1987-fiat-panda, tune: '157483312' }
+      - { car: 1983-volvo-242-turbo-evolution, tune: '456152744', livery: '307587887', by: Frenky }
+    tracks:
+      - { name: Sakura Hills Rally, code: '152348602', laps: 5 }
+      - { name: Kinkaku Rally Circuit, code: '180045922' }
+      - { name: Spin Diesel Rally Circuit, code: '838649174' }
+      - { name: Sekibe Rallycross, code: '495217622' }
+      - { name: Mount Blanc Rally, code: '757745985' }
+      - { name: Shirakawa Rallycross Loop, code: '161099440' }
+
+  # Cars and tune codes: the organizer's post (sent by the owner, 2026-12-27); PI, tires and lap times:
+  # the organizer's list, which has this cup without codes. Same id as there, so both join when the
+  # codes arrive. The photos are cut from the organizer's pictures. No tracks: the post says they stay
+  # secret until the race.
+  - id: jgtc-gt500-super-gt
+    name: 90's JGTC GT500 Spec Series
+    tagline:
+      pt-br: O grid japonês dos anos 90, decidido no volante
+      en: The Japanese grid of the 90s, settled behind the wheel
+    summary:
+      pt-br: Oito carros inspirados na GT500 japonesa dos anos 90, com menos de um segundo por volta entre o mais rápido e o mais lento. As tunes estão liberadas para treinar onde quiser, mas as pistas são segredo até a corrida.
+      en: Eight cars inspired by the Japanese GT500 of the 90s, with less than a second per lap between the fastest and the slowest. The tunes are out so you can practice anywhere, but the tracks stay secret until the race.
+    coverCarId: 1998-nissan-23-pennzoil-nismo-skyline-gt-r
+    surface: road
+    cars:
+      - car: 1992-honda-nsx-r
+        tune: '171782750'
+        pi: 812
+        tires: slick
+        times: { Legend Island: '1:20.126' }
+      - car: 1998-nissan-23-pennzoil-nismo-skyline-gt-r
+        tune: '175799900'
+        pi: 832
+        tires: slick
+        times: { Legend Island: '1:20.632' }
+      - car: 1992-mazda-rx-7-type-r
+        tune: '317928943'
+        pi: 824
+        tires: slick
+        times: { Legend Island: '1:20.918' }
+      - car: 1995-toyota-j-and-j-motorsport-supra-wtac
+        tune: '180981841'
+        pi: 804
+        tires: semi-slick
+        times: { Legend Island: '1:20.584' }
+      - car: 1993-mclaren-f1
+        tune: '124885168'
+        pi: 816
+        tires: slick
+        times: { Legend Island: '1:20.474' }
+      - car: 1999-lamborghini-diablo-gtr
+        tune: '156467635'
+        pi: 818
+        tires: slick
+        times: { Legend Island: '1:20.584' }
+      - car: 1995-porsche-911-gt2
+        tune: '885366443'
+        pi: 826
+        tires: slick
+        times: { Legend Island: '1:20.474' }
+      - car: 1990-nissan-12-skyline-gt-r-bnr32-gr-a-jtc
+        tune: '660795599'
+        pi: 831
+        tires: slick
+        times: { Legend Island: '1:20.584' }
+
+  # Photos of 16 cars: pictures the organizer posted, without their titles and game logos; each file
+  # in public/championships-6w2k/ has the tune code for a name, as a car can come in several liveries.
   - id: underground-racing-league
     name: Underground Racing League
     tagline:
@@ -50,6 +162,84 @@ championships:
       '129247068': { difficulty: easy, minutes: 16 }
       '699764885': { difficulty: easy, minutes: 21 }
 
+  # Cars, tune codes, photos and tracks: three pictures the organizer posted (sent by the owner,
+  # 2026-12-27). Koyou Circuit has the code of the Golden Era Legacy Tour's Kinkaku Rally Circuit in
+  # the organizer's own pictures; two other posts have it for Koyou too, so the rally one is probably
+  # the wrong one, to be confirmed.
+  - id: classic-americana-series
+    name: Classic Americana Series
+    tagline:
+      pt-br: Vinte e dois clássicos americanos pintados para correr
+      en: Twenty-two American classics painted to race
+    summary:
+      pt-br: Do Thunderbird de 1957 ao Camaro Z28 de 1979, com Mustang, Charger, Cuda e até uma El Camino no mesmo grid. São seis corridas na classe B, de 24 a 28 km cada.
+      en: From the 1957 Thunderbird to the 1979 Camaro Z28, with Mustangs, Chargers, a Cuda and even an El Camino on the same grid. Six races in B class, 24 to 28 km each.
+    coverCarId: 1969-dodge-charger-r-t
+    class: B
+    surface: road
+    cars:
+      - { car: 1969-chevrolet-camaro-super-sport-coupe, tune: '123778086' }
+      - { car: 1970-chevrolet-camaro-z28, tune: '175720487' }
+      - { car: 1979-chevrolet-camaro-z28, tune: '125009625' }
+      - { car: 1970-chevrolet-chevelle-super-sport-454, tune: '456318181' }
+      - { car: 1967-chevrolet-corvette-stingray-427, tune: '133170463' }
+      - { car: 1970-chevrolet-corvette-zr-1, tune: '847332034' }
+      - { car: 1964-chevrolet-impala-super-sport-409, tune: '149787648' }
+      - { car: 1969-chevrolet-nova-super-sport-396, tune: '113626536' }
+      - { car: 1970-chevrolet-el-camino-super-sport-454, tune: '100786302' }
+      - { car: 1970-dodge-challenger-r-t, tune: '157259910' }
+      - { car: 1969-dodge-charger-r-t, tune: '151450435' }
+      - { car: 1970-dodge-coronet-super-bee, tune: '137728979' }
+      - { car: 1965-ford-mustang-gt-coupe, tune: '838467764' }
+      - { car: 1969-ford-mustang-boss-302, tune: '603101361' }
+      - { car: 1968-ford-mustang-gt-2-2-fastback, tune: '988268680' }
+      - { car: 1973-ford-xb-falcon-gt, tune: '167052856' }
+      - { car: 1957-ford-thunderbird, tune: '101681941' }
+      - { car: 1962-lincoln-continental, tune: '157530222' }
+      - { car: 1968-plymouth-barracuda-formula-s, tune: '112829471' }
+      - { car: 1971-plymouth-cuda-426-hemi, tune: '673033534' }
+      - { car: 1958-plymouth-fury, tune: '151621224' }
+      - { car: 1977-pontiac-firebird-trans-am, tune: '745336622' }
+    tracks:
+      - { name: Tanbo Circuit, code: '171019133', km: 26.7 }
+      - { name: Koyou Circuit, code: '180045922', km: 24.2 }
+      - { name: Festival Mini Loop, code: '314252928', km: 25.7 }
+      - { name: Shirakawa Loop, code: '121023019', km: 27.1 }
+      - { name: Cedar Grove Circuit, code: '704794533', km: 27.3 }
+      - { name: Birchland Circuit, code: '224929063', km: 27.9 }
+
+  # Cars, tune codes, tracks and photos: the organizer's post and four pictures (sent by the owner,
+  # 2026-12-27). The post gives the Charger the code of the Classic Americana Challenger (157 259 910);
+  # the full table of that series has 151 450 435 for the Charger, which is used here until confirmed.
+  # The cars come in other liveries than in the two series they are from. Distances: same event codes
+  # as in the Classic Americana Series.
+  - id: jdm-vs-usdm
+    name: JDM vs USDM
+    tagline:
+      pt-br: Japoneses leves contra americanos brutos
+      en: Light Japanese cars against American brutes
+    summary:
+      pt-br: Os três carros mais equilibrados do JDM Classics encaram os três do Classic Americana. Os japoneses ganham nas curvas, os americanos fogem nas retas, e a liderança troca de mãos a corrida inteira.
+      en: The three best balanced cars of JDM Classics take on the three of Classic Americana. The Japanese cars win the corners, the American ones run away on the straights, and the lead keeps changing hands.
+    coverCarId: 1971-nissan-skyline-2000gt-r
+    class: B
+    surface: road
+    cars:
+      - { group: JDM, car: 1973-mazda-rx-3, tune: '135961637', tires: vintage }
+      - { group: JDM, car: 1971-nissan-skyline-2000gt-r, tune: '742699480', tires: vintage }
+      - { group: JDM, car: 1969-nissan-fairlady-z-432, tune: '615432436', tires: vintage }
+      - { group: USDM, car: 1969-chevrolet-camaro-super-sport-coupe, tune: '123778086' }
+      - { group: USDM, car: 1969-dodge-charger-r-t, tune: '151450435' }
+      - { group: USDM, car: 1977-pontiac-firebird-trans-am, tune: '745336622' }
+    tracks:
+      - { name: Rapid Revolt Circuit, code: '120035925', laps: 4 }
+      - { name: Tanbo Circuit, code: '171019133', km: 26.7 }
+      - { name: Lochness GP, code: '361305023' }
+      - { name: Rainbow Fields Circuit, code: '146834683' }
+      - { name: Mount Minirama, code: '102675805' }
+
+  # Tracks, photos and what each car does best: the organizer's post and five pictures (sent by the
+  # owner, 2026-12-27). "Kayou Circuit" there is the Koyou Circuit of the Classic Americana Series.
   - id: whd-90s-gt1
     name: 90's GT1
     tagline:
@@ -60,6 +250,75 @@ championships:
       en: The GT1 cars of the late 90s, tuned to lap in almost the same time. The driver decides the race.
     coverCarId: 1998-mercedes-benz-amg-clk-gtr
     surface: road
+    notes:
+      1998-mercedes-benz-amg-clk-gtr:
+        pt-br: 'O mais completo do grupo: anda muito e faz curva muito bem.'
+        en: 'The most complete of the group: very fast and very good in the corners.'
+      1997-lotus-elise-gt1:
+        pt-br: 'O melhor nas curvas. É o mais leve e também o menos potente.'
+        en: 'The best in the corners. The lightest, and also the least powerful.'
+      1997-porsche-911-gt1-strassenversion:
+        pt-br: 'Não lidera em nada, mas vai bem em tudo.'
+        en: 'Leads in nothing, but does everything well.'
+      1997-mclaren-f1-gt:
+        pt-br: 'Forte nas retas e nas saídas de curva, sem ser o melhor de curva.'
+        en: 'Strong on the straights and out of the corners, though not the best through them.'
+      1998-nissan-r390-gt1:
+        pt-br: 'Para quem prefere velocidade na reta a grudar no chão.'
+        en: 'For those who prefer straight-line speed to being glued to the road.'
+    tracks:
+      - { name: Lochness GP, code: '361305023' }
+      - { name: Rapid Revolt Circuit, code: '120035925', laps: 4 }
+      - { name: Rainbow Fields Circuit, code: '146834683' }
+      - { name: Sattkins Glen, code: '175827698' }
+      - { name: Cedar Avenue Circuit, code: '132280675' }
+      - { name: Koyou Circuit, code: '180045922', km: 24.2 }
+
+  # Cars, kits, tune codes, tracks and photos: the organizer's post (sent by the owner, 2026-12-27).
+  # The post has no title: the name is the one the organizer's own list gives to these three cars.
+  # Mountain Lodge Retreat's laps and the distances: same event codes in the other lists.
+  - id: fwd-cup
+    name: FWD Cup
+    tagline:
+      pt-br: Três japoneses de tração dianteira, com o kit que você quiser
+      en: Three Japanese front-wheel drives, with the body kit you like
+    summary:
+      pt-br: Escolha entre o RSX, o Celica e o Civic sedã e depois o visual. Os kits são só estética, então todas as tunes andam no mesmo ritmo.
+      en: Pick the RSX, the Celica or the Civic sedan, then the looks. The kits are for looks only, so every tune runs at the same pace.
+    coverCarId: 2002-acura-rsx-type-s
+    drivetrain: FWD
+    tires: sport
+    surface: road
+    rules:
+      - pt-br: Pode trocar de carro quantas vezes quiser durante o evento.
+        en: Change cars as many times as you like during the event.
+      - pt-br: Todos usam câmbio e freios de corrida.
+        en: They all run race transmission and race brakes.
+    cars:
+      - car: 2002-acura-rsx-type-s
+        kits:
+          - { name: Ings+1, tune: '171630196' }
+          - { name: Mugen, tune: '162725487' }
+          - { name: C-West, tune: '383595840' }
+          - { name: ChargeSpeed, tune: '440171060' }
+          - { name: Bomex, tune: '149354910' }
+          - { name: Test Kit, tune: '759891585' }
+      - car: 2003-toyota-celica-sport-specialty-ii
+        kits:
+          - { name: Stock, tune: '156213862' }
+          - { name: Kaminari, tune: '923502686' }
+          - { name: Wings West, tune: '119189647' }
+          - { name: Trial, tune: '187568878' }
+      - car: 2008-honda-civic-type-r-fd2
+        kits:
+          - { name: Ings+1, tune: '156197635' }
+    tracks:
+      - { name: Lochness GP, code: '361305023' }
+      - { name: Koyou Circuit, code: '180045922', km: 24.2 }
+      - { name: Tanbo Circuit, code: '171019133', km: 26.7 }
+      - { name: Mountain Lodge Retreat, code: '130529670', laps: 5 }
+      - { name: Sattkins Glen Raceway, code: '175827698' }
+      - { name: Senpai Circuit, code: '161311517' }
 
   - id: whd-jdm-classics-series
     name: JDM Classics
@@ -67,8 +326,8 @@ championships:
       pt-br: Clássicos japoneses de 1969 a 1974
       en: Japanese classics from 1969 to 1974
     summary:
-      pt-br: Esportivos japoneses da virada dos anos 70, com pouca potência, pouca aderência e tempos de volta quase iguais.
-      en: Japanese sports cars from the turn of the 70s, with little power, little grip and almost identical lap times.
+      pt-br: Esportivos japoneses da virada dos anos 70 mantidos como na época, com pneus antigos, pouca potência, pouca aderência e tempos de volta quase iguais.
+      en: Japanese sports cars from the turn of the 70s kept true to their time, with old-school tires, little power, little grip and almost identical lap times.
     coverCarId: 1971-nissan-skyline-2000gt-r
     surface: road
 
@@ -114,6 +373,8 @@ championships:
 
 # Group titles in the sheets (for a car pack, the part between brackets) → name on the site.
 groups:
+  JDM: { pt-br: Japoneses (JDM), en: Japanese (JDM) }
+  USDM: { pt-br: Americanos (USDM), en: American (USDM) }
   '2F2F': { pt-br: '+ Velozes + Furiosos', en: 2 Fast 2 Furious }
   Cars The Movie: { pt-br: 'Carros, o filme', en: 'Cars, the movie' }
   Fast and Furious: { pt-br: Velozes e Furiosos, en: The Fast and the Furious }
