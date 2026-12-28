@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T00:01:48.024Z",
+  "generatedAt": "2026-12-28T08:10:00.130Z",
   "items": [
     {
       "carId": "2020-chevrolet-corvette-stingray-coupe",
@@ -264,31 +264,6 @@
       "tuneId": "nc-6ede4a7e4a"
     },
     {
-      "carId": "2023-acura-integra-a-spec",
-      "category": "off-meta",
-      "confidence": 0.85,
-      "eventId": "s09-summer--championship--hitting-the-streets",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "meta"
-          }
-        },
-        {
-          "key": "reason.sources",
-          "params": {
-            "count": 2
-          }
-        }
-      ],
-      "score": 0.801,
-      "seasonId": "s09-summer",
-      "tuneId": "sc-101219833"
-    },
-    {
       "carId": "1932-ford-de-luxe-five-window-coupe",
       "category": "off-meta",
       "confidence": 0.8,
@@ -329,6 +304,26 @@
       "tuneId": "nc-d0cb96cf80"
     },
     {
+      "carId": "2020-ford-super-duty-f-450-drw-platinum",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s09-summer--championship--hitting-the-streets",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t2"
+          }
+        }
+      ],
+      "score": 0.545,
+      "seasonId": "s09-summer",
+      "tuneId": "nc-9ae89c4890"
+    },
+    {
       "carId": "2001-acura-integra-type-r",
       "category": "purist",
       "confidence": 0.8,
@@ -352,7 +347,7 @@
       "tuneId": "nc-206243a7c9"
     },
     {
-      "carId": "2023-acura-integra-a-spec",
+      "carId": "1968-dodge-dart-hemi-super-stock",
       "category": "purist",
       "confidence": 0.8,
       "eventId": "s09-summer--championship--hitting-the-streets",
@@ -363,16 +358,16 @@
           "key": "reason.tier",
           "params": {
             "source": "noa-miyako",
-            "tier": "meta"
+            "tier": "t0.5"
           }
         },
         {
           "key": "reason.purist"
         }
       ],
-      "score": 0.646,
+      "score": 0.522,
       "seasonId": "s09-summer",
-      "tuneId": "nc-01a7a781d1"
+      "tuneId": "nc-1514e099c1"
     },
     {
       "carId": "2013-cadillac-xts-limousine",

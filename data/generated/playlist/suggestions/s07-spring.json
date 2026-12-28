@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T00:01:48.024Z",
+  "generatedAt": "2026-12-28T08:10:00.130Z",
   "items": [
     {
       "carId": "2021-bmw-m4-competition-coupe",
@@ -302,31 +302,6 @@
       "tuneId": "nc-8377a2de1a"
     },
     {
-      "carId": "2023-acura-integra-a-spec",
-      "category": "off-meta",
-      "confidence": 0.85,
-      "eventId": "s07-spring--championship--streets-ahead",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "meta"
-          }
-        },
-        {
-          "key": "reason.sources",
-          "params": {
-            "count": 2
-          }
-        }
-      ],
-      "score": 0.801,
-      "seasonId": "s07-spring",
-      "tuneId": "sc-101219833"
-    },
-    {
       "carId": "1970-honda-s800",
       "category": "off-meta",
       "confidence": 0.8,
@@ -345,6 +320,26 @@
       "score": 0.545,
       "seasonId": "s07-spring",
       "tuneId": "nc-4bc0e0a501"
+    },
+    {
+      "carId": "1986-honda-civic-si",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s07-spring--championship--streets-ahead",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.62,
+      "seasonId": "s07-spring",
+      "tuneId": "nc-eebbaceb60"
     },
     {
       "carId": "1984-honda-city-e-ii",

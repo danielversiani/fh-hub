@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T20:42:13.309Z",
+  "generatedAt": "2026-12-28T08:10:00.130Z",
   "items": [
     {
       "at": "2026-12-01T02:10:30.458Z",
@@ -10838,6 +10838,46 @@
       "kind": "added",
       "sourceId": "noa-miyako",
       "surface": "road"
+    },
+    {
+      "after": "t0.5",
+      "at": "2026-12-28T08:10:00.130Z",
+      "before": "t1",
+      "carId": "2021-hyundai-i20-n",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|2021-hyundai-i20-n|A|road",
+        "type": "meta-ranking"
+      },
+      "kind": "tier-up",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "A road AWD",
+      "at": "2026-12-28T08:10:00.130Z",
+      "carId": "2021-hyundai-i20-n",
+      "class": "A",
+      "entity": {
+        "id": "nc-203888ff96",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "A cross-country AWD",
+      "at": "2026-12-28T08:10:00.130Z",
+      "carId": "2020-ford-super-duty-f-450-drw-platinum-forza-edition",
+      "class": "A",
+      "entity": {
+        "id": "nc-ab1bea01b6",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country"
     }
   ],
   "schemaVersion": 1

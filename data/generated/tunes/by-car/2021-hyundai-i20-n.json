@@ -1,6 +1,48 @@
 {
-  "generatedAt": "2026-12-24T15:29:18.514Z",
+  "generatedAt": "2026-12-28T08:10:00.130Z",
   "items": [
+    {
+      "buildTags": [],
+      "carId": "2021-hyundai-i20-n",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-203888ff96",
+      "lapRefs": [
+        {
+          "time": "59.8",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川59.8",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 25,
+      "name": "A road AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 53,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.676,
+      "surface": "road",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "vladxlr"
+    },
     {
       "buildTags": [],
       "carId": "2021-hyundai-i20-n",
@@ -92,7 +134,7 @@
       "confidence": 0.8,
       "drivetrain": "FWD",
       "id": "nc-4f69ee781a",
-      "metaRank": 79,
+      "metaRank": 25,
       "name": "Angy Road Machine",
       "observations": [
         {
@@ -112,9 +154,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.505,
+      "score": 0.616,
       "surface": "road",
-      "tier": "t1",
+      "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "kapienpl"
     },
@@ -127,35 +169,35 @@
       "class": "A",
       "confidence": 0.8,
       "credited": true,
-      "difficulty": "medium",
+      "difficulty": "very-easy",
       "drivetrain": "AWD",
       "fromMeta": true,
       "id": "nc-695fb4c017",
       "lapRefs": [
         {
-          "time": "1:00.1",
+          "time": "59.8",
           "track": "Shirakawa"
         }
       ],
-      "metaNotes": "白川1:00.1 车头很重，小心不要带刹车入弯",
+      "metaNotes": "白川59.8",
       "metaNotesI18n": {
-        "en": "Very heavy nose: be careful not to carry brake into corners.",
-        "pt-br": "Frente muito pesada: cuidado para não entrar na curva freando."
+        "en": "",
+        "pt-br": ""
       },
-      "metaRank": 79,
+      "metaRank": 25,
       "name": "A road AWD",
       "observations": [
         {
           "raw": {},
-          "row": 162,
+          "row": 53,
           "sourceId": "noa-miyako",
           "tab": "a-road"
         }
       ],
       "role": "allround",
-      "score": 0.554,
+      "score": 0.676,
       "surface": "road",
-      "tier": "t1",
+      "tier": "t0.5",
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "msr-hokaze"

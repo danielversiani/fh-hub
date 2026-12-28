@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T16:13:46.042Z",
+  "generatedAt": "2026-12-28T08:10:00.130Z",
   "items": [
     {
       "buildTags": [],
@@ -251,6 +251,49 @@
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "noa-miyako"
+    },
+    {
+      "brainAfk": "auto",
+      "buildTags": [],
+      "carId": "2020-ford-super-duty-f-450-drw-platinum-forza-edition",
+      "categories": [
+        "meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-ab1bea01b6",
+      "lapRefs": [
+        {
+          "time": "1:58.3",
+          "track": "Rurikoji"
+        },
+        {
+          "time": "2:24.3",
+          "track": "Takashiro"
+        }
+      ],
+      "metaNotes": "瑠璃光寺 1:58.3 高城 2:24.3 A断档神车 传奇岛 冈城 鸣尾世界纪录 弯速非常恐怖 悬挂会莫名其妙起飞 线上蹭墙容易被减速",
+      "metaRank": 1,
+      "name": "A cross-country AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 3,
+          "sourceId": "noa-miyako",
+          "tab": "a-cross-country"
+        }
+      ],
+      "role": "handling",
+      "score": 0.751,
+      "surface": "cross-country",
+      "tier": "meta-plus",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "noa-seako"
     },
     {
       "buildTags": [],
