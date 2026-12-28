@@ -274,7 +274,8 @@ PlaylistEvent {
 Os textos escritos à mão da página de um campeonato ([ADR-0044](adr/0044-campeonatos-da-comunidade.md)), ligados ao `CustomEvent` de mesmo `id`:
 ```ts
 { organizers: { name: string; alsoKnownAs: string[] /* outros nomes nas planilhas */; about: Localized; links: { label: string; url: string }[] }[];
-  championships: { id: string; name: string; tagline: Localized; summary: Localized; rules: Localized[];
+  championships: { id: string; name: string; tagline: Localized; summary: Localized; rules: Localized[]; copRules: Localized[] /* regras da polícia, junto dos carros dela */;
+    featured: boolean /* primeiro da página, separado dos outros */;
     fromSheet: boolean /* false: só regras, sem carros na planilha */; coverCarId?: string; surface?: Surface;
     notes: Record<carId, Localized> /* o ponto forte do carro, em uma linha */;
     routes: Record<codigoDoEvento, { difficulty?: "easy"|"medium"|"hard"; minutes?: number }>;

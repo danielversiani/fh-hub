@@ -16,20 +16,28 @@ interface Props {
   /** What the car does best, in one line. */
   note?: string;
   /** Specs every car shares are said once, at the top of the page. */
-  hide?: { drivetrain?: boolean; tires?: boolean };
+  hide?: { drivetrain?: boolean; tires?: boolean; tunedBy?: boolean };
+  /** One thin row of a long list, with a small photo, instead of a card. */
+  slim?: boolean;
 }
 
-const { locale, entry, photo, note, hide = {} } = Astro.props;
+const { locale, entry, photo, note, hide = {}, slim = false } = Astro.props;
 const car = entry.carId ? maps().cars.get(entry.carId) : undefined;
 const name = car?.displayName ?? entry.carText;
+// Where to get a car the Autoshow does not sell to everyone, so nobody finds out on race day.
+const methods = car?.acquisition?.methods ?? [];
+const obtain =
+  methods.length > 0 &&
+  !methods.includes('autoshow') &&
+  `${t(locale, 'car.obtain')}: ${methods.map((m) => t(locale, `obtain.${m}` as MessageKey)).join(', ')}`;
+const by = !hide.tunedBy && entry.tunedBy && t(locale, 'champ.tunedBy', { name: entry.tunedBy });
 const specs = [
   !hide.drivetrain && entry.drivetrain,
   !hide.tires && entry.tires && t(locale, `tires.${entry.tires}`),
   entry.adjustableAero && t(locale, 'champ.aero'),
+  slim && by,
+  slim && obtain,
 ].filter(Boolean);
-// Where to get a car the Autoshow does not sell to everyone, so nobody finds out on race day.
-const methods = car?.acquisition?.methods ?? [];
-const obtain = methods.includes('autoshow') ? [] : methods;
 ---
 
 <li class="cs-car card">
@@ -44,25 +52,26 @@ const obtain = methods.includes('autoshow') ? [] : methods;
     ) : (
       car?.image && <img src={thumbUrl(car.image, 320)} alt="" loading="lazy" decoding="async" />
     )}
-    {entry.pi !== undefined && (
+    {!slim && entry.pi !== undefined && (
       <span class="cs-pi">
         <ClassBadge value={classOfPi(entry.pi)} pi={entry.pi} />
       </span>
     )}
   </div>
   <div class="cs-body">
-    {entry.label && <p class="cs-role">{entry.label}</p>}
+    {slim && entry.pi !== undefined && (
+      <span class="cs-pi">
+        <ClassBadge value={classOfPi(entry.pi)} pi={entry.pi} />
+      </span>
+    )}
+    {!slim && entry.label && <p class="cs-role">{entry.label}</p>}
     <h3 class="cs-name">
+      {slim && entry.label && <span class="cs-role">{entry.label}</span>}{' '}
       {car ? <a href={localePath(locale, `/cars/${car.id}/`)}>{name}</a> : name}
     </h3>
     {note && <p class="cs-note">{note}</p>}
     {specs.length > 0 && <p class="cs-specs">{specs.join(' · ')}</p>}
-    {obtain.length > 0 && (
-      <p class="cs-specs">
-        {t(locale, 'car.obtain')}:{' '}
-        {obtain.map((m) => t(locale, `obtain.${m}` as MessageKey)).join(', ')}
-      </p>
-    )}
+    {!slim && obtain && <p class="cs-specs">{obtain}</p>}
     {entry.times && (
       <dl class="cs-times">
         {entry.times.map((time) => (
@@ -94,6 +103,6 @@ const obtain = methods.includes('autoshow') ? [] : methods;
         />
       )}
     </div>
-    {entry.tunedBy && <p class="cs-by">{t(locale, 'champ.tunedBy', { name: entry.tunedBy })}</p>}
+    {!slim && by && <p class="cs-by">{by}</p>}
   </div>
 </li>

@@ -5,6 +5,7 @@ import {
   championships,
   groupName,
   helpers,
+  logoOf,
   photoOf,
   pictureOf,
   lapGaps,
@@ -40,6 +41,10 @@ const seconds = new Intl.NumberFormat(htmlLang(locale), {
 });
 const length = new Intl.NumberFormat(htmlLang(locale), { maximumFractionDigits: 1 });
 const photos = c.cars.flatMap((e) => photoOf(c.id, e) ?? []);
+/** Too many cars for cards: thin rows, theme by theme. */
+const slim = c.cars.length > 30;
+const own = file.organizers.flatMap((o) => [o.name, ...o.alsoKnownAs]);
+const logo = logoOf(c.id);
 const withMaps = c.routes.some((e) => pictureOf(c.id, e.tuneCode));
 const facts = [
   c.text?.latest && t(locale, 'champ.latest'),
@@ -67,7 +72,9 @@ const facts = [
   <header class="cs-hero card">
     <div>
       <p class="eyebrow text-season">{t(locale, 'champ.organizedBy', { name: c.organizer })}</p>
-      <h1 class="display mt-2 text-4xl sm:text-6xl">{c.name}</h1>
+      <h1 class:list={['mt-2', !logo && 'display text-4xl sm:text-6xl']}>
+        {logo ? <img src={logo} alt={c.name} class="cs-logo" decoding="async" /> : c.name}
+      </h1>
       {c.text && <p class="mt-4 max-w-2xl">{c.text.summary[locale]}</p>}
       <p class="cs-facts mt-4">
         {facts.map((f) => (
@@ -86,6 +93,15 @@ const facts = [
     )}
   </header>
 
+  {c.cops.length > 0 && (
+    <nav class="choices mt-4 flex flex-wrap gap-2" aria-label={c.name}>
+      <a href="#how">{t(locale, 'champ.howTo')}</a>
+      <a href="#cops">{t(locale, 'champ.cops')}</a>
+      <a href="#cars">{t(locale, 'champ.chooseCar')}</a>
+      {c.routes.length > 0 && <a href="#tracks">{t(locale, 'champ.tracks')}</a>}
+    </nav>
+  )}
+
   {gaps.length > 0 && (
     <section class="mt-8">
       <h2 class="font-semibold">{t(locale, 'champ.gap')}</h2>
@@ -101,8 +117,8 @@ const facts = [
   )}
 
   {c.text && c.text.rules.length > 0 && (
-    <section class="mt-10">
-      <h2 class="display text-3xl">{t(locale, 'champ.rules')}</h2>
+    <section id="how" class="cs-pack">
+      <h2 class="display text-3xl">{t(locale, c.cops.length ? 'champ.howTo' : 'champ.rules')}</h2>
       <ol class="cs-rules">
         {c.text.rules.map((r) => (
           <li class="card">{r[locale]}</li>
@@ -111,8 +127,27 @@ const facts = [
     </section>
   )}
 
+  {c.cops.length > 0 && (
+    <section id="cops" class="cs-pack cs-police card">
+      <h2 class="display text-3xl">{t(locale, 'champ.cops')}</h2>
+      <p class="mt-1 text-muted">{t(locale, 'champ.copsLead')}</p>
+      {c.text && c.text.copRules.length > 0 && (
+        <ol class="cs-rules">
+          {c.text.copRules.map((r) => (
+            <li>{r[locale]}</li>
+          ))}
+        </ol>
+      )}
+      <ul class="cs-cars">
+        {c.cops.map((e) => (
+          <ChampionshipCar locale={locale} entry={e} />
+        ))}
+      </ul>
+    </section>
+  )}
+
   {c.cars.length > 0 && (
-    <section class="mt-12">
+    <section id="cars" class="cs-pack">
       <h2 class="display text-3xl">{t(locale, 'champ.chooseCar')}</h2>
       {c.packs.length > 1 && (
         <nav
@@ -122,40 +157,37 @@ const facts = [
           {c.packs.map((p) => (
             <a href={`#${p.id}`}>{groupName(file, locale, p.name)}</a>
           ))}
-          {c.cops.length > 0 && <a href="#cops">{t(locale, 'champ.cops')}</a>}
-          {c.routes.length > 0 && <a href="#tracks">{t(locale, 'champ.tracks')}</a>}
+          {!c.cops.length && c.routes.length > 0 && (
+            <a href="#tracks">{t(locale, 'champ.tracks')}</a>
+          )}
         </nav>
       )}
       {c.packs.map((p) => (
         <div id={p.id || undefined} class="cs-pack">
           {c.packs.length > 1 && (
-            <h3 class="text-xl font-semibold">{groupName(file, locale, p.name)}</h3>
+            <h3 class="cs-theme">
+              {groupName(file, locale, p.name)}
+              {slim && <span>{t(locale, 'champ.cars', { n: p.cars.length })}</span>}
+            </h3>
           )}
-          <ul class="cs-cars">
+          <ul class={slim ? 'cs-list card' : 'cs-cars'}>
             {p.cars.map((e) => (
               <ChampionshipCar
                 locale={locale}
                 entry={e}
                 photo={photoOf(c.id, e)}
                 note={c.text?.notes[e.carId ?? '']?.[locale]}
-                hide={{ drivetrain: !!drivetrain, tires: !!tires }}
+                hide={{
+                  drivetrain: !!drivetrain,
+                  tires: !!tires,
+                  tunedBy: slim && own.includes(e.tunedBy ?? ''),
+                }}
+                slim={slim}
               />
             ))}
           </ul>
         </div>
       ))}
-    </section>
-  )}
-
-  {c.cops.length > 0 && (
-    <section id="cops" class="cs-pack cs-police">
-      <h2 class="display text-3xl">{t(locale, 'champ.cops')}</h2>
-      <p class="mt-1 text-muted">{t(locale, 'champ.copsLead')}</p>
-      <ul class="cs-cars">
-        {c.cops.map((e) => (
-          <ChampionshipCar locale={locale} entry={e} />
-        ))}
-      </ul>
     </section>
   )}
 

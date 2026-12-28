@@ -136,9 +136,15 @@ championships:
       en: Each driver picks a famous car from Need for Speed, Fast and Furious, Cars or Tokyo Xtreme Racer, with its livery and a tune made to keep pace with the others. The league was born in Forza Horizon 5 and lives on in 6.
     coverCarId: 2005-bmw-m3
     surface: road
+    featured: true
     rules:
+      - pt-br: Escolha um carro da lista e copie os códigos dele.
+        en: Pick a car from the list and copy its codes.
       - pt-br: Até 10 pilotos por corrida.
         en: Up to 10 racers per race.
+      - pt-br: Trabalhar em grupo e dar toques leves faz parte do jogo.
+        en: Working together and light, friendly bumps are part of the fun.
+    copRules:
       - pt-br: Com 6 pilotos ou mais, entram 2 policiais.
         en: With 6 racers or more, 2 cops join in.
       - pt-br: Os policiais esperam 15 segundos depois da largada.
@@ -147,8 +153,6 @@ championships:
         en: Cops may only ram whoever is in first place.
       - pt-br: Se um piloto bater em um policial, o policial pode revidar em qualquer posição.
         en: If a racer rams a cop, that cop may ram back whatever the racer's position.
-      - pt-br: Trabalhar em grupo e dar toques leves faz parte do jogo.
-        en: Working together and light, friendly bumps are part of the fun.
     routes:
       '799669583': { difficulty: easy, minutes: 12 }
       '100814368': { difficulty: easy, minutes: 19 }

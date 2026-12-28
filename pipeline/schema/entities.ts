@@ -240,6 +240,10 @@ export const Championship = z.object({
   tagline: Localized,
   summary: Localized,
   rules: z.array(Localized).default([]),
+  /** Rules of the chasing cars, shown with them instead of with the race rules. */
+  copRules: z.array(Localized).default([]),
+  /** Shown first and on its own, apart from the other championships. */
+  featured: z.boolean().default(false),
   /** Its cars live in a sheet: without them there, it leaves the site. */
   fromSheet: z.boolean().default(true),
   /** The car whose photo opens the card and the page. */
