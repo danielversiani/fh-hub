@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T13:08:53.317Z",
+  "generatedAt": "2026-12-29T18:51:26.224Z",
   "items": [
     {
       "buildTags": [],
@@ -23,7 +23,7 @@
             "Tuner": "AMS Carver",
             "fill": "FF7030A0"
           },
-          "row": 2738,
+          "row": 2743,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -59,7 +59,7 @@
             "Tuner": "ZaZ490",
             "fill": "FFFF0000"
           },
-          "row": 1672,
+          "row": 1676,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -134,7 +134,7 @@
             "Tuner": "LogikJ",
             "fill": "FFFF0000"
           },
-          "row": 1671,
+          "row": 1674,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -167,7 +167,7 @@
             "Tuner": "K1Z Jumpy",
             "fill": "FF7030A0"
           },
-          "row": 2740,
+          "row": 2745,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -177,6 +177,44 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "k1z-jumpy"
+    },
+    {
+      "buildTags": [
+        "stock-look"
+      ],
+      "carId": "2021-mclaren-sabre",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "drivetrain": "AWD",
+      "id": "nc-7fee41243e",
+      "metaRank": 148,
+      "name": "A Road | Stock Look | 00s Shirakawa",
+      "observations": [
+        {
+          "raw": {
+            "Car": "2021 McLaren Sabre",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "A Road | Stock Look | 00s Shirakawa",
+            "Tuner": "DRX Q3",
+            "fill": "FFFF0000"
+          },
+          "row": 1675,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.541,
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tunerId": "drx-q3"
     },
     {
       "buildTags": [],
@@ -200,7 +238,7 @@
             "Tuner": "ESV Lawrence",
             "fill": "FF7030A0"
           },
-          "row": 2739,
+          "row": 2744,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -237,7 +275,7 @@
             "Tuner": "VER Polaksz",
             "fill": "FF7030A0"
           },
-          "row": 2741,
+          "row": 2746,
           "sourceId": "kleis",
           "tab": "fh6"
         }

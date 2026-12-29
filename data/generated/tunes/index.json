@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T11:02:05.419Z",
+  "generatedAt": "2026-12-29T18:51:26.224Z",
   "items": [
     {
       "buildTags": [
@@ -2793,7 +2793,7 @@
         "en": "Strong low and mid-range acceleration; watch the throttle.",
         "pt-br": "Aceleração forte em baixa e média; cuidado com o acelerador."
       },
-      "metaRank": 7,
+      "metaRank": 8,
       "name": "S1 CC Snow",
       "role": "allround",
       "score": 0.554,
@@ -7113,7 +7113,7 @@
         "en": "Strong low and mid-range acceleration; watch the throttle.",
         "pt-br": "Aceleração forte em baixa e média; cuidado com o acelerador."
       },
-      "metaRank": 7,
+      "metaRank": 8,
       "name": "S1 cross-country AWD",
       "role": "allround",
       "score": 0.554,
@@ -10940,6 +10940,26 @@
       "tier": "t1.5",
       "tierSource": "meta-table",
       "tunerId": "drx-q3"
+    },
+    {
+      "buildTags": [],
+      "carId": "1997-bmw-m3",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "drivetrain": "RWD",
+      "id": "nc-1e166d19e4",
+      "metaRank": 49,
+      "name": "RWD WB - Strong all around",
+      "score": 0.571,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tunerId": "nomv1"
     },
     {
       "buildTags": [],
@@ -16546,6 +16566,32 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "k1z-amemiya"
+    },
+    {
+      "buildTags": [],
+      "carId": "2022-subaru-brz-forza-edition",
+      "categories": [
+        "meta"
+      ],
+      "class": "S1",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-2e3b3eb2cf",
+      "metaNotes": "悬挂不错 阻力低全段加上都还行 注意不要蹭墙",
+      "metaRank": 6,
+      "name": "S1 cross-country AWD",
+      "role": "allround",
+      "score": 0.676,
+      "sourceIds": [
+        "noa-miyako"
+      ],
+      "surface": "cross-country",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "noa-seako"
     },
     {
       "buildTags": [],
@@ -28524,7 +28570,7 @@
         "en": "A little rocket with lots of grip; suspension is a bit bouncy.",
         "pt-br": "Um foguetinho com muita aderência; suspensão um pouco saltitante."
       },
-      "metaRank": 6,
+      "metaRank": 7,
       "name": "S1 cross-country AWD",
       "role": "power",
       "score": 0.582,
@@ -45326,6 +45372,26 @@
     },
     {
       "buildTags": [],
+      "carId": "2014-porsche-918-spyder",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "S1",
+      "drivetrain": "AWD",
+      "id": "nc-7e93f736e8",
+      "metaRank": 72,
+      "name": "S1 Road | <15.8 Legend Island",
+      "score": 0.571,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tunerId": "drx-q3"
+    },
+    {
+      "buildTags": [],
       "carId": "2019-ginetta-g40-junior",
       "categories": [],
       "class": "S1",
@@ -45714,6 +45780,28 @@
       "surface": "road",
       "tier": "t3",
       "tierSource": "default",
+      "tunerId": "drx-q3"
+    },
+    {
+      "buildTags": [
+        "stock-look"
+      ],
+      "carId": "2021-mclaren-sabre",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "drivetrain": "AWD",
+      "id": "nc-7fee41243e",
+      "metaRank": 148,
+      "name": "A Road | Stock Look | 00s Shirakawa",
+      "score": 0.541,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
       "tunerId": "drx-q3"
     },
     {
@@ -48648,25 +48736,6 @@
       "tunerId": "tonton6427"
     },
     {
-      "buildTags": [
-        "stock-look"
-      ],
-      "carId": "1982-volkswagen-pickup-lx",
-      "categories": [],
-      "class": "B",
-      "drivetrain": "FWD",
-      "id": "nc-8847cc6e94",
-      "name": "FWD VR6 Stock Look Road",
-      "score": 0.474,
-      "sourceIds": [
-        "kleis"
-      ],
-      "surface": "road",
-      "tier": "t3",
-      "tierSource": "default",
-      "tunerId": "drx-q3"
-    },
-    {
       "buildTags": [],
       "carId": "1961-jaguar-e-type",
       "categories": [],
@@ -50074,15 +50143,11 @@
       "id": "nc-8b59de4a69",
       "lapRefs": [
         {
-          "time": "50.1",
-          "track": "Sekibe"
+          "time": "1:01.8",
+          "track": "Ine"
         }
       ],
-      "metaNotes": "石部50.1",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
+      "metaNotes": "伊根 1:01.8 加速和弯速都比较优秀 手感不错",
       "metaRank": 29,
       "name": "S1 Dirt",
       "role": "allround",
@@ -52102,6 +52167,23 @@
     },
     {
       "buildTags": [],
+      "carId": "2021-mclaren-620r",
+      "categories": [],
+      "class": "A",
+      "drivetrain": "AWD",
+      "id": "nc-90f5840229",
+      "name": "A Road | 00.6 Shirakawa",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "drx-q3"
+    },
+    {
+      "buildTags": [],
       "carId": "2019-ginetta-g40-junior",
       "categories": [
         "off-meta"
@@ -52504,6 +52586,25 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "esv-ruinz"
+    },
+    {
+      "buildTags": [
+        "stock-look"
+      ],
+      "carId": "1982-volkswagen-pickup-lx",
+      "categories": [],
+      "class": "B",
+      "drivetrain": "FWD",
+      "id": "nc-925dae6ca6",
+      "name": "Stock Look Road | FWD G60 | 06.9 Shirakawa",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "drx-q3"
     },
     {
       "buildTags": [],
@@ -53229,7 +53330,7 @@
         "en": "Strong low and mid-range acceleration; watch the throttle.",
         "pt-br": "Aceleração forte em baixa e média; cuidado com o acelerador."
       },
-      "metaRank": 7,
+      "metaRank": 8,
       "name": "S1 CC Meta",
       "role": "allround",
       "score": 0.554,
@@ -57820,14 +57921,14 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-a1157e458b",
-      "metaRank": 9,
+      "metaRank": 6,
       "name": "418 Monster CC V2",
-      "score": 0.571,
+      "score": 0.616,
       "sourceIds": [
         "kleis"
       ],
       "surface": "cross-country",
-      "tier": "t1",
+      "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "slowbakedpanda"
     },
@@ -59214,14 +59315,14 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-a4cf7ae5fd",
-      "metaRank": 9,
+      "metaRank": 6,
       "name": "S1 Cross Country Brute",
-      "score": 0.571,
+      "score": 0.616,
       "sourceIds": [
         "kleis"
       ],
       "surface": "cross-country",
-      "tier": "t1",
+      "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "kapienpl"
     },
@@ -60016,6 +60117,24 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "letzelu-k1z-gray"
+    },
+    {
+      "buildTags": [],
+      "carId": "1999-ford-racing-puma",
+      "categories": [],
+      "class": "B",
+      "drivetrain": "FWD",
+      "id": "nc-a70b795264",
+      "metaRank": 144,
+      "name": "FWD Road | G60 | 06.7 Shirakawa",
+      "score": 0.511,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t2",
+      "tierSource": "meta-table",
+      "tunerId": "drx-q3"
     },
     {
       "buildTags": [],
@@ -61388,6 +61507,27 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "k1z-bard"
+    },
+    {
+      "buildTags": [
+        "purist"
+      ],
+      "carId": "1982-lancia-037-stradale",
+      "categories": [
+        "purist"
+      ],
+      "class": "A",
+      "drivetrain": "RWD",
+      "id": "nc-ab53b22565",
+      "name": "1:01.920 Shirakawa | Lightweight Purist | Merry Christmas",
+      "score": 0.474,
+      "sourceIds": [
+        "kleis"
+      ],
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "f1r-kilian"
     },
     {
       "brainAfk": "auto",
@@ -64480,7 +64620,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-b23c2a93b1",
-      "metaRank": 7,
+      "metaRank": 8,
       "name": "7.2 RV8 Dirt/CC",
       "score": 0.505,
       "sourceIds": [
@@ -64818,6 +64958,38 @@
       "tier": "meta-plus",
       "tierSource": "meta-table",
       "tunerId": "thedannny"
+    },
+    {
+      "buildTags": [],
+      "carId": "1998-nissan-23-pennzoil-nismo-skyline-gt-r",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "S1",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-b30c4c5048",
+      "lapRefs": [
+        {
+          "time": "1:01.8",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:01.8 加速和弯速都比较优秀 手感不错",
+      "metaRank": 29,
+      "name": "S1 dirt AWD",
+      "role": "allround",
+      "score": 0.62,
+      "sourceIds": [
+        "noa-miyako"
+      ],
+      "surface": "dirt",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
     },
     {
       "buildTags": [],
@@ -87516,7 +87688,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-f1ac76efe8",
-      "metaRank": 7,
+      "metaRank": 8,
       "name": "old friend CC",
       "score": 0.505,
       "sourceIds": [
@@ -93346,7 +93518,7 @@
         "en": "Strong low and mid-range acceleration; watch the throttle.",
         "pt-br": "Aceleração forte em baixa e média; cuidado com o acelerador."
       },
-      "metaRank": 7,
+      "metaRank": 8,
       "name": "S1 cross-country",
       "role": "allround",
       "score": 0.554,
@@ -101673,23 +101845,19 @@
       ],
       "class": "S1",
       "createdAt": "2026-05-08",
-      "credited": true,
-      "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "sc-381012195",
-      "metaRank": 9,
+      "metaRank": 6,
       "name": "S1 CC Grip Meta",
-      "role": "allround",
-      "score": 0.7,
+      "score": 0.697,
       "shareCode": "381012195",
       "sourceIds": [
         "fhstats",
         "kleis"
       ],
       "surface": "cross-country",
-      "tier": "t1",
+      "tier": "t0.5",
       "tierSource": "meta-table",
-      "tires": "offroad",
       "tunerId": "noa-miyako"
     },
     {
@@ -102222,7 +102390,7 @@
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "sc-441207872",
-      "metaRank": 8,
+      "metaRank": 9,
       "name": "S1 CC Grip",
       "role": "allround",
       "score": 0.618,
@@ -105578,7 +105746,7 @@
       "class": "S1",
       "createdAt": "2026-05-30",
       "id": "sc-752385555",
-      "metaRank": 6,
+      "metaRank": 7,
       "name": "CC META Rocket",
       "score": 0.529,
       "shareCode": "752385555",

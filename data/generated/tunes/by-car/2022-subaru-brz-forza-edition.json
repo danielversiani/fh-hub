@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T08:10:00.130Z",
+  "generatedAt": "2026-12-29T18:51:26.224Z",
   "items": [
     {
       "buildTags": [],
@@ -26,7 +26,7 @@
             "Tuner": "Don Joewon Song",
             "fill": "FFFF0000"
           },
-          "row": 2040,
+          "row": 2045,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -62,7 +62,7 @@
             "Tuner": "SlowBakedPanda",
             "fill": "FFFF0000"
           },
-          "row": 2044,
+          "row": 2049,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -141,7 +141,7 @@
             "Tuner": "GreetedDust8",
             "fill": "FFFF0000"
           },
-          "row": 2041,
+          "row": 2046,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -151,6 +151,38 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "greeteddust8"
+    },
+    {
+      "buildTags": [],
+      "carId": "2022-subaru-brz-forza-edition",
+      "categories": [
+        "meta"
+      ],
+      "class": "S1",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-2e3b3eb2cf",
+      "metaNotes": "悬挂不错 阻力低全段加上都还行 注意不要蹭墙",
+      "metaRank": 6,
+      "name": "S1 cross-country AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 15,
+          "sourceId": "noa-miyako",
+          "tab": "s1-cross-country"
+        }
+      ],
+      "role": "allround",
+      "score": 0.676,
+      "surface": "cross-country",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "noa-seako"
     },
     {
       "buildTags": [],
@@ -174,7 +206,7 @@
             "Tuner": "GreetedDust8",
             "fill": "FF7030A0"
           },
-          "row": 2952,
+          "row": 2958,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -195,7 +227,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-a1157e458b",
-      "metaRank": 9,
+      "metaRank": 6,
       "name": "418 Monster CC V2",
       "observations": [
         {
@@ -210,14 +242,14 @@
             "Tuner": "SlowBakedPanda",
             "fill": "FF7030A0"
           },
-          "row": 2956,
+          "row": 2962,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.571,
+      "score": 0.616,
       "surface": "cross-country",
-      "tier": "t1",
+      "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "slowbakedpanda"
     },
@@ -231,7 +263,7 @@
       "confidence": 0.8,
       "drivetrain": "AWD",
       "id": "nc-a4cf7ae5fd",
-      "metaRank": 9,
+      "metaRank": 6,
       "name": "S1 Cross Country Brute",
       "observations": [
         {
@@ -246,14 +278,14 @@
             "Tuner": "KapienPL",
             "fill": "FF7030A0"
           },
-          "row": 2953,
+          "row": 2959,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "score": 0.571,
+      "score": 0.616,
       "surface": "cross-country",
-      "tier": "t1",
+      "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "kapienpl"
     },
@@ -282,7 +314,7 @@
             "Tuner": "KapienPL",
             "fill": "FFFF0000"
           },
-          "row": 2042,
+          "row": 2047,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -318,7 +350,7 @@
             "Tuner": "Sir BrandyA1",
             "fill": "FFFF0000"
           },
-          "row": 2043,
+          "row": 2048,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -359,7 +391,7 @@
             "Tuner": "Noa Miyako",
             "fill": "FF7030A0"
           },
-          "row": 2955,
+          "row": 2961,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -381,11 +413,9 @@
       "class": "S1",
       "confidence": 0.85,
       "createdAt": "2026-05-08",
-      "credited": true,
-      "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "sc-381012195",
-      "metaRank": 9,
+      "metaRank": 6,
       "name": "S1 CC Grip Meta",
       "observations": [
         {
@@ -406,18 +436,16 @@
             "Tuner": "Noa Miyako",
             "fill": "FF7030A0"
           },
-          "row": 2954,
+          "row": 2960,
           "sourceId": "kleis",
           "tab": "fh6"
         }
       ],
-      "role": "allround",
-      "score": 0.7,
+      "score": 0.697,
       "shareCode": "381012195",
       "surface": "cross-country",
-      "tier": "t1",
+      "tier": "t0.5",
       "tierSource": "meta-table",
-      "tires": "offroad",
       "tunerId": "noa-miyako"
     }
   ],

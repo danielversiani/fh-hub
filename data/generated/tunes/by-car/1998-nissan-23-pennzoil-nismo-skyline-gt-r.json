@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T19:04:40.122Z",
+  "generatedAt": "2026-12-29T18:51:26.224Z",
   "items": [
     {
       "buildTags": [],
@@ -23,7 +23,7 @@
             "Tuner": "DRX Q3",
             "fill": "FFFF0000"
           },
-          "row": 1853,
+          "row": 1858,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -58,7 +58,7 @@
             "Tuner": "DRX Q3",
             "fill": "FF7030A0"
           },
-          "row": 2841,
+          "row": 2846,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -83,15 +83,11 @@
       "id": "nc-8b59de4a69",
       "lapRefs": [
         {
-          "time": "50.1",
-          "track": "Sekibe"
+          "time": "1:01.8",
+          "track": "Ine"
         }
       ],
-      "metaNotes": "石部50.1",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
+      "metaNotes": "伊根 1:01.8 加速和弯速都比较优秀 手感不错",
       "metaRank": 29,
       "name": "S1 Dirt",
       "observations": [
@@ -107,7 +103,7 @@
             "Tuner": "KapienPL",
             "fill": "FF7030A0"
           },
-          "row": 2840,
+          "row": 2845,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -144,7 +140,7 @@
             "Tuner": "VER Polaksz",
             "fill": "FF7030A0"
           },
-          "row": 2842,
+          "row": 2847,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -154,6 +150,44 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "ver-polaksz"
+    },
+    {
+      "buildTags": [],
+      "carId": "1998-nissan-23-pennzoil-nismo-skyline-gt-r",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "S1",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-b30c4c5048",
+      "lapRefs": [
+        {
+          "time": "1:01.8",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:01.8 加速和弯速都比较优秀 手感不错",
+      "metaRank": 29,
+      "name": "S1 dirt AWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 62,
+          "sourceId": "noa-miyako",
+          "tab": "s1-dirt"
+        }
+      ],
+      "role": "allround",
+      "score": 0.62,
+      "surface": "dirt",
+      "tier": "t1",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
     },
     {
       "buildTags": [],
