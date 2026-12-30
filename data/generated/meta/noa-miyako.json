@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T18:51:26.224Z",
+  "generatedAt": "2026-12-30T03:29:11.289Z",
   "items": [
     {
       "carId": "1986-honda-civic-si",
@@ -9245,25 +9245,6 @@
       ]
     },
     {
-      "carId": "2018-mercedes-benz-x-class",
-      "class": "A",
-      "difficulty": "medium",
-      "drivetrain": "AWD",
-      "notes": "要啥有啥的皮卡 传三代的情怀meta 后悬挂有犯病的可能性",
-      "rank": 2,
-      "role": "power",
-      "row": 5,
-      "sourceId": "noa-miyako",
-      "surface": "cross-country",
-      "tab": "a-cross-country",
-      "tier": "meta-plus",
-      "tires": "offroad",
-      "tunerIds": [
-        "lphanhan",
-        "noa-seako"
-      ]
-    },
-    {
       "carId": "1965-shelby-cobra-daytona-coupe",
       "class": "A",
       "difficulty": "medium",
@@ -9273,9 +9254,9 @@
         "en": "World record at Daibutsu-ji and Nangan. Extreme acceleration and pure handling; the weak point is a suspension that scrapes the floor. Away from water and big jumps, it is off-road at its best.",
         "pt-br": "Recorde mundial em Daibutsu-ji e em Nangan. Aceleração extrema e dirigibilidade pura; o ponto fraco é a suspensão que raspa o assoalho. Sem água e sem saltos grandes, é off-road no máximo."
       },
-      "rank": 3,
+      "rank": 2,
       "role": "power",
-      "row": 7,
+      "row": 5,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -9287,32 +9268,18 @@
       ]
     },
     {
-      "carId": "2022-rivian-r1t",
+      "carId": "2018-mercedes-benz-x-class",
       "class": "A",
-      "difficulty": "very-easy",
+      "difficulty": "medium",
       "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "1:59.5",
-          "track": "Rurikoji"
-        },
-        {
-          "time": "2:24.9",
-          "track": "Takashiro"
-        }
-      ],
-      "notes": "瑠璃光寺1:59.5 高城 2:24.9(锁极速) 前中段加速猛 弯速快 车尾微滑 均衡图绝对强者 新手友好",
-      "notesI18n": {
-        "en": "Takashiro time with a capped top speed. Brutal low and mid-range acceleration and fast in corners, with a slightly loose rear. Dominant on balanced tracks and beginner-friendly.",
-        "pt-br": "Tempo de Takashiro com a velocidade máxima limitada. Aceleração brutal em baixa e média e rápido nas curvas, com a traseira levemente solta. Absoluto nas pistas equilibradas e bom para iniciantes."
-      },
-      "rank": 4,
-      "role": "allround",
-      "row": 10,
+      "notes": "要啥有啥的皮卡 传三代的情怀meta 后悬挂有犯病的可能性",
+      "rank": 3,
+      "role": "power",
+      "row": 7,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
-      "tier": "meta",
+      "tier": "meta-plus",
       "tires": "offroad",
       "tunerIds": [
         "lphanhan",
@@ -9339,9 +9306,9 @@
         "en": "Rurikoji time on the new route. Good suspension, good acceleration and a great feel; it can set the world record at Rurikoji. Always use the latest version.",
         "pt-br": "Tempo de Rurikoji na rota nova. Boa suspensão, boa aceleração e ótima sensação ao volante; dá para bater o recorde mundial em Rurikoji. Use sempre a versão mais recente."
       },
-      "rank": 5,
+      "rank": 4,
       "role": "power",
-      "row": 12,
+      "row": 10,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "a-cross-country",
@@ -9350,6 +9317,39 @@
       "tunerIds": [
         "noa-seako",
         "lphanhan"
+      ]
+    },
+    {
+      "carId": "2022-rivian-r1t",
+      "class": "A",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "1:59.5",
+          "track": "Rurikoji"
+        },
+        {
+          "time": "2:24.9",
+          "track": "Takashiro"
+        }
+      ],
+      "notes": "瑠璃光寺1:59.5 高城 2:24.9(锁极速) 前中段加速猛 弯速快 车尾微滑 均衡图绝对强者 新手友好",
+      "notesI18n": {
+        "en": "Takashiro time with a capped top speed. Brutal low and mid-range acceleration and fast in corners, with a slightly loose rear. Dominant on balanced tracks and beginner-friendly.",
+        "pt-br": "Tempo de Takashiro com a velocidade máxima limitada. Aceleração brutal em baixa e média e rápido nas curvas, com a traseira levemente solta. Absoluto nas pistas equilibradas e bom para iniciantes."
+      },
+      "rank": 5,
+      "role": "allround",
+      "row": 12,
+      "sourceId": "noa-miyako",
+      "surface": "cross-country",
+      "tab": "a-cross-country",
+      "tier": "meta",
+      "tires": "offroad",
+      "tunerIds": [
+        "lphanhan",
+        "noa-seako"
       ]
     },
     {
@@ -9382,39 +9382,6 @@
       ]
     },
     {
-      "carId": "1969-dodge-charger-daytona-hemi",
-      "class": "A",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "lapRefs": [
-        {
-          "time": "1:59.4",
-          "track": "Rurikoji"
-        },
-        {
-          "time": "56.1",
-          "track": "Nangan"
-        }
-      ],
-      "notes": "瑠璃光寺 1:59.4 南岸 56.1 悬挂偶尔在地形复杂的地方犯病 高速弯和全段加速都很优秀，车尾偏滑",
-      "notesI18n": {
-        "en": "The suspension occasionally acts up on rough terrain. Excellent in fast corners and in acceleration throughout; the rear is a bit loose.",
-        "pt-br": "A suspensão às vezes dá chilique em terreno acidentado. Excelente nas curvas de alta e na aceleração em toda a faixa; traseira um pouco solta."
-      },
-      "rank": 7,
-      "role": "allround",
-      "row": 16,
-      "sourceId": "noa-miyako",
-      "surface": "cross-country",
-      "tab": "a-cross-country",
-      "tier": "meta",
-      "tires": "offroad",
-      "tunerIds": [
-        "noa-seako",
-        "caigou-yyy"
-      ]
-    },
-    {
       "carId": "1968-holden-monaro-gts-327",
       "class": "A",
       "difficulty": "very-easy",
@@ -9434,6 +9401,39 @@
         }
       ],
       "notes": "高城 2:23.1 瑠璃光寺 2:00.3 南岸56.3 加速很快 弯道手感很好 悬挂在肌肉车中属于顶尖水平 底盘高过水减速较少 305后胎车尾微滑限制圈速",
+      "rank": 7,
+      "role": "allround",
+      "row": 16,
+      "sourceId": "noa-miyako",
+      "surface": "cross-country",
+      "tab": "a-cross-country",
+      "tier": "meta",
+      "tires": "offroad",
+      "tunerIds": [
+        "caigou-yyy",
+        "noa-seako"
+      ]
+    },
+    {
+      "carId": "1969-dodge-charger-daytona-hemi",
+      "class": "A",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "lapRefs": [
+        {
+          "time": "1:59.4",
+          "track": "Rurikoji"
+        },
+        {
+          "time": "56.1",
+          "track": "Nangan"
+        }
+      ],
+      "notes": "瑠璃光寺 1:59.4 南岸 56.1 悬挂偶尔在地形复杂的地方犯病 高速弯和全段加速都很优秀，车尾偏滑",
+      "notesI18n": {
+        "en": "The suspension occasionally acts up on rough terrain. Excellent in fast corners and in acceleration throughout; the rear is a bit loose.",
+        "pt-br": "A suspensão às vezes dá chilique em terreno acidentado. Excelente nas curvas de alta e na aceleração em toda a faixa; traseira um pouco solta."
+      },
       "rank": 8,
       "role": "allround",
       "row": 18,
@@ -9443,8 +9443,8 @@
       "tier": "meta",
       "tires": "offroad",
       "tunerIds": [
-        "caigou-yyy",
-        "noa-seako"
+        "noa-seako",
+        "caigou-yyy"
       ]
     },
     {
@@ -18830,14 +18830,32 @@
       ]
     },
     {
+      "carId": "2022-subaru-brz-forza-edition",
+      "class": "S1",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "notes": "悬挂不错 阻力低全段加上都还行 注意不要蹭墙",
+      "rank": 4,
+      "role": "allround",
+      "row": 11,
+      "sourceId": "noa-miyako",
+      "surface": "cross-country",
+      "tab": "s1-cross-country",
+      "tier": "t0.5",
+      "tires": "offroad",
+      "tunerIds": [
+        "noa-seako"
+      ]
+    },
+    {
       "carId": "1989-porsche-65-rothsport-racing-911-desert-flyer",
       "class": "S1",
       "difficulty": "medium",
       "drivetrain": "AWD",
       "notes": "直线比ViperFE还快 过水注意控车 悬挂略不稳定 注意前轮转向角",
-      "rank": 4,
+      "rank": 5,
       "role": "allround",
-      "row": 11,
+      "row": 13,
       "sourceId": "noa-miyako",
       "surface": "cross-country",
       "tab": "s1-cross-country",
@@ -18853,24 +18871,6 @@
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "notes": "敏感肌 落地都挺稳的",
-      "rank": 5,
-      "role": "allround",
-      "row": 13,
-      "sourceId": "noa-miyako",
-      "surface": "cross-country",
-      "tab": "s1-cross-country",
-      "tier": "t0.5",
-      "tires": "offroad",
-      "tunerIds": [
-        "noa-seako"
-      ]
-    },
-    {
-      "carId": "2022-subaru-brz-forza-edition",
-      "class": "S1",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "notes": "悬挂不错 阻力低全段加上都还行 注意不要蹭墙",
       "rank": 6,
       "role": "allround",
       "row": 15,
