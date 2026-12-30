@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T18:51:26.224Z",
+  "generatedAt": "2026-12-30T19:48:21.793Z",
   "items": [
     {
       "buildTags": [],
@@ -116,6 +116,39 @@
       "tunerId": "sr1-rain"
     },
     {
+      "buildTags": [],
+      "carId": "1985-porsche-185-959-prodrive-rally-raid",
+      "categories": [],
+      "class": "A",
+      "confidence": 0.35,
+      "drivetrain": "AWD",
+      "id": "nc-34a16b5f83",
+      "name": "A Road",
+      "observations": [
+        {
+          "raw": {
+            "Car": "1985 Porsche #185 959 Prodrive Rally Raid",
+            "Comment": "",
+            "Design": "",
+            "Designer": "",
+            "Drivetrain": "AWD",
+            "Terrain": "Road",
+            "Tune": "A Road",
+            "Tuner": "AMS Carver",
+            "fill": "FFFF0000"
+          },
+          "row": 1936,
+          "sourceId": "kleis",
+          "tab": "fh6"
+        }
+      ],
+      "score": 0.474,
+      "surface": "road",
+      "tier": "t3",
+      "tierSource": "default",
+      "tunerId": "ams-carver"
+    },
+    {
       "buildTags": [
         "purist"
       ],
@@ -141,7 +174,7 @@
             "Tuner": "DRX Q3",
             "fill": "FFFF0000"
           },
-          "row": 1936,
+          "row": 1937,
           "sourceId": "kleis",
           "tab": "fh6"
         }
@@ -174,7 +207,7 @@
             "Tuner": "GreetedDust8",
             "fill": "FF7030A0"
           },
-          "row": 2875,
+          "row": 2876,
           "sourceId": "kleis",
           "tab": "fh6"
         }
