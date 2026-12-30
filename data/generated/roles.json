@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T06:02:37.131Z",
+  "generatedAt": "2026-12-30T13:11:26.879Z",
   "items": [
     {
       "carId": "2005-ford-gt",
@@ -14535,6 +14535,33 @@
       "updated": "2026-10-04"
     },
     {
+      "carId": "2022-aston-martin-valkyrie-amr-pro",
+      "class": "R",
+      "evidence": [
+        {
+          "label": "T1",
+          "sourceId": "noa-miyako"
+        },
+        {
+          "label": "Handling-Allround",
+          "sourceId": "attax-johnson"
+        },
+        {
+          "label": "Strong",
+          "sourceId": "fhstats"
+        }
+      ],
+      "firstSeen": "2026-05-19",
+      "rank": 5,
+      "role": "alternative",
+      "since": "2026-05-11",
+      "sources": 3,
+      "surface": "road",
+      "tier": "off-meta",
+      "updated": "2026-10-25",
+      "wellKnown": true
+    },
+    {
       "carId": "2000-nissan-36-dream-project-s15-silvia-wtac",
       "class": "R",
       "evidence": [
@@ -14544,7 +14571,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 5,
+      "rank": 6,
       "rivalsPicks": 1,
       "role": "alternative",
       "sources": 2,
@@ -14561,7 +14588,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 6,
+      "rank": 7,
       "rivalsTop10": 4,
       "role": "alternative",
       "since": "2026-10-04",
@@ -14584,7 +14611,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 7,
+      "rank": 8,
       "role": "alternative",
       "since": "2026-10-04",
       "sources": 2,
@@ -14602,7 +14629,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 8,
+      "rank": 9,
       "role": "alternative",
       "since": "2026-10-04",
       "sources": 1,
@@ -14620,7 +14647,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 9,
+      "rank": 10,
       "role": "alternative",
       "since": "2026-10-04",
       "sources": 1,
@@ -14638,7 +14665,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 10,
+      "rank": 11,
       "role": "alternative",
       "since": "2026-05-21",
       "sources": 1,
@@ -14698,7 +14725,7 @@
       "firstSeen": "2026-05-19",
       "rank": 2,
       "rivalsTop10": 102,
-      "rivalsWins": 13,
+      "rivalsWins": 14,
       "role": "meta",
       "since": "2026-11-02",
       "sources": 4,
@@ -14804,31 +14831,6 @@
       "wellKnown": true
     },
     {
-      "carId": "2013-wuling-sunshine-s-forza-edition",
-      "class": "R",
-      "evidence": [
-        {
-          "label": "Meta",
-          "sourceId": "noa-miyako"
-        },
-        {
-          "label": "Meta",
-          "sourceId": "fhstats"
-        }
-      ],
-      "firstSeen": "2026-05-19",
-      "rank": 6,
-      "rivalsPicks": 2,
-      "rivalsTop10": 9,
-      "rivalsWins": 1,
-      "role": "meta",
-      "since": "2026-10-04",
-      "sources": 4,
-      "surface": "road",
-      "tier": "meta",
-      "updated": "2026-10-04"
-    },
-    {
       "carId": "2008-mazda-furai",
       "class": "R",
       "evidence": [
@@ -14846,9 +14848,9 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 7,
+      "rank": 6,
       "rivalsPicks": 11,
-      "rivalsTop10": 16,
+      "rivalsTop10": 17,
       "role": "meta",
       "since": "2026-12-25",
       "sources": 5,
@@ -14858,6 +14860,31 @@
       ],
       "tier": "meta",
       "updated": "2026-12-27"
+    },
+    {
+      "carId": "2013-wuling-sunshine-s-forza-edition",
+      "class": "R",
+      "evidence": [
+        {
+          "label": "Meta",
+          "sourceId": "noa-miyako"
+        },
+        {
+          "label": "Meta",
+          "sourceId": "fhstats"
+        }
+      ],
+      "firstSeen": "2026-05-19",
+      "rank": 7,
+      "rivalsPicks": 2,
+      "rivalsTop10": 9,
+      "rivalsWins": 1,
+      "role": "meta",
+      "since": "2026-10-04",
+      "sources": 4,
+      "surface": "road",
+      "tier": "meta",
+      "updated": "2026-10-04"
     },
     {
       "carId": "1985-toyota-sprinter-trueno-gt-apex-forza-edition",
@@ -14922,35 +14949,6 @@
       "surface": "road",
       "tier": "other",
       "updated": "2026-10-04"
-    },
-    {
-      "carId": "2022-aston-martin-valkyrie-amr-pro",
-      "class": "R",
-      "evidence": [
-        {
-          "label": "T1",
-          "sourceId": "noa-miyako"
-        },
-        {
-          "label": "Handling-Allround",
-          "sourceId": "attax-johnson"
-        },
-        {
-          "label": "Strong",
-          "sourceId": "fhstats"
-        }
-      ],
-      "firstSeen": "2026-05-19",
-      "rank": 4,
-      "rivalsTop10": 1,
-      "rivalsWins": 1,
-      "role": "other",
-      "since": "2026-05-11",
-      "sources": 4,
-      "surface": "road",
-      "tier": "other",
-      "updated": "2026-10-25",
-      "wellKnown": true
     },
     {
       "carId": "1989-nissan-s-cargo-forza-edition",
