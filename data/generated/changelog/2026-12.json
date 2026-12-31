@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T16:09:48.155Z",
+  "generatedAt": "2026-12-31T16:41:41.763Z",
   "items": [
     {
       "at": "2026-12-01T02:10:30.458Z",
@@ -11504,6 +11504,58 @@
       },
       "kind": "added",
       "sourceId": "logikj",
+      "surface": "road"
+    },
+    {
+      "after": "meta",
+      "at": "2026-12-31T16:41:41.763Z",
+      "carId": "1964-datsun-baby",
+      "class": "C",
+      "entity": {
+        "id": "noa-miyako|1964-datsun-baby|C|road",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "t0.5",
+      "at": "2026-12-31T16:41:41.763Z",
+      "carId": "2024-subaru-outback-wilderness",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|2024-subaru-outback-wilderness|B|cross-country",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country"
+    },
+    {
+      "after": "B cross-country AWD",
+      "at": "2026-12-31T16:41:41.763Z",
+      "carId": "2024-subaru-outback-wilderness",
+      "class": "B",
+      "entity": {
+        "id": "nc-dda3385130",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country"
+    },
+    {
+      "after": "C road RWD",
+      "at": "2026-12-31T16:41:41.763Z",
+      "carId": "1964-datsun-baby",
+      "class": "C",
+      "entity": {
+        "id": "nc-df69b825e4",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
       "surface": "road"
     }
   ],

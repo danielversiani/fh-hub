@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T16:09:48.155Z",
+  "generatedAt": "2026-12-31T16:41:41.763Z",
   "items": [
     {
       "carId": "2021-hyundai-i20-n",
@@ -12,6 +12,58 @@
       "sourceId": "noa-miyako",
       "surface": "road",
       "tier": "t1",
+      "tunerIds": []
+    },
+    {
+      "carId": "1964-datsun-baby",
+      "class": "C",
+      "date": "2026-12-31",
+      "id": "noa-miyako--new-cars--3",
+      "kind": "new-car",
+      "magnitude": 7,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "meta",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
+      "carId": "1964-datsun-baby",
+      "class": "C",
+      "date": "2026-12-31",
+      "id": "changelog--noa-miyako|1964-datsun-baby|C|road--2026-12-31T16:41:41.763Z",
+      "kind": "new-entry",
+      "magnitude": 6,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tier": "meta",
+      "tunerIds": []
+    },
+    {
+      "carId": "2024-subaru-outback-wilderness",
+      "class": "B",
+      "date": "2026-12-31",
+      "id": "noa-miyako--new-cars--7",
+      "kind": "new-car",
+      "magnitude": 6,
+      "sourceId": "noa-miyako",
+      "surface": "cross-country",
+      "tier": "t0.5",
+      "tunerIds": [
+        "caigou-yyy"
+      ]
+    },
+    {
+      "carId": "2024-subaru-outback-wilderness",
+      "class": "B",
+      "date": "2026-12-31",
+      "id": "changelog--noa-miyako|2024-subaru-outback-wilderness|B|cross-country--2026-12-31T16:41:41.763Z",
+      "kind": "new-entry",
+      "magnitude": 5,
+      "sourceId": "noa-miyako",
+      "surface": "cross-country",
+      "tier": "t0.5",
       "tunerIds": []
     },
     {
@@ -44,7 +96,7 @@
       "carId": "2024-subaru-outback-wilderness",
       "class": "B",
       "date": "2026-12-31",
-      "id": "noa-miyako--new-cars--3",
+      "id": "noa-miyako--new-cars--5",
       "kind": "new-car",
       "magnitude": 4,
       "sourceId": "noa-miyako",
@@ -1494,54 +1546,6 @@
       "magnitude": 4,
       "sourceId": "noa-miyako",
       "surface": "road",
-      "tier": "t1",
-      "tunerIds": []
-    },
-    {
-      "carId": "1997-bmw-m3",
-      "class": "A",
-      "date": "2026-12-14",
-      "id": "changelog--noa-miyako|1997-bmw-m3|A|road--2026-12-14T23:56:17.323Z",
-      "kind": "new-entry",
-      "magnitude": 4,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tier": "t1",
-      "tunerIds": []
-    },
-    {
-      "carId": "1998-nissan-silvia-ks-aero",
-      "class": "B",
-      "date": "2026-12-14",
-      "id": "changelog--noa-miyako|1998-nissan-silvia-ks-aero|B|dirt--2026-12-14T23:56:17.323Z",
-      "kind": "new-entry",
-      "magnitude": 4,
-      "sourceId": "noa-miyako",
-      "surface": "dirt",
-      "tier": "t1",
-      "tunerIds": []
-    },
-    {
-      "carId": "2004-mitsubishi-lancer-evolution-viii-mr-welcome-pack",
-      "class": "A",
-      "date": "2026-12-14",
-      "id": "changelog--noa-miyako|2004-mitsubishi-lancer-evolution-viii-mr-welcome-pack|A|dirt--2026-12-14T23:56:17.323Z",
-      "kind": "new-entry",
-      "magnitude": 4,
-      "sourceId": "noa-miyako",
-      "surface": "dirt",
-      "tier": "t1",
-      "tunerIds": []
-    },
-    {
-      "carId": "2011-ford-f-150-svt-raptor",
-      "class": "B",
-      "date": "2026-12-14",
-      "id": "changelog--noa-miyako|2011-ford-f-150-svt-raptor|B|dirt--2026-12-14T23:56:17.323Z",
-      "kind": "new-entry",
-      "magnitude": 4,
-      "sourceId": "noa-miyako",
-      "surface": "dirt",
       "tier": "t1",
       "tunerIds": []
     }
