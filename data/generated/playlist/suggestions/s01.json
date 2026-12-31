@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-12-31T18:13:24.414Z",
+  "items": [
+    {
+      "carId": "2008-mazda-furai",
+      "category": "meta",
+      "confidence": 1,
+      "eventId": "s01--monthly-rivals--soni-circuit",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "meta-plus"
+          }
+        },
+        {
+          "key": "reason.laptime",
+          "params": {
+            "class": "S2",
+            "rank": 2,
+            "track": "Shirakawa"
+          }
+        }
+      ],
+      "score": 0.724,
+      "seasonId": "s01",
+      "tuneId": "sc-806625507"
+    }
+  ],
+  "schemaVersion": 1
+}

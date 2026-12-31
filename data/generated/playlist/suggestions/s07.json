@@ -1,0 +1,84 @@
+{
+  "generatedAt": "2026-12-31T18:13:24.414Z",
+  "items": [
+    {
+      "carId": "2016-honda-s2260-alpha",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s07--monthly-rivals--shimanoyama-circuit",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.554,
+      "seasonId": "s07",
+      "tuneId": "nc-38c19b023d"
+    },
+    {
+      "carId": "2025-ford-mustang-gtd",
+      "category": "off-meta",
+      "confidence": 0.95,
+      "eventId": "s07--monthly-rivals--edo-circuit",
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        },
+        {
+          "key": "reason.laptime",
+          "params": {
+            "class": "S1",
+            "rank": 16,
+            "track": "Shirakawa"
+          }
+        }
+      ],
+      "score": 0.603,
+      "seasonId": "s07",
+      "tuneId": "sc-760277793"
+    },
+    {
+      "carId": "2025-ford-mustang-gtd",
+      "category": "purist",
+      "confidence": 0.95,
+      "eventId": "s07--monthly-rivals--edo-circuit",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tier",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        },
+        {
+          "key": "reason.laptime",
+          "params": {
+            "class": "S1",
+            "rank": 16,
+            "track": "Shirakawa"
+          }
+        },
+        {
+          "key": "reason.purist"
+        }
+      ],
+      "score": 0.554,
+      "seasonId": "s07",
+      "tuneId": "nc-2905de7f97"
+    }
+  ],
+  "schemaVersion": 1
+}
