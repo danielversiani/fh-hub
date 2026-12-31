@@ -3586,6 +3586,23 @@
       },
       {
         "car": {
+          "make": "Lexus",
+          "model": "LC 500",
+          "text": "2021 Lexus LC 500",
+          "year": 2021
+        },
+        "eventName": "Hitting the Streets",
+        "kind": "championship",
+        "row": 23,
+        "season": "summer",
+        "series": 9,
+        "shareCode": "145390677",
+        "tab": "Series 9 Summer (WIP)",
+        "tuneName": "Road Stock Look",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
           "make": "Ford",
           "model": "Focus RS",
           "text": "2009 Ford Focus RS",
@@ -3593,7 +3610,7 @@
         },
         "eventName": "Hitting the Streets",
         "kind": "championship",
-        "row": 23,
+        "row": 24,
         "season": "summer",
         "series": 9,
         "shareCode": "192987031",
@@ -3610,7 +3627,7 @@
         },
         "eventName": "Hitting the Streets",
         "kind": "championship",
-        "row": 24,
+        "row": 25,
         "season": "summer",
         "series": 9,
         "shareCode": "589057826",
@@ -20270,6 +20287,35 @@
             },
             {
               "car": {
+                "make": "Lexus",
+                "model": "LC 500",
+                "text": "2021 Lexus LC 500",
+                "year": 2021
+              },
+              "cells": [
+                "",
+                "",
+                "2021",
+                "Lexus",
+                "LC 500",
+                "GT Cars",
+                "B",
+                "AWD",
+                "3.7L V6",
+                "AWD Stock Look",
+                "Stock",
+                "Road",
+                "Online, Seasonal United States - Easy to use, decent top end",
+                "LogikJ",
+                "Road Stock Look",
+                "30 Dec 26",
+                "145 390 677",
+                ""
+              ],
+              "row": 23
+            },
+            {
+              "car": {
                 "make": "Ford",
                 "model": "Focus RS",
                 "text": "2009 Ford Focus RS",
@@ -20295,7 +20341,7 @@
                 "192 987 031",
                 ""
               ],
-              "row": 23
+              "row": 24
             },
             {
               "car": {
@@ -20322,29 +20368,6 @@
                 "Road AWD Strong",
                 "No 12 2026",
                 "589 057 826",
-                ""
-              ],
-              "row": 24
-            },
-            {
-              "cells": [
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "LogikJ",
-                "",
-                "",
-                "",
                 ""
               ],
               "row": 25
@@ -21877,7 +21900,7 @@
       "tab \"Series 3 Summer\": other layout, skipped"
     ]
   },
-  "records": 1215,
+  "records": 1216,
   "schemaVersion": 1,
   "sourceId": "logikj-playlist"
 }

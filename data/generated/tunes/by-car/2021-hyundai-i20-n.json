@@ -1,48 +1,6 @@
 {
-  "generatedAt": "2026-12-30T19:48:21.793Z",
+  "generatedAt": "2026-12-31T06:59:41.050Z",
   "items": [
-    {
-      "buildTags": [],
-      "carId": "2021-hyundai-i20-n",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "A",
-      "confidence": 0.8,
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-203888ff96",
-      "lapRefs": [
-        {
-          "time": "59.8",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川59.8",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 25,
-      "name": "A road AWD",
-      "observations": [
-        {
-          "raw": {},
-          "row": 53,
-          "sourceId": "noa-miyako",
-          "tab": "a-road"
-        }
-      ],
-      "role": "allround",
-      "score": 0.676,
-      "surface": "road",
-      "tier": "t0.5",
-      "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "vladxlr"
-    },
     {
       "buildTags": [],
       "carId": "2021-hyundai-i20-n",
@@ -154,7 +112,7 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.616,
+      "score": 0.55,
       "surface": "road",
       "tier": "t0.5",
       "tierSource": "meta-table",
@@ -175,29 +133,29 @@
       "id": "nc-695fb4c017",
       "lapRefs": [
         {
-          "time": "59.8",
+          "time": "1:00.2",
           "track": "Shirakawa"
         }
       ],
-      "metaNotes": "白川59.8",
+      "metaNotes": "白川 1:00.2",
       "metaNotesI18n": {
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 25,
+      "metaRank": 74,
       "name": "A road AWD",
       "observations": [
         {
           "raw": {},
-          "row": 53,
+          "row": 152,
           "sourceId": "noa-miyako",
           "tab": "a-road"
         }
       ],
       "role": "allround",
-      "score": 0.676,
+      "score": 0.62,
       "surface": "road",
-      "tier": "t0.5",
+      "tier": "t1",
       "tierSource": "meta-table",
       "tires": "rally",
       "tunerId": "msr-hokaze"
@@ -234,6 +192,48 @@
       "tier": "t3",
       "tierSource": "default",
       "tunerId": "kapienpl"
+    },
+    {
+      "buildTags": [],
+      "carId": "2021-hyundai-i20-n",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "A",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "FWD",
+      "fromMeta": true,
+      "id": "nc-872f7346e3",
+      "lapRefs": [
+        {
+          "time": "59.8",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川59.8",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 25,
+      "name": "A road FWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 53,
+          "sourceId": "noa-miyako",
+          "tab": "a-road"
+        }
+      ],
+      "role": "allround",
+      "score": 0.61,
+      "surface": "road",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "vladxlr"
     },
     {
       "buildTags": [],

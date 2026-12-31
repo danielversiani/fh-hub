@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T06:04:40.432Z",
+  "generatedAt": "2026-12-31T06:59:41.050Z",
   "items": [
     {
       "carId": "2019-porsche-911-carrera-s",
@@ -366,6 +366,26 @@
       "score": 0.526,
       "seasonId": "s08-spring",
       "tuneId": "nc-58e95942cf"
+    },
+    {
+      "carId": "2025-toyota-4runner-trd-pro",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s08-spring--pr-stunt-trailblazer--nachi-falls",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t0.5"
+          }
+        }
+      ],
+      "score": 0.676,
+      "seasonId": "s08-spring",
+      "tuneId": "nc-a4060d9ecf"
     },
     {
       "carId": "2016-toyota-land-cruiser-arctic-trucks-at37",
