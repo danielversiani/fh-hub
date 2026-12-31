@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T18:13:24.414Z",
+  "generatedAt": "2026-12-31T18:48:17.782Z",
   "items": [
     {
       "carId": "2014-lamborghini-huracan-lp-610-4",
@@ -302,7 +302,7 @@
           "key": "reason.tierCredited",
           "params": {
             "source": "noa-miyako",
-            "tier": "t2"
+            "tier": "t3"
           }
         },
         {
@@ -312,7 +312,7 @@
           }
         }
       ],
-      "score": 0.632,
+      "score": 0.576,
       "seasonId": "s03-winter",
       "tuneId": "sc-508952921"
     },
@@ -339,33 +339,13 @@
           "key": "reason.tierCredited",
           "params": {
             "source": "noa-miyako",
-            "tier": "t0.5"
-          }
-        }
-      ],
-      "score": 0.545,
-      "seasonId": "s03-winter",
-      "tuneId": "nc-ffb2543df3"
-    },
-    {
-      "carId": "2000-honda-prelude-type-sh",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s03-winter--championship--spyder-sense",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
             "tier": "t1"
           }
         }
       ],
-      "score": 0.62,
+      "score": 0.488,
       "seasonId": "s03-winter",
-      "tuneId": "nc-8423683a1f"
+      "tuneId": "nc-ffb2543df3"
     },
     {
       "carId": "2003-toyota-celica-sport-specialty-ii",
@@ -379,14 +359,14 @@
           "key": "reason.tier",
           "params": {
             "source": "noa-miyako",
-            "tier": "t2"
+            "tier": "t3"
           }
         },
         {
           "key": "reason.purist"
         }
       ],
-      "score": 0.511,
+      "score": 0.466,
       "seasonId": "s03-winter",
       "tuneId": "nc-83df85ef1a"
     },
@@ -402,14 +382,14 @@
           "key": "reason.tier",
           "params": {
             "source": "noa-miyako",
-            "tier": "t0.5"
+            "tier": "t1"
           }
         },
         {
           "key": "reason.purist"
         }
       ],
-      "score": 0.485,
+      "score": 0.44,
       "seasonId": "s03-winter",
       "tuneId": "nc-877bed608c"
     },

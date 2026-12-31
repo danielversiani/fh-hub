@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T14:08:06.048Z",
+  "generatedAt": "2026-12-31T18:48:17.782Z",
   "items": [
     {
       "buildTags": [
@@ -57,25 +57,25 @@
           "track": "Highway Circuit"
         }
       ],
-      "metaNotes": "高速路49.9 三轮之下第一车",
+      "metaNotes": "高速路49.9",
       "metaNotesI18n": {
-        "en": "The best car short of the three-wheelers.",
-        "pt-br": "O melhor carro abaixo dos de três rodas."
+        "en": "",
+        "pt-br": ""
       },
-      "metaRank": 3,
+      "metaRank": 8,
       "name": "C road RWD",
       "observations": [
         {
           "raw": {},
-          "row": 8,
+          "row": 19,
           "sourceId": "noa-miyako",
           "tab": "c-road"
         }
       ],
       "role": "power",
-      "score": 0.582,
+      "score": 0.545,
       "surface": "road",
-      "tier": "meta",
+      "tier": "t0.5",
       "tierSource": "meta-table",
       "tires": "stock",
       "tunerId": "msr-sam"
@@ -92,7 +92,7 @@
       "confidence": 0.8,
       "drivetrain": "RWD",
       "id": "nc-ebf788a185",
-      "metaRank": 3,
+      "metaRank": 8,
       "name": "C Speedy Boi",
       "observations": [
         {
@@ -112,9 +112,9 @@
           "tab": "fh6"
         }
       ],
-      "score": 0.515,
+      "score": 0.485,
       "surface": "road",
-      "tier": "meta",
+      "tier": "t0.5",
       "tierSource": "meta-table",
       "tunerId": "esv-lawrence"
     },

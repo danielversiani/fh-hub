@@ -1,25 +1,24 @@
 {
-  "generatedAt": "2026-12-31T18:13:24.414Z",
+  "generatedAt": "2026-12-31T18:48:17.782Z",
   "items": [
     {
       "carId": "1973-bmw-2002-turbo",
       "category": "off-meta",
-      "confidence": 0.8,
+      "confidence": 0.85,
       "eventId": "s06-summer--weekly-challenge--turbocharged",
-      "needsGamertagSearch": true,
       "origin": "rules",
       "reasons": [
         {
           "key": "reason.tierCredited",
           "params": {
             "source": "noa-miyako",
-            "tier": "meta"
+            "tier": "t1"
           }
         }
       ],
-      "score": 0.713,
+      "score": 0.628,
       "seasonId": "s06-summer",
-      "tuneId": "nc-2f8e91a7d8"
+      "tuneId": "sc-577480613"
     },
     {
       "carId": "1973-bmw-2002-turbo",
@@ -33,14 +32,14 @@
           "key": "reason.tier",
           "params": {
             "source": "noa-miyako",
-            "tier": "meta"
+            "tier": "t0.5"
           }
         },
         {
           "key": "reason.purist"
         }
       ],
-      "score": 0.646,
+      "score": 0.616,
       "seasonId": "s06-summer",
       "tuneId": "nc-16484b2e91"
     },

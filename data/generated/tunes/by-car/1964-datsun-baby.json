@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T16:41:41.763Z",
+  "generatedAt": "2026-12-31T18:48:17.782Z",
   "items": [
     {
       "buildTags": [],
@@ -14,12 +14,19 @@
       "drivetrain": "RWD",
       "fromMeta": true,
       "id": "nc-df69b825e4",
-      "metaRank": 7,
+      "lapRefs": [
+        {
+          "time": "48.3",
+          "track": "Highway Circuit"
+        }
+      ],
+      "metaNotes": "萨埵冲刺WR 高速路48.3 三轮之下第一车",
+      "metaRank": 3,
       "name": "C road RWD",
       "observations": [
         {
           "raw": {},
-          "row": 16,
+          "row": 8,
           "sourceId": "noa-miyako",
           "tab": "c-road"
         }
@@ -31,6 +38,44 @@
       "tierSource": "meta-table",
       "tires": "stock",
       "tunerId": "noa-miyako"
+    },
+    {
+      "buildTags": [],
+      "carId": "1964-datsun-baby",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "C",
+      "confidence": 0.8,
+      "credited": true,
+      "difficulty": "death",
+      "drivetrain": "RWD",
+      "fromMeta": true,
+      "id": "nc-ee6be51c23",
+      "lapRefs": [
+        {
+          "time": "48.3",
+          "track": "Highway Circuit"
+        }
+      ],
+      "metaNotes": "萨埵冲刺WR 高速路48.3 三轮之下第一车",
+      "metaRank": 3,
+      "name": "C road RWD",
+      "observations": [
+        {
+          "raw": {},
+          "row": 8,
+          "sourceId": "noa-miyako",
+          "tab": "c-road"
+        }
+      ],
+      "role": "power",
+      "score": 0.582,
+      "surface": "road",
+      "tier": "meta",
+      "tierSource": "meta-table",
+      "tires": "stock",
+      "tunerId": "msr-sam"
     }
   ],
   "schemaVersion": 1

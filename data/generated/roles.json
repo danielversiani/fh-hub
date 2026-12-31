@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T16:41:41.763Z",
+  "generatedAt": "2026-12-31T18:48:17.782Z",
   "items": [
     {
       "carId": "2005-ford-gt",
@@ -13589,7 +13589,7 @@
       "tier": "other"
     },
     {
-      "carId": "1974-honda-civic-rs",
+      "carId": "1997-honda-civic-type-r",
       "class": "C",
       "evidence": [
         {
@@ -13597,17 +13597,52 @@
           "sourceId": "noa-miyako"
         },
         {
-          "label": "Acceleration-Allround",
+          "label": "Allround",
           "sourceId": "attax-johnson"
+        },
+        {
+          "label": "Meta",
+          "sourceId": "fhstats"
         }
       ],
       "firstSeen": "2026-05-19",
       "rank": 1,
-      "rivalsPicks": 5,
+      "rivalsPicks": 2,
       "role": "alternative",
-      "sources": 3,
+      "since": "2026-08-19",
+      "sources": 4,
       "surface": "road",
-      "tier": "off-meta"
+      "tier": "off-meta",
+      "updated": "2026-08-19",
+      "wellKnown": true
+    },
+    {
+      "carId": "1991-honda-beat",
+      "class": "C",
+      "evidence": [
+        {
+          "label": "T1",
+          "sourceId": "noa-miyako"
+        },
+        {
+          "label": "Allround",
+          "sourceId": "attax-johnson"
+        },
+        {
+          "label": "Meta+",
+          "sourceId": "fhstats"
+        }
+      ],
+      "firstSeen": "2026-05-19",
+      "rank": 2,
+      "rivalsTop10": 1,
+      "role": "alternative",
+      "since": "2026-08-19",
+      "sources": 4,
+      "surface": "road",
+      "tier": "off-meta",
+      "updated": "2026-08-19",
+      "wellKnown": true
     },
     {
       "carId": "2021-sierra-cars-700r",
@@ -13619,7 +13654,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 2,
+      "rank": 3,
       "rivalsPicks": 2,
       "rivalsTop10": 19,
       "rivalsWins": 3,
@@ -13633,7 +13668,7 @@
       "class": "C",
       "evidence": [
         {
-          "label": "Meta",
+          "label": "T0.5",
           "sourceId": "noa-miyako"
         },
         {
@@ -13642,7 +13677,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 3,
+      "rank": 4,
       "role": "alternative",
       "since": "2026-06-11",
       "sources": 2,
@@ -13655,12 +13690,12 @@
       "class": "C",
       "evidence": [
         {
-          "label": "T0.5",
+          "label": "T1",
           "sourceId": "noa-miyako"
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 4,
+      "rank": 5,
       "rivalsPicks": 1,
       "role": "alternative",
       "sources": 2,
@@ -13672,12 +13707,12 @@
       "class": "C",
       "evidence": [
         {
-          "label": "T0.5",
+          "label": "T1",
           "sourceId": "noa-miyako"
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 5,
+      "rank": 6,
       "rivalsPicks": 8,
       "role": "alternative",
       "sources": 2,
@@ -13694,29 +13729,13 @@
         }
       ],
       "firstSeen": "2026-12-31",
-      "rank": 6,
+      "rank": 7,
       "role": "alternative",
       "since": "2026-12-31",
       "sources": 1,
       "surface": "road",
       "tier": "off-meta",
       "updated": "2026-12-31"
-    },
-    {
-      "carId": "1965-austin-healey-3000-mkiii",
-      "class": "C",
-      "evidence": [
-        {
-          "label": "Meta",
-          "sourceId": "noa-miyako"
-        }
-      ],
-      "firstSeen": "2026-05-19",
-      "rank": 7,
-      "role": "alternative",
-      "sources": 1,
-      "surface": "road",
-      "tier": "off-meta"
     },
     {
       "carId": "1970-chevrolet-chevelle-super-sport-454",
@@ -13735,22 +13754,6 @@
       "tier": "off-meta"
     },
     {
-      "carId": "1977-holden-torana-a9x",
-      "class": "C",
-      "evidence": [
-        {
-          "label": "Meta",
-          "sourceId": "noa-miyako"
-        }
-      ],
-      "firstSeen": "2026-05-19",
-      "rank": 9,
-      "role": "alternative",
-      "sources": 1,
-      "surface": "road",
-      "tier": "off-meta"
-    },
-    {
       "carId": "1993-nissan-240sx",
       "class": "C",
       "evidence": [
@@ -13760,7 +13763,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 10,
+      "rank": 9,
       "role": "alternative",
       "since": "2026-08-19",
       "sources": 1,
@@ -13769,7 +13772,23 @@
       "updated": "2026-08-19"
     },
     {
-      "carId": "1957-chevrolet-bel-air",
+      "carId": "1965-austin-healey-3000-mkiii",
+      "class": "C",
+      "evidence": [
+        {
+          "label": "T0.5",
+          "sourceId": "noa-miyako"
+        }
+      ],
+      "firstSeen": "2026-05-19",
+      "rank": 10,
+      "role": "alternative",
+      "sources": 1,
+      "surface": "road",
+      "tier": "off-meta"
+    },
+    {
+      "carId": "1977-holden-torana-a9x",
       "class": "C",
       "evidence": [
         {
@@ -13785,11 +13804,11 @@
       "tier": "off-meta"
     },
     {
-      "carId": "1958-plymouth-fury",
+      "carId": "1957-chevrolet-bel-air",
       "class": "C",
       "evidence": [
         {
-          "label": "T0.5",
+          "label": "T1",
           "sourceId": "noa-miyako"
         }
       ],
@@ -13801,11 +13820,11 @@
       "tier": "off-meta"
     },
     {
-      "carId": "1968-holden-monaro-gts-327",
+      "carId": "1958-plymouth-fury",
       "class": "C",
       "evidence": [
         {
-          "label": "T0.5",
+          "label": "T1",
           "sourceId": "noa-miyako"
         }
       ],
@@ -13817,11 +13836,11 @@
       "tier": "off-meta"
     },
     {
-      "carId": "1969-chevrolet-nova-super-sport-396",
+      "carId": "1968-holden-monaro-gts-327",
       "class": "C",
       "evidence": [
         {
-          "label": "T0.5",
+          "label": "T1",
           "sourceId": "noa-miyako"
         }
       ],
@@ -13833,11 +13852,11 @@
       "tier": "off-meta"
     },
     {
-      "carId": "1970-chevrolet-el-camino-super-sport-454",
+      "carId": "1969-chevrolet-nova-super-sport-396",
       "class": "C",
       "evidence": [
         {
-          "label": "T0.5",
+          "label": "T1",
           "sourceId": "noa-miyako"
         }
       ],
@@ -13849,11 +13868,11 @@
       "tier": "off-meta"
     },
     {
-      "carId": "1973-mazda-rx-3",
+      "carId": "1970-chevrolet-el-camino-super-sport-454",
       "class": "C",
       "evidence": [
         {
-          "label": "T0.5",
+          "label": "T1",
           "sourceId": "noa-miyako"
         }
       ],
@@ -13865,11 +13884,11 @@
       "tier": "off-meta"
     },
     {
-      "carId": "1991-nissan-figaro",
+      "carId": "1973-mazda-rx-3",
       "class": "C",
       "evidence": [
         {
-          "label": "T0.5",
+          "label": "T1",
           "sourceId": "noa-miyako"
         }
       ],
@@ -13881,11 +13900,11 @@
       "tier": "off-meta"
     },
     {
-      "carId": "1994-mazda-mx-5-miata",
+      "carId": "1991-nissan-figaro",
       "class": "C",
       "evidence": [
         {
-          "label": "T0.5",
+          "label": "T1",
           "sourceId": "noa-miyako"
         }
       ],
@@ -13897,80 +13916,16 @@
       "tier": "off-meta"
     },
     {
-      "carId": "2006-vauxhall-astra-vxr",
+      "carId": "1994-mazda-mx-5-miata",
       "class": "C",
       "evidence": [
         {
-          "label": "T0.5",
+          "label": "T1",
           "sourceId": "noa-miyako"
         }
       ],
       "firstSeen": "2026-05-19",
       "rank": 19,
-      "role": "alternative",
-      "sources": 1,
-      "surface": "road",
-      "tier": "off-meta"
-    },
-    {
-      "carId": "2018-mercedes-benz-x-class",
-      "class": "C",
-      "evidence": [
-        {
-          "label": "T0.5",
-          "sourceId": "noa-miyako"
-        }
-      ],
-      "firstSeen": "2026-05-19",
-      "rank": 20,
-      "role": "alternative",
-      "sources": 1,
-      "surface": "road",
-      "tier": "off-meta"
-    },
-    {
-      "carId": "2020-ford-super-duty-f-450-drw-platinum",
-      "class": "C",
-      "evidence": [
-        {
-          "label": "T0.5",
-          "sourceId": "noa-miyako"
-        }
-      ],
-      "firstSeen": "2026-05-19",
-      "rank": 21,
-      "role": "alternative",
-      "sources": 1,
-      "surface": "road",
-      "tier": "off-meta"
-    },
-    {
-      "carId": "1953-chevrolet-corvette",
-      "class": "C",
-      "evidence": [
-        {
-          "label": "T1",
-          "sourceId": "noa-miyako"
-        }
-      ],
-      "firstSeen": "2026-05-19",
-      "rank": 22,
-      "role": "alternative",
-      "sources": 1,
-      "surface": "road",
-      "tier": "off-meta"
-    },
-    {
-      "carId": "1973-ford-xb-falcon-gt",
-      "class": "C",
-      "evidence": [
-        {
-          "label": "T1",
-          "sourceId": "noa-miyako"
-        }
-      ],
-      "firstSeen": "2026-05-19",
-      "rank": 23,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -13986,14 +13941,14 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 24,
+      "rank": 20,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
       "tier": "off-meta"
     },
     {
-      "carId": "2000-honda-prelude-type-sh",
+      "carId": "2006-vauxhall-astra-vxr",
       "class": "C",
       "evidence": [
         {
@@ -14002,7 +13957,39 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 25,
+      "rank": 21,
+      "role": "alternative",
+      "sources": 1,
+      "surface": "road",
+      "tier": "off-meta"
+    },
+    {
+      "carId": "2018-mercedes-benz-x-class",
+      "class": "C",
+      "evidence": [
+        {
+          "label": "T1",
+          "sourceId": "noa-miyako"
+        }
+      ],
+      "firstSeen": "2026-05-19",
+      "rank": 22,
+      "role": "alternative",
+      "sources": 1,
+      "surface": "road",
+      "tier": "off-meta"
+    },
+    {
+      "carId": "2020-ford-super-duty-f-450-drw-platinum",
+      "class": "C",
+      "evidence": [
+        {
+          "label": "T1",
+          "sourceId": "noa-miyako"
+        }
+      ],
+      "firstSeen": "2026-05-19",
+      "rank": 23,
       "role": "alternative",
       "sources": 1,
       "surface": "road",
@@ -14034,34 +14021,6 @@
       "updated": "2026-12-25"
     },
     {
-      "carId": "1997-honda-civic-type-r",
-      "class": "C",
-      "evidence": [
-        {
-          "label": "T0.5",
-          "sourceId": "noa-miyako"
-        },
-        {
-          "label": "Allround",
-          "sourceId": "attax-johnson"
-        },
-        {
-          "label": "Meta",
-          "sourceId": "fhstats"
-        }
-      ],
-      "firstSeen": "2026-05-19",
-      "rank": 2,
-      "rivalsPicks": 2,
-      "role": "meta",
-      "since": "2026-08-19",
-      "sources": 4,
-      "surface": "road",
-      "tier": "meta",
-      "updated": "2026-08-19",
-      "wellKnown": true
-    },
-    {
       "carId": "1972-reliant-supervan-iii",
       "class": "C",
       "evidence": [
@@ -14079,7 +14038,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 3,
+      "rank": 2,
       "rivalsPicks": 23,
       "rivalsTop10": 57,
       "rivalsWins": 14,
@@ -14108,7 +14067,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 4,
+      "rank": 3,
       "rivalsTop10": 34,
       "rivalsWins": 2,
       "role": "meta",
@@ -14136,7 +14095,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 5,
+      "rank": 4,
       "rivalsTop10": 2,
       "role": "meta",
       "sources": 4,
@@ -14147,67 +14106,11 @@
       "tier": "meta"
     },
     {
-      "carId": "1991-honda-beat",
-      "class": "C",
-      "evidence": [
-        {
-          "label": "T0.5",
-          "sourceId": "noa-miyako"
-        },
-        {
-          "label": "Allround",
-          "sourceId": "attax-johnson"
-        },
-        {
-          "label": "Meta+",
-          "sourceId": "fhstats"
-        }
-      ],
-      "firstSeen": "2026-05-19",
-      "rank": 6,
-      "rivalsTop10": 1,
-      "role": "meta",
-      "since": "2026-08-19",
-      "sources": 4,
-      "surface": "road",
-      "tier": "meta",
-      "updated": "2026-08-19",
-      "wellKnown": true
-    },
-    {
-      "carId": "1986-honda-civic-si",
-      "class": "C",
-      "evidence": [
-        {
-          "label": "T0.5",
-          "sourceId": "noa-miyako"
-        },
-        {
-          "label": "Allround",
-          "sourceId": "attax-johnson"
-        },
-        {
-          "label": "Meta",
-          "sourceId": "fhstats"
-        }
-      ],
-      "firstSeen": "2026-05-19",
-      "rank": 7,
-      "rivalsPicks": 3,
-      "rivalsTop10": 1,
-      "role": "meta",
-      "since": "2026-12-25",
-      "sources": 5,
-      "surface": "road",
-      "tier": "meta",
-      "updated": "2026-12-25"
-    },
-    {
       "carId": "2003-toyota-celica-sport-specialty-ii",
       "class": "C",
       "evidence": [
         {
-          "label": "T2",
+          "label": "T3",
           "sourceId": "noa-miyako"
         },
         {
@@ -14220,7 +14123,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 8,
+      "rank": 5,
       "rivalsPicks": 15,
       "rivalsTop10": 4,
       "role": "meta",
@@ -14260,16 +14163,44 @@
       "wellKnown": true
     },
     {
-      "carId": "1988-chevrolet-monte-carlo-super-sport",
+      "carId": "1986-honda-civic-si",
       "class": "C",
       "evidence": [
         {
-          "label": "T0.5",
+          "label": "T1",
           "sourceId": "noa-miyako"
+        },
+        {
+          "label": "Allround",
+          "sourceId": "attax-johnson"
+        },
+        {
+          "label": "Meta",
+          "sourceId": "fhstats"
         }
       ],
       "firstSeen": "2026-05-19",
       "rank": 2,
+      "rivalsPicks": 3,
+      "rivalsTop10": 1,
+      "role": "other",
+      "since": "2026-12-25",
+      "sources": 5,
+      "surface": "road",
+      "tier": "other",
+      "updated": "2026-12-25"
+    },
+    {
+      "carId": "1988-chevrolet-monte-carlo-super-sport",
+      "class": "C",
+      "evidence": [
+        {
+          "label": "T1",
+          "sourceId": "noa-miyako"
+        }
+      ],
+      "firstSeen": "2026-05-19",
+      "rank": 3,
       "rivalsPicks": 1,
       "rivalsTop10": 5,
       "role": "other",
@@ -14278,11 +14209,80 @@
       "tier": "other"
     },
     {
+      "carId": "1953-chevrolet-corvette",
+      "class": "C",
+      "evidence": [
+        {
+          "label": "T2",
+          "sourceId": "noa-miyako"
+        }
+      ],
+      "firstSeen": "2026-05-19",
+      "rank": 4,
+      "role": "other",
+      "sources": 1,
+      "surface": "road",
+      "tier": "other"
+    },
+    {
+      "carId": "1973-ford-xb-falcon-gt",
+      "class": "C",
+      "evidence": [
+        {
+          "label": "T2",
+          "sourceId": "noa-miyako"
+        }
+      ],
+      "firstSeen": "2026-05-19",
+      "rank": 5,
+      "role": "other",
+      "sources": 1,
+      "surface": "road",
+      "tier": "other"
+    },
+    {
+      "carId": "1974-honda-civic-rs",
+      "class": "C",
+      "evidence": [
+        {
+          "label": "T2",
+          "sourceId": "noa-miyako"
+        },
+        {
+          "label": "Acceleration-Allround",
+          "sourceId": "attax-johnson"
+        }
+      ],
+      "firstSeen": "2026-05-19",
+      "rank": 6,
+      "rivalsPicks": 5,
+      "role": "other",
+      "sources": 3,
+      "surface": "road",
+      "tier": "other"
+    },
+    {
+      "carId": "2000-honda-prelude-type-sh",
+      "class": "C",
+      "evidence": [
+        {
+          "label": "T2",
+          "sourceId": "noa-miyako"
+        }
+      ],
+      "firstSeen": "2026-05-19",
+      "rank": 7,
+      "role": "other",
+      "sources": 1,
+      "surface": "road",
+      "tier": "other"
+    },
+    {
       "carId": "1984-honda-city-e-ii",
       "class": "C",
       "evidence": [
         {
-          "label": "T1",
+          "label": "T2",
           "sourceId": "noa-miyako"
         },
         {
@@ -14291,7 +14291,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 3,
+      "rank": 8,
       "rivalsPicks": 1,
       "rivalsTop10": 18,
       "rivalsWins": 1,
@@ -14308,12 +14308,12 @@
       "class": "C",
       "evidence": [
         {
-          "label": "T2",
+          "label": "T3",
           "sourceId": "noa-miyako"
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 4,
+      "rank": 9,
       "role": "other",
       "sources": 1,
       "surface": "road",
@@ -14324,12 +14324,12 @@
       "class": "C",
       "evidence": [
         {
-          "label": "T2",
+          "label": "T3",
           "sourceId": "noa-miyako"
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 5,
+      "rank": 10,
       "role": "other",
       "sources": 1,
       "surface": "road",
@@ -14340,12 +14340,12 @@
       "class": "C",
       "evidence": [
         {
-          "label": "T2",
+          "label": "T3",
           "sourceId": "noa-miyako"
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 6,
+      "rank": 11,
       "role": "other",
       "sources": 1,
       "surface": "road",
@@ -14356,12 +14356,12 @@
       "class": "C",
       "evidence": [
         {
-          "label": "T2",
+          "label": "T3",
           "sourceId": "noa-miyako"
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 7,
+      "rank": 12,
       "role": "other",
       "sources": 1,
       "surface": "road",
@@ -14372,12 +14372,12 @@
       "class": "C",
       "evidence": [
         {
-          "label": "T2",
+          "label": "T3",
           "sourceId": "noa-miyako"
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 8,
+      "rank": 13,
       "role": "other",
       "sources": 1,
       "surface": "road",
@@ -14393,7 +14393,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 9,
+      "rank": 14,
       "role": "other",
       "sources": 1,
       "surface": "road",
@@ -14409,7 +14409,7 @@
         }
       ],
       "firstSeen": "2026-05-19",
-      "rank": 10,
+      "rank": 15,
       "role": "other",
       "sources": 1,
       "surface": "road",

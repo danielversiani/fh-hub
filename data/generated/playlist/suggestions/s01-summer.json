@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T18:13:24.414Z",
+  "generatedAt": "2026-12-31T18:48:17.782Z",
   "items": [
     {
       "carId": "2022-toyota-gr86",
@@ -45,7 +45,7 @@
     },
     {
       "carId": "1997-honda-civic-type-r",
-      "category": "meta",
+      "category": "off-meta",
       "confidence": 0.8,
       "eventId": "s01-summer--championship--hot-like-summer",
       "origin": "rules",
@@ -54,7 +54,7 @@
           "key": "reason.tierCredited",
           "params": {
             "source": "noa-miyako",
-            "tier": "t0.5"
+            "tier": "t1"
           }
         },
         {
@@ -64,34 +64,9 @@
           }
         }
       ],
-      "score": 0.755,
+      "score": 0.699,
       "seasonId": "s01-summer",
       "tuneId": "sc-202635324"
-    },
-    {
-      "carId": "1986-honda-civic-si",
-      "category": "meta",
-      "confidence": 0.8,
-      "eventId": "s01-summer--championship--hot-like-summer",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "t0.5"
-          }
-        },
-        {
-          "key": "reason.sources",
-          "params": {
-            "count": 2
-          }
-        }
-      ],
-      "score": 0.763,
-      "seasonId": "s01-summer",
-      "tuneId": "sc-164359616"
     },
     {
       "carId": "2001-acura-integra-type-r",
@@ -105,32 +80,13 @@
           "key": "reason.tierCredited",
           "params": {
             "source": "noa-miyako",
-            "tier": "t0.5"
-          }
-        }
-      ],
-      "score": 0.676,
-      "seasonId": "s01-summer",
-      "tuneId": "nc-22f4161e43"
-    },
-    {
-      "carId": "1974-honda-civic-rs",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s01-summer--championship--hot-like-summer",
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
             "tier": "t1"
           }
         }
       ],
-      "score": 0.476,
+      "score": 0.62,
       "seasonId": "s01-summer",
-      "tuneId": "sc-734611884"
+      "tuneId": "nc-22f4161e43"
     },
     {
       "carId": "2001-acura-integra-type-r",
@@ -144,14 +100,14 @@
           "key": "reason.tier",
           "params": {
             "source": "noa-miyako",
-            "tier": "t0.5"
+            "tier": "t1"
           }
         },
         {
           "key": "reason.purist"
         }
       ],
-      "score": 0.616,
+      "score": 0.571,
       "seasonId": "s01-summer",
       "tuneId": "nc-0eff720f71"
     },

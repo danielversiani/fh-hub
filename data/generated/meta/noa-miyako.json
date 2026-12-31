@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T16:41:41.763Z",
+  "generatedAt": "2026-12-31T18:48:17.782Z",
   "items": [
     {
       "carId": "1986-honda-civic-si",
@@ -404,21 +404,17 @@
       ]
     },
     {
-      "carId": "1965-austin-healey-3000-mkiii",
+      "carId": "1964-datsun-baby",
       "class": "C",
       "difficulty": "death",
       "drivetrain": "RWD",
       "lapRefs": [
         {
-          "time": "49.9",
+          "time": "48.3",
           "track": "Highway Circuit"
         }
       ],
-      "notes": "高速路49.9 三轮之下第一车",
-      "notesI18n": {
-        "en": "The best car short of the three-wheelers.",
-        "pt-br": "O melhor carro abaixo dos de três rodas."
-      },
+      "notes": "萨埵冲刺WR 高速路48.3 三轮之下第一车",
       "rank": 3,
       "role": "power",
       "row": 8,
@@ -428,6 +424,7 @@
       "tier": "meta",
       "tires": "stock",
       "tunerIds": [
+        "noa-miyako",
         "msr-sam"
       ]
     },
@@ -460,28 +457,6 @@
       ]
     },
     {
-      "carId": "1973-bmw-2002-turbo",
-      "class": "C",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "notes": "全段加速和操控优秀",
-      "notesI18n": {
-        "en": "Excellent acceleration across the range and excellent handling.",
-        "pt-br": "Ótima aceleração em toda a faixa e ótimo nas curvas."
-      },
-      "rank": 5,
-      "role": "allround",
-      "row": 12,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "c-road",
-      "tier": "meta",
-      "tires": "stock",
-      "tunerIds": [
-        "noa-miyako"
-      ]
-    },
-    {
       "carId": "1970-chevrolet-chevelle-super-sport-454",
       "class": "C",
       "difficulty": "medium",
@@ -491,26 +466,9 @@
         "en": "A more balanced '68 Mustang. With full aero it is balanced; with no aero it has a higher ceiling.",
         "pt-br": "Um Mustang 68 mais equilibrado. Com aero completa é equilibrado; sem aero, tem teto mais alto."
       },
-      "rank": 6,
+      "rank": 5,
       "role": "power",
-      "row": 14,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "c-road",
-      "tier": "meta",
-      "tires": "stock",
-      "tunerIds": [
-        "noa-miyako"
-      ]
-    },
-    {
-      "carId": "1964-datsun-baby",
-      "class": "C",
-      "difficulty": "death",
-      "drivetrain": "RWD",
-      "rank": 7,
-      "role": "power",
-      "row": 16,
+      "row": 12,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
@@ -530,13 +488,85 @@
         "en": "The strongest all-wheel-drive car online. With full aero it is balanced; with no aero it has a higher ceiling.",
         "pt-br": "O carro de tração 4x4 mais forte do online. Com aero completa é equilibrado; sem aero, tem teto mais alto."
       },
-      "rank": 8,
+      "rank": 6,
       "role": "power",
-      "row": 18,
+      "row": 14,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
       "tier": "meta",
+      "tires": "stock",
+      "tunerIds": [
+        "noa-miyako"
+      ]
+    },
+    {
+      "carId": "2021-sierra-cars-700r",
+      "class": "C",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "notes": "峠道世界纪录",
+      "notesI18n": {
+        "en": "Touge world record.",
+        "pt-br": "Recorde mundial no touge."
+      },
+      "rank": 7,
+      "role": "handling",
+      "row": 16,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "c-road",
+      "tier": "meta",
+      "tires": "stock",
+      "tunerIds": [
+        "ahrigatoux"
+      ]
+    },
+    {
+      "carId": "1965-austin-healey-3000-mkiii",
+      "class": "C",
+      "difficulty": "death",
+      "drivetrain": "RWD",
+      "lapRefs": [
+        {
+          "time": "49.9",
+          "track": "Highway Circuit"
+        }
+      ],
+      "notes": "高速路49.9",
+      "notesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "rank": 8,
+      "role": "power",
+      "row": 19,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "c-road",
+      "tier": "t0.5",
+      "tires": "stock",
+      "tunerIds": [
+        "msr-sam"
+      ]
+    },
+    {
+      "carId": "1973-bmw-2002-turbo",
+      "class": "C",
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "notes": "全段加速和操控优秀",
+      "notesI18n": {
+        "en": "Excellent acceleration across the range and excellent handling.",
+        "pt-br": "Ótima aceleração em toda a faixa e ótimo nas curvas."
+      },
+      "rank": 9,
+      "role": "allround",
+      "row": 21,
+      "sourceId": "noa-miyako",
+      "surface": "road",
+      "tab": "c-road",
+      "tier": "t0.5",
       "tires": "stock",
       "tunerIds": [
         "noa-miyako"
@@ -562,38 +592,16 @@
         "en": "Clean lap at Festival Sprint.",
         "pt-br": "Volta limpa no Festival Sprint."
       },
-      "rank": 9,
+      "rank": 10,
       "role": "power",
-      "row": 20,
+      "row": 23,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "meta",
+      "tier": "t0.5",
       "tires": "stock",
       "tunerIds": [
         "msr-sam"
-      ]
-    },
-    {
-      "carId": "2021-sierra-cars-700r",
-      "class": "C",
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "notes": "峠道世界纪录",
-      "notesI18n": {
-        "en": "Touge world record.",
-        "pt-br": "Recorde mundial no touge."
-      },
-      "rank": 12,
-      "role": "handling",
-      "row": 26,
-      "sourceId": "noa-miyako",
-      "surface": "road",
-      "tab": "c-road",
-      "tier": "meta",
-      "tires": "stock",
-      "tunerIds": [
-        "ahrigatoux"
       ]
     },
     {
@@ -608,11 +616,11 @@
       },
       "rank": 13,
       "role": "allround",
-      "row": 29,
+      "row": 30,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t0.5",
+      "tier": "t1",
       "tires": "stock",
       "tunerIds": [
         "noa-miyako",
@@ -637,11 +645,11 @@
       },
       "rank": 14,
       "role": "power",
-      "row": 31,
+      "row": 32,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t0.5",
+      "tier": "t1",
       "tires": "stock",
       "tunerIds": [
         "msr-sam",
@@ -666,11 +674,11 @@
       },
       "rank": 15,
       "role": "power",
-      "row": 33,
+      "row": 34,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t0.5",
+      "tier": "t1",
       "tires": "stock",
       "tunerIds": [
         "lphanhan"
@@ -694,11 +702,11 @@
       },
       "rank": 16,
       "role": "power",
-      "row": 35,
+      "row": 36,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t0.5",
+      "tier": "t1",
       "tires": "stock",
       "tunerIds": [
         "lphanhan"
@@ -722,11 +730,11 @@
       },
       "rank": 17,
       "role": "power",
-      "row": 37,
+      "row": 38,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t0.5",
+      "tier": "t1",
       "tires": "stock",
       "tunerIds": [
         "noa-miyako"
@@ -754,11 +762,11 @@
       },
       "rank": 18,
       "role": "power",
-      "row": 39,
+      "row": 40,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t0.5",
+      "tier": "t1",
       "tires": "stock",
       "tunerIds": [
         "msr-sam"
@@ -776,11 +784,11 @@
       },
       "rank": 19,
       "role": "allround",
-      "row": 41,
+      "row": 42,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t0.5",
+      "tier": "t1",
       "tires": "stock",
       "tunerIds": [
         "fuzzytexas81292"
@@ -804,11 +812,11 @@
       },
       "rank": 20,
       "role": "allround",
-      "row": 43,
+      "row": 44,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t0.5",
+      "tier": "t1",
       "tires": "stock",
       "tunerIds": [
         "msr-sola"
@@ -826,11 +834,11 @@
       },
       "rank": 21,
       "role": "allround",
-      "row": 45,
+      "row": 46,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t0.5",
+      "tier": "t1",
       "tires": "stock",
       "tunerIds": [
         "noa-miyako"
@@ -848,11 +856,11 @@
       },
       "rank": 22,
       "role": "allround",
-      "row": 47,
+      "row": 48,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t0.5",
+      "tier": "t1",
       "tires": "stock",
       "tunerIds": [
         "noa-miyako"
@@ -876,11 +884,11 @@
       },
       "rank": 23,
       "role": "power",
-      "row": 49,
+      "row": 50,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t0.5",
+      "tier": "t1",
       "tires": "stock",
       "tunerIds": [
         "noa-miyako"
@@ -904,11 +912,11 @@
       },
       "rank": 24,
       "role": "power",
-      "row": 51,
+      "row": 52,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t0.5",
+      "tier": "t1",
       "tires": "stock",
       "tunerIds": [
         "msr-sam"
@@ -932,11 +940,11 @@
       },
       "rank": 25,
       "role": "power",
-      "row": 53,
+      "row": 54,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t0.5",
+      "tier": "t1",
       "tires": "stock",
       "tunerIds": [
         "noa-miyako"
@@ -954,11 +962,11 @@
       },
       "rank": 26,
       "role": "allround",
-      "row": 55,
+      "row": 56,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t0.5",
+      "tier": "t1",
       "tires": "stock",
       "tunerIds": [
         "noa-miyako"
@@ -971,11 +979,11 @@
       "drivetrain": "FWD",
       "rank": 27,
       "role": "power",
-      "row": 57,
+      "row": 58,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t0.5",
+      "tier": "t1",
       "tires": "stock",
       "tunerIds": [
         "noa-miyako"
@@ -1003,11 +1011,11 @@
       },
       "rank": 28,
       "role": "power",
-      "row": 59,
+      "row": 60,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t0.5",
+      "tier": "t1",
       "tires": "stock",
       "tunerIds": [
         "noa-miyako"
@@ -1025,11 +1033,11 @@
       },
       "rank": 29,
       "role": "power",
-      "row": 61,
+      "row": 62,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t0.5",
+      "tier": "t1",
       "tires": "street",
       "tunerIds": [
         "noa-miyako"
@@ -1042,11 +1050,11 @@
       "drivetrain": "AWD",
       "rank": 30,
       "role": "allround",
-      "row": 63,
+      "row": 64,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t0.5",
+      "tier": "t1",
       "tires": "stock",
       "tunerIds": [
         "noa-miyako"
@@ -1064,11 +1072,11 @@
       },
       "rank": 31,
       "role": "power",
-      "row": 66,
+      "row": 67,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t1",
+      "tier": "t2",
       "tires": "stock",
       "tunerIds": [
         "noa-miyako"
@@ -1086,11 +1094,11 @@
       },
       "rank": 32,
       "role": "allround",
-      "row": 68,
+      "row": 69,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t1",
+      "tier": "t2",
       "tires": "stock",
       "tunerIds": [
         "noa-miyako"
@@ -1103,11 +1111,11 @@
       "drivetrain": "AWD",
       "rank": 33,
       "role": "allround",
-      "row": 70,
+      "row": 71,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t1",
+      "tier": "t2",
       "tires": "stock",
       "tunerIds": [
         "noa-miyako"
@@ -1131,11 +1139,11 @@
       },
       "rank": 34,
       "role": "power",
-      "row": 72,
+      "row": 73,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t1",
+      "tier": "t2",
       "tires": "stock",
       "tunerIds": [
         "noa-miyako"
@@ -1159,11 +1167,11 @@
       },
       "rank": 35,
       "role": "power",
-      "row": 74,
+      "row": 75,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t1",
+      "tier": "t2",
       "tires": "stock",
       "tunerIds": [
         "noa-miyako"
@@ -1187,11 +1195,11 @@
       },
       "rank": 36,
       "role": "power",
-      "row": 76,
+      "row": 77,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t1",
+      "tier": "t2",
       "tires": "stock",
       "tunerIds": [
         "noa-miyako"
@@ -1204,11 +1212,11 @@
       "drivetrain": "FWD",
       "rank": 37,
       "role": "power",
-      "row": 79,
+      "row": 80,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t2",
+      "tier": "t3",
       "tires": "stock",
       "tunerIds": [
         "noa-miyako"
@@ -1221,11 +1229,11 @@
       "drivetrain": "FWD",
       "rank": 38,
       "role": "power",
-      "row": 81,
+      "row": 82,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t2",
+      "tier": "t3",
       "tires": "stock",
       "tunerIds": [
         "noa-miyako"
@@ -1238,11 +1246,11 @@
       "drivetrain": "RWD",
       "rank": 39,
       "role": "power",
-      "row": 83,
+      "row": 84,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t2",
+      "tier": "t3",
       "tires": "stock",
       "tunerIds": [
         "noa-miyako"
@@ -1255,11 +1263,11 @@
       "drivetrain": "AWD",
       "rank": 40,
       "role": "allround",
-      "row": 85,
+      "row": 86,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t2",
+      "tier": "t3",
       "tires": "vintage",
       "tunerIds": [
         "noa-miyako"
@@ -1283,11 +1291,11 @@
       },
       "rank": 41,
       "role": "power",
-      "row": 87,
+      "row": 88,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t2",
+      "tier": "t3",
       "tires": "stock",
       "tunerIds": [
         "noa-miyako"
@@ -1300,11 +1308,11 @@
       "drivetrain": "AWD",
       "rank": 42,
       "role": "allround",
-      "row": 89,
+      "row": 90,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t2",
+      "tier": "t3",
       "tires": "stock",
       "tunerIds": [
         "noa-miyako"
@@ -1317,11 +1325,11 @@
       "drivetrain": "AWD",
       "rank": 43,
       "role": "allround",
-      "row": 91,
+      "row": 92,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t2",
+      "tier": "t3",
       "tires": "stock",
       "tunerIds": [
         "noa-miyako"
@@ -1345,11 +1353,11 @@
       },
       "rank": 44,
       "role": "handling",
-      "row": 93,
+      "row": 94,
       "sourceId": "noa-miyako",
       "surface": "road",
       "tab": "c-road",
-      "tier": "t2",
+      "tier": "t3",
       "tires": "rally",
       "tunerIds": [
         "msr-sola"

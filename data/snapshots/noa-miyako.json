@@ -33696,21 +33696,21 @@
       },
       {
         "car": {
-          "make": "Austin-Healey",
-          "text": "1965 Austin-Healey 3000 MKIII"
+          "make": "Datsun",
+          "text": "1964 Datsun Baby"
         },
         "carClass": "C",
         "difficulty": "非常困难",
         "drivetrain": "RWD",
-        "notes": "高速路49.9 三轮之下第一车",
+        "notes": "萨埵冲刺WR 高速路48.3 三轮之下第一车",
         "rank": 3,
         "raw": {
-          "制造商": "Austin-Healey 奥斯汀-希利",
-          "备注": "高速路49.9 三轮之下第一车",
+          "制造商": "Datsun 达特桑",
+          "备注": "萨埵冲刺WR 高速路48.3 三轮之下第一车",
           "定位": "动力",
           "竞争力": "Meta",
-          "调校师": "MSR Sam",
-          "车辆型号": "1965 Austin-Healey 3000 MKIII",
+          "调校师": "Noa Miyako",
+          "车辆型号": "1964 Datsun Baby",
           "轮胎": "原厂胎",
           "难度": "非常困难",
           "驱动": "RWD"
@@ -33722,6 +33722,7 @@
         "tier": "Meta",
         "tires": "原厂胎",
         "tuners": [
+          "Noa Miyako",
           "MSR Sam"
         ]
       },
@@ -33758,37 +33759,6 @@
       },
       {
         "car": {
-          "make": "BMW",
-          "text": "1973 BMW 2002 Turbo"
-        },
-        "carClass": "C",
-        "difficulty": "简单",
-        "drivetrain": "AWD",
-        "notes": "全段加速和操控优秀",
-        "rank": 5,
-        "raw": {
-          "制造商": "BMW 宝马",
-          "备注": "全段加速和操控优秀",
-          "定位": "全能",
-          "竞争力": "Meta",
-          "调校师": "Noa Miyako",
-          "车辆型号": "1973 BMW 2002 Turbo",
-          "轮胎": "原厂胎",
-          "难度": "简单",
-          "驱动": "AWD"
-        },
-        "role": "全能",
-        "row": 12,
-        "surface": "road",
-        "tab": "c-road",
-        "tier": "Meta",
-        "tires": "原厂胎",
-        "tuners": [
-          "Noa Miyako"
-        ]
-      },
-      {
-        "car": {
           "make": "Chevrolet",
           "text": "1970 Chevrolet Chevelle Super Sport 454"
         },
@@ -33796,7 +33766,7 @@
         "difficulty": "中等",
         "drivetrain": "AWD",
         "notes": "更均衡的68野马 全空均衡 无空上限更高",
-        "rank": 6,
+        "rank": 5,
         "raw": {
           "制造商": "Chevrolet 雪佛兰",
           "备注": "更均衡的68野马 全空均衡 无空上限更高",
@@ -33809,37 +33779,7 @@
           "驱动": "AWD"
         },
         "role": "动力",
-        "row": 14,
-        "surface": "road",
-        "tab": "c-road",
-        "tier": "Meta",
-        "tires": "原厂胎",
-        "tuners": [
-          "Noa Miyako"
-        ]
-      },
-      {
-        "car": {
-          "make": "Datsun",
-          "text": "1964 Datsun Baby"
-        },
-        "carClass": "C",
-        "difficulty": "非常困难",
-        "drivetrain": "RWD",
-        "rank": 7,
-        "raw": {
-          "制造商": "Datsun 达特桑",
-          "备注": "",
-          "定位": "动力",
-          "竞争力": "Meta",
-          "调校师": "Noa Miyako",
-          "车辆型号": "1964 Datsun Baby",
-          "轮胎": "原厂胎",
-          "难度": "非常困难",
-          "驱动": "RWD"
-        },
-        "role": "动力",
-        "row": 16,
+        "row": 12,
         "surface": "road",
         "tab": "c-road",
         "tier": "Meta",
@@ -33857,7 +33797,7 @@
         "difficulty": "中等",
         "drivetrain": "AWD",
         "notes": "线上四驱最强车 全空均衡 无空上限更高",
-        "rank": 8,
+        "rank": 6,
         "raw": {
           "制造商": "Ford 福特",
           "备注": "线上四驱最强车 全空均衡 无空上限更高",
@@ -33870,10 +33810,103 @@
           "驱动": "AWD"
         },
         "role": "动力",
-        "row": 18,
+        "row": 14,
         "surface": "road",
         "tab": "c-road",
         "tier": "Meta",
+        "tires": "原厂胎",
+        "tuners": [
+          "Noa Miyako"
+        ]
+      },
+      {
+        "car": {
+          "make": "SIERRA",
+          "text": "2021 SIERRA Cars 700R"
+        },
+        "carClass": "C",
+        "difficulty": "简单",
+        "drivetrain": "AWD",
+        "notes": "峠道世界纪录",
+        "rank": 7,
+        "raw": {
+          "制造商": "SIERRA",
+          "备注": "峠道世界纪录",
+          "定位": "操控",
+          "竞争力": "Meta",
+          "调校师": "AhriGaTouX",
+          "车辆型号": "2021 SIERRA Cars 700R",
+          "轮胎": "原厂胎",
+          "难度": "简单",
+          "驱动": "AWD"
+        },
+        "role": "操控",
+        "row": 16,
+        "surface": "road",
+        "tab": "c-road",
+        "tier": "Meta",
+        "tires": "原厂胎",
+        "tuners": [
+          "AhriGaTouX"
+        ]
+      },
+      {
+        "car": {
+          "make": "Austin-Healey",
+          "text": "1965 Austin-Healey 3000 MKIII"
+        },
+        "carClass": "C",
+        "difficulty": "非常困难",
+        "drivetrain": "RWD",
+        "notes": "高速路49.9",
+        "rank": 8,
+        "raw": {
+          "制造商": "Austin-Healey 奥斯汀-希利",
+          "备注": "高速路49.9",
+          "定位": "动力",
+          "竞争力": "T0.5",
+          "调校师": "MSR Sam",
+          "车辆型号": "1965 Austin-Healey 3000 MKIII",
+          "轮胎": "原厂胎",
+          "难度": "非常困难",
+          "驱动": "RWD"
+        },
+        "role": "动力",
+        "row": 19,
+        "surface": "road",
+        "tab": "c-road",
+        "tier": "T0.5",
+        "tires": "原厂胎",
+        "tuners": [
+          "MSR Sam"
+        ]
+      },
+      {
+        "car": {
+          "make": "BMW",
+          "text": "1973 BMW 2002 Turbo"
+        },
+        "carClass": "C",
+        "difficulty": "简单",
+        "drivetrain": "AWD",
+        "notes": "全段加速和操控优秀",
+        "rank": 9,
+        "raw": {
+          "制造商": "BMW 宝马",
+          "备注": "全段加速和操控优秀",
+          "定位": "全能",
+          "竞争力": "T0.5",
+          "调校师": "Noa Miyako",
+          "车辆型号": "1973 BMW 2002 Turbo",
+          "轮胎": "原厂胎",
+          "难度": "简单",
+          "驱动": "AWD"
+        },
+        "role": "全能",
+        "row": 21,
+        "surface": "road",
+        "tab": "c-road",
+        "tier": "T0.5",
         "tires": "原厂胎",
         "tuners": [
           "Noa Miyako"
@@ -33888,12 +33921,12 @@
         "difficulty": "非常困难",
         "drivetrain": "RWD",
         "notes": "高速路51.4 嘉年华38.5干净圈",
-        "rank": 9,
+        "rank": 10,
         "raw": {
           "制造商": "Holden 霍顿",
           "备注": "高速路51.4 嘉年华38.5干净圈",
           "定位": "动力",
-          "竞争力": "Meta",
+          "竞争力": "T0.5",
           "调校师": "MSR Sam",
           "车辆型号": "1977 Holden Torana A9X",
           "轮胎": "原厂胎",
@@ -33901,10 +33934,10 @@
           "驱动": "RWD"
         },
         "role": "动力",
-        "row": 20,
+        "row": 23,
         "surface": "road",
         "tab": "c-road",
-        "tier": "Meta",
+        "tier": "T0.5",
         "tires": "原厂胎",
         "tuners": [
           "MSR Sam"
@@ -33919,12 +33952,12 @@
         "difficulty": "非常困难",
         "drivetrain": "RWD",
         "notes": "高速路51.4/51.8干净 操控很好 弯速快",
-        "rank": 10,
+        "rank": 11,
         "raw": {
           "制造商": "Pontiac 庞蒂亚克",
           "备注": "高速路51.4/51.8干净 操控很好 弯速快",
           "定位": "动力",
-          "竞争力": "Meta",
+          "竞争力": "T0.5",
           "调校师": "lphanhan",
           "车辆型号": "1987 Pontiac Firebrid Trans Am GTA",
           "轮胎": "原厂胎",
@@ -33932,10 +33965,10 @@
           "驱动": "RWD"
         },
         "role": "动力",
-        "row": 22,
+        "row": 25,
         "surface": "road",
         "tab": "c-road",
-        "tier": "Meta",
+        "tier": "T0.5",
         "tires": "原厂胎",
         "tuners": [
           "lphanhan"
@@ -33950,12 +33983,12 @@
         "difficulty": "非常困难",
         "drivetrain": "RWD",
         "notes": "高速路51.6 相对好控 加速非常快",
-        "rank": 11,
+        "rank": 12,
         "raw": {
           "制造商": "Pontiac 庞蒂亚克",
           "备注": "高速路51.6 相对好控 加速非常快",
           "定位": "动力",
-          "竞争力": "Meta",
+          "竞争力": "T0.5",
           "调校师": "lphanhan",
           "车辆型号": "1977 Pontiac Firebrid Trans Am",
           "轮胎": "原厂胎",
@@ -33963,44 +33996,13 @@
           "驱动": "RWD"
         },
         "role": "动力",
-        "row": 24,
+        "row": 27,
         "surface": "road",
         "tab": "c-road",
-        "tier": "Meta",
+        "tier": "T0.5",
         "tires": "原厂胎",
         "tuners": [
           "lphanhan"
-        ]
-      },
-      {
-        "car": {
-          "make": "SIERRA",
-          "text": "2021 SIERRA Cars 700R"
-        },
-        "carClass": "C",
-        "difficulty": "简单",
-        "drivetrain": "AWD",
-        "notes": "峠道世界纪录",
-        "rank": 12,
-        "raw": {
-          "制造商": "SIERRA",
-          "备注": "峠道世界纪录",
-          "定位": "操控",
-          "竞争力": "Meta",
-          "调校师": "AhriGaTouX",
-          "车辆型号": "2021 SIERRA Cars 700R",
-          "轮胎": "原厂胎",
-          "难度": "简单",
-          "驱动": "AWD"
-        },
-        "role": "操控",
-        "row": 26,
-        "surface": "road",
-        "tab": "c-road",
-        "tier": "Meta",
-        "tires": "原厂胎",
-        "tuners": [
-          "AhriGaTouX"
         ]
       },
       {
@@ -34017,7 +34019,7 @@
           "制造商": "Acura 讴歌",
           "备注": "Miyako的偏动力，Sola的偏操控",
           "定位": "全能",
-          "竞争力": "T0.5",
+          "竞争力": "T1",
           "调校师": "Noa Miyako",
           "车辆型号": "2001 Acura Integra Type R",
           "轮胎": "原厂胎",
@@ -34025,10 +34027,10 @@
           "驱动": "FWD"
         },
         "role": "全能",
-        "row": 29,
+        "row": 30,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T0.5",
+        "tier": "T1",
         "tires": "原厂胎",
         "tuners": [
           "Noa Miyako",
@@ -34049,7 +34051,7 @@
           "制造商": "Chevrolet 雪佛兰",
           "备注": "高速路52.6 加速优势",
           "定位": "动力",
-          "竞争力": "T0.5",
+          "竞争力": "T1",
           "调校师": "MSR Sam",
           "车辆型号": "1988 Chevrolet Monte Carlo Super Sport",
           "轮胎": "原厂胎",
@@ -34057,10 +34059,10 @@
           "驱动": "RWD"
         },
         "role": "动力",
-        "row": 31,
+        "row": 32,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T0.5",
+        "tier": "T1",
         "tires": "原厂胎",
         "tuners": [
           "MSR Sam",
@@ -34081,7 +34083,7 @@
           "制造商": "Chevrolet 雪佛兰",
           "备注": "高速路52.8(53.0干净) 加速非常快 相对好控油",
           "定位": "动力",
-          "竞争力": "T0.5",
+          "竞争力": "T1",
           "调校师": "lphanhan",
           "车辆型号": "1970 Chevrolet EI Camino Super Sport 454",
           "轮胎": "原厂胎",
@@ -34089,10 +34091,10 @@
           "驱动": "RWD"
         },
         "role": "动力",
-        "row": 33,
+        "row": 34,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T0.5",
+        "tier": "T1",
         "tires": "原厂胎",
         "tuners": [
           "lphanhan"
@@ -34112,7 +34114,7 @@
           "制造商": "Chevrolet 雪佛兰",
           "备注": "高速路 52.9 加速很快 高速弯偏推",
           "定位": "动力",
-          "竞争力": "T0.5",
+          "竞争力": "T1",
           "调校师": "lphanhan",
           "车辆型号": "1969 Chevrolet Nova Super Sport 396",
           "轮胎": "原厂胎",
@@ -34120,10 +34122,10 @@
           "驱动": "RWD"
         },
         "role": "动力",
-        "row": 35,
+        "row": 36,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T0.5",
+        "tier": "T1",
         "tires": "原厂胎",
         "tuners": [
           "lphanhan"
@@ -34143,7 +34145,7 @@
           "制造商": "Chevrolet 雪佛兰",
           "备注": "高速路54.0 稳定好开",
           "定位": "动力",
-          "竞争力": "T0.5",
+          "竞争力": "T1",
           "调校师": "Noa Miyako",
           "车辆型号": "1957 Chevrolet Bel Air",
           "轮胎": "原厂胎",
@@ -34151,10 +34153,10 @@
           "驱动": "RWD"
         },
         "role": "动力",
-        "row": 37,
+        "row": 38,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T0.5",
+        "tier": "T1",
         "tires": "原厂胎",
         "tuners": [
           "Noa Miyako"
@@ -34174,7 +34176,7 @@
           "制造商": "Ford 福特",
           "备注": "高速路53.8 嘉年华冲刺38.7",
           "定位": "动力",
-          "竞争力": "T0.5",
+          "竞争力": "T1",
           "调校师": "MSR Sam",
           "车辆型号": "1965 Ford Mustang GT Coupe",
           "轮胎": "原厂胎",
@@ -34182,10 +34184,10 @@
           "驱动": "RWD"
         },
         "role": "动力",
-        "row": 39,
+        "row": 40,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T0.5",
+        "tier": "T1",
         "tires": "原厂胎",
         "tuners": [
           "MSR Sam"
@@ -34205,7 +34207,7 @@
           "制造商": "Ford 福特",
           "备注": "起步加速非常快 推荐线上使用",
           "定位": "全能",
-          "竞争力": "T0.5",
+          "竞争力": "T1",
           "调校师": "FuzzyTexas81292",
           "车辆型号": "2020 Super Duty F-450 DRW PLATINUM",
           "轮胎": "原厂胎",
@@ -34213,10 +34215,10 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 41,
+        "row": 42,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T0.5",
+        "tier": "T1",
         "tires": "原厂胎",
         "tuners": [
           "FuzzyTexas81292"
@@ -34236,7 +34238,7 @@
           "制造商": "Honda 本田",
           "备注": "白川1:11.8 简单好开，均衡偏操控",
           "定位": "全能",
-          "竞争力": "T0.5",
+          "竞争力": "T1",
           "调校师": "MSR Sola",
           "车辆型号": "1997 Honda Civic Type R",
           "轮胎": "原厂胎",
@@ -34244,10 +34246,10 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 43,
+        "row": 44,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T0.5",
+        "tier": "T1",
         "tires": "原厂胎",
         "tuners": [
           "MSR Sola"
@@ -34267,7 +34269,7 @@
           "制造商": "Honda 本田",
           "备注": "非常均衡 全段加速和操控优秀",
           "定位": "全能",
-          "竞争力": "T0.5",
+          "竞争力": "T1",
           "调校师": "Noa Miyako",
           "车辆型号": "1991 Honda Beat",
           "轮胎": "原厂胎",
@@ -34275,10 +34277,10 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 45,
+        "row": 46,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T0.5",
+        "tier": "T1",
         "tires": "原厂胎",
         "tuners": [
           "Noa Miyako"
@@ -34298,7 +34300,7 @@
           "制造商": "Honda 本田",
           "备注": "前中段加速很快 推荐线上驾驶",
           "定位": "全能",
-          "竞争力": "T0.5",
+          "竞争力": "T1",
           "调校师": "Noa Miyako",
           "车辆型号": "1986 Honda Civic Si",
           "轮胎": "原厂胎",
@@ -34306,10 +34308,10 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 47,
+        "row": 48,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T0.5",
+        "tier": "T1",
         "tires": "原厂胎",
         "tuners": [
           "Noa Miyako"
@@ -34329,7 +34331,7 @@
           "制造商": "Holden 霍顿",
           "备注": "白川1:11.1",
           "定位": "动力",
-          "竞争力": "T0.5",
+          "竞争力": "T1",
           "调校师": "Noa Miyako",
           "车辆型号": "1968 Holden Monaro GTS 327",
           "轮胎": "原厂胎",
@@ -34337,10 +34339,10 @@
           "驱动": "RWD"
         },
         "role": "动力",
-        "row": 49,
+        "row": 50,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T0.5",
+        "tier": "T1",
         "tires": "原厂胎",
         "tuners": [
           "Noa Miyako"
@@ -34360,7 +34362,7 @@
           "制造商": "Mazda 马自达",
           "备注": "高速路52.6 高速弯和中后段加速优势",
           "定位": "动力",
-          "竞争力": "T0.5",
+          "竞争力": "T1",
           "调校师": "MSR Sam",
           "车辆型号": "1994 Mazda MX-5 Miata",
           "轮胎": "原厂胎",
@@ -34368,10 +34370,10 @@
           "驱动": "RWD"
         },
         "role": "动力",
-        "row": 51,
+        "row": 52,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T0.5",
+        "tier": "T1",
         "tires": "原厂胎",
         "tuners": [
           "MSR Sam"
@@ -34391,7 +34393,7 @@
           "制造商": "Mazda 马自达",
           "备注": "高速路53.2 弯速比肌肉车快很多",
           "定位": "动力",
-          "竞争力": "T0.5",
+          "竞争力": "T1",
           "调校师": "Noa Miyako",
           "车辆型号": "1973 Mazda RX-3",
           "轮胎": "原厂胎",
@@ -34399,10 +34401,10 @@
           "驱动": "RWD"
         },
         "role": "动力",
-        "row": 53,
+        "row": 54,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T0.5",
+        "tier": "T1",
         "tires": "原厂胎",
         "tuners": [
           "Noa Miyako"
@@ -34422,7 +34424,7 @@
           "制造商": "Mercedes-Benz 梅赛德斯-奔驰",
           "备注": "起步加速非常快 推荐线上使用",
           "定位": "全能",
-          "竞争力": "T0.5",
+          "竞争力": "T1",
           "调校师": "Noa Miyako",
           "车辆型号": "2018 Mercedes-Benz X-Class",
           "轮胎": "原厂胎",
@@ -34430,10 +34432,10 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 55,
+        "row": 56,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T0.5",
+        "tier": "T1",
         "tires": "原厂胎",
         "tuners": [
           "Noa Miyako"
@@ -34452,7 +34454,7 @@
           "制造商": "Nissan 日产",
           "备注": "",
           "定位": "动力",
-          "竞争力": "T0.5",
+          "竞争力": "T1",
           "调校师": "Noa Miyako",
           "车辆型号": "1991 Nissan Figaro",
           "轮胎": "原厂胎",
@@ -34460,10 +34462,10 @@
           "驱动": "FWD"
         },
         "role": "动力",
-        "row": 57,
+        "row": 58,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T0.5",
+        "tier": "T1",
         "tires": "原厂胎",
         "tuners": [
           "Noa Miyako"
@@ -34483,7 +34485,7 @@
           "制造商": "Plymouth 普利茅斯",
           "备注": "高速路53.9 嘉年华冲刺38.8",
           "定位": "动力",
-          "竞争力": "T0.5",
+          "竞争力": "T1",
           "调校师": "Noa Miyako",
           "车辆型号": "1958 Plymouth Fury",
           "轮胎": "原厂胎",
@@ -34491,10 +34493,10 @@
           "驱动": "RWD"
         },
         "role": "动力",
-        "row": 59,
+        "row": 60,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T0.5",
+        "tier": "T1",
         "tires": "原厂胎",
         "tuners": [
           "Noa Miyako"
@@ -34514,7 +34516,7 @@
           "制造商": "Reliant",
           "备注": "中高速弯转向掉速比越野胎版本少 其他方面则不如越野胎版本",
           "定位": "动力",
-          "竞争力": "T0.5",
+          "竞争力": "T1",
           "调校师": "Noa Miyako",
           "车辆型号": "1972 Reliant Supervan III",
           "轮胎": "街车胎",
@@ -34522,10 +34524,10 @@
           "驱动": "RWD"
         },
         "role": "动力",
-        "row": 61,
+        "row": 62,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T0.5",
+        "tier": "T1",
         "tires": "街车胎",
         "tuners": [
           "Noa Miyako"
@@ -34544,7 +34546,7 @@
           "制造商": "Vauxhall 沃克斯豪尔",
           "备注": "",
           "定位": "全能",
-          "竞争力": "T0.5",
+          "竞争力": "T1",
           "调校师": "Noa Miyako",
           "车辆型号": "2006 Vauxhall Astra VXR",
           "轮胎": "原厂胎",
@@ -34552,10 +34554,10 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 63,
+        "row": 64,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T0.5",
+        "tier": "T1",
         "tires": "原厂胎",
         "tuners": [
           "Noa Miyako"
@@ -34575,7 +34577,7 @@
           "制造商": "Honda 本田",
           "备注": "大马力前驱",
           "定位": "动力",
-          "竞争力": "T1",
+          "竞争力": "T2",
           "调校师": "Noa Miyako",
           "车辆型号": "1984 Honda City E II",
           "轮胎": "原厂胎",
@@ -34583,10 +34585,10 @@
           "驱动": "FWD"
         },
         "role": "动力",
-        "row": 66,
+        "row": 67,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T1",
+        "tier": "T2",
         "tires": "原厂胎",
         "tuners": [
           "Noa Miyako"
@@ -34606,7 +34608,7 @@
           "制造商": "Honda 本田",
           "备注": "前中段加速很快 后段和极速劣势",
           "定位": "全能",
-          "竞争力": "T1",
+          "竞争力": "T2",
           "调校师": "Noa Miyako",
           "车辆型号": "1984 Honda City E II",
           "轮胎": "原厂胎",
@@ -34614,10 +34616,10 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 68,
+        "row": 69,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T1",
+        "tier": "T2",
         "tires": "原厂胎",
         "tuners": [
           "Noa Miyako"
@@ -34636,7 +34638,7 @@
           "制造商": "Honda 本田",
           "备注": "",
           "定位": "全能",
-          "竞争力": "T1",
+          "竞争力": "T2",
           "调校师": "Noa Miyako",
           "车辆型号": "2000 Honda Prelude Type SH",
           "轮胎": "原厂胎",
@@ -34644,10 +34646,10 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 70,
+        "row": 71,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T1",
+        "tier": "T2",
         "tires": "原厂胎",
         "tuners": [
           "Noa Miyako"
@@ -34667,7 +34669,7 @@
           "制造商": "Honda 本田",
           "备注": "大马力前驱 高速路54.5",
           "定位": "动力",
-          "竞争力": "T1",
+          "竞争力": "T2",
           "调校师": "Noa Miyako",
           "车辆型号": "1974 Honda Civic RS",
           "轮胎": "原厂胎",
@@ -34675,10 +34677,10 @@
           "驱动": "FWD"
         },
         "role": "动力",
-        "row": 72,
+        "row": 73,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T1",
+        "tier": "T2",
         "tires": "原厂胎",
         "tuners": [
           "Noa Miyako"
@@ -34698,7 +34700,7 @@
           "制造商": "Chevrolet 雪佛兰",
           "备注": "高速路54.8",
           "定位": "动力",
-          "竞争力": "T1",
+          "竞争力": "T2",
           "调校师": "Noa Miyako",
           "车辆型号": "1953 Chevrolet Corvette",
           "轮胎": "原厂胎",
@@ -34706,10 +34708,10 @@
           "驱动": "RWD"
         },
         "role": "动力",
-        "row": 74,
+        "row": 75,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T1",
+        "tier": "T2",
         "tires": "原厂胎",
         "tuners": [
           "Noa Miyako"
@@ -34729,7 +34731,7 @@
           "制造商": "Ford 福特",
           "备注": "高速路54.5",
           "定位": "动力",
-          "竞争力": "T1",
+          "竞争力": "T2",
           "调校师": "Noa Miyako",
           "车辆型号": "1973 Ford XB Falcon GT",
           "轮胎": "原厂胎",
@@ -34737,10 +34739,10 @@
           "驱动": "RWD"
         },
         "role": "动力",
-        "row": 76,
+        "row": 77,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T1",
+        "tier": "T2",
         "tires": "原厂胎",
         "tuners": [
           "Noa Miyako"
@@ -34759,7 +34761,7 @@
           "制造商": "Honda 本田",
           "备注": "",
           "定位": "动力",
-          "竞争力": "T2",
+          "竞争力": "T3",
           "调校师": "Noa Miyako",
           "车辆型号": "1970 Honda N600",
           "轮胎": "原厂胎",
@@ -34767,10 +34769,10 @@
           "驱动": "FWD"
         },
         "role": "动力",
-        "row": 79,
+        "row": 80,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T2",
+        "tier": "T3",
         "tires": "原厂胎",
         "tuners": [
           "Noa Miyako"
@@ -34789,7 +34791,7 @@
           "制造商": "Nissan 日产",
           "备注": "",
           "定位": "动力",
-          "竞争力": "T2",
+          "竞争力": "T3",
           "调校师": "Noa Miyako",
           "车辆型号": "1989 Nissan S-Cargo",
           "轮胎": "原厂胎",
@@ -34797,10 +34799,10 @@
           "驱动": "FWD"
         },
         "role": "动力",
-        "row": 81,
+        "row": 82,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T2",
+        "tier": "T3",
         "tires": "原厂胎",
         "tuners": [
           "Noa Miyako"
@@ -34819,7 +34821,7 @@
           "制造商": "Nissan 日产",
           "备注": "",
           "定位": "动力",
-          "竞争力": "T2",
+          "竞争力": "T3",
           "调校师": "Noa Miyako",
           "车辆型号": "1989 Nissan S-Cargo",
           "轮胎": "原厂胎",
@@ -34827,10 +34829,10 @@
           "驱动": "RWD"
         },
         "role": "动力",
-        "row": 83,
+        "row": 84,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T2",
+        "tier": "T3",
         "tires": "原厂胎",
         "tuners": [
           "Noa Miyako"
@@ -34849,7 +34851,7 @@
           "制造商": "Volkswagen 大众",
           "备注": "",
           "定位": "全能",
-          "竞争力": "T2",
+          "竞争力": "T3",
           "调校师": "Noa Miyako",
           "车辆型号": "1963 Volkswagen Type 2 De Luxe",
           "轮胎": "复古白胎",
@@ -34857,10 +34859,10 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 85,
+        "row": 86,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T2",
+        "tier": "T3",
         "tires": "复古白胎",
         "tuners": [
           "Noa Miyako"
@@ -34880,7 +34882,7 @@
           "制造商": "Honda 本田",
           "备注": "高速路55.4",
           "定位": "动力",
-          "竞争力": "T2",
+          "竞争力": "T3",
           "调校师": "Noa Miyako",
           "车辆型号": "1970 Honda S800",
           "轮胎": "原厂胎",
@@ -34888,10 +34890,10 @@
           "驱动": "RWD"
         },
         "role": "动力",
-        "row": 87,
+        "row": 88,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T2",
+        "tier": "T3",
         "tires": "原厂胎",
         "tuners": [
           "Noa Miyako"
@@ -34910,7 +34912,7 @@
           "制造商": "Honda 本田",
           "备注": "",
           "定位": "全能",
-          "竞争力": "T2",
+          "竞争力": "T3",
           "调校师": "Noa Miyako",
           "车辆型号": "1974 Honda Civic RS",
           "轮胎": "原厂胎",
@@ -34918,10 +34920,10 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 89,
+        "row": 90,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T2",
+        "tier": "T3",
         "tires": "原厂胎",
         "tuners": [
           "Noa Miyako"
@@ -34940,7 +34942,7 @@
           "制造商": "Toyota 丰田",
           "备注": "",
           "定位": "全能",
-          "竞争力": "T2",
+          "竞争力": "T3",
           "调校师": "Noa Miyako",
           "车辆型号": "1985 Toyota Sprinter Trueno GT-Apex",
           "轮胎": "原厂胎",
@@ -34948,10 +34950,10 @@
           "驱动": "AWD"
         },
         "role": "全能",
-        "row": 91,
+        "row": 92,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T2",
+        "tier": "T3",
         "tires": "原厂胎",
         "tuners": [
           "Noa Miyako"
@@ -34971,7 +34973,7 @@
           "制造商": "Toyota 丰田",
           "备注": "白川1:11.9",
           "定位": "操控",
-          "竞争力": "T2",
+          "竞争力": "T3",
           "调校师": "MSR Sola",
           "车辆型号": "2003 Celica Sport Specialty II",
           "轮胎": "拉力胎",
@@ -34979,10 +34981,10 @@
           "驱动": "FWD"
         },
         "role": "操控",
-        "row": 93,
+        "row": 94,
         "surface": "road",
         "tab": "c-road",
-        "tier": "T2",
+        "tier": "T3",
         "tires": "拉力胎",
         "tuners": [
           "MSR Sola"
@@ -35629,7 +35631,8 @@
         "tab": "new-cars",
         "tier": "Meta",
         "tuners": [
-          "Noa Miyako"
+          "Noa Miyako",
+          "MSR Sam"
         ]
       },
       {
@@ -50844,10 +50847,27 @@
                 "原厂胎",
                 "动力",
                 "Noa Miyako",
-                "",
+                "萨埵冲刺WR 高速路48.3 三轮之下第一车",
                 "秘藏座驾"
               ],
               "row": 3
+            },
+            {
+              "cells": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "MSR Sam",
+                "",
+                ""
+              ],
+              "row": 4
             },
             {
               "car": {
@@ -78040,23 +78060,39 @@
             },
             {
               "car": {
-                "make": "Austin-Healey",
-                "text": "1965 Austin-Healey 3000 MKIII"
+                "make": "Datsun",
+                "text": "1964 Datsun Baby"
               },
               "cells": [
                 "Meta",
-                "Austin-Healey",
-                "1965 Austin-Healey 3000 MKIII",
+                "Datsun",
+                "1964 Datsun Baby",
                 "RWD",
                 "非常困难",
                 "原厂胎",
                 "动力",
-                "MSR Sam",
+                "Noa Miyako",
                 "",
-                "高速路49.9 三轮之下第一车",
-                "车展"
+                "萨埵冲刺WR 高速路48.3 三轮之下第一车",
+                "秘藏座驾"
               ],
               "row": 8
+            },
+            {
+              "cells": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "MSR Sam",
+                "",
+                "",
+                ""
+              ],
+              "row": 9
             },
             {
               "car": {
@@ -78080,26 +78116,6 @@
             },
             {
               "car": {
-                "make": "BMW",
-                "text": "1973 BMW 2002 Turbo"
-              },
-              "cells": [
-                "Meta",
-                "BMW",
-                "1973 BMW 2002 Turbo",
-                "AWD",
-                "简单",
-                "原厂胎",
-                "全能",
-                "Noa Miyako",
-                "",
-                "全段加速和操控优秀",
-                "车展"
-              ],
-              "row": 12
-            },
-            {
-              "car": {
                 "make": "Chevrolet",
                 "text": "1970 Chevrolet Chevelle Super Sport 454"
               },
@@ -78116,27 +78132,7 @@
                 "更均衡的68野马 全空均衡 无空上限更高",
                 "车展"
               ],
-              "row": 14
-            },
-            {
-              "car": {
-                "make": "Datsun",
-                "text": "1964 Datsun Baby"
-              },
-              "cells": [
-                "Meta",
-                "Datsun",
-                "1964 Datsun Baby",
-                "RWD",
-                "非常困难",
-                "原厂胎",
-                "动力",
-                "Noa Miyako",
-                "",
-                "",
-                "秘藏座驾"
-              ],
-              "row": 16
+              "row": 12
             },
             {
               "car": {
@@ -78156,67 +78152,7 @@
                 "线上四驱最强车 全空均衡 无空上限更高",
                 "车展"
               ],
-              "row": 18
-            },
-            {
-              "car": {
-                "make": "Holden",
-                "text": "1977 Holden Torana A9X"
-              },
-              "cells": [
-                "Meta",
-                "Holden",
-                "1977 Holden Torana A9X",
-                "RWD",
-                "非常困难",
-                "原厂胎",
-                "动力",
-                "MSR Sam",
-                "",
-                "高速路51.4 嘉年华38.5干净圈",
-                "车展"
-              ],
-              "row": 20
-            },
-            {
-              "car": {
-                "make": "Pontiac",
-                "text": "1987 Pontiac Firebrid Trans Am GTA"
-              },
-              "cells": [
-                "Meta",
-                "Pontiac",
-                "1987 Pontiac Firebrid Trans Am GTA",
-                "RWD",
-                "非常困难",
-                "原厂胎",
-                "动力",
-                "lphanhan",
-                "",
-                "高速路51.4/51.8干净 操控很好 弯速快",
-                "车展"
-              ],
-              "row": 22
-            },
-            {
-              "car": {
-                "make": "Pontiac",
-                "text": "1977 Pontiac Firebrid Trans Am"
-              },
-              "cells": [
-                "Meta",
-                "Pontiac",
-                "1977 Pontiac Firebrid Trans Am",
-                "RWD",
-                "非常困难",
-                "原厂胎",
-                "动力",
-                "lphanhan",
-                "",
-                "高速路51.6 相对好控 加速非常快",
-                "车展"
-              ],
-              "row": 24
+              "row": 14
             },
             {
               "car": {
@@ -78236,7 +78172,107 @@
                 "峠道世界纪录",
                 "车展"
               ],
-              "row": 26
+              "row": 16
+            },
+            {
+              "car": {
+                "make": "Austin-Healey",
+                "text": "1965 Austin-Healey 3000 MKIII"
+              },
+              "cells": [
+                "T0.5",
+                "Austin-Healey",
+                "1965 Austin-Healey 3000 MKIII",
+                "RWD",
+                "非常困难",
+                "原厂胎",
+                "动力",
+                "MSR Sam",
+                "",
+                "高速路49.9",
+                "车展"
+              ],
+              "row": 19
+            },
+            {
+              "car": {
+                "make": "BMW",
+                "text": "1973 BMW 2002 Turbo"
+              },
+              "cells": [
+                "T0.5",
+                "BMW",
+                "1973 BMW 2002 Turbo",
+                "AWD",
+                "简单",
+                "原厂胎",
+                "全能",
+                "Noa Miyako",
+                "",
+                "全段加速和操控优秀",
+                "车展"
+              ],
+              "row": 21
+            },
+            {
+              "car": {
+                "make": "Holden",
+                "text": "1977 Holden Torana A9X"
+              },
+              "cells": [
+                "T0.5",
+                "Holden",
+                "1977 Holden Torana A9X",
+                "RWD",
+                "非常困难",
+                "原厂胎",
+                "动力",
+                "MSR Sam",
+                "",
+                "高速路51.4 嘉年华38.5干净圈",
+                "车展"
+              ],
+              "row": 23
+            },
+            {
+              "car": {
+                "make": "Pontiac",
+                "text": "1987 Pontiac Firebrid Trans Am GTA"
+              },
+              "cells": [
+                "T0.5",
+                "Pontiac",
+                "1987 Pontiac Firebrid Trans Am GTA",
+                "RWD",
+                "非常困难",
+                "原厂胎",
+                "动力",
+                "lphanhan",
+                "",
+                "高速路51.4/51.8干净 操控很好 弯速快",
+                "车展"
+              ],
+              "row": 25
+            },
+            {
+              "car": {
+                "make": "Pontiac",
+                "text": "1977 Pontiac Firebrid Trans Am"
+              },
+              "cells": [
+                "T0.5",
+                "Pontiac",
+                "1977 Pontiac Firebrid Trans Am",
+                "RWD",
+                "非常困难",
+                "原厂胎",
+                "动力",
+                "lphanhan",
+                "",
+                "高速路51.6 相对好控 加速非常快",
+                "车展"
+              ],
+              "row": 27
             },
             {
               "car": {
@@ -78244,7 +78280,7 @@
                 "text": "2001 Acura Integra Type R"
               },
               "cells": [
-                "T0.5",
+                "T1",
                 "Acura",
                 "2001 Acura Integra Type R",
                 "FWD",
@@ -78256,7 +78292,7 @@
                 "Miyako的偏动力，Sola的偏操控",
                 "车展"
               ],
-              "row": 29
+              "row": 30
             },
             {
               "cells": [
@@ -78272,7 +78308,7 @@
                 "",
                 ""
               ],
-              "row": 30
+              "row": 31
             },
             {
               "car": {
@@ -78280,7 +78316,7 @@
                 "text": "1988 Chevrolet Monte Carlo Super Sport"
               },
               "cells": [
-                "T0.5",
+                "T1",
                 "Chevrolet",
                 "1988 Chevrolet Monte Carlo Super Sport",
                 "RWD",
@@ -78292,7 +78328,7 @@
                 "高速路52.6 加速优势",
                 "车展"
               ],
-              "row": 31
+              "row": 32
             },
             {
               "cells": [
@@ -78308,7 +78344,7 @@
                 "",
                 ""
               ],
-              "row": 32
+              "row": 33
             },
             {
               "car": {
@@ -78316,7 +78352,7 @@
                 "text": "1970 Chevrolet EI Camino Super Sport 454"
               },
               "cells": [
-                "T0.5",
+                "T1",
                 "Chevrolet",
                 "1970 Chevrolet EI Camino Super Sport 454",
                 "RWD",
@@ -78328,7 +78364,7 @@
                 "高速路52.8(53.0干净) 加速非常快 相对好控油",
                 "车展"
               ],
-              "row": 33
+              "row": 34
             },
             {
               "car": {
@@ -78336,7 +78372,7 @@
                 "text": "1969 Chevrolet Nova Super Sport 396"
               },
               "cells": [
-                "T0.5",
+                "T1",
                 "Chevrolet",
                 "1969 Chevrolet Nova Super Sport 396",
                 "RWD",
@@ -78348,7 +78384,7 @@
                 "高速路 52.9 加速很快 高速弯偏推",
                 "车展"
               ],
-              "row": 35
+              "row": 36
             },
             {
               "car": {
@@ -78356,7 +78392,7 @@
                 "text": "1957 Chevrolet Bel Air"
               },
               "cells": [
-                "T0.5",
+                "T1",
                 "Chevrolet",
                 "1957 Chevrolet Bel Air",
                 "RWD",
@@ -78368,7 +78404,7 @@
                 "高速路54.0 稳定好开",
                 "车展"
               ],
-              "row": 37
+              "row": 38
             },
             {
               "car": {
@@ -78376,7 +78412,7 @@
                 "text": "1965 Ford Mustang GT Coupe"
               },
               "cells": [
-                "T0.5",
+                "T1",
                 "Ford",
                 "1965 Ford Mustang GT Coupe",
                 "RWD",
@@ -78388,7 +78424,7 @@
                 "高速路53.8 嘉年华冲刺38.7",
                 "车展"
               ],
-              "row": 39
+              "row": 40
             },
             {
               "car": {
@@ -78396,7 +78432,7 @@
                 "text": "2020 Super Duty F-450 DRW PLATINUM"
               },
               "cells": [
-                "T0.5",
+                "T1",
                 "Ford",
                 "2020 Super Duty F-450 DRW PLATINUM",
                 "AWD",
@@ -78408,7 +78444,7 @@
                 "起步加速非常快 推荐线上使用",
                 "车展"
               ],
-              "row": 41
+              "row": 42
             },
             {
               "car": {
@@ -78416,7 +78452,7 @@
                 "text": "1997 Honda Civic Type R"
               },
               "cells": [
-                "T0.5",
+                "T1",
                 "Honda",
                 "1997 Honda Civic Type R",
                 "AWD",
@@ -78428,7 +78464,7 @@
                 "白川1:11.8 简单好开，均衡偏操控",
                 "车展"
               ],
-              "row": 43
+              "row": 44
             },
             {
               "car": {
@@ -78436,7 +78472,7 @@
                 "text": "1991 Honda Beat"
               },
               "cells": [
-                "T0.5",
+                "T1",
                 "Honda",
                 "1991 Honda Beat",
                 "AWD",
@@ -78448,7 +78484,7 @@
                 "非常均衡 全段加速和操控优秀",
                 "车展"
               ],
-              "row": 45
+              "row": 46
             },
             {
               "car": {
@@ -78456,7 +78492,7 @@
                 "text": "1986 Honda Civic Si"
               },
               "cells": [
-                "T0.5",
+                "T1",
                 "Honda",
                 "1986 Honda Civic Si",
                 "AWD",
@@ -78468,7 +78504,7 @@
                 "前中段加速很快 推荐线上驾驶",
                 "车展"
               ],
-              "row": 47
+              "row": 48
             },
             {
               "car": {
@@ -78476,7 +78512,7 @@
                 "text": "1968 Holden Monaro GTS 327"
               },
               "cells": [
-                "T0.5",
+                "T1",
                 "Holden",
                 "1968 Holden Monaro GTS 327",
                 "RWD",
@@ -78488,7 +78524,7 @@
                 "白川1:11.1",
                 "季节赛奖励"
               ],
-              "row": 49
+              "row": 50
             },
             {
               "car": {
@@ -78496,7 +78532,7 @@
                 "text": "1994 Mazda MX-5 Miata"
               },
               "cells": [
-                "T0.5",
+                "T1",
                 "Mazda",
                 "1994 Mazda MX-5 Miata",
                 "RWD",
@@ -78508,7 +78544,7 @@
                 "高速路52.6 高速弯和中后段加速优势",
                 "车展"
               ],
-              "row": 51
+              "row": 52
             },
             {
               "car": {
@@ -78516,7 +78552,7 @@
                 "text": "1973 Mazda RX-3"
               },
               "cells": [
-                "T0.5",
+                "T1",
                 "Mazda",
                 "1973 Mazda RX-3",
                 "RWD",
@@ -78528,7 +78564,7 @@
                 "高速路53.2 弯速比肌肉车快很多",
                 "车展"
               ],
-              "row": 53
+              "row": 54
             },
             {
               "car": {
@@ -78536,7 +78572,7 @@
                 "text": "2018 Mercedes-Benz X-Class"
               },
               "cells": [
-                "T0.5",
+                "T1",
                 "Mercedes-Benz",
                 "2018 Mercedes-Benz X-Class",
                 "AWD",
@@ -78548,7 +78584,7 @@
                 "起步加速非常快 推荐线上使用",
                 "车展"
               ],
-              "row": 55
+              "row": 56
             },
             {
               "car": {
@@ -78556,7 +78592,7 @@
                 "text": "1991 Nissan Figaro"
               },
               "cells": [
-                "T0.5",
+                "T1",
                 "Nissan",
                 "1991 Nissan Figaro",
                 "FWD",
@@ -78568,7 +78604,7 @@
                 "",
                 "秘藏座驾"
               ],
-              "row": 57
+              "row": 58
             },
             {
               "car": {
@@ -78576,7 +78612,7 @@
                 "text": "1958 Plymouth Fury"
               },
               "cells": [
-                "T0.5",
+                "T1",
                 "Plymouth",
                 "1958 Plymouth Fury",
                 "RWD",
@@ -78588,7 +78624,7 @@
                 "高速路53.9 嘉年华冲刺38.8",
                 "车展"
               ],
-              "row": 59
+              "row": 60
             },
             {
               "car": {
@@ -78596,7 +78632,7 @@
                 "text": "1972 Reliant Supervan III"
               },
               "cells": [
-                "T0.5",
+                "T1",
                 "Reliant",
                 "1972 Reliant Supervan III",
                 "RWD",
@@ -78608,7 +78644,7 @@
                 "中高速弯转向掉速比越野胎版本少 其他方面则不如越野胎版本",
                 "车展"
               ],
-              "row": 61
+              "row": 62
             },
             {
               "car": {
@@ -78616,7 +78652,7 @@
                 "text": "2006 Vauxhall Astra VXR"
               },
               "cells": [
-                "T0.5",
+                "T1",
                 "Vauxhall",
                 "2006 Vauxhall Astra VXR",
                 "AWD",
@@ -78628,7 +78664,7 @@
                 "",
                 "季节赛奖励"
               ],
-              "row": 63
+              "row": 64
             },
             {
               "car": {
@@ -78636,7 +78672,7 @@
                 "text": "1984 Honda City E II"
               },
               "cells": [
-                "T1",
+                "T2",
                 "Honda",
                 "1984 Honda City E II",
                 "FWD",
@@ -78648,7 +78684,7 @@
                 "大马力前驱",
                 "车展"
               ],
-              "row": 66
+              "row": 67
             },
             {
               "car": {
@@ -78656,7 +78692,7 @@
                 "text": "1984 Honda City E II"
               },
               "cells": [
-                "T1",
+                "T2",
                 "Honda",
                 "1984 Honda City E II",
                 "AWD",
@@ -78668,7 +78704,7 @@
                 "前中段加速很快 后段和极速劣势",
                 "车展"
               ],
-              "row": 68
+              "row": 69
             },
             {
               "car": {
@@ -78676,7 +78712,7 @@
                 "text": "2000 Honda Prelude Type SH"
               },
               "cells": [
-                "T1",
+                "T2",
                 "Honda",
                 "2000 Honda Prelude Type SH",
                 "AWD",
@@ -78688,7 +78724,7 @@
                 "",
                 "季节赛奖励"
               ],
-              "row": 70
+              "row": 71
             },
             {
               "car": {
@@ -78696,7 +78732,7 @@
                 "text": "1974 Honda Civic RS"
               },
               "cells": [
-                "T1",
+                "T2",
                 "Honda",
                 "1974 Honda Civic RS",
                 "FWD",
@@ -78708,7 +78744,7 @@
                 "大马力前驱 高速路54.5",
                 "23年思域熟练度"
               ],
-              "row": 72
+              "row": 73
             },
             {
               "car": {
@@ -78716,7 +78752,7 @@
                 "text": "1953 Chevrolet Corvette"
               },
               "cells": [
-                "T1",
+                "T2",
                 "Chevrolet",
                 "1953 Chevrolet Corvette",
                 "RWD",
@@ -78728,7 +78764,7 @@
                 "高速路54.8",
                 "车展"
               ],
-              "row": 74
+              "row": 75
             },
             {
               "car": {
@@ -78736,7 +78772,7 @@
                 "text": "1973 Ford XB Falcon GT"
               },
               "cells": [
-                "T1",
+                "T2",
                 "Ford",
                 "1973 Ford XB Falcon GT",
                 "RWD",
@@ -78748,7 +78784,7 @@
                 "高速路54.5",
                 "车展"
               ],
-              "row": 76
+              "row": 77
             },
             {
               "car": {
@@ -78756,7 +78792,7 @@
                 "text": "1970 Honda N600"
               },
               "cells": [
-                "T2",
+                "T3",
                 "Honda",
                 "1970 Honda N600",
                 "FWD",
@@ -78768,7 +78804,7 @@
                 "",
                 "季节赛奖励"
               ],
-              "row": 79
+              "row": 80
             },
             {
               "car": {
@@ -78776,7 +78812,7 @@
                 "text": "1989 Nissan S-Cargo"
               },
               "cells": [
-                "T2",
+                "T3",
                 "Nissan",
                 "1989 Nissan S-Cargo",
                 "FWD",
@@ -78788,7 +78824,7 @@
                 "",
                 "车展"
               ],
-              "row": 81
+              "row": 82
             },
             {
               "car": {
@@ -78796,7 +78832,7 @@
                 "text": "1989 Nissan S-Cargo"
               },
               "cells": [
-                "T2",
+                "T3",
                 "Nissan",
                 "1989 Nissan S-Cargo",
                 "RWD",
@@ -78808,7 +78844,7 @@
                 "",
                 "车展"
               ],
-              "row": 83
+              "row": 84
             },
             {
               "car": {
@@ -78816,7 +78852,7 @@
                 "text": "1963 Volkswagen Type 2 De Luxe"
               },
               "cells": [
-                "T2",
+                "T3",
                 "Volkswagen",
                 "1963 Volkswagen Type 2 De Luxe",
                 "AWD",
@@ -78828,7 +78864,7 @@
                 "",
                 "车展"
               ],
-              "row": 85
+              "row": 86
             },
             {
               "car": {
@@ -78836,7 +78872,7 @@
                 "text": "1970 Honda S800"
               },
               "cells": [
-                "T2",
+                "T3",
                 "Honda",
                 "1970 Honda S800",
                 "RWD",
@@ -78848,7 +78884,7 @@
                 "高速路55.4",
                 "车展"
               ],
-              "row": 87
+              "row": 88
             },
             {
               "car": {
@@ -78856,7 +78892,7 @@
                 "text": "1974 Honda Civic RS"
               },
               "cells": [
-                "T2",
+                "T3",
                 "Honda",
                 "1974 Honda Civic RS",
                 "AWD",
@@ -78868,7 +78904,7 @@
                 "",
                 "23年思域熟练度"
               ],
-              "row": 89
+              "row": 90
             },
             {
               "car": {
@@ -78876,7 +78912,7 @@
                 "text": "1985 Toyota Sprinter Trueno GT-Apex"
               },
               "cells": [
-                "T2",
+                "T3",
                 "Toyota",
                 "1985 Toyota Sprinter Trueno GT-Apex",
                 "AWD",
@@ -78888,7 +78924,7 @@
                 "",
                 "车展"
               ],
-              "row": 91
+              "row": 92
             },
             {
               "car": {
@@ -78896,7 +78932,7 @@
                 "text": "2003 Celica Sport Specialty II"
               },
               "cells": [
-                "T2",
+                "T3",
                 "Toyota",
                 "2003 Celica Sport Specialty II",
                 "FWD",
@@ -78908,7 +78944,7 @@
                 "白川1:11.9",
                 "车展"
               ],
-              "row": 93
+              "row": 94
             },
             {
               "car": {

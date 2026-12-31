@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T18:13:24.414Z",
+  "generatedAt": "2026-12-31T18:48:17.782Z",
   "items": [
     {
       "carId": "2024-ram-1500-trx",
@@ -193,36 +193,16 @@
           "key": "reason.tierCredited",
           "params": {
             "source": "noa-miyako",
-            "tier": "meta"
+            "tier": "t0.5"
           }
         }
       ],
-      "score": 0.713,
+      "score": 0.676,
       "seasonId": "s01-spring",
       "tuneId": "nc-2f8e91a7d8"
     },
     {
       "carId": "1965-austin-healey-3000-mkiii",
-      "category": "off-meta",
-      "confidence": 0.8,
-      "eventId": "s01-spring--championship--instant-classic",
-      "needsGamertagSearch": true,
-      "origin": "rules",
-      "reasons": [
-        {
-          "key": "reason.tierCredited",
-          "params": {
-            "source": "noa-miyako",
-            "tier": "meta"
-          }
-        }
-      ],
-      "score": 0.582,
-      "seasonId": "s01-spring",
-      "tuneId": "nc-28a219fb7f"
-    },
-    {
-      "carId": "1973-mazda-rx-3",
       "category": "off-meta",
       "confidence": 0.8,
       "eventId": "s01-spring--championship--instant-classic",
@@ -239,6 +219,26 @@
       ],
       "score": 0.545,
       "seasonId": "s01-spring",
+      "tuneId": "nc-28a219fb7f"
+    },
+    {
+      "carId": "1973-mazda-rx-3",
+      "category": "off-meta",
+      "confidence": 0.8,
+      "eventId": "s01-spring--championship--instant-classic",
+      "needsGamertagSearch": true,
+      "origin": "rules",
+      "reasons": [
+        {
+          "key": "reason.tierCredited",
+          "params": {
+            "source": "noa-miyako",
+            "tier": "t1"
+          }
+        }
+      ],
+      "score": 0.488,
+      "seasonId": "s01-spring",
       "tuneId": "nc-5450df2c9f"
     },
     {
@@ -253,14 +253,14 @@
           "key": "reason.tier",
           "params": {
             "source": "noa-miyako",
-            "tier": "meta"
+            "tier": "t0.5"
           }
         },
         {
           "key": "reason.purist"
         }
       ],
-      "score": 0.646,
+      "score": 0.616,
       "seasonId": "s01-spring",
       "tuneId": "nc-16484b2e91"
     },
