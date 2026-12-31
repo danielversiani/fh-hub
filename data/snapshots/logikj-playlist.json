@@ -3433,6 +3433,23 @@
       },
       {
         "car": {
+          "make": "Lexus",
+          "model": "LFA",
+          "text": "2010 Lexus LFA",
+          "year": 2010
+        },
+        "eventName": "Modern Sights",
+        "kind": "trial",
+        "row": 6,
+        "season": "summer",
+        "series": 9,
+        "shareCode": "680617189",
+        "tab": "Series 9 Summer (WIP)",
+        "tuneName": "Road Allround Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
           "make": "Lamborghini",
           "model": "Gallardo LP570-4 Spyder Performante",
           "text": "2012 Lamborghini Gallardo LP570-4 Spyder Performante",
@@ -3440,12 +3457,29 @@
         },
         "eventName": "Modern Sights",
         "kind": "trial",
-        "row": 8,
+        "row": 7,
         "season": "summer",
         "series": 9,
         "shareCode": "145876680",
         "tab": "Series 9 Summer (WIP)",
         "tuneName": "A Road Allround Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Nissan",
+          "model": "GT-R",
+          "text": "2017 Nissan GT-R",
+          "year": 2017
+        },
+        "eventName": "Modern Sights",
+        "kind": "trial",
+        "row": 9,
+        "season": "summer",
+        "series": 9,
+        "shareCode": "460531293",
+        "tab": "Series 9 Summer (WIP)",
+        "tuneName": "Road Stock Look",
         "tuner": "LogikJ"
       },
       {
@@ -3774,18 +3808,35 @@
       {
         "car": {
           "make": "Dodge",
-          "model": "Viper SRT-10 ACR",
-          "text": "2008 Dodge Viper SRT-10 ACR",
-          "year": 2008
+          "model": "Challenger R/T",
+          "text": "1970 Dodge Challenger R/T",
+          "year": 1970
         },
         "eventName": "Farmland Falls",
         "kind": "danger-sign",
         "row": 37,
         "season": "summer",
         "series": 9,
-        "shareCode": "762849256",
+        "shareCode": "170349474",
         "tab": "Series 9 Summer (WIP)",
-        "tuneName": "A700 Dirt or Road - Strong on Both",
+        "tuneName": "Road Allround Strong",
+        "tuner": "LogikJ"
+      },
+      {
+        "car": {
+          "make": "Dodge",
+          "model": "Challenger SRT Hellcat",
+          "text": "2015 Dodge Challenger SRT Hellcat",
+          "year": 2015
+        },
+        "eventName": "Farmland Falls",
+        "kind": "danger-sign",
+        "row": 38,
+        "season": "summer",
+        "series": 9,
+        "shareCode": "110358980",
+        "tab": "Series 9 Summer (WIP)",
+        "tuneName": "Road AWD Strong & Easy",
         "tuner": "LogikJ"
       },
       {
@@ -3797,29 +3848,12 @@
         },
         "eventName": "Farmland Falls",
         "kind": "danger-sign",
-        "row": 38,
+        "row": 39,
         "season": "summer",
         "series": 9,
         "shareCode": "121555835",
         "tab": "Series 9 Summer (WIP)",
         "tuneName": "Road AWD Strong Allround",
-        "tuner": "LogikJ"
-      },
-      {
-        "car": {
-          "make": "Dodge",
-          "model": "Challenger R/T",
-          "text": "1970 Dodge Challenger R/T",
-          "year": 1970
-        },
-        "eventName": "Farmland Falls",
-        "kind": "danger-sign",
-        "row": 39,
-        "season": "summer",
-        "series": 9,
-        "shareCode": "170349474",
-        "tab": "Series 9 Summer (WIP)",
-        "tuneName": "Road Allround Strong",
         "tuner": "LogikJ"
       },
       {
@@ -19887,50 +19921,33 @@
               "row": 4
             },
             {
+              "car": {
+                "make": "Lexus",
+                "model": "LFA",
+                "text": "2010 Lexus LFA",
+                "year": 2010
+              },
               "cells": [
                 "The Trial (Road) - Modern Sights\nReward: 1990 Mercedes-Benz 190 E 2.5-16 Evolution II",
                 "Modern Supercars - A Class\n\nIrokawa Circuit\nCoastline Sprint\nDaikoku Circuit",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
+                "2010",
+                "Lexus",
+                "LFA",
+                "Modern Supercars",
+                "A",
+                "AWD",
+                "Stock",
+                "AWD Full Aero",
+                "Rally",
+                "Road",
+                "Online, Seasonal Modern Supercars - Strong allround, easy to drive",
                 "LogikJ",
-                "",
-                "",
-                "",
+                "Road Allround Strong",
+                "31 Dec 26",
+                "680 617 189",
                 ""
               ],
               "row": 6
-            },
-            {
-              "cells": [
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "LogikJ",
-                "",
-                "",
-                "",
-                ""
-              ],
-              "row": 7
             },
             {
               "car": {
@@ -19959,7 +19976,7 @@
                 "145 876 680",
                 ""
               ],
-              "row": 8
+              "row": 7
             },
             {
               "cells": [
@@ -19980,6 +19997,35 @@
                 "",
                 "",
                 "",
+                ""
+              ],
+              "row": 8
+            },
+            {
+              "car": {
+                "make": "Nissan",
+                "model": "GT-R",
+                "text": "2017 Nissan GT-R",
+                "year": 2017
+              },
+              "cells": [
+                "",
+                "",
+                "2017",
+                "Nissan",
+                "GT-R (R35)",
+                "Modern Supercars",
+                "A",
+                "AWD",
+                "3.7L V6",
+                "Stock Look",
+                "Rally",
+                "Road",
+                "Online, Seasonal Modern Supercars - strong allround, lots of top end",
+                "LogikJ",
+                "Road Stock Look",
+                "31 Dec 26",
+                "460 531 293",
                 ""
               ],
               "row": 9
@@ -20607,31 +20653,60 @@
             {
               "car": {
                 "make": "Dodge",
-                "model": "Viper SRT-10 ACR",
-                "text": "2008 Dodge Viper SRT-10 ACR",
-                "year": 2008
+                "model": "Challenger R/T",
+                "text": "1970 Dodge Challenger R/T",
+                "year": 1970
               },
               "cells": [
                 "Danger Sign - Farmland Falls\nNotes: complete straight flat, road tunes with rally tires will work fine\nReward: Wheelspin",
                 "Dodge - A Class\n\n754.6 feet (230m)",
-                "2008",
+                "1970",
                 "Dodge",
-                "Viper SRT-10 ACR",
-                "Track Toys, Track Life",
+                "Challenger R/T",
+                "Classic Muscle",
                 "A",
                 "AWD",
-                "Stock",
-                "AWD Stock Look",
-                "Offroad",
-                "Offroad",
-                "Online, Rivals - Very strong grip/pace on dirt and road, can be used for either equally",
+                "8.4L V10",
+                "AWD Full Aero Stock Rims",
+                "Rally",
+                "Road",
+                "Online, Seasonal Classic Muscle - Strong allround awd car, easy to use",
                 "LogikJ",
-                "A700 Dirt or Road - Strong on Both",
-                "28 Jun 26",
-                "762 849 256",
+                "Road Allround Strong",
+                "4 Nov 26",
+                "170 349 474",
                 ""
               ],
               "row": 37
+            },
+            {
+              "car": {
+                "make": "Dodge",
+                "model": "Challenger SRT Hellcat",
+                "text": "2015 Dodge Challenger SRT Hellcat",
+                "year": 2015
+              },
+              "cells": [
+                "",
+                "",
+                "2015",
+                "Dodge",
+                "Challenger SRT Hellcat",
+                "Modern Muscle",
+                "A",
+                "AWD",
+                "8.4L V10",
+                "AWD Full Aero Momo Ten-S rims",
+                "Rally",
+                "Road",
+                "Online, Seasonal, Trial - Very easy and nice to drive",
+                "LogikJ",
+                "Road AWD Strong & Easy",
+                "8 Jul 26",
+                "110 358 980",
+                ""
+              ],
+              "row": 38
             },
             {
               "car": {
@@ -20660,35 +20735,6 @@
                 "121 555 835",
                 ""
               ],
-              "row": 38
-            },
-            {
-              "car": {
-                "make": "Dodge",
-                "model": "Challenger R/T",
-                "text": "1970 Dodge Challenger R/T",
-                "year": 1970
-              },
-              "cells": [
-                "",
-                "",
-                "1970",
-                "Dodge",
-                "Challenger R/T",
-                "Classic Muscle",
-                "A",
-                "AWD",
-                "8.4L V10",
-                "AWD Full Aero Stock Rims",
-                "Rally",
-                "Road",
-                "Online, Seasonal Classic Muscle - Strong allround awd car, easy to use",
-                "LogikJ",
-                "Road Allround Strong",
-                "4 Nov 26",
-                "170 349 474",
-                ""
-              ],
               "row": 39
             },
             {
@@ -20706,59 +20752,13 @@
                 "",
                 "",
                 "",
-                "LogikJ",
+                "",
                 "",
                 "",
                 "",
                 ""
               ],
               "row": 41
-            },
-            {
-              "cells": [
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "LogikJ",
-                "",
-                "",
-                "",
-                ""
-              ],
-              "row": 42
-            },
-            {
-              "cells": [
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "LogikJ",
-                "",
-                "",
-                "",
-                ""
-              ],
-              "row": 43
             },
             {
               "car": {
@@ -21900,7 +21900,7 @@
       "tab \"Series 3 Summer\": other layout, skipped"
     ]
   },
-  "records": 1216,
+  "records": 1218,
   "schemaVersion": 1,
   "sourceId": "logikj-playlist"
 }
