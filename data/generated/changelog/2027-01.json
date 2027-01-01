@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T00:40:17.460Z",
+  "generatedAt": "2027-01-01T08:24:25.998Z",
   "items": [
     {
       "after": "t1.5",
@@ -52,6 +52,85 @@
       "kind": "removed",
       "sourceId": "noa-miyako",
       "surface": "road"
+    },
+    {
+      "after": "meta",
+      "at": "2027-01-01T08:24:25.998Z",
+      "before": "t0.5",
+      "carId": "1974-honda-civic-rs",
+      "class": "B",
+      "entity": {
+        "id": "noa-miyako|1974-honda-civic-rs|B|dirt",
+        "type": "meta-ranking"
+      },
+      "kind": "tier-up",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "after": "t1",
+      "at": "2027-01-01T08:24:25.998Z",
+      "carId": "2024-subaru-outback-wilderness",
+      "class": "A",
+      "entity": {
+        "id": "noa-miyako|2024-subaru-outback-wilderness|A|cross-country",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2027-01-01T08:24:25.998Z",
+      "carId": "2024-subaru-outback-wilderness",
+      "class": "B",
+      "entity": {
+        "id": "nc-14b321ef5c",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "at": "2027-01-01T08:24:25.998Z",
+      "before": "B road AWD",
+      "carId": "2024-subaru-outback-wilderness",
+      "class": "B",
+      "entity": {
+        "id": "nc-2d0ddecb9f",
+        "type": "tune"
+      },
+      "kind": "removed",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "A cross-country AWD",
+      "at": "2027-01-01T08:24:25.998Z",
+      "carId": "2024-subaru-outback-wilderness",
+      "class": "A",
+      "entity": {
+        "id": "nc-4793049873",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country"
+    },
+    {
+      "after": "B cross-country AWD",
+      "at": "2027-01-01T08:24:25.998Z",
+      "carId": "2024-subaru-outback-wilderness",
+      "class": "B",
+      "entity": {
+        "id": "nc-985cc833d4",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "cross-country"
     }
   ],
   "schemaVersion": 1
