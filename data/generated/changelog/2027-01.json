@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T08:24:25.998Z",
+  "generatedAt": "2027-01-02T14:31:19.674Z",
   "items": [
     {
       "after": "t1.5",
@@ -131,6 +131,58 @@
       "kind": "added",
       "sourceId": "noa-miyako",
       "surface": "cross-country"
+    },
+    {
+      "after": "t0.5",
+      "at": "2027-01-02T14:31:19.674Z",
+      "carId": "2016-dodge-viper-acr",
+      "class": "S1",
+      "entity": {
+        "id": "noa-miyako|2016-dodge-viper-acr|S1|dirt",
+        "type": "meta-ranking"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
+    },
+    {
+      "at": "2027-01-02T14:31:19.674Z",
+      "before": "B road AWD",
+      "carId": "2024-subaru-outback-wilderness",
+      "class": "B",
+      "entity": {
+        "id": "nc-14b321ef5c",
+        "type": "tune"
+      },
+      "kind": "removed",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "B road AWD",
+      "at": "2027-01-02T14:31:19.674Z",
+      "carId": "2024-subaru-outback-wilderness",
+      "class": "B",
+      "entity": {
+        "id": "nc-2d0ddecb9f",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "road"
+    },
+    {
+      "after": "S1 dirt AWD",
+      "at": "2027-01-02T14:31:19.674Z",
+      "carId": "2016-dodge-viper-acr",
+      "class": "S1",
+      "entity": {
+        "id": "nc-41a100648d",
+        "type": "tune"
+      },
+      "kind": "added",
+      "sourceId": "noa-miyako",
+      "surface": "dirt"
     }
   ],
   "schemaVersion": 1

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T06:23:48.554Z",
+  "generatedAt": "2027-01-02T14:31:19.674Z",
   "items": [
     {
       "buildTags": [
@@ -172,7 +172,7 @@
         "en": "World record at Sotoyama; pure grunt.",
         "pt-br": "Recorde mundial no Sotoyama; pura força."
       },
-      "metaRank": 16,
+      "metaRank": 17,
       "name": "S1 dirt AWD",
       "role": "power",
       "score": 0.61,
@@ -1313,14 +1313,15 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-0319046df8",
+      "metaRank": 11,
       "name": "S1 Dirt",
-      "score": 0.474,
+      "score": 0.55,
       "sourceIds": [
         "kleis"
       ],
       "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
       "tunerId": "kapienpl"
     },
     {
@@ -3540,7 +3541,7 @@
       "drivetrain": "AWD",
       "fromMeta": true,
       "id": "nc-09872ee286",
-      "metaRank": 36,
+      "metaRank": 37,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.545,
@@ -5191,7 +5192,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-0e777c8c51",
-      "metaRank": 46,
+      "metaRank": 47,
       "name": "S1 Dirt",
       "score": 0.4,
       "sourceIds": [
@@ -5428,7 +5429,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-0f3319fb71",
-      "metaRank": 45,
+      "metaRank": 46,
       "name": "S1 Dirt ugly aero",
       "score": 0.4,
       "sourceIds": [
@@ -7493,42 +7494,6 @@
       "tunerId": "aeroplane7616"
     },
     {
-      "buildTags": [],
-      "carId": "2024-subaru-outback-wilderness",
-      "categories": [
-        "off-meta"
-      ],
-      "class": "B",
-      "credited": true,
-      "difficulty": "very-easy",
-      "drivetrain": "AWD",
-      "fromMeta": true,
-      "id": "nc-14b321ef5c",
-      "lapRefs": [
-        {
-          "time": "1:06.4",
-          "track": "Shirakawa"
-        }
-      ],
-      "metaNotes": "白川 1:06.4",
-      "metaNotesI18n": {
-        "en": "",
-        "pt-br": ""
-      },
-      "metaRank": 124,
-      "name": "B road AWD",
-      "role": "allround",
-      "score": 0.582,
-      "sourceIds": [
-        "noa-miyako"
-      ],
-      "surface": "road",
-      "tier": "t1.5",
-      "tierSource": "meta-table",
-      "tires": "rally",
-      "tunerId": "k1z-bard"
-    },
-    {
       "buildTags": [
         "purist"
       ],
@@ -9064,7 +9029,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-19056bb87b",
-      "metaRank": 27,
+      "metaRank": 28,
       "name": "S1 Dirt",
       "score": 0.505,
       "sourceIds": [
@@ -9384,7 +9349,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-1a5076a9e4",
-      "metaRank": 21,
+      "metaRank": 22,
       "name": "S1 Dirt",
       "score": 0.55,
       "sourceIds": [
@@ -10864,7 +10829,7 @@
         "en": "World record at Sotoyama; pure grunt.",
         "pt-br": "Recorde mundial no Sotoyama; pura força."
       },
-      "metaRank": 16,
+      "metaRank": 17,
       "name": "S1 dirt AWD",
       "role": "power",
       "score": 0.61,
@@ -13152,7 +13117,7 @@
         "en": "Very quick acceleration throughout and fairly fast in corners; the high centre of gravity sometimes makes it behave oddly.",
         "pt-br": "Acelera muito em toda a faixa e é bem rápido nas curvas; o centro de gravidade alto às vezes deixa o comportamento estranho."
       },
-      "metaRank": 22,
+      "metaRank": 23,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.676,
@@ -13250,7 +13215,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-24d840d331",
-      "metaRank": 21,
+      "metaRank": 22,
       "name": "S1 Dirt",
       "score": 0.55,
       "sourceIds": [
@@ -13606,7 +13571,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-25d9bd642c",
-      "metaRank": 23,
+      "metaRank": 24,
       "name": "S1 Dirt LFA WB",
       "score": 0.616,
       "sourceIds": [
@@ -13624,7 +13589,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-25fa9e458e",
-      "metaRank": 46,
+      "metaRank": 47,
       "name": "S1 Dirt",
       "score": 0.4,
       "sourceIds": [
@@ -13733,7 +13698,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 35,
+      "metaRank": 36,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.582,
@@ -16073,6 +16038,42 @@
       "tier": "t3",
       "tierSource": "meta-table",
       "tunerId": "esv-ruinz"
+    },
+    {
+      "buildTags": [],
+      "carId": "2024-subaru-outback-wilderness",
+      "categories": [
+        "off-meta"
+      ],
+      "class": "B",
+      "credited": true,
+      "difficulty": "very-easy",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-2d0ddecb9f",
+      "lapRefs": [
+        {
+          "time": "1:06.3",
+          "track": "Shirakawa"
+        }
+      ],
+      "metaNotes": "白川 1:06.3",
+      "metaNotesI18n": {
+        "en": "",
+        "pt-br": ""
+      },
+      "metaRank": 124,
+      "name": "B road AWD",
+      "role": "allround",
+      "score": 0.582,
+      "sourceIds": [
+        "noa-miyako"
+      ],
+      "surface": "road",
+      "tier": "t1.5",
+      "tierSource": "meta-table",
+      "tires": "rally",
+      "tunerId": "msr-hokaze"
     },
     {
       "buildTags": [],
@@ -22591,7 +22592,7 @@
       ],
       "class": "S1",
       "id": "nc-3d4742f172",
-      "metaRank": 20,
+      "metaRank": 21,
       "name": "S1 Dirt Allround Road Allround",
       "score": 0.604,
       "sourceIds": [
@@ -22762,14 +22763,15 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-3daa935ae5",
+      "metaRank": 11,
       "name": "S1 Dirt",
-      "score": 0.474,
+      "score": 0.55,
       "sourceIds": [
         "kleis"
       ],
       "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
       "tunerId": "thedannny"
     },
     {
@@ -24233,6 +24235,36 @@
     },
     {
       "buildTags": [],
+      "carId": "2016-dodge-viper-acr",
+      "categories": [],
+      "class": "S1",
+      "credited": true,
+      "difficulty": "medium",
+      "drivetrain": "AWD",
+      "fromMeta": true,
+      "id": "nc-41a100648d",
+      "lapRefs": [
+        {
+          "time": "1:01.3",
+          "track": "Ine"
+        }
+      ],
+      "metaNotes": "伊根 1:01.3 加速和弯速都不错 悬挂比较一般 前轴遇到突起容易弹起来 注意控车",
+      "metaRank": 11,
+      "name": "S1 dirt AWD",
+      "role": "allround",
+      "score": 0.61,
+      "sourceIds": [
+        "noa-miyako"
+      ],
+      "surface": "dirt",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
+      "tires": "offroad",
+      "tunerId": "caigou-yyy"
+    },
+    {
+      "buildTags": [],
       "carId": "2011-audi-rs-3-sportback",
       "categories": [],
       "class": "B",
@@ -24541,7 +24573,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-427d340e87",
-      "metaRank": 27,
+      "metaRank": 28,
       "name": "S1 Dirt",
       "score": 0.505,
       "sourceIds": [
@@ -26051,7 +26083,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 26,
+      "metaRank": 27,
       "name": "S1 dirt AWD",
       "role": "handling",
       "score": 0.62,
@@ -26844,7 +26876,7 @@
         }
       ],
       "metaNotes": "伊根 1:01.7 加速和弯速都还可以 但是等级跨度大导致刚性不够用 动态较为诡异 有一定难度",
-      "metaRank": 31,
+      "metaRank": 32,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.554,
@@ -27045,7 +27077,7 @@
         "en": "Strong low-end acceleration, weak top end; good low-end torque. Many gears, but no need to downshift often. Very fast in corners with a good feel.",
         "pt-br": "Acelera forte em baixa, fraco em alta; bom torque em baixa. Muitas marchas, mas sem precisar reduzir toda hora. Muito rápido nas curvas e boa sensação."
       },
-      "metaRank": 30,
+      "metaRank": 31,
       "name": "S1 dirt AWD",
       "role": "handling",
       "score": 0.62,
@@ -27282,7 +27314,7 @@
         "en": "Strong low-end acceleration, average after that; fast in corners and good in slow ones. Odd feel: keep the rear from spinning. A bit tricky.",
         "pt-br": "Acelera forte em baixa, normal depois; rápido nas curvas e bom nas lentas. Sensação estranha: controle o patinar da traseira. Um pouco difícil."
       },
-      "metaRank": 15,
+      "metaRank": 16,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.61,
@@ -27692,7 +27724,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-4c59dc8ebd",
-      "metaRank": 45,
+      "metaRank": 46,
       "name": "S1 Dirt",
       "score": 0.4,
       "sourceIds": [
@@ -27872,7 +27904,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 33,
+      "metaRank": 34,
       "name": "S1 Dirt LFA-powered",
       "role": "allround",
       "score": 0.62,
@@ -30489,7 +30521,7 @@
         "en": "Strong on sprint tracks; very fast low and mid-range acceleration.",
         "pt-br": "Forte em provas de sprint; aceleração muito rápida em baixa e média."
       },
-      "metaRank": 27,
+      "metaRank": 28,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.554,
@@ -31964,7 +31996,7 @@
         "en": "Stable with race suspension, nimble with rally suspension.",
         "pt-br": "Estável com suspensão de corrida, ágil com suspensão de rali."
       },
-      "metaRank": 32,
+      "metaRank": 33,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.62,
@@ -34015,7 +34047,7 @@
         "en": "Very fast in corners with a great feel, and holds its own in acceleration.",
         "pt-br": "Muito rápido nas curvas, com ótima sensação, e não perde na aceleração."
       },
-      "metaRank": 20,
+      "metaRank": 21,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.676,
@@ -34306,7 +34338,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-5f1e6fcc14",
-      "metaRank": 46,
+      "metaRank": 47,
       "name": "Dirt",
       "score": 0.4,
       "sourceIds": [
@@ -41561,7 +41593,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-737242d913",
-      "metaRank": 16,
+      "metaRank": 17,
       "name": "S1 Dirt V2 (Sotoyama WR)",
       "score": 0.55,
       "sourceIds": [
@@ -42094,7 +42126,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-74e893e78f",
-      "metaRank": 39,
+      "metaRank": 40,
       "name": "Dirt Allround META Sunflower 55.0 A/M V2.2",
       "score": 0.511,
       "sourceIds": [
@@ -45503,7 +45535,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-7e96ff482e",
-      "metaRank": 36,
+      "metaRank": 37,
       "name": "S1 Dirt",
       "score": 0.511,
       "sourceIds": [
@@ -45563,7 +45595,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-7ec8ab32d8",
-      "metaRank": 19,
+      "metaRank": 20,
       "name": "Fast and Funny S1 Dirt",
       "score": 0.616,
       "sourceIds": [
@@ -48175,7 +48207,7 @@
         "en": "Slow acceleration, decent cornering. Does everything, excels at nothing.",
         "pt-br": "Acelera devagar, curvas razoáveis. Faz de tudo, mas não se destaca em nada."
       },
-      "metaRank": 34,
+      "metaRank": 35,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.517,
@@ -49740,7 +49772,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-8a4e7bfb94",
-      "metaRank": 22,
+      "metaRank": 23,
       "name": "S1 Dirt",
       "score": 0.616,
       "sourceIds": [
@@ -50288,7 +50320,7 @@
         }
       ],
       "metaNotes": "伊根 1:01.8 加速和弯速都比较优秀 手感不错",
-      "metaRank": 29,
+      "metaRank": 30,
       "name": "S1 Dirt",
       "role": "allround",
       "score": 0.62,
@@ -50898,7 +50930,7 @@
         "en": "Strong low-end acceleration, average after that; fast in corners and good in slow ones. Odd feel: keep the rear from spinning. A bit tricky.",
         "pt-br": "Acelera forte em baixa, normal depois; rápido nas curvas e bom nas lentas. Sensação estranha: controle o patinar da traseira. Um pouco difícil."
       },
-      "metaRank": 15,
+      "metaRank": 16,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.61,
@@ -52653,7 +52685,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-92368f31e4",
-      "metaRank": 46,
+      "metaRank": 47,
       "name": "Best Rally Monster For Dirt",
       "score": 0.4,
       "sourceIds": [
@@ -52960,7 +52992,7 @@
         "en": "Very strong acceleration throughout and reasonable cornering. Unstable suspension: modulate the throttle in corners. Somewhat tricky.",
         "pt-br": "Aceleração fortíssima em toda a faixa e curvas razoáveis. Suspensão instável: dose o acelerador nas curvas. Um pouco difícil."
       },
-      "metaRank": 24,
+      "metaRank": 25,
       "name": "S1 dirt AWD",
       "role": "power",
       "score": 0.61,
@@ -53103,7 +53135,7 @@
         "en": "Accelerates well, lots of grip on rough surfaces and very planted on tarmac; feels like a reborn Lola T70.",
         "pt-br": "Acelera bem, muita aderência em piso ruim e muito firme no asfalto; lembra uma reencarnação do Lola T70."
       },
-      "metaRank": 13,
+      "metaRank": 14,
       "name": "S1 dirt AWD",
       "role": "power",
       "score": 0.61,
@@ -54243,7 +54275,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-9648a3fe1b",
-      "metaRank": 27,
+      "metaRank": 28,
       "name": "S1 Dirt",
       "score": 0.505,
       "sourceIds": [
@@ -55358,7 +55390,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-98ea990368",
-      "metaRank": 38,
+      "metaRank": 39,
       "name": "2.0G Grip Dirt Sprint V5",
       "score": 0.417,
       "sourceIds": [
@@ -56415,7 +56447,7 @@
         "en": "Strong on sprint tracks; very fast low and mid-range acceleration.",
         "pt-br": "Forte em provas de sprint; aceleração muito rápida em baixa e média."
       },
-      "metaRank": 27,
+      "metaRank": 28,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.554,
@@ -57942,7 +57974,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-a0666dcb01",
-      "metaRank": 12,
+      "metaRank": 13,
       "name": "S1 Dirt (Good All-Around)",
       "score": 0.55,
       "sourceIds": [
@@ -60185,7 +60217,7 @@
         "en": "Good low and mid-range acceleration and decent handling, but the rear engine feels odd: takes getting used to.",
         "pt-br": "Boa aceleração em baixa e média e curvas razoáveis, mas o motor traseiro dá uma sensação estranha: precisa se acostumar."
       },
-      "metaRank": 12,
+      "metaRank": 13,
       "name": "S1 dirt AWD",
       "role": "handling",
       "score": 0.61,
@@ -61628,7 +61660,7 @@
       "drivetrain": "AWD",
       "fromMeta": true,
       "id": "nc-ab22fb464b",
-      "metaRank": 46,
+      "metaRank": 47,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.423,
@@ -62103,7 +62135,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-ac51ee574d",
-      "metaRank": 41,
+      "metaRank": 42,
       "name": "S1 Dirt Jessie",
       "score": 0.511,
       "sourceIds": [
@@ -62803,7 +62835,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-adf8893578",
-      "metaRank": 25,
+      "metaRank": 26,
       "name": "Top Tier S1 Dirt",
       "score": 0.477,
       "sourceIds": [
@@ -65154,7 +65186,7 @@
         }
       ],
       "metaNotes": "伊根 1:01.8 加速和弯速都比较优秀 手感不错",
-      "metaRank": 29,
+      "metaRank": 30,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.62,
@@ -69436,7 +69468,7 @@
         "en": "Strong low and mid-range acceleration, fast in corners, plenty of mechanical grip.",
         "pt-br": "Acelera muito em baixa e média, rápido nas curvas, bastante aderência mecânica."
       },
-      "metaRank": 19,
+      "metaRank": 20,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.676,
@@ -71174,7 +71206,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 28,
+      "metaRank": 29,
       "name": "S1 Dirt (50.8 Sekibe)",
       "role": "allround",
       "score": 0.62,
@@ -71478,7 +71510,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 26,
+      "metaRank": 27,
       "name": "S1 dirt AWD",
       "role": "handling",
       "score": 0.62,
@@ -72853,7 +72885,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-c7641025fa",
-      "metaRank": 38,
+      "metaRank": 39,
       "name": "S1 Dirt",
       "score": 0.417,
       "sourceIds": [
@@ -75025,7 +75057,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-ccce467308",
-      "metaRank": 26,
+      "metaRank": 27,
       "name": "S1 Dirt",
       "score": 0.571,
       "sourceIds": [
@@ -75043,7 +75075,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-ccdaf27436",
-      "metaRank": 39,
+      "metaRank": 40,
       "name": "V1",
       "score": 0.511,
       "sourceIds": [
@@ -77015,7 +77047,7 @@
         "en": "Great suspension and a grip advantage on pure dirt.",
         "pt-br": "Ótima suspensão e vantagem de aderência na terra pura."
       },
-      "metaRank": 37,
+      "metaRank": 38,
       "name": "S1 Dirt Grip Meta",
       "role": "allround",
       "score": 0.545,
@@ -80740,7 +80772,7 @@
         "en": "Excellent acceleration and cornering. On dirt the odd behaviour from rear-wheel steering fades, so it is a little easier to control.",
         "pt-br": "Ótimo em aceleração e nas curvas. Na terra, o comportamento estranho do esterço traseiro diminui, e o carro fica um pouco mais fácil de controlar."
       },
-      "metaRank": 23,
+      "metaRank": 24,
       "name": "S1 dirt AWD",
       "role": "allround",
       "score": 0.676,
@@ -81599,7 +81631,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-e06c2714ad",
-      "metaRank": 26,
+      "metaRank": 27,
       "name": "S1 Dirt Updated",
       "score": 0.571,
       "sourceIds": [
@@ -81635,7 +81667,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-e0aa6498b7",
-      "metaRank": 46,
+      "metaRank": 47,
       "name": "S1 dirt nice car",
       "score": 0.4,
       "sourceIds": [
@@ -82691,40 +82723,17 @@
         "off-meta"
       ],
       "class": "S1",
-      "credited": true,
-      "difficulty": "medium",
       "drivetrain": "AWD",
       "id": "nc-e43fb63942",
-      "lapRefs": [
-        {
-          "time": "1:01.5",
-          "track": "Ine"
-        },
-        {
-          "time": "49.9",
-          "track": "Sekibe"
-        },
-        {
-          "time": "55.6",
-          "track": "Sunflower"
-        }
-      ],
-      "metaNotes": "伊根 1:01.5 石部49.9 向日葵55.6 全段加速非常快 弯速也不算太慢 悬挂不稳定 弯道需控油 有一定难度",
-      "metaNotesI18n": {
-        "en": "Very strong acceleration throughout and reasonable cornering. Unstable suspension: modulate the throttle in corners. Somewhat tricky.",
-        "pt-br": "Aceleração fortíssima em toda a faixa e curvas razoáveis. Suspensão instável: dose o acelerador nas curvas. Um pouco difícil."
-      },
-      "metaRank": 24,
+      "metaRank": 25,
       "name": "S1 Dirt All-Around (55.6 Sunflower)",
-      "role": "power",
-      "score": 0.61,
+      "score": 0.55,
       "sourceIds": [
         "kleis"
       ],
       "surface": "dirt",
       "tier": "t0.5",
       "tierSource": "meta-table",
-      "tires": "offroad",
       "tunerId": "thedannny"
     },
     {
@@ -85140,7 +85149,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-eae4ea507d",
-      "metaRank": 21,
+      "metaRank": 22,
       "name": "S1 Dirt",
       "score": 0.55,
       "sourceIds": [
@@ -85725,7 +85734,7 @@
         }
       ],
       "metaNotes": "伊根 1:01.5 2倍泥地下压力倍率 泥地弯速快 和A级一样的操控配置 公路略慢 加速迅猛 泥地可以把公路段的劣势补回来 后置引擎过弯容易甩 难度较高",
-      "metaRank": 18,
+      "metaRank": 19,
       "name": "S1 dirt AWD",
       "role": "power",
       "score": 0.61,
@@ -86956,7 +86965,7 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-ef28cc399b",
-      "metaRank": 20,
+      "metaRank": 21,
       "name": "S1 Dirt Machinery",
       "score": 0.616,
       "sourceIds": [
@@ -87725,7 +87734,7 @@
         "en": "Very strong acceleration throughout and reasonable cornering. Unstable suspension: modulate the throttle in corners. Somewhat tricky.",
         "pt-br": "Aceleração fortíssima em toda a faixa e curvas razoáveis. Suspensão instável: dose o acelerador nas curvas. Um pouco difícil."
       },
-      "metaRank": 24,
+      "metaRank": 25,
       "name": "S1 dirt AWD",
       "role": "power",
       "score": 0.61,
@@ -91701,14 +91710,15 @@
       "class": "S1",
       "drivetrain": "AWD",
       "id": "nc-fd795eb620",
+      "metaRank": 11,
       "name": "S1 Dirt | 56.6 Sunflower",
-      "score": 0.474,
+      "score": 0.55,
       "sourceIds": [
         "kleis"
       ],
       "surface": "dirt",
-      "tier": "t3",
-      "tierSource": "default",
+      "tier": "t0.5",
+      "tierSource": "meta-table",
       "tunerId": "whatuplosers917"
     },
     {
@@ -93979,7 +93989,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 42,
+      "metaRank": 43,
       "name": "头顶戴帽子",
       "nameI18n": {
         "en": "Hat on the head",
@@ -94175,7 +94185,7 @@
         "en": "Slight understeer on corner exit.",
         "pt-br": "Sai um pouco de frente na saída das curvas."
       },
-      "metaRank": 14,
+      "metaRank": 15,
       "name": "RV12 Dirt Full Aero Grip V1.4",
       "role": "handling",
       "score": 0.676,
@@ -94312,7 +94322,7 @@
         "en": "Brutal acceleration; good for online.",
         "pt-br": "Aceleração brutal; bom para online."
       },
-      "metaRank": 38,
+      "metaRank": 39,
       "name": "Dirt T0.5 v2.1",
       "role": "allround",
       "score": 0.463,
@@ -97802,7 +97812,7 @@
         "en": "Good low and mid-range acceleration and decent handling, but the rear engine feels odd: takes getting used to.",
         "pt-br": "Boa aceleração em baixa e média e curvas razoáveis, mas o motor traseiro dá uma sensação estranha: precisa se acostumar."
       },
-      "metaRank": 12,
+      "metaRank": 13,
       "name": "Ine 01.5Clean/01.3 Dirt Meta",
       "role": "handling",
       "score": 0.62,
@@ -98018,7 +98028,7 @@
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "sc-162328536",
-      "metaRank": 48,
+      "metaRank": 49,
       "name": "Rally T1",
       "role": "handling",
       "score": 0.57,
@@ -98433,7 +98443,7 @@
         "en": "Brutal acceleration and great grip on rough surfaces.",
         "pt-br": "Aceleração brutal e muita aderência em piso ruim."
       },
-      "metaRank": 25,
+      "metaRank": 26,
       "name": "Dirt Sprint Meta Ine 01.8Clean/Sekibe 50.2Clean",
       "role": "power",
       "score": 0.538,
@@ -99553,7 +99563,7 @@
         "en": "Steering feels a bit heavy.",
         "pt-br": "Direção um pouco pesada."
       },
-      "metaRank": 43,
+      "metaRank": 44,
       "name": "RV8 Dirt Stock Look V1.1",
       "role": "allround",
       "score": 0.49,
@@ -100171,7 +100181,7 @@
         "en": "Stable with race suspension, nimble with rally suspension.",
         "pt-br": "Estável com suspensão de corrida, ágil com suspensão de rali."
       },
-      "metaRank": 32,
+      "metaRank": 33,
       "name": "S1 Dirt Grip",
       "role": "allround",
       "score": 0.618,
@@ -100786,7 +100796,7 @@
         "en": "Very fast in corners with a great feel, and holds its own in acceleration.",
         "pt-br": "Muito rápido nas curvas, com ótima sensação, e não perde na aceleração."
       },
-      "metaRank": 20,
+      "metaRank": 21,
       "name": "EZ Dirt Allround META",
       "role": "allround",
       "score": 0.674,
@@ -101192,7 +101202,7 @@
         "en": "Good power, poor grip on rough surfaces; hard to get the hang of.",
         "pt-br": "Boa potência, pouca aderência em piso ruim; difícil de pegar a mão."
       },
-      "metaRank": 21,
+      "metaRank": 22,
       "name": "Ine 1:01.9 Dirt Meta 1.0 (CLK Mini)",
       "role": "allround",
       "score": 0.696,
@@ -101230,7 +101240,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 44,
+      "metaRank": 45,
       "name": "Dirt Stock Look Grip V1.2",
       "role": "handling",
       "score": 0.552,
@@ -101346,7 +101356,7 @@
       "difficulty": "very-easy",
       "drivetrain": "AWD",
       "id": "sc-304401652",
-      "metaRank": 40,
+      "metaRank": 41,
       "name": "S1 Dirt Grip",
       "role": "allround",
       "score": 0.548,
@@ -101749,7 +101759,7 @@
         "en": "Strong on sprint tracks; very fast low and mid-range acceleration.",
         "pt-br": "Forte em provas de sprint; aceleração muito rápida em baixa e média."
       },
-      "metaRank": 27,
+      "metaRank": 28,
       "name": "S1 Dirt Grip",
       "role": "allround",
       "score": 0.646,
@@ -103459,7 +103469,7 @@
         "en": "",
         "pt-br": ""
       },
-      "metaRank": 41,
+      "metaRank": 42,
       "name": "5.0 Dirt Stock Look Grip V1.2",
       "role": "allround",
       "score": 0.552,
@@ -106112,7 +106122,7 @@
         "en": "Feels the same as in FH5; a little down on power.",
         "pt-br": "A sensação é igual à do FH5; um pouco mais fraco de potência."
       },
-      "metaRank": 47,
+      "metaRank": 48,
       "name": "maybe t1+?",
       "role": "handling",
       "score": 0.434,
@@ -106562,7 +106572,7 @@
       "difficulty": "medium",
       "drivetrain": "AWD",
       "id": "sc-804317851",
-      "metaRank": 45,
+      "metaRank": 46,
       "name": "S1 Dirt General",
       "role": "allround",
       "score": 0.524,
@@ -107233,7 +107243,7 @@
       "class": "S1",
       "createdAt": "2026-08-11",
       "id": "sc-841979896",
-      "metaRank": 26,
+      "metaRank": 27,
       "name": "Dirt Allround META Sunflower 55.3 A/M",
       "score": 0.583,
       "shareCode": "841979896",
@@ -107460,7 +107470,7 @@
       ],
       "class": "S1",
       "id": "sc-869854729",
-      "metaRank": 19,
+      "metaRank": 20,
       "name": "S1 Dirt Handling-Allround",
       "score": 0.604,
       "shareCode": "869854729",
@@ -107684,7 +107694,7 @@
         "en": "Clean lap at Sunflower. Use race suspension; quick in a straight line; good for online.",
         "pt-br": "Volta limpa no Sunflower. Use a suspensão de corrida; acelera rápido nas retas; bom para online."
       },
-      "metaRank": 39,
+      "metaRank": 40,
       "name": "S1 Dirt 2.0",
       "role": "allround",
       "score": 0.55,

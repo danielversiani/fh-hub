@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T06:23:48.554Z",
+  "generatedAt": "2027-01-02T14:31:19.674Z",
   "items": [
     {
       "author": "Noa Miyako",
@@ -20414,6 +20414,7 @@
               "en": "Tuner",
               "pt-br": "Tunador"
             },
+            "",
             {
               "en": "Notes",
               "pt-br": "Observações"
@@ -20461,6 +20462,7 @@
                 },
                 "MSR Sam",
                 "",
+                "",
                 {
                   "en": "Treasure car",
                   "pt-br": "Carro tesouro"
@@ -20484,11 +20486,74 @@
                 "",
                 "VSM Huon",
                 "",
+                "",
                 ""
               ],
               "row": 4,
               "tunerIds": {
                 "9": "vsm-huon"
+              }
+            },
+            {
+              "carId": "2024-subaru-outback-wilderness",
+              "cells": [
+                "Subaru",
+                "2024 Subaru Outback Wilderness",
+                "A 700",
+                {
+                  "en": "Road and street",
+                  "pt-br": "Asfalto e rua"
+                },
+                "T1.5",
+                "AWD",
+                {
+                  "en": "Easy",
+                  "pt-br": "Fácil"
+                },
+                {
+                  "en": "Rally tires",
+                  "pt-br": "Pneu de rali"
+                },
+                {
+                  "en": "All-round",
+                  "pt-br": "Completo"
+                },
+                "MSR Hokaze",
+                "LetzeLU",
+                {
+                  "en": "Shirakawa 1:01.1",
+                  "pt-br": "Shirakawa 1:01.1"
+                },
+                {
+                  "en": "Festival Playlist reward",
+                  "pt-br": "Recompensa da Festival Playlist"
+                }
+              ],
+              "row": 5,
+              "tunerIds": {
+                "9": "msr-hokaze",
+                "10": "letzelu"
+              }
+            },
+            {
+              "cells": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "K1Z Bard",
+                "",
+                "",
+                ""
+              ],
+              "row": 6,
+              "tunerIds": {
+                "9": "k1z-bard"
               }
             },
             {
@@ -20508,26 +20573,27 @@
                   "pt-br": "Fácil"
                 },
                 {
-                  "en": "Rally tires",
-                  "pt-br": "Pneu de rali"
+                  "en": "Off-road tires",
+                  "pt-br": "Pneu off-road"
                 },
                 {
                   "en": "All-round",
                   "pt-br": "Completo"
                 },
-                "K1Z Bard",
+                "MSR Hokaze",
+                "",
                 {
-                  "en": "Shirakawa 1:06.4",
-                  "pt-br": "Shirakawa 1:06.4"
+                  "en": "Shirakawa 1:06.3",
+                  "pt-br": "Shirakawa 1:06.3"
                 },
                 {
                   "en": "Festival Playlist reward",
                   "pt-br": "Recompensa da Festival Playlist"
                 }
               ],
-              "row": 5,
+              "row": 7,
               "tunerIds": {
-                "9": "k1z-bard"
+                "9": "msr-hokaze"
               }
             },
             {
@@ -20556,12 +20622,13 @@
                 },
                 "CaiGou YYY",
                 "",
+                "",
                 {
                   "en": "Festival Playlist reward",
                   "pt-br": "Recompensa da Festival Playlist"
                 }
               ],
-              "row": 7,
+              "row": 9,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -20579,9 +20646,10 @@
                 "",
                 "Noa Seako",
                 "",
+                "",
                 ""
               ],
-              "row": 8,
+              "row": 10,
               "tunerIds": {
                 "9": "noa-seako"
               }
@@ -20612,12 +20680,13 @@
                 },
                 "CaiGou YYY",
                 "",
+                "",
                 {
                   "en": "Festival Playlist reward",
                   "pt-br": "Recompensa da Festival Playlist"
                 }
               ],
-              "row": 9,
+              "row": 11,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -20706,6 +20775,44 @@
               "row": 1
             },
             {
+              "carId": "2016-dodge-viper-acr",
+              "cells": [
+                "Dodge",
+                "2016 Dodge Viper ACR",
+                "S1 800",
+                {
+                  "en": "Dirt",
+                  "pt-br": "Terra"
+                },
+                "T0.5",
+                "AWD",
+                {
+                  "en": "Medium",
+                  "pt-br": "Médio"
+                },
+                {
+                  "en": "Off-road tires",
+                  "pt-br": "Pneu off-road"
+                },
+                {
+                  "en": "All-round",
+                  "pt-br": "Completo"
+                },
+                "CaiGou YYY",
+                "",
+                "",
+                {
+                  "en": "Wheelspin",
+                  "pt-br": "Roleta"
+                },
+                "27.1.2"
+              ],
+              "row": 3,
+              "tunerIds": {
+                "9": "caigou-yyy"
+              }
+            },
+            {
               "carId": "1974-honda-civic-rs",
               "cells": [
                 "Honda",
@@ -20741,7 +20848,7 @@
                 },
                 "27.1.1"
               ],
-              "row": 3,
+              "row": 5,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -20779,7 +20886,7 @@
                 },
                 "26.12.31"
               ],
-              "row": 5,
+              "row": 7,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -20817,7 +20924,7 @@
                 },
                 "26.12.30"
               ],
-              "row": 7,
+              "row": 9,
               "tunerIds": {
                 "9": "noa-seako"
               }
@@ -20855,7 +20962,7 @@
                 },
                 "26.12.29"
               ],
-              "row": 9,
+              "row": 11,
               "tunerIds": {
                 "9": "noa-seako"
               }
@@ -20893,7 +21000,7 @@
                 },
                 "26.12.29"
               ],
-              "row": 11,
+              "row": 13,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -20931,7 +21038,7 @@
                 },
                 "26.12.28"
               ],
-              "row": 13,
+              "row": 15,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -20969,7 +21076,7 @@
                 },
                 "26.12.28"
               ],
-              "row": 15,
+              "row": 17,
               "tunerIds": {
                 "9": "noa-seako"
               }
@@ -21010,7 +21117,7 @@
                 },
                 "26.12.28"
               ],
-              "row": 17,
+              "row": 19,
               "tunerIds": {
                 "9": "vladxlr"
               }
@@ -21051,7 +21158,7 @@
                 },
                 "26.12.28"
               ],
-              "row": 19,
+              "row": 21,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -21089,7 +21196,7 @@
                 },
                 "26.12.27"
               ],
-              "row": 21,
+              "row": 23,
               "tunerIds": {
                 "9": "msr-mian"
               }
@@ -21127,7 +21234,7 @@
                 },
                 "26.12.27"
               ],
-              "row": 23,
+              "row": 25,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -21149,7 +21256,7 @@
                 "",
                 ""
               ],
-              "row": 24,
+              "row": 26,
               "tunerIds": {
                 "9": "msr-ane3tr"
               }
@@ -21187,7 +21294,7 @@
                 },
                 "26.12.25"
               ],
-              "row": 25,
+              "row": 27,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -21228,7 +21335,7 @@
                 },
                 "26.12.24"
               ],
-              "row": 27,
+              "row": 29,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -21269,7 +21376,7 @@
                 },
                 "26.12.24"
               ],
-              "row": 29,
+              "row": 31,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -21310,7 +21417,7 @@
                 },
                 "26.12.24"
               ],
-              "row": 31,
+              "row": 33,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -21348,7 +21455,7 @@
                 },
                 "26.12.24"
               ],
-              "row": 33,
+              "row": 35,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -21386,7 +21493,7 @@
                 },
                 "26.12.21"
               ],
-              "row": 35,
+              "row": 37,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -21408,7 +21515,7 @@
                 "",
                 ""
               ],
-              "row": 36,
+              "row": 38,
               "tunerIds": {
                 "9": "noa-seako"
               }
@@ -21446,7 +21553,7 @@
                 },
                 "26.12.20"
               ],
-              "row": 37,
+              "row": 39,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -21484,7 +21591,7 @@
                 },
                 "26.12.20"
               ],
-              "row": 39,
+              "row": 41,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -21525,7 +21632,7 @@
                 },
                 "26.12.20"
               ],
-              "row": 41,
+              "row": 43,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -21566,7 +21673,7 @@
                 },
                 "26.12.20"
               ],
-              "row": 43,
+              "row": 45,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -21604,7 +21711,7 @@
                 },
                 "26.12.20"
               ],
-              "row": 45,
+              "row": 47,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -21645,7 +21752,7 @@
                 },
                 "26.12.20"
               ],
-              "row": 47,
+              "row": 49,
               "tunerIds": {
                 "9": "letzelu"
               }
@@ -21683,7 +21790,7 @@
                 },
                 "26.12.19"
               ],
-              "row": 49,
+              "row": 51,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -21721,7 +21828,7 @@
                 },
                 "26.12.19"
               ],
-              "row": 51,
+              "row": 53,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -21759,7 +21866,7 @@
                 },
                 "26.12.19"
               ],
-              "row": 53,
+              "row": 55,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -21797,7 +21904,7 @@
                 },
                 "26.12.19"
               ],
-              "row": 55,
+              "row": 57,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -21838,7 +21945,7 @@
                 },
                 "26.12.18"
               ],
-              "row": 57,
+              "row": 59,
               "tunerIds": {
                 "9": "noa-seako"
               }
@@ -21876,7 +21983,7 @@
                 },
                 "26.12.17"
               ],
-              "row": 59,
+              "row": 61,
               "tunerIds": {
                 "9": "noa-seako"
               }
@@ -21917,7 +22024,7 @@
                 },
                 "26.12.16"
               ],
-              "row": 61,
+              "row": 63,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -21955,7 +22062,7 @@
                 },
                 "26.12.16"
               ],
-              "row": 63,
+              "row": 65,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -21993,7 +22100,7 @@
                 },
                 "26.12.16"
               ],
-              "row": 65,
+              "row": 67,
               "tunerIds": {
                 "9": "noa-seako"
               }
@@ -22034,7 +22141,7 @@
                 },
                 "26.12.15"
               ],
-              "row": 67,
+              "row": 69,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -22072,7 +22179,7 @@
                 },
                 "26.12.15"
               ],
-              "row": 69,
+              "row": 71,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -22110,7 +22217,7 @@
                 },
                 "26.12.15"
               ],
-              "row": 71,
+              "row": 73,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -22148,7 +22255,7 @@
                 },
                 "26.12.15"
               ],
-              "row": 73,
+              "row": 75,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -22189,7 +22296,7 @@
                 },
                 "26.12.13"
               ],
-              "row": 75,
+              "row": 77,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -22230,7 +22337,7 @@
                 },
                 "26.12.14"
               ],
-              "row": 77,
+              "row": 79,
               "tunerIds": {
                 "9": "k1z-bard"
               }
@@ -22252,7 +22359,7 @@
                 "",
                 ""
               ],
-              "row": 78,
+              "row": 80,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -22293,7 +22400,7 @@
                 },
                 "26.12.14"
               ],
-              "row": 79,
+              "row": 81,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -22334,7 +22441,7 @@
                 },
                 "26.12.14"
               ],
-              "row": 81,
+              "row": 83,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -22375,7 +22482,7 @@
                 },
                 "26.12.13"
               ],
-              "row": 83,
+              "row": 85,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -22397,7 +22504,7 @@
                 "",
                 ""
               ],
-              "row": 84,
+              "row": 86,
               "tunerIds": {
                 "9": "k1z-bard"
               }
@@ -22438,7 +22545,7 @@
                 },
                 "26.12.13"
               ],
-              "row": 85,
+              "row": 87,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -22479,7 +22586,7 @@
                 },
                 "26.12.13"
               ],
-              "row": 87,
+              "row": 89,
               "tunerIds": {
                 "9": "k1z-bard"
               }
@@ -22501,7 +22608,7 @@
                 "",
                 ""
               ],
-              "row": 88,
+              "row": 90,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -22542,7 +22649,7 @@
                 },
                 "26.12.13"
               ],
-              "row": 89,
+              "row": 91,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -22564,7 +22671,7 @@
                 "",
                 ""
               ],
-              "row": 90,
+              "row": 92,
               "tunerIds": {
                 "9": "k1z-bard"
               }
@@ -22605,7 +22712,7 @@
                 },
                 "26.12.13"
               ],
-              "row": 91,
+              "row": 93,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -22627,7 +22734,7 @@
                 "",
                 ""
               ],
-              "row": 92,
+              "row": 94,
               "tunerIds": {
                 "9": "k1z-bard"
               }
@@ -22668,7 +22775,7 @@
                 },
                 "26.12.13"
               ],
-              "row": 93,
+              "row": 95,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -22690,7 +22797,7 @@
                 "",
                 ""
               ],
-              "row": 94,
+              "row": 96,
               "tunerIds": {
                 "9": "k1z-bard"
               }
@@ -22731,7 +22838,7 @@
                 },
                 "26.12.12"
               ],
-              "row": 95,
+              "row": 97,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -22772,7 +22879,7 @@
                 },
                 "26.12.12"
               ],
-              "row": 97,
+              "row": 99,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -22813,7 +22920,7 @@
                 },
                 "26.12.12"
               ],
-              "row": 99,
+              "row": 101,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -22854,7 +22961,7 @@
                 },
                 "26.12.10"
               ],
-              "row": 101,
+              "row": 103,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -22895,7 +23002,7 @@
                 },
                 "26.12.10"
               ],
-              "row": 103,
+              "row": 105,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -22936,7 +23043,7 @@
                 },
                 "26.12.9"
               ],
-              "row": 105,
+              "row": 107,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -22977,7 +23084,7 @@
                 },
                 "26.12.9"
               ],
-              "row": 107,
+              "row": 109,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -23018,7 +23125,7 @@
                 },
                 "26.12.8"
               ],
-              "row": 109,
+              "row": 111,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -23059,7 +23166,7 @@
                 },
                 "26.12.8"
               ],
-              "row": 111,
+              "row": 113,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -23081,7 +23188,7 @@
                 "",
                 ""
               ],
-              "row": 112,
+              "row": 114,
               "tunerIds": {
                 "9": "sr1-rain"
               }
@@ -23122,7 +23229,7 @@
                 },
                 "26.12.8"
               ],
-              "row": 113,
+              "row": 115,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -23163,7 +23270,7 @@
                 },
                 "26.12.8"
               ],
-              "row": 115,
+              "row": 117,
               "tunerIds": {
                 "9": "sr1-rain"
               }
@@ -23185,7 +23292,7 @@
                 "",
                 ""
               ],
-              "row": 116,
+              "row": 118,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -23226,7 +23333,7 @@
                 },
                 "26.12.8"
               ],
-              "row": 117,
+              "row": 119,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -23267,7 +23374,7 @@
                 },
                 "26.12.8"
               ],
-              "row": 119,
+              "row": 121,
               "tunerIds": {
                 "9": "msr-ane3tr"
               }
@@ -23289,7 +23396,7 @@
                 "",
                 ""
               ],
-              "row": 120,
+              "row": 122,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -23330,7 +23437,7 @@
                 },
                 "26.12.8"
               ],
-              "row": 121,
+              "row": 123,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -23352,7 +23459,7 @@
                 "",
                 ""
               ],
-              "row": 122,
+              "row": 124,
               "tunerIds": {
                 "9": "k1z-bard"
               }
@@ -23393,7 +23500,7 @@
                 },
                 "26.12.8"
               ],
-              "row": 123,
+              "row": 125,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -23434,7 +23541,7 @@
                 },
                 "26.12.8"
               ],
-              "row": 125,
+              "row": 127,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -23475,7 +23582,7 @@
                 },
                 "26.12.7"
               ],
-              "row": 127,
+              "row": 129,
               "tunerIds": {
                 "9": "k1z-bard"
               }
@@ -23516,7 +23623,7 @@
                 },
                 "26.12.7"
               ],
-              "row": 129,
+              "row": 131,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -23557,7 +23664,7 @@
                 },
                 "26.12.7"
               ],
-              "row": 131,
+              "row": 133,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -23598,7 +23705,7 @@
                 },
                 "26.12.7"
               ],
-              "row": 133,
+              "row": 135,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -23620,7 +23727,7 @@
                 "",
                 ""
               ],
-              "row": 134,
+              "row": 136,
               "tunerIds": {
                 "9": "k1z-bard"
               }
@@ -23660,7 +23767,7 @@
                 },
                 "26.12.7"
               ],
-              "row": 135,
+              "row": 137,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -23682,7 +23789,7 @@
                 "",
                 ""
               ],
-              "row": 136,
+              "row": 138,
               "tunerIds": {
                 "9": "k1z-bard"
               }
@@ -23723,7 +23830,7 @@
                 },
                 "26.12.7"
               ],
-              "row": 137,
+              "row": 139,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -23764,7 +23871,7 @@
                 },
                 "26.12.7"
               ],
-              "row": 139,
+              "row": 141,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -23805,7 +23912,7 @@
                 },
                 "26.12.7"
               ],
-              "row": 141,
+              "row": 143,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -23846,7 +23953,7 @@
                 },
                 "26.12.7"
               ],
-              "row": 143,
+              "row": 145,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -23887,7 +23994,7 @@
                 },
                 "26.12.7"
               ],
-              "row": 145,
+              "row": 147,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -23928,7 +24035,7 @@
                 },
                 "26.12.7"
               ],
-              "row": 147,
+              "row": 149,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -23969,7 +24076,7 @@
                 },
                 "26.12.7"
               ],
-              "row": 149,
+              "row": 151,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -24010,7 +24117,7 @@
                 },
                 "26.12.7"
               ],
-              "row": 151,
+              "row": 153,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -24051,7 +24158,7 @@
                 },
                 "26.12.7"
               ],
-              "row": 153,
+              "row": 155,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -24092,7 +24199,7 @@
                 },
                 "26.12.7"
               ],
-              "row": 155,
+              "row": 157,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -24133,7 +24240,7 @@
                 },
                 "26.12.6"
               ],
-              "row": 157,
+              "row": 159,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -24174,7 +24281,7 @@
                 },
                 "26.12.6"
               ],
-              "row": 159,
+              "row": 161,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -24215,7 +24322,7 @@
                 },
                 "26.12.6"
               ],
-              "row": 161,
+              "row": 163,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -24256,7 +24363,7 @@
                 },
                 "26.12.6"
               ],
-              "row": 163,
+              "row": 165,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -24297,7 +24404,7 @@
                 },
                 "26.12.6"
               ],
-              "row": 165,
+              "row": 167,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -24338,7 +24445,7 @@
                 },
                 "26.12.6"
               ],
-              "row": 167,
+              "row": 169,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -24379,7 +24486,7 @@
                 },
                 "26.12.6"
               ],
-              "row": 169,
+              "row": 171,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -24420,7 +24527,7 @@
                 },
                 "26.12.6"
               ],
-              "row": 171,
+              "row": 173,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -24461,7 +24568,7 @@
                 },
                 "26.12.6"
               ],
-              "row": 173,
+              "row": 175,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -24502,7 +24609,7 @@
                 },
                 "26.12.6"
               ],
-              "row": 175,
+              "row": 177,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -24543,7 +24650,7 @@
                 },
                 "26.12.6"
               ],
-              "row": 177,
+              "row": 179,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -24584,7 +24691,7 @@
                 },
                 "26.12.6"
               ],
-              "row": 179,
+              "row": 181,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -24625,7 +24732,7 @@
                 },
                 "26.12.6"
               ],
-              "row": 181,
+              "row": 183,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -24666,7 +24773,7 @@
                 },
                 "26.12.6"
               ],
-              "row": 183,
+              "row": 185,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -24707,7 +24814,7 @@
                 },
                 "26.12.6"
               ],
-              "row": 185,
+              "row": 187,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -24748,7 +24855,7 @@
                 },
                 "26.12.6"
               ],
-              "row": 187,
+              "row": 189,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -24789,7 +24896,7 @@
                 },
                 "26.12.5"
               ],
-              "row": 189,
+              "row": 191,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -24830,7 +24937,7 @@
                 },
                 "26.12.5"
               ],
-              "row": 191,
+              "row": 193,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -24852,7 +24959,7 @@
                 "",
                 ""
               ],
-              "row": 192,
+              "row": 194,
               "tunerIds": {
                 "9": "msr-ane3tr"
               }
@@ -24893,7 +25000,7 @@
                 },
                 "26.12.5"
               ],
-              "row": 193,
+              "row": 195,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -24915,7 +25022,7 @@
                 "",
                 ""
               ],
-              "row": 194,
+              "row": 196,
               "tunerIds": {
                 "9": "msr-ane3tr"
               }
@@ -24956,7 +25063,7 @@
                 },
                 "26.12.5"
               ],
-              "row": 195,
+              "row": 197,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -24978,7 +25085,7 @@
                 "",
                 ""
               ],
-              "row": 196,
+              "row": 198,
               "tunerIds": {
                 "9": "msr-ane3tr"
               }
@@ -25019,7 +25126,7 @@
                 },
                 "26.12.5"
               ],
-              "row": 197,
+              "row": 199,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -25060,7 +25167,7 @@
                 },
                 "26.12.5"
               ],
-              "row": 199,
+              "row": 201,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -25082,7 +25189,7 @@
                 "",
                 ""
               ],
-              "row": 200,
+              "row": 202,
               "tunerIds": {
                 "9": "k1z-bard"
               }
@@ -25123,7 +25230,7 @@
                 },
                 "26.12.5"
               ],
-              "row": 201,
+              "row": 203,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -25145,7 +25252,7 @@
                 "",
                 ""
               ],
-              "row": 202,
+              "row": 204,
               "tunerIds": {
                 "9": "sr1-rain"
               }
@@ -25186,7 +25293,7 @@
                 },
                 "26.12.5"
               ],
-              "row": 203,
+              "row": 205,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -25208,7 +25315,7 @@
                 "",
                 ""
               ],
-              "row": 204,
+              "row": 206,
               "tunerIds": {
                 "9": "k1z-bard"
               }
@@ -25249,7 +25356,7 @@
                 },
                 "26.12.5"
               ],
-              "row": 205,
+              "row": 207,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -25271,7 +25378,7 @@
                 "",
                 ""
               ],
-              "row": 206,
+              "row": 208,
               "tunerIds": {
                 "9": "k1z-bard"
               }
@@ -25312,7 +25419,7 @@
                 },
                 "26.12.5"
               ],
-              "row": 207,
+              "row": 209,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -25334,7 +25441,7 @@
                 "",
                 ""
               ],
-              "row": 208,
+              "row": 210,
               "tunerIds": {
                 "9": "k1z-bard"
               }
@@ -25375,7 +25482,7 @@
                 },
                 "26.12.5"
               ],
-              "row": 209,
+              "row": 211,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -25416,7 +25523,7 @@
                 },
                 "26.12.5"
               ],
-              "row": 211,
+              "row": 213,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -25438,7 +25545,7 @@
                 "",
                 ""
               ],
-              "row": 212,
+              "row": 214,
               "tunerIds": {
                 "9": "k1z-bard"
               }
@@ -25479,7 +25586,7 @@
                 },
                 "26.12.5"
               ],
-              "row": 213,
+              "row": 215,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -25501,7 +25608,7 @@
                 "",
                 ""
               ],
-              "row": 214,
+              "row": 216,
               "tunerIds": {
                 "9": "k1z-bard"
               }
@@ -25542,7 +25649,7 @@
                 },
                 "26.12.5"
               ],
-              "row": 215,
+              "row": 217,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -25583,7 +25690,7 @@
                 },
                 "26.12.5"
               ],
-              "row": 217,
+              "row": 219,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -25624,7 +25731,7 @@
                 },
                 "26.12.5"
               ],
-              "row": 219,
+              "row": 221,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -25665,7 +25772,7 @@
                 },
                 "26.12.5"
               ],
-              "row": 221,
+              "row": 223,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -25687,7 +25794,7 @@
                 "",
                 ""
               ],
-              "row": 222,
+              "row": 224,
               "tunerIds": {
                 "9": "k1z-bard"
               }
@@ -25728,7 +25835,7 @@
                 },
                 "26.12.5"
               ],
-              "row": 223,
+              "row": 225,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -25769,7 +25876,7 @@
                 },
                 "26.12.5"
               ],
-              "row": 225,
+              "row": 227,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -25810,7 +25917,7 @@
                 },
                 "26.12.5"
               ],
-              "row": 227,
+              "row": 229,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -25851,7 +25958,7 @@
                 },
                 "26.12.5"
               ],
-              "row": 229,
+              "row": 231,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -25892,7 +25999,7 @@
                 },
                 "26.12.5"
               ],
-              "row": 231,
+              "row": 233,
               "tunerIds": {
                 "9": "letzelu"
               }
@@ -25933,7 +26040,7 @@
                 },
                 "26.12.5"
               ],
-              "row": 233,
+              "row": 235,
               "tunerIds": {
                 "9": "msr-hokaze",
                 "10": "noa-miyako"
@@ -25956,7 +26063,7 @@
                 "",
                 ""
               ],
-              "row": 234,
+              "row": 236,
               "tunerIds": {
                 "9": "k1z-bard"
               }
@@ -25997,7 +26104,7 @@
                 },
                 "26.12.5"
               ],
-              "row": 235,
+              "row": 237,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -26038,7 +26145,7 @@
                 },
                 "26.12.4"
               ],
-              "row": 237,
+              "row": 239,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -26079,7 +26186,7 @@
                 },
                 "26.12.4"
               ],
-              "row": 239,
+              "row": 241,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -26120,7 +26227,7 @@
                 },
                 "26.12.4"
               ],
-              "row": 241,
+              "row": 243,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -26161,7 +26268,7 @@
                 },
                 "26.12.4"
               ],
-              "row": 243,
+              "row": 245,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -26202,7 +26309,7 @@
                 },
                 "26.12.4"
               ],
-              "row": 245,
+              "row": 247,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -26243,7 +26350,7 @@
                 },
                 "26.12.4"
               ],
-              "row": 247,
+              "row": 249,
               "tunerIds": {
                 "9": "k1z-bard"
               }
@@ -26265,7 +26372,7 @@
                 "",
                 ""
               ],
-              "row": 248,
+              "row": 250,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -26306,7 +26413,7 @@
                 },
                 "26.12.4"
               ],
-              "row": 249,
+              "row": 251,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -26328,7 +26435,7 @@
                 "",
                 ""
               ],
-              "row": 250,
+              "row": 252,
               "tunerIds": {
                 "9": "k1z-bard"
               }
@@ -26369,7 +26476,7 @@
                 },
                 "26.12.4"
               ],
-              "row": 251,
+              "row": 253,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -26410,7 +26517,7 @@
                 },
                 "26.12.4"
               ],
-              "row": 253,
+              "row": 255,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -26451,7 +26558,7 @@
                 },
                 "26.12.4"
               ],
-              "row": 255,
+              "row": 257,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -26473,7 +26580,7 @@
                 "",
                 ""
               ],
-              "row": 256,
+              "row": 258,
               "tunerIds": {
                 "9": "k1z-bard"
               }
@@ -26514,7 +26621,7 @@
                 },
                 "26.12.4"
               ],
-              "row": 257,
+              "row": 259,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -26555,7 +26662,7 @@
                 },
                 "26.12.4"
               ],
-              "row": 259,
+              "row": 261,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -26596,7 +26703,7 @@
                 },
                 "26.12.4"
               ],
-              "row": 261,
+              "row": 263,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -26636,7 +26743,7 @@
                 },
                 "26.12.3"
               ],
-              "row": 263,
+              "row": 265,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -26677,7 +26784,7 @@
                 },
                 "26.12.3"
               ],
-              "row": 265,
+              "row": 267,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -26718,7 +26825,7 @@
                 },
                 "26.12.3"
               ],
-              "row": 267,
+              "row": 269,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -26759,7 +26866,7 @@
                 },
                 "26.12.3"
               ],
-              "row": 269,
+              "row": 271,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -26800,7 +26907,7 @@
                 },
                 "26.12.3"
               ],
-              "row": 271,
+              "row": 273,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -26841,7 +26948,7 @@
                 },
                 "26.12.3"
               ],
-              "row": 273,
+              "row": 275,
               "tunerIds": {
                 "9": "msr-sam"
               }
@@ -26863,7 +26970,7 @@
                 "",
                 ""
               ],
-              "row": 274,
+              "row": 276,
               "tunerIds": {
                 "9": "msr-pyke"
               }
@@ -26903,7 +27010,7 @@
                 },
                 "26.12.3"
               ],
-              "row": 275,
+              "row": 277,
               "tunerIds": {
                 "9": "letzelu"
               }
@@ -26944,7 +27051,7 @@
                 },
                 "26.12.3"
               ],
-              "row": 277,
+              "row": 279,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -26985,7 +27092,7 @@
                 },
                 "26.12.3"
               ],
-              "row": 279,
+              "row": 281,
               "tunerIds": {
                 "9": "noa-miyako",
                 "10": "letzelu"
@@ -27008,7 +27115,7 @@
                 "",
                 ""
               ],
-              "row": 280,
+              "row": 282,
               "tunerIds": {
                 "9": "k1z-bard"
               }
@@ -27049,7 +27156,7 @@
                 },
                 "26.12.3"
               ],
-              "row": 281,
+              "row": 283,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -27090,7 +27197,7 @@
                 },
                 "26.12.3"
               ],
-              "row": 283,
+              "row": 285,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -27112,7 +27219,7 @@
                 "",
                 ""
               ],
-              "row": 284,
+              "row": 286,
               "tunerIds": {
                 "9": "k1z-bard"
               }
@@ -27153,7 +27260,7 @@
                 },
                 "26.12.3"
               ],
-              "row": 285,
+              "row": 287,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -27194,7 +27301,7 @@
                 },
                 "26.12.3"
               ],
-              "row": 287,
+              "row": 289,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -27216,7 +27323,7 @@
                 "",
                 ""
               ],
-              "row": 288,
+              "row": 290,
               "tunerIds": {
                 "9": "k1z-bard"
               }
@@ -27257,7 +27364,7 @@
                 },
                 "26.12.3"
               ],
-              "row": 289,
+              "row": 291,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -27298,7 +27405,7 @@
                 },
                 "26.12.3"
               ],
-              "row": 291,
+              "row": 293,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -27339,7 +27446,7 @@
                 },
                 "26.12.3"
               ],
-              "row": 293,
+              "row": 295,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -27380,7 +27487,7 @@
                 },
                 "26.12.2"
               ],
-              "row": 295,
+              "row": 297,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -27421,7 +27528,7 @@
                 },
                 "26.12.2"
               ],
-              "row": 297,
+              "row": 299,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -27443,7 +27550,7 @@
                 "",
                 ""
               ],
-              "row": 298,
+              "row": 300,
               "tunerIds": {
                 "9": "sr1-rain"
               }
@@ -27484,7 +27591,7 @@
                 },
                 "26.12.2"
               ],
-              "row": 299,
+              "row": 301,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -27524,7 +27631,7 @@
                 },
                 "26.12.2"
               ],
-              "row": 301,
+              "row": 303,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -27565,7 +27672,7 @@
                 },
                 "26.12.2"
               ],
-              "row": 303,
+              "row": 305,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -27606,7 +27713,7 @@
                 },
                 "26.12.2"
               ],
-              "row": 305,
+              "row": 307,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -27647,7 +27754,7 @@
                 },
                 "26.12.2"
               ],
-              "row": 307,
+              "row": 309,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -27669,7 +27776,7 @@
                 "",
                 ""
               ],
-              "row": 308,
+              "row": 310,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -27710,7 +27817,7 @@
                 },
                 "26.12.2"
               ],
-              "row": 309,
+              "row": 311,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -27750,7 +27857,7 @@
                 },
                 "26.12.2"
               ],
-              "row": 311,
+              "row": 313,
               "tunerIds": {
                 "9": "letzelu"
               }
@@ -27791,7 +27898,7 @@
                 },
                 "26.12.2"
               ],
-              "row": 313,
+              "row": 315,
               "tunerIds": {
                 "9": "k1z-bard"
               }
@@ -27813,7 +27920,7 @@
                 "",
                 ""
               ],
-              "row": 314,
+              "row": 316,
               "tunerIds": {
                 "9": "letzelu"
               }
@@ -27854,7 +27961,7 @@
                 },
                 "26.12.2"
               ],
-              "row": 315,
+              "row": 317,
               "tunerIds": {
                 "9": "k1z-bard"
               }
@@ -27876,7 +27983,7 @@
                 "",
                 ""
               ],
-              "row": 316,
+              "row": 318,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -27917,7 +28024,7 @@
                 },
                 "26.12.1"
               ],
-              "row": 317,
+              "row": 319,
               "tunerIds": {
                 "9": "msr-hokaze",
                 "10": "letzelu"
@@ -27940,7 +28047,7 @@
                 "",
                 ""
               ],
-              "row": 318,
+              "row": 320,
               "tunerIds": {
                 "9": "k1z-bard"
               }
@@ -27981,7 +28088,7 @@
                 },
                 "26.12.1"
               ],
-              "row": 319,
+              "row": 321,
               "tunerIds": {
                 "9": "msr-ane3tr"
               }
@@ -28022,7 +28129,7 @@
                 },
                 "26.12.1"
               ],
-              "row": 321,
+              "row": 323,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -28044,7 +28151,7 @@
                 "",
                 ""
               ],
-              "row": 322,
+              "row": 324,
               "tunerIds": {
                 "9": "msr-ane3tr"
               }
@@ -28085,7 +28192,7 @@
                 },
                 "26.12.1"
               ],
-              "row": 323,
+              "row": 325,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -28126,7 +28233,7 @@
                 },
                 "26.11.5"
               ],
-              "row": 325,
+              "row": 327,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -28167,7 +28274,7 @@
                 },
                 "26.12.1"
               ],
-              "row": 327,
+              "row": 329,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -28208,7 +28315,7 @@
                 },
                 "26.12.1"
               ],
-              "row": 329,
+              "row": 331,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -28249,7 +28356,7 @@
                 },
                 "26.12.1"
               ],
-              "row": 331,
+              "row": 333,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -28290,7 +28397,7 @@
                 },
                 "26.12.1"
               ],
-              "row": 333,
+              "row": 335,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -28331,7 +28438,7 @@
                 },
                 "26.12.1"
               ],
-              "row": 335,
+              "row": 337,
               "tunerIds": {
                 "9": "sr1-rain"
               }
@@ -28353,7 +28460,7 @@
                 "",
                 ""
               ],
-              "row": 336,
+              "row": 338,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -28394,7 +28501,7 @@
                 },
                 "26.12.1"
               ],
-              "row": 337,
+              "row": 339,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -28435,7 +28542,7 @@
                 },
                 "26.12.1"
               ],
-              "row": 339,
+              "row": 341,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -28476,7 +28583,7 @@
                 },
                 "26.12.1"
               ],
-              "row": 341,
+              "row": 343,
               "tunerIds": {
                 "9": "letzelu"
               }
@@ -28517,7 +28624,7 @@
                 },
                 "26.12.1"
               ],
-              "row": 343,
+              "row": 345,
               "tunerIds": {
                 "9": "msr-hokaze"
               }
@@ -28558,7 +28665,7 @@
                 },
                 "26.12.1"
               ],
-              "row": 345,
+              "row": 347,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -28599,7 +28706,7 @@
                 },
                 "26.12.1"
               ],
-              "row": 347,
+              "row": 349,
               "tunerIds": {
                 "9": "k1z-bard"
               }
@@ -28640,7 +28747,7 @@
                 },
                 "26.12.1"
               ],
-              "row": 349,
+              "row": 351,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -28662,7 +28769,7 @@
                 "",
                 ""
               ],
-              "row": 350,
+              "row": 352,
               "tunerIds": {
                 "9": "k1z-bard"
               }
@@ -28703,7 +28810,7 @@
                 },
                 "26.12.1"
               ],
-              "row": 351,
+              "row": 353,
               "tunerIds": {
                 "9": "letzelu"
               }
@@ -28744,7 +28851,7 @@
                 },
                 "26.12.1"
               ],
-              "row": 353,
+              "row": 355,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -28785,7 +28892,7 @@
                 },
                 "26.12.1"
               ],
-              "row": 355,
+              "row": 357,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -28826,7 +28933,7 @@
                 },
                 "26.12.1"
               ],
-              "row": 357,
+              "row": 359,
               "tunerIds": {
                 "9": "noa-miyako"
               }
@@ -28848,7 +28955,7 @@
                 "",
                 ""
               ],
-              "row": 358,
+              "row": 360,
               "tunerIds": {
                 "9": "letzelu"
               }
@@ -28889,7 +28996,7 @@
                 },
                 "26.12.1"
               ],
-              "row": 359,
+              "row": 361,
               "tunerIds": {
                 "9": "caigou-yyy"
               }
@@ -28930,7 +29037,7 @@
                 },
                 "26.11.29"
               ],
-              "row": 361,
+              "row": 363,
               "tunerIds": {
                 "9": "msr-pyke"
               }
@@ -28940,7 +29047,7 @@
             "en": "Updates",
             "pt-br": "Atualizações"
           },
-          "untranslated": 24,
+          "untranslated": 25,
           "url": "https://docs.qq.com/sheet/DYWZVRWR0dnh3aHhZ?tab=9gvd1k"
         },
         {
@@ -37710,6 +37817,38 @@
               }
             },
             {
+              "carId": "2016-dodge-viper-acr",
+              "cells": [
+                "T0.5",
+                "Dodge",
+                "2016 Dodge Viper ACR",
+                "AWD",
+                {
+                  "en": "Medium",
+                  "pt-br": "Médio"
+                },
+                {
+                  "en": "Off-road tires",
+                  "pt-br": "Pneu off-road"
+                },
+                {
+                  "en": "All-round",
+                  "pt-br": "Completo"
+                },
+                "CaiGou YYY",
+                "",
+                "",
+                {
+                  "en": "Wheelspin",
+                  "pt-br": "Roleta"
+                }
+              ],
+              "row": 25,
+              "tunerIds": {
+                "7": "caigou-yyy"
+              }
+            },
+            {
               "cells": [
                 "T0.5",
                 "Datsun",
@@ -37738,7 +37877,7 @@
                   "pt-br": "Recompensa da Festival Playlist"
                 }
               ],
-              "row": 25,
+              "row": 27,
               "tunerIds": {
                 "7": "caigou-yyy"
               }
@@ -37773,7 +37912,7 @@
                   "pt-br": "Comprar na concessionária / requer o Car Pass"
                 }
               ],
-              "row": 27,
+              "row": 29,
               "tunerIds": {
                 "7": "lphanhan"
               }
@@ -37792,7 +37931,7 @@
                 "",
                 ""
               ],
-              "row": 28,
+              "row": 30,
               "tunerIds": {
                 "7": "shaggyscroll660"
               }
@@ -37827,7 +37966,7 @@
                   "pt-br": "Concessionária"
                 }
               ],
-              "row": 29,
+              "row": 31,
               "tunerIds": {
                 "7": "lphanhan"
               }
@@ -37862,7 +38001,7 @@
                   "pt-br": "Bônus de pré-venda"
                 }
               ],
-              "row": 31,
+              "row": 33,
               "tunerIds": {
                 "7": "aions580pio"
               }
@@ -37897,7 +38036,7 @@
                   "pt-br": "Recompensa do Passe"
                 }
               ],
-              "row": 33,
+              "row": 35,
               "tunerIds": {
                 "7": "caigou-yyy"
               }
@@ -37916,7 +38055,7 @@
                 "",
                 ""
               ],
-              "row": 34,
+              "row": 36,
               "tunerIds": {
                 "7": "shaggyscroll660"
               }
@@ -37951,7 +38090,7 @@
                   "pt-br": "Concessionária"
                 }
               ],
-              "row": 35,
+              "row": 37,
               "tunerIds": {
                 "7": "lphanhan"
               }
@@ -37970,7 +38109,7 @@
                 "",
                 ""
               ],
-              "row": 36,
+              "row": 38,
               "tunerIds": {
                 "7": "shaggyscroll660"
               }
@@ -38004,7 +38143,7 @@
                   "pt-br": "Concessionária"
                 }
               ],
-              "row": 37,
+              "row": 39,
               "tunerIds": {
                 "7": "caigou-yyy"
               }
@@ -38036,7 +38175,7 @@
                   "pt-br": "Recompensa da Festival Playlist"
                 }
               ],
-              "row": 39,
+              "row": 41,
               "tunerIds": {
                 "7": "caigou-yyy"
               }
@@ -38071,7 +38210,7 @@
                   "pt-br": "Concessionária"
                 }
               ],
-              "row": 41,
+              "row": 43,
               "tunerIds": {
                 "7": "caigou-yyy"
               }
@@ -38106,7 +38245,7 @@
                   "pt-br": "Concessionária"
                 }
               ],
-              "row": 43,
+              "row": 45,
               "tunerIds": {
                 "7": "zvtcjau"
               }
@@ -38125,7 +38264,7 @@
                 "",
                 ""
               ],
-              "row": 44,
+              "row": 46,
               "tunerIds": {
                 "7": "caigou-yyy"
               }
@@ -38160,7 +38299,7 @@
                   "pt-br": "Recompensa da Festival Playlist"
                 }
               ],
-              "row": 45,
+              "row": 47,
               "tunerIds": {
                 "7": "lphanhan"
               }
@@ -38195,7 +38334,7 @@
                   "pt-br": "Pacote de boas-vindas / Concessionária"
                 }
               ],
-              "row": 47,
+              "row": 49,
               "tunerIds": {
                 "7": "caigou-yyy"
               }
@@ -38230,7 +38369,7 @@
                   "pt-br": "Recompensa do Passe"
                 }
               ],
-              "row": 49,
+              "row": 51,
               "tunerIds": {
                 "7": "caigou-yyy"
               }
@@ -38255,7 +38394,7 @@
                   "pt-br": "Potência"
                 },
                 "SR1 Rian",
-                "TheDannny",
+                "",
                 {
                   "en": "Ine 1:01.5, Sekibe 49.9, Sunflower 55.6 · Very strong acceleration throughout and reasonable cornering. Unstable suspension: modulate the throttle in corners. Somewhat tricky.",
                   "pt-br": "Ine 1:01.5, Sekibe 49.9, Sunflower 55.6 · Aceleração fortíssima em toda a faixa e curvas razoáveis. Suspensão instável: dose o acelerador nas curvas. Um pouco difícil."
@@ -38265,10 +38404,9 @@
                   "pt-br": "Recompensa da Festival Playlist"
                 }
               ],
-              "row": 51,
+              "row": 53,
               "tunerIds": {
-                "7": "sr1-rain",
-                "8": "thedannny"
+                "7": "sr1-rain"
               }
             },
             {
@@ -38285,7 +38423,7 @@
                 "",
                 ""
               ],
-              "row": 52,
+              "row": 54,
               "tunerIds": {
                 "7": "caigou-yyy"
               }
@@ -38320,7 +38458,7 @@
                   "pt-br": "Coleção de fotos"
                 }
               ],
-              "row": 54,
+              "row": 56,
               "tunerIds": {
                 "7": "lphanhan"
               }
@@ -38355,7 +38493,7 @@
                   "pt-br": "Pacote de boas-vindas (Welcome Pack)"
                 }
               ],
-              "row": 56,
+              "row": 58,
               "tunerIds": {
                 "7": "aions580pio"
               }
@@ -38374,7 +38512,7 @@
                 "",
                 ""
               ],
-              "row": 57,
+              "row": 59,
               "tunerIds": {
                 "7": "k1z-bard"
               }
@@ -38409,7 +38547,7 @@
                   "pt-br": "Recompensa da Festival Playlist"
                 }
               ],
-              "row": 58,
+              "row": 60,
               "tunerIds": {
                 "7": "noa-miyako",
                 "8": "lphanhan"
@@ -38429,7 +38567,7 @@
                 "",
                 ""
               ],
-              "row": 59,
+              "row": 61,
               "tunerIds": {
                 "7": "noa-seako"
               }
@@ -38464,7 +38602,7 @@
                   "pt-br": "Recompensa da Festival Playlist"
                 }
               ],
-              "row": 60,
+              "row": 62,
               "tunerIds": {
                 "7": "sr1-rain"
               }
@@ -38496,7 +38634,7 @@
                   "pt-br": "Achado de celeiro"
                 }
               ],
-              "row": 62,
+              "row": 64,
               "tunerIds": {
                 "7": "kapienpl"
               }
@@ -38515,7 +38653,7 @@
                 "",
                 ""
               ],
-              "row": 63,
+              "row": 65,
               "tunerIds": {
                 "7": "caigou-yyy"
               }
@@ -38550,7 +38688,7 @@
                   "pt-br": "Concessionária"
                 }
               ],
-              "row": 64,
+              "row": 66,
               "tunerIds": {
                 "7": "caigou-yyy"
               }
@@ -38582,7 +38720,7 @@
                   "pt-br": "Concessionária"
                 }
               ],
-              "row": 66,
+              "row": 68,
               "tunerIds": {
                 "7": "caigou-yyy"
               }
@@ -38617,7 +38755,7 @@
                   "pt-br": "Concessionária"
                 }
               ],
-              "row": 68,
+              "row": 70,
               "tunerIds": {
                 "7": "noa-miyako"
               }
@@ -38636,7 +38774,7 @@
                 "",
                 ""
               ],
-              "row": 69,
+              "row": 71,
               "tunerIds": {
                 "7": "aions580pio"
               }
@@ -38671,7 +38809,7 @@
                   "pt-br": "Diário de coleção: \"Mestre explorador\" / Festival Playlist"
                 }
               ],
-              "row": 70,
+              "row": 72,
               "tunerIds": {
                 "7": "kapienpl"
               }
@@ -38706,7 +38844,7 @@
                   "pt-br": "Concessionária"
                 }
               ],
-              "row": 73,
+              "row": 75,
               "tunerIds": {
                 "7": "caigou-yyy"
               }
@@ -38741,7 +38879,7 @@
                   "pt-br": "Recompensa do Passe"
                 }
               ],
-              "row": 75,
+              "row": 77,
               "tunerIds": {
                 "7": "kapienpl"
               }
@@ -38773,7 +38911,7 @@
                   "pt-br": "Recompensa da Festival Playlist"
                 }
               ],
-              "row": 78,
+              "row": 80,
               "tunerIds": {
                 "7": "lphanhan"
               }
@@ -38808,7 +38946,7 @@
                   "pt-br": "Loja de usados"
                 }
               ],
-              "row": 80,
+              "row": 82,
               "tunerIds": {
                 "7": "noa-miyako"
               }
@@ -38843,7 +38981,7 @@
                   "pt-br": "Recompensa da Festival Playlist"
                 }
               ],
-              "row": 82,
+              "row": 84,
               "tunerIds": {
                 "7": "lphanhan"
               }
@@ -38878,7 +39016,7 @@
                   "pt-br": "Roleta"
                 }
               ],
-              "row": 84,
+              "row": 86,
               "tunerIds": {
                 "7": "fuzzytexas81292"
               }
@@ -38910,7 +39048,7 @@
                   "pt-br": "Concessionária"
                 }
               ],
-              "row": 86,
+              "row": 88,
               "tunerIds": {
                 "7": "noa-miyako"
               }
@@ -38945,7 +39083,7 @@
                   "pt-br": "Concessionária"
                 }
               ],
-              "row": 88,
+              "row": 90,
               "tunerIds": {
                 "7": "aions580pio"
               }
@@ -38980,7 +39118,7 @@
                   "pt-br": "Concessionária"
                 }
               ],
-              "row": 90,
+              "row": 92,
               "tunerIds": {
                 "7": "aions580pio"
               }
@@ -39015,7 +39153,7 @@
                   "pt-br": "Concessionária"
                 }
               ],
-              "row": 92,
+              "row": 94,
               "tunerIds": {
                 "7": "aions580pio"
               }
@@ -39050,7 +39188,7 @@
                   "pt-br": "Concessionária"
                 }
               ],
-              "row": 94,
+              "row": 96,
               "tunerIds": {
                 "7": "aions580pio"
               }
@@ -39082,7 +39220,7 @@
                   "pt-br": "Recompensa da Festival Playlist"
                 }
               ],
-              "row": 97,
+              "row": 99,
               "tunerIds": {
                 "7": "noa-miyako"
               }
@@ -39114,7 +39252,7 @@
                   "pt-br": "Recompensa da Festival Playlist"
                 }
               ],
-              "row": 99,
+              "row": 101,
               "tunerIds": {
                 "7": "lphanhan"
               }
@@ -39149,7 +39287,7 @@
                   "pt-br": "Concessionária"
                 }
               ],
-              "row": 101,
+              "row": 103,
               "tunerIds": {
                 "7": "lphanhan"
               }
@@ -39181,29 +39319,10 @@
                   "pt-br": "Concessionária"
                 }
               ],
-              "row": 103,
+              "row": 105,
               "tunerIds": {
                 "7": "lphanhan"
               }
-            },
-            {
-              "cells": [
-                {
-                  "en": "Unknown",
-                  "pt-br": "Desconhecido"
-                },
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                ""
-              ],
-              "row": 106
             },
             {
               "cells": [
@@ -39261,13 +39380,32 @@
                 ""
               ],
               "row": 112
+            },
+            {
+              "cells": [
+                {
+                  "en": "Unknown",
+                  "pt-br": "Desconhecido"
+                },
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "row": 114
             }
           ],
           "title": {
             "en": "S1 800 · Dirt",
             "pt-br": "S1 800 · Terra"
           },
-          "untranslated": 4,
+          "untranslated": 5,
           "url": "https://docs.qq.com/sheet/DYWZVRWR0dnh3aHhZ?tab=cub4i9"
         },
         {
@@ -59113,11 +59251,11 @@
                   "en": "All-round",
                   "pt-br": "Completo"
                 },
-                "K1Z Bard",
+                "MSR Hokaze",
                 "",
                 {
-                  "en": "Shirakawa 1:06.4",
-                  "pt-br": "Shirakawa 1:06.4"
+                  "en": "Shirakawa 1:06.3",
+                  "pt-br": "Shirakawa 1:06.3"
                 },
                 {
                   "en": "Festival Playlist reward",
@@ -59126,7 +59264,7 @@
               ],
               "row": 253,
               "tunerIds": {
-                "7": "k1z-bard"
+                "7": "msr-hokaze"
               }
             },
             {
